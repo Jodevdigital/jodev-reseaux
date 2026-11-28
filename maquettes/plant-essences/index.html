@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Plant'essences · Aromathérapie et bien-être naturel à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&family=Courgette&display=swap">
+<style>
+:root{--bg:#0b130e;--bg2:#101b14;--moss:#16241a;--leaf:#8cc63f;--leaf2:#b4dc6e;--deep:#2e7d32;--cream:#f1ece0;--mute:#a9b3a2;--line:rgba(241,236,224,.13);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:400 17px/1.7 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--leaf);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;font:600 15px Manrope;letter-spacing:.01em;transition:background .35s,color .35s,box-shadow .35s;will-change:transform}
+.btn svg{transition:transform .5s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.btn-g{background:var(--leaf);color:#0b130e}.btn-g:hover{background:var(--leaf2)}
+.btn-l{box-shadow:inset 0 0 0 1px rgba(241,236,224,.4)}.btn-l:hover{background:rgba(241,236,224,.07)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s,backdrop-filter .5s,box-shadow .5s}
+header.sc{background:rgba(11,19,14,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:84px;padding:0 44px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .wm{font:400 25px/1 Courgette,cursive;color:var(--cream);letter-spacing:.005em}
+.logo .wm b{font-weight:400;color:var(--leaf)}
+nav{display:flex;align-items:center;gap:32px;font-size:14.5px;font-weight:500}
+nav a.l{position:relative;opacity:.82;transition:opacity .3s}nav a.l:hover{opacity:1}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--leaf);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1);transform-origin:left}
+nav .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:660px;overflow:hidden;background:#070d09}
+.hero .ph{position:absolute;inset:-6% -2%;background:url(photos/the-vrac.jpg) center 40%/cover;filter:brightness(.55) saturate(.85) contrast(1.05);transform:scale(1.12);transition:transform 3.2s var(--ease);will-change:transform}
+.ready .hero .ph{transform:scale(1.02)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,13,9,.9) 0%,rgba(7,13,9,.5) 46%,rgba(7,13,9,.08) 100%),linear-gradient(0deg,rgba(11,19,14,1) 0%,transparent 28%)}
+.hero .cnt{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 44px 9vh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:40px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:26px;opacity:0;transform:translateY(12px);transition:1s .5s var(--ease)}
+.kick .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 rgba(140,198,63,.6);animation:pl 2.4s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(140,198,63,0)}100%{box-shadow:0 0 0 0 rgba(140,198,63,0)}}
+.hero h1{font:300 clamp(50px,7.6vw,118px)/.98 Fraunces,serif;letter-spacing:-.025em;max-width:9.6em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(108%);transition:transform 1.5s var(--ease)}
+.hero h1 .ln:nth-child(2) span{transition-delay:.12s}.hero h1 .ln:nth-child(3) span{transition-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--leaf2)}
+.hero p.sub{max-width:31em;margin-top:28px;color:#cfd4c6;font-size:18px;opacity:0;transform:translateY(12px);transition:1.2s 1s var(--ease)}
+.hero .act{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;opacity:0;transform:translateY(12px);transition:1.2s 1.15s var(--ease)}
+.ready .kick,.ready .hero p.sub,.ready .hero .act{opacity:1;transform:none}.ready .hero h1 .ln span{transform:none}
+.vit{position:relative;width:300px;aspect-ratio:4/5;border-radius:180px 180px 22px 22px;overflow:hidden;opacity:0;transform:translateY(30px);transition:1.4s 1.2s var(--ease);box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.vit img{width:100%;height:100%;object-fit:cover;object-position:22% 30%}
+.vit span{position:absolute;left:14px;right:14px;bottom:14px;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:14px;background:rgba(11,19,14,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ready .vit{opacity:1;transform:none}
+.scroll{position:absolute;z-index:3;left:50%;bottom:22px;width:1px;height:46px;background:rgba(241,236,224,.2);overflow:hidden}
+.scroll:after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--leaf);animation:sc 2.2s var(--ease) infinite}
+@keyframes sc{to{top:46px}}
+
+/* manifesto */
+.mani{padding:170px 0 130px}
+.mani .q{font:300 clamp(30px,3.7vw,54px)/1.26 Fraunces,serif;letter-spacing:-.012em;max-width:20em}
+.mani .q .wd{opacity:.13;transition:opacity .5s}
+.mani .q .wd.on{opacity:1}
+.mani .q .g{color:var(--leaf2)}
+.mani .by{display:flex;align-items:center;gap:18px;margin-top:44px;color:var(--mute);font-size:15px}
+.mani .by:before{content:"";width:56px;height:1px;background:var(--leaf)}
+
+/* univers stacked cards */
+.uni-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.h2{font:300 clamp(40px,5vw,74px)/1.02 Fraunces,serif;letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--leaf2)}
+.lead{max-width:27em;color:var(--mute)}
+.stack{padding-bottom:12vh}
+.card{position:sticky;top:110px;height:min(72vh,640px);margin-bottom:6vh;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:var(--moss);box-shadow:0 -30px 60px -30px rgba(0,0,0,.7);transform-origin:50% 0;will-change:transform}
+.card .tx{padding:52px 52px 46px;display:flex;flex-direction:column;justify-content:space-between}
+.card .n{font:400 15px Manrope;color:var(--leaf);display:flex;align-items:center;gap:12px}
+.card .n:after{content:"";flex:1;height:1px;background:var(--line)}
+.card h3{font:300 clamp(38px,4.3vw,64px)/1 Fraunces,serif;letter-spacing:-.02em;margin:auto 0 22px}
+.card p{color:#c7cdbf;max-width:26em}
+.card ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.card li{font-size:14px;padding:7px 15px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(241,236,224,.2)}
+.card .im{position:relative;overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
+.card:nth-child(2){background:#1a2a1d}.card:nth-child(3){background:#1e2c22}.card:nth-child(4){background:#22301f}.card:nth-child(5){background:#263326}
+
+/* soins */
+.soins{padding:150px 0 140px;background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(46,125,50,.22),transparent 70%),var(--bg2);position:relative;overflow:hidden}
+.soins .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.soins .side{position:sticky;top:130px}
+.soins .side p{color:var(--mute);margin:26px 0 34px;max-width:25em}
+.arch{width:100%;max-width:400px;aspect-ratio:4/5;border-radius:220px 220px 26px 26px;overflow:hidden;margin-top:12px}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2s var(--ease)}
+.arch.on img{transform:scale(1)}
+.acc{border-top:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line)}
+.it button{all:unset;cursor:pointer;width:100%;display:grid;grid-template-columns:52px 1fr 40px;align-items:center;padding:30px 0;box-sizing:border-box}
+.it .k{font-size:14px;color:var(--leaf)}
+.it h3{font:300 clamp(28px,2.8vw,40px)/1.1 Fraunces,serif;letter-spacing:-.01em;transition:transform .6s var(--ease),color .4s}
+.it:hover h3{transform:translateX(10px)}
+.it .pm{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(241,236,224,.25);display:grid;place-items:center;transition:transform .6s var(--ease),background .3s}
+.it.open .pm{transform:rotate(45deg);background:var(--leaf);color:var(--bg);box-shadow:none}
+.it .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.it.open .bd{grid-template-rows:1fr}
+.it .bd>div{overflow:hidden}
+.it .bd p{padding:0 40px 32px 52px;color:#c7cdbf;max-width:36em}
+.it .tag{display:inline-block;font-size:13px;color:var(--leaf2);margin-bottom:8px}
+.note{margin-top:34px;padding:22px 26px;border-radius:18px;background:rgba(140,198,63,.08);box-shadow:inset 0 0 0 1px rgba(140,198,63,.2);color:#d5dccb;font-size:15.5px}
+
+/* gallery */
+.gal{position:relative;height:340vh}
+.gal .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.gal .hd{display:flex;justify-content:space-between;align-items:end;padding:0 44px;margin-bottom:44px;gap:30px}
+.gal .ct{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gal .ct b{color:var(--leaf);font-weight:600}
+.trk{display:flex;gap:28px;padding:0 44px;will-change:transform;align-items:center}
+.pc{flex:none;position:relative;overflow:hidden;border-radius:24px;margin:0}
+.pc img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 1.6s var(--ease)}
+.pc.v img{transform:scale(1.03)}
+.pc figcaption{position:absolute;left:16px;bottom:16px;font-size:14px;padding:8px 16px;border-radius:99px;background:rgba(11,19,14,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.s1{width:34vw;height:62vh}.s2{width:24vw;height:48vh;border-radius:200px 200px 24px 24px}.s3{width:36vw;height:58vh}.s4{width:24vw;height:66vh}.s5{width:30vw;height:50vh;border-radius:200px 200px 24px 24px}.s6{width:34vw;height:60vh}.s7{width:24vw;height:52vh}
+
+/* nouveautés */
+.nv{padding:140px 0 60px}
+.nv .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:56px}
+.nv .tile{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;background:var(--moss)}
+.nv .tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.nv .tile:hover img{transform:scale(1.06)}
+.nv .tile .cap{position:absolute;inset:auto 0 0 0;padding:90px 26px 24px;background:linear-gradient(0deg,rgba(7,13,9,.96) 30%,transparent)}
+.nv .tile h3{font:400 28px/1.1 Fraunces,serif;letter-spacing:-.01em}
+.nv .tile p{color:#c7cdbf;font-size:15px;margin-top:6px}
+
+/* venir */
+.venir{padding:140px 0 150px}
+.venir .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:stretch}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:15px;padding:9px 18px;border-radius:99px;background:rgba(241,236,224,.06);margin:28px 0 34px}
+.status i{width:9px;height:9px;border-radius:50%;background:#e0735a}
+.status.op i{background:var(--leaf);animation:pl 2.4s infinite}
+.hrs{list-style:none;border-top:1px solid var(--line)}
+.hrs li{display:flex;justify-content:space-between;gap:20px;padding:15px 4px;border-bottom:1px solid var(--line);color:var(--mute);transition:color .3s}
+.hrs li.td{color:var(--cream)}
+.hrs li.td span:first-child:after{content:"aujourd'hui";margin-left:12px;font-size:12px;color:var(--bg);background:var(--leaf);padding:3px 10px;border-radius:99px;vertical-align:2px;font-weight:600}
+.addr{position:relative;border-radius:28px;overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.addr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.addr:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(7,13,9,.9),transparent 65%)}
+.addr>*:not(img){position:relative;z-index:2}
+.addr .big{font:300 clamp(32px,3vw,44px)/1.1 Fraunces,serif;letter-spacing:-.01em}
+.addr .tel{display:block;margin:10px 0 26px;font-size:19px;color:var(--leaf2)}
+.addr .bt{display:flex;gap:12px;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:46px 0 52px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer small{color:var(--mute);font-size:14px;line-height:1.6;text-align:right}
+footer a.j{color:var(--leaf2)}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .w{padding:0 22px}
+ header .in{padding:0 20px;height:70px}
+ nav a.l{display:none}
+ .logo .wm{font-size:22px}
+ .hero .cnt{grid-template-columns:1fr;padding:0 22px 12vh}
+ .vit{display:none}
+ .hero:after{background:linear-gradient(0deg,rgba(7,13,9,.96) 8%,rgba(7,13,9,.55) 60%,rgba(7,13,9,.35))}
+ .hero p.sub{font-size:16.5px}
+ .hero .act .btn{height:50px;padding:0 22px}
+ .mani{padding:110px 0 90px}
+ .card{grid-template-columns:1fr;grid-template-rows:42% 58%;top:86px;height:76vh;border-radius:22px}
+ .card .im{order:-1}
+ .card .tx{padding:26px 24px 26px}
+ .card h3{margin:14px 0 12px;font-size:36px}
+ .card p{font-size:15.5px}
+ .card ul{margin-top:16px}.card li{font-size:13px;padding:5px 12px}
+ .soins{padding:100px 0}
+ .soins .grid{grid-template-columns:1fr;gap:40px}
+ .soins .side{position:static}
+ .arch{max-width:none;aspect-ratio:5/4;border-radius:180px 180px 22px 22px}
+ .it button{grid-template-columns:40px 1fr 36px;padding:24px 0}
+ .it .bd p{padding:0 0 26px 40px}
+ .gal{height:auto}
+ .gal .st{position:static;height:auto;padding:100px 0 20px}
+ .gal .hd{padding:0 22px}
+ .trk{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 10px;transform:none!important;scrollbar-width:none}
+ .trk::-webkit-scrollbar{display:none}
+ .pc{scroll-snap-align:center}
+ .s1,.s2,.s3,.s4,.s5,.s6,.s7{width:76vw;height:96vw}
+ .nv{padding:100px 0 30px}
+ .nv .row{grid-template-columns:1fr;gap:18px}
+ .nv .tile{aspect-ratio:4/4.4}
+ .venir{padding:100px 0}
+ .venir .grid{grid-template-columns:1fr;gap:40px}
+ .addr{min-height:440px;padding:28px}
+ .hrs li{font-size:15px}
+ footer small{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header id="hd"><div class="in">
+  <a href="#" class="logo" aria-label="Plant'essences, accueil">
+    <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M16 28C14 18 8 10 1 7c2 9 7 17 15 21z" fill="#2e7d32"/><path d="M17 28c1-11 7-21 16-25-1 11-7 20-16 25z" fill="#8cc63f"/><path d="M17 28C17 20 21 12 28 7" stroke="#0b130e" stroke-width="1.2" fill="none" opacity=".55"/></svg>
+    <span class="wm">Plant'<b>essences</b></span>
+  </a>
+  <nav>
+    <a class="l" href="#univers">La boutique</a>
+    <a class="l" href="#soins">Soins &amp; ateliers</a>
+    <a class="l" href="#galerie">En images</a>
+    <a class="l" href="#venir">Venir</a>
+    <a class="btn btn-g" href="tel:+33684759980">06 84 75 99 80</a>
+  </nav>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="ph" id="hph"></div>
+  <canvas id="mist"></canvas>
+  <div class="cnt">
+    <div>
+      <div class="kick"><span class="dot"></span><span id="kst">24 rue Gambetta, Caudry</span></div>
+      <h1><span class="ln"><span>L'écrin</span></span><span class="ln"><span>du bien-être</span></span><span class="ln"><span><em>naturel.</em></span></span></h1>
+      <p class="sub">Huiles essentielles, thés et tisanes, déco zen et soins de relaxation. Magalie vous accueille dans son espace nature, au cœur de Caudry.</p>
+      <div class="act">
+        <a class="btn btn-g" href="#univers">Découvrir la boutique <svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+        <a class="btn btn-l" href="#soins">Les soins</a>
+      </div>
+    </div>
+    <figure class="vit"><img src="photos/vitrine.jpg" alt="La vitrine de Plant'essences, rue Gambetta"><span>La vitrine, rue Gambetta</span></figure>
+  </div>
+  <div class="scroll"></div>
+</section>
+
+<section class="mani"><div class="w">
+  <p class="q" id="q">Ici, on prend le temps. On sent, on goûte, on demande conseil. Des <span class="g">huiles essentielles</span> aux tisanes, du savon noir aux massages, tout est pensé pour vous offrir un moment <span class="g">rien qu'à vous.</span></p>
+  <div class="by rv">Magalie, Plant'essences</div>
+</div></section>
+
+<section id="univers"><div class="w">
+  <div class="uni-h rv">
+    <h2 class="h2">Cinq univers,<br><em>une seule boutique.</em></h2>
+    <p class="lead">Des rayons à parcourir sans se presser, et des conseils pour choisir le bon produit, selon vos besoins.</p>
+  </div>
+  <div class="stack">
+    <article class="card"><div class="tx"><span class="n">01</span><h3>Aromathérapie</h3><p>Le cœur de la boutique. Des huiles essentielles et végétales, des eaux florales et des diffuseurs thérapeutiques, avec les conseils de Magalie pour bien les utiliser.</p><ul><li>Huiles essentielles</li><li>Huiles végétales</li><li>Eaux florales</li><li>Diffuseurs</li></ul></div><div class="im"><img src="photos/boutique.jpg" alt="Les rayons de la boutique"></div></article>
+    <article class="card"><div class="tx"><span class="n">02</span><h3>Thés &amp; tisanes</h3><p>Un mur entier de thés aromatiques et de tisanes en vrac, à sentir avant de choisir. Et de quoi les préparer et les offrir.</p><ul><li>Thés en vrac</li><li>Tisanes</li><li>Coffrets</li><li>Théières &amp; tasses</li></ul></div><div class="im"><img src="photos/the-menthe.jpg" alt="Coffrets de thé vert à la menthe"></div></article>
+    <article class="card"><div class="tx"><span class="n">03</span><h3>La maison au naturel</h3><p>Savons naturels, savon noir, paillettes de savon de Marseille, bicarbonate : tout pour composer vos produits ménagers vous-même. Et des bougies pour l'ambiance.</p><ul><li>Savons naturels</li><li>Savon noir</li><li>Bicarbonate</li><li>Bougies</li></ul></div><div class="im"><img src="photos/bougies.jpg" alt="Bougies et fleurs en boutique"></div></article>
+    <article class="card"><div class="tx"><span class="n">04</span><h3>Déco zen</h3><p>Lampes, fontaines, vases, plateaux en rotin et céramiques. Un coin de la boutique pour apporter un peu de calme à la maison.</p><ul><li>Lampes</li><li>Fontaines</li><li>Céramiques</li><li>Rotin</li></ul></div><div class="im"><img src="photos/plateaux.jpg" alt="Plateaux en rotin et nacre"></div></article>
+    <article class="card"><div class="tx"><span class="n">05</span><h3>Sans alcool</h3><p>La nouveauté : une collection de bières belges sans alcool et des spiritueux 0 %, pour trinquer autrement.</p><ul><li>Bières belges</li><li>Spiritueux 0 %</li><li>Idées cadeaux</li></ul></div><div class="im"><img src="photos/bieres.jpg" alt="Bières belges sans alcool"></div></article>
+  </div>
+</div></section>
+
+<section class="soins" id="soins"><div class="w"><div class="grid">
+  <div class="side rv">
+    <h2 class="h2">Un espace<br><em>soins &amp; détente.</em></h2>
+    <p>Depuis avril 2026, Mathilde vous accueille dans l'espace dédié aux soins esthétiques et à la relaxation. Et toute l'année, des ateliers et des rendez-vous autour des plantes.</p>
+    <a class="btn btn-g" href="tel:+33684759980">Réserver un soin <svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+    <div class="arch" id="arch"><img src="photos/vases.jpg" alt="Vases et fleurs séchées"></div>
+  </div>
+  <div>
+    <div class="acc" id="acc">
+      <div class="it open"><button aria-expanded="true"><span class="k">01</span><h3>Madérothérapie</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Remodelant</span><br>Un massage remodelant et dynamique, réalisé à l'aide d'outils en bois.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span class="k">02</span><h3>Massage balinais</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Indonésie</span><br>Un rituel ancestral qui aide à réduire le stress et à lâcher prise. Il libère les tensions musculaires et procure un bien-être immédiat.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span class="k">03</span><h3>Massage San Bao</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Chine</span><br>Idéal pour une détente globale : il soulage les tensions, favorise la circulation de l'énergie, réduit le stress et améliore le sommeil.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span class="k">04</span><h3>Massage Kobido</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Japon</span><br>Un rituel japonais du visage, reconnu pour ses bienfaits anti-âge.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span class="k">05</span><h3>Massage hawaïen</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Hawaï</span><br>Il relie le corps, les émotions et l'esprit, tout en libérant les tensions.</p></div></div></div>
+      <div class="it"><button aria-expanded="false"><span class="k">06</span><h3>Ateliers &amp; rendez-vous</h3><span class="pm">+</span></button><div class="bd"><div><p><span class="tag">Avec Magalie</span><br>Des ateliers collectifs à thème tout au long de l'année, et des rendez-vous individuels pour parler aromathérapie et trouver ce qui vous convient.</p></div></div></div>
+    </div>
+    <p class="note rv">Les soins se font sur rendez-vous. Appelez la boutique ou passez directement, rue Gambetta.</p>
+  </div>
+</div></div></section>
+
+<section class="gal" id="galerie"><div class="st">
+  <div class="hd"><h2 class="h2 rv">Une balade<br><em>en boutique.</em></h2><span class="ct"><b id="gc">01</b> / 07</span></div>
+  <div class="trk" id="trk">
+    <figure class="pc s1"><img src="photos/vitrine.jpg" alt="La vitrine décorée" loading="lazy"><figcaption>La vitrine</figcaption></figure>
+    <figure class="pc s2"><img src="photos/pichets.jpg" alt="Pichets et plateaux" loading="lazy"><figcaption>Céramiques</figcaption></figure>
+    <figure class="pc s3"><img src="photos/tables.jpg" alt="Tables de présentation" loading="lazy"><figcaption>Les tables</figcaption></figure>
+    <figure class="pc s4"><img src="photos/the-vrac.jpg" alt="Le mur des thés en vrac" loading="lazy"><figcaption>Le mur des thés</figcaption></figure>
+    <figure class="pc s5"><img src="photos/zen.jpg" alt="Déco zen" loading="lazy"><figcaption>Déco zen</figcaption></figure>
+    <figure class="pc s6"><img src="photos/rose.jpg" alt="Tasses et fleurs roses" loading="lazy"><figcaption>Les idées cadeaux</figcaption></figure>
+    <figure class="pc s7"><img src="photos/miel.jpg" alt="Pots de miel" loading="lazy"><figcaption>Le miel</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="nv"><div class="w">
+  <div class="uni-h rv"><h2 class="h2">En ce moment<br><em>en boutique.</em></h2><p class="lead">Les arrivages et les idées du moment, à retrouver aussi sur Facebook et Instagram.</p></div>
+  <div class="row">
+    <div class="tile rv"><img src="photos/bieres.jpg" alt="Bières belges sans alcool" loading="lazy"><div class="cap"><h3>Bières belges sans alcool</h3><p>Tripel, Tripel Hop, brune : la nouvelle collection.</p></div></div>
+    <div class="tile rv"><img src="photos/sober.jpg" alt="Spiritueux sans alcool" loading="lazy"><div class="cap"><h3>Spiritueux 0 %</h3><p>Pour vos apéritifs, sans alcool ni sucre.</p></div></div>
+    <div class="tile rv"><img src="photos/bougies-noel.jpg" alt="Bougies parfumées" loading="lazy"><div class="cap"><h3>Bougies parfumées</h3><p>Pour la maison, ou à offrir.</p></div></div>
+  </div>
+</div></section>
+
+<section class="venir" id="venir"><div class="w"><div class="grid">
+  <div class="rv">
+    <h2 class="h2">Passez nous<br><em>voir.</em></h2>
+    <div class="status" id="st"><i></i><span id="stt">Horaires</span></div>
+    <ul class="hrs" id="hrs">
+      <li data-d="1"><span>Lundi</span><span>Fermé</span></li>
+      <li data-d="2"><span>Mardi</span><span>10h – 12h · 14h30 – 18h</span></li>
+      <li data-d="3"><span>Mercredi</span><span>14h30 – 18h</span></li>
+      <li data-d="4"><span>Jeudi</span><span>10h – 12h · 14h30 – 18h</span></li>
+      <li data-d="5"><span>Vendredi</span><span>10h – 12h · 14h30 – 18h</span></li>
+      <li data-d="6"><span>Samedi</span><span>10h – 12h · 14h30 – 18h</span></li>
+      <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+    </ul>
+  </div>
+  <div class="addr rv">
+    <img src="photos/paniers.jpg" alt="" loading="lazy">
+    <p class="big">24 rue Léon Gambetta<br>59540 Caudry</p>
+    <a class="tel" href="tel:+33684759980">06 84 75 99 80</a>
+    <div class="bt">
+      <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&query=Plant%27essences+24+rue+Gambetta+59540+Caudry" target="_blank" rel="noopener">Itinéraire <svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+      <a class="btn btn-l" href="https://www.facebook.com/aromatherapie.therapie" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn-l" href="https://www.instagram.com/plantessences/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div></div></section>
+
+<footer><div class="w">
+  <a href="#" class="logo"><svg width="30" height="26" viewBox="0 0 34 30" aria-hidden="true"><path d="M16 28C14 18 8 10 1 7c2 9 7 17 15 21z" fill="#2e7d32"/><path d="M17 28c1-11 7-21 16-25-1 11-7 20-16 25z" fill="#8cc63f"/></svg><span class="wm">Plant'<b>essences</b></span></a>
+  <small>Aromathérapie · Thés &amp; tisanes · Soins · Caudry<br>Maquette proposée par <a class="j" href="https://jodevdigital.com">JoDev Digital</a></small>
+</div></footer>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('load',()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+setTimeout(()=>document.body.classList.add('ready'),1200);
+const hd=document.getElementById('hd');
+
+/* hours + live status */
+const H={0:[],1:[],2:[[600,720],[870,1080]],3:[[870,1080]],4:[[600,720],[870,1080]],5:[[600,720],[870,1080]],6:[[600,720],[870,1080]]};
+(function(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+ document.querySelector('.hrs li[data-d="'+d+'"]').classList.add('td');
+ const open=H[d].find(r=>m>=r[0]&&m<r[1]);const st=document.getElementById('st'),t=document.getElementById('stt');
+ const f=x=>Math.floor(x/60)+'h'+(x%60?String(x%60).padStart(2,'0'):'');
+ if(open){st.classList.add('op');t.textContent='Ouvert en ce moment, jusqu\'à '+f(open[1]);document.getElementById('kst').textContent='Ouvert maintenant · 24 rue Gambetta, Caudry'}
+ else{const nx=H[d].find(r=>m<r[0]);if(nx)t.textContent='Fermé pour le moment, ouverture à '+f(nx[0]);
+  else{let k=1;while(k<8&&!H[(d+k)%7].length)k++;const dd=(d+k)%7;const nm=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][dd];t.textContent='Fermé pour le moment, réouverture '+(k===1?'demain':nm)+' à '+f(H[dd][0][0])}}
+})();
+
+/* mist canvas : vapeur de diffuseur */
+(function(){const c=document.getElementById('mist'),x=c.getContext('2d');let W,Hh,P=[],mx=-999,my=-999;const dpr=Math.min(devicePixelRatio||1,2);
+ function rs(){W=c.clientWidth;Hh=c.clientHeight;c.width=W*dpr;c.height=Hh*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+ const N=innerWidth<900?16:30;
+ function mk(init){return{x:Math.random()*W,y:init?Math.random()*Hh:Hh+120,r:90+Math.random()*190,vy:.18+Math.random()*.38,vx:(Math.random()-.5)*.15,a:0,t:.07+Math.random()*.11,ph:Math.random()*6.28,g:Math.random()<.35}}
+ for(let i=0;i<N;i++)P.push(mk(true));
+ c.parentElement.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});
+ c.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+ let tt=0;function fr(){tt+=.008;x.clearRect(0,0,W,Hh);x.globalCompositeOperation='lighter';
+  for(const p of P){p.y-=p.vy;p.x+=p.vx+Math.sin(tt*2+p.ph)*.25;const dx=p.x-mx,dy=p.y-my,dd=Math.hypot(dx,dy);if(dd<220){p.x+=dx/dd*1.6;p.y+=dy/dd*1.2}
+   p.a=Math.min(p.t,p.a+.002);const fade=Math.min(1,p.y/(Hh*.5));
+   const gr=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);const col=p.g?'180,220,110':'235,240,228';
+   gr.addColorStop(0,'rgba('+col+','+(p.a*fade)+')');gr.addColorStop(1,'rgba('+col+',0)');x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();
+   if(p.y<-p.r)Object.assign(p,mk(false))}
+  x.globalCompositeOperation='source-over';if(!RM)requestAnimationFrame(fr)}fr();
+})();
+
+/* manifesto words */
+const q=document.getElementById('q');
+(function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(s=>{if(/^\s+$/.test(s)||!s)f.appendChild(document.createTextNode(s));else{const sp=document.createElement('span');sp.className='wd';sp.textContent=s;f.appendChild(sp)}});n.replaceWith(f)}else split(n)})})(q);
+const wds=[...q.querySelectorAll('.wd')];
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#arch').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.2});
+document.querySelectorAll('.pc').forEach(el=>io2.observe(el));
+
+/* accordion */
+document.querySelectorAll('#acc .it button').forEach(b=>b.addEventListener('click',()=>{const it=b.parentElement,o=it.classList.contains('open');
+ document.querySelectorAll('#acc .it').forEach(i=>{i.classList.remove('open');i.querySelector('button').setAttribute('aria-expanded','false')});
+ if(!o){it.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+
+/* magnetic buttons */
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>{b.style.transition='transform .6s cubic-bezier(.16,1,.3,1),background .35s';b.style.transform='';setTimeout(()=>b.style.transition='',600)})});
+
+/* scroll loop */
+const cards=[...document.querySelectorAll('.card')],gal=document.querySelector('.gal'),trk=document.getElementById('trk'),gc=document.getElementById('gc'),hph=document.getElementById('hph');
+function loop(){const y=scrollY,vh=innerHeight,mob=innerWidth<900;
+ hd.classList.toggle('sc',y>40);
+ if(y<vh)hph.style.transform=`translateY(${y*.25}px) scale(1.02)`;
+ const qr=q.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.85-qr.top)/(qr.height+vh*.35)));const k=Math.round(p*wds.length);wds.forEach((w,i)=>w.classList.toggle('on',i<k));
+ cards.forEach((c,i)=>{const nx=cards[i+1];const im=c.querySelector('.im img');const r=c.getBoundingClientRect();
+  im.style.transform=`translateY(${Math.max(-15,Math.min(0,(r.top-vh)/vh*15))}%)`;
+  if(nx){const nr=nx.getBoundingClientRect();const top=parseFloat(getComputedStyle(c).top);const t=Math.min(1,Math.max(0,1-(nr.top-top)/(vh*.8)));c.style.transform=`scale(${1-t*.06})`;c.style.filter=`brightness(${1-t*.45})`}});
+ if(!mob){const g=gal.getBoundingClientRect();const tot=gal.offsetHeight-vh;const pr=Math.min(1,Math.max(0,-g.top/tot));const max=trk.scrollWidth-innerWidth;trk.style.transform=`translateX(${-pr*max}px)`;gc.textContent=String(Math.min(7,1+Math.floor(pr*7))).padStart(2,'0')}
+ requestAnimationFrame(loop)}
+loop();
+if(innerWidth<900)trk.addEventListener('scroll',()=>{const i=Math.round(trk.scrollLeft/(trk.scrollWidth-trk.clientWidth)*6);gc.textContent=String(i+1).padStart(2,'0')});
+</script>
+</body>
+</html>
