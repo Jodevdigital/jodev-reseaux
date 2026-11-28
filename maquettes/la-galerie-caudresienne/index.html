@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Galerie Caudrésienne · Boutique partagée de créateurs à Caudry</title>
+<meta name="description" content="Commerçants, artisans et créateurs réunis dans une boutique partagée, 17 rue Roger Salengro à Caudry, face à la basilique. Du mardi au samedi, 10 h – 19 h.">
+<meta name="theme-color" content="#FBF5EC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --paper:#FBF5EC;--paper2:#F4EADB;--ink:#3A1520;--ink2:#6B4A50;--plum:#7A2C4A;
+  --orange:#E2611B;--orange-d:#A9420F;--orange-b:#C24E16;--mustard:#E0A21F;--mustard-d:#B27C0E;--pine:#EAD3AC;
+  --line:rgba(58,21,32,.14);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.65 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--orange);color:#fff}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:#d9c6ad;border-radius:20px;border:3px solid var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:6px}
+img{display:block;max-width:100%}
+.w{max-width:1320px;margin:0 auto;padding:0 48px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font:600 16px Outfit;letter-spacing:.01em;transition:background .35s,color .35s,box-shadow .35s,transform .5s var(--ease)}
+.btn svg{transition:transform .5s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-o{background:var(--orange-b);color:#fff;box-shadow:0 10px 24px -12px rgba(201,84,26,.7)}
+.btn-o:hover{background:var(--orange-d)}
+.btn-l{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-l:hover{background:var(--ink);color:var(--paper)}
+
+/* header */
+.bar{background:var(--ink);color:#f6e7d6;font-size:14px;text-align:center;padding:9px 16px}
+.bar b{color:var(--mustard);font-weight:600}
+header{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s}
+header.sc{background:rgba(251,245,236,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center}
+.logo svg{height:58px;width:auto}
+nav{display:flex;align-items:center;gap:36px;font-weight:500;font-size:16px}
+nav a.l{position:relative}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1);transform-origin:left}
+nav .btn{height:46px;padding:0 22px;font-size:15px}
+
+/* hero */
+.hero{position:relative;padding:40px 0 0}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero .w>div:first-child{padding-bottom:96px}
+.hero h1{font:700 clamp(54px,6.3vw,96px)/.94 Outfit;letter-spacing:-.035em;color:var(--ink)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .or{color:var(--orange)}
+.js .hero h1 .ln>span{transform:translateY(108%);transition:transform 1.25s var(--ease)}
+.js.ready .hero h1 .ln>span{transform:none}
+.js.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.smile{display:block;width:min(250px,50%);margin:20px 0 0 4px;overflow:visible}
+.smile path{fill:none;stroke:var(--orange);stroke-width:13;stroke-linecap:round}
+.js .smile path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s var(--ease)}
+.js.ready .smile path{stroke-dashoffset:0}
+.js.ready .smile path:nth-child(1){transition-delay:.75s}
+.js.ready .smile path:nth-child(2){transition-delay:.55s}
+.js.ready .smile path:nth-child(3){transition-delay:1s}
+.hero .lead{max-width:30em;margin-top:30px;font-size:20px;line-height:1.6;color:var(--ink2)}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.vit{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 40px 70px -40px rgba(58,21,32,.55)}
+.vit img{width:100%;height:100%;object-fit:cover;object-position:28% 30%;transform:scale(1.08);transition:transform 2.2s var(--ease)}
+.js.ready .vit img{transform:scale(1)}
+.live{position:absolute;left:18px;bottom:62px;display:flex;align-items:center;gap:10px;background:rgba(251,245,236,.92);backdrop-filter:blur(8px);padding:11px 18px 11px 14px;border-radius:99px;font-size:15px;font-weight:500;box-shadow:0 8px 20px -10px rgba(58,21,32,.5)}
+.live i{width:10px;height:10px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.6)}
+.live.off i{background:var(--plum);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,158,91,.55)}70%{box-shadow:0 0 0 10px rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
+.band{position:relative;z-index:2;margin-top:-34px;transform:rotate(-1.6deg);background:var(--orange);color:#fff;overflow:hidden;box-shadow:0 18px 30px -22px rgba(201,84,26,.9)}
+.band .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.band span{display:flex;align-items:center;gap:28px;padding:20px 14px;font:500 clamp(22px,2.4vw,34px) Outfit;letter-spacing:-.01em;white-space:nowrap}
+.band svg{flex:none;width:34px;height:18px}
+.band svg path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* concept */
+.concept{padding:170px 0 140px}
+.concept .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.big{font:600 clamp(36px,4.2vw,62px)/1.06 Outfit;letter-spacing:-.03em}
+.big .or{color:var(--orange)}
+.concept p{margin-top:28px;max-width:31em;color:var(--ink2)}
+.facts{display:flex;gap:44px;margin-top:40px;padding-top:30px;border-top:1px solid var(--line)}
+.facts div{font-size:15px;color:var(--ink2);line-height:1.4}
+.facts b{display:block;font:600 22px Outfit;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.team{position:relative}
+.team figure{border-radius:30px;overflow:hidden;box-shadow:0 40px 70px -45px rgba(58,21,32,.6)}
+.team img{width:100%;aspect-ratio:960/520;object-fit:cover}
+.team figcaption{margin-top:16px;font-size:15px;color:var(--ink2)}
+.team .tag{position:absolute;right:-18px;top:-26px;background:var(--mustard);color:var(--ink);border-radius:50%;width:126px;height:126px;display:grid;place-items:center;text-align:center;font:600 15px/1.2 Outfit;transform:rotate(8deg);box-shadow:0 14px 26px -14px rgba(178,124,14,.9)}
+
+/* univers */
+.univ{background:var(--mustard);padding:140px 0 150px;position:relative}
+.univ:before{content:"";position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.univ .w{position:relative}
+.uh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:70px}
+.uh .big{max-width:12em}
+.uh p{max-width:24em;color:#4b2a18;font-size:18px}
+.stand{display:grid;gap:26px;margin-bottom:26px}
+.s-deco{grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto}
+.tile{position:relative;border-radius:28px;overflow:hidden;background:var(--pine)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.s-deco .t1{grid-row:1/3;min-height:640px}
+.s-deco .t2{aspect-ratio:1/1}
+.s-deco .t3{aspect-ratio:1.33/1}
+.label{position:absolute;left:22px;right:22px;bottom:22px;display:flex;justify-content:space-between;align-items:end;gap:16px;color:#fff}
+.label h3{font:600 clamp(28px,2.8vw,40px)/1 Outfit;letter-spacing:-.025em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.label small{font-size:15px;font-weight:500;background:rgba(58,21,32,.55);backdrop-filter:blur(8px);padding:8px 14px;border-radius:99px;white-space:nowrap}
+.tile.t1:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(30,10,15,.55));pointer-events:none}
+.label{z-index:2}
+.s-pair{grid-template-columns:1fr 1fr}
+.card{background:var(--paper);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.card .tx{padding:36px 34px;display:flex;flex-direction:column;gap:18px}
+.card h3{font:600 34px/1.02 Outfit;letter-spacing:-.025em}
+.card p{color:var(--ink2);font-size:17px}
+.card .ph{position:relative;overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.more{margin-top:70px;border-top:1.5px solid rgba(58,21,32,.25)}
+.row{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:30px 0;border-bottom:1.5px solid rgba(58,21,32,.25);transition:padding .6s var(--ease)}
+.row h4{font:600 clamp(30px,4.4vw,64px)/1 Outfit;letter-spacing:-.035em;transition:color .4s,transform .7s var(--ease)}
+.row p{font-size:17px;color:#4b2a18;text-align:right;max-width:20em}
+.row:hover h4{color:var(--orange-d);transform:translateX(14px)}
+.row .smi{display:inline-block;width:0;overflow:hidden;vertical-align:middle;transition:width .6s var(--ease)}
+.row:hover .smi{width:70px}
+.smi svg{width:56px;height:30px;margin-right:14px}
+.smi path{stroke:var(--orange-d);stroke-width:7;fill:none;stroke-linecap:round}
+
+/* lieu */
+.lieu{padding:150px 0 30px}
+.lieu .w{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.lieu ul{list-style:none;margin-top:36px}
+.lieu li{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.lieu li:last-child{border-bottom:1px solid var(--line)}
+.lieu li svg{width:30px;height:30px;color:var(--orange)}
+.lieu li b{display:block;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.lieu li span{color:var(--ink2);font-size:16.5px}
+.strip{display:flex;gap:22px;margin-top:110px;padding:0 48px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;scroll-snap-align:start;border-radius:26px;overflow:hidden;height:440px}
+.strip img{height:100%;width:auto;object-fit:cover}
+.creat{background:var(--paper2);border-radius:34px;padding:50px 48px;position:relative;overflow:hidden}
+.creat .big{font-size:clamp(32px,3.2vw,46px)}
+.creat p{margin:20px 0 32px;color:var(--ink2)}
+.creat svg.bgs{position:absolute;right:-40px;bottom:-30px;width:280px;opacity:.12}
+.creat svg.bgs path{stroke:var(--orange);stroke-width:14;fill:none;stroke-linecap:round}
+
+/* venir */
+.venir{padding:150px 0 150px}
+.venir .card2{background:var(--ink);color:#f6e7d6;border-radius:40px;padding:72px 72px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:70px;position:relative;overflow:hidden}
+.venir h2{font:700 clamp(44px,5.4vw,84px)/.95 Outfit;letter-spacing:-.04em;color:#fff}
+.venir h2 .or{color:var(--orange)}
+.venir .addr{margin-top:30px;font-size:21px;line-height:1.5}
+.venir .addr span{color:#cbb3a5}
+.venir .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.venir .btn-l{box-shadow:inset 0 0 0 1.5px rgba(246,231,214,.55);color:#f6e7d6}
+.venir .btn-l:hover{background:#f6e7d6;color:var(--ink)}
+.hours{align-self:center}
+.hours h3{font:600 20px Outfit;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.hours table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours td{padding:13px 0;border-bottom:1px solid rgba(246,231,214,.14);font-size:17px}
+.hours td:last-child{text-align:right;color:#e9d6c6}
+.hours tr.cl td{color:#9c7f86}
+.hours tr.today td{color:#fff;font-weight:600}
+.hours tr.today td:first-child:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin:0 10px 2px -18px}
+.venir .card2 svg.deco{position:absolute;right:46%;bottom:-70px;width:360px;opacity:.09}
+.venir .card2 svg.deco path{stroke:var(--orange);stroke-width:12;fill:none;stroke-linecap:round}
+
+footer{padding:0 0 46px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-top:34px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+footer .logo svg{height:40px}
+footer nav{gap:26px;font-size:15px}
+
+/* reveal: visible by default, animated only with JS */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .hero .w,.concept .w,.lieu .w,.venir .card2{grid-template-columns:1fr}
+  .hero .w{gap:44px}
+  .vit{aspect-ratio:4/3.6}
+  .s-deco{grid-template-columns:1fr 1fr}.s-deco .t1{grid-column:1/3;grid-row:auto;min-height:0;aspect-ratio:1.1/1}
+  .s-pair{grid-template-columns:1fr}
+  .uh{flex-direction:column;align-items:start}
+  .venir .card2{padding:56px 44px;gap:50px}
+}
+@media (max-width:720px){
+  body{font-size:17px}
+  .w{padding:0 20px}
+  header .w{height:70px}.logo svg{height:40px}
+  nav a.l{display:none}nav .btn{height:42px;padding:0 18px;font-size:14px}
+  .bar{font-size:13px}
+  .hero{padding-top:22px}
+  .hero .w>div:first-child{padding-bottom:0}
+  .live{bottom:46px}
+  .hero h1{font-size:clamp(44px,12.6vw,64px)}
+  .hero .lead{font-size:18px;margin-top:22px}
+  .hero .cta,.venir .cta{flex-direction:column}
+  .hero .cta .btn,.venir .cta .btn{width:100%;justify-content:center}
+  .vit{border-radius:26px;aspect-ratio:4/4.4}
+  .band{margin-top:-24px}.band span{padding:15px 10px;gap:20px}.band svg{width:26px}
+  .concept{padding:110px 0 90px}.concept .w{gap:56px}
+  .facts{gap:26px;flex-wrap:wrap}
+  .team .tag{width:96px;height:96px;font-size:12.5px;right:-6px;top:-30px}
+  .univ{padding:96px 0 100px}.uh{margin-bottom:44px;gap:20px}
+  .stand{gap:16px;margin-bottom:16px}
+  .s-deco .t2,.s-deco .t3{aspect-ratio:1/1.15}
+  .label{left:14px;right:14px;bottom:14px;flex-direction:column;align-items:start;gap:8px}
+  .label small{font-size:13px}
+  .card{grid-template-columns:1fr;min-height:0}.card .ph{aspect-ratio:1/.9;order:-1}.card .tx{padding:26px 24px 28px}
+  .card h3{font-size:30px}
+  .row{grid-template-columns:1fr;gap:8px;padding:22px 0}.row p{text-align:left}
+  .lieu{padding:100px 0 20px}.lieu .w{gap:50px}
+  .creat{padding:36px 26px}
+  .strip{padding:0 20px;margin-top:70px;gap:14px}.strip figure{height:300px;border-radius:20px}
+  .venir{padding:100px 0}
+  .venir .card2{padding:44px 24px;border-radius:30px}
+  .venir .addr{font-size:19px}
+  footer .w{flex-direction:column;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .hero h1 .ln>span{transform:none}.js .smile path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 300 120">
+      <text x="150" y="40" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="40" letter-spacing="-1" fill="#EC6A1F">La Galerie</text>
+      <text x="150" y="80" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="35" letter-spacing="-1" fill="#3A1520">Caudrésienne</text>
+      <g fill="none" stroke="#EC6A1F" stroke-width="8" stroke-linecap="round"><path d="M98 99 L112 94"/><path d="M114 103 Q150 128 188 98"/><path d="M186 88 L201 93"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bar">Ce samedi à la Galerie : <b>le Black Friday « le retour »</b>, offres chez nos commerçants et artisanes</div>
+<header id="hd">
+  <div class="w">
+    <a class="logo" href="#" aria-label="La Galerie Caudrésienne, accueil"><svg viewBox="0 0 300 120"><use href="#logo"/></svg></a>
+    <nav>
+      <a class="l" href="#univers">Les univers</a>
+      <a class="l" href="#lieu">Le lieu</a>
+      <a class="l" href="#venir">Horaires</a>
+      <a class="btn btn-o" href="#venir">Nous trouver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <div>
+      <h1><span class="ln"><span>Neuf univers,</span></span><span class="ln"><span class="or">une seule porte.</span></span></h1>
+      <svg class="smile" viewBox="0 0 220 60" aria-hidden="true"><path d="M8 26 L34 17"/><path d="M40 33 Q105 78 172 28"/><path d="M172 10 L200 19"/></svg>
+      <p class="lead">Commerçants, artisans et créateurs réunis dans <strong>une boutique partagée au cœur de Caudry</strong>, face à la basilique. Livres, déco, crochet, bijoux, bougies, gourmandises et cuisine asiatique.</p>
+      <div class="cta">
+        <a class="btn btn-o" href="#univers">Découvrir les univers <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-l" href="#venir">Horaires et accès</a>
+      </div>
+    </div>
+    <figure class="vit">
+      <picture><source srcset="photos/facade.webp" type="image/webp"><img src="photos/facade.jpg" alt="La façade de La Galerie Caudrésienne, rue Roger Salengro, décorée pour Noël" width="1200" height="1329"></picture>
+      <div class="live" id="live"><i></i><span>Du mardi au samedi, 10 h – 19 h</span></div>
+    </figure>
+  </div>
+  <div class="band" aria-hidden="true"><div class="tr" id="mq"></div></div>
+</section>
+
+<section class="concept">
+  <div class="w">
+    <div class="rv">
+      <h2 class="big">Ici, chaque étagère a <span class="or">son créateur.</span></h2>
+      <p>La Galerie Caudrésienne, c’est un commerce pas comme les autres : plusieurs indépendants partagent un même lieu, au centre-ville. Chacun y présente son univers, et vous, vous faites le tour de neuf boutiques en poussant une seule porte.</p>
+      <p>Un lieu pour découvrir, se faire plaisir, trouver le cadeau qui sort de l’ordinaire, et rencontrer celles et ceux qui fabriquent, choisissent et vendent.</p>
+      <div class="facts">
+        <div><b>17 rue Roger Salengro</b>Face à la basilique</div>
+        <div><b>Mardi → samedi</b>De 10 h à 19 h</div>
+        <div><b>Depuis octobre 2026</b>Inaugurée le 23 octobre</div>
+      </div>
+    </div>
+    <div class="team rv">
+      <figure><img src="photos/interieur.jpg" alt="Les commerçantes de la Galerie dans la boutique, entre coussins, affiches et vitrines" width="960" height="432" loading="lazy"></figure>
+      <div class="tag">Le commerce<br>local, avec<br>le sourire</div>
+    </div>
+  </div>
+</section>
+
+<section class="univ" id="univers">
+  <div class="w">
+    <div class="uh rv">
+      <h2 class="big">Les univers de la Galerie</h2>
+      <p>Chaque stand a son caractère. Voici ce qui vous attend en entrant, de la table de fête au livre de Noël.</p>
+    </div>
+
+    <div class="stand s-deco">
+      <figure class="tile t1 rv"><img src="photos/tapis.jpg" alt="Tapis en laine tissés, blancs avec des motifs de couleur" loading="lazy"><figcaption class="label"><h3>Maison L</h3><small>Décoration d’intérieur</small></figcaption></figure>
+      <figure class="tile t2 rv"><img src="photos/affiche.jpg" alt="Affiche illustrée d’une femme en chemise à pois, posée dans la boutique" loading="lazy" style="object-position:50% 20%"></figure>
+      <figure class="tile t3 rv"><img src="photos/table.jpg" alt="Table dressée : assiettes rayées, bol en porcelaine et branches de sapin" loading="lazy" style="object-position:50% 20%"></figure>
+    </div>
+
+    <div class="stand s-pair">
+      <article class="card rv">
+        <div class="tx"><h3>ABCD Livres</h3><p>Des livres neufs à prix réduits : albums jeunesse, BD, documentaires, coloriages et cadeaux de Noël pour tous les âges.</p></div>
+        <div class="ph"><img src="photos/livres.jpg" alt="Étagères en bois remplies de livres jeunesse devant le mur jaune" loading="lazy" style="object-position:50% 30%"></div>
+      </article>
+      <article class="card rv">
+        <div class="tx"><h3>Le p’tit stand de Marie</h3><p>Des produits sous licence qui font briller les yeux : sacs, gourdes, peluches et coffrets de vos héros préférés.</p></div>
+        <div class="ph"><img src="photos/sacs.jpg" alt="Sacs à dos brodés alignés sur une étagère" loading="lazy" style="object-position:50% 72%"></div>
+      </article>
+    </div>
+
+    <div class="more">
+      <div class="row rv"><h4><span class="smi"><svg viewBox="0 0 60 30"><path d="M6 8 Q30 34 54 8"/></svg></span>Les mailles de Paupau</h4><p>Sacs et accessoires faits main au crochet</p></div>
+      <div class="row rv"><h4><span class="smi"><svg viewBox="0 0 60 30"><path d="M6 8 Q30 34 54 8"/></svg></span>Terre de Dévotion</h4><p>Bijoux ésotériques</p></div>
+      <div class="row rv"><h4><span class="smi"><svg viewBox="0 0 60 30"><path d="M6 8 Q30 34 54 8"/></svg></span>Au délice parfumé</h4><p>Bougies et senteurs pour la maison</p></div>
+      <div class="row rv"><h4><span class="smi"><svg viewBox="0 0 60 30"><path d="M6 8 Q30 34 54 8"/></svg></span>Les gourmandises d’Erme</h4><p>Biscuits et pâtisseries</p></div>
+      <div class="row rv"><h4><span class="smi"><svg viewBox="0 0 60 30"><path d="M6 8 Q30 34 54 8"/></svg></span>Bobun</h4><p>Traiteur asiatique, street food et cuisine fusion</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lieu" id="lieu">
+  <div class="w">
+    <div class="rv">
+      <h2 class="big">Un lieu vivant, pensé pour revenir.</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg><div><b>Plusieurs boutiques sous un même toit</b><span>Un espace commercial collaboratif, ouvert avec la Ville de Caudry pour faire vivre le centre-ville.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 20V7"/><path d="M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg><div><b>Des idées cadeaux à tous les prix</b><span>Fait main, déco, lecture, gourmandises : de quoi gâter tout le monde, sans courir la ville.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><div><b>Des animations toute l’année</b><span>Journées spéciales, offres de saison, rencontres avec les créateurs : suivez le programme ici.</span></div></li>
+      </ul>
+    </div>
+    <div class="creat rv">
+      <h3 class="big">Créateur, artisan, commerçant ?</h3>
+      <p>La Galerie permet de tester son activité en centre-ville, dans un espace aménagé, sans les contraintes d’une boutique classique. Parlons de votre projet.</p>
+      <a class="btn btn-o" href="mailto:contact@incroyable-territoire.com?subject=La%20Galerie%20Caudr%C3%A9sienne">Nous écrire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <svg class="bgs" viewBox="0 0 220 60" aria-hidden="true"><path d="M8 26 L34 17"/><path d="M40 33 Q105 78 172 28"/><path d="M172 10 L200 19"/></svg>
+    </div>
+  </div>
+  <div class="strip rv" aria-label="Photos de la boutique">
+    <figure><img src="photos/livres.jpg" alt="Le coin ABCD Livres" loading="lazy" width="330" height="440"></figure>
+    <figure><img src="photos/lampe.jpg" alt="Lampe en céramique de Maison L dans la boutique" loading="lazy" width="750" height="440"></figure>
+    <figure><img src="photos/licences.jpg" alt="Étagère du p’tit stand de Marie" loading="lazy" width="330" height="440"></figure>
+    <figure><img src="photos/tapis.jpg" alt="Détail des tapis en laine" loading="lazy" width="450" height="440"></figure>
+    <figure><img src="photos/table.jpg" alt="Art de la table chez Maison L" loading="lazy" width="587" height="440"></figure>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w">
+    <div class="card2 rv">
+      <div>
+        <h2>Passez nous<br><span class="or">dire bonjour.</span></h2>
+        <p class="addr">17 rue Roger Salengro, 59540 Caudry<br><span>Face à la basilique, en plein centre-ville.</span></p>
+        <div class="cta">
+          <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=17+rue+Roger+Salengro+59540+Caudry" target="_blank" rel="noopener">Itinéraire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-l" href="https://www.facebook.com/lagaleriecaudresienne/" target="_blank" rel="noopener">Suivre sur Facebook</a>
+        </div>
+      </div>
+      <div class="hours">
+        <h3 id="st">Horaires</h3>
+        <table id="hrs">
+          <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>10 h – 19 h</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>10 h – 19 h</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>10 h – 19 h</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>10 h – 19 h</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>10 h – 19 h</td></tr>
+          <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+        </table>
+      </div>
+      <svg class="deco" viewBox="0 0 220 60" aria-hidden="true"><path d="M40 33 Q105 78 172 28"/></svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <a class="logo" href="#" aria-label="La Galerie Caudrésienne"><svg viewBox="0 0 300 120"><use href="#logo"/></svg></a>
+    <span>Une boutique partagée au cœur de Caudry · 17 rue Roger Salengro</span>
+    <nav><a class="l" href="https://www.facebook.com/lagaleriecaudresienne/" target="_blank" rel="noopener">Facebook</a><a class="l" href="#venir">Horaires</a><span>Site imaginé par JoDev Digital</span></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  // smile stroke lengths
+  document.querySelectorAll('.smile path').forEach(function(p){p.style.setProperty('--len',Math.ceil(p.getTotalLength()+2))});
+  // marquee
+  var t='<span>Un commerce partagé au cœur de Caudry <svg viewBox="0 0 34 18"><path d="M4 5 Q17 20 30 5"/></svg> Commerçants, artisans et créateurs <svg viewBox="0 0 34 18"><path d="M4 5 Q17 20 30 5"/></svg> 17 rue Roger Salengro <svg viewBox="0 0 34 18"><path d="M4 5 Q17 20 30 5"/></svg></span>';
+  document.getElementById('mq').innerHTML=t+t+t+t;
+  // live opening status (Tue-Sat 10-19, Europe/Paris)
+  try{
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+    var d=now.getDay(),m=now.getHours()*60+now.getMinutes(),open=d>=2&&d<=6&&m>=600&&m<1140;
+    var live=document.getElementById('live'),txt;
+    if(open){txt='Ouvert maintenant · jusqu’à 19 h'}
+    else{
+      var nd=d,days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+      if(d>=2&&d<=6&&m<600){txt='Fermé · ouvre aujourd’hui à 10 h'}
+      else{nd=(d+1)%7;while(nd<2||nd>6)nd=(nd+1)%7;txt='Fermé · ouvre '+(nd===(d+1)%7?'demain':days[nd])+' à 10 h';}
+      live.classList.add('off');
+    }
+    live.querySelector('span').textContent=txt;
+    var row=document.querySelector('#hrs tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+    document.querySelectorAll('#hrs tr').forEach(function(r){if(r.lastElementChild.textContent==='Fermé')r.classList.add('cl')});
+    document.getElementById('st').textContent=open?'Ouvert en ce moment':'Horaires';
+  }catch(e){}
+  // header + reveal
+  var hd=document.getElementById('hd');
+  addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){io.observe(el)});
+  var go=function(){requestAnimationFrame(function(){root.classList.add('ready')})};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);setTimeout(go,1200);
+})();
+</script>
+</body>
+</html>
