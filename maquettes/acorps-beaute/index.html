@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A'Corps Beauté · Institut de beauté à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#14110d;--nuit2:#1d1914;--lin:#f2ece3;--lin2:#e6dccd;--taupe:#b8987c;--taupe-d:#8a6f5c;--sauge:#a3ad95;--encre:#241f19;--gris:#6e645a;
+--serif:'Bodoni Moda',Georgia,serif;--script:'Parisienne',cursive;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--nuit);color:var(--lin);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .9s ease,color .9s ease}
+body.clair{background:var(--lin);color:var(--encre)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--taupe);color:var(--nuit)}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:300;opacity:.08;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+
+.pre{position:fixed;inset:0;z-index:400;background:var(--nuit);display:flex;flex-direction:column;justify-content:space-between;padding:5vw}
+.pre .mot{font-family:var(--serif);font-size:clamp(54px,11vw,170px);line-height:1.05;overflow:hidden;display:flex;align-items:baseline;gap:.15em}
+.pre .mot span{display:inline-block;transform:translateY(110%)}
+.pre .mot i{font-family:var(--script);font-style:normal;color:var(--taupe);font-size:.75em}
+.pre .bas{display:flex;justify-content:space-between;align-items:end;font-size:13px;letter-spacing:.06em;color:rgba(242,236,227,.5)}
+.pre .cpt{font-family:var(--serif);font-size:clamp(60px,9vw,140px);line-height:.8;color:var(--lin)}
+.pre .trait{position:absolute;left:5vw;right:5vw;top:50%;height:1px;background:rgba(242,236,227,.12)}
+.pre .trait i{display:block;height:100%;width:0;background:var(--taupe)}
+
+.cur{position:fixed;left:0;top:0;z-index:350;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--lin);mix-blend-mode:difference;transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1)}
+.cur.grand{width:96px;height:96px;margin:-48px 0 0 -48px;mix-blend-mode:normal;background:var(--taupe);display:grid;place-items:center}
+.cur span{font-size:12px;letter-spacing:.08em;color:var(--nuit);opacity:0;transition:opacity .3s}
+.cur.grand span{opacity:1}
+@media (hover:none){.cur{display:none}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;mix-blend-mode:difference;color:#fff}
+.logo{display:flex;align-items:baseline;gap:6px;line-height:1}
+.logo b{font-family:var(--serif);font-weight:400;font-size:23px}
+.logo i{font-family:var(--script);font-style:normal;font-size:27px}
+.links{display:flex;gap:36px;font-size:14px;letter-spacing:.04em}
+.links a{position:relative;overflow:hidden;display:inline-block;height:1.5em}
+.links a span{display:block;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.links a span:last-child{position:absolute;top:100%}
+.links a:hover span{transform:translateY(-100%)}
+.resa{position:fixed;right:4vw;bottom:4vw;z-index:190;width:118px;height:118px;border-radius:50%;background:var(--taupe);color:var(--nuit);display:grid;place-items:center;font-size:13px;letter-spacing:.04em;text-align:center;line-height:1.3;transform:scale(0);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.resa svg{position:absolute;inset:0;animation:tourne 18s linear infinite}
+.resa text{font-size:9.6px;letter-spacing:2.6px;fill:var(--nuit);text-transform:uppercase}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+.hero{position:relative;height:100vh;overflow:hidden}
+.hero .fen{position:absolute;left:50%;top:50%;width:30vw;height:62vh;transform:translate(-50%,-50%);overflow:hidden;border-radius:999px 999px 0 0}
+.hero .fen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.25)}
+.geant{position:absolute;left:0;right:0;bottom:3vh;display:flex;justify-content:space-between;align-items:flex-end;padding:0 3vw;pointer-events:none;z-index:3}
+.geant .g{font-family:var(--serif);font-size:19vw;line-height:.82;letter-spacing:-.045em;overflow:hidden;padding-bottom:.04em}
+.geant .g span{display:inline-block;transform:translateY(105%)}
+.geant .sc{position:absolute;right:8vw;bottom:12vw;font-family:var(--script);font-size:9vw;color:var(--taupe);transform:rotate(-6deg);opacity:0}
+.hero .haut{position:absolute;top:110px;left:4vw;right:4vw;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;color:rgba(242,236,227,.6);z-index:3}
+.hero .haut span{opacity:0}
+.hero .phrase{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:4;pointer-events:none;padding:0 6vw}
+.hero .phrase h1{opacity:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:.98;letter-spacing:-.02em}
+.hero .phrase h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero .phrase h1 .l>span{display:inline-block;transform:translateY(115%)}
+.hero .phrase h1 em{font-family:var(--script);font-style:normal;color:var(--taupe);font-size:1.08em;letter-spacing:0}
+.hero .phrase p{max-width:520px;margin-top:30px;color:rgba(242,236,227,.88);opacity:0;transform:translateY(20px)}
+.hero .phrase .cta{margin-top:34px;display:flex;gap:14px;opacity:0;pointer-events:auto}
+.defile{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;font-size:12px;letter-spacing:.1em;color:rgba(242,236,227,.55);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0}
+.defile i{width:1px;height:46px;background:linear-gradient(var(--taupe),transparent);animation:goutte 2s infinite}
+@keyframes goutte{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border-radius:999px;background:var(--taupe);color:var(--nuit);font-weight:500;font-size:14px;letter-spacing:.04em;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--lin);border-radius:inherit;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before{transform:none}
+.btn.ghost{background:transparent;color:var(--lin);border:1px solid rgba(242,236,227,.4)}
+.btn.ghost:hover{color:var(--nuit)}
+
+.manif{position:relative;min-height:125vh;padding:22vh 6vw 16vh}
+.manif .sur{font-size:13px;letter-spacing:.08em;color:var(--taupe-d);margin-bottom:5vh;display:flex;gap:14px;align-items:center}
+.manif .sur::before{content:"";width:40px;height:1px;background:currentColor}
+.manif .txt{position:relative;z-index:2;font-family:var(--serif);font-size:clamp(34px,5vw,84px);line-height:1.08;letter-spacing:-.02em;max-width:1250px}
+.manif .txt .w{display:inline-block;opacity:.12}
+.manif .txt .sc{font-family:var(--script);color:var(--taupe-d);letter-spacing:0;font-size:1.1em}
+.flot{position:absolute;border-radius:12px;overflow:hidden;z-index:1}
+.flot img{width:100%;height:100%;object-fit:cover}
+.f1{width:15vw;aspect-ratio:3/4;right:6vw;top:10vh}
+.f2{width:11vw;aspect-ratio:1;left:46vw;bottom:8vh}
+.f3{width:13vw;aspect-ratio:4/5;right:18vw;bottom:2vh}
+.manif .sign{position:relative;z-index:2;margin-top:8vh;display:flex;align-items:center;gap:22px;color:var(--gris)}
+.manif .sign b{font-family:var(--script);font-weight:400;font-size:52px;color:var(--encre)}
+
+.soins{padding:16vh 4vw 18vh;position:relative}
+.soins .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:8vh;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,120px);line-height:.95;letter-spacing:-.03em}
+h2 em{font-family:var(--script);font-style:normal;color:var(--taupe);letter-spacing:0;font-size:1.05em}
+.clair h2 em{color:var(--taupe-d)}
+.soins .tete p{max-width:360px;color:var(--gris)}
+.rang{border-top:1px solid rgba(36,31,25,.18);cursor:pointer}
+.rang:last-child{border-bottom:1px solid rgba(36,31,25,.18)}
+.rang .ligne{display:grid;grid-template-columns:90px 1fr auto 60px;align-items:center;gap:20px;padding:3.2vh 0;position:relative}
+.rang .n{font-family:var(--serif);font-style:italic;color:var(--taupe-d);font-size:18px}
+.rang h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,74px);line-height:1;letter-spacing:-.02em;transition:transform .8s cubic-bezier(.2,.8,.2,1),color .5s}
+.rang .des{font-size:14px;color:var(--gris);text-align:right;white-space:nowrap}
+.rang .des b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--encre)}
+.rang .plus{width:46px;height:46px;border-radius:50%;border:1px solid rgba(36,31,25,.25);position:relative;justify-self:end;transition:background .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rang .plus::before,.rang .plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;background:var(--encre);transform:translate(-50%,-50%)}
+.rang .plus::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s}
+.rang.ouvert .plus{background:var(--encre);transform:rotate(180deg)}
+.rang.ouvert .plus::before,.rang.ouvert .plus::after{background:var(--lin)}
+.rang.ouvert .plus::after{transform:translate(-50%,-50%) rotate(0)}
+@media (hover:hover){.rangs:hover .rang:not(:hover) h3{color:rgba(36,31,25,.25)}.rang:hover h3{transform:translateX(22px)}}
+.rang .corps{height:0;overflow:hidden}
+.rang .in{display:grid;grid-template-columns:90px 1fr 1.1fr;gap:20px;padding:0 0 5vh}
+.rang .in p{color:var(--gris);max-width:440px}
+.rang .tech{display:block;font-size:13px;letter-spacing:.06em;color:var(--taupe-d);margin-bottom:12px}
+.tarif div{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid rgba(36,31,25,.1)}
+.tarif div i{flex:1;border-bottom:1px dotted rgba(36,31,25,.3);transform:translateY(-4px)}
+.tarif div b{font-family:var(--serif);font-weight:400;font-size:22px;white-space:nowrap}
+.rang .mini{display:none}
+.suivi{position:fixed;left:0;top:0;width:22vw;aspect-ratio:3/4;pointer-events:none;z-index:150;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.6)}
+.suivi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.suivi img.on{opacity:1}
+.zen{margin-top:7vh;display:flex;gap:40px;flex-wrap:wrap;align-items:baseline;color:var(--gris);font-size:15px}
+.zen b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--encre)}
+.zen strong{font-family:var(--script);font-weight:400;font-size:34px;color:var(--taupe-d)}
+
+.alex{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.alex .gauche{position:relative;height:100vh;overflow:hidden}
+.alex .gauche img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;object-position:50% 20%}
+.alex .gauche .rideau{position:absolute;inset:0;background:var(--lin);transform-origin:top}
+.alex .droite{padding:18vh 6vw;display:flex;flex-direction:column;justify-content:center}
+.vingt{font-family:var(--serif);font-size:clamp(150px,20vw,330px);line-height:.75;letter-spacing:-.05em;color:var(--taupe-d);display:flex;align-items:flex-start}
+.vingt small{font-family:var(--script);font-size:.2em;letter-spacing:0;color:var(--encre);margin:.5em 0 0 .25em}
+.alex h2{margin:4vh 0 3vh}
+.alex p{color:var(--gris);max-width:480px}
+.atouts{margin-top:6vh;display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;max-width:540px}
+.atouts div{border-top:1px solid rgba(36,31,25,.18);padding-top:14px;font-size:15px;color:var(--gris)}
+.atouts b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--encre)}
+
+.gal{position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.gal .tete{position:absolute;top:13vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:end}
+.gal .tete p{max-width:320px;color:rgba(242,236,227,.55);font-size:15px}
+.rail{display:flex;gap:3vw;padding:0 4vw;margin-top:12vh;width:max-content}
+.rail figure{position:relative;height:56vh;flex:0 0 auto}
+.rail figure:nth-child(even){height:44vh;align-self:flex-end}
+.rail .cad{height:100%;overflow:hidden;border-radius:10px}
+.rail figure img{height:100%;width:auto;aspect-ratio:var(--r,1);object-fit:cover;transform:scale(1.2)}
+.rail figcaption{position:absolute;left:0;bottom:-30px;font-size:13px;color:rgba(242,236,227,.55)}
+.prog{position:absolute;left:4vw;right:4vw;bottom:8vh;height:1px;background:rgba(242,236,227,.12)}
+.prog i{position:absolute;inset:0;background:var(--taupe);transform-origin:left;transform:scaleX(0)}
+
+.avis{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14vh 6vw;position:relative;overflow:hidden}
+.avis .chiffre{position:relative;font-family:var(--serif);font-size:clamp(170px,30vw,480px);line-height:.8;letter-spacing:-.06em;display:flex;align-items:flex-start}
+.avis .chiffre sup{font-size:.18em;color:var(--taupe);margin-top:.4em;letter-spacing:0}
+.avis .et{display:flex;gap:10px;color:var(--taupe);margin:5vh 0 3vh}
+.avis .et svg{width:26px;height:26px;transform:scale(0)}
+.avis p{color:rgba(242,236,227,.6);max-width:480px}
+.avis .duo{display:flex;gap:80px;margin-top:6vh;flex-wrap:wrap;justify-content:center;font-size:14px;color:rgba(242,236,227,.5)}
+.avis .duo b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;color:var(--lin)}
+.avis .halo{position:absolute;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(184,152,124,.18),transparent 65%);pointer-events:none}
+
+.cadeau{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center}
+.cadeau .bg{position:absolute;inset:0;overflow:hidden;clip-path:inset(12% 14% round 20px)}
+.cadeau .bg img{width:100%;height:120%;object-fit:cover;object-position:50% 30%}
+.cadeau .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,13,.88),rgba(20,17,13,.35) 60%,rgba(20,17,13,.1))}
+.cadeau .in{position:relative;z-index:2;padding:0 8vw;max-width:780px}
+.cadeau .k{font-size:13px;letter-spacing:.08em;color:var(--taupe);margin-bottom:3vh}
+.cadeau p{color:rgba(242,236,227,.8);margin:3vh 0 5vh;max-width:460px}
+
+.infos{padding:16vh 4vw 10vh;display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+.etat{display:inline-flex;align-items:center;gap:10px;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid rgba(242,236,227,.2);margin:4vh 0 4vh}
+.etat i{width:8px;height:8px;border-radius:50%;background:#94b48d;box-shadow:0 0 0 0 rgba(148,180,141,.6);animation:pulse 2s infinite}
+.etat.ferme i{background:#c27a5c;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(148,180,141,0)}100%{box-shadow:0 0 0 0 rgba(148,180,141,0)}}
+.hor div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(242,236,227,.1);color:rgba(242,236,227,.55)}
+.hor div.auj{color:var(--lin)}
+.hor div.auj span:first-child::after{content:"  aujourd'hui";color:var(--taupe);font-size:13px}
+.coord{display:grid;gap:4.5vh;align-content:start;padding-top:1vh}
+.coord small{display:block;font-size:13px;letter-spacing:.06em;color:var(--taupe);margin-bottom:8px}
+.coord .v{font-family:var(--serif);font-size:clamp(22px,2.3vw,34px);line-height:1.2;overflow-wrap:anywhere}
+.coord .v a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .6s}
+.coord .v a:hover{background-size:100% 1px}
+.pied{padding:0 3vw 3vw;overflow:hidden}
+.pied .mark{font-family:var(--serif);font-size:16.2vw;line-height:.9;letter-spacing:-.05em;white-space:nowrap;display:flex;align-items:baseline;gap:.1em}
+.pied .mark i{font-family:var(--script);font-style:normal;color:var(--taupe);font-size:.6em;letter-spacing:0}
+.pied .bas{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:3vh;padding-top:3vh;border-top:1px solid rgba(242,236,227,.1);font-size:13px;color:rgba(242,236,227,.42)}
+
+.rv{opacity:0;transform:translateY(50px)}
+
+@media (max-width:900px){
+ body{font-size:16px}
+ nav{padding:20px}
+ .links a:not(.toujours){display:none}
+ .resa{width:92px;height:92px;right:16px;bottom:16px;font-size:11px}
+ .resa text{font-size:8px;letter-spacing:2px}
+ .hero .fen{width:64vw;height:50vh;top:46%}
+ .geant{bottom:9vh}
+ .geant .g{font-size:21vw}
+ .geant .sc{font-size:15vw;right:6vw;bottom:22vw}
+ .hero .haut{top:84px;left:20px;right:20px;font-size:12px}
+ .hero .haut span:last-child{display:none}
+ .hero .phrase .cta{flex-direction:column;align-items:center}
+ .hero .phrase h1{font-size:50px}
+ .manif{min-height:auto;padding:14vh 20px 14vh}
+ .f1{width:34vw;right:20px;top:4vh}.f2,.f3{display:none}
+ .manif .txt{margin-top:20vh}
+ .soins{padding:14vh 20px}
+ .rang .ligne{grid-template-columns:1fr 46px;gap:8px 16px;padding:24px 0}
+ .rang .n{grid-column:1/-1}
+ .rang .des{display:none}
+ .rang .in{grid-template-columns:1fr;padding-bottom:30px}
+ .rang .in>span{display:none}
+ .rang .mini{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:18px}
+ .suivi{display:none}
+ .zen{gap:14px;flex-direction:column}
+ .alex{grid-template-columns:1fr}
+ .alex .gauche{height:70vh}
+ .alex .droite{padding:10vh 20px}
+ .gal .tete{top:11vh;left:20px;right:20px;flex-direction:column;align-items:start;gap:12px}
+ .rail{padding:0 20px;gap:5vw;margin-top:18vh}
+ .rail figure{height:44vh}.rail figure:nth-child(even){height:34vh}
+ .avis .duo{gap:40px}
+ .cadeau .bg{clip-path:inset(6% 4% round 16px)}
+ .cadeau{align-items:flex-end;padding-bottom:14vh}
+ .cadeau .bg::after{background:linear-gradient(0deg,rgba(20,17,13,.92) 30%,rgba(20,17,13,.2) 80%)}
+ .cadeau .in{padding:0 36px}
+ .infos{grid-template-columns:1fr;padding:12vh 20px 8vh;gap:8vh}
+ .pied{padding:0 16px 24px}
+ .pied .mark{font-size:17vw}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cur"><span>Voir</span></div>
+
+<div class="pre" id="pre">
+  <div class="bas"><span>Institut de beauté · Caudry</span><span>Depuis 20 ans</span></div>
+  <div class="trait"><i id="preTrait"></i></div>
+  <div>
+    <div class="mot"><span>A'Corps</span><span><i>Beauté</i></span></div>
+    <div class="bas" style="margin-top:3vh"><span>Soins visage · Massages facialistes · Rituels botaniques</span><span class="cpt" id="cpt">0</span></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="logo"><b>A'Corps</b><i>Beauté</i></a>
+  <div class="links">
+    <a href="#soins"><span>Les soins</span><span>Les soins</span></a>
+    <a href="#alexandra"><span>Alexandra</span><span>Alexandra</span></a>
+    <a href="#infos"><span>Venir</span><span>Venir</span></a>
+    <a class="toujours" href="https://acorpsbeaute59.kalendes.com/" target="_blank" rel="noopener"><span>Réserver</span><span>Réserver</span></a>
+  </div>
+</nav>
+
+<a class="resa" id="resa" href="https://acorpsbeaute59.kalendes.com/" target="_blank" rel="noopener">
+  <svg viewBox="0 0 118 118"><defs><path id="rc" d="M59,59 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#rc">Réserver en ligne · Réserver en ligne · </textPath></text></svg>
+  <span>Prendre<br>rendez-vous</span>
+</a>
+
+<header class="hero" id="hero">
+  <div class="haut"><span>Soins visage · Massages facialistes</span><span>15 rue du Maréchal Leclerc, Caudry</span></div>
+  <div class="fen" id="fen"><img src="photos/massage-visage.webp" alt="Alexandra pendant un massage du visage"></div>
+  <div class="geant"><div class="g" id="gA"><span>A'Corps</span></div><div class="sc" id="gB">Beauté</div></div>
+  <div class="phrase">
+    <h1><span class="l"><span>Prendre soin</span></span><span class="l"><span>de soi,</span></span><span class="l"><span><em>naturellement.</em></span></span></h1>
+    <p>Esthéticienne depuis 20 ans, Alexandra vous reçoit à Caudry pour des soins visage sur mesure, des massages facialistes et des rituels botaniques.</p>
+    <div class="cta"><a class="btn" href="https://acorpsbeaute59.kalendes.com/" target="_blank" rel="noopener">Réserver mon soin</a><a class="btn ghost" href="#soins">Découvrir les soins</a></div>
+  </div>
+</header>
+
+<section class="manif" id="manif" data-theme="clair">
+  <div class="flot f1" data-v="-0.25"><img src="photos/plantes.webp" alt="Plantes et hydrolat"></div>
+  <div class="flot f2" data-v="0.18"><img src="photos/infusion.webp" alt="Infusion de plantes"></div>
+  <div class="flot f3" data-v="-0.4"><img src="photos/consultation.webp" alt="Échange avant le soin"></div>
+  <div class="sur rv">L'approche A'Corps</div>
+  <p class="txt" id="txt">Prendre soin de sa peau, c'est aussi prendre soin de son équilibre intérieur. Ici, les plantes, le toucher et les gestes facialistes se rencontrent pour une beauté <span class="sc">naturelle, brute, vivante.</span></p>
+  <div class="sign rv"><b>Alexandra</b><span>fondatrice d'A'Corps Beauté</span></div>
+</section>
+
+<section class="soins" id="soins" data-theme="clair">
+  <div class="tete">
+    <h2 class="rv">Les <em>soins</em></h2>
+    <p class="rv">Quatre univers, une même attention. Ouvrez un soin pour voir ses durées et ses tarifs.</p>
+  </div>
+  <div class="rangs">
+    <div class="rang" data-img="0">
+      <div class="ligne"><span class="n">01</span><h3>Rituels botaniques</h3><span class="des">dès<b>84 €</b></span><span class="plus"></span></div>
+      <div class="corps"><div class="in"><span></span><div><img class="mini" src="photos/masque-fleurs.webp" alt=""><span class="tech">Plantes médicinales · techniques ancestrales · approche holistique</span><p>Des rituels complets et personnalisés pour harmoniser votre peau, vos émotions et votre mental.</p></div>
+        <div class="tarif"><div><span>Rituel de saison · 60 min</span><i></i><b>84 €</b></div><div><span>Rituel signature · 75 min</span><i></i><b>99 €</b></div><div><span>Rituel personnalisé · 90 min</span><i></i><b>116 €</b></div><div><span>Rituel personnalisé · 120 min</span><i></i><b>149 €</b></div></div></div></div>
+    </div>
+    <div class="rang" data-img="1">
+      <div class="ligne"><span class="n">02</span><h3>Massages facialistes</h3><span class="des">dès<b>69 €</b></span><span class="plus"></span></div>
+      <div class="corps"><div class="in"><span></span><div><img class="mini" src="photos/diapason.webp" alt=""><span class="tech">Kobido · Gua-sha · Kansa · Ventouses</span><p>Des techniques manuelles expertes, inspirées de rituels ancestraux, pour tonifier, lisser et illuminer la peau tout en relâchant les tensions du visage.</p></div>
+        <div class="tarif"><div><span>45 min</span><i></i><b>69 €</b></div><div><span>60 min</span><i></i><b>79 €</b></div><div><span>75 min</span><i></i><b>89 €</b></div></div></div></div>
+    </div>
+    <div class="rang" data-img="2">
+      <div class="ligne"><span class="n">03</span><h3>Soins visage Mansard</h3><span class="des">dès<b>60 €</b></span><span class="plus"></span></div>
+      <div class="corps"><div class="in"><span></span><div><img class="mini" src="photos/soin-miel.webp" alt=""><span class="tech">Avec ou sans technologie</span><p>Des soins d'exception pour répondre aux besoins précis de votre peau : formules naturelles ou technologies ciblées, pour une peau éclatante et équilibrée.</p></div>
+        <div class="tarif"><div><span>45 min</span><i></i><b>60 €</b></div><div><span>60 min</span><i></i><b>80 €</b></div><div><span>75 min</span><i></i><b>90 €</b></div></div></div></div>
+    </div>
+    <div class="rang" data-img="3">
+      <div class="ligne"><span class="n">04</span><h3>Massages du corps</h3><span class="des">dès<b>33 €</b></span><span class="plus"></span></div>
+      <div class="corps"><div class="in"><span></span><div><img class="mini" src="photos/bougie.webp" alt=""><span class="tech">Personnalisés · pierres chaudes · dos</span><p>Des massages adaptés à vos besoins du moment pour relâcher les tensions, améliorer la circulation et retrouver une profonde sensation de bien-être.</p></div>
+        <div class="tarif"><div><span>Personnalisé · 45 / 60 min</span><i></i><b>53 · 67 €</b></div><div><span>Personnalisé · 75 / 90 min</span><i></i><b>82 · 102 €</b></div><div><span>Pierres chaudes · 60 min</span><i></i><b>69 €</b></div><div><span>Dos pierres chaudes · 30 min</span><i></i><b>39 €</b></div><div><span>Massage dos · 20 min</span><i></i><b>33 €</b></div><div><span>Soin du dos · 45 min</span><i></i><b>53 €</b></div></div></div></div>
+    </div>
+  </div>
+  <div class="zen rv"><strong>Les instants zen</strong><span>Mains, pieds, crânien ou regard · 10 min <b>9,90 €</b></span><span>Dos ou masque visage · 15 min <b>14,90 €</b></span></div>
+</section>
+<div class="suivi" id="suivi"><img src="photos/masque-fleurs.webp" alt=""><img src="photos/diapason.webp" alt=""><img src="photos/soin-miel.webp" alt=""><img src="photos/bougie.webp" alt=""></div>
+
+<section class="alex" id="alexandra" data-theme="clair">
+  <div class="gauche"><img src="photos/alexandra.webp" alt="Alexandra, esthéticienne" id="alexImg"><div class="rideau" id="rideau"></div></div>
+  <div class="droite">
+    <div class="vingt rv"><span id="vingt">0</span><small>ans de métier</small></div>
+    <h2 class="rv">Alexandra, <em>en douceur</em></h2>
+    <p class="rv">Au cœur de Caudry, Alexandra a imaginé un lieu dédié à la beauté et au bien-être, dans un cadre serein et apaisant. Son approche : prendre soin de la peau, mais aussi des émotions et du mental.</p>
+    <div class="atouts rv">
+      <div><b>Sur mesure</b>Chaque soin est une création unique</div>
+      <div><b>Mansard</b>Soins et produits des Laboratoires Mansard</div>
+      <div><b>Kobido</b>Formée au massage japonais</div>
+      <div><b>Holistique</b>Diapasons, rebozo et plantes</div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="gal">
+  <div class="tete"><h2>Dans la <em>cabine</em></h2><p>Lumières douces, plantes et gestes lents : des instants pris sur le vif à l'institut.</p></div>
+  <div class="rail" id="rail">
+    <figure style="--r:1"><div class="cad"><img src="photos/cabine-bougie.webp" alt="La cabine à la bougie"></div><figcaption>La cabine</figcaption></figure>
+    <figure style="--r:.8"><div class="cad"><img src="photos/masque-argile.webp" alt="Masque à l'argile"></div><figcaption>Masque à l'argile</figcaption></figure>
+    <figure style="--r:1"><div class="cad"><img src="photos/rebozo-tissu.webp" alt="Soin au rebozo"></div><figcaption>Le rebozo</figcaption></figure>
+    <figure style="--r:.8"><div class="cad"><img src="photos/outils.webp" alt="Diapasons et pinceaux"></div><figcaption>Les outils</figcaption></figure>
+    <figure style="--r:1"><div class="cad"><img src="photos/masque-noir.webp" alt="Masque purifiant"></div><figcaption>Masque purifiant</figcaption></figure>
+    <figure style="--r:.8"><div class="cad"><img src="photos/rebozo.webp" alt="Alexandra pendant un soin"></div><figcaption>Le geste</figcaption></figure>
+    <figure style="--r:1"><div class="cad"><img src="photos/soin-huile.webp" alt="Soin aux huiles"></div><figcaption>Soin aux huiles</figcaption></figure>
+    <figure style="--r:.8"><div class="cad"><img src="photos/cabine-lumieres.webp" alt="L'institut"></div><figcaption>L'institut</figcaption></figure>
+    <figure style="--r:1"><div class="cad"><img src="photos/masque-rouleau.webp" alt="Rouleau de jade"></div><figcaption>Rouleau de jade</figcaption></figure>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="halo" id="halo"></div>
+  <div class="chiffre"><span id="note">0,0</span><sup>/5</sup></div>
+  <div class="et" id="et">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></svg>
+  </div>
+  <p class="rv">Toutes les clientes qui ont laissé un avis ont donné la note maximale.</p>
+  <div class="duo rv"><div><b>18</b>avis 5 étoiles en ligne</div><div><b>100 %</b>recommandent sur Facebook</div></div>
+</section>
+
+<section class="cadeau" id="cadeau">
+  <div class="bg" id="cadBg"><img src="photos/cabine-bougie.webp" alt="La cabine à la lueur d'une bougie" id="cadImg"></div>
+  <div class="in">
+    <div class="k rv">Carte cadeau</div>
+    <h2 class="rv">Offrir <em>un moment</em></h2>
+    <p class="rv">Un rituel, un massage ou un soin visage : offrez du temps pour soi à quelqu'un que vous aimez, avec une carte cadeau à commander en ligne.</p>
+    <a class="btn rv" href="https://acorpsbeaute59.kalendes.com/" target="_blank" rel="noopener">Offrir une carte cadeau</a>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div>
+    <h2 class="rv">Venir à <em>l'institut</em></h2>
+    <div class="etat rv" id="etat"><i></i><span>…</span></div>
+    <div class="hor rv" id="hor">
+      <div data-j="1"><span>Lundi</span><span>9h00 – 15h00</span></div>
+      <div data-j="2"><span>Mardi</span><span>9h00 – 18h00</span></div>
+      <div data-j="3"><span>Mercredi</span><span>Fermé</span></div>
+      <div data-j="4"><span>Jeudi</span><span>9h00 – 18h00</span></div>
+      <div data-j="5"><span>Vendredi</span><span>9h00 – 18h00</span></div>
+      <div data-j="6"><span>Samedi</span><span>9h00 – 15h00</span></div>
+      <div data-j="0"><span>Dimanche</span><span>Fermé</span></div>
+    </div>
+  </div>
+  <div class="coord">
+    <div class="rv"><small>Adresse</small><div class="v"><a href="https://www.google.com/maps/search/?api=1&query=15+rue+du+Mar%C3%A9chal+Leclerc+59540+Caudry" target="_blank" rel="noopener">15 rue du Maréchal Leclerc,<br>59540 Caudry</a></div></div>
+    <div class="rv"><small>Téléphone</small><div class="v"><a href="tel:+33327754138">03 27 75 41 38</a></div></div>
+    <div class="rv"><small>Email</small><div class="v"><a href="mailto:alexandra-flamant@hotmail.com">alexandra-flamant@hotmail.com</a></div></div>
+    <div class="rv"><small>Instagram</small><div class="v">@acorpsbeaute_alexandra</div></div>
+  </div>
+</section>
+<footer class="pied">
+  <div class="mark" id="mark"><span>A'Corps</span><i>Beauté</i></div>
+  <div class="bas"><span>Institut de beauté et bien-être · Caudry</span><span>Maquette réalisée par JoDev Digital</span></div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+history.scrollRestoration='manual';scrollTo(0,0);
+
+const lenis=new Lenis({duration:1.25,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+lenis.stop();
+
+(function(){const p=$('#txt'),out=[];p.childNodes.forEach(n=>{const sc=n.nodeType!==3;n.textContent.split(/(\s+)/).forEach(w=>out.push(w.trim()?`<span class="w${sc?' sc':''}">${w}</span>`:w))});p.innerHTML=out.join('')})();
+
+// préchargement puis intro
+const o={v:0};
+gsap.timeline()
+ .to('.pre .mot span',{y:0,duration:1.1,ease:'expo.out',stagger:.08})
+ .to(o,{v:100,duration:1.8,ease:'power2.inOut',onUpdate:()=>{$('#cpt').textContent=Math.round(o.v);$('#preTrait').style.width=o.v+'%'}},0)
+ .to('.pre .mot span',{y:'-110%',duration:.8,ease:'expo.in',stagger:.05},'+=.15')
+ .to('#pre',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},'-=.2')
+ .set('#pre',{display:'none'})
+ .from('#fen',{clipPath:'inset(100% 0 0 0)',duration:1.6,ease:'expo.out'},'-=.6')
+ .to('#fen img',{scale:1.08,duration:2.4,ease:'expo.out'},'<')
+ .to('#gA span',{y:0,duration:1.4,ease:'expo.out'},'<.15')
+ .to('#gB',{opacity:1,duration:1.4},'<.5')
+ .to('.hero .haut span',{opacity:1,duration:1,stagger:.1},'<')
+ .to('#resa',{scale:1,duration:1,ease:'back.out(1.6)'},'<.3')
+ .add(()=>{lenis.start();ScrollTrigger.refresh()});
+
+// héro : la fenêtre s'ouvre en plein écran
+gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=170%',scrub:1,pin:true}})
+  .to('#fen',{width:'100vw',height:'100vh',top:'50%',borderRadius:0,ease:'none'},0)
+  .to('#fen img',{scale:1,ease:'none'},0)
+  .to('#gA',{yPercent:60,opacity:0,ease:'none'},0)
+  .fromTo('#gB',{y:0,opacity:1},{y:-120,opacity:0,ease:'none',immediateRender:false},0)
+  .fromTo('.hero .haut',{opacity:1},{opacity:0,ease:'none',duration:.2,immediateRender:false},0)
+  .to('#fen',{filter:'brightness(.5)',ease:'none',duration:.5},.45)
+  .to('.hero .phrase h1',{opacity:1,duration:.15},.55)
+  .to('.hero .phrase h1 .l>span',{y:0,stagger:.08,duration:.35,ease:'power3.out'},.55)
+  .to('.hero .phrase p',{opacity:1,y:0,duration:.3},.75)
+  .to('.hero .phrase .cta',{opacity:1,duration:.3},.8);
+
+const clairs=$$('[data-theme="clair"]');
+function theme(){const m=innerHeight*.5;const on=clairs.some(s=>{const r=s.getBoundingClientRect();return r.top<m&&r.bottom>m});document.body.classList.toggle('clair',on)}
+lenis.on('scroll',theme);addEventListener('scroll',theme,{passive:true});
+
+gsap.to('#txt .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#txt',start:'top 80%',end:'bottom 45%',scrub:true}});
+$$('.flot').forEach(f=>gsap.fromTo(f,{y:()=>innerHeight*.3*(+f.dataset.v<0?1:-1)},{y:()=>innerHeight*+f.dataset.v,ease:'none',scrollTrigger:{trigger:'#manif',start:'top bottom',end:'bottom top',scrub:true}}));
+$$('.flot img').forEach(i=>gsap.from(i,{scale:1.4,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'bottom top',scrub:true}}));
+
+$$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+
+// soins : accordéon + image qui suit le curseur
+$$('.rang').forEach(r=>r.querySelector('.ligne').addEventListener('click',()=>{
+  const open=!r.classList.contains('ouvert');
+  $$('.rang.ouvert').forEach(x=>{x.classList.remove('ouvert');gsap.to(x.querySelector('.corps'),{height:0,duration:.8,ease:'expo.inOut'})});
+  if(open){r.classList.add('ouvert');gsap.to(r.querySelector('.corps'),{height:'auto',duration:1,ease:'expo.inOut',onComplete:()=>ScrollTrigger.refresh()})}else setTimeout(()=>ScrollTrigger.refresh(),850)}));
+const suivi=$('#suivi'),simgs=$$('#suivi img');
+const sx=gsap.quickTo(suivi,'x',{duration:.7,ease:'power3'}),sy=gsap.quickTo(suivi,'y',{duration:.7,ease:'power3'});
+let lastX=0;
+$('.rangs').addEventListener('mousemove',e=>{sx(e.clientX-suivi.offsetWidth/2);sy(e.clientY-suivi.offsetHeight/2);gsap.to(suivi,{rotate:gsap.utils.clamp(-12,12,(e.clientX-lastX)*.6),duration:.6});lastX=e.clientX});
+$$('.rang').forEach(r=>{const l=r.querySelector('.ligne');l.addEventListener('mouseenter',()=>{simgs.forEach((im,i)=>im.classList.toggle('on',i==r.dataset.img));gsap.to(suivi,{opacity:1,scale:1,duration:.6,ease:'expo.out'})});l.addEventListener('mouseleave',()=>gsap.to(suivi,{opacity:0,scale:.6,duration:.5}))});
+
+gsap.to('#rideau',{scaleY:0,ease:'expo.inOut',duration:1.2,scrollTrigger:{trigger:'#alexandra',start:'top 85%'}});
+gsap.fromTo('#alexImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#alexandra',start:'top bottom',end:'bottom top',scrub:true}});
+const c20={v:0};gsap.to(c20,{v:20,duration:2.2,ease:'power3.out',onUpdate:()=>$('#vingt').textContent=Math.round(c20.v),scrollTrigger:{trigger:'.vingt',start:'top 85%'}});
+
+// galerie horizontale épinglée
+const rail=$('#rail');const dist=()=>rail.scrollWidth-innerWidth;
+const gt=gsap.to(rail,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#gal',start:'top top',end:()=>'+='+dist()*1.1,scrub:1,pin:true,invalidateOnRefresh:true,
+  onUpdate:s=>{$('#prog').style.transform=`scaleX(${s.progress})`;gsap.to('#rail figure',{skewX:gsap.utils.clamp(-6,6,s.getVelocity()/-250),duration:.5,overwrite:true})}}});
+$$('#rail img').forEach(i=>gsap.fromTo(i,{xPercent:-8},{xPercent:8,ease:'none',scrollTrigger:{trigger:i.closest('figure'),containerAnimation:gt,start:'left right',end:'right left',scrub:true}}));
+
+const n={v:0};gsap.to(n,{v:5,duration:2,ease:'power3.out',onUpdate:()=>$('#note').textContent=n.v.toFixed(1).replace('.',','),scrollTrigger:{trigger:'#avis',start:'top 60%'}});
+gsap.to('#et svg',{scale:1,stagger:.12,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:'#avis',start:'top 50%'}});
+gsap.fromTo('#halo',{scale:.4},{scale:1.3,ease:'none',scrollTrigger:{trigger:'#avis',start:'top bottom',end:'bottom top',scrub:true}});
+
+gsap.to('#cadBg',{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'#cadeau',start:'top 85%',end:'top top',scrub:true}});
+gsap.fromTo('#cadImg',{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#cadeau',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('#mark',{yPercent:60,opacity:0,ease:'none',scrollTrigger:{trigger:'.pied',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+(function(){const H={1:[9,15],2:[9,18],3:null,4:[9,18],5:[9,18],6:[9,15],0:null};const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+ $$('#hor div').forEach(x=>x.classList.toggle('auj',+x.dataset.j===j));
+ const e=$('#etat'),t=H[j],ou=t&&h>=t[0]&&h<t[1];e.classList.toggle('ferme',!ou);let s;
+ if(ou)s=`Ouvert maintenant · jusqu'à ${t[1]}h`;else if(t&&h<t[0])s=`Fermé · ouvre aujourd'hui à ${t[0]}h`;else{const nm=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];let k=j;do{k=(k+1)%7}while(!H[k]);s=`Fermé · ouvre ${k===(j+1)%7?'demain':nm[k]} à ${H[k][0]}h`}
+ e.querySelector('span').textContent=s})();
+
+const cur=$('.cur'),cx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+addEventListener('mousemove',e=>{cx(e.clientX);cy(e.clientY)});
+$$('#rail figure,.flot').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('grand'));el.addEventListener('mouseleave',()=>cur.classList.remove('grand'))});
+$$('.btn,#resa').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.6,ease:'power3'})});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'}))});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();lenis.scrollTo(id,{duration:1.8})}}));
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
