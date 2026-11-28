@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dom'meca services · Mécanique automobile à Caudry</title>
+<meta name="description" content="Dom'meca services, l'atelier de mécanique automobile de Dominique au 71 rue Charles Gide à Caudry. Vidange, freinage, amortisseurs, crevaisons et réparations diverses, sur rendez-vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#05080f;--bg2:#0a1020;--bg3:#101a33;--line:rgba(140,170,255,.12);--line2:rgba(140,170,255,.22);
+  --ink:#eef3ff;--mute:#8e9bbb;--mute2:#5f6c8c;
+  --blue:#2f6bff;--blue2:#1c47c9;--cyan:#41d3f2;--navy:#16224d;
+  --grad:linear-gradient(100deg,#2f6bff 0%,#41d3f2 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+.x{font-stretch:125%;font-variation-settings:"wdth" 125;letter-spacing:-.02em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13.5px;letter-spacing:0}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* grille technique en fond */
+.blueprint{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:88px 88px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);opacity:.55}
+.glow{position:fixed;width:900px;height:900px;left:0;top:0;z-index:-1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,107,255,.20),rgba(65,211,242,.06) 40%,transparent 68%);transform:translate(-50%,-50%);transition:opacity .6s}
+
+/* boutons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16.5px;transition:transform .5s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
+.btn svg{width:18px;height:18px;transition:transform .45s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-p{background:var(--grad);color:#04122b;box-shadow:0 18px 40px -18px rgba(65,140,255,.9)}
+.btn-p:hover{box-shadow:0 22px 50px -16px rgba(65,180,255,1)}
+.btn-o{box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--ink)}
+.btn-o:hover{box-shadow:inset 0 0 0 1.5px var(--cyan);color:#fff}
+
+/* en-tête */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s,transform .5s var(--ease);border-bottom:1px solid transparent}
+header.sc{background:rgba(5,8,15,.78);backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:46px;width:auto}
+.brand .t{line-height:1}
+.brand .t b{display:block;font-weight:800;font-size:21px;font-stretch:118%;font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.brand .t b i{font-style:normal;color:#7fa2ff}
+.brand .t span{display:block;font-weight:500;font-size:11.5px;letter-spacing:.42em;color:var(--mute);margin-top:4px;font-stretch:125%;font-variation-settings:"wdth" 125}
+nav{display:flex;align-items:center;gap:32px;font-size:15.5px;font-weight:500}
+nav a.l{color:var(--mute);transition:color .25s}nav a.l:hover{color:var(--ink)}
+nav .btn{height:46px;padding:0 22px;font-size:15px}
+.burger{display:none}
+
+/* héros */
+.hero{position:relative;min-height:100vh;padding:150px 0 90px;display:flex;align-items:center}
+.hero .w{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--mute)}
+.status i{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 0 4px rgba(255,107,107,.15)}
+.status.on i{background:#3ee08f;box-shadow:0 0 0 4px rgba(62,224,143,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(62,224,143,0)}}
+.status b{color:var(--ink);font-weight:600}
+h1{font-weight:800;font-size:clamp(46px,5.1vw,82px);line-height:.98;margin:28px 0 30px;font-stretch:112%!important;font-variation-settings:"wdth" 112!important}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+h1 .ln:nth-child(2)>span{transition-delay:.1s}
+.ready h1 .ln>span{transform:none}
+.lead{font-size:19.5px;color:var(--mute);max-width:33em}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.proof{display:flex;gap:40px;margin-top:54px;padding-top:28px;border-top:1px solid var(--line)}
+.proof div{font-size:14.5px;color:var(--mute);line-height:1.4}
+.proof b{display:block;font-weight:800;font-size:34px;line-height:1;color:var(--ink);margin-bottom:6px;font-stretch:115%;font-variation-settings:"wdth" 115}
+.fade{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.ready .fade{opacity:1;transform:none}
+.d1{transition-delay:.35s!important}.d2{transition-delay:.5s!important}.d3{transition-delay:.65s!important}
+
+.portrait{position:relative;aspect-ratio:4/4.6;justify-self:end;width:100%;max-width:500px}
+.portrait .emb{position:absolute;width:118%;left:-30%;top:-14%;opacity:.13;filter:blur(.5px);pointer-events:none;transform:rotate(var(--r,0deg));transition:transform .2s linear}
+.portrait .frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.5s .2s cubic-bezier(.77,0,.18,1);box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px var(--line2)}
+.ready .portrait .frame{clip-path:inset(0 0 0 0 round 28px)}
+.portrait .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.15);transition:transform 2.6s .2s var(--ease)}
+.ready .portrait .frame img{transform:scale(1)}
+.portrait .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,8,15,.75))}
+.portrait .who{position:absolute;left:26px;bottom:22px;z-index:2}
+.portrait .who b{display:block;font-size:22px;font-weight:700}
+.portrait .who span{color:var(--mute);font-size:14.5px}
+.card-g{position:absolute;z-index:3;right:-34px;top:46px;padding:18px 20px;border-radius:18px;background:rgba(14,22,44,.72);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line2),0 24px 50px -24px rgba(0,0,0,.8);width:238px}
+.card-g .st{color:#7fb0ff;letter-spacing:2px;font-size:15px}
+.card-g p{font-size:14.5px;line-height:1.45;margin-top:6px;color:#cfd8f2}
+.card-g small{display:block;margin-top:8px;color:var(--mute2);font-size:12.5px}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line2)}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:9px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* carnet d'atelier */
+.ticker{border-block:1px solid var(--line);background:rgba(10,16,32,.6);overflow:hidden;white-space:nowrap}
+.ticker .tr{display:inline-flex;gap:0;animation:tick 60s linear infinite;padding:20px 0}
+.ticker:hover .tr{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:14px;padding:0 30px;color:var(--mute);font-size:15.5px}
+.ticker span b{color:var(--ink);font-weight:600}
+.ticker span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.pad{padding:140px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:15px;font-weight:600;margin-bottom:22px}
+.kick::before{content:"";width:28px;height:1.5px;background:var(--grad)}
+h2{font-weight:800;font-size:clamp(38px,4.6vw,70px);line-height:1;max-width:15em}
+.sub{color:var(--mute);font-size:18.5px;max-width:36em;margin-top:22px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* prestations */
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
+.svc{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:90px 1fr 1.1fr 60px;align-items:center;gap:30px;padding:38px 0;border-bottom:1px solid var(--line);cursor:default}
+.row .n{color:var(--mute2)}
+.row h3{font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1;transition:transform .6s var(--ease),color .4s}
+.row p{color:var(--mute);font-size:16.5px}
+.row .ar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line2);transition:background .4s,transform .6s var(--ease)}
+.row .ar svg{width:18px;height:18px}
+.row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,107,255,.08),transparent 70%);opacity:0;transition:opacity .5s}
+.row:hover::before{opacity:1}
+.row:hover h3{transform:translateX(14px)}
+.row:hover .ar{background:var(--grad);color:#04122b;transform:rotate(-45deg)}
+.peek{position:fixed;z-index:30;left:0;top:0;width:300px;height:360px;border-radius:20px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 0 1px var(--line2)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.peek img.on{opacity:1}
+
+/* méthode */
+.method{background:linear-gradient(180deg,transparent,rgba(16,26,51,.55) 30%,rgba(16,26,51,.55) 70%,transparent)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.m{position:relative;padding:40px 34px 36px;border-radius:26px;background:rgba(10,16,32,.7);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:transform .6s var(--ease),box-shadow .4s}
+.m:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line2)}
+.m::after{content:"";position:absolute;left:var(--mx,50%);top:var(--my,0);width:420px;height:420px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(65,170,255,.16),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.m:hover::after{opacity:1}
+.m .num{font-weight:800;font-size:68px;line-height:1;font-stretch:125%;font-variation-settings:"wdth" 125;opacity:.9}
+.m h3{font-size:24px;font-weight:700;margin:26px 0 12px;line-height:1.2}
+.m p{color:var(--mute);font-size:16px}
+.m blockquote{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:15.5px;color:#c9d3ee;line-height:1.55}
+.m cite{display:block;margin-top:10px;font-style:normal;color:var(--mute2);font-size:13.5px}
+
+/* rendez-vous */
+.rdv .w{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.steps{margin-top:40px}
+.q{margin-bottom:30px}
+.q label,.q .lb{display:block;font-weight:600;font-size:16px;margin-bottom:14px}
+.q .lb span{color:var(--mute2);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:12px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line2);color:#c9d3ee;font-size:15.5px;transition:background .3s,color .3s,box-shadow .3s,transform .3s var(--ease)}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--cyan);color:#fff}
+.chip[aria-pressed=true]{background:var(--grad);color:#04122b;box-shadow:none;font-weight:600}
+.field{width:100%;height:58px;padding:0 20px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line2);font-size:16.5px;outline:none;transition:border-color .3s,background .3s}
+.field:focus{border-color:var(--cyan);background:rgba(65,211,242,.05)}
+.field::placeholder{color:var(--mute2)}
+textarea.field{height:110px;padding:16px 20px;resize:vertical}
+.ticket{position:sticky;top:120px;border-radius:28px;background:linear-gradient(160deg,#111c3a,#0a1124 60%);box-shadow:inset 0 0 0 1px var(--line2),0 50px 100px -50px rgba(47,107,255,.6);padding:36px;overflow:hidden}
+.ticket::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;background:url(photos/embleme.png) center/contain no-repeat;opacity:.08;transform:rotate(14deg)}
+.ticket .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px dashed var(--line2)}
+.ticket .top b{font-size:20px;font-weight:700}
+.ticket .top .mono{color:var(--mute)}
+.ticket dl{display:grid;grid-template-columns:130px 1fr;gap:16px 18px;padding:26px 0;border-bottom:1px dashed var(--line2)}
+.ticket dt{color:var(--mute);font-size:15px}
+.ticket dd{font-weight:600;font-size:16px;min-height:1.4em;transition:color .3s}
+.ticket dd.empty{color:var(--mute2);font-weight:400}
+.ticket dd.flash{animation:flash .7s}
+@keyframes flash{0%{color:var(--cyan)}100%{}}
+.ticket .act{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.ticket .act .btn{justify-content:center;width:100%}
+.ticket .note{margin-top:18px;color:var(--mute2);font-size:13.5px;text-align:center}
+
+/* galerie */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.gal-ctrl{display:flex;gap:10px}
+.gal-ctrl button{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;transition:background .3s}
+.gal-ctrl button:hover{background:rgba(65,211,242,.12)}
+.gal-ctrl svg{width:20px;height:20px}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:60px max(40px,calc((100vw - 1200px)/2)) 20px;scroll-padding-inline:max(40px,calc((100vw - 1200px)/2));scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.shot{flex:0 0 auto;scroll-snap-align:start;width:min(420px,78vw)}
+.shot.wide{width:min(620px,86vw)}
+.shot .im{position:relative;height:460px;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shot .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);user-select:none;-webkit-user-drag:none}
+.shot:hover .im img{transform:scale(1.05)}
+.shot figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:15.5px}
+.shot figcaption b{font-weight:600}
+.shot figcaption span{color:var(--mute2)}
+
+/* atelier */
+.shop .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.mosaic div{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.mosaic div:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mosaic div:hover img{transform:scale(1.06)}
+.shop ul{list-style:none;margin-top:34px;display:grid;gap:14px}
+.shop li{display:flex;gap:14px;align-items:baseline;color:#c9d3ee}
+.shop li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--grad);transform:translateY(-2px)}
+
+/* avis */
+.big{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;padding:60px;border-radius:32px;background:linear-gradient(135deg,rgba(47,107,255,.16),rgba(65,211,242,.05) 60%,transparent);box-shadow:inset 0 0 0 1px var(--line2);margin-top:60px}
+.big .score{white-space:nowrap;font-weight:800;font-size:clamp(90px,11vw,170px);line-height:.85;font-stretch:125%;font-variation-settings:"wdth" 125}
+.big .score small{display:block;font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:16px;font-stretch:100%;font-variation-settings:"wdth" 100}
+.big blockquote{font-size:clamp(22px,2.2vw,30px);line-height:1.35;font-weight:500}
+.big cite{display:block;margin-top:20px;font-style:normal;color:var(--mute);font-size:15.5px}
+.agrid{columns:3;column-gap:22px;margin-top:22px}
+.av{break-inside:avoid;margin-bottom:22px;padding:28px;border-radius:22px;background:rgba(10,16,32,.7);box-shadow:inset 0 0 0 1px var(--line)}
+.av p{color:#d6def5;font-size:16px}
+.av footer{display:flex;align-items:center;gap:12px;margin-top:18px}
+.av .ini{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);font-weight:700;font-size:14px;color:#9fbaff}
+.av footer b{display:block;font-size:15px;font-weight:600}
+.av footer span{color:var(--mute2);font-size:13.5px}
+.src{margin-top:16px;color:var(--mute2);font-size:14px}
+
+/* infos */
+.info .w{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{border-radius:28px;background:rgba(10,16,32,.75);box-shadow:inset 0 0 0 1px var(--line);padding:44px}
+.hours{margin-top:28px}
+.hours div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.hours div span:last-child{color:var(--mute)}
+.hours div.today{color:#fff}
+.hours div.today span:first-child::after{content:"aujourd'hui";margin-left:10px;padding:3px 10px;border-radius:999px;background:rgba(65,211,242,.14);color:var(--cyan);font-size:12.5px;font-weight:600}
+.contact-list{display:grid;gap:22px;margin-top:30px}
+.contact-list a,.contact-list div{display:flex;gap:18px;align-items:center}
+.contact-list i{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(47,107,255,.12);color:#8fb2ff}
+.contact-list i svg{width:22px;height:22px}
+.contact-list small{display:block;color:var(--mute2);font-size:13.5px}
+.contact-list b{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.info .w>*{min-width:0}
+.contact-list span{min-width:0}
+.contact-list a:hover b{color:var(--cyan)}
+.map{grid-column:span 2;height:380px;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);position:relative;background:radial-gradient(circle at 50% 50%,rgba(47,107,255,.22),transparent 40%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/44px 44px,#0a1020}
+.map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-weight:600}
+.map .pin i{display:block;width:18px;height:18px;margin:0 auto 12px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 8px rgba(65,211,242,.15),0 0 0 18px rgba(65,211,242,.06)}
+.map iframe{position:relative;z-index:1}
+.map iframe{width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(185deg) saturate(.7) brightness(.95) contrast(.9)}
+
+/* final */
+.final{padding:150px 0 120px;text-align:center;overflow:hidden}
+.final h2{margin:0 auto;max-width:13em;font-size:clamp(44px,6vw,92px)}
+.final .cta{justify-content:center}
+.final .emb{width:140px;margin:0 auto 34px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer.site{border-top:1px solid var(--line);padding:34px 0;color:var(--mute2);font-size:14px}
+footer.site .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* barre mobile */
+.mbar{display:none}
+
+@media (max-width:1020px){
+  .hero .w,.rdv .w,.shop .w,.info .w{grid-template-columns:1fr}
+  .portrait{justify-self:start;max-width:520px}
+  .card-g{right:16px}
+  .mgrid{grid-template-columns:1fr}
+  .agrid{columns:2}
+  .map{grid-column:auto}
+  .ticket{position:relative;top:0}
+  .big{grid-template-columns:1fr;gap:26px;padding:40px}
+}
+@media (max-width:720px){
+  body{font-size:16.5px}
+  .w{padding:0 20px}
+  nav{display:none}
+  .burger{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2)}
+  .burger svg{width:20px;height:20px}
+  header .w{height:72px}
+  .brand img{height:40px}
+  .brand .t b{font-size:18px}
+  .brand .t span{font-size:10px;letter-spacing:.36em}
+  .hero{padding:110px 0 70px;min-height:auto}
+  .hero .w{gap:44px}
+  h1{font-size:clamp(44px,12.4vw,60px);margin:22px 0 22px}
+  .lead{font-size:17.5px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .proof{gap:22px;justify-content:space-between}
+  .proof b{font-size:24px;white-space:nowrap}
+  .proof div{font-size:13.5px}
+  .card-g{right:-6px;top:-26px;width:212px;padding:14px 16px}
+  .scroll-cue{display:none}
+  .pad{padding:96px 0}
+  .svc-head{flex-direction:column;align-items:start;margin-bottom:40px}
+  .row{grid-template-columns:44px 1fr;gap:6px 14px;padding:28px 0}
+  .row p{grid-column:2}
+  .row .ar{display:none}
+  .row h3{font-size:32px}
+  .peek{display:none}
+  .m{padding:32px 26px}
+  .ticket{padding:28px 22px}
+  .ticket dl{grid-template-columns:110px 1fr}
+  .track{padding:40px 20px 10px;scroll-padding-inline:20px}
+  .shot .im{height:380px}
+  .gal-ctrl{display:none}
+  .mosaic{grid-template-rows:200px 200px}
+  .agrid{columns:1}
+  .big{padding:30px 24px}
+  .panel{padding:30px 24px}
+  .map{height:300px}
+  .final{padding:100px 0 130px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px;padding:8px;border-radius:999px;background:rgba(10,16,32,.85);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px -10px rgba(0,0,0,.8);transform:translateY(140%);transition:transform .6s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15.5px}
+  .mbar a:first-child{box-shadow:inset 0 0 0 1px var(--line2)}
+  .mbar a:last-child{background:var(--grad);color:#04122b}
+  .mbar svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .ln>span,.fade,.rv{transform:none!important;opacity:1!important}
+  .portrait .frame{clip-path:none!important}
+}
+</style>
+</head>
+<body>
+<div class="blueprint"></div>
+<div class="glow" id="glow"></div>
+
+<header id="hd">
+  <div class="w">
+    <a href="#top" class="brand" aria-label="Dom'meca services, accueil">
+      <img src="photos/embleme.png" alt="">
+      <span class="t"><b>DOM<i>'</i>MECA</b><span>SERVICES</span></span>
+    </a>
+    <nav>
+      <a class="l" href="#prestations">Prestations</a>
+      <a class="l" href="#atelier">L'atelier</a>
+      <a class="l" href="#avis">Avis</a>
+      <a class="l" href="#infos">Horaires</a>
+      <a class="btn btn-p" href="#rdv">Prendre rendez-vous</a>
+    </nav>
+    <a class="burger" href="#rdv" aria-label="Prendre rendez-vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w">
+    <div>
+      <div class="status fade" id="status"><i></i><span>Atelier de mécanique · Caudry</span></div>
+      <h1 class="x"><span class="ln"><span>On cherche la vraie panne.</span></span><span class="ln"><span class="g">Pas la plus chère.</span></span></h1>
+      <p class="lead fade d1"><b>Dom'meca services, c'est l'atelier de Dominique, 71 rue Charles Gide à Caudry.</b> Vidange, freinage, amortisseurs, crevaisons et réparations diverses, toutes marques, sur rendez-vous du lundi au vendredi.</p>
+      <div class="cta fade d2">
+        <a class="btn btn-p magnet" href="#rdv">Décrire mon souci <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o magnet" href="tel:+33607180041"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 07 18 00 41</a>
+      </div>
+      <div class="proof fade d3">
+        <div><b class="count" data-to="100" data-suf=" %">0 %</b>recommandé<br>sur Facebook</div>
+        <div><b class="count" data-to="13">0</b>avis clients<br>tous positifs</div>
+        <div><b>1 contrôle</b>du véhicule<br>à chaque passage</div>
+      </div>
+    </div>
+    <div class="portrait" id="portrait">
+      <img class="emb" src="photos/embleme.png" alt="">
+      <div class="frame">
+        <img src="photos/dominique.webp" alt="Dominique, mécanicien de Dom'meca services, devant l'atelier">
+        <div class="who"><b>Dominique</b><span>votre mécanicien à Caudry</span></div>
+      </div>
+      <div class="card-g fade d3">
+        <div class="st">★★★★★</div>
+        <p>« Un super mécano comme on en trouve plus beaucoup. »</p>
+        <small>Thierry H., avis Facebook</small>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-label="Interventions récentes publiées par l'atelier">
+  <div class="tr" id="tr">
+    <span><b>Mazda 6 2.2 D</b> poulie et courroie d'alternateur</span>
+    <span><b>Citroën Berlingo</b> joint de cache-culbuteurs</span>
+    <span><b>Audi Q3</b> vidange complète</span>
+    <span><b>Renault Mégane</b> pipes d'eau et alternateur</span>
+    <span><b>Citroën</b> boîte de vitesses et embrayage</span>
+    <span><b>Renault Scénic</b> vidange et pipe d'eau</span>
+    <span><b>Audi A3</b> kit distribution et roulement</span>
+    <span><b>Opel Zafira</b> remplacement des bougies</span>
+  </div>
+</div>
+
+<section class="pad" id="prestations">
+  <div class="w">
+    <div class="svc-head">
+      <div class="rv">
+        <div class="kick">Prestations</div>
+        <h2 class="x">Ce que Dominique fait <span class="g">à l'atelier.</span></h2>
+      </div>
+      <p class="sub rv">Toutes marques, sur rendez-vous. Et à chaque passage, un coup d'œil sur le reste du véhicule pour vous dire ce qui sera à prévoir.</p>
+    </div>
+    <div class="svc" id="svc">
+      <div class="row rv" data-img="0"><span class="n mono">01</span><h3 class="x">Vidange</h3><p>Vidange complète, filtres et niveaux. Audi Q3, Renault Scénic… votre voiture repart avec une huile neuve et un entretien suivi.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="row rv" data-img="1"><span class="n mono">02</span><h3 class="x">Freinage</h3><p>Disques, plaquettes et liquide de frein. Un freinage sûr, contrôlé avant de vous rendre les clés.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="row rv" data-img="2"><span class="n mono">03</span><h3 class="x">Amortisseurs</h3><p>Voiture qui tangue, qui tape ou qui tient mal la route : remplacement des amortisseurs pour retrouver un confort sain.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="row rv" data-img="3"><span class="n mono">04</span><h3 class="x">Crevaisons</h3><p>Réparation ou remplacement du pneu, remontage de la roue et serrage au couple.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="row rv" data-img="4"><span class="n mono">05</span><h3 class="x">Réparations diverses</h3><p>Distribution, embrayage, boîte de vitesses, alternateur, courroies, durites, bougies, essuie-glaces… et même un camion que d'autres avaient abandonné.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+  <div class="peek" id="peek">
+    <img src="photos/megane-pont.webp" alt="">
+    <img src="photos/frein-disque.webp" alt="">
+    <img src="photos/corsa-moteur.webp" alt="">
+    <img src="photos/jante-serrage.webp" alt="">
+    <img src="photos/essuie-glace.webp" alt="">
+  </div>
+</section>
+
+<section class="pad method">
+  <div class="w">
+    <div class="rv">
+      <div class="kick">La méthode Dom</div>
+      <h2 class="x">Trois habitudes que <span class="g">ses clients remarquent.</span></h2>
+    </div>
+    <div class="mgrid">
+      <article class="m rv">
+        <div class="num g">01</div>
+        <h3>Chercher la vraie panne</h3>
+        <p>Pas de pièce changée « au cas où ». Dominique cherche ce qui cloche vraiment, et vous évite une facture inutile.</p>
+        <blockquote>« Le garage voulait changer la moitié du moteur… et c'était même pas ça. Merci pour tes recherches et ton professionnalisme. »<cite>Jéré M., à propos de son Berlingo</cite></blockquote>
+      </article>
+      <article class="m rv">
+        <div class="num g">02</div>
+        <h3>Un contrôle à chaque passage</h3>
+        <p>Quelle que soit l'intervention, la voiture est vérifiée. Vous savez ce qui va bien, et ce qui sera à prévoir.</p>
+        <blockquote>« Il fait un contrôle de la voiture à chaque prestation et dit si quelque chose est à prévoir. »<cite>Sabrina B., avis Facebook</cite></blockquote>
+      </article>
+      <article class="m rv">
+        <div class="num g">03</div>
+        <h3>Des pièces de qualité, un prix juste</h3>
+        <p>Un travail propre, des pièces sérieuses, et un tarif raisonnable. C'est ce qui revient dans presque tous les avis.</p>
+        <blockquote>« Toujours aussi soigneux dans son travail, pièces de qualité et au niveau prix c'est très raisonnable. »<cite>Alexis C., avis Facebook</cite></blockquote>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad rdv" id="rdv">
+  <div class="w">
+    <div>
+      <div class="rv">
+        <div class="kick">Rendez-vous</div>
+        <h2 class="x">Décrivez votre souci <span class="g">en 30 secondes.</span></h2>
+        <p class="sub">Dominique reçoit une demande claire, avec votre véhicule et vos disponibilités. Il vous recontacte pour fixer le rendez-vous.</p>
+      </div>
+      <div class="steps rv">
+        <div class="q">
+          <div class="lb">Quel est le souci ?</div>
+          <div class="chips" data-k="souci">
+            <button class="chip" aria-pressed="false">Vidange / entretien</button>
+            <button class="chip" aria-pressed="false">Bruit au freinage</button>
+            <button class="chip" aria-pressed="false">La voiture tape ou tangue</button>
+            <button class="chip" aria-pressed="false">Pneu crevé</button>
+            <button class="chip" aria-pressed="false">Voyant allumé</button>
+            <button class="chip" aria-pressed="false">Autre panne</button>
+          </div>
+        </div>
+        <div class="q">
+          <label for="veh">Votre véhicule</label>
+          <input class="field" id="veh" placeholder="Ex. Renault Mégane 1.5 dCi, 2011">
+        </div>
+        <div class="q">
+          <div class="lb">Vos jours possibles <span>(du lundi au vendredi)</span></div>
+          <div class="chips multi" data-k="jours">
+            <button class="chip" aria-pressed="false">Lundi</button>
+            <button class="chip" aria-pressed="false">Mardi</button>
+            <button class="chip" aria-pressed="false">Mercredi</button>
+            <button class="chip" aria-pressed="false">Jeudi</button>
+            <button class="chip" aria-pressed="false">Vendredi</button>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lb">Plutôt</div>
+          <div class="chips" data-k="moment">
+            <button class="chip" aria-pressed="false">Le matin (9h - 12h)</button>
+            <button class="chip" aria-pressed="false">L'après-midi (13h30 - 17h30)</button>
+          </div>
+        </div>
+        <div class="q">
+          <label for="msg">Un détail à ajouter ? <span style="color:var(--mute2);font-weight:400">(facultatif)</span></label>
+          <textarea class="field" id="msg" placeholder="Depuis quand, dans quelles conditions, votre numéro pour être rappelé…"></textarea>
+        </div>
+      </div>
+    </div>
+    <aside class="ticket rv" aria-live="polite">
+      <div class="top"><b>Demande de rendez-vous</b><span class="mono" id="tno">N° ——</span></div>
+      <dl>
+        <dt>Souci</dt><dd id="t-souci" class="empty">à choisir</dd>
+        <dt>Véhicule</dt><dd id="t-veh" class="empty">à préciser</dd>
+        <dt>Jours</dt><dd id="t-jours" class="empty">à choisir</dd>
+        <dt>Moment</dt><dd id="t-moment" class="empty">indifférent</dd>
+        <dt>Atelier</dt><dd>71 rue Charles Gide, Caudry</dd>
+      </dl>
+      <div class="act">
+        <a class="btn btn-p" id="send" href="mailto:lhussierdominique@gmail.com">Envoyer à Dominique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o" href="tel:+33607180041">Ou appeler le 06 07 18 00 41</a>
+      </div>
+      <p class="note">Votre demande part par e-mail, rien n'est enregistré sur le site.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="pad" id="atelier-photos" style="padding-bottom:60px">
+  <div class="w gal-head">
+    <div class="rv">
+      <div class="kick">Sur le pont</div>
+      <h2 class="x">Dernièrement <span class="g">à l'atelier.</span></h2>
+    </div>
+    <div class="gal-ctrl"><button id="gp" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="gn" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="track" id="track">
+    <figure class="shot"><div class="im"><img src="photos/megane-pont.webp" alt="Renault Mégane capot ouvert à l'atelier Dom'meca services"></div><figcaption><b>Renault Mégane</b><span>capot ouvert</span></figcaption></figure>
+    <figure class="shot wide"><div class="im"><img src="photos/corsa-moteur.webp" alt="Compartiment moteur d'une Opel Corsa"></div><figcaption><b>Opel Corsa</b><span>compartiment moteur</span></figcaption></figure>
+    <figure class="shot"><div class="im"><img src="photos/frein-disque.webp" alt="Disque de frein et liquide de frein"></div><figcaption><b>Freinage</b><span>disque et liquide</span></figcaption></figure>
+    <figure class="shot"><div class="im"><img src="photos/jante-serrage.webp" alt="Serrage d'une roue BMW à la clé"></div><figcaption><b>BMW</b><span>roue remontée, serrage</span></figcaption></figure>
+    <figure class="shot wide"><div class="im"><img src="photos/c3.webp" alt="Citroën C3 prête à repartir dans l'atelier"></div><figcaption><b>Citroën C3</b><span>prête à repartir</span></figcaption></figure>
+    <figure class="shot wide"><div class="im"><img src="photos/essuie-glace.webp" alt="Mécanisme d'essuie-glace déposé"></div><figcaption><b>Essuie-glaces</b><span>mécanisme déposé</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="pad shop" id="atelier">
+  <div class="w">
+    <div class="mosaic rv">
+      <div><img src="photos/atelier-soudure.webp" alt="Soudure du cadre de fosse dans l'atelier"></div>
+      <div><img src="photos/atelier-dalle2.webp" alt="Dalle de béton cassée pour refaire le sol de l'atelier"></div>
+      <div><img src="photos/atelier-beton.webp" alt="Béton préparé dans l'atelier"></div>
+    </div>
+    <div class="rv">
+      <div class="kick">L'atelier</div>
+      <h2 class="x">Un atelier <span class="g">refait à la main.</span></h2>
+      <p class="sub">Dalle cassée, béton coulé, cadre de fosse soudé : l'atelier de la rue Charles Gide a été remis à neuf par Dominique. Le même soin que sur votre voiture.</p>
+      <ul>
+        <li>Sur rendez-vous, pour vous recevoir sans attente</li>
+        <li>Toutes marques, voitures et utilitaires</li>
+        <li>Un interlocuteur unique, du diagnostic à la remise des clés</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="avis">
+  <div class="w">
+    <div class="rv">
+      <div class="kick">Avis clients</div>
+      <h2 class="x">Ils le disent <span class="g">mieux que nous.</span></h2>
+    </div>
+    <div class="big rv">
+      <div class="score g">100 %<small>recommandé · 13 avis Facebook</small></div>
+      <div>
+        <blockquote>« Un grand merci à ce monsieur qui, malgré plusieurs garages et des personnes me disant de passer à autre chose, a pris le temps de refaire mon camion. Patient, à l'écoute et réactif. Je recommande à 100 % ! »</blockquote>
+        <cite>Ro M., juillet 2026</cite>
+      </div>
+    </div>
+    <div class="agrid">
+      <div class="av rv"><p>« Merci Dominique, le seul garage qui a accepté de changer mes bougies sur mon Zafira. Bon travail et prix raisonnable. »</p><footer><span class="ini">KL</span><div><b>Kevin L.</b><span>novembre 2026</span></div></footer></div>
+      <div class="av rv"><p>« Professionnel très réactif et de qualité ! Allez-y les yeux fermés ! Il n'hésitera pas à chouchouter votre auto. »</p><footer><span class="ini">GP</span><div><b>Gaetan P.</b><span>mai 2026</span></div></footer></div>
+      <div class="av rv"><p>« Garagiste sérieux et minutieux dans son travail. Prix intéressant, travail propre et petit plus, il fait un contrôle du véhicule lors de chaque prestation. »</p><footer><span class="ini">NL</span><div><b>Naya L.</b><span>mars 2026</span></div></footer></div>
+      <div class="av rv"><p>« Service au top. Prix très raisonnable. Travail propre, rien à dire. »</p><footer><span class="ini">TR</span><div><b>Tony R.</b><span>août 2026</span></div></footer></div>
+      <div class="av rv"><p>« Personne sérieuse et professionnelle. Vous pouvez y aller les yeux fermés. »</p><footer><span class="ini">TO</span><div><b>Toni O.</b><span>mars 2026</span></div></footer></div>
+      <div class="av rv"><p>« Très professionnel, je recommande fortement, merci beaucoup. »</p><footer><span class="ini">CV</span><div><b>Claudine V.</b><span>avril 2026</span></div></footer></div>
+    </div>
+    <p class="src">Avis publiés sur la page Facebook de Dom'meca services.</p>
+  </div>
+</section>
+
+<section class="pad info" id="infos" style="padding-top:40px">
+  <div class="w">
+    <div class="panel rv">
+      <div class="kick">Horaires</div>
+      <h2 class="x" style="font-size:clamp(32px,3.4vw,46px)">Sur rendez-vous</h2>
+      <div class="hours" id="hours">
+        <div data-d="1"><span>Lundi</span><span>9h - 12h · 13h30 - 17h30</span></div>
+        <div data-d="2"><span>Mardi</span><span>9h - 12h · 13h30 - 17h30</span></div>
+        <div data-d="3"><span>Mercredi</span><span>9h - 12h · 13h30 - 17h30</span></div>
+        <div data-d="4"><span>Jeudi</span><span>9h - 12h · 13h30 - 17h30</span></div>
+        <div data-d="5"><span>Vendredi</span><span>9h - 12h · 13h30 - 17h30</span></div>
+        <div data-d="6"><span>Samedi</span><span>Fermé</span></div>
+        <div data-d="0"><span>Dimanche</span><span>Fermé</span></div>
+      </div>
+    </div>
+    <div class="panel rv">
+      <div class="kick">Contact</div>
+      <h2 class="x" style="font-size:clamp(32px,3.4vw,46px)">Passer à l'atelier</h2>
+      <div class="contact-list">
+        <a href="tel:+33607180041"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>Téléphone</small><b>06 07 18 00 41</b></span></a>
+        <a href="mailto:lhussierdominique@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>E-mail</small><b>lhussierdominique@gmail.com</b></span></a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=71+rue+Charles+Gide+59540+Caudry" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><small>Adresse · itinéraire</small><b>71 rue Charles Gide, 59540 Caudry</b></span></a>
+      </div>
+    </div>
+    <div class="map rv"><div class="pin"><i></i>71 rue Charles Gide, Caudry</div><iframe title="Plan d'accès Dom'meca services" loading="lazy" src="https://maps.google.com/maps?q=71%20rue%20Charles%20Gide%2059540%20Caudry&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="w rv">
+    <img class="emb" src="photos/embleme.png" alt="">
+    <h2 class="x">Un bruit, un voyant, <span class="g">un doute ?</span></h2>
+    <p class="sub" style="margin:22px auto 0">Parlez-en à Dominique. Il regarde, il vous explique, et il ne change que ce qui doit l'être.</p>
+    <div class="cta"><a class="btn btn-p magnet" href="#rdv">Prendre rendez-vous <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o magnet" href="tel:+33607180041">06 07 18 00 41</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="w"><span>© Dom'meca services · Prestations de services mécaniques · 71 rue Charles Gide, 59540 Caudry</span><span>SIREN 101 335 230</span></div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="tel:+33607180041"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler</a>
+  <a href="#rdv">Rendez-vous</a>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fine=matchMedia('(pointer:fine)').matches;
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),80));
+
+/* statut ouvert / fermé (heure de Paris) */
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+const open=d>=1&&d<=5&&((m>=540&&m<720)||(m>=810&&m<1050));
+const st=$('#status');
+st.classList.toggle('on',open);
+const wk=d>=1&&d<=5;const nxt=wk&&m<540?'ouvre à 9h':wk&&m>=720&&m<810?'réouvre à 13h30':(d>=1&&d<=4)?'ouvre demain à 9h':'ouvre lundi à 9h';
+st.querySelector('span').innerHTML=open?'<b>Ouvert</b> · sur rendez-vous jusqu\'à '+(m<720?'12h':'17h30'):'<b>Fermé</b> pour le moment · '+nxt;
+const td=$('#hours [data-d="'+d+'"]');if(td)td.classList.add('today');
+
+/* en-tête */
+const hd=$('#hd'),mbar=$('#mbar');
+const onS=()=>{const y=scrollY;hd.classList.toggle('sc',y>20);mbar.classList.toggle('on',y>innerHeight*.7);
+  const p=$('#portrait .emb');if(p)p.style.setProperty('--r',(y*.06)+'deg');};
+addEventListener('scroll',onS,{passive:true});onS();
+
+/* halo qui suit la souris */
+const glow=$('#glow');let gx=innerWidth*.7,gy=innerHeight*.3,tx=gx,ty=gy;
+if(fine){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});}
+(function loop(){gx+=(tx-gx)*.07;gy+=(ty-gy)*.07;glow.style.transform=`translate(${gx-450}px,${gy-450}px)`;requestAnimationFrame(loop)})();
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*.08)+'s';io.observe(el)});
+
+/* compteurs */
+$$('.count').forEach(c=>{const to=+c.dataset.to,suf=c.dataset.suf||'';const t0=performance.now()+700;
+  (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/1400));const e=1-Math.pow(1-k,4);c.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)});
+
+/* boutons magnétiques */
+if(fine)$$('.magnet').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* aperçu photo au survol des prestations */
+const peek=$('#peek'),pims=$$('#peek img');let px=0,py=0,cx=0,cy=0,on=false;
+if(fine){$$('#svc .row').forEach(r=>{r.addEventListener('pointerenter',()=>{on=true;peek.classList.add('on');pims.forEach((im,i)=>im.classList.toggle('on',i==r.dataset.img))});r.addEventListener('pointerleave',()=>{on=false;peek.classList.remove('on')})});
+  addEventListener('pointermove',e=>{px=e.clientX+190;py=e.clientY},{passive:true});
+  (function lp(){cx+=(px-cx)*.12;cy+=(py-cy)*.12;peek.style.left=cx+'px';peek.style.top=cy+'px';requestAnimationFrame(lp)})();}
+
+/* halo des cartes méthode */
+$$('.m').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* ticker infini */
+const tr=$('#tr');tr.innerHTML+=tr.innerHTML;
+
+/* galerie : glisser + flèches */
+const tk=$('#track');let down=false,sx=0,sl=0,moved=false;
+tk.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tk.scrollLeft;tk.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;tk.scrollLeft=sl-dx});
+addEventListener('pointerup',()=>{down=false;tk.classList.remove('drag')});
+const step=()=>tk.querySelector('.shot').getBoundingClientRect().width+22;
+$('#gn').onclick=()=>tk.scrollBy({left:step(),behavior:'smooth'});
+$('#gp').onclick=()=>tk.scrollBy({left:-step(),behavior:'smooth'});
+
+/* demande de rendez-vous */
+const state={souci:'',jours:[],moment:''};
+const setDD=(id,val,ph)=>{const el=$(id);const v=val||ph;if(el.textContent!==v){el.textContent=v;el.classList.toggle('empty',!val);if(val){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}};
+const render=()=>{
+  setDD('#t-souci',state.souci,'à choisir');
+  setDD('#t-veh',$('#veh').value.trim(),'à préciser');
+  setDD('#t-jours',state.jours.join(', '),'à choisir');
+  setDD('#t-moment',state.moment,'indifférent');
+  const filled=state.souci||$('#veh').value.trim()||state.jours.length;
+  $('#tno').textContent=filled?'N° '+String(now.getDate()).padStart(2,'0')+String(now.getMonth()+1).padStart(2,'0')+'-'+String(100+((state.souci.length*7+state.jours.length*13)%900)).slice(-3):'N° ——';
+  const body=`Bonjour Dominique,\n\nJe souhaite prendre rendez-vous à l'atelier.\n\nSouci : ${state.souci||'-'}\nVéhicule : ${$('#veh').value.trim()||'-'}\nJours possibles : ${state.jours.join(', ')||'-'}\nMoment : ${state.moment||'indifférent'}\n${$('#msg').value.trim()?'\nDétails : '+$('#msg').value.trim()+'\n':''}\nMerci !`;
+  $('#send').href='mailto:lhussierdominique@gmail.com?subject='+encodeURIComponent('Demande de rendez-vous'+(state.souci?' : '+state.souci:''))+'&body='+encodeURIComponent(body);
+};
+$$('.chips').forEach(g=>{const k=g.dataset.k,multi=g.classList.contains('multi');
+  g.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    if(multi){const p=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!p);state[k]=[...g.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent)}
+    else{const was=c.getAttribute('aria-pressed')==='true';g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));if(!was)c.setAttribute('aria-pressed','true');state[k]=was?'':c.textContent}
+    render()}))});
+$('#veh').addEventListener('input',render);$('#msg').addEventListener('input',render);
+render();
+})();
+</script>
+</body>
+</html>
