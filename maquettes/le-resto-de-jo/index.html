@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Resto de Jo · Savoureux et authentique, à Caudry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{--olive:#5c6a35;--olive2:#4b5729;--olive3:#353e1c;--leaf:#a9b67e;--cream:#f4f0e3;--paper:#faf8f1;--tomato:#c8452e;--tomato2:#a93723;--ink:#23261b;--ink2:#64675a;--line:#e2dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Karla,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:6px;font-weight:700;font-size:16px;border:0;white-space:nowrap;transition:background .2s,transform .12s}
+.btn:active{transform:scale(.98)}
+.b-tom{background:var(--tomato);color:#fff}.b-tom:hover{background:var(--tomato2)}
+.b-ol{background:var(--olive);color:#fff}.b-ol:hover{background:var(--olive2)}
+.b-cr{background:var(--cream);color:var(--olive3)}.b-cr:hover{background:#fff}
+.b-out{background:transparent;color:var(--olive2);box-shadow:inset 0 0 0 2px var(--olive2)}.b-out:hover{background:#fff}
+.sm{display:none}
+/* texture « carte » : fond vert brossé comme leur menu */
+.tex{background-color:var(--olive);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.08),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 60%)}
+.rye{font-family:Rye,Georgia,serif;font-weight:400}
+.cas{font-family:"Libre Caslon Text",Georgia,serif}
+
+header{position:sticky;top:0;z-index:30;color:var(--cream);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo img{width:52px;height:auto}
+.logo span{font:400 26px/1 Rye;letter-spacing:.01em}
+.logo span small{font-size:.62em}
+nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:16px}
+nav a.l{opacity:.88}nav a.l:hover{opacity:1}
+
+.hero{color:var(--cream);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:76px}
+.brand{text-align:center}
+.brand img.chef{width:270px;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.brand h1{font:400 76px/1 Rye;margin-top:14px;letter-spacing:.01em}
+.brand h1 small{font-size:.55em}
+.brand .tag{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;font:italic 400 23px "Libre Caslon Text";color:#e5e8d2}
+.brand .tag svg{width:70px;color:var(--leaf)}
+.brand p{font-size:18.5px;color:#dfe3cd;margin:22px auto 28px;max-width:28em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.frames{position:relative;height:540px}
+.fr{position:absolute;background:var(--cream);padding:10px 10px 12px;border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.55)}
+.fr img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.fr figcaption{font:italic 400 15px "Libre Caslon Text";color:var(--olive3);text-align:center;padding-top:8px}
+.fr.a{left:2%;top:0;width:62%;height:420px;transform:rotate(-2.5deg)}
+.fr.a img{height:362px}
+.fr.b{right:0;bottom:0;width:52%;height:330px;transform:rotate(3deg)}
+.fr.b img{height:272px}
+.loaded .fr.a{animation:dropA 1.1s cubic-bezier(.16,1,.3,1) both}
+.loaded .fr.b{animation:dropB 1.1s .15s cubic-bezier(.16,1,.3,1) both}
+@keyframes dropA{from{opacity:0;transform:rotate(-8deg) translateY(30px)}}
+@keyframes dropB{from{opacity:0;transform:rotate(9deg) translateY(30px)}}
+
+.emp{background:var(--cream);border-bottom:1px solid var(--line)}
+.emp .w{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.emp b{font:400 26px Rye;color:var(--olive3)}
+.emp span{color:var(--ink2);margin-left:14px}
+.emp a.tel{font:700 26px "Libre Caslon Text";color:var(--tomato)}
+
+.sec{padding:96px 0}
+.h2{font:400 44px/1.1 Rye;color:var(--olive3);letter-spacing:.01em}
+.sub{color:var(--ink2);font-size:18.5px;max-width:36em;margin-top:14px}
+
+/* carte façon menu */
+.carte{color:var(--cream)}
+.carte .h2{color:var(--cream);text-align:center}
+.carte .sub{color:#d9ddc4;text-align:center;margin:12px auto 0}
+.cg{display:grid;grid-template-columns:1.3fr .7fr;gap:44px;margin-top:46px;align-items:start}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{background:transparent;border:1.5px solid rgba(244,240,227,.35);color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;transition:all .15s}
+.tab:hover{border-color:var(--cream)}
+.tab.on{background:var(--cream);color:var(--olive3);border-color:var(--cream)}
+.size{display:inline-flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px}
+.size button{border:0;background:transparent;color:#dfe4c8;border-radius:999px;padding:7px 16px;font:700 14px "Libre Caslon Text";letter-spacing:.04em}
+.size button.on{background:var(--cream);color:var(--olive3)}
+.sect{display:flex;align-items:center;gap:16px;margin:28px 0 6px}
+.sect h3{font:700 30px "Libre Caslon Text";letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.sect .rule{flex:1;height:1px;background:rgba(244,240,227,.6)}
+.sect svg{width:150px;flex:none;color:var(--cream);opacity:.85}
+.cols{display:grid;grid-template-columns:1fr 96px 96px 46px;font:700 14px "Libre Caslon Text";letter-spacing:.06em;color:#e6e9d4}
+.cols span{text-align:right}
+.cols span.off{opacity:.38}
+.list{list-style:none}
+.dish{display:grid;grid-template-columns:1fr 96px 96px 46px;align-items:end;padding:12px 0;cursor:pointer;border-radius:6px;transition:background .2s}
+.dish:hover{background:rgba(255,255,255,.05)}
+.dish .nm b{font:700 22px "Libre Caslon Text";color:#fff;display:flex;align-items:baseline;gap:10px}
+.dish .nm b:after{content:"";flex:1;border-bottom:2px dotted rgba(244,240,227,.55);transform:translateY(-5px)}
+.dish .nm i{display:block;font:italic 400 16px "Libre Caslon Text";color:#dfe3cb;margin-top:2px}
+.dish .p{font:700 19px "Libre Caslon Text";text-align:right;font-variant-numeric:tabular-nums;align-self:start;padding-top:4px;transition:opacity .25s}
+.dish .p.off{opacity:.38}
+.dish .add{justify-self:end;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(244,240,227,.55);display:grid;place-items:center;font-size:19px;align-self:start;transition:all .15s}
+.dish:hover .add{background:var(--cream);color:var(--olive3)}
+.dish.pick .add{background:var(--tomato);border-color:var(--tomato);color:#fff;transform:scale(1.15)}
+.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.bases div{border:1.5px solid rgba(244,240,227,.35);border-radius:8px;padding:12px 14px;text-align:center}
+.bases b{display:block;font:700 18px "Libre Caslon Text"}
+.bases span{font-size:14px;color:#d9ddc4}
+.note{background:var(--cream);color:var(--ink);border-radius:6px;padding:26px 24px 22px;position:sticky;top:104px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.note:before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 8px 8px,var(--cream) 6px,transparent 6.5px) -4px 0/16px 8px repeat-x}
+.note h3{font:400 28px Rye;color:var(--olive3)}
+.note>p{font-size:15px;color:var(--ink2);margin:4px 0 12px}
+.lines{list-style:none;min-height:56px;font-family:"Libre Caslon Text"}
+.lines li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #cfc8b2;font-size:15px;animation:in .45s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.lines li span{flex:1}.lines li small{color:var(--ink2);font-style:italic}
+.lines li b{font-variant-numeric:tabular-nums}
+.lines li button{border:0;background:#e6e0cc;width:24px;height:24px;border-radius:50%;font-weight:700;line-height:1}
+.lines .empty{color:var(--ink2);border:0;animation:none;font-style:italic}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 16px}
+.tot span{font:700 15px "Libre Caslon Text";text-transform:uppercase;letter-spacing:.05em}
+.tot b{font:700 36px "Libre Caslon Text";color:var(--olive3);font-variant-numeric:tabular-nums}
+.note .btn{width:100%}
+.note small{display:block;text-align:center;margin-top:10px;color:var(--ink2);font-size:13.5px}
+
+/* plats */
+.at{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px;margin-top:42px}
+.ca{position:relative;border-radius:8px;overflow:hidden;color:#fff}
+.ca img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.ca:hover img{transform:scale(1.05)}
+.ca:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(30,34,15,.8))}
+.ca div{position:absolute;left:18px;bottom:14px;right:18px;z-index:2}
+.ca b{display:block;font:700 23px "Libre Caslon Text"}
+.ca span{font-size:15px;opacity:.92}
+.ca.big{grid-row:1/3}
+.at .up:nth-child(2),.at .up:nth-child(4){transition-delay:.08s}.at .up:nth-child(3),.at .up:nth-child(5){transition-delay:.16s}
+
+.lieu{background:var(--cream)}
+.lg2{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.lg2 img{width:100%;height:440px;object-fit:cover;border-radius:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:26px}
+.facts div{border-top:2px solid var(--leaf);padding-top:10px}
+.facts b{display:block;font:700 18px "Libre Caslon Text";color:var(--olive3)}
+.facts span{font-size:15.5px;color:var(--ink2)}
+
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{background:#fff;border-radius:8px;padding:28px;border:1px solid var(--line)}
+.card h3{font:700 19px "Libre Caslon Text";color:var(--olive3);margin-bottom:10px}
+.card p{color:var(--ink2)}
+.card .big{font:700 25px "Libre Caslon Text";color:var(--olive3);margin:2px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+td{padding:7px 0;border-bottom:1px solid #eee9dc}
+td:last-child{text-align:right}
+tr.today td{color:var(--tomato);font-weight:700}
+tr.closed td:last-child{color:var(--ink2)}
+footer{color:#cfd5b6;font-size:15px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer .logo{color:var(--cream)}
+footer a.j{color:#fff;border-bottom:1px solid currentColor}
+
+.up{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.up.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .w{padding:0 20px}
+  header .w{height:66px}.logo img{width:40px}.logo span{font-size:20px}
+  nav a.l{display:none}.lgt{display:none}.sm{display:inline}nav .btn{padding:10px 16px;font-size:15px}
+  .hero .w{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:44px}
+  .brand img.chef{width:180px}.brand h1{font-size:46px}.brand .tag{font-size:19px}.brand .tag svg{width:44px}.brand p{font-size:17px;margin:16px auto 22px}
+  .frames{height:330px}.fr.a{height:270px}.fr.a img{height:216px}.fr.b{height:210px}.fr.b img{height:158px}.fr figcaption{font-size:13px}
+  .emp b{font-size:21px}.emp span{display:block;margin:0}
+  .sec{padding:66px 0}.h2{font-size:31px}.sub{font-size:17px}
+  .cg{grid-template-columns:1fr;gap:26px;margin-top:30px}
+  .sect h3{font-size:22px}.sect svg{width:90px}
+  .dish{grid-template-columns:1fr 64px 64px 40px}.cols{grid-template-columns:1fr 64px 64px 40px;font-size:10px;letter-spacing:0}.fr.a figcaption{text-align:left;padding-left:6px}
+  .dish .nm b{font-size:18px}.dish .nm i{font-size:14px}.dish .p{font-size:16px}.dish .add{width:30px;height:30px}
+  .bases{grid-template-columns:1fr 1fr 1fr;gap:6px}.bases b{font-size:15px}.bases span{font-size:12px}
+  .note{position:static}
+  .at{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:8px}.ca{height:180px}.ca.big{grid-column:1/3;grid-row:auto;height:240px}.ca b{font-size:18px}.ca span{font-size:13.5px}
+  .lg2{grid-template-columns:1fr;gap:30px}.lg2 img{height:260px}
+  .facts{grid-template-columns:1fr}
+  .ig{grid-template-columns:1fr;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none}.loaded .fr{animation:none}.lines li{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="branch" viewBox="0 0 150 22"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 13C40 12 90 11 148 7"/><g><path d="M30 12.6c3-6 9-8 15-7-3 5-9 7-15 7Z"/><path d="M38 12.4c4 4 10 5 15 3-4-4-10-5-15-3Z"/><path d="M56 11.8c3-6 9-8 15-7-3 5-9 7-15 7Z"/><path d="M64 11.6c4 4 10 5 15 3-4-4-10-5-15-3Z"/><path d="M82 11c3-6 9-8 15-7-3 5-9 7-15 7Z"/><path d="M90 10.8c4 4 10 5 15 3-4-4-10-5-15-3Z"/><path d="M108 10c3-6 9-8 15-7-3 5-9 7-15 7Z"/><path d="M116 9.6c4 4 10 5 15 3-4-4-10-5-15-3Z"/><path d="M134 8.4c3-5 8-7 13-6-3 4-8 6-13 6Z"/></g></g></symbol></defs></svg>
+
+<header class="tex"><div class="w">
+  <a class="logo" href="#"><img src="photos/chef-creme.png" alt=""><span><small>LE</small> RESTO <small>DE</small> JO</span></a>
+  <nav><a class="l" href="#carte">Les pâtes</a><a class="l" href="#plats">À table</a><a class="l" href="#infos">Horaires</a><a class="btn b-tom" href="#infos"><span class="lgt">Réserver une table</span><span class="sm">Réserver</span></a></nav>
+</div></header>
+
+<section class="hero tex"><div class="w">
+  <div class="brand up">
+    <img class="chef" src="photos/chef-creme.png" alt="Le chef, logo du Resto de Jo">
+    <h1><small>LE</small> RESTO <small>DE</small> JO</h1>
+    <div class="tag"><svg viewBox="0 0 150 22" style="transform:scaleX(-1)"><use href="#branch"/></svg>Savoureux et authentique<svg viewBox="0 0 150 22"><use href="#branch"/></svg></div>
+    <p>Pâtes, pizzas, planches et grandes salades, en salle ou sur la terrasse, boulevard du 8 Mai 1945 à Caudry.</p>
+    <div class="cta"><a class="btn b-tom" href="#carte">Voir la carte des pâtes</a><a class="btn b-cr" href="#infos">Réserver une table</a></div>
+  </div>
+  <div class="frames">
+    <figure class="fr a"><img src="photos/pizza-saumon.jpg" alt="Pizza au saumon fumé"><figcaption>Pizza au saumon</figcaption></figure>
+    <figure class="fr b"><img src="photos/terrasse.jpg" alt="La terrasse et l’enseigne du restaurant" style="object-position:center 35%"><figcaption>La terrasse</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="emp"><div class="w up">
+  <div><b>Vente de pizzas à emporter</b><span>Appelez, on vous la prépare.</span></div>
+  <a class="tel" href="#infos">03 27 76 28 70</a>
+</div></div>
+
+<section class="sec carte tex" id="carte"><div class="w">
+  <div class="up">
+    <h2 class="h2">La carte des pâtes</h2>
+    <p class="sub">Choisissez votre base, ajoutez votre garniture parmi 10 options. Solo : dégustation individuelle. Bambino : taille enfant pour les moins de 14 ans, avec un sirop à l’eau ou un soda.</p>
+  </div>
+  <div class="cg">
+    <div class="up">
+      <div class="tb"><div class="tabs" id="tabs"><button class="tab on" data-c="0">Les classiques</button><button class="tab" data-c="1">Les gourmandes</button><button class="tab" data-c="2">Les carnivores</button><button class="tab" data-c="3">De la mer</button></div>
+        <div class="size" id="size"><button class="on" data-s="0">SOLO</button><button data-s="1">BAMBINO</button></div></div>
+      <div class="sect"><h3 id="ttl">Les classiques</h3><span class="rule"></span><svg viewBox="0 0 150 22"><use href="#branch"/></svg></div>
+      <div class="cols" id="cols"><i></i><span>SOLO</span><span class="off">BAMBINO</span><i></i></div>
+      <ul class="list" id="list"></ul>
+      <div class="bases"><div><b>Tagliatelles</b><span>longues et fines</span></div><div><b>Penne</b><span>pour les sauces</span></div><div><b>Farfalles</b><span>en papillon</span></div></div>
+    </div>
+    <aside class="note up">
+      <h3>L’addition</h3>
+      <p>Touchez un plat pour l’ajouter.</p>
+      <ul class="lines" id="lines"><li class="empty">Rien pour l’instant.</li></ul>
+      <div class="tot"><span>Total</span><b id="tot">0,00 €</b></div>
+      <a class="btn b-ol" href="#infos">Réserver une table</a>
+      <small>Prix de la carte en salle.</small>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="plats"><div class="w">
+  <div class="up"><h2 class="h2">Aussi à table</h2><p class="sub">Les pizzas, sur place ou à emporter, et de quoi partager entre amis.</p></div>
+  <div class="at">
+    <div class="ca big up"><img src="photos/pizza-reine.jpg" alt="Pizza jambon, champignons et œuf"><div><b>Les pizzas</b><span>Sur place ou à emporter</span></div></div>
+    <div class="ca up"><img src="photos/planche2.jpg" alt="Planche de charcuterie"><div><b>Les planches</b><span>Charcuterie et fromages</span></div></div>
+    <div class="ca up"><img src="photos/salade.jpg" alt="Salade au chèvre"><div><b>Les salades</b><span>Généreuses</span></div></div>
+    <div class="ca up"><img src="photos/tarte.jpg" alt="Tarte flambée"><div><b>Les tartes flambées</b><span>Avec leur salade</span></div></div>
+    <div class="ca up"><img src="photos/dessert.jpg" alt="Dessert au chocolat"><div><b>Les desserts</b><span>Pour finir en douceur</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec lieu"><div class="w lg2">
+  <div class="up"><img src="photos/salle.jpg" alt="La salle du restaurant et ses baies vitrées"></div>
+  <div class="up">
+    <h2 class="h2">Une grande salle et une terrasse</h2>
+    <p class="sub">Dans la zone E.Leclerc, une salle vitrée lumineuse et une terrasse pour les beaux jours. Le midi pour une pause, le soir entre amis ou en famille.</p>
+    <div class="facts">
+      <div><b>Le midi</b><span>Du lundi au samedi</span></div>
+      <div><b>Le soir</b><span>Du jeudi au samedi</span></div>
+      <div><b>Pizzas à emporter</b><span>Commandez par téléphone</span></div>
+      <div><b>Bambino</b><span>Taille enfant, moins de 14 ans</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="infos"><div class="w">
+  <h2 class="h2 up">Horaires et réservation</h2>
+  <div class="ig">
+    <div class="card up"><h3>Adresse</h3><p class="big">Bd du 8 Mai 1945</p><p>Zone E.Leclerc, 59540 Caudry</p><div style="margin-top:16px"><a class="btn b-out" href="#infos">Itinéraire</a></div></div>
+    <div class="card up"><h3>Ouvert</h3>
+      <table id="hrs">
+        <tr data-d="1"><td>Lundi</td><td>Midi</td></tr><tr data-d="2"><td>Mardi</td><td>Midi</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>Midi</td></tr><tr data-d="4"><td>Jeudi</td><td>Midi et soir</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>Midi et soir</td></tr><tr data-d="6"><td>Samedi</td><td>Midi et soir</td></tr>
+        <tr data-d="0" class="closed"><td>Dimanche</td><td>Fermé</td></tr></table></div>
+    <div class="card up"><h3>Réserver ou commander</h3><p class="big">03 27 76 28 70</p><p>Pour une table ou des pizzas à emporter, appelez-nous.</p><div style="margin-top:16px"><a class="btn b-tom" href="#infos">Appeler le restaurant</a></div></div>
+  </div>
+</div></section>
+
+<footer class="tex"><div class="w">
+  <a class="logo" href="#"><img src="photos/chef-creme.png" alt=""><span><small>LE</small> RESTO <small>DE</small> JO</span></a>
+  <span>Savoureux et authentique · Caudry</span>
+  <span>Maquette proposée par <a class="j" href="https://jodevdigital.com">JoDev Digital</a></span>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>document.body.classList.add('loaded'));setTimeout(()=>document.body.classList.add('loaded'),300);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.up').forEach(el=>io.observe(el));
+if(navigator.webdriver)$$('.up').forEach(el=>el.classList.add('in'));
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+$('#hrs [data-d="'+now.getDay()+'"]').classList.add('today');
+// la vraie carte
+const N=['Les classiques','Les gourmandes','Les carnivores','Les spéciales de la mer'];
+const C=[
+ [['Bolognaise','Sauce tomate, viande hachée de bœuf, oignons, ail',10.5,7.1],['Carbonara','Crème fraîche, lardons fumés',10.5,7.1],['Trois fromages','Crème fraîche, reblochon, maroilles, roquefort',11.5,7.8]],
+ [['Carbonara Royale','Crème fraîche, lardons fumés, jambon',11.5,7.8],['Nordiste','Sauce maroilles, viande hachée de bœuf, jambon',11.5,7.8]],
+ [['Chorizo','Crème fraîche, chorizo, lardons, jambon, oignons',12.5,8.5],['Mexicaine','Crème fraîche, merguez, chorizo, lardons, poulet, champignons, oignons',13.9,9.4],['Pollo','Crème fraîche, poulet, champignons',11.5,7.8]],
+ [['Saint-Jacques','Crème fraîche, Saint-Jacques, crevettes, beurre à l’ail, sauce tomate',15.5,10.5],['Saumon','Crème fraîche, saumon fumé, beurre à l’ail, sauce tomate',14.9,9.9]]];
+let cat=0,sz=0;const T=[];
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function list(){$('#ttl').textContent=N[cat];
+ $('#list').innerHTML=C[cat].map((d,i)=>`<li class="dish" data-i="${i}"><span class="nm"><b>${d[0]}</b><i>${d[1]}</i></span><span class="p${sz?' off':''}">${eur(d[2])}</span><span class="p${sz?'':' off'}">${eur(d[3])}</span><span class="add">+</span></li>`).join('');
+ $$('#cols span').forEach((s,i)=>s.classList.toggle('off',i!=sz))}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(x=>x.classList.toggle('on',x===b));cat=+b.dataset.c;list()};
+$('#size').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#size button').forEach(x=>x.classList.toggle('on',x===b));sz=+b.dataset.s;list()};
+$('#list').onclick=e=>{const li=e.target.closest('.dish');if(!li)return;const d=C[cat][+li.dataset.i];const k=d[0]+sz;const f=T.find(t=>t.k==k);if(f)f.q++;else T.push({k,n:d[0],s:sz,p:d[2+sz],q:1});li.classList.add('pick');setTimeout(()=>li.classList.remove('pick'),450);draw()};
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;T[i].q--;if(!T[i].q)T.splice(i,1);draw()};
+let shown=0;
+function draw(){$('#lines').innerHTML=T.length?T.map((t,i)=>`<li><button data-i="${i}" aria-label="Retirer">−</button><span>${t.q} × ${t.n} <small>${t.s?'bambino':'solo'}</small></span><b>${eur(t.p*t.q)}</b></li>`).join(''):'<li class="empty">Rien pour l’instant.</li>';
+ const tt=T.reduce((s,t)=>s+t.p*t.q,0),from=shown,t0=performance.now();const f=tm=>{const k=Math.min(1,(tm-t0)/450);shown=from+(tt-from)*(1-Math.pow(1-k,3));$('#tot').textContent=eur(shown);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+list();
+</script>
+</body>
+</html>

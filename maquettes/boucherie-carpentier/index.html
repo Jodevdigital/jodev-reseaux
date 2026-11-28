@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boucherie Carpentier · Boucher, charcutier, traiteur à Caudry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Allura&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--navy:#1f3c63;--navy2:#162c4a;--sky:#6aaee8;--sky2:#e6f1fb;--gold:#a87425;--gold2:#c9974a;--cream:#f8f0e3;--paper:#fffdf8;--ink:#1d232c;--ink2:#5b6370;--line:#e6dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.serif{font-family:"Libre Baskerville",Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:6px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background .2s,transform .12s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.b-gold{background:var(--gold);color:#fff}.b-gold:hover{background:#8f611c}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy2)}
+.b-out{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}.b-out:hover{background:var(--sky2)}
+
+/* bandeau */
+.info{background:var(--navy);color:#dce8f6;font-size:15px}
+.info .w{display:flex;justify-content:space-between;align-items:center;height:42px;gap:20px}
+.info b{color:#fff}
+.info .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cc46b;margin-right:8px}
+.info .dot.off{background:#e07a5f}
+
+/* en-tête : reprend l'enseigne */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .w{display:flex;align-items:center;justify-content:space-between;height:92px}
+.logo{display:flex;flex-direction:column;line-height:1;color:var(--navy)}
+.logo .a{font:400 19px "Libre Baskerville";letter-spacing:.01em;margin-left:4px}
+.logo .b{font:400 52px/0.8 Allura;margin-top:2px}
+nav{display:flex;align-items:center;gap:30px;font-weight:600;font-size:16.5px;color:var(--navy)}
+nav a.l:hover{color:var(--gold)}
+.burger{display:none}
+
+/* hero */
+.hero{background:var(--cream);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero h1{font:700 52px/1.12 "Libre Baskerville";color:var(--navy);letter-spacing:-.01em}
+.hero p{font-size:19.5px;color:var(--ink2);margin:22px 0 30px;max-width:30em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.trio{display:flex;gap:26px;margin-top:38px;padding-top:26px;border-top:1px solid #e3d5bd;flex-wrap:wrap}
+.trio div{font-size:15.5px;color:var(--ink2);line-height:1.35}
+.trio b{display:block;color:var(--navy);font:700 17px "Libre Baskerville";margin-bottom:2px}
+.shop{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(31,60,99,.35)}
+.shop img{width:100%;aspect-ratio:16/10.5;object-fit:cover;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.loaded .shop img{transform:scale(1)}
+.shop figcaption{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.94);border-radius:6px;padding:8px 14px;font-size:14.5px;color:var(--navy);font-weight:600}
+
+/* bandes photo */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;padding:6px}
+.strip figure{position:relative;overflow:hidden;aspect-ratio:1}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:#fff;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+
+/* sections */
+.sec{padding:100px 0}
+.h2{font:700 40px/1.2 "Libre Baskerville";color:var(--navy);letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:18.5px;max-width:36em;margin-top:14px}
+.orn{display:block;width:120px;height:14px;margin:18px 0 0;color:var(--gold2)}
+
+/* buffets */
+.buffets{background:var(--cream)}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
+.bf{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #eadfcb;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.bf:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(31,60,99,.4)}
+.bf.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.bf .ph{height:170px;background-size:cover;background-position:center;background-color:#f8ecdc}
+.bf .b{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+.bf .pr{font:700 34px "Libre Baskerville";color:var(--gold)}
+.bf .pr small{font:400 15px "Source Sans 3";color:var(--ink2)}
+.bf ul{list-style:none;margin:14px 0 18px;font-size:15.5px;color:var(--ink2)}
+.bf li{padding:4px 0 4px 18px;position:relative}
+.bf li:before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.bf li.new{color:var(--ink);font-weight:600}
+.bf .pick{margin-top:auto;text-align:center;padding:10px;border-radius:6px;background:var(--sky2);color:var(--navy);font-weight:700;font-size:15px}
+.bf.on .pick{background:var(--gold);color:#fff}
+.incl{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:15.5px;color:var(--ink2)}
+.incl span:before{content:"✓ ";color:var(--gold);font-weight:700}
+
+/* calculateur */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;margin-top:60px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #eadfcb}
+.calc .f{padding:38px 40px}
+.calc h3{font:700 26px "Libre Baskerville";color:var(--navy);margin-bottom:6px}
+.calc .f>p{color:var(--ink2);margin-bottom:26px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+label.t{display:block;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:8px}
+.inp{width:100%;height:50px;border:1.5px solid #d9cdb8;border-radius:6px;padding:0 14px;background:#fff;font-size:17px}
+.inp:focus{outline:none;border-color:var(--navy)}
+.stp{display:flex;align-items:center;height:50px;border:1.5px solid #d9cdb8;border-radius:6px;overflow:hidden}
+.stp button{width:50px;height:100%;border:0;background:var(--sky2);color:var(--navy);font-size:22px;font-weight:700;cursor:pointer}
+.stp input{flex:1;border:0;text-align:center;font-size:18px;font-weight:700;width:40px}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;font-size:16px}
+.ck input{width:20px;height:20px;accent-color:var(--gold)}
+.ck span{flex:1}.ck em{font-style:normal;color:var(--ink2);font-size:15px}
+.warn{margin-top:8px;font-size:14.5px;color:#b3472f;display:none}
+.warn.show{display:block}
+.calc .r{background:var(--navy);color:#e3ecf7;padding:38px 40px;display:flex;flex-direction:column}
+.calc .r h4{font:400 40px/1 Allura;color:#fff;margin-bottom:22px}
+.lines{list-style:none;font-size:16px}
+.lines li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.lines li b{color:#fff;font-weight:600}
+.tot{margin-top:auto;padding-top:26px}
+.tot span{font-size:15px}
+.tot b{display:block;font:700 52px/1.1 "Libre Baskerville";color:#fff;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.r .btn{width:100%}
+.r small{display:block;text-align:center;margin-top:12px;font-size:14px;color:#b8c8dc}
+
+/* boucherie */
+.meat{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:10px}
+.mosaic div{border-radius:8px;background-size:cover;background-position:center}
+.mosaic div:first-child{grid-row:1/3}
+.list2{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.list2 div{border-top:2px solid var(--sky);padding-top:10px}
+.list2 b{display:block;color:var(--navy);font:700 17px "Libre Baskerville"}
+.list2 span{font-size:15.5px;color:var(--ink2)}
+
+/* infos */
+.infos{background:var(--sky2)}
+.ig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:40px}
+.card{background:#fff;border-radius:10px;padding:28px}
+.card h3{font:700 20px "Libre Baskerville";color:var(--navy);margin-bottom:14px}
+.card p{color:var(--ink2)}
+.card .big{font:700 26px "Libre Baskerville";color:var(--navy);margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+td{padding:7px 0;border-bottom:1px solid #eef1f5}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--gold);font-weight:700}
+tr.closed td:last-child{color:var(--ink2)}
+footer{background:var(--navy2);color:#b8c8dc;font-size:15px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:30px;padding-bottom:30px}
+footer .logo{color:#fff}footer .logo .b{font-size:40px}
+footer a.j{color:#fff;border-bottom:1px solid currentColor}
+
+.up{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.up.in{opacity:1;transform:none}
+.bgrid .bf.up:nth-child(2){transition-delay:.08s}.bgrid .bf.up:nth-child(3){transition-delay:.16s}.bgrid .bf.up:nth-child(4){transition-delay:.24s}
+
+@media (max-width:980px){
+  .w{padding:0 20px}
+  .info .r{display:none}
+  header .w{height:76px}.logo .a{font-size:15px}.logo .b{font-size:42px}
+  nav a.l{display:none}nav .btn{padding:11px 16px;font-size:15px}
+  .hero .w{grid-template-columns:1fr;gap:34px;padding-top:36px;padding-bottom:44px}
+  .hero h1{font-size:34px}.hero p{font-size:17.5px;margin:16px 0 24px}
+  .trio{gap:18px}
+  .strip{grid-template-columns:1fr 1fr}
+  .sec{padding:70px 0}.h2{font-size:29px}.sub{font-size:17px}
+  .bgrid{grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+  .bf .ph{height:120px}.bf .b{padding:14px}.bf .pr{font-size:23px}.bf .pr small{display:block;font-size:13px}.bf ul{font-size:14px;margin:10px 0 14px}
+  .calc{grid-template-columns:1fr;margin-top:40px}.calc .f,.calc .r{padding:26px 20px}
+  .row{grid-template-columns:1fr;gap:16px}
+  .meat{grid-template-columns:1fr;gap:36px}.mosaic{grid-template-rows:160px 160px}
+  .list2{grid-template-columns:1fr}
+  .ig{grid-template-columns:1fr;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none}.shop img{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="info"><div class="w">
+  <span id="st"><span class="dot"></span><b>Ouvert</b> jusqu’à 19h</span>
+  <span class="r">1 rue de Bruxelles, Caudry · 03 27 75 43 96</span>
+</div></div>
+
+<header><div class="w">
+  <a class="logo" href="#"><span class="a">boucherie</span><span class="b">Carpentier</span></a>
+  <nav><a class="l" href="#boucherie">La boucherie</a><a class="l" href="#buffets">Buffets froids</a><a class="l" href="#infos">Horaires et accès</a><a class="btn b-gold" href="#devis">Commander un buffet</a></nav>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div class="up">
+    <h1>Votre boucher, charcutier et traiteur à Caudry</h1>
+    <p>Viandes à la coupe, charcuterie, marinades pour vos barbecues et buffets froids pour vos fêtes. Au coin de la rue de Bruxelles et de la rue de la République.</p>
+    <div class="cta"><a class="btn b-gold" href="#devis">Calculer le prix d’un buffet</a><a class="btn b-out" href="#infos">Voir les horaires</a></div>
+    <div class="trio">
+      <div><b>Boucher</b>Bœuf, veau, porc, volaille</div>
+      <div><b>Charcutier</b>Charcuterie et plateaux</div>
+      <div><b>Traiteur</b>Buffets de 13,90 à 23,90 €</div>
+    </div>
+  </div>
+  <figure class="shop up"><img src="photos/facade.jpg" alt="La boutique Boucherie Carpentier, rue de Bruxelles à Caudry"><figcaption>La boutique, 1 rue de Bruxelles</figcaption></figure>
+</div></section>
+
+<div class="strip">
+  <figure><img src="photos/plateau-2.jpg" alt="Plateau de charcuterie et fromages"><figcaption>Plateaux de charcuterie</figcaption></figure>
+  <figure><img src="photos/tomahawk.jpg" alt="Côte de bœuf tomahawk"><figcaption>Côte de bœuf</figcaption></figure>
+  <figure><img src="photos/marinade.jpg" alt="Viandes marinées pour barbecue"><figcaption>Marinades maison</figcaption></figure>
+  <figure><img src="photos/barbecue.jpg" alt="Grillades au barbecue"><figcaption>Prêt pour le barbecue</figcaption></figure>
+</div>
+
+<section class="sec buffets" id="buffets"><div class="w">
+  <div class="up">
+    <h2 class="h2">Buffets froids pour vos événements</h2>
+    <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h44M76 7h44"/><path d="M60 2c-6 0-8 10-14 10M60 2c6 0 8 10 14 10M60 2v10"/></svg>
+    <p class="sub">Anniversaire, communion, repas de famille ou fête d’entreprise. Prix par personne, présentation soignée sur plats, sauces mayonnaise et moutarde comprises.</p>
+  </div>
+  <div class="bgrid" id="bgrid">
+    <article class="bf up" data-p="13.90" data-n="Buffet à 13,90 €"><div class="ph" style="background-image:url(photos/buffet-13.jpg)"></div><div class="b">
+      <div class="pr">13,90 €<small> / pers.</small></div>
+      <ul><li>Assortiment de charcuterie ou poulet rôti</li><li>Rôti de bœuf cuit</li><li>Rôti de porc cuit</li><li>Salades et crudités</li></ul>
+      <span class="pick">Choisir</span></div></article>
+    <article class="bf up on" data-p="16.90" data-n="Buffet à 16,90 €"><div class="ph" style="background-image:url(photos/buffet-16.jpg)"></div><div class="b">
+      <div class="pr">16,90 €<small> / pers.</small></div>
+      <ul><li class="new">Charcuterie et poulet rôti</li><li>Rôti de bœuf cuit</li><li>Rôti de porc cuit</li><li>Salades et crudités</li></ul>
+      <span class="pick">Choisi</span></div></article>
+    <article class="bf up" data-p="20.90" data-n="Buffet à 20,90 €"><div class="ph" style="background-image:url(photos/buffet-20.jpg)"></div><div class="b">
+      <div class="pr">20,90 €<small> / pers.</small></div>
+      <ul><li class="new">Pavé de saumon en Bellevue</li><li>Charcuterie et poulet rôti</li><li>Rôtis de bœuf et de porc</li><li>Salades et crudités</li></ul>
+      <span class="pick">Choisir</span></div></article>
+    <article class="bf up" data-p="23.90" data-n="Buffet à 23,90 €"><div class="ph" style="background-image:url(photos/buffet-23.jpg)"></div><div class="b">
+      <div class="pr">23,90 €<small> / pers.</small></div>
+      <ul><li class="new">Saumon en Bellevue et jambon à l’os</li><li>Charcuterie et poulet rôti</li><li>Rôtis de bœuf et de porc</li><li>Salades et crudités</li></ul>
+      <span class="pick">Choisir</span></div></article>
+  </div>
+  <div class="incl up"><span>Présentation soignée sur plats</span><span>Sauces mayonnaise et moutarde</span><span>Fromage et pain en option, sur demande</span></div>
+
+  <div class="calc up" id="devis">
+    <div class="f">
+      <h3>Le prix de votre buffet, tout de suite</h3>
+      <p>Choisissez votre buffet ci-dessus, indiquez le nombre de personnes et la date. Nous vous recontactons pour confirmer.</p>
+      <div class="row">
+        <div><label class="t" for="n">Nombre de personnes</label><div class="stp"><button type="button" id="m" aria-label="Moins">−</button><input id="n" value="20" inputmode="numeric"><button type="button" id="p" aria-label="Plus">+</button></div></div>
+        <div><label class="t" for="d">Date de l’événement</label><input class="inp" type="date" id="d"><p class="warn" id="w">Commande minimum 15 jours à l’avance : choisissez une date après le <span id="wd"></span>.</p></div>
+      </div>
+      <label class="ck"><input type="checkbox" id="o1"><span>Décoration personnalisée selon votre thème</span><em>+1,20 € / pers.</em></label>
+      <label class="ck"><input type="checkbox" id="o2"><span>Plateaux jetables</span><em>+0,50 € / pers.</em></label>
+    </div>
+    <div class="r">
+      <h4>Votre buffet</h4>
+      <ul class="lines" id="lines"></ul>
+      <div class="tot"><span>Total estimé</span><b id="tot">338,00 €</b>
+        <a class="btn b-gold" href="#devis">Envoyer ma demande</a><small>Commande minimum 15 jours à l’avance.</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="boucherie"><div class="w meat">
+  <div class="mosaic up"><div style="background-image:url(photos/commande.jpg)"></div><div style="background-image:url(photos/cote-boeuf.jpg)"></div><div style="background-image:url(photos/barbecue.jpg)"></div></div>
+  <div class="up">
+    <h2 class="h2">À la boucherie</h2>
+    <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7h44M76 7h44"/><path d="M60 2c-6 0-8 10-14 10M60 2c6 0 8 10 14 10M60 2v10"/></svg>
+    <p class="sub">Dites-nous combien vous êtes et ce que vous préparez, on vous conseille la bonne pièce.</p>
+    <div class="list2">
+      <div><b>Côtes de bœuf</b><span>Épaisses, pour la poêle ou la braise</span></div>
+      <div><b>Marinades</b><span>Brochettes, saucisses et viandes prêtes à griller</span></div>
+      <div><b>Charcuterie</b><span>Au détail ou en plateaux pour l’apéritif</span></div>
+      <div><b>Sur commande</b><span>Passez commander, on prépare pour l’heure qui vous arrange</span></div>
+    </div>
+    <div style="margin-top:30px"><a class="btn b-navy" href="#infos">Passer à la boutique</a></div>
+  </div>
+</div></section>
+
+<section class="sec infos" id="infos"><div class="w">
+  <h2 class="h2 up">Horaires et accès</h2>
+  <div class="ig">
+    <div class="card up"><h3>Adresse</h3><p class="big">1 rue de Bruxelles</p><p>59540 Caudry, à l’angle de la rue de la République.</p><div style="margin-top:18px"><a class="btn b-out" href="#infos">Itinéraire</a></div></div>
+    <div class="card up"><h3>Horaires</h3>
+      <table id="hrs">
+        <tr data-d="1" class="closed"><td>Lundi</td><td>Fermé</td></tr><tr data-d="2"><td>Mardi</td><td>8h–13h · 15h–19h</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>8h–13h · 15h–19h</td></tr><tr data-d="4"><td>Jeudi</td><td>8h–13h · 15h–19h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>8h–13h · 15h–19h</td></tr><tr data-d="6"><td>Samedi</td><td>8h–13h · 15h–18h</td></tr>
+        <tr data-d="0" class="closed"><td>Dimanche</td><td>Fermé</td></tr></table></div>
+    <div class="card up"><h3>Commandes</h3><p class="big">03 27 75 43 96</p><p>Buffets froids : au moins 15 jours à l’avance. Pour la viande et la charcuterie, appelez-nous.</p><div style="margin-top:18px"><a class="btn b-gold" href="#devis">Commander un buffet</a></div></div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <a class="logo" href="#"><span class="a">boucherie</span><span class="b">Carpentier</span></a>
+  <span>Boucher · Charcutier · Traiteur · Caudry</span>
+  <span>Maquette proposée par <a class="j" href="https://jodevdigital.com">JoDev Digital</a></span>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>document.body.classList.add('loaded'));setTimeout(()=>document.body.classList.add('loaded'),300);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.up').forEach(el=>io.observe(el));
+if(navigator.webdriver)$$('.up').forEach(el=>el.classList.add('in'));
+// horaires
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),dd=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+const H={0:[],1:[],2:[[8,13],[15,19]],3:[[8,13],[15,19]],4:[[8,13],[15,19]],5:[[8,13],[15,19]],6:[[8,13],[15,18]]};
+const o=H[dd].find(([a,b])=>h>=a&&h<b);
+if(o)$('#st').innerHTML='<span class="dot"></span><b>Ouvert</b> jusqu’à '+o[1]+'h';
+else{let n=H[dd].find(([a])=>a>h),l='aujourd’hui';if(!n){for(let i=1;i<8;i++){const k=(dd+i)%7;if(H[k].length){n=H[k][0];l=i==1?'demain':['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][k];break}}}
+ $('#st').innerHTML='<span class="dot off"></span><b>Fermé</b> · ouvre '+l+' à '+n[0]+'h'}
+$('#hrs [data-d="'+dd+'"]').classList.add('today');
+// calculateur
+const eur=v=>v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €';
+let cur=$('.bf.on');
+$('#bgrid').onclick=e=>{const c=e.target.closest('.bf');if(!c)return;$$('.bf').forEach(x=>{x.classList.toggle('on',x===c);x.querySelector('.pick').textContent=x===c?'Choisi':'Choisir'});cur=c;calc()};
+const n=$('#n');$('#m').onclick=()=>{n.value=Math.max(10,(+n.value||10)-5);calc()};$('#p').onclick=()=>{n.value=Math.min(300,(+n.value||10)+5);calc()};n.oninput=calc;
+const min=new Date(now);min.setDate(min.getDate()+15);const iso=x=>x.toISOString().slice(0,10);
+const d=$('#d');const def=new Date(now);def.setDate(def.getDate()+21);d.value=iso(def);d.min=iso(min);
+$('#wd').textContent=min.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+d.onchange=()=>{$('#w').classList.toggle('show',d.value&&d.value<iso(min))};
+['o1','o2'].forEach(i=>$('#'+i).onchange=calc);
+let shown=0;
+function calc(){const p=+cur.dataset.p,q=Math.max(1,+n.value||0);let L=[[cur.dataset.n+' × '+q,p*q]];
+ if($('#o1').checked)L.push(['Décoration × '+q,1.2*q]);if($('#o2').checked)L.push(['Plateaux jetables × '+q,.5*q]);
+ $('#lines').innerHTML=L.map(([a,b])=>`<li><span>${a}</span><b>${eur(b)}</b></li>`).join('');
+ const t=L.reduce((s,x)=>s+x[1],0),from=shown,t0=performance.now();
+ const f=tm=>{const k=Math.min(1,(tm-t0)/450);shown=from+(t-from)*(1-Math.pow(1-k,3));$('#tot').textContent=eur(shown);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+calc();
+</script>
+</body>
+</html>
