@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="fr">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boulangerie-Pâtisserie Benjamin Bruniaux · Walincourt-Selvigny</title>
+<meta name="description" content="Boulangerie-pâtisserie artisanale au 5 rue Faidherbe à Walincourt-Selvigny. Pain, viennoiseries, pâtisseries, pièces montées et gâteaux sur commande. Distributeur de baguettes 24h/24.">
+<meta name="theme-color" content="#2a2927">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#2a2927;      /* gris anthracite de l'enseigne */
+  --ink2:#363431;
+  --flour:#f4efe7;    /* farine */
+  --crumb:#e9e1d4;
+  --cream:#f6f0e6;
+  --text:#2a2927;
+  --soft:#6b645b;
+  --gold:#b48a4c;     /* dorure des gâteaux */
+  --gold2:#d8b27a;
+  --yolk:#f2c218;     /* jaune du distributeur */
+  --line:rgba(42,41,39,.14);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--flour);color:var(--text);font:400 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--cream)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--crumb)}::-webkit-scrollbar-thumb{background:#9c9182;border-radius:10px;border:2px solid var(--crumb)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+.serif{font-family:"Bodoni Moda",Didot,serif;font-optical-sizing:auto}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,84px);line-height:.98}
+p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:15.5px;transition:background .35s,color .35s,box-shadow .35s,transform .5s var(--ease)}
+.btn svg{transition:transform .5s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.btn-cream{background:var(--cream);color:var(--ink)}.btn-cream:hover{background:#fff}
+.btn-line{box-shadow:inset 0 0 0 1px rgba(246,240,230,.38);color:var(--cream)}.btn-line:hover{box-shadow:inset 0 0 0 1px var(--cream);background:rgba(246,240,230,.06)}
+.btn-ink{background:var(--ink);color:var(--cream)}.btn-ink:hover{background:#000}
+
+/* ---------- en-tête ---------- */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .5s,box-shadow .5s,color .5s;color:var(--cream)}
+header .w{max-width:none;padding:0 36px;height:84px;display:flex;align-items:center;justify-content:space-between}
+header.sc{background:rgba(42,41,39,.86);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 rgba(246,240,230,.08)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .badge{width:50px;height:50px;flex:none}
+.brand b{display:block;font:500 21px/1 "Bodoni Moda",serif;letter-spacing:.01em}
+.brand small{display:block;font-size:12.5px;opacity:.7;margin-top:5px}
+nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
+nav a.l{position:relative;opacity:.82;transition:opacity .3s}nav a.l:hover{opacity:1}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1);transform-origin:left}
+nav .btn{height:44px;padding:0 20px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(246,240,230,.35);align-items:center;justify-content:center}
+
+/* ---------- héros : la fenêtre en arche s'ouvre au défilement ---------- */
+.hero{position:relative;height:230vh;background:var(--ink);color:var(--cream)}
+.hero .stick{position:sticky;top:0;height:100vh;min-height:680px;overflow:hidden}
+.hero .copy{position:absolute;left:0;top:0;bottom:0;width:54%;display:flex;flex-direction:column;justify-content:center;padding:84px 0 40px 6vw;z-index:2;opacity:calc(1 - var(--p,0)*2.2);transform:translateY(calc(var(--p,0)*-60px))}
+.hero h1{font-size:clamp(54px,7.4vw,118px);line-height:.92;font-weight:500;letter-spacing:-.025em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(108%);transition:transform 1.4s var(--ease)}
+.hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero h1 .ln:nth-child(3) span{transition-delay:.24s}
+.ready .hero h1 .ln span{transform:none}
+.hero .sig{display:flex;align-items:center;gap:16px;margin:30px 0 0;font:500 22px/1.2 "Bodoni Moda",serif;color:var(--gold2)}
+.hero .sig:before{content:"";width:46px;height:1px;background:currentColor;opacity:.7}
+.hero .lede{max-width:440px;margin-top:22px;color:rgba(246,240,230,.74);font-size:17.5px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1.2s .7s,transform 1.2s .7s var(--ease)}
+.ready .fade{opacity:1;transform:none}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:14.5px;color:rgba(246,240,230,.8)}
+.status i{width:8px;height:8px;border-radius:50%;background:#8fbf7a;box-shadow:0 0 0 0 rgba(143,191,122,.6);animation:pulse 2.4s infinite}
+.status.closed i{background:#d07a5c;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,191,122,.55)}70%{box-shadow:0 0 0 10px rgba(143,191,122,0)}100%{box-shadow:0 0 0 0 rgba(143,191,122,0)}}
+.status b{color:var(--cream);font-weight:600}
+
+.arch{position:absolute;z-index:1;
+  --l:calc(57% - var(--p,0)*30%);--t:calc(14% - var(--p,0)*14%);--r:calc(6% + var(--p,0)*21%);--b:calc(8% - var(--p,0)*8%);
+  inset:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l) round calc(999px - var(--p,0)*999px) calc(999px - var(--p,0)*999px) calc(18px - var(--p,0)*18px) calc(18px - var(--p,0)*18px))}
+.arch img{position:absolute;top:var(--t);bottom:var(--b);left:var(--l);right:var(--r);width:auto;height:auto;max-width:none;object-fit:cover;object-position:50% 38%;transform:scale(calc(1.12 - var(--p,0)*.12));transform-origin:70% 50%}
+.hero .after{position:absolute;inset:auto 0 0 0;z-index:3;padding:0 4vw 10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;opacity:calc((var(--p,0) - .62)*3.2);transform:translateY(calc((1 - var(--p,0))*40px));pointer-events:none}
+.hero .after h2{font-size:clamp(38px,4.3vw,70px);width:21vw;color:var(--cream)}
+.hero .after p{width:20vw;color:rgba(246,240,230,.78);font-size:17px}
+.wheat{position:absolute;z-index:2;right:2.4%;top:50%;width:56px;transform:translateY(-50%);color:var(--gold2);opacity:calc(.9 - var(--p,0)*2)}
+.wheat path,.wheat ellipse{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);transition:stroke-dashoffset 2.4s var(--ease)}
+.ready .wheat path,.ready .wheat ellipse{stroke-dashoffset:0}
+.scrollhint{position:absolute;z-index:3;left:6vw;bottom:34px;font-size:13px;color:rgba(246,240,230,.55);display:flex;align-items:center;gap:10px;opacity:calc(1 - var(--p,0)*5)}
+.scrollhint span{width:1px;height:34px;background:linear-gradient(var(--cream),transparent);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- la maison ---------- */
+.maison{padding:150px 0 140px;position:relative}
+.maison .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:center}
+.maison .ph{position:relative}
+.maison .ph img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:6px;box-shadow:0 40px 80px -40px rgba(42,41,39,.55)}
+.maison .ph .stamp{position:absolute;right:-46px;bottom:-46px;width:132px;height:132px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.maison h2{margin-bottom:34px}
+.maison .txt p{color:var(--soft);max-width:520px;margin-bottom:18px}
+.maison blockquote{margin:38px 0 0;padding-top:30px;border-top:1px solid var(--line);font:400 clamp(24px,2.4vw,32px)/1.3 "Bodoni Moda",serif;color:var(--ink);max-width:520px}
+.maison cite{display:block;margin-top:14px;font:500 14.5px "Hanken Grotesk";font-style:normal;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:110px;border-top:1px solid var(--line)}
+.facts div{padding:30px 30px 0 0}
+.facts div+div{padding-left:30px;border-left:1px solid var(--line)}
+.facts b{display:block;font:500 26px/1.15 "Bodoni Moda",serif;margin-bottom:8px}
+.facts span{color:var(--soft);font-size:15.5px}
+
+/* ---------- la vitrine (défilement horizontal) ---------- */
+.vitrine{position:relative;background:var(--crumb)}
+.vitrine .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:84px}
+.vitrine .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:0 6vw;margin-bottom:36px}
+.vitrine .head p{max-width:380px;color:var(--soft)}
+.track{display:flex;gap:28px;padding:0 6vw;will-change:transform}
+.card{flex:none;width:clamp(230px,min(24vw,36vh),360px)}
+.card figure{position:relative;overflow:hidden;border-radius:6px;aspect-ratio:3/4;background:#d9cfbf}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card h3{font-size:25px;margin-top:18px;line-height:1.15}
+.card p{font-size:15px;color:var(--soft);margin-top:6px}
+.card.tall{width:clamp(270px,min(30vw,45vh),440px)}
+.progress{height:1px;background:var(--line);margin:34px 6vw 0;position:relative}
+.progress i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--h,0))}
+
+/* ---------- grands moments + commande ---------- */
+.moments{background:var(--ink);color:var(--cream);padding:150px 0}
+.moments .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.moments .stack{position:relative;height:720px}
+.moments .stack img{position:absolute;object-fit:cover;border-radius:6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.moments .stack .a{left:0;top:0;width:68%;height:80%}
+.moments .stack .b{right:0;bottom:0;width:52%;height:58%;outline:10px solid var(--ink)}
+.moments h2{color:var(--cream);margin-bottom:26px}
+.moments .lead{color:rgba(246,240,230,.72);max-width:520px}
+.order{margin-top:46px;padding:34px;border-radius:10px;background:var(--ink2);box-shadow:inset 0 0 0 1px rgba(246,240,230,.08)}
+.order h3{font-size:28px;margin-bottom:6px}
+.order .note{font-size:14.5px;color:rgba(246,240,230,.62);margin-bottom:26px}
+.field{margin-bottom:22px}
+.field>label,.field>span{display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:rgba(246,240,230,.86)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(246,240,230,.22);font-size:15px;transition:background .3s,color .3s,box-shadow .3s}
+.chips button:hover{box-shadow:inset 0 0 0 1px rgba(246,240,230,.6)}
+.chips button[aria-pressed=true]{background:var(--cream);color:var(--ink);box-shadow:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper{display:flex;align-items:center;height:50px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(246,240,230,.22);width:max-content}
+.stepper button{width:50px;height:50px;font-size:20px;border-radius:50%}
+.stepper button:hover{background:rgba(246,240,230,.08)}
+.stepper output{min-width:96px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=date],input[type=text]{width:100%;height:50px;padding:0 18px;border-radius:999px;border:0;background:rgba(246,240,230,.06);box-shadow:inset 0 0 0 1px rgba(246,240,230,.22);color-scheme:dark;caret-color:var(--gold2);transition:box-shadow .3s}
+input:focus{outline:none;box-shadow:inset 0 0 0 1px var(--gold2)}
+input::placeholder{color:rgba(246,240,230,.45)}
+.err{display:none;margin-top:8px;font-size:14px;color:#f0a58c}
+.field.bad .err{display:block}.field.bad input{box-shadow:inset 0 0 0 1px #f0a58c}
+.recap{margin-top:8px;padding-top:24px;border-top:1px solid rgba(246,240,230,.12);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.recap p{font-size:15px;color:rgba(246,240,230,.78);max-width:330px}
+.recap b{color:var(--cream)}
+
+/* ---------- distributeur ---------- */
+.distri{background:var(--yolk);color:var(--ink);overflow:hidden}
+.distri .w{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center;padding-top:110px;padding-bottom:110px}
+.distri .ph{position:relative;justify-self:center}
+.distri .ph img{width:min(380px,80vw);border-radius:6px;box-shadow:0 40px 70px -35px rgba(60,45,0,.55)}
+.distri .clock{position:absolute;left:-58px;top:46px;width:116px;height:116px;border-radius:50%;background:var(--ink);color:var(--yolk);display:grid;place-items:center;text-align:center;font:500 25px/1 "Bodoni Moda",serif;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.distri .clock small{display:block;font:600 12.5px "Hanken Grotesk";margin-top:6px;color:var(--cream)}
+.distri h2{font-size:clamp(40px,5vw,76px)}
+.distri p{max-width:500px;margin-top:24px;font-size:18px;color:#3d3510}
+.distri ul{list-style:none;margin-top:32px;display:grid;gap:14px}
+.distri li{display:flex;gap:14px;align-items:baseline;font-weight:500}
+.distri li svg{flex:none;transform:translateY(3px)}
+
+/* ---------- horaires ---------- */
+.visit{padding:150px 0 120px}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
+.hours{margin-top:40px;border-top:1px solid var(--line)}
+.hours div{display:grid;grid-template-columns:200px 1fr;padding:16px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;transition:background .3s}
+.hours div span:first-child{font-weight:600}
+.hours div.today{background:var(--crumb);border-radius:4px}
+.hours div.today span:first-child:after{content:" · aujourd’hui";font-weight:500;color:var(--gold)}
+.hours .off{color:var(--soft)}
+.visit .card2{position:relative;border-radius:8px;overflow:hidden;background:var(--ink);color:var(--cream)}
+.visit .card2 img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.visit .card2 .in{padding:32px 34px 36px}
+.visit address{font-style:normal;font:500 27px/1.25 "Bodoni Moda",serif}
+.contact{display:grid;gap:12px;margin-top:24px}
+.contact a{display:flex;align-items:center;gap:14px;font-size:16.5px;color:rgba(246,240,230,.85);transition:color .3s}
+.contact a:hover{color:#fff}
+.contact a svg{flex:none;color:var(--gold2)}
+.visit .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+footer{background:var(--ink);color:rgba(246,240,230,.7);padding:70px 0 40px;font-size:15px}
+footer .top{display:flex;justify-content:space-between;align-items:center;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(246,240,230,.1)}
+footer .big{font:500 clamp(30px,3.4vw,48px)/1.05 "Bodoni Moda",serif;color:var(--cream);max-width:16ch}
+footer .bot{display:flex;justify-content:space-between;gap:20px;padding-top:28px;flex-wrap:wrap;font-size:14px}
+footer a:hover{color:var(--cream)}
+
+.maison,.distri,.moments,.visit{overflow-x:clip}
+/* révélations discrètes */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  .w{padding:0 22px}
+  header .w{padding:0 18px;height:70px}
+  .brand .badge{width:42px;height:42px}.brand b{font-size:18px}.brand small{font-size:11.5px}
+  nav a.l,nav .btn{display:none}.burger{display:flex}
+  .hero{height:auto}
+  .hero .stick{position:relative;height:auto;min-height:0;padding:104px 22px 0;overflow:visible}
+  .hero .copy{position:relative;width:auto;padding:0;opacity:1;transform:none}
+  .hero h1{font-size:clamp(46px,13.4vw,64px)}
+  .arch{position:relative;inset:auto;margin:40px 0 0;height:118vw;max-height:620px;clip-path:inset(0 round 999px 999px 10px 10px)}
+  .arch img{inset:0;width:100%;height:100%;transform:none;object-position:60% 40%}
+  .hero .after,.wheat,.scrollhint{display:none}
+  .hero{padding-bottom:70px}
+  .maison{padding:90px 0}
+  .maison .grid,.moments .grid,.distri .w,.visit .grid{grid-template-columns:1fr;gap:50px}
+  .maison .ph .stamp{right:-6px;bottom:-40px;width:104px;height:104px}
+  .facts{grid-template-columns:1fr;margin-top:70px}
+  .facts div,.facts div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .vitrine .pin{position:relative;height:auto;padding:90px 0}
+  .vitrine .head{flex-direction:column;align-items:flex-start;gap:18px;padding:0 22px}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 8px;scrollbar-width:none;transform:none!important}
+  .track::-webkit-scrollbar{display:none}
+  .card,.card.tall{width:76vw;scroll-snap-align:start}
+  .progress{display:none}
+  .moments{padding:90px 0}
+  .moments .stack{height:440px}
+  .order{padding:24px 20px}
+  .row{grid-template-columns:1fr}
+  .distri .w{padding-top:80px;padding-bottom:80px}
+  .distri .clock{left:-14px;top:-24px;width:96px;height:96px;font-size:21px}
+  .visit{padding:90px 0}
+  .hours div{grid-template-columns:118px 1fr;padding:14px 10px}
+  .hours div.today span:first-child:after{content:"";}
+  footer .top{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 .ln span,.fade,.rv{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="badge" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="98" fill="#2a2927"/>
+      <circle cx="100" cy="100" r="61" fill="none" stroke="#f6f0e6" stroke-width="1.4"/>
+      <path id="arcTop" d="M28 100a72 72 0 0 1 144 0" fill="none"/>
+      <path id="arcBot" d="M22 100a78 78 0 0 0 156 0" fill="none"/>
+      <text font-family="Bodoni Moda,serif" font-size="15.5" font-weight="600" fill="#f6f0e6" letter-spacing="1.6"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">BOULANGERIE PATISSERIE</textPath></text>
+      <text font-family="Bodoni Moda,serif" font-size="17" fill="#f6f0e6" letter-spacing=".6"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">Benjamin BRUNIAUX</textPath></text>
+      <g opacity=".16" fill="#f6f0e6"><ellipse cx="88" cy="70" rx="9" ry="20" transform="rotate(-28 88 70)"/><ellipse cx="112" cy="74" rx="9" ry="20" transform="rotate(30 112 74)"/><ellipse cx="86" cy="104" rx="9" ry="20" transform="rotate(-30 86 104)"/><ellipse cx="114" cy="108" rx="9" ry="20" transform="rotate(30 114 108)"/><path d="M99 60v80" stroke="#f6f0e6" stroke-width="2"/></g>
+      <text x="86" y="104" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="52" font-weight="500" fill="none" stroke="#f6f0e6" stroke-width="1.3">B</text>
+      <text x="113" y="128" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="52" font-weight="500" fill="none" stroke="#f6f0e6" stroke-width="1.3">B</text>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ic-fb" viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#2a2927"/><path d="m6 10.2 2.6 2.6L14.2 7" fill="none" stroke="#f2c218" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="w">
+    <a class="brand" href="#top" aria-label="Boulangerie-Pâtisserie Benjamin Bruniaux, accueil">
+      <svg class="badge" aria-hidden="true"><use href="#badge"/></svg>
+      <span><b>Bruniaux</b><small>Boulangerie · Pâtisserie</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a class="l" href="#maison">La maison</a>
+      <a class="l" href="#vitrine">La vitrine</a>
+      <a class="l" href="#commande">Gâteaux sur commande</a>
+      <a class="l" href="#horaires">Horaires</a>
+      <a class="btn btn-cream" href="tel:+33327755676">03 27 75 56 76</a>
+      <a class="burger" href="#horaires" aria-label="Horaires et contact"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="stick">
+    <div class="copy">
+      <h1><span class="ln"><span>Boulangerie</span></span><span class="ln"><span>Pâtisserie</span></span></h1>
+      <p class="sig fade">Benjamin Bruniaux</p>
+      <p class="lede fade">Pain, viennoiseries et gâteaux faits maison, au 5 rue Faidherbe à Walincourt-Selvigny.</p>
+      <div class="acts fade">
+        <a class="btn btn-cream" href="#commande">Commander un gâteau <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn-line" href="#horaires">Horaires &amp; accès</a>
+      </div>
+      <p class="status fade" id="status" aria-live="polite"><i></i><span>Chargement des horaires…</span></p>
+    </div>
+    <div class="arch" aria-hidden="true"><img src="photos/piece-montee.jpg" alt=""></div>
+    <svg class="wheat" viewBox="0 0 60 220" aria-hidden="true">
+      <path d="M30 218V20" style="--len:200"/>
+      <ellipse cx="22" cy="44" rx="6" ry="14" transform="rotate(-24 22 44)" style="--len:66"/><ellipse cx="38" cy="44" rx="6" ry="14" transform="rotate(24 38 44)" style="--len:66"/>
+      <ellipse cx="22" cy="72" rx="6" ry="14" transform="rotate(-24 22 72)" style="--len:66"/><ellipse cx="38" cy="72" rx="6" ry="14" transform="rotate(24 38 72)" style="--len:66"/>
+      <ellipse cx="22" cy="100" rx="6" ry="14" transform="rotate(-24 22 100)" style="--len:66"/><ellipse cx="38" cy="100" rx="6" ry="14" transform="rotate(24 38 100)" style="--len:66"/>
+      <ellipse cx="30" cy="20" rx="5" ry="13" style="--len:60"/>
+    </svg>
+    <div class="after">
+      <h2>Pour les jours qui comptent.</h2>
+      <p>Pièces montées, gâteaux d’anniversaire, de baptême ou de mariage : chaque commande est imaginée et décorée à la main, à la boulangerie.</p>
+    </div>
+    <div class="scrollhint" aria-hidden="true"><span></span>Faites défiler</div>
+  </div>
+</section>
+
+<section class="maison" id="maison">
+  <div class="w">
+    <div class="grid">
+      <div class="ph rv">
+        <img src="photos/facade.jpg" alt="La façade de la boulangerie au 5 rue Faidherbe, avec son enseigne grise et le distributeur jaune" loading="lazy">
+        <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><use href="#badge"/></svg>
+      </div>
+      <div class="txt rv">
+        <h2>Une histoire de famille, rue Faidherbe.</h2>
+        <p>Benjamin Bruniaux a toujours voulu être boulanger. Son grand-père tenait une boulangerie à Cauroir, et sur ses six frères, trois ont choisi le même métier.</p>
+        <p>Après ses débuts à Ligny-en-Cambrésis puis huit années à Rumilly-en-Cambrésis, il reprend la boulangerie de Walincourt-Selvigny en 2022. Il refait tout l’intérieur lui-même en six semaines, remet le fournil aux normes, et ouvre avec Amélie à ses côtés.</p>
+        <blockquote>« Le beurre des petits pains, c’est de l’AOP de Poitou-Charentes. C’est le meilleur ! »<cite>Benjamin Bruniaux, boulanger-pâtissier</cite></blockquote>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div><b>Fait maison</b><span>Pain, viennoiseries et pâtisseries préparés sur place, chaque jour.</span></div>
+      <div><b>Titulaire du CAP</b><span>Plus de quinze ans de métier, du fournil à la vitrine.</span></div>
+      <div><b>Recommandé à 100 %</b><span>Par les clients qui ont laissé un avis sur Facebook.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="vitrine" id="vitrine">
+  <div class="pin">
+    <div class="head">
+      <h2>La vitrine</h2>
+      <p>Ce qui sort du laboratoire en ce moment. Les fraisiers et les tartes suivent la saison, les beignets partent vite.</p>
+    </div>
+    <div class="track" id="track">
+      <article class="card"><figure><img src="photos/fraisier-rose.jpg" alt="Fraisier décoré d’une rose et d’un ruban rose en vitrine" loading="lazy" style="object-position:30% 50%"></figure><h3>Fraisier</h3><p>Crème légère, fraises fraîches, ruban et rose en sucre.</p></article>
+      <article class="card tall"><figure><img src="photos/tartelettes-fraises.jpg" alt="Plaque de tartelettes aux fraises" loading="lazy"></figure><h3>Tartelettes aux fraises</h3><p>Pâte sablée, crème pâtissière, fraises tranchées à la main.</p></article>
+      <article class="card"><figure><img src="photos/beignets.jpg" alt="Beignets sucrés garnis sur une étagère" loading="lazy"></figure><h3>Beignets</h3><p>Garnis à la confiture ou à la pâte à tartiner.</p></article>
+      <article class="card"><figure><img src="photos/tropezienne-fraises.jpg" alt="Brioche au sucre perlé garnie de crème et de fraises" loading="lazy"></figure><h3>Tropézienne aux fraises</h3><p>Brioche au sucre perlé, crème et fraises.</p></article>
+      <article class="card tall"><figure><img src="photos/gaufres.jpg" alt="Gaufres garnies de chocolat présentées sur des étagères en bois" loading="lazy"></figure><h3>Gaufres gourmandes</h3><p>Nappées et garnies, à emporter.</p></article>
+      <article class="card"><figure><img src="photos/gateau-framboises.jpg" alt="Gâteau chiffre aux framboises, roses et perles dorées" loading="lazy" style="object-position:50% 30%"></figure><h3>Gâteau chiffre</h3><p>Chantilly, framboises, fleurs et perles dorées.</p></article>
+      <article class="card"><figure><img src="photos/gateau-dore.jpg" alt="Gâteau crème et or avec initiales dorées" loading="lazy" style="object-position:50% 70%"></figure><h3>Layer cake personnalisé</h3><p>Initiales, dorures et décor choisis avec vous.</p></article>
+      <article class="card tall"><figure><img src="photos/wedding-cake.jpg" alt="Wedding cake à trois étages, crème, dentelle et verdure" loading="lazy" style="object-position:50% 60%"></figure><h3>Wedding cake</h3><p>Étages, dentelle de sucre et fleurs fraîches.</p></article>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+</section>
+
+<section class="moments" id="commande">
+  <div class="w">
+    <div class="grid">
+      <div class="stack rv">
+        <img class="a" src="photos/gateau-dore.jpg" alt="Gâteau crème et or décoré de roses, d’une feuille dorée et d’initiales" loading="lazy" style="object-position:50% 45%">
+        <img class="b" src="photos/wedding-cake.jpg" alt="" loading="lazy" style="object-position:50% 20%">
+      </div>
+      <div class="rv">
+        <h2>Pièces montées et gâteaux sur commande.</h2>
+        <p class="lead">Baptême, communion, mariage ou anniversaire des petits : dites-nous l’occasion, le nombre de parts et le thème. Benjamin vous rappelle pour finaliser le décor.</p>
+
+        <form class="order" id="order" novalidate>
+          <h3>Préparer ma demande</h3>
+          <p class="note">Pensez à réserver vos commandes à l’avance, surtout pour les week-ends.</p>
+          <div class="field">
+            <span id="occ-l">L’occasion</span>
+            <div class="chips" role="group" aria-labelledby="occ-l" id="occ">
+              <button type="button" aria-pressed="true">Anniversaire</button>
+              <button type="button" aria-pressed="false">Baptême</button>
+              <button type="button" aria-pressed="false">Communion</button>
+              <button type="button" aria-pressed="false">Mariage</button>
+              <button type="button" aria-pressed="false">Autre</button>
+            </div>
+          </div>
+          <div class="field">
+            <span id="kind-l">Le gâteau</span>
+            <div class="chips" role="group" aria-labelledby="kind-l" id="kind">
+              <button type="button" aria-pressed="true">Gâteau décoré</button>
+              <button type="button" aria-pressed="false">Pièce montée</button>
+              <button type="button" aria-pressed="false">Gâteau chiffre</button>
+              <button type="button" aria-pressed="false">Wedding cake</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <span id="parts-l">Nombre de parts</span>
+              <div class="stepper" role="group" aria-labelledby="parts-l">
+                <button type="button" id="minus" aria-label="Moins de parts">−</button>
+                <output id="parts" aria-live="polite">12 parts</output>
+                <button type="button" id="plus" aria-label="Plus de parts">+</button>
+              </div>
+            </div>
+            <div class="field" id="f-date">
+              <label for="date">Pour le</label>
+              <input type="date" id="date" required>
+              <p class="err" id="date-err">Choisissez une date à partir de dans 5 jours.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="theme">Thème ou prénom à écrire <span style="font-weight:400;opacity:.6">(facultatif)</span></label>
+            <input type="text" id="theme" placeholder="Ex. : thème jungle, « Joyeux anniversaire Léa »" maxlength="80">
+          </div>
+          <div class="recap">
+            <p id="recap">Anniversaire · gâteau décoré · 12 parts</p>
+            <button class="btn btn-cream" type="submit">Envoyer ma demande <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="distri" aria-labelledby="distri-t">
+  <div class="w">
+    <div class="ph rv">
+      <img src="photos/distributeur.jpg" alt="Le distributeur de baguettes jaune devant la boulangerie" loading="lazy">
+      <div class="clock">24/7<small>même fermé</small></div>
+    </div>
+    <div class="rv">
+      <h2 id="distri-t">Une baguette chaude, même le lundi.</h2>
+      <p>Devant la boutique, le distributeur garde les baguettes au chaud quand la boulangerie est fermée. Elles y sont déposées fraîchement cuites.</p>
+      <ul>
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#ic-check"/></svg>Accessible 24 h/24, 7 j/7, juste à gauche de l’entrée</li>
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#ic-check"/></svg>Baguettes cuites à la boulangerie, pas réchauffées</li>
+        <li><svg width="20" height="20" aria-hidden="true"><use href="#ic-check"/></svg>Pratique en rentrant tard ou le jour de fermeture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="horaires">
+  <div class="w">
+    <div class="grid">
+      <div class="rv">
+        <h2>Horaires</h2>
+        <div class="hours" id="hours"></div>
+        <p style="margin-top:18px;font-size:14.5px;color:var(--soft)">Les fermetures exceptionnelles et les horaires des jours fériés sont annoncés sur la page Facebook.</p>
+      </div>
+      <div class="card2 rv">
+        <img src="photos/facade.jpg" alt="" loading="lazy">
+        <div class="in">
+          <address>5 rue Faidherbe<br>59127 Walincourt-Selvigny</address>
+          <div class="contact">
+            <a href="tel:+33327755676"><svg width="22" height="22" aria-hidden="true"><use href="#ic-phone"/></svg>03 27 75 56 76</a>
+            <a href="mailto:benjamin.59@hotmail.com"><svg width="22" height="22" aria-hidden="true"><use href="#ic-mail"/></svg>benjamin.59@hotmail.com</a>
+            <a href="https://www.facebook.com/profile.php?id=100083242903556" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#ic-fb"/></svg>1,8 K abonnés sur Facebook</a>
+          </div>
+          <div class="acts">
+            <a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&amp;query=5+rue+Faidherbe+59127+Walincourt-Selvigny" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#ic-pin"/></svg>Itinéraire</a>
+            <a class="btn btn-line" href="tel:+33327755676">Appeler</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="top">
+      <p class="big">Le bon pain du village, depuis 2022 rue Faidherbe.</p>
+      <svg width="110" height="110" aria-hidden="true"><use href="#badge"/></svg>
+    </div>
+    <div class="bot">
+      <span>© Boulangerie-Pâtisserie Benjamin Bruniaux · Walincourt-Selvigny</span>
+      <span>Maquette réalisée par <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),120));
+  $$('.wheat path,.wheat ellipse').forEach(p=>{try{const l=Math.ceil(p.getTotalLength());p.style.setProperty('--len',l)}catch(e){}});
+
+  /* Horaires réels (Mappy) : 0=dimanche */
+  const H={0:[[7,0,12,0]],1:[],2:[[6,30,12,30],[16,0,19,0]],3:[[6,30,12,30],[16,0,19,0]],4:[[6,30,12,30],[16,0,19,0]],5:[[6,30,12,30],[16,0,19,0]],6:[[6,30,13,0]]};
+  const D=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const f=(h,m)=>h+'h'+(m?String(m).padStart(2,'0'):'');
+  const now=new Date(),d=now.getDay(),t=now.getHours()*60+now.getMinutes();
+  $('#hours').innerHTML=[2,3,4,5,6,0,1].map(i=>`<div class="${i===d?'today':''}"><span>${D[i]}</span><span class="${H[i].length?'':'off'}">${H[i].length?H[i].map(r=>f(r[0],r[1])+' – '+f(r[2],r[3])).join('  ·  '):'Fermé · distributeur ouvert'}</span></div>`).join('');
+  const st=$('#status'); let msg,open=false;
+  const today=H[d].map(r=>[r[0]*60+r[1],r[2]*60+r[3]]);
+  const cur=today.find(r=>t>=r[0]&&t<r[1]);
+  if(cur){open=true;msg=`<b>Ouvert</b> · ferme à ${f(Math.floor(cur[1]/60),cur[1]%60)}`}
+  else{
+    const nxt=today.find(r=>t<r[0]);
+    if(nxt) msg=`<b>Fermé</b> · réouvre à ${f(Math.floor(nxt[0]/60),nxt[0]%60)}`;
+    else{let k=1;while(!H[(d+k)%7].length)k++;const r=H[(d+k)%7][0];msg=`<b>Fermé</b> · réouvre ${k===1?'demain':D[(d+k)%7].toLowerCase()} à ${f(r[0],r[1])}`}
+  }
+  st.classList.toggle('closed',!open);st.querySelector('span').innerHTML=msg;
+
+  /* défilement : héros + vitrine */
+  const hero=$('#hero'),hdr=$('header'),vit=$('#vitrine'),track=$('#track'),bar=$('#bar');
+  const mq=matchMedia('(max-width:900px)');
+  function sizeVit(){ if(mq.matches){vit.style.height='';return} vit.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px' }
+  let tick=false;
+  function frame(){
+    tick=false; const y=scrollY;
+    hdr.classList.toggle('sc',y>40);
+    if(!mq.matches){
+      const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;
+      const p=Math.min(1,Math.max(0,-r.top/span));
+      hero.style.setProperty('--p',(1-Math.pow(1-p,2.2)).toFixed(4));
+      const v=vit.getBoundingClientRect(),vs=vit.offsetHeight-innerHeight;
+      const h=Math.min(1,Math.max(0,-v.top/vs));
+      track.style.transform=`translate3d(${-h*Math.max(0,track.scrollWidth-innerWidth)}px,0,0)`;
+      bar.style.setProperty('--h',h.toFixed(4));
+    }
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',()=>{sizeVit();frame()});
+  addEventListener('load',()=>{sizeVit();frame()});sizeVit();frame();
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.rv').forEach(el=>io.observe(el));
+
+  /* demande de gâteau */
+  const pick=g=>$$(g+' button').forEach(b=>b.addEventListener('click',()=>{$$(g+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');recap()}));
+  pick('#occ');pick('#kind');
+  let parts=12; const out=$('#parts');
+  const setP=n=>{parts=Math.min(150,Math.max(6,n));out.textContent=parts+' parts';$('#minus').disabled=parts<=6;recap()};
+  $('#minus').onclick=()=>setP(parts-(parts>20?5:2));$('#plus').onclick=()=>setP(parts+(parts>=20?5:2));
+  const date=$('#date'),min=new Date();min.setDate(min.getDate()+5);
+  const iso=x=>x.toISOString().slice(0,10); date.min=iso(min);
+  const val=s=>$(s+' button[aria-pressed=true]').textContent;
+  function recap(){
+    let s=`${val('#occ')} · ${val('#kind').toLowerCase()} · ${parts} parts`;
+    if(date.value){s+=' · le '+new Date(date.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+    $('#recap').innerHTML=s.replace(/^([^·]+)/,'<b>$1</b>');
+  }
+  date.addEventListener('change',()=>{$('#f-date').classList.remove('bad');recap()});
+  $('#theme').addEventListener('input',recap);
+  $('#order').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!date.value||date.value<date.min){$('#f-date').classList.add('bad');date.focus();return}
+    const body=`Bonjour,%0D%0A%0D%0AJe souhaite commander : ${encodeURIComponent($('#recap').textContent)}.%0D%0AThème / inscription : ${encodeURIComponent($('#theme').value||'à définir ensemble')}.%0D%0A%0D%0AMerci de me recontacter.`;
+    location.href=`mailto:benjamin.59@hotmail.com?subject=${encodeURIComponent('Commande de gâteau – '+val('#occ'))}&body=${body}`;
+  });
+  setP(12);
+})();
+</script>
+</body>
+</html>
