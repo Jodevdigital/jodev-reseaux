@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toilett’Uguette · Salon de toilettage à Caudry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--ink:#0c0b0a;--ink2:#151311;--latte:#b59a80;--latte2:#d8c1a8;--cream:#f3ece3;--paper:#ece3d6;--brown:#2a211b;--mute:#9d9286;--line:rgba(243,236,227,.12);--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--cream);font:300 17px/1.65 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+::selection{background:var(--latte);color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--latte2);outline-offset:3px}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
+.bd{font-family:"Bodoni Moda",Didot,serif;font-weight:400}
+.grain{position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 32px;border-radius:999px;font:500 13px Jost;letter-spacing:.16em;text-transform:uppercase;overflow:hidden;isolation:isolate;transition:color .5s var(--e)}
+.btn:before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--cream);transform:translateY(101%);transition:transform .6s var(--e);z-index:-1}
+.btn:hover:before{transform:none}
+.btn-a{background:var(--latte);color:var(--ink)}
+.btn-o{box-shadow:inset 0 0 0 1px rgba(243,236,227,.4)}.btn-o:hover{color:var(--ink)}
+.btn-d{background:var(--ink);color:var(--cream)}.btn-d:before{background:var(--latte)}.btn-d:hover{color:var(--ink)}
+
+/* curseur */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .4s}
+.cur.on{opacity:1}
+.cur i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.cur b{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff;transition:width .45s var(--e),height .45s var(--e),margin .45s var(--e),background .45s}
+.cur.big b{width:96px;height:96px;margin:-48px 0 0 -48px;background:#fff}
+.cur span{position:absolute;transform:translate(-50%,-50%);font:500 10.5px Jost;letter-spacing:.2em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .3s;white-space:nowrap}
+.cur.big span{opacity:1}
+@media (pointer:coarse){.cur{display:none}}
+
+/* chargement */
+.load{position:fixed;inset:0;z-index:150;display:grid;place-items:center;pointer-events:none}
+.load .cols{position:absolute;inset:0;display:flex}
+.load .cols i{flex:1;background:var(--ink2);transition:transform 1.1s var(--e)}
+.load.out .cols i{transform:translateY(-101%)}
+.load .cols i:nth-child(2){transition-delay:.06s}.load .cols i:nth-child(3){transition-delay:.12s}.load .cols i:nth-child(4){transition-delay:.18s}.load .cols i:nth-child(5){transition-delay:.24s}
+.load svg{position:relative;width:150px;overflow:visible;transition:opacity .5s,transform 1s var(--e)}
+.load .u{fill:none;stroke:var(--latte2);stroke-width:1.2;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s var(--e) forwards}
+.load .paw{fill:none;stroke:var(--cream);stroke-width:1.4;stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s .7s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.load .n{position:absolute;right:44px;bottom:30px;font:400 64px/1 "Bodoni Moda";color:var(--latte2);transition:opacity .4s}
+.load.out svg,.load.out .n{opacity:0}.load.out svg{transform:translateY(-40px)}
+
+/* en-tête */
+header{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 44px;transition:transform .7s var(--e)}
+header.hide{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:14px;mix-blend-mode:difference}
+.logo .mono{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);display:grid;place-items:center;font:400 22px "Bodoni Moda"}
+.logo .nm{font:400 13px Jost;letter-spacing:.34em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:10px}
+.menu{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(12,11,10,.5);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line)}
+.menu a{padding:10px 18px;border-radius:999px;font-size:13px;letter-spacing:.08em;transition:background .4s,color .4s}
+.menu a:hover{background:var(--cream);color:var(--ink)}
+nav .btn{height:48px;padding:0 24px;font-size:12px}
+
+/* 1 · le carrousel des vedettes */
+.hero{position:relative;height:280vh}
+.hero .pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 55%,#1c1815,var(--ink) 70%)}
+.scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 42%}
+.world{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.cd{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:999px 999px 18px 18px;overflow:hidden;backface-visibility:visible;background:#222}
+.cd img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cd:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(216,193,168,.3)}
+.wm{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;transform-style:preserve-3d;pointer-events:none}
+.wm h1{font:400 clamp(64px,13.2vw,250px)/.9 "Bodoni Moda";letter-spacing:-.03em;color:var(--cream)}
+.wm h1 .ch{display:inline-block;will-change:transform}
+.wm h1 .br{display:none}
+.wm h1 .ch.l{color:var(--latte2)}
+.hero .bot{position:absolute;left:44px;right:44px;bottom:34px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;z-index:5}
+.hero .bot .s{font:400 clamp(22px,2vw,30px)/1.15 "Bodoni Moda"}
+.hero .bot .s em{font-style:normal;color:var(--latte2)}
+.hero .bot .c{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.hero .bot .c i{display:block;width:1px;height:46px;background:linear-gradient(var(--latte2),transparent);animation:dr 2s var(--e) infinite;transform-origin:top}
+@keyframes dr{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .bot .r{justify-self:end;text-align:right;font-size:14px;color:var(--mute);line-height:1.5}
+.hero .bot .r b{display:block;font:400 30px "Bodoni Moda";color:var(--cream)}
+.hero .fade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;z-index:6}
+.drag{position:absolute;inset:0;z-index:2;cursor:grab}
+.drag:active{cursor:grabbing}
+
+/* 2 · la vitrine s'ouvre */
+.vit{position:relative;height:300vh}
+.vit .pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ink)}
+.vit .hole{position:absolute;inset:0;clip-path:circle(var(--r,0px) at 50% 50%);will-change:clip-path}
+.vit .hole img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.35))}
+.vit .hole:after{content:"";position:absolute;inset:0;background:rgba(12,11,10,var(--d,.15))}
+.vit .seed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 140px/1 "Bodoni Moda";color:var(--latte2);transition:opacity .3s}
+.vit .lines{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 30px;z-index:2}
+.vit .ln{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font:400 clamp(36px,4.8vw,78px)/1.12 "Bodoni Moda";letter-spacing:-.015em;padding:0 30px}
+.vit .ln .w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);transition:opacity .9s var(--e),transform .9s var(--e),filter .9s var(--e)}
+.vit .ln.on .w{opacity:1;transform:none;filter:none}
+.vit .ln.on small{opacity:1}
+.vit .ln em{font-style:normal;color:var(--latte2)}
+.vit .ln small{display:block;opacity:0;transition:opacity 1s .5s;margin-top:26px;font:300 16px Jost;letter-spacing:.06em;color:rgba(243,236,227,.75)}
+
+/* 3 · trois univers (fond clair) */
+.uni{background:var(--paper);color:var(--brown);padding:150px 0 140px;overflow:hidden;border-radius:44px 44px 0 0;position:relative;z-index:2;margin-top:-44px}
+.mq{display:flex;white-space:nowrap;will-change:transform}
+.mq .it{display:inline-flex;align-items:center;gap:3.2vw;padding-right:3.2vw;font:400 clamp(70px,10vw,170px)/1.08 "Bodoni Moda";letter-spacing:-.025em}
+.mq .it .o{color:transparent;-webkit-text-stroke:1.2px var(--brown)}
+.mq .pl{flex:none;width:clamp(120px,14vw,230px);height:clamp(76px,8.4vw,136px);border-radius:999px;overflow:hidden}
+.mq .pl img{width:100%;height:100%;object-fit:cover}
+.mq .dot{width:.14em;height:.14em;border-radius:50%;background:var(--latte)}
+.row2{margin-top:10px}
+.uni .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;max-width:1260px;margin:110px auto 0;padding:0 44px}
+.uni .col{border-top:1px solid rgba(42,33,27,.2);padding-top:26px}
+.uni .col .n{font:400 18px "Bodoni Moda";color:#8a6f56}
+.uni .col h3{font:400 40px/1.05 "Bodoni Moda";margin:10px 0 14px}
+.uni .col p{color:#5f5247;font-size:16.5px}
+.uni .lead{max-width:1260px;margin:0 auto 70px;padding:0 44px;display:flex;justify-content:space-between;align-items:end;gap:40px}
+.uni .lead h2{font:400 clamp(40px,4.4vw,66px)/1.02 "Bodoni Moda";letter-spacing:-.02em}
+.uni .lead h2 em{font-style:normal;color:#8a6f56}
+.uni .lead p{max-width:24em;color:#5f5247}
+
+/* 4 · la pile de vedettes */
+.pile{background:var(--paper);color:var(--brown);padding:40px 0 170px;position:relative;z-index:2}
+.pile .g{max-width:1260px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.pile h2{font:400 clamp(48px,5.4vw,86px)/.98 "Bodoni Moda";letter-spacing:-.025em}
+.pile h2 em{font-style:normal;color:#8a6f56}
+.pile .t p{margin-top:26px;max-width:24em;color:#5f5247}
+.pile .cn{display:flex;align-items:baseline;gap:10px;margin-top:44px;font-size:14px;letter-spacing:.14em;color:#8a6f56}
+.pile .cn b{font:400 74px/1 "Bodoni Moda";color:var(--brown);letter-spacing:-.02em;min-width:1.1em}
+.pile .ctl{display:flex;gap:10px;margin-top:30px}
+.rnd{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(42,33,27,.3);display:grid;place-items:center;transition:background .4s,color .4s}
+.rnd:hover{background:var(--brown);color:var(--paper)}
+.stack{position:relative;height:620px;touch-action:pan-y}
+.pc{position:absolute;left:50%;top:50%;width:380px;height:540px;margin:-270px 0 0 -190px;padding:14px 14px 64px;background:#fbf8f3;border-radius:6px;box-shadow:0 30px 60px -20px rgba(42,33,27,.35),0 2px 6px rgba(42,33,27,.08);cursor:grab;will-change:transform;user-select:none}
+.pc:active{cursor:grabbing}
+.pc .im{width:100%;height:100%;overflow:hidden;border-radius:2px;background:#ddd}
+.pc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pc .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:baseline;font:400 23px "Bodoni Moda";color:var(--brown)}
+.pc .cap small{font:400 12px Jost;letter-spacing:.2em;text-transform:uppercase;color:#8a6f56}
+
+/* 5 · tarifs */
+.tar{background:var(--ink);padding:150px 0;border-radius:44px 44px 0 0;position:relative;z-index:3;margin-top:-44px}
+.tar .w{max-width:1320px;margin:0 auto;padding:0 44px}
+.tar .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.tar h2{font:400 clamp(48px,5.6vw,90px)/.98 "Bodoni Moda";letter-spacing:-.025em}
+.tar h2 em{font-style:normal;color:var(--latte2)}
+.tar .head p{max-width:24em;color:var(--mute)}
+.sim{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+.pv{position:relative;height:720px;border-radius:999px 999px 30px 30px;overflow:hidden;background:#171411}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s var(--e),transform 1.6s var(--e)}
+.pv img.on{opacity:1;transform:scale(var(--z,1))}
+.pv .word{position:absolute;inset:0;display:grid;place-items:center;font:400 120px "Bodoni Moda";color:rgba(216,193,168,.22);opacity:0;transition:opacity .9s}
+.pv .word.on{opacity:1}
+.pv .tag{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);white-space:nowrap;padding:12px 22px;border-radius:99px;background:rgba(12,11,10,.62);backdrop-filter:blur(10px);font-size:13px;letter-spacing:.1em}
+.panel{border-radius:30px;background:#141210;box-shadow:inset 0 0 0 1px var(--line);padding:46px 50px;display:flex;flex-direction:column}
+.q{margin-bottom:34px}
+.q>p{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;font-size:14px;color:var(--mute);letter-spacing:.04em}
+.q>p i{font:400 24px "Bodoni Moda";font-style:normal;color:var(--latte2)}
+.seg{display:inline-flex;padding:5px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.seg button{position:relative;z-index:1;padding:11px 26px;font-size:16px;transition:color .4s}
+.seg button.on{color:var(--ink)}
+.seg .pill{position:absolute;top:5px;bottom:5px;border-radius:999px;background:var(--cream);transition:left .6s var(--e),width .6s var(--e)}
+.kg{display:flex;align-items:center;gap:26px}
+.kg output{flex:none;width:130px;font:400 52px/1 "Bodoni Moda"}
+.kg output small{font:300 15px Jost;color:var(--mute);margin-left:4px}
+.range{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--latte) var(--p,10%),rgba(243,236,227,.16) var(--p,10%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(243,236,227,.16)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--latte)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 7px rgba(181,154,128,.22);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--cream);box-shadow:0 0 0 7px rgba(181,154,128,.22)}
+.cats{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+.cats span{transition:color .3s}.cats span.on{color:var(--latte2)}
+.opts,.chk{display:flex;flex-wrap:wrap;gap:9px}
+.op{padding:11px 19px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;transition:background .35s,color .35s,box-shadow .35s}
+.op:hover{box-shadow:inset 0 0 0 1px rgba(243,236,227,.45)}
+.op.on{background:var(--cream);color:var(--ink);box-shadow:none}
+.chk label{display:inline-flex;align-items:center;gap:10px;padding:9px 17px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;cursor:pointer;transition:box-shadow .3s,color .3s}
+.chk input{appearance:none;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(243,236,227,.45);transition:background .3s,box-shadow .3s}
+.chk input:checked{background:var(--latte2);box-shadow:inset 0 0 0 3px #141210,0 0 0 1px var(--latte2)}
+.chk label:has(input:checked){box-shadow:inset 0 0 0 1px var(--latte);color:var(--latte2)}
+.chk em{font-style:normal;color:var(--mute)}
+.res{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:10px 34px;align-items:end;padding-top:30px;border-top:1px solid var(--line)}
+.price{display:flex;align-items:flex-start;font:400 130px/1 "Bodoni Moda";letter-spacing:-.03em;grid-row:span 2}
+.dg{display:inline-block;height:1em;overflow:hidden}
+.dg span{display:flex;flex-direction:column;transition:transform 1.1s var(--e)}
+.dg span i{font-style:normal;height:1em;line-height:1}
+.price .eur{font-size:.36em;margin:.16em 0 0 .1em;color:var(--latte2)}
+.res .det{font-size:15px;color:var(--mute);line-height:1.55}
+.res .det b{display:block;font:400 24px/1.2 "Bodoni Moda";color:var(--cream);margin-bottom:4px}
+.note{margin-top:14px;font-size:13px;color:var(--mute)}
+
+/* 6 · venir */
+.inf{padding:150px 0 0;background:var(--ink);position:relative;z-index:3}
+.inf .w{max-width:1320px;margin:0 auto;padding:0 44px}
+.big-tel{display:block;font:400 clamp(54px,11vw,190px)/1 "Bodoni Moda";letter-spacing:-.03em;white-space:nowrap}
+.big-tel span{display:inline-block;transition:color .5s,transform .7s var(--e)}
+.big-tel:hover span{color:var(--latte2)}
+.big-tel:hover span:nth-child(odd){transform:translateY(-.05em)}
+.inf .k{font-size:14px;color:var(--mute);letter-spacing:.04em;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.inf .k:before{content:"";width:40px;height:1px;background:var(--latte)}
+.ig{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:60px;margin-top:100px;padding-top:44px;border-top:1px solid var(--line)}
+.ig h3{font-size:14px;font-weight:400;color:var(--mute);margin-bottom:16px}
+.ig .b{font:400 30px/1.25 "Bodoni Moda"}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:6px 0;border-bottom:1px solid rgba(243,236,227,.06)}td:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+tr.today td{color:var(--latte2)}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 16px;border-radius:99px;background:rgba(216,193,168,.1);font-size:14px;color:var(--latte2)}
+.open:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(216,193,168,.5)}70%{box-shadow:0 0 0 9px rgba(216,193,168,0)}100%{box-shadow:0 0 0 0 rgba(216,193,168,0)}}
+.open.no{color:var(--mute);background:rgba(243,236,227,.05)}.open.no:before{animation:none}
+.ig .m{color:var(--mute);font-size:15.5px;margin-top:8px}
+.ig .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+footer{position:relative;margin-top:150px;overflow:hidden}
+footer .wm2{display:flex;justify-content:center;font:400 15vw/1.02 "Bodoni Moda";letter-spacing:-.04em;color:var(--latte2);white-space:nowrap;overflow:hidden;padding-bottom:.04em}
+footer .wm2 span{display:inline-block;transform:translateY(var(--y,100%));will-change:transform}
+footer .row{border-top:1px solid var(--line);padding-top:24px!important;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1320px;margin:0 auto;padding:0 44px 36px;color:var(--mute);font-size:13.5px}
+footer a.j{color:var(--cream);border-bottom:1px solid var(--latte)}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--e),transform 1.2s var(--e)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  header{height:70px;padding:0 18px}.logo .nm{display:none}.menu{display:none}nav .btn{height:42px;padding:0 18px;font-size:11px}
+  .hero{height:240vh}.scene{perspective:900px}
+  .hero .bot{left:20px;right:20px;bottom:26px;grid-template-columns:1fr auto}.hero .bot .c{display:none}.hero .bot .s{font-size:22px}.hero .bot .r b{font-size:24px}
+  .vit .hole img{object-position:74% center}.wm h1{font-size:23vw;line-height:.86}.wm h1 .br{display:block}
+  .vit .seed{font-size:90px}.vit .ln{font-size:34px}
+  .uni{padding:100px 0 90px;border-radius:28px 28px 0 0}
+  .uni .lead{flex-direction:column;align-items:flex-start;gap:18px;padding:0 22px;margin-bottom:50px}
+  .mq .it{font-size:64px}.mq .pl{width:110px;height:66px}
+  .uni .cols{grid-template-columns:1fr;gap:30px;margin-top:70px;padding:0 22px}
+  .pile{padding:20px 0 110px}.pile .g{grid-template-columns:1fr;gap:20px;padding:0 22px}
+  .stack{height:500px}.pc{width:290px;height:420px;margin:-210px 0 0 -145px;padding:11px 11px 54px}.pc .cap{font-size:19px;left:16px;right:16px;bottom:15px}
+  .pile .cn{margin-top:26px}.pile .cn b{font-size:56px}
+  .tar{padding:100px 0;border-radius:28px 28px 0 0}.tar .w,.inf .w{padding:0 22px}
+  .tar .head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
+  .sim{grid-template-columns:1fr}.pv{height:400px}
+  .panel{padding:30px 20px;border-radius:24px}.seg button{padding:10px 18px;font-size:15px}
+  .kg{gap:16px}.kg output{width:96px;font-size:40px}.cats{font-size:10.5px}
+  .price{font-size:92px}.res{grid-template-columns:1fr}.price{grid-row:auto}
+  .inf{padding-top:100px}.ig{grid-template-columns:1fr;gap:44px;margin-top:60px}
+  footer{margin-top:100px}footer .row{padding:0 22px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><b></b><i></i><span id="curt">Glisser</span></div>
+
+<div class="load" id="load" aria-hidden="true">
+  <div class="cols"><i></i><i></i><i></i><i></i><i></i></div>
+  <svg viewBox="0 0 150 170"><text class="u" x="75" y="140" text-anchor="middle" font-family="Bodoni Moda" font-size="170">U</text><g class="paw" transform="translate(96 104) scale(1.5)"><ellipse cx="6" cy="9" rx="2" ry="2.6"/><ellipse cx="10.3" cy="5.4" rx="2" ry="2.6"/><ellipse cx="15.3" cy="5.6" rx="2" ry="2.6"/><ellipse cx="19.2" cy="9.6" rx="2" ry="2.6"/><path d="M12.6 11.2c-3.4 0-6.2 4.6-6.2 7.2 0 2 1.6 2.6 3 2.4 1.3-.2 2.2-.8 3.2-.8s1.9.6 3.2.8c1.4.2 3-.4 3-2.4 0-2.6-2.8-7.2-6.2-7.2Z"/></g></svg>
+  <span class="n" id="ln">000</span>
+</div>
+
+<header id="hd">
+  <a class="logo" href="#"><span class="mono">U</span><span class="nm">Toilett’Uguette</span></a>
+  <nav><div class="menu"><a href="#salon">Le salon</a><a href="#vedettes">Vedettes</a><a href="#tarifs">Tarifs</a><a href="#venir">Venir</a></div><a class="btn btn-a" href="#tarifs">Réserver</a></nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="pin">
+    <div class="scene"><div class="world" id="world">
+      <div class="wm" id="wm"><h1 id="h1">Toilett’Uguette</h1></div>
+      <div class="ring" id="ring"></div>
+    </div></div>
+    <div class="drag" id="drag" data-cur="Tourner"></div>
+    <div class="bot">
+      <p class="s">Vos toutous,<br><em>en vedettes.</em></p>
+      <div class="c"><i></i>Défilez</div>
+      <p class="r"><b>5,0 ★</b>31 avis Google<br>93 rue Négrier, Caudry</p>
+    </div>
+    <div class="fade" id="hfade"></div>
+  </div>
+</section>
+
+<section class="vit" id="salon">
+  <div class="pin" id="vpin">
+    <span class="seed" id="seed">U</span>
+    <div class="hole" id="hole"><img src="photos/vitrine.jpg" alt="La vitrine noire du salon, 93 rue Négrier à Caudry"></div>
+    <p class="ln" data-a="0" data-b=".34">Une vitrine noire,<br><em>rue Négrier.</em></p>
+    <p class="ln" data-a=".36" data-b=".68">Derrière, les chiens, les chats<br>et les lapins <em>sont les vedettes.</em></p>
+    <p class="ln" data-a=".7" data-b="1.1">Chaque toutou y est accueilli<br>avec <em>douceur et patience.</em><small>Toilettage · Boutique d’accessoires · Bain self</small></p>
+  </div>
+</section>
+
+<section class="uni" id="univers">
+  <div class="lead rv"><h2>Trois façons<br><em>d’en prendre soin</em></h2><p>Comme sur la vitrine : le toilettage, la boutique et le bain self, sous le même toit.</p></div>
+  <div class="mq" id="mq1"></div>
+  <div class="mq row2" id="mq2"></div>
+  <div class="cols">
+    <div class="col rv"><span class="n">01</span><h3>Toilettage</h3><p>Chiens, chats et lapins. Coupe aux ciseaux, tonte, démêlage, épilation, coupe des ongles.</p></div>
+    <div class="col rv"><span class="n">02</span><h3>Boutique</h3><p>Colliers, laisses, shampoings, parfums, jouets et accessoires de toilettage.</p></div>
+    <div class="col rv"><span class="n">03</span><h3>Bain self</h3><p>Un espace pour laver vous-même votre chien, sans éclabousser la salle de bain.</p></div>
+  </div>
+</section>
+
+<section class="pile" id="vedettes">
+  <div class="g">
+    <div class="t rv">
+      <h2>Les vedettes<br><em>du salon</em></h2>
+      <p>Ils sont passés sur la table de Toilett’Uguette. Lancez la photo pour voir la suivante.</p>
+      <div class="cn"><b id="pn">01</b>/ 08</div>
+      <div class="ctl"><button class="rnd" id="pnext" aria-label="Photo suivante"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h17M12 1l5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="stack" id="stack" data-cur="Lancer"></div>
+  </div>
+</section>
+
+<section class="tar" id="tarifs"><div class="w">
+  <div class="head rv"><h2>Le tarif<br><em>de votre animal</em></h2><p>Les vrais prix du salon. Choisissez l’animal, son poids et le soin : le prix s’affiche tout de suite.</p></div>
+  <div class="sim rv">
+    <div class="pv" id="pv">
+      <img src="photos/spitz.jpg" alt="" data-k="tp"><img src="photos/westie.jpg" alt="" data-k="p" style="object-position:center 40%"><img src="photos/cocker.jpg" alt="" data-k="m" style="object-position:center 55%"><img src="photos/berger-australien.jpg" alt="" data-k="g"><img src="photos/husky.jpg" alt="" data-k="tg">
+      <span class="word" data-k="chat">Chat</span><span class="word" data-k="lapin">Lapin</span>
+      <span class="tag" id="tag"></span>
+    </div>
+    <div class="panel">
+      <div class="q"><p><i>I</i>Votre animal</p><div class="seg" id="ani"><span class="pill"></span><button class="on" data-a="chien">Chien</button><button data-a="chat">Chat</button><button data-a="lapin">Lapin</button></div></div>
+      <div class="q" id="kgb"><p><i>II</i>Son poids</p>
+        <div class="kg"><output id="kgo">8<small>kg</small></output><div class="range"><input type="range" id="kg" min="1" max="60" value="8" aria-label="Poids du chien en kilos"><div class="cats" id="cats"><span data-k="tp">&lt; 5</span><span data-k="p">5–10</span><span data-k="m">10–25</span><span data-k="g">25–45</span><span data-k="tg">&gt; 45 kg</span></div></div></div></div>
+      <div class="q"><p><i id="n3">III</i>Le soin</p><div class="opts" id="srv"></div></div>
+      <div class="q" id="supb"><p><i id="n4">IV</i>En plus, si besoin</p><div class="chk" id="sup"></div></div>
+      <div class="res"><div class="price" id="price"></div><div class="det"><b id="dn"></b><span id="dd"></span></div><div><a class="btn btn-a" href="#tarifs">Réserver ce soin</a></div></div>
+      <p class="note" id="nt"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="inf" id="venir"><div class="w">
+  <p class="k rv">Un appel, et votre toutou a son créneau</p>
+  <a class="big-tel rv" href="#venir" id="tel" data-cur="Appeler">03.27.76.53.93</a>
+  <div class="ig">
+    <div class="rv"><h3>Adresse</h3><p class="b">93 rue Négrier<br>59540 Caudry</p><div class="bt"><a class="btn btn-o" href="#venir">Itinéraire</a></div></div>
+    <div class="rv"><h3>Horaires</h3><table id="hrs">
+      <tr data-d="1"><td>Lundi</td><td>13h – 18h</td></tr><tr data-d="2"><td>Mardi</td><td>8h – 12h · 13h – 19h</td></tr><tr data-d="3"><td>Mercredi</td><td>8h – 12h · 13h – 19h</td></tr><tr data-d="4"><td>Jeudi</td><td>8h – 12h · 13h – 19h</td></tr><tr data-d="5"><td>Vendredi</td><td>8h – 12h · 13h – 19h</td></tr><tr data-d="6"><td>Samedi</td><td>8h – 13h</td></tr><tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+    </table><p class="open" id="op"></p></div>
+    <div class="rv"><h3>Écrire au salon</h3><p class="b" style="font-size:24px">toilettuguette@gmail.com</p><p class="m">5,0 sur Google, 31 avis · recommandé à 100 % sur Facebook</p><div class="bt"><a class="btn btn-a" href="#tarifs">Prendre rendez-vous</a></div></div>
+  </div>
+</div>
+<footer>
+  <div class="wm2" id="wm2">Toilett’Uguette</div>
+  <div class="row"><span>Toilettage · Boutique · Bain self · Caudry</span><span>Maquette proposée par <a class="j" href="https://jodevdigital.com">JoDev Digital</a></span></div>
+</footer>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=()=>innerWidth<=900;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const DOGS=[['spitz','center 40%'],['westie','center 40%'],['berger-australien','center'],['husky','center'],['cocker','center 55%'],['gris','center'],['epagneul','center'],['bouledogue','center']];
+
+/* chargement */
+let ready=false;
+(function(){const n=$('#ln'),t0=performance.now(),D=RM?10:1700;(function f(t){const p=clamp((t-t0)/D);n.textContent=String(Math.round((1-Math.pow(1-p,3))*100)).padStart(3,'0');if(p<1)requestAnimationFrame(f);else{$('#load').classList.add('out');document.body.classList.remove('lock');ready=true;intro0=performance.now()}})(t0)})();
+let intro0=0;
+
+/* curseur */
+const cur=$('#cur');let mx=innerWidth/2,my=innerHeight/2,qx=mx,qy=my;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')cur.classList.add('on');mx=e.clientX;my=e.clientY;const el=e.target.closest('[data-cur]');cur.classList.toggle('big',!!el);if(el)$('#curt').textContent=el.dataset.cur});
+
+function curUp(){const t=document.elementFromPoint(mx,my);const el=t&&t.closest('[data-cur]');cur.classList.toggle('big',!!el);if(el)$('#curt').textContent=el.dataset.cur}
+addEventListener('scroll',curUp,{passive:true});
+/* en-tête qui se cache en descendant */
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;$('#hd').classList.toggle('hide',y>innerHeight*.6&&y>lastY);lastY=y},{passive:true});
+
+/* 1 · anneau 3D */
+const ring=$('#ring'),world=$('#world'),N=DOGS.length;
+ring.innerHTML=DOGS.map(([d,p])=>`<div class="cd"><img src="photos/${d}.jpg" alt="" style="object-position:${p}"></div>`).join('');
+const cds=$$('.cd');
+const h1=$('#h1');h1.innerHTML=[...h1.textContent].map((c,i)=>(i==8?'<span class="br"></span>':'')+`<span class="ch${i>=8?' l':''}">${c}</span>`).join('');
+const chs=$$('#h1 .ch'),rnd=chs.map(()=>Math.random()*2-1);
+let rot=0,vel=.12,dragging=false,dx0=0,lastX=0,sy=scrollY;
+function geo(){const m=MOB();return{cw:m?112:190,ch:m?156:266,R:m?230:620}}
+let G=geo();addEventListener('resize',()=>G=geo());
+const drag=$('#drag');
+drag.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;drag.setPointerCapture(e.pointerId)});
+drag.addEventListener('pointermove',e=>{if(!dragging)return;const d=e.clientX-lastX;lastX=e.clientX;vel=d*.12});
+drag.addEventListener('pointerup',()=>dragging=false);
+addEventListener('pointermove',e=>{if(!dragging&&e.pointerType==='mouse'){tiltY=(e.clientX/innerWidth-.5);tiltX=(e.clientY/innerHeight-.5)}});
+let tiltX=0,tiltY=0,ttx=0,tty=0;
+
+/* 2 · vitrine */
+const vit=$('#salon'),hole=$('#hole'),lns=$$('.vit .ln');
+lns.forEach(l=>{l.innerHTML=l.innerHTML.replace(/(<small>.*<\/small>)|(<em>.*?<\/em>)|(<br>)|([^\s<]+)/g,(m,sm,em,br,w)=>sm||br?m:`<span class="w">${m}</span>`);[...l.querySelectorAll('.w')].forEach((w,i)=>w.style.transitionDelay=(i*.045)+'s')});
+
+/* 3 · bandeaux */
+const IT1=`<span class="it">Toilettage <span class="pl"><img src="photos/gris.jpg" alt=""></span> <span class="o">Boutique</span> <span class="pl"><img src="photos/westie.jpg" alt="" style="object-position:center 35%"></span> Bain self <span class="pl"><img src="photos/bain.jpg" alt=""></span></span>`;
+const IT2=`<span class="it"><span class="o">Chiens</span> <span class="dot"></span> Chats <span class="dot"></span> <span class="o">Lapins</span> <span class="pl"><img src="photos/husky.jpg" alt=""></span> Caudry <span class="dot"></span></span>`;
+$('#mq1').innerHTML=IT1.repeat(4);$('#mq2').innerHTML=IT2.repeat(4);
+let m1=0,m2=0,svel=0;
+
+/* 4 · la pile */
+const stack=$('#stack');let order=[...DOGS.keys()];
+stack.innerHTML=DOGS.map(([d,p],i)=>`<div class="pc" data-i="${i}"><div class="im"><img src="photos/${d}.jpg" alt="Vedette ${i+1} du salon" style="object-position:${p}"></div><p class="cap">Vedette n°${String(i+1).padStart(2,'0')}<small>Caudry</small></p></div>`).join('');
+const pcs=$$('.pc'),base=pcs.map((_,i)=>({r:(Math.sin(i*7.3)*7),x:Math.sin(i*3.1)*14,y:Math.cos(i*2.3)*10}));
+function layout(skipTop){order.forEach((ci,k)=>{const c=pcs[ci],b=base[ci],depth=k;c.style.zIndex=100-k;if(skipTop&&k===0)return;c.style.transition='transform .9s cubic-bezier(.16,1,.3,1)';c.style.transform=`translate(${b.x}px,${b.y+depth*2}px) rotate(${k===0?0:b.r}deg) scale(${1-Math.min(k,4)*.02})`})}
+layout();
+let pd=null,lastAct=performance.now(),tossing=false;
+function toss(dir=1,vx=0){if(tossing)return;tossing=true;const top=pcs[order[0]];top.style.transition='transform .75s cubic-bezier(.3,.6,.3,1)';top.style.transform=`translate(${dir*(innerWidth*.6)}px,${-60+vx*.1}px) rotate(${dir*28}deg)`;
+ setTimeout(()=>{order.push(order.shift());top.style.transition='none';top.style.zIndex=1;top.style.transform=`translate(${dir*(innerWidth*.6)}px,-60px) rotate(${dir*28}deg)`;requestAnimationFrame(()=>{layout();$('#pn').textContent=String(order[0]+1).padStart(2,'0');setTimeout(()=>tossing=false,300)})},520)}
+stack.addEventListener('pointerdown',e=>{const top=pcs[order[0]];if(!e.target.closest('.pc')||e.target.closest('.pc')!==top||tossing)return;pd={x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX};top.style.transition='none';stack.setPointerCapture(e.pointerId)});
+stack.addEventListener('pointermove',e=>{if(!pd)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd.v=(e.clientX-pd.lx);pd.lx=e.clientX;pcs[order[0]].style.transform=`translate(${dx}px,${dy*.4}px) rotate(${dx*.06}deg)`});
+stack.addEventListener('pointerup',e=>{if(!pd)return;const dx=e.clientX-pd.x;lastAct=performance.now();if(Math.abs(dx)>90||Math.abs(pd.v||0)>14)toss(Math.sign(dx)||1,pd.v);else layout();pd=null});
+$('#pnext').onclick=()=>{lastAct=performance.now();toss(1)};
+let pileVis=false;new IntersectionObserver(es=>pileVis=es[0].isIntersecting,{threshold:.4}).observe(stack);
+setInterval(()=>{if(pileVis&&!pd&&performance.now()-lastAct>2600)toss(Math.random()<.5?-1:1)},2900);
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* pied de page */
+const wm2=$('#wm2');wm2.innerHTML=[...wm2.textContent].map(c=>`<span>${c}</span>`).join('');const fl=$$('#wm2 span');
+
+/* boucle */
+function frame(t){
+  const y=scrollY;const dv=y-sy;sy=lerp(sy,y,.12);svel=lerp(svel,dv,.1);
+  // curseur
+  qx=lerp(qx,mx,.2);qy=lerp(qy,my,.2);cur.style.transform=`translate(${qx}px,${qy}px)`;cur.querySelector('i').style.transform=`translate(${mx-qx}px,${my-qy}px)`;
+  // anneau
+  const hr=$('#hero').getBoundingClientRect(),hp=clamp(-hr.top/(hr.height-innerHeight));
+  const intro=ready?clamp((performance.now()-intro0)/1800):0,ie=1-Math.pow(1-intro,4);
+  if(!dragging)vel=lerp(vel,.12+svel*.04,.04);rot+=vel;
+  ttx=lerp(ttx,tiltX,.05);tty=lerp(tty,tiltY,.05);
+  const {cw,ch,R}=G;
+  world.style.transform=`translateY(${-hp*18}vh) rotateX(${-12+ttx*-6+hp*48}deg) rotateZ(${tty*-3}deg) scale(${(.6+.4*ie)*(1+hp*.55)})`;
+  ring.style.transform=`translateY(${ch*(MOB()?.62:.16)}px) rotateY(${rot}deg)`;
+  cds.forEach((c,i)=>{const a=i*360/N;c.style.setProperty('--cw',cw+'px');c.style.setProperty('--ch',ch+'px');c.style.transform=`rotateY(${a}deg) translateZ(${R*(.4+.6*ie)}px)`;const ang=((a+rot)%360+360)%360*Math.PI/180,f=(Math.cos(ang)+1)/2;c.style.filter=`brightness(${.16+.84*f*f}) saturate(${.3+.7*f})`});
+  $('#wm').style.transform=`translate(-50%,-50%) rotateX(${12-hp*48}deg)`;
+  chs.forEach((c,i)=>{const k=clamp(hp*1.6-.05);c.style.transform=`translateY(${(1-ie)*110+k*rnd[i]*-160}px) rotate(${k*rnd[i]*25}deg)`;c.style.opacity=(ie)*(1-k)});
+  $('#hfade').style.opacity=clamp((hp-.78)/.22);
+  // vitrine
+  const vr=vit.getBoundingClientRect(),vp=clamp(-vr.top/(vr.height-innerHeight)),diag=Math.hypot(innerWidth,innerHeight)/2;
+  const op=clamp(vp/.3),eo=1-Math.pow(1-op,3);
+  hole.style.setProperty('--r',(eo*diag*1.02)+'px');hole.style.setProperty('--s',1.35-.35*eo);hole.style.setProperty('--d',.12+clamp((vp-.2)/.12)*.66);
+  $('#seed').style.opacity=1-clamp(vp/.12);
+  lns.forEach(l=>{const a=+l.dataset.a,b=+l.dataset.b;l.classList.toggle('on',vp>=a+(a?0:.08)&&vp<b)});
+  // bandeaux
+  const sp=1+Math.abs(svel)*.25;m1-=.6*sp;m2+=.6*sp;const w1=$('#mq1').scrollWidth/4,w2=$('#mq2').scrollWidth/4;
+  if(m1<-w1)m1+=w1;if(m2>0)m2-=w2;const sk=clamp(svel*.25,-8,8);
+  $('#mq1').style.transform=`translateX(${m1}px) skewX(${-sk}deg)`;$('#mq2').style.transform=`translateX(${m2-w2}px) skewX(${sk}deg)`;
+  // pied
+  const fr=wm2.getBoundingClientRect(),fp=clamp((innerHeight-fr.top)/(fr.height*1.1));
+  fl.forEach((s,i)=>s.style.setProperty('--y',(clamp(1-fp*1.6+i*.04,0,1)*100)+'%'));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* 5 · tarifs réels du salon */
+const DESC={tonte:'Shampoing, brushing, tonte avec ou sans finitions aux ciseaux, oreilles, ongles.',cis:'Shampoing, brushing, coupe aux ciseaux sans tondeuse, oreilles, ongles.',epil:'Pour les chiens à poils durs et les spaniels.',bain:'Lavage, séchage, nettoyage des oreilles, coupe des ongles et parfum.',egal:'Bain, brushing, égalisation des franges, oreilles, ongles, parfum.',gr:'La coupe des griffes seule.'};
+const DOG={
+ tp:{l:'Très petit chien · moins de 5 kg',s:[['Bain brushing poils ras',25,60,'bain'],['Bain brushing poils mi-longs',30,60,'bain'],['Bain brushing poils longs',35,60,'bain'],['Tonte',40,60,'tonte'],['Coupe ciseaux',45,90,'cis','caniche, bichon frisé'],['Épilation',45,90,'epil'],['Égalisation',40,60,'egal','chihuahua, spitz']]},
+ p:{l:'Petit chien · 5 à 10 kg',s:[['Bain brushing poils ras',30,60,'bain'],['Bain brushing poils mi-longs',35,60,'bain'],['Bain brushing poils longs',40,60,'bain'],['Tonte',45,90,'tonte'],['Coupe ciseaux',50,120,'cis','caniche, bichon frisé'],['Épilation',50,120,'epil'],['Égalisation',45,60,'egal','chihuahua, spitz'],['Coupe des griffes',5,10,'gr']]},
+ m:{l:'Moyen chien · 10 à 25 kg',s:[['Bain brushing poils ras',35,60,'bain'],['Bain brushing poils mi-longs',40,60,'bain'],['Tonte',50,90,'tonte'],['Coupe ciseaux',60,120,'cis','caniche, labradoodle'],['Épilation',60,120,'epil'],['Égalisation',50,60,'egal','border collie, shetland'],['Coupe des griffes',8,10,'gr']]},
+ g:{l:'Grand chien · 25 à 45 kg',s:[['Bain brushing poils ras',40,60,'bain'],['Bain brushing poils mi-longs',45,60,'bain'],['Bain brushing poils longs',50,90,'bain'],['Tonte',65,120,'tonte'],['Coupe ciseaux',75,150,'cis','caniche, labradoodle'],['Épilation',75,150,'epil'],['Égalisation',55,90,'egal','berger australien, golden retriever'],['Coupe des griffes',10,10,'gr']]},
+ tg:{l:'Très grand chien · plus de 45 kg',s:[['Bain brushing poils ras',50,60,'bain'],['Bain brushing poils mi-longs',55,60,'bain'],['Bain brushing poils longs',60,90,'bain'],['Tonte',85,150,'tonte'],['Coupe ciseaux',90,180,'cis','caniche'],['Épilation',90,180,'epil'],['Égalisation',65,120,'egal','bouvier bernois, terre-neuve']]}};
+const CAT={l:'Chat',s:[['Poils courts, sans shampoing',20,60,'Brossage pour retirer le poil mort, ongles, yeux et oreilles.'],['Bain brushing poils courts',30,60,'Shampoing, brushing, oreilles, ongles.'],['Bain brushing poils mi-longs',35,60,'Shampoing et brushing.'],['Poils longs, sans shampoing',30,60,'Brossage, coupe des ongles, nettoyage des oreilles.'],['Poils longs, avec shampoing',40,90,'Shampoing, brushing, retrait du poil mort, oreilles, ongles.'],['Bain brushing chat nu',20,30,'Shampoing, brushing, oreilles, ongles.'],['Tonte',50,90,'Shampoing, brushing, tondeuse sur le corps, oreilles, ongles.'],['Coupe des griffes',5,10,'La coupe des griffes seule.']]};
+const LAP={l:'Lapin',s:[['Brossage',20,60,'Un brossage complet.'],['Coupe des griffes',5,10,'La coupe des griffes seule.']]};
+const SUP=[['Démêlage',15],['Débourrage léger',15],['Débourrage profond',20],['Soin après shampoing',8],['Double shampoing',8],['Traitement puces',5]];
+let ani='chien',cat='p',si=0;
+const catOf=k=>k<5?'tp':k<10?'p':k<25?'m':k<45?'g':'tg';
+const fd=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60):'');
+$('#sup').innerHTML=SUP.map(([n,p],i)=>`<label><input type="checkbox" data-i="${i}">${n} <em>+${p} €</em></label>`).join('');
+const list=()=>ani==='chien'?DOG[cat]:ani==='chat'?CAT:LAP;
+function srv(){const L=list();if(si>=L.s.length)si=0;$('#srv').innerHTML=L.s.map((s,i)=>`<button class="op${i==si?' on':''}" data-i="${i}">${s[0]}</button>`).join('');calc()}
+function roll(v){const el=$('#price'),s=String(v);if(el.querySelectorAll('.dg').length!==s.length){el.innerHTML=[...s].map(()=>'<span class="dg"><span>'+[...'0123456789'].map(d=>'<i>'+d+'</i>').join('')+'</span></span>').join('')+'<span class="eur">€</span>'}requestAnimationFrame(()=>[...el.querySelectorAll('.dg>span')].forEach((c,i)=>c.style.transform=`translateY(${-(+s[i])}em)`))}
+function calc(){
+  const L=list(),s=L.s[si];let tot=s[1];const supOn=ani!=='lapin';$('#supb').style.display=supOn?'':'none';
+  if(supOn)$$('#sup input:checked').forEach(c=>tot+=SUP[c.dataset.i][1]);
+  roll(tot);$('#dn').textContent=s[0];$('#dd').textContent=fd(s[2])+' · '+(ani==='chien'?DESC[s[3]]:s[3]);
+  $('#nt').textContent=(ani==='chien'&&s[4]?'Par exemple : '+s[4]+'. ':'')+'Tarifs du salon, donnés à titre indicatif.';
+  const key=ani==='chien'?cat:ani;$$('#pv img,#pv .word').forEach(x=>x.classList.toggle('on',x.dataset.k===key));
+  $('#tag').textContent=ani==='chien'?DOG[cat].l:L.l;
+}
+const kg=$('#kg');
+function kgUp(){const v=+kg.value;$('#kgo').innerHTML=v+'<small>kg</small>';kg.style.setProperty('--p',((v-1)/59*100)+'%');$('#pv').style.setProperty('--z',1+((v-1)/59)*.12);const c=catOf(v);$$('#cats span').forEach(x=>x.classList.toggle('on',x.dataset.k===c));if(c!==cat){const name=list().s[si][0];cat=c;const j=list().s.findIndex(x=>x[0]===name);si=j<0?0:j;srv()}}
+kg.addEventListener('input',kgUp);
+function seg(){const b=$('#ani .on'),p=$('#ani .pill');p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}
+$('#ani').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#ani button').forEach(x=>x.classList.toggle('on',x===b));ani=b.dataset.a;si=0;seg();$('#kgb').style.display=ani==='chien'?'':'none';$('#n3').textContent=ani==='chien'?'III':'II';$('#n4').textContent=ani==='chien'?'IV':'III';srv()};
+$('#srv').onclick=e=>{const b=e.target.closest('.op');if(!b)return;si=+b.dataset.i;$$('#srv .op').forEach(x=>x.classList.toggle('on',x===b));calc()};
+$('#sup').onchange=calc;
+document.fonts.ready.then(seg);addEventListener('resize',seg);seg();kgUp();srv();
+
+/* téléphone : chiffres séparés pour l'effet */
+const tel=$('#tel');tel.innerHTML=[...tel.textContent].map(c=>`<span>${c}</span>`).join('');
+
+/* horaires et ouverture en direct */
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),dd=now.getDay(),hn=now.getHours()+now.getMinutes()/60;
+const HR={0:[],1:[[13,18]],2:[[8,12],[13,19]],3:[[8,12],[13,19]],4:[[8,12],[13,19]],5:[[8,12],[13,19]],6:[[8,13]]};
+$('#hrs [data-d="'+dd+'"]').classList.add('today');
+const curH=HR[dd].find(([a,b])=>hn>=a&&hn<b);
+if(curH)$('#op').textContent='Ouvert en ce moment, jusqu’à '+curH[1]+'h';
+else{const later=HR[dd].find(([a])=>hn<a);let txt;if(later)txt='aujourd’hui à '+later[0]+'h';else{let i=1;while(!HR[(dd+i)%7].length)i++;const nd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);txt=(i==1?'demain':nd.toLocaleDateString('fr-FR',{weekday:'long'}))+' à '+HR[nd.getDay()][0][0]+'h'}$('#op').textContent='Fermé pour le moment · réouverture '+txt;$('#op').classList.add('no')}
+</script>
+</body>
+</html>
