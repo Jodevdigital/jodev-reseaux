@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Floraison · Fleuriste à Caudry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#f3eee5;--paper2:#ebe4d7;--ink:#1d2a21;--ink2:#4a574d;--sage:#7b8f73;--blush:#c9806f;--blushL:#efd2c8;--moss:#15201a;--line:rgba(29,42,33,.14);--ease:cubic-bezier(.16,1,.3,1);--bg:var(--paper);--fg:var(--ink);--fg2:var(--ink2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.7 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color 1.1s var(--ease),color 1.1s var(--ease)}
+body.dark{--bg:var(--moss);--fg:#efe9de;--fg2:#b5bdb1;--line:rgba(239,233,222,.15)}
+::selection{background:var(--blush);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:#c9c0ae;border-radius:10px}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+img{display:block;max-width:100%}
+.w{max-width:1260px;margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font:600 15px "Hanken Grotesk";transition:background .3s,color .3s,box-shadow .3s}
+.btn-p{background:var(--ink);color:var(--paper)}.btn-p:hover{background:var(--blush)}
+.btn-o{box-shadow:inset 0 0 0 1px currentColor}.btn-o:hover{background:rgba(29,42,33,.06)}
+.btn svg{transition:transform .5s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--blush);display:grid;place-items:center;transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease)}
+.cur span{font:600 12px "Hanken Grotesk";color:#fff;opacity:0;transition:opacity .3s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}.cur.big span{opacity:1}
+@media (hover:none),(max-width:900px){.cur{display:none}}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .5s}
+header.sc{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:82px;padding:0 44px}
+.logo{display:flex;align-items:center;gap:10px;font:400 27px/1 "Bodoni Moda",serif}
+.logo svg{color:var(--sage)}
+nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
+nav a.l{position:relative;opacity:.75;transition:opacity .3s}nav a.l:hover{opacity:1}
+nav a.l:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--blush);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a.l:hover:after{transform:scaleX(1);transform-origin:left}
+nav .btn{height:44px;padding:0 20px;font-size:14px}
+body.dark nav .btn-p{background:var(--paper);color:var(--ink)}
+.bloom{position:relative;height:240vh}
+.bloom .st{position:sticky;top:0;height:100vh;overflow:hidden}
+.flower{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.pet{position:absolute;left:calc(var(--pw)/-2);bottom:0;width:var(--pw);height:var(--ph);transform-origin:50% 100%;transform:rotate(var(--a)) translateY(calc(var(--gap)*-1)) scale(var(--s,0));border-radius:999px;overflow:hidden;box-shadow:0 24px 50px -22px rgba(29,42,33,.45);transition:transform 1.7s var(--ease)}
+.pet img{position:absolute;left:50%;top:50%;width:190%;height:190%;max-width:none;object-fit:cover;transform:translate(-50%,-50%) rotate(calc(var(--a)*-1))}
+.ready .pet{--s:1}
+.heart{position:absolute;left:50%;top:50%;width:var(--hd);height:var(--hd);margin:calc(var(--hd)/-2) 0 0 calc(var(--hd)/-2);border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;z-index:3;transform:scale(0);transition:transform 1.4s .55s var(--ease);box-shadow:0 30px 60px -30px rgba(29,42,33,.5)}
+.ready .heart{transform:scale(1)}
+.heart h1{font:400 clamp(30px,3.4vw,52px)/1 "Bodoni Moda",serif;letter-spacing:-.01em}
+.heart p{font-size:13px;color:var(--ink2);margin-top:8px}
+.heart svg{color:var(--sage);margin:0 auto 10px}
+.bl-l,.bl-r{position:absolute;z-index:4;bottom:44px;max-width:300px;opacity:0;transform:translateY(16px);transition:opacity 1.2s 1.3s,transform 1.2s 1.3s var(--ease)}
+.ready .bl-l,.ready .bl-r{opacity:var(--fo,1);transform:none}
+.bl-l{left:44px}.bl-r{right:44px;text-align:right}
+.bl-l p{font:400 30px/1.15 "Bodoni Moda",serif}
+.bl-r p{font-size:15px;color:var(--ink2);margin-bottom:16px}
+.bl-r .act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.after{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;opacity:var(--ao,0);pointer-events:none;padding:0 24px}
+.after h2{font:400 clamp(44px,6vw,96px)/1.02 "Bodoni Moda",serif;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.35);max-width:11em}
+.after:before{content:"";position:absolute;inset:0;background:rgba(21,32,26,.42);z-index:-1}
+.now{border-block:1px solid var(--line);overflow:hidden}
+.now .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.now .tr div{display:flex;align-items:center;gap:20px;padding:20px 26px;font:400 23px "Bodoni Moda",serif;white-space:nowrap}
+.now .tr div svg{color:var(--blush);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mani{padding:170px 0 150px}
+.mani p{font:400 clamp(32px,3.8vw,56px)/1.22 "Bodoni Moda",serif;max-width:18em}
+.mani .wd{display:inline-block;filter:blur(8px);opacity:.12;transition:filter .8s,opacity .8s}
+.mani .wd.on{filter:none;opacity:1}
+.mani em{font-style:normal;color:var(--blush)}
+.mani p.sig{font:400 15px/1.5 "Hanken Grotesk",sans-serif;max-width:none;display:flex;align-items:center;gap:16px;margin-top:44px;color:var(--fg2);font-size:15px}
+.sig:before{content:"";width:56px;height:1px;background:var(--blush);flex:none}
+.uni{padding:0 0 160px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.h2{font:400 clamp(44px,5.4vw,84px)/1 "Bodoni Moda",serif;letter-spacing:-.015em}
+.sub{color:var(--fg2);max-width:25em}
+.acc{display:flex;gap:14px;height:620px}
+.pan{position:relative;flex:1;min-width:0;border-radius:999px 999px 28px 28px;overflow:hidden;cursor:pointer;transition:flex 1s var(--ease),border-radius 1s var(--ease)}
+.pan.on{flex:3.4;border-radius:28px}
+.pan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.4s var(--ease)}
+.pan.on img{transform:scale(1)}
+.pan:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(21,32,26,.78))}
+.pan .t{position:absolute;z-index:2;left:30px;right:30px;bottom:30px;color:#fff}
+.pan h3{font:400 40px/1.05 "Bodoni Moda",serif;white-space:nowrap}
+.pan .t p{max-width:24em;color:rgba(255,255,255,.88);font-size:15.5px;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .8s var(--ease);margin-top:10px}
+.pan.on .t p{opacity:1;transform:none;transition-delay:.35s}
+.pan:not(.on) h3{writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;bottom:0;left:-6px;font-size:32px}
+.wed{position:relative;height:330vh}
+.wed .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.wed .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:0 44px;margin-bottom:40px}
+.wed .top p{max-width:30em;color:var(--fg2)}
+.wed .top q{color:var(--fg);quotes:"« " " »"}
+.trk{display:flex;align-items:flex-start;gap:40px;padding:0 44px;will-change:transform}
+.fr{flex:none}
+.fr .im{overflow:hidden;border-radius:999px 999px 22px 22px}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s var(--ease)}
+.fr.vis img{transform:scale(1.02)}
+.fr figcaption{margin-top:14px;font-size:14.5px;color:var(--fg2)}
+.fr figcaption b{display:block;font:400 24px/1.2 "Bodoni Moda",serif;color:var(--fg)}
+.f1 .im{width:28vw;height:52vh}.f2 .im{width:20vw;height:42vh}.f3 .im{width:28vw;height:52vh}.f4 .im{width:20vw;height:44vh}.f5 .im{width:28vw;height:52vh}.f6 .im{width:22vw;height:44vh}
+.f2,.f4,.f6{margin-top:8vh}
+.prog{position:absolute;left:44px;right:44px;bottom:34px;height:1px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--blush);transform-origin:left;transform:scaleX(0)}
+.orc{padding:170px 0}
+.orc .g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.stage{position:sticky;top:110px;height:calc(100vh - 160px);max-height:720px;border-radius:999px 999px 28px 28px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.stage img.on{clip-path:inset(0 0 0 0)}
+.stage img.was{clip-path:inset(0 0 0 0);z-index:-1}
+.ol{margin-top:46px}
+.oi{padding:32px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .6s}
+.oi.on{opacity:1}
+.oi h3{font:400 44px/1.05 "Bodoni Moda",serif;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.oi h3 small{font:500 15px "Hanken Grotesk";color:var(--blushL)}
+.oi p{color:var(--fg2);margin-top:8px;max-width:26em}
+.oi:last-child{border-bottom:1px solid var(--line)}
+.ostage-m{display:none}
+.pla{padding:150px 0 160px;overflow:hidden}
+.row{display:flex;gap:22px;padding:0 40px;cursor:grab;user-select:none;will-change:transform;touch-action:pan-y}
+.row.drag{cursor:grabbing}
+.pc{flex:none;width:300px}
+.pc .im{height:400px;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--paper2)}
+.pc img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.2s var(--ease)}
+.pc:hover img{transform:scale(1.05)}
+.pc h3{font:400 26px/1.1 "Bodoni Moda",serif;margin-top:16px}
+.pc p{font-size:14.5px;color:var(--fg2)}
+.cmd{padding:150px 0;background:var(--paper2)}
+.box{display:grid;grid-template-columns:1.25fr .75fr;margin-top:56px;border-radius:30px;overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -50px rgba(29,42,33,.4)}
+.box .f{padding:44px 46px}
+.blk{margin-bottom:32px}
+.lab{font-size:15px;font-weight:600;margin-bottom:14px}
+.ch{display:flex;flex-wrap:wrap;gap:10px}
+.c{border:1px solid var(--line);border-radius:999px;padding:10px 19px;font-size:15px;transition:all .3s}
+.c:hover{border-color:rgba(29,42,33,.45)}
+.c.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sw{display:inline-flex;gap:3px;margin-right:9px;vertical-align:-1px}.sw b{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15.5px;outline:none;transition:border-color .3s}
+select:focus,textarea:focus{border-color:var(--blush)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237b8f73' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+textarea{resize:none;height:96px}
+textarea::placeholder{color:#7d867d}
+.hide{display:none}
+.box .r{position:relative;padding:40px 36px;display:flex;flex-direction:column;background:var(--moss);color:#efe9de}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:30px 28px 26px;margin:6px 0 26px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);transform:rotate(-1.6deg);transition:transform .8s var(--ease)}
+.card:hover{transform:rotate(0)}
+.card .ct{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#5f685d;margin-bottom:18px}
+.card .ct span{font:400 20px "Bodoni Moda",serif;color:var(--ink)}
+.card .msg{font:400 24px/1.3 "Bodoni Moda",serif;min-height:64px;word-break:break-word}
+.card .sg{margin-top:14px;font-size:13px;color:#5f685d}
+.sum{list-style:none;margin-bottom:26px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(239,233,222,.15);font-size:15px}
+.sum li span{color:#b5bdb1}
+.sum li b{font-weight:500;text-align:right}
+.box .r .btn{margin-top:auto;background:var(--paper);color:var(--ink)}.box .r .btn:hover{background:var(--blushL)}
+.box .r small{display:block;text-align:center;margin-top:12px;font-size:13px;color:#b5bdb1}
+.sent{display:none;text-align:center;padding-top:10px;color:var(--blushL);font-size:14.5px}
+.inf{padding:150px 0 120px}
+.inf .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:center}
+.pill{height:660px;border-radius:999px 999px 28px 28px;overflow:hidden}
+.pill img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.rows>div{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.rows>div>span{font-size:14px;color:var(--fg2);padding-top:6px}
+.big{font:400 30px/1.2 "Bodoni Moda",serif}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+td{padding:5px 0}td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg2)}
+tr.today td{color:var(--blush);font-weight:600}
+.op{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-size:14.5px;color:#4f7046;font-weight:500}
+.op:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(79,112,70,.18)}
+.op.no{color:var(--fg2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+footer{background:var(--moss);color:#efe9de;padding:70px 0 50px;overflow:hidden}
+footer .w{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .name{font:400 clamp(70px,12vw,180px)/.9 "Bodoni Moda",serif;color:transparent;-webkit-text-stroke:1px rgba(239,233,222,.35)}
+footer small{color:#b5bdb1;font-size:13.5px;line-height:1.8}
+footer a.j{color:#efe9de;border-bottom:1px solid var(--blush)}
+.up{opacity:0;transform:translateY(30px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .w{padding:0 22px}
+  header .in{height:68px;padding:0 20px}.logo{font-size:24px}nav a.l{display:none}nav .btn{height:40px;padding:0 16px;font-size:13px}
+  .bloom{height:210vh}
+  .bl-l{left:22px;right:22px;bottom:auto;top:92px;max-width:none;text-align:center}.bl-l p{font-size:25px}.heart h1{font-size:27px}.heart p{font-size:12px}
+  .bl-r{left:22px;right:22px;bottom:30px;text-align:center;max-width:none}.bl-r .act{justify-content:center}.bl-r p{display:none}
+  .now .tr div{font-size:20px;padding:16px 20px}
+  .mani{padding:110px 0 100px}.mani p{font-size:31px}
+  .uni{padding-bottom:100px}
+  .acc{flex-direction:column;height:auto;gap:12px}
+  .pan,.pan.on{flex:none;height:140px;border-radius:24px;transition:height .9s var(--ease)}.pan.on{height:440px}
+  .pan:not(.on) h3{writing-mode:horizontal-tb;transform:none;position:static;font-size:30px}
+  .pan h3{font-size:32px}.pan .t{left:22px;right:22px;bottom:22px}
+  .wed{height:auto}.wed .st{position:static;height:auto;padding:60px 0 40px}
+  .wed .top{flex-direction:column;align-items:flex-start;padding:0 22px;gap:18px;margin-bottom:30px}
+  .trk{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 14px;gap:16px;transform:none!important;scrollbar-width:none}
+  .fr{scroll-snap-align:center}.f2,.f4,.f6{margin-top:0}
+  .f1 .im,.f3 .im,.f5 .im{width:74vw;height:400px}.f2 .im,.f4 .im,.f6 .im{width:64vw;height:400px}
+  .prog{display:none}
+  .orc{padding:110px 0}.orc .g{grid-template-columns:1fr;gap:0}.stage{display:none}
+  .ostage-m{display:block;height:300px;border-radius:200px 200px 22px 22px;overflow:hidden;margin-top:18px}.ostage-m img{width:100%;height:100%;object-fit:cover}
+  .oi{opacity:1}.oi h3{font-size:34px;gap:4px 12px}
+  .pla{padding:100px 0}.row{padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none}.pc{width:70vw;scroll-snap-align:center}.pc .im{height:340px}
+  .cmd{padding:100px 0}.box{grid-template-columns:1fr;border-radius:22px}.box .f{padding:28px 20px}.box .r{padding:30px 22px}.two{grid-template-columns:1fr}
+  .inf{padding:100px 0}.inf .g{grid-template-columns:1fr;gap:44px}.pill{height:420px}
+  .rows>div{grid-template-columns:1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}.pet,.heart{transition:none}.now .tr{animation:none}.mani .wd{filter:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curt">Voir</span></div>
+
+<header id="hd"><div class="in">
+  <a class="logo" href="#"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M11 25V11"/><path d="M11 11C11 6 8 3 4 2c0 5 3 8 7 9Z"/><path d="M11 11c0-5 3-8 7-9 0 5-3 8-7 9Z"/><path d="M11 18c-2-3-5-4-8-4 1 3 4 5 8 4Zm0 0c2-3 5-4 8-4-1 3-4 5-8 4Z"/></svg>Floraison</a>
+  <nav><a class="l" href="#boutique">La boutique</a><a class="l" href="#mariages">Mariages</a><a class="l" href="#orchidees">Orchidées</a><a class="l" href="#venir">Venir</a><a class="btn btn-p" href="#commander">Commander</a></nav>
+</div></header>
+
+<section class="bloom" id="bloom">
+  <div class="st">
+    <div class="flower" id="flower">
+      <div class="pet" style="--a:0deg;transition-delay:.05s"><img src="photos/bouquet-olivier.jpg" alt=""></div>
+      <div class="pet" style="--a:45deg;transition-delay:.12s"><img src="photos/phalaenopsis.jpg" alt=""></div>
+      <div class="pet" style="--a:90deg;transition-delay:.19s"><img src="photos/table-mariage.jpg" alt=""></div>
+      <div class="pet" style="--a:135deg;transition-delay:.26s"><img src="photos/cymbidium.jpg" alt=""></div>
+      <div class="pet" style="--a:180deg;transition-delay:.33s"><img src="photos/boutonniere.jpg" alt=""></div>
+      <div class="pet" style="--a:225deg;transition-delay:.4s"><img src="photos/calathea.jpg" alt=""></div>
+      <div class="pet" style="--a:270deg;transition-delay:.47s"><img src="photos/bougies-olivier.jpg" alt=""></div>
+      <div class="pet" style="--a:315deg;transition-delay:.54s"><img src="photos/cambria.jpg" alt=""></div>
+    </div>
+    <div class="heart" id="heart"><div><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M11 25V11"/><path d="M11 11C11 6 8 3 4 2c0 5 3 8 7 9Z"/><path d="M11 11c0-5 3-8 7-9 0 5-3 8-7 9Z"/><path d="M11 18c-2-3-5-4-8-4 1 3 4 5 8 4Zm0 0c2-3 5-4 8-4-1 3-4 5-8 4Z"/></svg><h1>Floraison</h1><p>Fleuriste à Caudry</p></div></div>
+    <div class="bl-l"><p>Fleurir le quotidien, sublimer les moments.</p></div>
+    <div class="bl-r"><p>221 rue de la République, à Caudry. Bouquets, plantes, orchidées, mariages, et livraison dans la journée.</p><div class="act"><a class="btn btn-p" href="#commander">Commander un bouquet <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5h14M10 1l4 4-4 4"/></svg></a><a class="btn btn-o" href="#venir">Venir</a></div></div>
+    <div class="after"><h2>Une histoire de fleurs, de saisons et d'émotions.</h2></div>
+  </div>
+</section>
+
+<div class="now" aria-label="En ce moment chez Floraison"><div class="tr" id="mq"><div><svg width="16" height="20" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M9 0 3 8h3l-4 6h4l-4 6h14l-4-6h4l-4-6h3Z"/></svg>En ce moment : les sapins Nordmann sont arrivés devant la boutique</div><div><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="3"/></svg>Arrivage d'orchidées : Cymbidiums, Sabots de Vénus, Cambrias</div><div><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="3"/></svg>Livraison dans la journée à Caudry et alentours</div><div><svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="3"/></svg>Ouvert le dimanche matin</div></div></div>
+
+<section class="mani"><div class="w">
+  <p id="mani">Les tulipes au printemps, l'olivier et la lavande pour les mariages, les orchidées en automne, les sapins à Noël. Chez Floraison, la vitrine change avec <em>la saison</em>, et chaque bouquet est composé à la main, rue de la République.</p>
+  <p class="sig">Recommandé à 100 % par ses clients sur Facebook, suivi par 7 100 personnes</p>
+</div></section>
+
+<section class="uni" id="boutique"><div class="w">
+  <div class="hd up"><h2 class="h2">La boutique</h2><p class="sub">Des fleurs coupées aux plantes d'intérieur, des bouquets du quotidien aux grands jours.</p></div>
+  <div class="acc up" id="acc">
+    <div class="pan on" tabindex="0"><img src="photos/bouquet-olivier.jpg" alt="Bouquet olivier, lisianthus et lavande"><div class="t"><h3>Bouquets</h3><p>Fleurs coupées et compositions, pour offrir ou pour soi. Composés en boutique, livrés dans la journée.</p></div></div>
+    <div class="pan" tabindex="0"><img src="photos/table-mariage.jpg" alt="Centre de table de mariage"><div class="t"><h3>Mariages</h3><p>Centres de table, voiture des mariés, boutonnières : toute la décoration florale du grand jour.</p></div></div>
+    <div class="pan" tabindex="0"><img src="photos/phalaenopsis.jpg" alt="Orchidées Phalaenopsis" style="object-position:center 30%"><div class="t"><h3>Orchidées</h3><p>Phalaenopsis, Cymbidiums, Sabots de Vénus, Cambrias : de quoi ravir les amoureux d'orchidées.</p></div></div>
+    <div class="pan" tabindex="0"><img src="photos/ficus-lyrata.jpg" alt="Ficus lyrata et fleurs séchées"><div class="t"><h3>Plantes</h3><p>Plantes vertes, d'intérieur et d'extérieur, fleurs séchées. De nouveaux arrivages chaque semaine.</p></div></div>
+  </div>
+</div></section>
+
+<section class="wed" id="mariages">
+  <div class="st">
+    <div class="top"><h2 class="h2 up">Un air de<br>dolce vita</h2><p class="up">Retour sur un mariage décoré par Floraison : <q>du feuillage d'olivier, du lisianthus blanc et quelques touches de lavande parfumée</q>. Une inspiration italienne, de la salle à la voiture des mariés.</p></div>
+    <div class="trk" id="trk">
+      <figure class="fr f1"><div class="im"><img src="photos/table-honneur.jpg" alt="Table d'honneur avec guirlande d'olivier"></div><figcaption><b>La table d'honneur</b>Guirlande d'olivier et photophores</figcaption></figure>
+      <figure class="fr f2"><div class="im"><img src="photos/boutonniere.jpg" alt="Boutonnière lisianthus et lavande"></div><figcaption><b>La boutonnière</b>Lisianthus, olivier, lavande</figcaption></figure>
+      <figure class="fr f3"><div class="im"><img src="photos/bougies-olivier.jpg" alt="Branches d'olivier et bougies"></div><figcaption><b>Le comptoir</b>Oliviers en vase et bougies</figcaption></figure>
+      <figure class="fr f4"><div class="im"><img src="photos/voiture-mariee.jpg" alt="Bouquet sur la portière de la voiture"></div><figcaption><b>La voiture</b>Un bouquet sur chaque portière</figcaption></figure>
+      <figure class="fr f5"><div class="im"><img src="photos/salle-mariage.jpg" alt="La salle décorée"></div><figcaption><b>La salle</b>Mange-debout habillés d'olivier</figcaption></figure>
+      <figure class="fr f6"><div class="im"><img src="photos/table-mariage.jpg" alt="Centre de table en olivier"></div><figcaption><b>Les centres de table</b>Olivier, lisianthus et bougie</figcaption></figure>
+    </div>
+    <div class="prog"><i id="pg"></i></div>
+  </div>
+</section>
+
+<section class="orc" id="orchidees" data-dark><div class="w g">
+  <div class="stage" id="stage">
+    <img class="on" src="photos/phalaenopsis.jpg" alt="Phalaenopsis à deux tiges">
+    <img src="photos/orchidees-boutique.jpg" alt="Phalaenopsis à grande fleur">
+    <img src="photos/cymbidium.jpg" alt="Cymbidiums roses">
+    <img src="photos/sabot-de-venus.jpg" alt="Sabot de Vénus">
+    <img src="photos/cambria.jpg" alt="Cambrias rouge sombre">
+  </div>
+  <div>
+    <h2 class="h2 up">Le dernier arrivage<br>d'orchidées</h2>
+    <div class="ol">
+      <div class="oi on" data-i="0"><h3>Phalaenopsis <small>à deux tiges</small></h3><p>Les classiques, blanches, roses ou tigrées, pour fleurir une pièce pendant des semaines.</p><div class="ostage-m"><img src="photos/phalaenopsis.jpg" alt=""></div></div>
+      <div class="oi" data-i="1"><h3>Phalaenopsis <small>à fleur unique</small></h3><p>Une seule fleur, mais quelle fleur : énorme et étonnante.</p><div class="ostage-m"><img src="photos/orchidees-boutique.jpg" alt=""></div></div>
+      <div class="oi" data-i="2"><h3>Cymbidiums</h3><p>De longues hampes de fleurs roses, l'orchidée des grands bouquets.</p><div class="ostage-m"><img src="photos/cymbidium.jpg" alt=""></div></div>
+      <div class="oi" data-i="3"><h3>Sabots de Vénus</h3><p>La fleur en forme de petit sabot, pour les collectionneurs.</p><div class="ostage-m"><img src="photos/sabot-de-venus.jpg" alt=""></div></div>
+      <div class="oi" data-i="4"><h3>Cambrias</h3><p>Des fleurs rouge sombre tachetées, très graphiques.</p><div class="ostage-m"><img src="photos/cambria.jpg" alt=""></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pla" id="plantes">
+  <div class="w hd up"><h2 class="h2">La jungle<br>de la boutique</h2><p class="sub">Quelques plantes vues récemment en boutique. Les arrivages changent toutes les semaines.</p></div>
+  <div class="row" id="row">
+    <div class="pc"><div class="im"><img src="photos/alocacia.jpg" alt="Alocacia Regal Shields"></div><h3>Alocacia Regal Shields</h3><p>Grandes feuilles vert sombre</p></div>
+    <div class="pc"><div class="im"><img src="photos/calathea.jpg" alt="Calathea"></div><h3>Calathea</h3><p>Feuilles dessinées, rose et vert</p></div>
+    <div class="pc"><div class="im"><img src="photos/ficus-lyrata.jpg" alt="Ficus lyrata"></div><h3>Ficus lyrata</h3><p>Le figuier lyre</p></div>
+    <div class="pc"><div class="im"><img src="photos/begonia-rex.jpg" alt="Bégonia Rex"></div><h3>Bégonia Rex</h3><p>Feuillage panaché</p></div>
+    <div class="pc"><div class="im"><img src="photos/strelitzia.jpg" alt="Strelitzia"></div><h3>Strelitzia</h3><p>L'oiseau de paradis</p></div>
+    <div class="pc"><div class="im"><img src="photos/peperomia.jpg" alt="Peperomia"></div><h3>Peperomia</h3><p>Petites feuilles panachées</p></div>
+    <div class="pc"><div class="im"><img src="photos/philodendron.jpg" alt="Philodendron"></div><h3>Philodendron</h3><p>Jeunes feuilles cuivrées</p></div>
+    <div class="pc"><div class="im"><img src="photos/ctenanthe.jpg" alt="Ctenanthe"></div><h3>Ctenanthe</h3><p>Feuilles rayées</p></div>
+  </div>
+</section>
+
+<section class="cmd" id="commander"><div class="w">
+  <div class="hd up" style="margin:0"><h2 class="h2">Commander<br>un bouquet</h2><p class="sub">Dites l'occasion et vos envies : Floraison compose le bouquet et vous rappelle pour confirmer.</p></div>
+  <div class="box up">
+    <div class="f">
+      <div class="blk"><p class="lab">L'occasion</p><div class="ch" id="oc"><button class="c on">Anniversaire</button><button class="c">Pour dire merci</button><button class="c">Naissance</button><button class="c">Deuil</button><button class="c">Amour</button><button class="c">Juste comme ça</button></div></div>
+      <div class="blk"><p class="lab">Les couleurs</p><div class="ch" id="co">
+        <button class="c on"><span class="sw"><b style="background:#f7f4ee"></b><b style="background:#7f9b78"></b></span>Blanc et vert</button>
+        <button class="c"><span class="sw"><b style="background:#f2c6cf"></b><b style="background:#e9dcc4"></b></span>Tons pastel</button>
+        <button class="c"><span class="sw"><b style="background:#e2584a"></b><b style="background:#f2b33d"></b></span>Coloré</button>
+        <button class="c"><span class="sw"><b style="background:#9a8bc0"></b><b style="background:#a8bba2"></b></span>Champêtre</button>
+        <button class="c">La fleuriste choisit</button></div></div>
+      <div class="blk"><p class="lab">Votre budget</p><div class="ch" id="bu"><button class="c">20 €</button><button class="c on">30 €</button><button class="c">45 €</button><button class="c">60 €</button><button class="c">80 € et plus</button></div></div>
+      <div class="blk"><p class="lab">Retrait ou livraison</p>
+        <div class="ch" id="mo" style="margin-bottom:14px"><button class="c on" data-m="r">Retrait en boutique</button><button class="c" data-m="l">Livraison</button></div>
+        <div class="two"><select id="dt" aria-label="Le jour"></select><select id="vi" class="hide" aria-label="La commune"><option>Caudry</option><option>Beauvois-en-Cambrésis</option><option>Bertry</option><option>Clary</option><option>Fontaine-au-Pire</option><option>Inchy-Beaumont</option><option>Ligny-en-Cambrésis</option><option>Montigny-en-Cambrésis</option><option>Quiévy</option><option>Saint-Hilaire-lez-Cambrai</option></select></div></div>
+      <div class="blk" style="margin:0"><p class="lab">Le mot sur la carte</p><textarea id="ms" maxlength="140" placeholder="Joyeux anniversaire maman, on t'aime fort."></textarea></div>
+    </div>
+    <div class="r">
+      <div class="card"><div class="ct"><span>Floraison</span>Caudry</div><p class="msg" id="pm"></p><p class="sg" id="ps"></p></div>
+      <ul class="sum"><li><span>Occasion</span><b id="s1"></b></li><li><span>Budget</span><b id="s2"></b></li><li><span>Quand</span><b id="s3"></b></li><li><span>Où</span><b id="s4"></b></li></ul>
+      <button class="btn" id="go">Envoyer ma demande</button>
+      <small>Floraison vous rappelle pour confirmer et régler.</small>
+      <p class="sent" id="ok">Merci, votre demande est partie à la boutique.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="inf" id="venir"><div class="w g">
+  <div class="pill up"><img id="pimg" src="photos/orchidees-boutique.jpg" alt="Les orchidées dans la boutique"></div>
+  <div class="up">
+    <h2 class="h2" style="margin-bottom:38px">Venir<br>à la boutique</h2>
+    <div class="rows">
+      <div><span>Adresse</span><p class="big">221 rue de la République<br>59540 Caudry</p></div>
+      <div><span>Horaires</span><div><table id="hrs">
+        <tr data-d="1"><td>Lundi</td><td>14h – 18h30</td></tr><tr data-d="2"><td>Mardi</td><td>14h – 18h30</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>9h – 12h · 14h – 18h30</td></tr><tr data-d="4"><td>Jeudi</td><td>9h – 12h · 14h – 19h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>9h – 12h · 14h – 19h</td></tr><tr data-d="6"><td>Samedi</td><td>9h – 12h · 14h – 19h</td></tr>
+        <tr data-d="0"><td>Dimanche</td><td>10h – 13h</td></tr></table><p class="op" id="op"></p></div></div>
+      <div><span>Contact</span><div><p class="big">03 27 85 02 00</p><p style="color:var(--fg2);margin-top:4px">floraison.caudry@outlook.com · Instagram floraison_caudry</p></div></div>
+      <div><span>Sur place</span><div class="tags"><span>Livraison dans la journée</span><span>Retrait en boutique</span><span>Fleurs en libre-service</span><span>Parking</span><span>Accès handicapé</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <p class="name">Floraison</p>
+  <small>Fleuriste · 221 rue de la République · Caudry<br>Maquette proposée par <a class="j" href="https://jodevdigital.com">JoDev Digital</a></small>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,M=()=>innerWidth<900;
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('ready'),150));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.up').forEach(el=>io.observe(el));
+$('#mq').innerHTML+=$('#mq').innerHTML;
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>innerHeight*1.6),{passive:true});
+
+// défilement doux (souris uniquement)
+let sy=scrollY,ty=scrollY;const smooth=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM&&!navigator.webdriver;
+if(smooth){addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();ty=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,ty+e.deltaY))},{passive:false});
+ addEventListener('scroll',()=>{if(Math.abs(scrollY-sy)>3){sy=ty=scrollY}},{passive:true});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')=='#')return;const t=$(a.getAttribute('href'));if(t){e.preventDefault();ty=t.getBoundingClientRect().top+scrollY-70}});
+ (function sm(){if(Math.abs(ty-sy)>.5){sy+=(ty-sy)*.1;scrollTo(0,sy)}requestAnimationFrame(sm)})()}
+
+// éclosion : la fleur s'ouvre, tourne doucement, puis s'envole au défilement
+const bl=$('#bloom'),fl=$('#flower'),heart=$('#heart');let mx=0,my=0,rx=0,ry=0;
+function size(){const v=Math.min(innerWidth,innerHeight),m=M();bl.style.setProperty('--pw',(m?v*.24:v*.19)+'px');bl.style.setProperty('--ph',(m?v*.36:v*.29)+'px');bl.style.setProperty('--gap',(m?v*.09:v*.085)+'px');bl.style.setProperty('--hd',(m?v*.37:v*.25)+'px')}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const t0=performance.now();
+function bloom(t){
+  const r=bl.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  rx+=(mx-rx)*.05;ry+=(my-ry)*.05;
+  fl.style.transform=`translate(${rx*-24}px,${ry*-24}px) rotate(${(t-t0)/1000*4+p*70+rx*12}deg) scale(${1+p*p*3.2})`;
+  if(document.body.classList.contains('ready'))heart.style.transform=`scale(${Math.max(0,1-p*2.2)})`;
+  bl.style.setProperty('--fo',Math.max(0,1-p*3));
+  bl.style.setProperty('--ao',Math.min(1,Math.max(0,(p-.55)/.3)));
+  requestAnimationFrame(bloom)
+}
+requestAnimationFrame(bloom);
+setTimeout(()=>{heart.style.transition='transform .2s linear';document.querySelectorAll('.bl-l,.bl-r').forEach(e=>e.style.transition='none')},2600);
+
+// le fond passe au vert profond pour les orchidées
+const dio=new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('dark',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});dio.observe($('[data-dark]'));
+
+// curseur
+const cur=$('#cur');let cx=-100,cy=-100,gx=-100,gy=-100;
+addEventListener('pointermove',e=>{gx=e.clientX;gy=e.clientY});
+(function cl(){cx+=(gx-cx)*.2;cy+=(gy-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
+const hov=(sel,txt)=>$$(sel).forEach(el=>{el.addEventListener('pointerenter',()=>{$('#curt').textContent=txt;cur.classList.add('big')});el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+hov('#row','Glisser');hov('.pan','Ouvrir');
+
+// manifeste
+const mp=$('#mani');mp.innerHTML=mp.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g,m=>`<span class="wd">${m}</span>`);
+const W=$$('#mani .wd');
+function mani(){if(RM){W.forEach(w=>w.classList.add('on'));return}const r=mp.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));const n=Math.round(p*W.length);W.forEach((w,i)=>w.classList.toggle('on',i<n))}
+addEventListener('scroll',mani,{passive:true});mani();
+
+// boutique
+const pans=$$('.pan');pans.forEach(p=>{const on=()=>pans.forEach(x=>x.classList.toggle('on',x===p));p.addEventListener('mouseenter',()=>{if(!M())on()});p.addEventListener('click',on);p.addEventListener('focus',on)});
+
+// mariage
+const wed=$('#mariages'),trk=$('#trk');
+const fio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('vis')),{threshold:.25});$$('.fr').forEach(f=>fio.observe(f));
+function hs(){if(M())return;const r=wed.getBoundingClientRect(),max=trk.scrollWidth-innerWidth,p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));trk.style.transform=`translateX(${-p*max}px)`;$('#pg').style.transform=`scaleX(${p})`}
+addEventListener('scroll',hs,{passive:true});addEventListener('resize',hs);hs();
+
+// orchidées
+const ois=$$('.oi'),sim=$$('#stage img');let c2=0;
+function show(i){if(i===c2)return;sim.forEach(x=>x.classList.remove('was'));sim[c2].classList.add('was');sim[c2].classList.remove('on');void sim[i].offsetWidth;sim[i].classList.add('on');c2=i;ois.forEach((o,k)=>o.classList.toggle('on',k===i))}
+const oio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!M())show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});ois.forEach(o=>{oio.observe(o);o.addEventListener('mouseenter',()=>!M()&&show(+o.dataset.i))});
+
+// plantes : glisser, avec un lent défilement automatique
+const row=$('#row');let x=0,v=0,dn=false,lx=0,auto=true,vis=false;
+const lim=()=>Math.min(0,innerWidth-row.scrollWidth-40);
+row.addEventListener('pointerdown',e=>{if(M())return;dn=true;auto=false;lx=e.clientX;v=0;row.classList.add('drag');row.setPointerCapture(e.pointerId)});
+row.addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-lx;lx=e.clientX;x+=d;v=d});
+const end=()=>{dn=false;row.classList.remove('drag')};row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);
+new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting),{threshold:.3}).observe(row);
+(function inert(){if(!M()){if(!dn){x+=v;v*=.93;if(auto&&vis&&!RM)x-=.5}const L=lim();if(x>0)x+=(0-x)*.15;if(x<L)x+=(L-x)*.15;row.style.transform=`translateX(${x}px)`}requestAnimationFrame(inert)})();
+
+// horaires
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),dd=now.getDay(),hn=now.getHours()+now.getMinutes()/60;
+const H={0:[[10,13]],1:[[14,18.5]],2:[[14,18.5]],3:[[9,12],[14,18.5]],4:[[9,12],[14,19]],5:[[9,12],[14,19]],6:[[9,12],[14,19]]};
+const fh=t=>Math.floor(t)+'h'+(t%1?String(Math.round(t%1*60)).padStart(2,'0'):'');
+$('#hrs [data-d="'+dd+'"]').classList.add('today');
+const cr=H[dd].find(([a,b])=>hn>=a&&hn<b);
+if(cr)$('#op').textContent='Ouvert en ce moment, jusqu’à '+fh(cr[1]);
+else{let nx=H[dd].find(([a])=>a>hn),lab='aujourd’hui';if(!nx){nx=H[(dd+1)%7][0];lab='demain'}$('#op').textContent='Fermé pour le moment · réouverture '+lab+' à '+fh(nx[0]);$('#op').classList.add('no')}
+
+// commande
+const D=[];for(let i=0;D.length<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);const h=H[d.getDay()];if(i==0&&hn+2>h[h.length-1][1])continue;D.push(d)}
+$('#dt').innerHTML=D.map((d,i)=>`<option value="${i}">${d.getDate()==now.getDate()?'Aujourd’hui':d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</option>`).join('');
+const pick=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('.c');if(!b)return;$$(id+' .c').forEach(x=>x.classList.toggle('on',x===b));cb&&cb(b);sum()});
+pick('#oc');pick('#co');pick('#bu');pick('#mo',b=>$('#vi').classList.toggle('hide',b.dataset.m!=='l'));
+['#dt','#vi','#ms'].forEach(s=>$(s).addEventListener('input',sum));
+function sum(){
+  $('#s1').textContent=$('#oc .on').textContent;$('#s2').textContent=$('#bu .on').textContent;
+  $('#s3').textContent=$('#dt').selectedOptions[0].textContent;
+  const liv=$('#mo .on').dataset.m==='l';$('#s4').textContent=liv?'Livraison à '+$('#vi').value:'Retrait en boutique';
+  $('#pm').textContent=$('#ms').value.trim()||$('#ms').placeholder;
+  const c=$('#co .on').textContent.trim();$('#ps').textContent=c==='La fleuriste choisit'?'Bouquet selon l’inspiration de la fleuriste':'Bouquet '+c.toLowerCase();
+}
+$('#go').onclick=()=>{$('#ok').style.display='block';$('#go').textContent='Demande envoyée'};
+sum();
+addEventListener('scroll',()=>{const im=$('#pimg'),r=im.parentNode.getBoundingClientRect();im.style.transform=`translateY(${(r.top-innerHeight/2)*-.08-50}px)`},{passive:true});
+</script>
+</body>
+</html>
