@@ -30,4 +30,4 @@ jobs:
             echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
           done
           curl -s https://jodevdigital.com/realisations | grep -c "/rendez-vous/demo/"
-          curl -sI https://jodevdigital.com/rendez-vous/demo/ | grep -i x-robots || true
+          curl -sI https://jodevdigital.com/rendez-vous/demo/ | grep -i -E "x-robots|content-security" || true
