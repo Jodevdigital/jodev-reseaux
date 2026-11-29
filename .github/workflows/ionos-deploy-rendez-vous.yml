@@ -1,0 +1,33 @@
+name: IONOS - déployer la démo Rendez-vous (jodevdigital.com/rendez-vous/demo)
+on:
+  push:
+    branches: [claude/project-thread-s8wy75]
+    paths: ['apps/rendez-vous/**', 'site/assets/logiciels/rendez-vous.webp', 'outils/site-rendez-vous.py', '.github/workflows/ionos-deploy-rendez-vous.yml']
+  workflow_dispatch:
+concurrency: deploy-rendez-vous
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp sshpass >/dev/null
+      - name: Envoyer la démo et l'aperçu (ajout seulement)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/rendez-vous; mirror -R --verbose=1 --no-perms apps/rendez-vous/www public/rendez-vous; mkdir -p public/assets/logiciels; put -O public/assets/logiciels site/assets/logiciels/rendez-vous.webp; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Ajouter la carte sur la page Réalisations
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sshpass -e scp -o StrictHostKeyChecking=no outils/site-rendez-vous.py su2107526@access-5019180324.webspace-host.com:site-rendez-vous.py
+          sshpass -e ssh -o StrictHostKeyChecking=no su2107526@access-5019180324.webspace-host.com 'python3 site-rendez-vous.py; rm -f site-rendez-vous.py'
+      - name: Contrôle depuis internet
+        run: |
+          for u in /rendez-vous/demo/ /rendez-vous/demo/en/ /assets/logiciels/rendez-vous.webp /realisations; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -s https://jodevdigital.com/realisations | grep -c "/rendez-vous/demo/"
+          curl -sI https://jodevdigital.com/rendez-vous/demo/ | grep -i x-robots || true
