@@ -14,4 +14,10 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: |
           if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
-          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; pwd; cls -la; cls -1 */ | head -80; bye" sftp://access-5019180324.webspace-host.com:22
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; cls -la public/; cls -la clickandbuilds/; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Version de PHP (lecture seule)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'php -v | head -1; php -m | grep -i -E "sqlite|pdo|gd|mbstring" ; ls public | head -60' || echo "SSH indisponible"
