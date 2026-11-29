@@ -1,0 +1,48 @@
+name: IONOS - bouton de langue FR EN
+on:
+  push:
+    branches: [claude/project-thread-lzsl8u]
+    paths: ['site/assets/langue.css', 'outils/site-bouton-langue.py', '.github/workflows/ionos-bouton-langue.yml']
+permissions:
+  contents: write
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer et appliquer
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e scp $O site/assets/langue.css $S:public/assets/langue.css
+          sshpass -e scp $O site/en/realisations.html $S:public/en/realisations.html
+          sshpass -e scp $O outils/site-bouton-langue.py outils/svg-langue.txt $S:
+          sshpass -e ssh $O $S 'python3 site-bouton-langue.py; rm -f site-bouton-langue.py svg-langue.txt'
+      - name: Captures
+        run: |
+          npm i -s playwright@1.49.1 >/dev/null && npx -y playwright@1.49.1 install --with-deps chromium >/dev/null 2>&1
+          mkdir -p apercus/langue
+          cat > shot.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const pages = [['en-realisations','/en/realisations'],['fr-realisations','/realisations'],['en-excarra','/en/excarra-admin']];
+            for (const [n, w, h, m] of [['ordi', 1440, 900, false], ['mobile', 390, 844, true]]) {
+              for (const [k, u] of pages) {
+                const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: m });
+                await p.goto('https://jodevdigital.com' + u + '?nc=' + Date.now(), { waitUntil: 'networkidle' });
+                await p.waitForTimeout(500);
+                await p.screenshot({ path: `apercus/langue/${k}-${n}.png`, clip: { x: 0, y: 0, width: w, height: 260 } });
+              }
+            }
+            await b.close();
+          })();
+          JS
+          node shot.js
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add apercus && git commit -m "Captures bouton de langue" && git pull --rebase -q && git push
