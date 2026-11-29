@@ -1,0 +1,33 @@
+name: IONOS - déployer Fidélité (jodevdigital.com/fidelite)
+on:
+  push:
+    branches: [claude/project-thread-78vayx]
+    paths: ['apps/fidelite/**', '.github/workflows/ionos-deploy-fidelite.yml']
+  workflow_dispatch:
+concurrency: deploy-fidelite
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la syntaxe PHP
+        run: for f in $(find apps/fidelite/www -name '*.php'); do php -l "$f" >/dev/null || exit 1; done; echo "PHP OK"
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp sshpass >/dev/null
+      - name: Envoyer uniquement le dossier public/fidelite
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/fidelite; mirror -R --verbose=1 --no-perms apps/fidelite/www public/fidelite; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle côté serveur
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'php -m | grep -i -E "^(iconv|pdo_sqlite|mbstring)$"; ls -la public/fidelite; ls -ld fidelite-data 2>/dev/null || echo "fidelite-data pas encore créé"'
+      - name: Contrôle depuis internet
+        run: |
+          for u in /fidelite/pro/ /fidelite/inc/bootstrap.php /fidelite/admin/ /fidelite/c/inconnu /fidelite/assets/app.css; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -sI https://jodevdigital.com/fidelite/pro/ | grep -i -E "content-security|x-robots|set-cookie" || true
