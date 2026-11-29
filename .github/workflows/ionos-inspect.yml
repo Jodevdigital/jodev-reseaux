@@ -1,0 +1,17 @@
+name: IONOS - inspection (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-78vayx]
+    paths: ['.github/workflows/ionos-inspect.yml']
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Lister l'hébergement (lecture seule)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; pwd; cls -la; cls -1 */ | head -80; bye" sftp://access-5019180324.webspace-host.com:22
