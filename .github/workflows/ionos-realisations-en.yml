@@ -1,0 +1,28 @@
+name: IONOS - page Realisations en anglais
+on:
+  push:
+    branches: [claude/project-thread-lzsl8u]
+    paths: ['site/en/realisations.html', 'outils/site-realisations-en.py', '.github/workflows/ionos-realisations-en.yml']
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer la page anglaise et relier les deux langues
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"
+          O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e scp $O site/en/realisations.html $S:public/en/realisations.html
+          sshpass -e scp $O outils/site-realisations-en.py $S:site-realisations-en.py
+          sshpass -e ssh $O $S 'python3 site-realisations-en.py; rm -f site-realisations-en.py'
+      - name: Contrôle
+        run: |
+          for u in /en/realisations /realisations /en/ /sitemap.xml /fidelite/demo/en/ /rendez-vous/demo/en/ /assets/logiciels/rendez-vous.webp /assets/logiciels/pack-fidelite.webp /en/excarra-admin; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          echo "--- FR -> EN"; curl -s https://jodevdigital.com/realisations | grep -o '<a href="/en/realisations"[^>]*>EN</a>'
+          echo "--- accueil EN"; curl -s https://jodevdigital.com/en/ | grep -o 'href="/en/realisations"' | wc -l
+          echo "--- sitemap"; curl -s https://jodevdigital.com/sitemap.xml | grep -c 'en/realisations'
