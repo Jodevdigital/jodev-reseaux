@@ -7,17 +7,16 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Installer lftp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
-      - name: Lister l'hébergement (lecture seule)
-        env:
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: |
-          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
-          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; cls -la public/; cls -la clickandbuilds/; bye" sftp://access-5019180324.webspace-host.com:22
-      - name: Version de PHP (lecture seule)
+      - name: Démos du site (lecture seule)
         env:
           SSHPASS: ${{ secrets.SFTP_PASSWORD }}
         run: |
           sudo apt-get install -y -qq sshpass >/dev/null
-          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'php -v | head -1; php -m | grep -i -E "sqlite|pdo|gd|mbstring" ; ls public | head -60' || echo "SSH indisponible"
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com '
+            cd public
+            echo "--- dossiers"; ls -d */
+            echo "--- demo/"; ls -la demo 2>/dev/null; find demo -maxdepth 2 2>/dev/null | head -60
+            echo "--- pages qui citent /demo"; grep -rIl --include="*.html" --include="*.xml" --include="*.txt" --include="*.js" -E "demo/|/demo\b|pointage" . 2>/dev/null | grep -v "^./demo/" | head -40
+            echo "--- lignes"; grep -rIn --include="*.html" --include="*.xml" --include="*.txt" -E "demo/|/demo\b" . 2>/dev/null | grep -v "^./demo/" | cut -c1-260 | head -60
+            echo "--- python"; which python3 php
+          '
