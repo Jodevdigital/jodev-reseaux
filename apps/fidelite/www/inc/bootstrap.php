@@ -22,7 +22,7 @@ function db(): PDO {
     $pdo = new PDO('sqlite:' . $DATA_DIR . '/fidelite.sqlite');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-    $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=4000;');
+    $pdo->exec('PRAGMA busy_timeout=4000; PRAGMA journal_mode=DELETE; PRAGMA foreign_keys=ON;');
     $pdo->exec("
     CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT);
     CREATE TABLE IF NOT EXISTS shops (

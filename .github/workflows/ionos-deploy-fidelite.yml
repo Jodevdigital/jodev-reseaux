@@ -14,6 +14,11 @@ jobs:
         run: for f in $(find apps/fidelite/www -name '*.php'); do php -l "$f" >/dev/null || exit 1; done; echo "PHP OK"
       - name: Installer lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp sshpass >/dev/null
+      - name: Mettre de côté la base d'essai en mode WAL (non supporté ici)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'if [ -e fidelite-data/fidelite.sqlite-wal ] || [ -e fidelite-data/fidelite.sqlite-shm ]; then mv fidelite-data "fidelite-data-essai-$(date +%Y%m%d%H%M%S)" && echo "base d essai mise de cote"; else echo "rien a faire"; fi'
       - name: Envoyer uniquement le dossier public/fidelite
         env:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
@@ -24,10 +29,10 @@ jobs:
         env:
           SSHPASS: ${{ secrets.SFTP_PASSWORD }}
         run: |
-          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'php -m | grep -i -E "^(iconv|pdo_sqlite|mbstring)$"; ls -la public/fidelite; ls -ld fidelite-data 2>/dev/null || echo "fidelite-data pas encore créé"'
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com 'php -m | grep -i -E "^(iconv|pdo_sqlite|mbstring)$"; ls -la public/fidelite; ls -la fidelite-data 2>/dev/null || echo "fidelite-data pas encore créé"'
       - name: Contrôle depuis internet
         run: |
-          for u in /fidelite/pro/ /fidelite/inc/bootstrap.php /fidelite/admin/ /fidelite/c/inconnu /fidelite/assets/app.css; do
-            echo "$(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          for u in /fidelite/pro/ /fidelite/pro/ /fidelite/inc/bootstrap.php /fidelite/admin/ /fidelite/c/inconnu /fidelite/assets/app.css; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code} %{time_total}s' https://jodevdigital.com$u)  $u"
           done
           curl -sI https://jodevdigital.com/fidelite/pro/ | grep -i -E "content-security|x-robots|set-cookie" || true
