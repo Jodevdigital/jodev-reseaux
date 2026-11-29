@@ -1,0 +1,25 @@
+name: IONOS - demos EN, retour vers le site anglais
+on:
+  push:
+    branches: [claude/project-thread-lzsl8u]
+    paths: ['outils/site-demos-en-liens.py', '.github/workflows/ionos-demos-en-liens.yml']
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corriger le lien du logo dans les démos anglaises
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e scp $O outils/site-demos-en-liens.py $S:site-demos-en-liens.py
+          sshpass -e ssh $O $S 'python3 site-demos-en-liens.py; rm -f site-demos-en-liens.py'
+      - name: Contrôle
+        run: |
+          for u in /fidelite/demo/en/ /rendez-vous/demo/en/; do
+            echo "$u : $(curl -s --compressed "https://jodevdigital.com$u?nc=$RANDOM" | grep -o 'class="logo" href="[^"]*"')"
+          done
+          echo "EN realisations -> demos EN : $(curl -s --compressed "https://jodevdigital.com/en/realisations?nc=$RANDOM" | grep -o 'href="/[a-z-]*/demo/en/"' | sort -u | tr '\n' ' ')"
+          echo "Accueil EN -> /realisations FR restants : $(curl -s --compressed "https://jodevdigital.com/en/?nc=$RANDOM" | grep -c 'href="/realisations"')"
