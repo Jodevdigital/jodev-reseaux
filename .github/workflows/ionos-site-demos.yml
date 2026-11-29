@@ -1,0 +1,23 @@
+name: IONOS - site : anciennes démos retirées, logiciels à essayer
+on:
+  push:
+    branches: [claude/project-thread-78vayx]
+    paths: ['outils/site-retirer-demos.py', '.github/workflows/ionos-site-demos.yml']
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer (avec sauvegarde, sans suppression)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e scp -o StrictHostKeyChecking=no outils/site-retirer-demos.py su2107526@access-5019180324.webspace-host.com:site-retirer-demos.py
+          sshpass -e ssh -o StrictHostKeyChecking=no su2107526@access-5019180324.webspace-host.com 'python3 site-retirer-demos.py; rm -f site-retirer-demos.py; ls -la sauvegardes-site/*/'
+      - name: Contrôle depuis internet
+        run: |
+          for u in /realisations /fidelite/demo/ /fidelite/demo/en/ /fidelite/demo/demo.js /demo/restauration/ /sitemap.xml; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -s https://jodevdigital.com/realisations | grep -o "Nos logiciels à essayer\|/fidelite/demo/\|/demo/restauration" | sort | uniq -c
