@@ -1,0 +1,28 @@
+name: IONOS - copie des pages Realisations (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-lzsl8u]
+    paths: ['.github/workflows/ionos-lire-realisations.yml']
+permissions:
+  contents: write
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier les fichiers publics utiles (lecture seule sur le serveur)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"
+          O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e ssh $O $S 'cd public && ls -la > /tmp/ls-root.txt; ls -la en > /tmp/ls-en.txt; tar czf - --ignore-failed-read realisations.html excarra-admin.html index.html sitemap.xml language.js script.js seo-pages.css robots.txt .htaccess en/index.html en/excarra-admin.html en/.htaccess en/legal-notice.html en/pricing.html assets/logiciels.css 2>/dev/null; true' > live.tgz
+          sshpass -e ssh $O $S 'cd public; ls -la; echo ---EN; ls -la en; echo ---ASSETS; ls assets | head -80' > ls.txt
+          mkdir -p live && tar xzf live.tgz -C live && cp ls.txt live/ls.txt && rm live.tgz ls.txt
+          find live -type f | sort
+      - name: Enregistrer la copie dans la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add live && git commit -m "Copie des pages en ligne (Réalisations)" && git push
