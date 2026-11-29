@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hummm The Best Donuts | Le camion de donuts</title>
+<meta name="description" content="Hummm The Best Donuts, le camion de donuts depuis 2020. Retrouvez le planning de la semaine dans 15 villes des Hauts-de-France.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --choco:#2b1611; --choco-2:#3a1f18; --choco-3:#4b2a20;
+  --glaze:#f2559b; --glaze-soft:#ff8cc0; --mint:#8fd8e3; --caramel:#f0a04b;
+  --cream:#fff4ec; --ink:#1a0d0a; --muted:#c9ada4;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:Manrope,system-ui,sans-serif;background:var(--choco);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,backdrop-filter .35s,padding .35s;padding:18px 0}
+.nav.solid{background:rgba(43,22,17,.82);backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque";font-weight:800;font-size:18px}
+.brand img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.brand:hover img{transform:rotate(-12deg) scale(1.06)}
+.nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:15px}
+.nav ul a{opacity:.85;transition:opacity .2s}
+.nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-glaze{background:var(--glaze);color:#fff;box-shadow:0 10px 30px -10px rgba(242,85,155,.8)}
+.btn-glaze:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(242,85,155,.9)}
+.btn-ghost{border:1.5px solid rgba(255,244,236,.35)}
+.btn-ghost:hover{background:rgba(255,244,236,.08)}
+.nav .btn{padding:11px 18px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;transform:scale(1.08);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(43,22,17,.55) 0%,rgba(43,22,17,0) 28%,rgba(43,22,17,.15) 50%,rgba(43,22,17,.92) 82%,var(--choco) 100%),
+  linear-gradient(90deg,rgba(43,22,17,.75),rgba(43,22,17,0) 60%)}
+#sprinkles{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-content{padding:150px 0 110px}
+.since{display:inline-flex;align-items:center;gap:10px;background:rgba(255,244,236,.1);border:1px solid rgba(255,244,236,.18);backdrop-filter:blur(10px);padding:8px 16px 8px 8px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:26px}
+.since b{background:var(--mint);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px}
+.hero h1{font-size:clamp(42px,6.2vw,88px);font-weight:800;max-width:12ch}
+.hero h1 .pink{color:var(--glaze-soft)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:24px 0 34px;color:#f3dfd6}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.next-stop{position:absolute;right:max(20px,calc((100vw - 1180px)/2));bottom:110px;width:330px;background:rgba(255,244,236,.96);color:var(--ink);border-radius:var(--r);padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(2deg);transition:transform .4s}
+.next-stop:hover{transform:rotate(0) translateY(-4px)}
+.next-stop .tag{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--glaze)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--glaze);box-shadow:0 0 0 0 rgba(242,85,155,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(242,85,155,0)}100%{box-shadow:0 0 0 0 rgba(242,85,155,0)}}
+.next-stop h3{font-size:30px;margin:10px 0 2px}
+.next-stop .where{font-weight:600;color:#5c3a30}
+.next-stop .when{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px dashed #e4cfc4;font-size:14px;font-weight:600}
+.count{display:flex;gap:8px;margin-top:14px}
+.count div{flex:1;min-width:0;background:var(--choco);color:var(--cream);border-radius:12px;padding:8px 0;text-align:center}
+.count b{display:block;font-family:"Bricolage Grotesque";font-size:24px;line-height:1}
+.count span{font-size:11px;opacity:.7}
+
+/* DRIP */
+.drip{display:block;width:100%;height:90px;margin-top:-1px}
+
+/* TOWNS MARQUEE */
+.marquee{background:var(--glaze);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.5deg) scale(1.03);margin:10px 0 40px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.marquee .track{display:flex;gap:42px;width:max-content;animation:scroll 32s linear infinite;font-family:"Bricolage Grotesque";font-weight:800;font-size:28px;white-space:nowrap}
+.marquee .track span::after{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:4px solid #fff;margin-left:42px;vertical-align:middle}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative}
+.pad{padding:120px 0}
+.eyebrow{display:inline-block;font-weight:700;color:var(--mint);font-size:15px;margin-bottom:16px}
+h2{font-size:clamp(36px,5vw,64px);font-weight:800}
+.sub{color:var(--muted);font-size:18px;max-width:52ch;margin-top:16px}
+
+/* PLANNING */
+.planning-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{font:inherit;font-weight:600;font-size:14px;color:var(--cream);background:var(--choco-2);border:1px solid rgba(255,244,236,.12);padding:9px 15px;border-radius:999px;cursor:pointer;transition:all .2s}
+.filter button:hover{border-color:var(--mint)}
+.filter button.on{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.day{background:var(--choco-2);border:1px solid rgba(255,244,236,.08);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,opacity .35s}
+.day:hover{transform:translateY(-6px);border-color:rgba(143,216,227,.4)}
+.day.next{background:linear-gradient(160deg,var(--glaze),#d63c82);border-color:transparent}
+.day.next .stop small{color:#ffe3ef}
+.day.dim{opacity:.28}
+.day .d{font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;text-transform:capitalize;opacity:.8}
+.day .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:64px;line-height:.9;margin:6px 0 18px}
+.day .n sup{font-size:18px;vertical-align:top;margin-left:4px;opacity:.7}
+.stop{padding:14px 0;border-top:1px solid rgba(255,244,236,.14)}
+.stop strong{display:block;font-size:18px;font-family:"Bricolage Grotesque";font-weight:700}
+.stop small{color:var(--muted);font-size:14px}
+.stop.hide{display:none}
+.badge-next{position:absolute;top:18px;right:18px;background:#fff;color:var(--glaze);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px}
+.hours{display:flex;align-items:center;gap:14px;margin-top:28px;background:var(--choco-2);border-radius:16px;padding:16px 20px;width:max-content;max-width:100%;font-weight:600}
+.hours svg{flex:none}
+
+/* DONUTS */
+.donuts{background:var(--cream);color:var(--ink)}
+.donuts .sub{color:#6d4f45}
+.donuts .eyebrow{color:var(--glaze)}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:300px 300px;gap:18px;margin-top:56px}
+.tile{position:relative;border-radius:28px;overflow:hidden;background:#eee}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile.big{grid-row:span 2}
+.tile .cap{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.noel{margin-top:22px;display:flex;align-items:center;gap:18px;background:var(--choco);color:var(--cream);border-radius:28px;padding:26px 30px}
+.noel .ic{width:56px;height:56px;border-radius:50%;background:var(--glaze);display:grid;place-items:center;flex:none;font-size:26px}
+.noel p{font-size:17px}.noel b{font-family:"Bricolage Grotesque";font-size:21px;display:block}
+
+/* STORY */
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story .photo{position:relative}
+.story .photo img{border-radius:28px;aspect-ratio:4/4.4;object-fit:cover;width:100%}
+.story .photo .stamp{position:absolute;right:-26px;top:-26px;width:130px;height:130px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.stat{background:var(--choco-2);border-radius:20px;padding:22px 18px}
+.stat b{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;display:block;line-height:1;color:var(--glaze-soft)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* FOLLOW */
+.follow{text-align:center}
+.follow .box{background:linear-gradient(135deg,var(--choco-3),var(--choco-2));border:1px solid rgba(255,244,236,.08);border-radius:36px;padding:80px 30px;position:relative;overflow:hidden}
+.follow .box img.logo{width:150px;margin:0 auto 24px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+.socials{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.socials a{display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);padding:14px 22px;border-radius:999px;font-weight:700;transition:transform .25s}
+.socials a:hover{transform:translateY(-3px) rotate(-1deg)}
+.mail{margin-top:22px;color:var(--muted)}
+.mail a{color:var(--mint);font-weight:700}
+
+footer{padding:40px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:980px){
+  .nav ul{display:none}
+  .hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
+  .next-stop{position:relative;right:auto;bottom:auto;width:auto;margin:0 20px 60px;transform:none}
+  .hero-content{padding-bottom:34px;padding-top:120px}
+  .days{grid-template-columns:1fr 1fr}
+  .story .grid{grid-template-columns:1fr;gap:50px}
+  .bento{grid-template-columns:1fr;grid-template-rows:340px 240px 240px}
+  .tile.big{grid-row:auto}
+}
+@media (max-width:560px){
+  .days{grid-template-columns:1fr}
+  .pad{padding:80px 0}
+  .brand span{display:none}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:16px 10px}.stat b{font-size:28px}
+  .story .photo .stamp{width:96px;height:96px;right:-6px;top:-30px}
+  .marquee .track{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><img src="photos/logo.png" alt="Logo Hummm The Best Donuts"><span>Hummm The Best Donuts</span></a>
+    <ul>
+      <li><a href="#planning">Où nous trouver</a></li>
+      <li><a href="#donuts">Nos donuts</a></li>
+      <li><a href="#histoire">Le camion</a></li>
+    </ul>
+    <a href="#planning" class="btn btn-glaze">Planning de la semaine</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"><img src="photos/camion-hero.jpg" alt="Le camion Hummm The Best Donuts ouvert, vitrine pleine de donuts"></div>
+  <canvas id="sprinkles"></canvas>
+  <div class="wrap hero-content">
+    <div class="since rv"><b>Depuis 2020</b>Le camion de donuts des Hauts-de-France</div>
+    <h1 class="rv d1">Des donuts <span class="pink">hyper gourmands</span>, près de chez vous.</h1>
+    <p class="lead rv d2">Donuts originaux faits pour être dévorés. Notre camion passe chaque semaine dans 15 villes, de Saint-Quentin à Cambrai.</p>
+    <div class="hero-cta rv d3">
+      <a href="#planning" class="btn btn-glaze">Où est le camion ?
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#donuts" class="btn btn-ghost">Voir les donuts</a>
+    </div>
+  </div>
+  <aside class="next-stop rv d3" id="nextStop">
+    <div class="tag"><span class="dot"></span><span id="nsLabel">Prochain arrêt</span></div>
+    <h3 id="nsCity">Péronne</h3>
+    <div class="where" id="nsPlace">Parking de BUT</div>
+    <div class="count" id="nsCount">
+      <div><b id="cd">0</b><span>jours</span></div><div><b id="ch">0</b><span>heures</span></div><div><b id="cm">0</b><span>min</span></div>
+    </div>
+    <div class="when"><span id="nsDay">Mercredi 2 décembre</span><span>13h30 – 18h00</span></div>
+  </aside>
+</header>
+
+
+<div class="marquee" aria-hidden="true"><div class="track" id="towns"></div></div>
+
+<section class="pad" id="planning">
+  <div class="wrap">
+    <div class="planning-head">
+      <div class="rv">
+        <span class="eyebrow">Où nous trouver cette semaine</span>
+        <h2>Le planning du camion</h2>
+        <p class="sub">Du mercredi 2 au samedi 5 décembre. Choisissez votre ville pour voir quand le camion passe près de chez vous.</p>
+      </div>
+      <div class="filter rv d1" id="filter"></div>
+    </div>
+    <div class="days" id="days"></div>
+    <div class="hours rv">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8fd8e3" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Horaires : 13h30 à 18h00, sauf indication particulière
+    </div>
+  </div>
+</section>
+
+<svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#fff4ec"><path fill="#2b1611" d="M0 0h1440v28c-40 0-46 40-80 40s-30-40-70-40-38 56-78 56-34-56-74-56-30 24-62 24-36-24-70-24-40 48-82 48-36-48-76-48-34 30-66 30-40-30-74-30-38 52-80 52-36-52-74-52-32 22-64 22-38-22-74-22-40 44-80 44-38-44-76-44-30 26-60 26-40-26-76-26-36 40-74 40-36-40-72-40-24 18-50 18V0z"/></svg>
+<section class="pad donuts" id="donuts" style="padding-top:70px">
+  <div class="wrap">
+    <span class="eyebrow rv">Nos donuts</span>
+    <h2 class="rv d1">Originaux, généreux,<br>jamais deux fois pareils.</h2>
+    <p class="sub rv d2">Glaçages colorés, chocolat, caramel, éclats de biscuits et bonbons : une vitrine qui change au fil des semaines.</p>
+    <div class="bento">
+      <div class="tile big rv"><img src="photos/donuts-boite.jpg" alt="Boîte de donuts Hummm The Best Donuts"><span class="cap">À emporter en boîte</span></div>
+      <div class="tile rv d1"><img src="photos/donuts-gourmands.jpg" alt="Donuts gourmands chocolat, coco et caramel"><span class="cap">Hyper gourmands</span></div>
+      <div class="tile rv d2"><img src="photos/vitrine.jpg" alt="Plateaux de donuts dans la vitrine du camion" style="object-position:50% 60%"><span class="cap">Tout frais en vitrine</span></div>
+    </div>
+    <div class="noel rv">
+      <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#fff4ec"/><circle cx="12" cy="12" r="3.4" fill="#f2559b"/><path d="M8 7.5l1.2.6M15.5 6.8l-.6 1.1M17 13.5l-1.2-.4M7 14.6l1.1-.7M12.6 17.6l-.3-1.2" stroke="#2b1611" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <p><b>Les donuts de Noël sont arrivés</b>Des donuts gourmands aux couleurs de Noël vous attendent au camion tout le mois de décembre.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="background:#2b1611"><path fill="#fff4ec" d="M0 0h1440v20c-36 0-40 46-76 46s-36-46-72-46-32 30-64 30-40-30-78-30-38 58-80 58-36-58-74-58-30 22-60 22-38-22-74-22-40 50-82 50-38-50-76-50-34 28-66 28-36-28-72-28-38 44-78 44-38-44-76-44-32 20-62 20-40-20-78-20-36 54-76 54-38-54-74-54-26 16-52 16V0z"/></svg>
+
+<section class="pad story" id="histoire">
+  <div class="wrap grid">
+    <div class="photo rv">
+      <img src="photos/camion-ouvert.jpg" alt="Le camion Hummm The Best Donuts">
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="c" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#8fd8e3"/>
+        <text font-family="Bricolage Grotesque" font-weight="800" font-size="19" fill="#1a0d0a" letter-spacing="3"><textPath href="#c">LE CAMION DE DONUTS • DEPUIS 2020 •</textPath></text>
+        <circle cx="100" cy="100" r="30" fill="#f2559b"/><circle cx="100" cy="100" r="11" fill="#8fd8e3"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow rv">Le camion</span>
+      <h2 class="rv d1">Un camion, une vitrine, et beaucoup de gourmandise.</h2>
+      <p class="sub rv d2">Depuis 2020, Hummm The Best Donuts sillonne les parkings des Hauts-de-France avec sa vitrine de donuts. Une semaine à Laon, la suivante à Cambrai ou au Cateau : suivez le planning, on vient à vous.</p>
+      <div class="stats">
+        <div class="stat rv"><b>2020</b><span>sur la route</span></div>
+        <div class="stat rv d1"><b data-n="15">15</b><span>villes desservies</span></div>
+        <div class="stat rv d2"><b data-n="42" data-s=" k">42 k</b><span>abonnés Facebook</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad follow" style="padding-top:0">
+  <div class="wrap">
+    <div class="box rv">
+      <img class="logo" src="photos/logo.png" alt="">
+      <h2>Ne ratez plus le camion</h2>
+      <p class="sub" style="margin-inline:auto">Le planning est publié chaque semaine sur nos réseaux. Abonnez-vous pour savoir où nous trouver.</p>
+      <div class="socials">
+        <a href="https://www.facebook.com/hummmthebestdonuts" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook</a>
+        <a href="https://www.instagram.com/hummm_the_best_donuts/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e1306c"/></svg>Instagram</a>
+        <a href="https://www.tiktok.com/@hummmthebestdonuts" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#111"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg>TikTok</a>
+      </div>
+      <p class="mail">Une question, un événement ? <a href="mailto:hummmthebestdonuts@gmail.com">hummmthebestdonuts@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hummm The Best Donuts · Le camion de donuts depuis 2020</span>
+    <span>Maquette réalisée par <a href="https://jodevdigital.com" style="color:#8fd8e3">JoDev Digital</a></span>
+  </div>
+</footer>
+
+<script>
+/* Planning réel de la semaine (publication du 29 novembre 2026) */
+const WEEK=[
+  {date:"2026-12-02",stops:[{city:"Péronne",place:"Parking de BUT"},{city:"Guise",place:"Parking d'Intermarché"}]},
+  {date:"2026-12-03",stops:[{city:"Le Cateau-Cambrésis",place:"Parking du Cochese Tattoo"}]},
+  {date:"2026-12-04",stops:[{city:"Cambrai",place:"Parking de Boulanger"},{city:"Laon",place:"Parking de Célio / Tape à l'œil / Cuisines Références"}]},
+  {date:"2026-12-05",stops:[{city:"Saint-Quentin",place:"Parking de Boulanger"}]}
+];
+const TOWNS=["Saint-Quentin","Cambrai","Laon","Péronne","Guise","Le Cateau-Cambrésis","Noyon","Chauny","Ham","Hirson","Fourmies","Bohain-en-Vermandois","Caudry","Beauvois-en-Cambrésis"];
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+// marquee
+document.getElementById('towns').innerHTML=[...TOWNS,...TOWNS].map(t=>`<span>${t}</span>`).join('');
+
+// next stop
+const all=WEEK.flatMap(w=>w.stops.map(s=>({...s,start:new Date(w.date+"T13:30:00"),end:new Date(w.date+"T18:00:00")})));
+function next(){const now=new Date();return all.find(s=>s.end>now)||all[all.length-1]}
+let ns=next();
+function paint(){
+  const now=new Date(); ns=next();
+  document.getElementById('nsCity').textContent=ns.city;
+  document.getElementById('nsPlace').textContent=ns.place;
+  document.getElementById('nsDay').textContent=cap(fmt(ns.start));
+  const live=now>=ns.start&&now<ns.end;
+  document.getElementById('nsLabel').textContent=live?"En ce moment":"Prochain arrêt";
+  let ms=Math.max(0,ns.start-now);
+  document.getElementById('cd').textContent=Math.floor(ms/864e5);
+  document.getElementById('ch').textContent=Math.floor(ms/36e5)%24;
+  document.getElementById('cm').textContent=Math.floor(ms/6e4)%60;
+}
+paint(); setInterval(paint,30000);
+
+// day cards
+const daysEl=document.getElementById('days');
+daysEl.innerHTML=WEEK.map((w,i)=>{
+  const d=new Date(w.date+"T12:00:00");
+  const isNext=w.date===ns.start.toISOString().slice(0,10);
+  return `<article class="day rv d${i%4} ${isNext?'next':''}" data-cities="${w.stops.map(s=>s.city).join('|')}">
+    ${isNext?'<span class="badge-next">Prochain</span>':''}
+    <div class="d">${d.toLocaleDateString('fr-FR',{weekday:'long'})}</div>
+    <div class="n">${d.getDate()}<sup>déc.</sup></div>
+    ${w.stops.map(s=>`<div class="stop" data-city="${s.city}"><strong>${s.city}</strong><small>${s.place}</small></div>`).join('')}
+  </article>`}).join('');
+
+// filter
+const cities=["Toutes",...new Set(WEEK.flatMap(w=>w.stops.map(s=>s.city)))];
+const fEl=document.getElementById('filter');
+fEl.innerHTML=cities.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
+fEl.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  fEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  const c=b.dataset.c;
+  document.querySelectorAll('.day').forEach(d=>{
+    const has=c==="Toutes"||d.dataset.cities.split('|').includes(c);
+    d.classList.toggle('dim',!has);
+    d.querySelectorAll('.stop').forEach(s=>s.classList.toggle('hide',!(c==="Toutes"||s.dataset.city===c)&&has));
+  });
+});
+
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// sprinkles (vermicelles qui tombent doucement)
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.getElementById('sprinkles'),x=c.getContext('2d');let W,H,P=[];
+  const cols=['#f2559b','#8fd8e3','#fff4ec','#f0a04b','#ff8cc0'];
+  function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;
+    P=Array.from({length:Math.round(c.offsetWidth/22)},()=>({x:Math.random()*W,y:Math.random()*H,v:(.3+Math.random()*.6)*devicePixelRatio,a:Math.random()*6.28,s:(Math.random()-.5)*.02,c:cols[Math.random()*cols.length|0]}))}
+  rs();addEventListener('resize',rs);
+  let mx=0;addEventListener('mousemove',e=>mx=(e.clientX/innerWidth-.5));
+  (function f(){x.clearRect(0,0,W,H);const L=7*devicePixelRatio;
+    for(const p of P){p.y+=p.v;p.x+=mx*.6;p.a+=p.s;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+      x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=.75;x.fillStyle=p.c;x.beginPath();x.roundRect(-L,-1.6*devicePixelRatio,L*2,3.2*devicePixelRatio,2*devicePixelRatio);x.fill();x.restore()}
+    requestAnimationFrame(f)})();
+})();
+</script>
+</body>
+</html>
