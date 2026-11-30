@@ -1,0 +1,23 @@
+name: SEO - redirection pages Lille Roubaix Tourcoing
+on:
+  push:
+    branches: [claude/project-thread-ju9rzs]
+    paths: ['.github/workflows/seo-redirection.yml']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sauvegarder, modifier, envoyer
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          F=".htaccess sitemap.xml creation-site-web-caudry.html creation-site-web-cambrai.html creation-site-web-hauts-de-france.html creation-site-web-valenciennes.html"
+          sshpass -e ssh $O $S "cd public && tar czf ../sauvegardes/avant-redirection-2026-11-30.tgz $F && tar czf - $F" > live.tgz
+          mkdir w && tar xzf live.tgz -C w && python3 outils/redirection_villes.py w
+          (cd w && tar czf ../new.tgz $F) && sshpass -e ssh $O $S "cd public && tar xzf -" < new.tgz
+          sshpass -e ssh $O $S "ls sauvegardes"
+          sleep 3
+          for u in /creation-site-web-lille /creation-site-web-roubaix.html /creation-site-web-tourcoing /creation-site-web-hauts-de-france /creation-site-web-caudry / /tarifs; do echo "$u $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://jodevdigital.com$u)"; done
