@@ -1,0 +1,24 @@
+name: Correction en-tête mobile (Tarifs et pages légales)
+on:
+  push:
+    branches: [claude/project-thread-ju9rzs]
+    paths: ['.github/workflows/seo-entete-legal.yml']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sauvegarder, modifier, envoyer
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          F="tarifs.html cgv.html confidentialite.html mentions-legales.html en/legal-notice.html en/pricing.html en/privacy.html en/terms.html"
+          sshpass -e ssh $O $S "cd public && tar czf ../sauvegardes/avant-entete-2026-11-30.tgz $F && tar czf - $F" > live.tgz
+          mkdir w && tar xzf live.tgz -C w && python3 outils/entete_legal.py w $F
+          mkdir -p w/assets && cp site/assets/entete-legal.css w/assets/
+          (cd w && tar czf ../new.tgz $F assets/entete-legal.css) && sshpass -e ssh $O $S "cd public && tar xzf -" < new.tgz
+          sleep 3
+          for u in /tarifs /cgv /en/pricing /assets/entete-legal.css; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)"; done
+          curl -s https://jodevdigital.com/tarifs | grep -c entete-legal
