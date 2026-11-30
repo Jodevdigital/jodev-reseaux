@@ -35,9 +35,8 @@ def local_page(f, ville, cp_txt, autre, titre, desc, panel_html, faq):
            "serviceType": "Création de site internet"}
     s = s.replace(m.group(0), json.dumps(biz, ensure_ascii=False), 1)
     # nouveau bloc local visible, juste avant "Autres zones"
-    s = rep(s, '<div class="seo-wrap"><div class="seo-related"><h2>Autres zones d’intervention</h2>',
-            '<div class="seo-wrap seo-grid">' + panel_html + '</div>'
-            '<div class="seo-wrap"><div class="seo-related"><h2>Autres zones d’intervention</h2>', f)
+    s = rep(s, '</div><div class="seo-wrap"><div class="seo-related"><h2>Autres zones d’intervention</h2>',
+            panel_html + '</div><div class="seo-wrap"><div class="seo-related"><h2>Autres zones d’intervention</h2>', f)
     old_autres = re.search(r'<h2>Autres zones d’intervention</h2><div>.*?</div>', s).group(0)
     s = s.replace(old_autres, AUTRES.format(liens=autre), 1)
     # FAQ : remplace la question "technique" par une question utile au client
