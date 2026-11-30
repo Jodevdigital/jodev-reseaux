@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>L'Atelier des Nuances · Artisan coiffeur à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141113;--bg2:#1c181b;--card:#221d21;--line:rgba(255,236,240,.1);--txt:#f6eef0;--mute:#a99ba1;--rose:#eaa7b8;--rose2:#f6cfd8;--gold:#c99f62}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(32px,4.2vw,58px)}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--rose);font-weight:600;font-size:15px}
+.kick:before{content:"";width:22px;height:1px;background:var(--rose)}
+.sub{color:var(--mute);font-size:18px;max-width:560px;margin-top:18px}
+section{padding:120px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s,background .25s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--rose);color:#1a1216}
+.btn-p:hover{background:var(--rose2)}
+.btn-g{border:1px solid var(--line)}
+.btn-g:hover{background:rgba(255,255,255,.05)}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(20,17,19,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo b{font:600 17px Unbounded;letter-spacing:-.02em}
+.logo span{font-size:12px;color:var(--gold);letter-spacing:.06em}
+nav{display:flex;align-items:center;gap:30px}
+nav .l{font-size:15px;color:#d7cbd0}
+nav .l:hover{color:#fff}
+nav .btn{height:46px}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 60px;position:relative;overflow:clip}
+.hero:before{content:"";position:absolute;right:-10vw;top:10vh;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(234,167,184,.14),transparent);pointer-events:none}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;position:relative}
+.hero h1{font-size:clamp(42px,5.8vw,86px)}
+.hero h1 .r{color:var(--rose)}
+.proof{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.proof div{border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.proof b{font:600 28px Unbounded;color:var(--rose)}
+.proof span{font-size:14px;color:var(--mute);line-height:1.35}
+.cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.mirror{position:relative;justify-self:end;width:100%;max-width:500px}
+.mirror .fr{position:relative;aspect-ratio:4/5;border-radius:260px 260px 26px 26px;padding:14px;background:linear-gradient(160deg,#d9b27a,#8c6537 45%,#c99f62 70%,#6d4c27);box-shadow:0 50px 120px -40px rgba(0,0,0,.9)}
+.mirror .in{position:relative;width:100%;height:100%;border-radius:248px 248px 16px 16px;overflow:hidden;background:#000}
+.mirror img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .2s linear}
+.mirror .tag{position:absolute;left:-30px;bottom:44px;background:#fff;color:#1a1216;border-radius:18px;padding:14px 18px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 20px 50px -20px #000;z-index:2}
+.mirror .tag small{display:block;color:#8a7b80;font-weight:500;font-size:12px}
+.open{position:absolute;right:-14px;top:40px;z-index:2;background:rgba(28,24,27,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.open i{width:8px;height:8px;border-radius:50%;background:#7bd389;box-shadow:0 0 10px #7bd389}
+.open.c i{background:#e07a7a;box-shadow:0 0 10px #e07a7a}
+/* strip */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 32px 10px;margin-top:56px;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(560px,82vw);aspect-ratio:773/460;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative}
+.strip img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.strip figcaption{position:absolute;left:16px;bottom:16px;background:rgba(20,17,19,.78);backdrop-filter:blur(8px);padding:8px 14px;border-radius:12px;font-size:14px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s}
+.arrows button:hover{background:rgba(255,255,255,.06)}
+/* finder */
+.finder{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:56px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.st{font-weight:700;font-size:15px;margin:30px 0 14px;display:flex;gap:10px;align-items:center}
+.st:first-child{margin-top:0}
+.st em{font-style:normal;width:26px;height:26px;border-radius:50%;background:rgba(234,167,184,.15);color:var(--rose);display:grid;place-items:center;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:500;transition:.2s}
+.chip:hover{background:rgba(255,255,255,.05)}
+.chip.on{background:var(--rose);color:#1a1216;border-color:var(--rose);font-weight:700}
+.len{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.len button{border:1px solid var(--line);border-radius:18px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:15px;transition:.2s}
+.len button:hover{background:rgba(255,255,255,.04)}
+.len button.on{border-color:var(--rose);background:rgba(234,167,184,.1)}
+.len svg{color:var(--rose)}
+.res{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#2a2025,#1c171a);position:relative;overflow:hidden}
+.res:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(234,167,184,.25),transparent)}
+.res small{color:var(--rose);font-weight:600;font-size:14px}
+.res h3{font-size:28px;margin:12px 0 14px;line-height:1.15}
+.res .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.res .meta span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6d9de}
+.res p{color:var(--mute)}
+.res .btn{margin-top:28px;width:100%}
+.empty{color:var(--mute);font-size:17px}
+/* savoir-faire */
+.sf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.sf div{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card);transition:transform .3s,border-color .3s}
+.sf div:hover{transform:translateY(-4px);border-color:rgba(234,167,184,.4)}
+.sf svg{color:var(--rose)}
+.sf h3{font-size:19px;margin:20px 0 10px;line-height:1.2}
+.sf p{color:var(--mute);font-size:15px}
+/* plus */
+.plus{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.plus .ph{border-radius:28px;overflow:hidden;aspect-ratio:773/560}
+.plus .ph img{width:100%;height:100%;object-fit:cover}
+.pl{margin-top:32px;display:grid;gap:14px}
+.pl>div{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);border-radius:18px}
+.pl>div>div{display:flex;flex-direction:column;gap:2px}.pl b{display:block;font-size:17px}
+.pl span{color:var(--mute);font-size:15px}
+.pl .ic{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(234,167,184,.12);display:grid;place-items:center;color:var(--rose)}
+/* avis */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.rev{border:1px solid var(--line);border-radius:24px;padding:30px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rev .st5{color:var(--gold);letter-spacing:3px}
+.rev p{font-size:18px;line-height:1.5;margin-top:12px}
+.rev small{color:var(--mute)}
+.score{display:flex;gap:40px;flex-wrap:wrap}
+.score b{display:block;font:600 64px/1 Unbounded;color:var(--rose)}
+.score span{font-size:14px;color:var(--mute)}
+/* infos */
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.ic2{padding:34px;border:1px solid var(--line);border-radius:28px;background:var(--card)}
+.hrs div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hrs div.t{color:var(--rose);font-weight:700}
+.hrs div span:last-child{color:var(--mute)}
+.hrs div.t span:last-child{color:var(--rose)}
+.ct{margin-top:26px;display:grid;gap:12px}
+.ct a,.ct p{display:flex;gap:12px;align-items:center}
+.ct svg{color:var(--rose);flex:0 0 auto}
+.fac{border-radius:28px;overflow:hidden;position:relative;min-height:420px}
+.fac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fac span{position:absolute;left:18px;bottom:18px;background:rgba(20,17,19,.8);backdrop-filter:blur(10px);padding:10px 14px;border-radius:12px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (max-width:980px){
+ nav .l{display:none}
+ .hg,.fg,.plus,.inf{grid-template-columns:1fr}
+ .mirror{justify-self:center;max-width:420px}
+ .sf{grid-template-columns:1fr 1fr}
+ .revs{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+ .w{padding:0 20px}
+ section{padding:84px 0}
+ .hero{padding-top:110px}
+ .logo b{font-size:14px}
+ nav .btn{height:42px;padding:0 16px;font-size:14px}
+ .mirror .tag{left:8px;bottom:16px}
+ .open{right:8px;top:18px}
+ .sf{grid-template-columns:1fr}
+ .panel{padding:24px 18px}
+ .strip{padding:0 20px 10px}
+ .score b{font-size:50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="w hd">
+  <a class="logo" href="#"><b>L'Atelier des Nuances</b><span>Artisan coiffeur · Caudry</span></a>
+  <nav><a class="l" href="#salon">Le salon</a><a class="l" href="#nuance">Votre nuance</a><a class="l" href="#avis">Avis</a><a class="l" href="#infos">Infos</a><a class="btn btn-p" href="https://www.planity.com/latelier-des-nuances-59540-caudry" target="_blank" rel="noopener">Prendre RDV</a></nav>
+</div></header>
+
+<section class="hero"><div class="w hg">
+  <div>
+    <span class="kick rv">Salon de coiffure mixte, 8 rue de Saint-Quentin</span>
+    <h1 class="rv d1" style="margin-top:22px">Chaque chevelure a <span class="r">sa nuance.</span></h1>
+    <p class="sub rv d2">Coupe, couleur, balayage, ombré et soins du cuir chevelu. Sandra et son équipe vous accueillent dans un salon chaleureux, un café à la main, pour trouver la nuance qui vous ressemble.</p>
+    <div class="cta rv d2"><a class="btn btn-p" href="https://www.planity.com/latelier-des-nuances-59540-caudry" target="_blank" rel="noopener">Réserver en ligne</a><a class="btn btn-g" href="#nuance">Trouver ma nuance</a></div>
+    <div class="proof rv d3">
+      <div><b>5,0</b><span>sur Planity<br>255 avis</span></div>
+      <div><b>5,0</b><span>sur Google<br>47 avis</span></div>
+    </div>
+  </div>
+  <div class="mirror rv d1" id="mirror">
+    <div class="open" id="open"><i></i><span>Ouvert</span></div>
+    <div class="fr"><div class="in"><img id="mimg" src="photos/p1.jpg" alt="Les postes de coiffage et leurs grands miroirs dorés"></div></div>
+    <div class="tag">« L'élégance d'un soin unique,<br>conçu pour vous. »<small>La signature du salon</small></div>
+  </div>
+</div></section>
+
+<section id="salon" style="padding-top:40px">
+  <div class="w sh rv">
+    <div><span class="kick">Le salon</span><h2 style="margin-top:18px">Un petit havre<br>en plein centre.</h2></div>
+    <div class="arrows"><button id="pv" aria-label="Photo précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><button id="nx" aria-label="Photo suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <div class="strip" id="strip">
+    <figure><img src="photos/p3.jpg" alt="Coin accueil avec fauteuils et papier peint fleuri"><figcaption>L'accueil, côté vitrine</figcaption></figure>
+    <figure><img src="photos/p6.jpg" alt="Postes de coiffage"><figcaption>Les postes de coiffage</figcaption></figure>
+    <figure><img src="photos/p7.jpg" alt="Bacs à shampooing devant le mur de briques"><figcaption>L'espace shampooing</figcaption></figure>
+    <figure><img src="photos/p4.jpg" alt="Accessoires et bijoux à la vente"><figcaption>Accessoires & bijoux</figcaption></figure>
+    <figure><img src="photos/p8.jpg" alt="Bacs de lavage"><figcaption>Le coin soin</figcaption></figure>
+    <figure><img src="photos/p5.jpg" alt="Le comptoir et le salon"><figcaption>Le comptoir</figcaption></figure>
+  </div>
+</section>
+
+<section id="nuance" class="finder">
+  <div class="w">
+    <div class="rv"><span class="kick">Trouver ma nuance</span><h2 style="margin-top:18px">Dites-nous tout,<br>on vous guide.</h2><p class="sub">Deux questions, et vous savez quelle prestation réserver et combien de temps prévoir.</p></div>
+    <div class="fg">
+      <div class="panel rv">
+        <div class="st"><em>1</em>Vos cheveux sont plutôt…</div>
+        <div class="len" id="len">
+          <button data-v="courts"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="16" r="8"/><path d="M12 15c0-6 4-9 8-9s8 3 8 9"/><path d="M10 36c1-6 5-9 10-9s9 3 10 9"/></svg>Courts</button>
+          <button data-v="mi-longs"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="16" r="8"/><path d="M11 24V15c0-6 4-9 9-9s9 3 9 9v9"/><path d="M10 36c1-6 5-9 10-9s9 3 10 9"/></svg>Mi-longs</button>
+          <button data-v="longs"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="16" r="8"/><path d="M11 33V15c0-6 4-9 9-9s9 3 9 9v18"/><path d="M14 36c1-5 3-8 6-8s5 3 6 8"/></svg>Longs</button>
+        </div>
+        <div class="st"><em>2</em>Votre envie du moment</div>
+        <div class="chips" id="env">
+          <button class="chip" data-v="coupe">Une coupe</button>
+          <button class="chip" data-v="couleur">Changer de couleur</button>
+          <button class="chip" data-v="balayage">Un balayage</button>
+          <button class="chip" data-v="ombre">Un ombré</button>
+          <button class="chip" data-v="meches">Des mèches</button>
+          <button class="chip" data-v="permanente">Du volume</button>
+          <button class="chip" data-v="kydra">Prendre soin du cuir chevelu</button>
+        </div>
+      </div>
+      <div class="panel res rv d1" id="res">
+        <div id="rbody"><small>Votre prestation</small><p class="empty" style="margin-top:14px">Choisissez une longueur et une envie : la prestation idéale s'affiche ici.</p></div>
+        <a class="btn btn-p" href="https://www.planity.com/latelier-des-nuances-59540-caudry" target="_blank" rel="noopener">Réserver sur Planity</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="rv"><span class="kick">Le savoir-faire</span><h2 style="margin-top:18px">Pour toute la famille.</h2></div>
+    <div class="sf">
+      <div class="rv"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><h3>Coupes femme, homme & enfant</h3><p>Un salon mixte où chacun trouve sa coupe, des plus petits aux plus grands.</p></div>
+      <div class="rv d1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/></svg><h3>Couleur & mèches</h3><p>Des teintes sur mesure, des reflets travaillés et un rendu naturel.</p></div>
+      <div class="rv d2"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c4-2 6-8 8-16 2 8 4 14 8 16"/></svg><h3>Balayage & ombré</h3><p>Le dégradé de lumière qui vous ira comme un gant, avec patine si besoin.</p></div>
+      <div class="rv d3"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg><h3>Diagnostic Kydra</h3><p>L'analyse précise du cuir chevelu à la caméra, puis un soin adapté.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="w plus">
+    <div class="ph rv"><img src="photos/p3.jpg" alt="L'accueil fleuri du salon"></div>
+    <div class="rv d1">
+      <span class="kick">Les petits plus</span>
+      <h2 style="margin-top:18px">On vient pour les cheveux, on revient pour l'accueil.</h2>
+      <div class="pl">
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></svg></span><div><b>Un café offert</b><span>Ou un chocolat chaud, pour patienter en douceur.</span></div></div>
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg></span><div><b>Accessoires & bijoux</b><span>Une sélection à découvrir en salon pour compléter votre look.</span></div></div>
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><div><b>Des concours</b><span>De temps en temps, un tirage au sort pour gagner des cadeaux.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="w">
+    <div class="sh rv">
+      <div><span class="kick">Ils en parlent</span><h2 style="margin-top:18px">Des clients ravis.</h2></div>
+      <div class="score"><div><b>5,0</b><span>Planity · 255 avis</span></div><div><b>5,0</b><span>Google · 47 avis</span></div></div>
+    </div>
+    <div class="revs">
+      <div class="rev rv"><div><div class="st5">★★★★★</div><p>« L'équipe est talentueuse, sympathique et professionnelle. Je recommande ce salon sans hésitation ! »</p></div><small>Aurélie · avis Google</small></div>
+      <div class="rev rv d1"><div><div class="st5">★★★★★</div><p>« Je recommande L'Atelier des Nuances les yeux fermés ! L'équipe est accueillante, à l'écoute et de bon conseil. »</p></div><small>Simon · avis Google</small></div>
+      <div class="rev rv d2"><div><div class="st5">★★★★★</div><p>« La jeune fille qui fait le shampooing est vraiment agréable et douée. Massage crânien très agréable. »</p></div><small>Emilie · avis Google</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="padding-top:20px">
+  <div class="w">
+    <div class="rv"><span class="kick">Infos pratiques</span><h2 style="margin-top:18px">On vous attend<br>au salon.</h2></div>
+    <div class="inf">
+      <div class="ic2 rv">
+        <div class="hrs" id="hrs"></div>
+        <div class="ct">
+          <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>8 rue de Saint-Quentin, 59540 Caudry</p>
+          <a href="tel:+33698032211"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06 98 03 22 11</a>
+          <a href="mailto:maquestiauetassocies@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>maquestiauetassocies@gmail.com</a>
+        </div>
+      </div>
+      <div class="fac rv d1"><img src="photos/p2.jpg" alt="Façade du salon rue de Saint-Quentin"><span>Rue de Saint-Quentin, en plein centre</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span>© L'Atelier des Nuances · Artisan coiffeur à Caudry</span><span>Proposition de site réalisée par JoDev Digital</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>{$('#hd').classList.toggle('s',scrollY>30);const r=$('#mirror').getBoundingClientRect();$('#mimg').style.transform=`scale(1.08) translateY(${Math.max(-30,Math.min(30,r.top*-.05))}px)`},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+/* horaires */
+const H=[["Dimanche",null],["Lundi",[9.5,17.75]],["Mardi",[9.5,17.75]],["Mercredi",null],["Jeudi",[9.5,17.75]],["Vendredi",[9.5,17.75]],["Samedi",[8,12]]];
+const f=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+' h'+(m?(' '+String(m).padStart(2,'0')):'')};
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),d=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===d?'t':''}"><span>${H[i][0]}${i===d?" · aujourd'hui":''}</span><span>${H[i][1]?f(H[i][1][0])+' – '+f(H[i][1][1]):'Fermé'}</span></div>`).join('');
+const o=H[d][1]&&hh>=H[d][1][0]&&hh<H[d][1][1];$('#open').classList.toggle('c',!o);$('#open span').textContent=o?'Ouvert jusqu’à '+f(H[d][1][1]):'Fermé en ce moment';
+/* strip */
+const s=$('#strip');$('#nx').onclick=()=>s.scrollBy({left:s.clientWidth*.7,behavior:'smooth'});$('#pv').onclick=()=>s.scrollBy({left:-s.clientWidth*.7,behavior:'smooth'});
+let dn=false,sx,sl;s.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX;sl=s.scrollLeft});addEventListener('pointerup',()=>dn=false);s.addEventListener('pointermove',e=>{if(dn)s.scrollLeft=sl-(e.clientX-sx)});
+/* finder (durées issues de la carte Planity du salon) */
+const st={len:null,env:null};
+const D={
+ coupe:{t:'Shampoing, coupe & brushing',d:{courts:'35 min','mi-longs':'35 min',longs:'35 min'},p:'Une coupe pensée pour votre visage et facile à coiffer au quotidien.'},
+ couleur:{t:'Shampoing, coupe, coloration & brushing',d:{courts:'1 h 50','mi-longs':'1 h 50',longs:'1 h 50'},p:'Une couleur sur mesure, choisie ensemble selon votre teint et vos envies.'},
+ balayage:{t:'Balayage, coupe & brushing',d:{courts:'2 h 30','mi-longs':'3 h',longs:'3 h'},p:'Des reflets lumineux et naturels. Une patine peut être ajoutée pour parfaire la nuance.'},
+ ombre:{t:'Ombré simple ou complet',d:{courts:'à voir en salon','mi-longs':'3 h à 4 h',longs:'3 h à 4 h'},p:'Un dégradé de couleur des racines aux pointes, idéal sur cheveux mi-longs et longs.'},
+ meches:{t:'Couleur, mèches, coupe & brushing',d:{courts:'2 h','mi-longs':'2 h',longs:'2 h'},p:'Du relief et de la lumière pour une chevelure qui bouge.'},
+ permanente:{t:'Permanente, coupe & brushing',d:{courts:'2 h','mi-longs':'2 h 10',longs:'2 h 15'},p:'Du volume et des boucles qui tiennent, travaillés en douceur.'},
+ kydra:{t:'Diagnostic Kydra + soin élixir',d:{courts:'20 min + soin','mi-longs':'20 min + soin',longs:'20 min + soin'},p:'Analyse du cuir chevelu à la caméra, puis un soin adapté (pellicules, sensibilité, sébum…). Le soin se fait en complément d’une autre prestation.'}
+};
+function draw(){
+ const b=$('#rbody');
+ if(!st.len||!st.env){b.innerHTML=`<small>Votre prestation</small><p class="empty" style="margin-top:14px">${!st.len&&!st.env?'Choisissez une longueur et une envie : la prestation idéale s’affiche ici.':!st.len?'Plus qu’une étape : la longueur de vos cheveux.':'Plus qu’une étape : votre envie du moment.'}</p>`;return}
+ const x=D[st.env];b.innerHTML=`<small>Notre conseil pour vos cheveux ${st.len}</small><h3>${x.t}</h3><div class="meta"><span>Durée : ${x.d[st.len]}</span><span>Cheveux ${st.len}</span></div><p>${x.p}</p>`;
+ b.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.16,1,.3,1)'});
+}
+$$('#len button').forEach(b=>b.onclick=()=>{$$('#len button').forEach(x=>x.classList.toggle('on',x===b));st.len=b.dataset.v;draw()});
+$$('#env .chip').forEach(b=>b.onclick=()=>{$$('#env .chip').forEach(x=>x.classList.toggle('on',x===b));st.env=b.dataset.v;draw()});
+document.querySelector('#len button[data-v="mi-longs"]').click();document.querySelector('#env .chip[data-v="balayage"]').click();
+</script>
+</body>
+</html>
