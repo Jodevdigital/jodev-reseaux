@@ -1,0 +1,28 @@
+name: SEO - copie des pages en ligne (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-ju9rzs]
+    paths: ['.github/workflows/seo-copie-site.yml']
+permissions:
+  contents: write
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier les pages publiques (HTML, sitemap, robots)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"
+          O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e ssh $O $S 'cd public && find . -type f \( -name "*.html" -o -name "*.xml" -o -name "*.txt" \) -not -path "./fidelite/pro/*" -not -path "./fidelite/admin/*" -not -path "./rendez-vous/pro/*" -not -path "./rendez-vous/admin/*" -not -path "./prive*" -not -path "./private*" -size -400k | sort > /tmp/liste-seo.txt; tar czf - -T /tmp/liste-seo.txt .htaccess 2>/dev/null; true' > live.tgz
+          sshpass -e ssh $O $S 'cd public; ls -la; echo; find . -maxdepth 2 -type d | sort' > arbo.txt
+          mkdir -p seo/live && tar xzf live.tgz -C seo/live && mv arbo.txt seo/arbo.txt && rm live.tgz
+          find seo -type f | sort
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add seo && git commit -m "Copie des pages en ligne (SEO)" && git push
