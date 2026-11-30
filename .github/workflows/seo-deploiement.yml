@@ -10,22 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copier, modifier, sauvegarder et envoyer
+      - name: Vérifier la sauvegarde (mise en ligne déjà faite le 30/11)
         env:
           SSHPASS: ${{ secrets.SFTP_PASSWORD }}
         run: |
           sudo apt-get install -y -qq sshpass >/dev/null
-          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
-          F="index.html tarifs.html en/pricing.html sitemap.xml $(echo creation-site-web-{caudry,cambrai,hauts-de-france,lille,roubaix,tourcoing,valenciennes}.html)"
-          sshpass -e ssh $O $S "cd public && mkdir -p ../sauvegardes && tar czf ../sauvegardes/avant-seo-2026-11-30.tgz $F && tar czf - $F" > live.tgz
-          mkdir -p src out && tar xzf live.tgz -C src
-          python3 outils/seo_local.py src out
-          cp -rn src/. out/
-          python3 outils/tarifs.py src out
-          for f in $F; do test -s out/$f || { echo "manque $f"; exit 1; }; done
-          (cd out && tar czf ../new.tgz $F)
-          sshpass -e ssh $O $S "cd public && tar xzf -" < new.tgz
-          sshpass -e ssh $O $S "ls -la ../sauvegardes"
+          sshpass -e ssh -o StrictHostKeyChecking=no su2107526@access-5019180324.webspace-host.com "ls -la sauvegardes; tar tzf sauvegardes/avant-seo-2026-11-30.tgz; grep -o '<title>[^<]*' public/index.html"
       - name: Contrôle et captures
         run: |
           sleep 5
