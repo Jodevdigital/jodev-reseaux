@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Les Précieuses · Espace beauté à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2f9;--bg2:#ece6f4;--ink:#24152f;--mute:#6c5e78;--vi:#8a3fd1;--vi2:#c86fe6;--line:rgba(36,21,47,.12);--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(36px,4.6vw,66px)}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+section{padding:120px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--vi)}
+.kick:before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--vi),var(--vi2));box-shadow:0 0 0 4px rgba(138,63,209,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;font-weight:600;transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 10px 30px -10px rgba(36,21,47,.5)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.g{border:1px solid var(--line);background:rgba(255,255,255,.6)}
+.btn:active{transform:scale(.97)}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.s{background:rgba(245,242,249,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:23px;letter-spacing:-.03em}
+.logo i{font-style:normal;background:linear-gradient(120deg,var(--vi),var(--vi2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav .l{display:flex;gap:30px;font-weight:500;font-size:15px}
+nav .l a{opacity:.75;transition:opacity .2s}nav .l a:hover{opacity:1}
+nav .btn{height:46px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{padding:150px 0 90px;position:relative;overflow:clip}
+.hero:before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-300px;background:radial-gradient(closest-side,rgba(200,111,230,.32),transparent);pointer-events:none}
+.hero:after{content:"";position:absolute;width:700px;height:700px;left:-300px;bottom:-380px;background:radial-gradient(closest-side,rgba(138,63,209,.16),transparent);pointer-events:none}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(50px,7.2vw,112px)}
+.hero h1 span{background:linear-gradient(110deg,var(--vi) 10%,var(--vi2) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin:28px 0 36px;font-size:19px;color:var(--mute);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:28px;margin-top:46px;align-items:center}
+.trust b{font-family:"Bricolage Grotesque";font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.trust small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.trust .sep{width:1px;height:44px;background:var(--line)}
+.stars{color:#e3a43a;letter-spacing:2px;font-size:14px}
+.col{position:relative;height:620px}
+.col figure{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(60,20,90,.45)}
+.col img{width:100%;height:100%;object-fit:cover}
+.col .a{right:0;top:0;width:74%;height:82%}
+.col .b{left:0;bottom:0;width:46%;height:52%;border:6px solid var(--bg)}
+.col .chip{position:absolute;right:18px;bottom:22%;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 20px 40px -20px rgba(36,21,47,.4)}
+.col .chip b{display:block;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 5px rgba(47,191,113,.18)}
+.dot.off{background:#c9a2d9;box-shadow:0 0 0 5px rgba(201,162,217,.2)}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--card)}
+.mq div{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font-family:"Bricolage Grotesque";font-weight:700;font-size:26px;letter-spacing:-.02em}
+.mq span{display:flex;align-items:center;gap:46px}
+.mq span:after{content:"✦";color:var(--vi2);font-size:18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* univers */
+.top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px}
+.top p{max-width:420px;color:var(--mute)}
+.uni{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.u{position:relative;border-radius:26px;overflow:hidden;min-height:340px;color:#fff;isolation:isolate}
+.u img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.u:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(26,12,38,.85))}
+.u:hover img{transform:scale(1.05)}
+.u .t{position:absolute;left:24px;right:24px;bottom:22px}
+.u h3{font-size:28px}
+.u p{font-size:15px;opacity:.85;margin-top:6px}
+.u .n{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.u1{grid-column:span 5;min-height:480px}.u2{grid-column:span 4;min-height:480px}.u3{grid-column:span 3;min-height:480px}
+.u4{grid-column:span 4}.u5{grid-column:span 4}.u6{grid-column:span 4}
+/* head spa */
+.hs{background:var(--ink);color:#fff;border-radius:44px;margin:0 24px;padding:110px 0;position:relative;overflow:hidden}
+.hs:before{content:"";position:absolute;width:800px;height:800px;left:50%;top:-400px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(200,111,230,.35),transparent)}
+.hsg{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;position:relative}
+.hs .kick{color:#e1b3f2}
+.hs h2 span{color:#e1b3f2}
+.hs .lead{color:rgba(255,255,255,.72);margin:22px 0 36px;font-size:18px}
+.steps{display:grid;gap:4px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);cursor:pointer}
+.step em{font-style:normal;font-family:"Bricolage Grotesque";font-weight:700;font-size:15px;color:rgba(255,255,255,.4);padding-top:3px;transition:color .3s}
+.step b{font-size:19px;font-weight:600;display:block}
+.step p{color:rgba(255,255,255,.62);font-size:15px;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),margin .5s}
+.step.on em{color:#e1b3f2}
+.step.on p{max-height:90px;margin-top:6px}
+.hsv{position:relative;height:600px}
+.hsv figure{position:absolute;border-radius:28px;overflow:hidden}
+.hsv img{width:100%;height:100%;object-fit:cover}
+.hsv .m{inset:0}
+.hsv .s{position:absolute;right:-18px;bottom:36px;max-width:270px;background:rgba(255,255,255,.14);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 22px;font-size:15px;color:rgba(255,255,255,.85)}.hsv .s b{display:block;color:#fff;font-size:17px;margin-bottom:4px}@media (max-width:1000px){.hsv .s{right:16px;left:16px;max-width:none;bottom:16px}}
+.duo{position:absolute;left:22px;top:22px;background:rgba(36,21,47,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600}
+/* ongles */
+.nails{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 10px;scrollbar-width:none}
+.nails::-webkit-scrollbar{display:none}
+.nails figure{flex:0 0 min(300px,70vw);aspect-ratio:4/5;border-radius:24px;overflow:hidden;scroll-snap-align:start}
+.nails img{width:100%;height:100%;object-fit:cover}
+/* avis */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--card);border-radius:26px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border:1px solid var(--line)}
+.rev p{font-size:18px;line-height:1.5}
+.rev .who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.rev .who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--vi),var(--vi2))}
+.rev .who b{display:block;color:var(--ink)}
+/* moment */
+.mo{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:32px}
+.q{font-weight:600;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.q em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:13px;color:var(--vi)}
+.q+.chips{margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;font-weight:500;transition:.2s}
+.chip2:hover{border-color:rgba(138,63,209,.5)}
+.chip2.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tog{display:inline-flex;background:var(--bg2);border-radius:99px;padding:5px;margin-bottom:28px;position:relative}
+.tog button{position:relative;z-index:1;padding:10px 22px;border-radius:99px;font-weight:600;font-size:15px;transition:color .3s}
+.tog button.on{color:#fff}
+.tog .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:99px;background:linear-gradient(120deg,var(--vi),var(--vi2));transition:transform .4s cubic-bezier(.16,1,.3,1),width .4s cubic-bezier(.16,1,.3,1)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:28px}
+.days button{border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;transition:.2s}
+.days button small{display:block;font-size:12px;color:var(--mute);text-transform:capitalize}
+.days button b{font-family:"Bricolage Grotesque";font-size:22px}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button.on small{color:rgba(255,255,255,.7)}
+.days button:disabled{opacity:.35;cursor:not-allowed}
+.sum{position:sticky;top:110px;background:var(--ink);color:#fff;overflow:hidden}
+.sum:before{content:"";position:absolute;right:-120px;top:-140px;width:360px;height:360px;background:radial-gradient(closest-side,rgba(200,111,230,.45),transparent)}
+.sum>*{position:relative}
+.sum small{color:#e1b3f2;font-weight:600;font-size:14px}
+.sum h3{font-size:34px;margin:12px 0 22px}
+.sum dl{display:grid;gap:0;margin-bottom:26px}
+.sum dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}
+.sum dt{color:rgba(255,255,255,.6)}
+.sum dd{font-weight:600;text-align:right}
+.sum .btn{width:100%;background:#fff;color:var(--ink)}
+.sum .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.sum .note{font-size:13px;color:rgba(255,255,255,.55);margin-top:14px;text-align:center}
+/* infos */
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.hours div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours div:last-child{border:0}
+.hours .td{color:var(--vi);font-weight:600}
+.co{display:grid;gap:14px;margin-top:26px}
+.co a{display:flex;gap:12px;align-items:center;font-weight:500}
+.co svg{color:var(--vi);flex:0 0 auto}
+.ip{border-radius:30px;overflow:hidden;min-height:440px;position:relative}
+.ip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ip span{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.9);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:500}
+footer{padding:40px 0 50px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (max-width:1000px){
+ nav .l{display:none}
+ .hg,.hsg,.mo,.ig{grid-template-columns:1fr}
+ .col{height:520px}
+ .u1,.u2,.u3,.u4,.u5,.u6{grid-column:span 6;min-height:360px}
+ .revs{grid-template-columns:1fr}
+ .top{flex-direction:column;align-items:start}
+ .sum{position:relative;top:0}
+ .hsv{height:520px}
+}
+@media (max-width:600px){
+ .w{padding:0 20px}
+ section{padding:84px 0}
+ .hero{padding-top:120px}
+ .hero .sub{font-size:17px}
+ .logo{font-size:20px}
+ nav .btn{height:42px;padding:0 16px;font-size:14px}
+ .col{height:440px}
+ .u1,.u2,.u3,.u4,.u5,.u6{grid-column:span 12;min-height:300px}
+ .hs{margin:0 10px;border-radius:30px;padding:84px 0}
+ .hsv{height:440px}
+ .nails{padding:0 20px 10px}
+ .box{padding:24px 18px;border-radius:24px}
+ .days{grid-template-columns:repeat(3,1fr)}
+ .trust{gap:18px}.trust b{font-size:34px}
+ .mq div{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w"><nav>
+  <a href="#" class="logo">Les <i>Précieuses</i></a>
+  <div class="l"><a href="#univers">Nos soins</a><a href="#headspa">Head spa</a><a href="#avis">Avis</a><a href="#infos">Infos</a></div>
+  <a href="#moment" class="btn p">Réserver</a>
+</nav></div></header>
+
+<section class="hero">
+  <div class="w hg">
+    <div>
+      <span class="kick rv">Espace beauté à Caudry, depuis 2019</span>
+      <h1 class="rv d1" style="margin-top:22px">Ici, vous êtes <span>précieuse.</span></h1>
+      <p class="sub rv d2">Head spa japonais, massages en duo, soins Guinot, regard et ongles. Barbara et son équipe composent chaque soin sur mesure, dans un cocon de lumière.</p>
+      <div class="cta rv d3"><a href="#moment" class="btn p">Composer mon moment</a><a href="#univers" class="btn g">Découvrir les soins</a></div>
+      <div class="trust rv d3">
+        <div><b>4,9</b></div><div><div class="stars">★★★★★</div><small>272 avis Google</small></div>
+        <div class="sep"></div>
+        <div><small>Ouvert aujourd'hui</small><b style="font-size:20px;letter-spacing:-.02em" id="hTxt">9 h – 17 h</b></div>
+      </div>
+    </div>
+    <div class="col rv d2">
+      <figure class="a"><img src="photos/ambiance.jpg" alt="Une cabine de soin baignée de lumière violette"></figure>
+      <figure class="b"><img src="photos/accueil.jpg" alt="L'accueil de l'institut"></figure>
+      <div class="chip"><span class="dot" id="dot"></span><div><b id="oTxt">Ouvert maintenant</b><span id="oSub">jusqu'à 17 h</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>
+  <span>Head spa japonais</span><span>Massage en duo</span><span>Drainage méthode Renata</span><span>Soins Guinot</span><span>Extensions de cils</span><span>Ongles en gel</span><span>Épilation laser</span><span>Bar à papouilles</span>
+  <span>Head spa japonais</span><span>Massage en duo</span><span>Drainage méthode Renata</span><span>Soins Guinot</span><span>Extensions de cils</span><span>Ongles en gel</span><span>Épilation laser</span><span>Bar à papouilles</span>
+</div></div>
+
+<section id="univers">
+  <div class="w">
+    <div class="top">
+      <div><span class="kick rv">Nos univers</span><h2 class="rv d1" style="margin-top:18px">Du bout des cils<br>au bout des ongles.</h2></div>
+      <p class="rv d2">Un accompagnement personnalisé et des protocoles sur mesure : chaque soin commence par un échange, pour s'adapter à vous.</p>
+    </div>
+    <div class="uni">
+      <a href="#headspa" class="u u1 rv"><img src="photos/head-spa-1.jpg" alt="Head spa japonais"><span class="n">Le plus demandé</span><div class="t"><h3>Head spa japonais</h3><p>Seule ou à deux, un vrai lâcher-prise.</p></div></a>
+      <a href="#moment" class="u u2 rv d1"><img src="photos/cabine-2.jpg" alt="Cabine de massage"><div class="t"><h3>Massages</h3><p>Suédois, en duo, drainage méthode Renata.</p></div></a>
+      <a href="#moment" class="u u3 rv d2"><img src="photos/soin-visage.jpg" alt="Soin du visage"><div class="t"><h3>Visage</h3><p>Soins Guinot.</p></div></a>
+      <a href="#moment" class="u u4 rv"><img src="photos/cils-2.jpg" alt="Extensions de cils"><div class="t"><h3>Regard</h3><p>Extensions et rehaussement de cils.</p></div></a>
+      <a href="#ongles" class="u u5 rv d1"><img src="photos/ongles-2.jpg" alt="Ongles en gel"><div class="t"><h3>Ongles</h3><p>Gel, semi-permanent, nail art.</p></div></a>
+      <a href="#moment" class="u u6 rv d2"><img src="photos/cabine-1.jpg" alt="Cabine épilation laser"><div class="t"><h3>Laser &amp; épilations</h3><p>Pour une peau douce, durablement.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<div class="hs" id="headspa">
+  <div class="w hsg">
+    <div>
+      <span class="kick rv">Le soin signature</span>
+      <h2 class="rv d1" style="margin-top:18px">Le head spa<br><span>japonais.</span></h2>
+      <p class="lead rv d2">Un rituel du cuir chevelu sous une cascade d'eau tiède et une lumière douce. À vivre seule, ou en duo avec la personne de votre choix.</p>
+      <div class="steps rv d3" id="steps">
+        <div class="step on"><em>01</em><div><b>L'échange</b><p>On fait le point sur votre cuir chevelu, vos cheveux et vos envies.</p></div></div>
+        <div class="step"><em>02</em><div><b>Le massage</b><p>Visage, nuque et cuir chevelu, pour relâcher toutes les tensions.</p></div></div>
+        <div class="step"><em>03</em><div><b>La cascade</b><p>L'eau tiède coule en continu pendant que vous vous laissez porter.</p></div></div>
+        <div class="step"><em>04</em><div><b>Le soin</b><p>Un soin adapté à vos cheveux, puis un séchage tout en douceur.</p></div></div>
+      </div>
+    </div>
+    <div class="hsv rv d2">
+      <figure class="m"><img src="photos/head-spa-2.jpg" alt="Head spa sous lumière violette"></figure>
+      <div class="s"><b>À vivre à deux</b>Le head spa existe aussi en duo : un moment à partager, côte à côte.</div>
+      <span class="duo">Solo ou en duo</span>
+    </div>
+  </div>
+</div>
+
+<section id="ongles" style="padding-bottom:60px">
+  <div class="w top">
+    <div><span class="kick rv">Fait main, à Caudry</span><h2 class="rv d1" style="margin-top:18px">Des ongles<br>qui se remarquent.</h2></div>
+    <p class="rv d2">Quelques réalisations récentes de l'institut. Faites glisser pour en voir plus.</p>
+  </div>
+  <div class="nails rv" id="nails">
+    <figure><img src="photos/ongles-3.jpg" alt="Nail art pastel"></figure>
+    <figure><img src="photos/ongles-1.jpg" alt="Ongles bleu et jaune"></figure>
+    <figure><img src="photos/ongles-5.jpg" alt="Ongles automne"></figure>
+    <figure><img src="photos/ongles-4.jpg" alt="Nail art"></figure>
+    <figure><img src="photos/ongles-2.jpg" alt="Ongles rouges"></figure>
+    <figure><img src="photos/cils-1.jpg" alt="Extensions de cils"></figure>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="w">
+    <div class="top">
+      <div><span class="kick rv">Ils en parlent</span><h2 class="rv d1" style="margin-top:18px">4,9 sur 5,<br>272 fois.</h2></div>
+      <p class="rv d2">Des avis Google laissés par les clientes et clients de l'institut.</p>
+    </div>
+    <div class="revs">
+      <div class="rev rv"><p>« Très professionnelle et à l'écoute, Barbara a su adapter le soin à mes douleurs et à mes attentes. »</p><div class="who"><i>A</i><div><b>Amandine</b>Massage suédois</div></div></div>
+      <div class="rev rv d1"><p>« Très contente de ma prestation head spa. Un grand merci à Blandine, très professionnelle, douce et souriante. »</p><div class="who"><i>L</i><div><b>Lolita</b>Head spa japonais</div></div></div>
+      <div class="rev rv d2"><p>« Massage suédois en duo, je recommande à cent pour cent ! Au-delà de nos attentes. »</p><div class="who"><i>N</i><div><b>Noémie</b>Massage en duo</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="moment" style="background:var(--bg2)">
+  <div class="w">
+    <div class="top">
+      <div><span class="kick rv">Réservation</span><h2 class="rv d1" style="margin-top:18px">Composez<br>votre moment.</h2></div>
+      <p class="rv d2">Choisissez votre soin, seule ou à deux, et le créneau qui vous arrange. Votre demande arrive directement à l'institut, qui vous confirme le rendez-vous.</p>
+    </div>
+    <div class="mo">
+      <div class="box rv">
+        <p class="q"><em>1</em>Votre soin</p>
+        <div class="chips" id="soin">
+          <button class="chip2" data-v="Head spa japonais">Head spa japonais</button>
+          <button class="chip2" data-v="Massage suédois">Massage suédois</button>
+          <button class="chip2" data-v="Drainage méthode Renata">Drainage Renata</button>
+          <button class="chip2" data-v="Soin visage Guinot">Soin visage Guinot</button>
+          <button class="chip2" data-v="Extensions de cils">Cils</button>
+          <button class="chip2" data-v="Ongles">Ongles</button>
+          <button class="chip2" data-v="Épilation laser">Épilation laser</button>
+        </div>
+        <p class="q"><em>2</em>Pour qui ?</p>
+        <div class="tog" id="tog"><span class="pill"></span><button class="on" data-v="Solo">Pour moi</button><button data-v="Duo">En duo</button></div>
+        <p class="q"><em>3</em>Le jour</p>
+        <div class="days" id="days"></div>
+        <p class="q"><em>4</em>Le moment</p>
+        <div class="chips" id="slot"></div>
+      </div>
+      <div class="box sum rv d1">
+        <small>Votre demande</small>
+        <h3 id="sT">Choisissez un soin</h3>
+        <dl>
+          <div><dt>Formule</dt><dd id="sF">Pour moi</dd></div>
+          <div><dt>Jour</dt><dd id="sD">À choisir</dd></div>
+          <div><dt>Moment</dt><dd id="sM">À choisir</dd></div>
+        </dl>
+        <a class="btn" id="send" aria-disabled="true" href="#">Envoyer ma demande</a>
+        <p class="note">Sans paiement en ligne. L'institut vous répond pour confirmer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="w">
+    <div class="top"><div><span class="kick rv">Infos pratiques</span><h2 class="rv d1" style="margin-top:18px">Au cœur<br>de Caudry.</h2></div></div>
+    <div class="ig">
+      <div class="box rv">
+        <div class="hours" id="hours"></div>
+        <div class="co">
+          <a href="https://maps.google.com/?q=18+rue+Roger+Salengro+59540+Caudry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>18 rue Roger Salengro, 59540 Caudry</a>
+          <a href="tel:+33767888520"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07 67 88 85 20</a>
+          <a href="mailto:contact.precieuses@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>contact.precieuses@gmail.com</a>
+        </div>
+      </div>
+      <div class="ip rv d1"><img src="photos/cabine-3.jpg" alt="Une cabine de l'institut"><span>18 rue Roger Salengro</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><span>© Les Précieuses · Espace beauté à Caudry</span><span>Proposition de site réalisée par JoDev Digital</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+/* horaires */
+const H=[null,[9*60,17*60],[9*60+15,12*60+15],[9*60,17*60],[9*60+15,17*60],[9*60,19*60],[9*60,17*60+30]];
+const NOM=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const f=m=>Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const now=new Date(),d=now.getDay(),mn=now.getHours()*60+now.getMinutes();
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===d?'td':''}"><span>${NOM[i]}${i===d?' · aujourd’hui':''}</span><span>${H[i]?f(H[i][0])+' – '+f(H[i][1]):'Fermé'}</span></div>`).join('');
+const t=H[d];
+if(t){$('#hTxt').textContent=f(t[0])+' – '+f(t[1])}else{$('#hTxt').textContent='Fermé';$('#hTxt').previousElementSibling.textContent="Aujourd'hui"}
+if(t&&mn>=t[0]&&mn<t[1]){$('#oSub').textContent='jusqu’à '+f(t[1])}
+else{$('#dot').classList.add('off');$('#oTxt').textContent='Fermé pour le moment';let k=1;while(!H[(d+k)%7])k++;const nd=(d+k)%7;
+ const same=t&&mn<t[0];$('#oSub').textContent=same?'ouvre à '+f(t[0]):'réouverture '+NOM[nd].toLowerCase()+' à '+f(H[nd][0])}
+/* head spa steps */
+$$('.step').forEach(s=>s.onclick=()=>{$$('.step').forEach(x=>x.classList.toggle('on',x===s))});
+let si=0;setInterval(()=>{if(!$('#steps').matches(':hover')){si=(si+1)%4;$$('.step').forEach((x,i)=>x.classList.toggle('on',i===si))}},4200);
+/* réservation */
+const st={soin:null,f:'Pour moi',day:null,slot:null};
+const tog=$('#tog'),pill=$('.pill');
+function mv(){const b=tog.querySelector('.on');pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-5}px)`}
+$$('#tog button').forEach(b=>b.onclick=()=>{$$('#tog button').forEach(x=>x.classList.toggle('on',x===b));st.f=b.textContent;mv();draw()});
+addEventListener('load',mv);addEventListener('resize',mv);
+$$('#soin .chip2').forEach(b=>b.onclick=()=>{$$('#soin .chip2').forEach(x=>x.classList.toggle('on',x===b));st.soin=b.dataset.v;draw()});
+const dd=$('#days');const list=[];for(let i=1;list.length<6;i++){const x=new Date();x.setDate(x.getDate()+i);list.push(x)}
+dd.innerHTML=list.map((x,i)=>`<button data-i="${i}" ${H[x.getDay()]?'':'disabled'}><small>${x.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')}</small><b>${x.getDate()}</b></button>`).join('');
+$$('#days button').forEach(b=>b.onclick=()=>{$$('#days button').forEach(x=>x.classList.toggle('on',x===b));st.day=list[+b.dataset.i];st.slot=null;slots();draw()});
+function slots(){const h=H[st.day.getDay()];const o=[];if(h[0]<12*60)o.push('Matin');if(h[1]>14*60)o.push('Après-midi');if(h[1]>=18*60)o.push('Fin de journée');
+ $('#slot').innerHTML=o.map(s=>`<button class="chip2">${s}</button>`).join('');
+ $$('#slot .chip2').forEach(b=>b.onclick=()=>{$$('#slot .chip2').forEach(x=>x.classList.toggle('on',x===b));st.slot=b.textContent;draw()})}
+$('#slot').innerHTML='<span style="color:var(--mute);font-size:15px">Choisissez d’abord un jour.</span>';
+function draw(){
+ $('#sT').textContent=st.soin||'Choisissez un soin';$('#sF').textContent=st.f;
+ $('#sD').textContent=st.day?st.day.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'À choisir';
+ $('#sM').textContent=st.slot||'À choisir';
+ const ok=st.soin&&st.day&&st.slot,a=$('#send');a.setAttribute('aria-disabled',!ok);
+ if(ok){const body=`Bonjour,\n\nJe souhaite réserver : ${st.soin} (${st.f.toLowerCase()})\nLe ${$('#sD').textContent}, ${st.slot.toLowerCase()}.\n\nMon nom :\nMon téléphone :\n\nMerci !`;
+  a.href='mailto:contact.precieuses@gmail.com?subject='+encodeURIComponent('Demande de rendez-vous : '+st.soin)+'&body='+encodeURIComponent(body)}
+}
+/* préselection pour l'aperçu */
+$('#soin .chip2').click();const fd=$('#days button:not(:disabled)');fd.click();$('#slot .chip2').click();
+</script>
+</body>
+</html>
