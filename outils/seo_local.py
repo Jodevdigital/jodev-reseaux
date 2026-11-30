@@ -74,12 +74,12 @@ local_page('creation-site-web-cambrai.html', 'Cambrai', '59400', '<a href="/crea
 
 # ---- Accueil
 f = 'index.html'; s = rd(f)
-T = 'Création de site internet à Caudry et Cambrai | JoDev Digital'
-D = 'Création de sites internet, applications et référencement local à Caudry, Cambrai et dans le Cambrésis pour artisans, commerces et PME. Devis gratuit.'
+T = 'Site internet à Caudry, Cambrai et alentours | JoDev Digital'
+D = 'Création de sites internet, applications et référencement local à Caudry, Cambrai et alentours pour artisans, commerces et PME. Devis gratuit.'
 s = rep(s, '<title>Création de sites web et applications | JoDev Digital</title>', f'<title>{T}</title>', f)
 s = s.replace('content="Création de sites web et applications | JoDev Digital"', f'content="{T}"')
 s = s.replace('content="Sites vitrines, applications web et mobiles, SEO local, QR codes et maintenance pour artisans, commerces et PME. Devis gratuit, réponse sous 24 h."', f'content="{D}"')
-s = rep(s, '<p class="eyebrow">Site web, application et SEO</p>', '<p class="eyebrow">Création de sites web à Caudry et Cambrai</p>', f)
+s = rep(s, '<p class="eyebrow">Site web, application et SEO</p>', '<p class="eyebrow">Création de sites web à Caudry, Cambrai et alentours</p>', f)
 s = rep(s, '<a href="/creation-site-web-hauts-de-france">Zones d’intervention</a>',
         '<a href="/creation-site-web-caudry">Site web Caudry</a><a href="/creation-site-web-cambrai">Site web Cambrai</a>'
         '<a href="/creation-site-web-hauts-de-france">Zones d’intervention</a>', f)
