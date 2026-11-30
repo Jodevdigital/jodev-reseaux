@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Le Basilic · Bistrot créatif à Caudry</title>
+<meta name="description" content="Le Basilic, bistrot créatif du chef Kévin Warwick à Caudry. Pas de menu, juste des découvertes. Ouvert tous les midis du lundi au samedi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0c1410;--bg2:#111c16;--card:#16231c;--line:rgba(232,240,233,.12);
+  --ink:#eef3ee;--mute:#a7b5aa;--basil:#7fbf6a;--basil2:#a6dd8f;--velvet:#2f6e7c;--velvet2:#4b93a3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--basil);outline-offset:3px}
+::selection{background:var(--basil);color:var(--bg)}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s,color .3s;will-change:transform}
+.btn-p{background:var(--basil);color:#0b130e}.btn-p:hover{background:var(--basil2)}
+.btn-g{box-shadow:inset 0 0 0 1px rgba(238,243,238,.35)}.btn-g:hover{background:rgba(238,243,238,.07)}
+.btn svg{transition:transform .4s cubic-bezier(.16,1,.3,1)}.btn:hover svg{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+header.sc{background:rgba(12,20,16,.78);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:84px;max-width:1360px}
+.logo{display:flex;align-items:center;gap:10px;font:700 25px/1 "Bricolage Grotesque";letter-spacing:-.04em}
+.logo svg{color:var(--basil)}
+nav{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+nav a.l{opacity:.78;transition:opacity .3s}nav a.l:hover{opacity:1}
+nav .btn{height:46px;padding:0 22px;font-size:15px}
+.burger{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:120px 0 70px;max-width:1360px;margin:0 auto;padding-left:40px;padding-right:40px}
+.hero h1{font-size:clamp(48px,7.2vw,112px)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.16,1,.3,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+.hero h1 .gr{color:var(--basil)}
+@keyframes up{to{transform:none}}
+.hero p.lead{margin:30px 0 38px;max-width:520px;font-size:19px;color:var(--mute)}
+.hero p.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.proof{display:flex;gap:26px;margin-top:46px;flex-wrap:wrap}
+.proof div{display:flex;align-items:center;gap:12px}
+.proof strong{font:700 34px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.proof span{font-size:14px;color:var(--mute);line-height:1.3}
+.stars{color:#f4c55b;letter-spacing:2px;font-size:13px}
+.fade{opacity:0;animation:fd 1s .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.stack{position:relative;height:min(78vh,720px)}
+.stack figure{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{width:62%;height:78%;right:0;top:0;animation:pop 1.3s .2s cubic-bezier(.16,1,.3,1) backwards}
+.stack .b{width:46%;height:52%;left:0;bottom:0;animation:pop 1.3s .4s cubic-bezier(.16,1,.3,1) backwards}
+.stack .c{width:34%;height:34%;left:8%;top:6%;animation:pop 1.3s .55s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.live{position:absolute;right:6%;bottom:6%;z-index:3;background:rgba(12,20,16,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--basil);box-shadow:0 0 0 0 rgba(127,191,106,.6);animation:pulse 2s infinite}
+.dot.off{background:#d98a6a;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(127,191,106,0)}100%{box-shadow:0 0 0 0 rgba(127,191,106,0)}}
+.live small{display:block;color:var(--mute);font-size:13px}
+
+/* marquee */
+.band{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.band .tr{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.band span{font:600 26px "Bricolage Grotesque";letter-spacing:-.02em;color:var(--mute);display:flex;align-items:center;gap:48px;white-space:nowrap}
+.band span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--basil)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:130px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--basil);margin-bottom:22px}
+.kick:before{content:"";width:28px;height:2px;background:var(--basil);border-radius:2px}
+h2{font-size:clamp(38px,5vw,68px)}
+.sub{color:var(--mute);font-size:18px;max-width:560px;margin-top:20px}
+
+/* concept */
+.concept{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.concept .ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4}
+.concept .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.concept .ph.in img{transform:scale(1)}
+.concept .ph .tag{position:absolute;left:20px;bottom:20px;background:rgba(12,20,16,.8);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;font-size:14px;border:1px solid var(--line)}
+.steps{margin-top:46px;display:grid;gap:4px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.step .n{font:700 20px "Bricolage Grotesque";color:var(--velvet2)}
+.step h3{font-size:25px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{color:var(--mute)}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.arrows button:hover{background:var(--card);border-color:var(--basil)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:50px 40px 10px max(40px,calc((100vw - 1240px)/2 + 40px));scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.plate{flex:0 0 auto;width:clamp(250px,26vw,360px);aspect-ratio:3/4;border-radius:24px;overflow:hidden;scroll-snap-align:start;position:relative;background:var(--card)}
+.plate img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.plate:hover img{transform:scale(1.06)}
+.plate span{position:absolute;left:16px;top:16px;background:rgba(12,20,16,.75);backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px;transition:transform .6s cubic-bezier(.16,1,.3,1),border-color .3s}
+.rev:hover{transform:translateY(-6px);border-color:rgba(127,191,106,.4)}
+.rev p{font-size:18px;line-height:1.55}
+.rev footer{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.rev .av{width:40px;height:40px;border-radius:50%;background:var(--velvet);display:grid;place-items:center;font-weight:600;color:#fff}
+
+/* booking */
+.book{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.bk-info p{color:var(--mute);margin-top:18px;max-width:440px}
+.tel{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font:700 30px "Bricolage Grotesque";letter-spacing:-.02em}
+.tel svg{color:var(--basil)}
+form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:28px}
+.day{border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .25s;background:none}
+.day b{display:block;font:700 22px "Bricolage Grotesque"}
+.day small{color:var(--mute);font-size:12.5px}
+.day:hover{border-color:var(--basil)}
+.day[aria-pressed=true]{background:var(--basil);color:#0b130e;border-color:var(--basil)}
+.day[aria-pressed=true] small{color:#1b3a20}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.cnt{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;height:56px;padding:0 8px}
+.cnt button{width:40px;height:40px;border-radius:12px;border:0;background:var(--bg2);cursor:pointer;font-size:20px}
+.cnt output{font:700 20px "Bricolage Grotesque"}
+.slots{display:flex;gap:8px}
+.slot{flex:1;height:56px;border-radius:16px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;transition:all .25s}
+.slot[aria-pressed=true]{border-color:var(--basil);color:var(--basil2);background:rgba(127,191,106,.08)}
+input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:16px;height:56px;padding:0 18px;outline:0;transition:border-color .25s}
+textarea{height:96px;padding:14px 18px;resize:none}
+input:focus,textarea:focus{border-color:var(--basil)}
+.full{margin-bottom:18px}
+form .btn{width:100%;justify-content:center;margin-top:8px;border:0;cursor:pointer}
+.recap{margin-top:14px;font-size:14px;color:var(--mute);text-align:center}
+
+/* infos */
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px}
+.box h3{font-size:24px;margin-bottom:18px}
+.hours li{list-style:none;display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.hours li.today{color:var(--ink);font-weight:600}
+.hours li:last-child{border:0}
+.map{border-radius:24px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.6) invert(.92) hue-rotate(180deg) contrast(.9)}
+.addr{display:grid;gap:14px;margin-top:26px}
+.addr a{display:flex;gap:12px;align-items:center;color:var(--mute)}.addr a:hover{color:var(--ink)}
+.addr svg{color:var(--basil);flex:0 0 auto}
+
+footer.site{border-top:1px solid var(--line);padding:46px 0;color:var(--mute);font-size:14px}
+footer.site .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+
+/* salle */
+.salle{position:relative;height:92vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.salle img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.salle:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,16,.15) 30%,rgba(12,20,16,.92))}
+.salle .w{position:relative;z-index:2;padding-bottom:80px;width:100%}
+.salle h2{max-width:780px}
+.salle p{color:#d5dfd6;max-width:520px;margin-top:18px;font-size:18px}
+@media (max-width:520px){.proof{display:grid;grid-template-columns:repeat(3,auto);gap:14px}.proof strong{font-size:26px}.proof div{flex-direction:column;align-items:flex-start;gap:4px}.salle{height:70vh}}
+@media (max-width:980px){
+  .w{padding:0 22px}
+  nav a.l{display:none}
+  .hero{grid-template-columns:1fr;padding:110px 22px 50px;gap:40px}
+  .stack{height:440px}
+  .concept,.bk,.infos{grid-template-columns:1fr;gap:44px}
+  .revs{grid-template-columns:1fr}
+  section{padding:90px 0}
+  .track{padding-left:22px;padding-right:22px}
+  .days{grid-template-columns:repeat(3,1fr)}
+  form{padding:24px}
+  .row{grid-template-columns:1fr}
+}
+@media (max-width:520px){nav .btn{height:42px;padding:0 16px;font-size:14px}.logo{font-size:22px}.proof{gap:18px}.tel{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .ln>span{transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="w">
+    <a href="#" class="logo" aria-label="Le Basilic, accueil">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 29c0-9 0-14 9-22-1 10-4 15-9 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 29c0-7-1-11-9-16 0 8 3 12 9 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      le basilic
+    </a>
+    <nav>
+      <a class="l" href="#concept">Le concept</a>
+      <a class="l" href="#assiettes">Les assiettes</a>
+      <a class="l" href="#avis">Avis</a>
+      <a class="l" href="#infos">Infos pratiques</a>
+      <a class="btn btn-p" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:130px">
+  <div>
+    <h1><span class="ln"><span>Ici, pas de menu.</span></span><span class="ln"><span>Juste des</span></span><span class="ln"><span class="gr">découvertes.</span></span></h1>
+    <p class="lead fade">Le bistrot créatif du chef <b>Kévin Warwick</b>, au 33 rue du Maréchal Leclerc à Caudry. Une cuisine qui change selon le marché, servie <b>tous les midis du lundi au samedi</b>.</p>
+    <div class="cta fade">
+      <a class="btn btn-p mag" href="#reserver">Réserver ma table <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-g mag" href="#assiettes">Voir les assiettes</a>
+    </div>
+    <div class="proof fade">
+      <div><strong>4,7</strong><span><span class="stars">★★★★★</span><br>300 avis Google</span></div>
+      <div><strong>96 %</strong><span>recommandent<br>sur Facebook</span></div>
+      <div><strong>10 ans</strong><span>de cuisine<br>à Caudry</span></div>
+    </div>
+  </div>
+  <div class="stack" id="stack">
+    <figure class="a" data-d="18"><img src="photos/plat-03.jpg" alt="Assiette colorée de tomates et légumes croquants"></figure>
+    <figure class="b" data-d="-12"><img src="photos/salle.jpg" alt="La salle du Basilic, fauteuils en velours bleu"></figure>
+    <figure class="c" data-d="28"><img src="photos/plat-02.jpg" alt="Dessert gourmand du Basilic"></figure>
+    <div class="live" id="live"><span class="dot" id="ldot"></span><div><span id="ltxt">Ouvert ce midi</span><small id="lsub">Service de 12 h à 14 h</small></div></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="tr">
+  <span>Cuisine de saison</span><span>Bistrot créatif</span><span>Tous les midis</span><span>Pas de menu, que des surprises</span><span>Fait maison</span><span>Cocktails</span>
+  <span>Cuisine de saison</span><span>Bistrot créatif</span><span>Tous les midis</span><span>Pas de menu, que des surprises</span><span>Fait maison</span><span>Cocktails</span>
+</div></div>
+
+<section id="concept">
+  <div class="w concept">
+    <div class="ph rv"><img src="photos/plat-06.jpg" alt="Assiette créative du chef Warwick"><div class="tag">L'assiette change au fil des saisons</div></div>
+    <div class="rv">
+      <span class="kick">Le concept</span>
+      <h2>On s'assoit, on fait confiance, on découvre.</h2>
+      <p class="sub">Au Basilic, pas de carte figée. Le chef compose ses assiettes avec ce que le marché offre de meilleur, et chaque midi réserve sa surprise.</p>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><div><h3>Une cuisine qui bouge</h3><p>Les produits de saison dictent l'assiette du jour. Ce que vous mangez aujourd'hui ne sera peut-être plus là la semaine prochaine.</p></div></div>
+        <div class="step"><span class="n">02</span><div><h3>Une salle intimiste</h3><p>Fauteuils en velours, lumière douce, peu de couverts. C'est ce qui fait le charme du lieu, et c'est pour ça qu'il vaut mieux réserver.</p></div></div>
+        <div class="step"><span class="n">03</span><div><h3>Uniquement le midi</h3><p>Du lundi au samedi, le Basilic ouvre ses portes pour le déjeuner. Une vraie pause au cœur de Caudry.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assiettes" style="padding-bottom:110px;background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="w gal-head rv">
+    <div><span class="kick">Les assiettes</span><h2>Déjà passées en salle.</h2><p class="sub">Quelques créations du chef. Ne vous y attachez pas trop, la prochaine sera différente.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Photo précédente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Photo suivante"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="track" id="track">
+    <div class="plate"><img src="photos/plat-03.jpg" alt="Assiette du Basilic" loading="lazy"><span>Entrée</span></div>
+    <div class="plate"><img src="photos/plat-04.jpg" alt="Assiette du Basilic" loading="lazy"><span>Entrée</span></div>
+    <div class="plate"><img src="photos/plat-05.jpg" alt="Assiette du Basilic" loading="lazy"><span>Plat</span></div>
+    <div class="plate"><img src="photos/plat-06.jpg" alt="Assiette du Basilic" loading="lazy"><span>Plat</span></div>
+    <div class="plate"><img src="photos/plat-07.jpg" alt="Assiette du Basilic" loading="lazy"><span>Plat</span></div>
+    <div class="plate"><img src="photos/plat-08.jpg" alt="Assiette du Basilic" loading="lazy"><span>Plat</span></div>
+    <div class="plate"><img src="photos/plat-10.jpg" alt="Dessert du Basilic" loading="lazy"><span>Dessert</span></div>
+    <div class="plate"><img src="photos/plat-02.jpg" alt="Dessert du Basilic" loading="lazy"><span>Dessert</span></div>
+  </div>
+  <div class="w"><p class="note">Faites glisser pour voir la suite. Photos partagées par les clients du Basilic.</p></div>
+</section>
+
+<section id="avis">
+  <div class="w">
+    <div class="rv"><span class="kick">Ils en parlent</span><h2>4,7 sur 5, avec 300 avis.</h2></div>
+    <div class="revs">
+      <article class="rev rv"><p>« Un réel moment de plaisir à chaque bouchée. Une cuisine généreuse, des parfums et des goûts travaillés avec finesse. »</p><footer><span class="av">R</span>Rémi · avis Google</footer></article>
+      <article class="rev rv"><p>« Bon cocktail, légumes de saison frais du maraîcher de Caudry, bon accueil et très à l'écoute. Nous recommandons ! »</p><footer><span class="av">D</span>David · avis Google</footer></article>
+      <article class="rev rv"><p>« On n'avait pas réservé, on a eu de la chance. Il faut absolument réserver ! »</p><footer><span class="av">S</span>Sandy · avis Google</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="salle" id="salle"><img src="photos/salle.jpg" alt="La salle du Basilic, fauteuils en velours bleu et lumière douce" loading="lazy"><div class="w rv"><span class="kick">La salle</span><h2>Velours bleu, lumière douce, peu de tables.</h2><p>Un cadre intimiste pour un vrai déjeuner, loin du rapide. Le genre d'endroit qu'on garde pour soi… ou qu'on fait découvrir.</p></div></section>
+
+<section id="reserver" class="book">
+  <div class="w bk">
+    <div class="bk-info rv">
+      <span class="kick">Réserver</span>
+      <h2>Votre table pour ce midi.</h2>
+      <p>Choisissez le jour, le nombre de personnes et l'heure d'arrivée. Votre demande part directement au restaurant, qui vous confirme la réservation.</p>
+      <a class="tel" href="tel:+33327760895"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>03 27 76 08 95</a>
+    </div>
+    <form id="bf" class="rv" novalidate>
+      <span class="lbl">Quel jour ?</span>
+      <div class="days" id="days"></div>
+      <div class="row">
+        <div><span class="lbl">Combien de personnes ?</span><div class="cnt"><button type="button" id="minus" aria-label="Une personne de moins">−</button><output id="pp">2</output><button type="button" id="plus" aria-label="Une personne de plus">+</button></div></div>
+        <div><span class="lbl">Arrivée</span><div class="slots" id="slots"><button type="button" class="slot" aria-pressed="true">12:00</button><button type="button" class="slot" aria-pressed="false">12:30</button><button type="button" class="slot" aria-pressed="false">13:00</button></div></div>
+      </div>
+      <div class="row"><input id="nm" placeholder="Votre nom" autocomplete="name"><input id="ph" placeholder="Votre téléphone" autocomplete="tel" inputmode="tel"></div>
+      <div class="full"><textarea id="msg" placeholder="Une allergie, une occasion à fêter ? (facultatif)"></textarea></div>
+      <button class="btn btn-p" type="submit">Envoyer ma demande <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="recap" id="recap"></p>
+    </form>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="w">
+    <div class="rv"><span class="kick">Infos pratiques</span><h2>Au cœur de Caudry.</h2></div>
+    <div class="infos">
+      <div class="box rv">
+        <h3>Horaires</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lundi</span><span>12 h – 14 h</span></li>
+          <li data-d="2"><span>Mardi</span><span>12 h – 14 h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>12 h – 14 h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>12 h – 14 h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>12 h – 14 h</span></li>
+          <li data-d="6"><span>Samedi</span><span>12 h – 14 h</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+        <div class="addr">
+          <a href="https://maps.google.com/?q=Le+Basilic+33+rue+du+Mar%C3%A9chal+Leclerc+Caudry" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>33 rue du Maréchal Leclerc, 59540 Caudry</a>
+          <a href="tel:+33327760895"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>03 27 76 08 95</a>
+          <a href="https://www.instagram.com/lebasiliccaudry/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@lebasiliccaudry</a>
+        </div>
+      </div>
+      <div class="map rv"><iframe title="Plan d'accès au Basilic" loading="lazy" src="https://www.google.com/maps?q=33+rue+du+Mar%C3%A9chal+Leclerc,+59540+Caudry&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="w"><span>© Le Basilic · Bistrot créatif à Caudry</span><span>Proposition de site réalisée par JoDev Digital</span></div></footer>
+
+<script>
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>30),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.concept .ph').forEach(el=>io.observe(el));
+// parallax stack
+const figs=[...document.querySelectorAll('#stack figure')];
+addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;figs.forEach(f=>{const d=+f.dataset.d;f.style.transform=`translate(${x*d}px,${y*d}px)`})});
+// magnetic buttons
+document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+// parallax salle
+const si=document.querySelector('#salle img');addEventListener('scroll',()=>{const r=si.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){si.style.transform=`translateY(${(r.top/innerHeight)*-8}%)`}},{passive:true});
+// live status (Europe/Paris)
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+const open=d>=1&&d<=6&&m>=720&&m<840;const ltxt=document.getElementById('ltxt'),lsub=document.getElementById('lsub'),dot=document.getElementById('ldot');
+if(open){ltxt.textContent='Ouvert en ce moment';lsub.textContent='Service jusqu\'à 14 h'}
+else if(d>=1&&d<=6&&m<720){ltxt.textContent='Ouvert ce midi';lsub.textContent='Service de 12 h à 14 h'}
+else{dot.classList.add('off');ltxt.textContent='Fermé pour le moment';lsub.textContent=(d===6||d===0)?'Retour lundi midi, 12 h':'Retour demain midi, 12 h'}
+document.querySelector(`#hours li[data-d="${d}"]`)?.classList.add('today');
+// gallery drag + arrows
+const tr=document.getElementById('track');let sx,sl,dn=false;
+tr.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag')});
+addEventListener('pointerup',()=>{dn=false;tr.classList.remove('drag')});
+tr.addEventListener('pointermove',e=>{if(dn)tr.scrollLeft=sl-(e.clientX-sx)});
+document.getElementById('next').onclick=()=>tr.scrollBy({left:380,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>tr.scrollBy({left:-380,behavior:'smooth'});
+// booking
+const days=document.getElementById('days');const jours=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];const mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+let dt=new Date(now);if(m>=840)dt.setDate(dt.getDate()+1);let sel=null,c=0;
+while(c<6){if(dt.getDay()!==0){const b=document.createElement('button');b.type='button';b.className='day';const dd=new Date(dt);b.innerHTML=`<small>${jours[dd.getDay()]}</small><b>${dd.getDate()}</b><small>${mois[dd.getMonth()]}</small>`;b.setAttribute('aria-pressed',c===0);b.onclick=()=>{days.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);sel=dd;upd()};if(c===0)sel=dd;days.append(b);c++}dt.setDate(dt.getDate()+1)}
+let pp=2;const out=document.getElementById('pp');
+document.getElementById('minus').onclick=()=>{pp=Math.max(1,pp-1);out.textContent=pp;upd()};
+document.getElementById('plus').onclick=()=>{pp=Math.min(10,pp+1);out.textContent=pp;upd()};
+let slot='12:00';document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',false));s.setAttribute('aria-pressed',true);slot=s.textContent;upd()});
+const recap=document.getElementById('recap');
+function lbl(){return sel.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function upd(){recap.textContent=`Table pour ${pp} personne${pp>1?'s':''}, ${lbl()} à ${slot.replace(':',' h ')}`}upd();
+document.getElementById('bf').onsubmit=e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.trim();
+if(!nm||!ph){recap.textContent='Indiquez votre nom et votre téléphone pour que le restaurant puisse vous confirmer.';return}
+const body=`Bonjour,%0D%0A%0D%0AJe souhaite réserver une table pour ${pp} personne(s) le ${lbl()} à ${slot}.%0D%0ANom : ${encodeURIComponent(nm)}%0D%0ATéléphone : ${encodeURIComponent(ph)}%0D%0A${encodeURIComponent(document.getElementById('msg').value)}%0D%0A%0D%0AMerci !`;
+location.href=`mailto:lebasiliccaudry@gmail.com?subject=${encodeURIComponent('Réservation '+lbl())}&body=${body}`;recap.textContent='Votre demande est prête, il ne reste qu\'à l\'envoyer.'};
+</script>
+</body>
+</html>
