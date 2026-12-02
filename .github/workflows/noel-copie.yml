@@ -1,0 +1,26 @@
+name: Promo Noël - copie des pages en ligne (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-8by99z]
+    paths: ['.github/workflows/noel-copie.yml']
+permissions:
+  contents: write
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier les pages HTML publiques
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e ssh $O $S 'cd public && find . -maxdepth 2 -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" \) -not -path "./prive*" -not -path "./private*" -size -900k | sort > /tmp/l.txt; tar czf - -T /tmp/l.txt .htaccess en/.htaccess 2>/dev/null; true' > live.tgz
+          mkdir -p noel/live && tar xzf live.tgz -C noel/live && rm live.tgz
+          find noel -type f | sort
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add noel && git commit -m "Copie des pages en ligne (promo Noël)" && git push
