@@ -1,0 +1,53 @@
+name: Promo Noël - mise en ligne du bandeau
+on:
+  push:
+    branches: [claude/project-thread-8by99z]
+    paths: ['.github/workflows/noel-deploiement.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sauvegarder, modifier, envoyer
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          F="index.html contact.html tarifs.html realisations.html excarra-admin.html application-mobile.html application-web.html creation-site-artisan.html creation-site-restaurant.html creation-site-web.html creation-site-web-caudry.html creation-site-web-cambrai.html creation-site-web-hauts-de-france.html creation-site-web-valenciennes.html crm-sur-mesure.html maintenance-site-web.html qr-code-restaurant.html seo-local.html site-vitrine.html en/index.html en/pricing.html en/realisations.html en/excarra-admin.html en/business-website.html en/local-seo.html en/mobile-application.html en/web-application.html en/website-creation.html"
+          echo "$F" > pages.txt
+          sshpass -e ssh $O $S "mkdir -p sauvegardes && cd public && tar czf ../sauvegardes/avant-promo-noel-2026-12-02.tgz $F && tar czf - $F" > live.tgz
+          mkdir w && tar xzf live.tgz -C w && python3 outils/promo_noel.py w $F
+          mkdir -p w/assets && cp site/assets/promo-noel.css site/assets/promo-noel.js w/assets/
+          (cd w && tar czf ../new.tgz $F assets/promo-noel.css assets/promo-noel.js) && sshpass -e ssh $O $S "cd public && tar xzf -" < new.tgz
+          sshpass -e ssh $O $S "ls -la sauvegardes/avant-promo-noel-2026-12-02.tgz"
+          sleep 3
+          for u in / /en/ /tarifs /contact /assets/promo-noel.css /assets/promo-noel.js; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u) promo=$(curl -s --compressed https://jodevdigital.com$u | grep -c promo-noel)"; done
+      - name: Captures d'écran
+        run: |
+          npm i -s playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          mkdir -p noel/captures
+          cat > cap.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            for (const [n, w, h, mob, dsf] of [['ordinateur', 1440, 900, false, 1], ['mobile', 390, 844, true, 2]]) {
+              const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, isMobile: mob, hasTouch: mob });
+              for (const [nom, u] of [['accueil', '/'], ['anglais', '/en/'], ['tarifs', '/tarifs'], ['realisations', '/realisations']]) {
+                await p.goto('https://jodevdigital.com' + u, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+                await p.screenshot({ path: `noel/captures/${n}-${nom}.png` });
+              }
+              const errs = []; p.on('pageerror', e => errs.push(e.message));
+              await p.goto('https://jodevdigital.com/', { waitUntil: 'networkidle' }); await p.mouse.wheel(0, 500); await p.waitForTimeout(800);
+              await p.screenshot({ path: `noel/captures/${n}-defile.png` });
+              console.log(n, 'erreurs JS:', errs.length, errs.join(' | '));
+            }
+            await b.close();
+          })();
+          JS
+          node cap.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add noel/captures && git commit -m "Promo Noël : captures du site en ligne" && git push
