@@ -1,0 +1,234 @@
+/* JoDev Digital - Realistic Google reviews */
+#reviews.jd-google-reviews {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  padding: clamp(78px, 9vw, 118px) 0 !important;
+  margin: 0 !important;
+  background: linear-gradient(135deg, #080b12 0%, #101827 52%, #071018 100%) !important;
+  color: #ffffff !important;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+}
+
+#reviews .jd-reviews-inner {
+  width: min(1180px, calc(100% - 40px)) !important;
+  margin: 0 auto !important;
+}
+
+#reviews .jd-reviews-header {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  margin-bottom: 34px !important;
+}
+
+#reviews .jd-reviews-header h2 {
+  max-width: 760px !important;
+  margin: 0 0 18px !important;
+  color: #ffffff !important;
+  line-height: 1.05 !important;
+}
+
+#reviews .jd-rating-line {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #dbeafe !important;
+}
+
+#reviews .jd-google-icon {
+  width: 30px !important;
+  height: 30px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: #4285f4 !important;
+  font-weight: 900 !important;
+}
+
+#reviews .jd-stars {
+  color: #fbbc04 !important;
+  letter-spacing: 1px !important;
+  font-weight: 900 !important;
+}
+
+#reviews .jd-review-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  justify-content: flex-end !important;
+}
+
+#reviews .jd-marquee {
+  position: relative !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  padding: 8px 0 18px !important;
+}
+
+#reviews .jd-marquee::before,
+#reviews .jd-marquee::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: min(150px, 12vw) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+#reviews .jd-marquee::before { left: 0 !important; background: linear-gradient(90deg, #080b12, transparent) !important; }
+#reviews .jd-marquee::after { right: 0 !important; background: linear-gradient(270deg, #080b12, transparent) !important; }
+
+#reviews .jd-track {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 16px !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  padding-left: max(24px, calc((100vw - 1180px) / 2)) !important;
+  animation: jdReviewsScroll 44s linear infinite !important;
+}
+
+#reviews .jd-marquee:hover .jd-track { animation-play-state: paused !important; }
+
+@keyframes jdReviewsScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-45%); }
+}
+
+#reviews .jd-review-card {
+  position: relative !important;
+  width: 320px !important;
+  min-height: 206px !important;
+  max-height: 206px !important;
+  flex: 0 0 320px !important;
+  display: block !important;
+  padding: 18px 20px !important;
+  border-radius: 12px !important;
+  background: #f3f4f6 !important;
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.20) !important;
+  color: #000000 !important;
+  overflow: hidden !important;
+  backdrop-filter: none !important;
+}
+
+#reviews .jd-review-card::after {
+  content: "G" !important;
+  position: absolute !important;
+  top: 22px !important;
+  right: 20px !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: #4285f4 !important;
+  font-weight: 900 !important;
+  font-size: 17px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+}
+
+#reviews .jd-review-person {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 10px !important;
+  padding-right: 34px !important;
+}
+
+#reviews .jd-review-person strong {
+  display: block !important;
+  color: #111111 !important;
+  font-weight: 750 !important;
+  font-size: 15.5px !important;
+  line-height: 1.15 !important;
+}
+
+#reviews .jd-review-person small,
+#reviews .review-time {
+  display: block !important;
+  margin-top: 3px !important;
+  color: #6b7280 !important;
+  font-size: 12.5px !important;
+  line-height: 1.2 !important;
+}
+
+#reviews .jd-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+#reviews .jd-avatar.teal { background: #0b66c3 !important; }
+#reviews .jd-avatar.green { background: #188038 !important; }
+#reviews .jd-avatar.dark { background: #174ea6 !important; }
+#reviews .jd-avatar.orange { background: #e8710a !important; }
+#reviews .jd-avatar.red { background: #c5221f !important; }
+
+#reviews .jd-review-card > .jd-stars {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1px !important;
+  width: fit-content !important;
+  margin: 7px 0 8px !important;
+  color: #fbbc04 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+#reviews .jd-review-card > .jd-stars::after {
+  content: "✓" !important;
+  width: 15px !important;
+  height: 15px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  margin-left: 6px !important;
+  border-radius: 50% !important;
+  background: #4285f4 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+}
+
+#reviews .jd-review-card p {
+  margin: 0 !important;
+  max-height: 78px !important;
+  overflow-y: auto !important;
+  padding-right: 8px !important;
+  color: #000000 !important;
+  font-size: 15.5px !important;
+  line-height: 1.35 !important;
+  font-weight: 450 !important;
+}
+
+#reviews .jd-review-card p::-webkit-scrollbar { width: 4px !important; }
+#reviews .jd-review-card p::-webkit-scrollbar-thumb { background: #9ca3af !important; border-radius: 10px !important; }
+
+@media (max-width: 980px) {
+  #reviews .jd-reviews-header { align-items: flex-start !important; flex-direction: column !important; }
+  #reviews .jd-review-actions { justify-content: flex-start !important; }
+}
+
+@media (max-width: 680px) {
+  #reviews .jd-review-actions,
+  #reviews .jd-review-actions .button { width: 100% !important; }
+  #reviews .jd-track { animation-duration: 55s !important; padding-left: 18px !important; }
+  #reviews .jd-review-card { width: 300px !important; flex-basis: 300px !important; }
+  #reviews .jd-marquee::before,
+  #reviews .jd-marquee::after { width: 34px !important; }
+}
