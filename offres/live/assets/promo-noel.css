@@ -1,0 +1,113 @@
+/* Bandeau « Offre de Noël » : s'affiche jusqu'au 31/12/2026 inclus (voir promo-noel.js) */
+.promo-noel {
+  --pn-or: #f0d9b5;
+  --pn-h: 42px;
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--pn-h);
+  padding: 0 52px;
+  overflow: hidden;
+  background: #0b0b0c;
+  color: rgba(255, 255, 255, 0.72);
+  font: 500 13.5px/1 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+.promo-noel::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 217, 181, 0.15) 20%, rgba(240, 217, 181, 0.55) 50%, rgba(240, 217, 181, 0.15) 80%, transparent);
+  background-size: 200% 100%;
+  animation: pn-filet 7s ease-in-out infinite;
+}
+@keyframes pn-filet { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+.promo-noel__lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.promo-noel__titre {
+  color: var(--pn-or);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.promo-noel__sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.promo-noel__texte { overflow: hidden; text-overflow: ellipsis; }
+.promo-noel__texte b { color: #fff; font-weight: 600; }
+.promo-noel__date { color: rgba(255, 255, 255, 0.45); }
+.promo-noel__cta {
+  color: var(--pn-or);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(240, 217, 181, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+.promo-noel__cta i {
+  display: inline-block;
+  font-style: normal;
+  transition: transform 0.25s ease;
+}
+.promo-noel__lien:hover .promo-noel__cta { border-color: var(--pn-or); }
+.promo-noel__lien:hover .promo-noel__cta i { transform: translateX(3px); }
+.promo-noel__lien:focus-visible { outline: 1px solid var(--pn-or); outline-offset: 6px; border-radius: 2px; }
+
+.promo-noel__fermer {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.promo-noel__fermer:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.promo-noel__fermer svg { display: block; width: 12px; height: 12px; margin: auto; }
+
+.promo-noel__court { display: none; }
+
+/* L'en-tête fixe du site descend sous le bandeau, puis remonte en douceur au défilement */
+html body.promo-noel-on .site-header:not(.legal-header) { top: var(--pn-decalage, 0px) !important; }
+
+@media (max-width: 1100px) {
+  .promo-noel__date { display: none; }
+}
+@media (max-width: 920px) {
+  body.promo-noel-on .site-nav { margin-top: var(--pn-decalage, 0px); }
+}
+@media (max-width: 760px) {
+  .promo-noel { --pn-h: 40px; padding: 0 42px 0 16px; font-size: 12.5px; justify-content: flex-start; }
+  .promo-noel__long, .promo-noel__sep { display: none; }
+  .promo-noel__court { display: inline; }
+  .promo-noel__lien { gap: 10px; width: 100%; }
+  .promo-noel__titre { font-size: 10px; letter-spacing: 0.14em; }
+  .promo-noel__cta { margin-left: auto; border: 0; padding: 0; }
+  .promo-noel__fermer { right: 8px; }
+}
+@media (max-width: 370px) {
+  .promo-noel__titre { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-noel::after { animation: none; }
+}
