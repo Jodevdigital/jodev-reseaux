@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0a1713">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/logo-jodevdigital.svg">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="app.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
 </head>
 <body>
 
@@ -78,12 +78,12 @@
       <div class="stage-inner" id="stage-inner">
         <figure class="dev win" data-depth="-60">
           <div class="win-bar" aria-hidden="true"><span>EXCARRA Admin</span><i></i><i></i><i></i></div>
-          <img src="img/tableau-de-bord.webp" alt="Logiciel Windows EXCARRA Admin : tableau de bord" width="1200" height="690">
+          <div class="cycle" data-cycle><img class="is-on" src="img/tableau-de-bord.webp" alt="Logiciel Windows EXCARRA Admin : tableau de bord" width="1200" height="690"><img src="img/chiffre-affaires.webp" alt="" width="1200" height="690"><img src="img/locations.webp" alt="" width="1200" height="690"></div>
           <figcaption>Logiciel Windows</figcaption>
         </figure>
         <figure class="dev web" data-depth="0">
-          <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span>nadinebrusselle.fr</span></div>
-          <img src="img/nadine-brusselle-site-full.webp" alt="Site web de Nadine Brusselle" width="960" height="600">
+          <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span id="web-url">nadinebrusselle.fr</span></div>
+          <div class="cycle" data-cycle data-urls="nadinebrusselle.fr|jodevdigital.com/adgraille|lecomptoiralsacien.com|excarra.com|dynastiammorpg.com"><img class="is-on" src="img/nadine-brusselle-site-full.webp" alt="Site web de Nadine Brusselle" width="960" height="600"><img src="img/adgraille-site-full.webp" alt="" width="1018" height="578"><img src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600"><img src="img/excarra-site-full.webp" alt="" width="960" height="600"><img src="img/dynastia-site-full.webp" alt="" width="960" height="600"></div>
           <figcaption>Site web</figcaption>
         </figure>
         <figure class="dev phone p2" data-depth="50">
@@ -94,6 +94,15 @@
           <figcaption>Application mobile</figcaption>
         </figure>
       </div>
+    </div>
+    <div class="trust">
+      <p>Ils nous font confiance</p>
+      <ul>
+        <li><img src="img/adgraille.png" alt="" width="36" height="36">AdGraille</li>
+        <li><img src="img/comptoir-alsacien.png" alt="" width="36" height="36">Le Comptoir Alsacien</li>
+        <li><img src="img/nadine-brusselle.png" alt="" width="36" height="36">Nadine Brusselle</li>
+        <li><img src="img/excarra.png" alt="" width="36" height="36">EXCARRA</li>
+      </ul>
     </div>
   </section>
 
@@ -150,31 +159,52 @@
   </section>
 
   <section class="work" id="realisations" aria-labelledby="work-titre">
-    <div class="head">
-      <h2 id="work-titre" class="h2"><span class="knot" data-knot>Des projets réels,</span> en ligne et utilisés tous les jours.</h2>
-      <p>Pas de modèles achetés ni de démos inventées. Chaque site ci-dessous a été conçu pour un vrai client, qui s'en sert pour vendre.</p>
+    <div class="g-sticky" id="g-sticky">
+      <div class="head">
+        <h2 id="work-titre" class="h2">Des projets réels, en ligne et utilisés tous les jours.</h2>
+        <p>Pas de modèles achetés ni de démos inventées. Chaque projet a été conçu pour un vrai client, qui s'en sert tous les jours.</p>
+      </div>
+      <div class="g-track" id="g-track">
+        <a class="g-card" href="https://jodevdigital.com/adgraille/" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/adgraille-site-full.webp" alt="AdGraille" width="1018" height="578" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">AdGraille</span><span class="g-tag">Site vitrine</span></span>
+          <span class="g-where">Restaurant, Caudry</span>
+          <span class="g-what">Carte, commande par WhatsApp en un clic, référencement local.</span>
+        </a>
+        <a class="g-card" href="https://www.lecomptoiralsacien.com/" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/comptoir-alsacien-site-full.webp" alt="Le Comptoir Alsacien" width="960" height="600" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">Le Comptoir Alsacien</span><span class="g-tag">Site vitrine</span></span>
+          <span class="g-where">Traiteur et marchés de Noël</span>
+          <span class="g-what">Galerie, catalogue, coffrets CSE et demande de devis.</span>
+        </a>
+        <a class="g-card" href="https://nadinebrusselle.fr/" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/nadine-brusselle-site-full.webp" alt="Nadine Brusselle" width="960" height="600" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">Nadine Brusselle</span><span class="g-tag">Site immersif</span></span>
+          <span class="g-where">Conseillère en parfums</span>
+          <span class="g-what">Récit animé au défilement, univers olfactifs, accès boutique.</span>
+        </a>
+        <a class="g-card" href="https://excarra.com/fr/" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/excarra-site-full.webp" alt="EXCARRA" width="960" height="600" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">EXCARRA</span><span class="g-tag">Plateforme web</span></span>
+          <span class="g-where">Location de véhicules</span>
+          <span class="g-what">Recherche, réservation, paiement, espace membre, assistant en 10 langues.</span>
+        </a>
+        <a class="g-card" href="https://jodevdigital.com/excarra-admin" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/excarra-admin-full.webp" alt="EXCARRA Admin" width="960" height="600" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">EXCARRA Admin</span><span class="g-tag">Logiciel sur mesure</span></span>
+          <span class="g-where">Logiciel Windows</span>
+          <span class="g-what">Chiffre d'affaires, locations, paiements Stripe et support réunis.</span>
+        </a>
+        <a class="g-card" href="https://dynastiammorpg.com/" target="_blank" rel="noreferrer">
+          <span class="g-img"><img src="img/dynastia-site-full.webp" alt="Dynastia" width="960" height="600" loading="lazy"></span>
+          <span class="g-meta"><span class="g-name">Dynastia</span><span class="g-tag">Site multilingue</span></span>
+          <span class="g-where">Jeu vidéo, projet maison</span>
+          <span class="g-what">Site officiel traduit en 11 langues, carte interactive, bande-son.</span>
+        </a>
+        <a class="g-card g-end" href="https://jodevdigital.com/realisations"><span class="g-end-in"><span class="g-name">Toutes nos réalisations</span><span class="link">Voir la page</span></span></a>
+      </div>
+      <div class="g-progress" aria-hidden="true"><span id="g-bar"></span></div>
     </div>
-    <ol class="work-list" id="work-list">
-      <li><a href="https://jodevdigital.com/adgraille/" target="_blank" rel="noreferrer" data-img="img/adgraille-site-full.webp">
-        <span class="w-name">AdGraille</span><span class="w-what">Restaurant de kapsalons, Caudry. Carte, commande par WhatsApp en un clic, référencement local.</span><span class="w-tag">Site vitrine</span>
-        <img class="w-thumb" src="img/adgraille-site-full.webp" alt="" width="1018" height="578" loading="lazy"></a></li>
-      <li><a href="https://www.lecomptoiralsacien.com/" target="_blank" rel="noreferrer" data-img="img/comptoir-alsacien-site-full.webp">
-        <span class="w-name">Le Comptoir Alsacien</span><span class="w-what">Spécialités d'Alsace : marchés de Noël, traiteur, coffrets CSE, demande de devis.</span><span class="w-tag">Site vitrine</span>
-        <img class="w-thumb" src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600" loading="lazy"></a></li>
-      <li><a href="https://nadinebrusselle.fr/" target="_blank" rel="noreferrer" data-img="img/nadine-brusselle-site-full.webp">
-        <span class="w-name">Nadine Brusselle</span><span class="w-what">Conseillère en parfums ONIKHA : récit animé, univers olfactifs, accès à la boutique.</span><span class="w-tag">Site immersif</span>
-        <img class="w-thumb" src="img/nadine-brusselle-site-full.webp" alt="" width="960" height="600" loading="lazy"></a></li>
-      <li><a href="https://excarra.com/fr/" target="_blank" rel="noreferrer" data-img="img/excarra-site-full.webp">
-        <span class="w-name">EXCARRA</span><span class="w-what">Location de véhicules entre particuliers et pros : recherche, réservation, paiement, espace membre.</span><span class="w-tag">Plateforme web</span>
-        <img class="w-thumb" src="img/excarra-site-full.webp" alt="" width="960" height="600" loading="lazy"></a></li>
-      <li><a href="https://jodevdigital.com/excarra-admin" data-img="img/excarra-admin-full.webp">
-        <span class="w-name">EXCARRA Admin</span><span class="w-what">Logiciel Windows pour piloter la plateforme : chiffre d'affaires, locations, paiements Stripe.</span><span class="w-tag">Logiciel sur mesure</span>
-        <img class="w-thumb" src="img/excarra-admin-full.webp" alt="" width="960" height="600" loading="lazy"></a></li>
-      <li><a href="https://dynastiammorpg.com/" target="_blank" rel="noreferrer" data-img="img/dynastia-site-full.webp">
-        <span class="w-name">Dynastia</span><span class="w-what">Site officiel d'un jeu vidéo, traduit en 11 langues. Notre projet personnel.</span><span class="w-tag">Projet maison</span>
-        <img class="w-thumb" src="img/dynastia-site-full.webp" alt="" width="960" height="600" loading="lazy"></a></li>
-    </ol>
-    <figure class="peek" id="peek" aria-hidden="true"><img src="img/adgraille-site-full.webp" alt="" width="960" height="600"></figure>
   </section>
 
   <section class="offers" id="offres" aria-labelledby="offres-titre">
