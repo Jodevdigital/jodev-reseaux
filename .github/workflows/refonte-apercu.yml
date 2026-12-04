@@ -1,0 +1,25 @@
+name: Refonte - aperçu privé (jodevdigital.com/apercu-refonte)
+on:
+  push:
+    branches: [claude/project-thread-ga2rt3]
+    paths: ['refonte/apercu-refonte/**', '.github/workflows/refonte-apercu.yml']
+concurrency: refonte-apercu
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Envoyer uniquement public/apercu-refonte
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/apercu-refonte; mirror -R --delete --verbose=1 --no-perms refonte/apercu-refonte public/apercu-refonte; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          for u in /apercu-refonte/ /apercu-refonte/style.css /apercu-refonte/app.js /apercu-refonte/fonts/bricolage.woff2 /apercu-refonte/img/adgraille-site-full.webp /; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -sI https://jodevdigital.com/apercu-refonte/ | grep -i -E "x-robots|content-security" || true
