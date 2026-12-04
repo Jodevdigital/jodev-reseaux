@@ -87,6 +87,37 @@
     });
   }
 
+
+  /* v5 : curseur « Voir » sur les projets */
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var cur = document.createElement("div");
+    cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); cur.textContent = "Voir";
+    document.body.appendChild(cur);
+    var cx = 0, cy = 0, kx = 0, ky = 0, craf = null;
+    function cloop() {
+      kx += (cx - kx) * 0.2; ky += (cy - ky) * 0.2;
+      cur.style.transform = "translate3d(" + kx.toFixed(1) + "px," + ky.toFixed(1) + "px,0)";
+      craf = Math.abs(cx - kx) + Math.abs(cy - ky) > 0.3 ? requestAnimationFrame(cloop) : null;
+    }
+    window.addEventListener("pointermove", function (e) { cx = e.clientX; cy = e.clientY; if (!craf) craf = requestAnimationFrame(cloop); }, { passive: true });
+    document.querySelectorAll(".g-card:not(.g-end), .chapter .ch-img").forEach(function (el) {
+      el.classList.add("cursor-zone");
+      el.addEventListener("pointerenter", function (e) { kx = cx = e.clientX; ky = cy = e.clientY; cur.classList.add("is-on"); });
+      el.addEventListener("pointerleave", function () { cur.classList.remove("is-on"); });
+    });
+  }
+
+  /* v5 : frise de la méthode */
+  var stepsEl = document.getElementById("steps");
+  var stepItems = Array.prototype.slice.call(stepsEl.children);
+  var stFill = document.getElementById("st-fill");
+  function stepsScroll() {
+    var r = stepsEl.getBoundingClientRect(), vh = window.innerHeight;
+    var t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+    if (!reduce) stFill.parentNode.style.setProperty("--sf", t.toFixed(3));
+    stepItems.forEach(function (li, i) { li.classList.toggle("is-on", reduce || t > (i + 0.5) / stepItems.length - 0.15); });
+  }
+
   /* v3 : en-tête sombre sur le hero */
   var hero = document.getElementById("hero");
   function heroHeader() {
@@ -243,7 +274,7 @@
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); draw(); parallax(); openOffers(); lightQuote(); });
+    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); draw(); parallax(); openOffers(); lightQuote(); });
   }, { passive: true });
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { gSetup(); gScroll(); build(); }, 150); });
@@ -251,5 +282,5 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { gSetup(); build(); });
   window.addEventListener("load", function () { gSetup(); gScroll(); build(); });
   build();
-  onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); openOffers(); lightQuote(); parallax();
+  onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); openOffers(); lightQuote(); parallax();
 })();

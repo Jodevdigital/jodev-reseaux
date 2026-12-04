@@ -509,3 +509,44 @@ main>section{scroll-margin-top:4.5rem}
 .foot{background:var(--night)}
 .contact .form{color:var(--ink)}
 @media (max-width:900px){.p1 figcaption{right:.2rem}}
+
+/* ===================== v5 ===================== */
+/* intro : logo puis lever de rideau */
+html.intro::after{content:"";position:fixed;inset:0;z-index:100;background:var(--night) url(img/logo-jodevdigital.svg) center calc(50% - 14px)/64px no-repeat;animation:introLogo 1s var(--ease) both}
+html.intro::before{content:"";position:fixed;left:50%;top:calc(50% + 34px);z-index:101;width:140px;height:2px;margin-left:-70px;background:var(--caramel);transform-origin:left;animation:introLine .9s var(--ease) .15s both}
+html.intro-out::after{animation:introUp .9s cubic-bezier(.76,0,.24,1) both}
+html.intro-out::before{animation:introFade .3s ease both}
+@keyframes introLogo{from{background-size:40px;background-color:var(--night);opacity:1}to{background-size:64px}}
+@keyframes introLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes introUp{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes introFade{to{opacity:0}}
+html.intro-d .hero h1 .line{animation-delay:1.25s}
+html.intro-d .hero h1 .line:nth-child(2){animation-delay:1.37s}
+html.intro-d .hero h1 .line:nth-child(3){animation-delay:1.49s}
+html.intro-d .hero-side{animation-delay:1.6s}
+html.intro-d .stage{animation-delay:1.55s}
+
+/* curseur « Voir » */
+.cursor{position:fixed;left:0;top:0;z-index:60;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--caramel);color:#fff;display:grid;place-items:center;font:600 .95rem/1 var(--text);pointer-events:none;scale:0;transition:scale .45s var(--ease)}
+.cursor.is-on{scale:1}
+.cursor-zone{cursor:none}
+
+/* méthode en frise */
+.steps{position:relative;counter-reset:none}
+.steps li{border-top:0;padding-top:0;position:relative}
+.st-n{display:block;font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(5rem,9vw,8rem);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin-bottom:1.2rem;transition:color .8s var(--ease)}
+.steps li.is-on .st-n{color:var(--ink)}
+.st-when{display:inline-block;font-size:.82rem;font-weight:600;color:var(--teal);background:rgba(11,122,108,.08);border-radius:99px;padding:.3rem .75rem;margin-bottom:.9rem}
+.st-line{height:2px;background:var(--line);margin-top:2.5rem;position:relative}
+.st-line span{position:absolute;inset:0;background:var(--caramel);transform-origin:left;transform:scaleX(var(--sf,1))}
+
+/* avis */
+.v-grid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin-bottom:4rem}
+.v-grid .quote{margin:0}
+.score{display:grid;gap:.8rem;justify-items:start;padding:2rem;border:1px solid rgba(234,243,239,.14);border-radius:22px;background:rgba(234,243,239,.03)}
+.score-n{margin:0;font-family:var(--display);font-weight:800;font-stretch:80%;font-size:clamp(5rem,9vw,7.5rem);line-height:.85;letter-spacing:-.05em;color:#fff}
+.stars-lg svg{width:150px;height:30px;fill:var(--caramel-soft)}
+.score-t{margin:0;color:#9db8ae}
+.quotes-small figure{padding:1.6rem;border-radius:18px;background:rgba(234,243,239,.04);border:1px solid rgba(234,243,239,.08)}
+.quotes-small{border-top:0;padding-top:0;margin-bottom:0}
+@media (max-width:900px){.v-grid{grid-template-columns:1fr}.st-line{display:none}.steps li .st-n{color:var(--ink)}}
