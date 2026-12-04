@@ -550,3 +550,38 @@ html.intro-d .stage{animation-delay:1.55s}
 .quotes-small figure{padding:1.6rem;border-radius:18px;background:rgba(234,243,239,.04);border:1px solid rgba(234,243,239,.08)}
 .quotes-small{border-top:0;padding-top:0;margin-bottom:0}
 @media (max-width:900px){.v-grid{grid-template-columns:1fr}.st-line{display:none}.steps li .st-n{color:var(--ink)}}
+
+/* ===================== v6 ===================== */
+/* pastille disponible */
+.status{display:inline-flex;align-items:center;gap:.6rem;margin:0;width:max-content;padding:.4rem .9rem .4rem .7rem;border-radius:99px;font-size:.85rem;font-weight:600;color:#dbe8e2;background:rgba(163,220,200,.08);border:1px solid rgba(163,220,200,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+
+/* barre de lecture */
+.readbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;pointer-events:none}
+.readbar span{display:block;height:100%;background:var(--caramel);transform-origin:left;transform:scaleX(0)}
+
+/* compteur et notification */
+.tv-count{position:absolute;right:0;top:-2.2rem;margin:0;font-family:var(--display);font-weight:650;font-stretch:85%;font-size:1.05rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tv-count span{color:var(--ink)}
+.toast{position:absolute;left:4%;bottom:10%;z-index:3;display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 50px -20px rgba(13,31,26,.5);font-size:.9rem;line-height:1.3;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .6s var(--ease) .5s,transform .8s var(--ease) .5s}
+.tv-slide.is-on .toast{opacity:1;transform:none}
+.toast strong{display:block}
+.toast-ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.68rem;font-weight:700;letter-spacing:.02em}
+.toast em{font-style:normal;font-size:.7rem;color:var(--ink-3);align-self:flex-start}
+
+/* carte des tarifs : lignes interactives */
+.board div{transition:background-color .35s var(--ease),padding .45s var(--ease);border-radius:10px;margin:0 -.6rem;padding-left:.6rem;padding-right:.6rem}
+.board div:hover{background:rgba(255,255,255,.35);padding-left:1rem}
+.offers-cta{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:2.4rem}
+.offers-cta span{color:#22433a;font-size:.95rem}
+
+/* FAQ qui s'ouvre en douceur */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .5s var(--ease),opacity .4s var(--ease),content-visibility .5s allow-discrete}
+  .faq details[open]::details-content{block-size:auto;opacity:1}
+}
+.faq summary{transition:color .3s}
+.faq summary:hover{color:var(--teal)}
