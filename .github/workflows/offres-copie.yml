@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq sshpass >/dev/null
           S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
-          sshpass -e ssh $O $S 'cd public && find . -maxdepth 3 -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.txt" -o -name "*.xml" -o -name "*.svg" -o -name "*.woff2" -o -name ".htaccess" \) -not -path "./prive*" -not -path "./private*" -not -path "./fidelite/*" -not -path "./rendez-vous/*" -not -path "./adgraille/*" -not -path "./demo/*" -size -900k | sort > /tmp/l.txt; tar czf - -T /tmp/l.txt; true' > live.tgz
+          sshpass -e ssh $O $S 'cd public && find . -maxdepth 3 -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.txt" -o -name "*.xml" -o -name "*.svg" -o -name "*.woff2" -o -name ".htaccess" -o -name "send-contact.php" -o -name "*.webp" -o -name "*.jpg" -o -name "*.png" \) -not -path "./prive*" -not -path "./private*" -not -path "./fidelite/*" -not -path "./rendez-vous/*" -not -path "./adgraille/*" -not -path "./demo/*" -size -900k | sort > /tmp/l.txt; tar czf - -T /tmp/l.txt; true' > live.tgz
           rm -rf offres/live && mkdir -p offres/live && tar xzf live.tgz -C offres/live && rm live.tgz
           find offres -type f | sort
       - name: Enregistrer
