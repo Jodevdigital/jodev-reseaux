@@ -46,7 +46,7 @@
     var px = 0, py = 0, tx = 0, ty = 0, raf = null;
     function loop() {
       px += (tx - px) * 0.16; py += (ty - py) * 0.16;
-      peek.style.transform = "translate3d(" + px + "px," + py + "px,0)";
+      peek.style.transform = "translate3d(" + px + "px," + py + "px,0) rotate(" + Math.max(-8, Math.min(8, (tx - px) * 0.12)).toFixed(2) + "deg)";
       raf = Math.abs(tx - px) + Math.abs(ty - py) > 0.5 ? requestAnimationFrame(loop) : null;
     }
     document.querySelectorAll("#work-list a").forEach(function (a) {
@@ -63,6 +63,57 @@
       });
       a.addEventListener("mouseleave", function () { peek.classList.remove("is-on"); });
     });
+  }
+
+
+  /* v2 : vitrine en relief + parallaxe */
+  var panes = Array.prototype.slice.call(document.querySelectorAll(".pane"));
+  var bigScreen = window.matchMedia("(min-width: 901px)").matches;
+  if (!reduce && bigScreen) {
+    panes.forEach(function (p) {
+      p.addEventListener("pointermove", function (e) {
+        var r = p.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        p.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+        p.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
+      });
+      p.addEventListener("pointerleave", function () { p.style.setProperty("--ry", "0deg"); p.style.setProperty("--rx", "0deg"); });
+    });
+  }
+  var speeds = [-0.05, 0.06, -0.02];
+  function parallax() {
+    if (reduce || !bigScreen) return;
+    panes.forEach(function (p, i) { p.style.setProperty("--ty", (window.scrollY * (speeds[i] || 0)).toFixed(1) + "px"); });
+  }
+
+  /* v2 : la section offres s'ouvre en plein écran */
+  var offers = document.getElementById("offres");
+  function openOffers() {
+    if (reduce) return;
+    var r = offers.getBoundingClientRect(), vh = window.innerHeight;
+    var t = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));
+    offers.style.setProperty("--o", (1 - (1 - Math.pow(1 - t, 3))).toFixed(3));
+  }
+
+  /* v2 : les mots de l'avis s'éclairent */
+  var quote = document.getElementById("quote");
+  var qp = quote.querySelector("p");
+  var words = [];
+  if (!reduce) {
+    var txt = qp.textContent;
+    qp.textContent = "";
+    txt.split(/(\s+)/).forEach(function (w) {
+      if (/^\s+$/.test(w)) { qp.appendChild(document.createTextNode(w)); return; }
+      var sp = document.createElement("span"); sp.className = "qw"; sp.textContent = w; qp.appendChild(sp); words.push(sp);
+    });
+    quote.classList.add("split");
+  }
+  function lightQuote() {
+    if (!words.length) return;
+    var r = qp.getBoundingClientRect(), vh = window.innerHeight;
+    var t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    var n = Math.round(t * words.length);
+    words.forEach(function (w, i) { w.classList.toggle("on", i < n); });
   }
 
   /* the caramel thread: underlines each key phrase and links them down the page */
@@ -120,12 +171,12 @@
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollHeader(); draw(); });
+    requestAnimationFrame(function () { ticking = false; onScrollHeader(); draw(); parallax(); openOffers(); lightQuote(); });
   }, { passive: true });
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   window.addEventListener("load", build);
   build();
-  onScrollHeader();
+  onScrollHeader(); openOffers(); lightQuote(); parallax();
 })();
