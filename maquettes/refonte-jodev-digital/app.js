@@ -66,6 +66,58 @@
   }
 
 
+
+  /* v3 : en-tête sombre sur le hero */
+  var hero = document.getElementById("hero");
+  function heroHeader() {
+    var b = hero.getBoundingClientRect().bottom;
+    top.classList.toggle("is-dark", b > top.offsetHeight + 10);
+  }
+
+  /* v3 : scène 3D (souris + défilement) */
+  var stageInner = document.getElementById("stage-inner");
+  var stageWide = window.matchMedia("(min-width: 901px)").matches;
+  if (!reduce && window.matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      stageInner.style.setProperty("--mx", (x * 10).toFixed(2) + "deg");
+      stageInner.style.setProperty("--my", (-y * 6).toFixed(2) + "deg");
+      hero.style.setProperty("--gx", (50 + x * 60).toFixed(1) + "%");
+      hero.style.setProperty("--gy", (50 + y * 60).toFixed(1) + "%");
+    });
+    hero.addEventListener("pointerleave", function () {
+      stageInner.style.setProperty("--mx", "0deg"); stageInner.style.setProperty("--my", "0deg");
+    });
+  }
+  function stageScroll() {
+    if (reduce) return;
+    var r = hero.getBoundingClientRect();
+    var t = Math.min(1, Math.max(0, -r.top / (r.height * 0.6)));
+    var k = stageWide ? 1 : 0.6;
+    stageInner.style.setProperty("--sx", ((16 - 13 * t) * k).toFixed(2) + "deg");
+    stageInner.style.setProperty("--sy", ((-16 + 13 * t) * k).toFixed(2) + "deg");
+    stageInner.style.setProperty("--sz", ((3 - 3 * t) * k).toFixed(2) + "deg");
+    stageInner.style.setProperty("--ss", (1 + 0.05 * t).toFixed(3));
+  }
+
+  /* v3 : chapitres et visuel collant */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".tv-slide"));
+  var current = -1;
+  function chaptersScroll() {
+    var mid = window.innerHeight * 0.5, best = 0, bestD = Infinity;
+    chapters.forEach(function (c, i) {
+      var r = c.getBoundingClientRect();
+      var d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best === current) return;
+    current = best;
+    chapters.forEach(function (c, i) { c.classList.toggle("is-on", i === best); });
+    slides.forEach(function (s, i) { s.classList.toggle("is-on", i === best); });
+  }
+
   /* v2 : vitrine en relief + parallaxe */
   var panes = Array.prototype.slice.call(document.querySelectorAll(".pane"));
   var bigScreen = window.matchMedia("(min-width: 901px)").matches;
@@ -171,12 +223,12 @@
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollHeader(); draw(); parallax(); openOffers(); lightQuote(); });
+    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); draw(); parallax(); openOffers(); lightQuote(); });
   }, { passive: true });
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   window.addEventListener("load", build);
   build();
-  onScrollHeader(); openOffers(); lightQuote(); parallax();
+  onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); openOffers(); lightQuote(); parallax();
 })();
