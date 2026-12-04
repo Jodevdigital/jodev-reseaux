@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0a1713">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/logo-jodevdigital.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="intro.js?v=6"></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </head>
 <body>
 
@@ -43,6 +43,8 @@
   </div>
 </header>
 
+<div class="readbar" aria-hidden="true"><span id="readbar"></span></div>
+
 <div class="menu" id="menu" hidden>
   <a href="#metiers">Expertises</a>
   <a href="#realisations">Réalisations</a>
@@ -61,6 +63,7 @@
     <div class="hero-copy">
       <h1 id="hero-titre" class="display"><span class="line"><span class="knot" data-knot>Sites web,</span></span> <span class="line">applications mobiles</span> <span class="line">et logiciels <em>sur mesure.</em></span></h1>
       <div class="hero-side">
+        <p class="status"><span class="dot" aria-hidden="true"></span>Disponible pour de nouveaux projets</p>
         <p class="lede">Du site d'un commerce de Caudry au logiciel qui pilote une plateforme de location, nous concevons, développons et faisons vivre les outils numériques des entreprises.</p>
         <form class="quick" id="quick" action="#contact" novalidate>
           <label class="sr" for="quick-email">Votre adresse email</label>
@@ -84,7 +87,7 @@
         </figure>
         <figure class="dev web" data-depth="0">
           <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span id="web-url">nadinebrusselle.fr</span></div>
-          <div class="cycle" data-cycle data-urls="nadinebrusselle.fr|jodevdigital.com/adgraille|lecomptoiralsacien.com|excarra.com|dynastiammorpg.com"><img class="is-on" src="img/nadine-brusselle-site-full.webp" alt="Site web de Nadine Brusselle" width="960" height="600"><img src="img/adgraille-site-full.webp" alt="" width="1018" height="578"><img src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600"><img src="img/excarra-site-full.webp" alt="" width="960" height="600"><img src="img/dynastia-site-full.webp" alt="" width="960" height="600"></div>
+          <div class="cycle" data-cycle data-urls="nadinebrusselle.fr|jodevdigital.com/adgraille|lecomptoiralsacien.com|excarra.com|dynastiammorpg.com"><img class="is-on" fetchpriority="high" src="img/nadine-brusselle-site-full.webp" alt="Site web de Nadine Brusselle" width="960" height="600"><img src="img/adgraille-site-full.webp" alt="" width="1018" height="578"><img src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600"><img src="img/excarra-site-full.webp" alt="" width="960" height="600"><img src="img/dynastia-site-full.webp" alt="" width="960" height="600"></div>
           <figcaption>Site web</figcaption>
         </figure>
         <figure class="dev phone p2" data-depth="50">
@@ -115,17 +118,19 @@
     <div class="trades-grid">
       <div class="trades-visual" aria-hidden="true">
         <div class="tv" id="tv">
+          <p class="tv-count"><span id="tv-n">1</span> / 3</p>
           <div class="tv-slide is-on" data-slide="0">
-            <img class="tv-a" src="img/adgraille-site-full.webp" alt="" width="1018" height="578">
-            <img class="tv-b" src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600">
+            <img loading="lazy" decoding="async" class="tv-a" src="img/adgraille-site-full.webp" alt="" width="1018" height="578">
+            <img loading="lazy" decoding="async" class="tv-b" src="img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600">
           </div>
           <div class="tv-slide" data-slide="1">
-            <div class="tv-phone"><img src="img/app-fidelite.webp" alt="" width="326" height="726"></div>
-            <div class="tv-phone tv-phone-2"><img src="img/app-rdv.webp" alt="" width="318" height="728"></div>
+            <div class="tv-phone"><img loading="lazy" decoding="async" src="img/app-fidelite.webp" alt="" width="326" height="726"></div>
+            <div class="tv-phone tv-phone-2"><img loading="lazy" decoding="async" src="img/app-rdv.webp" alt="" width="318" height="728"></div>
+            <div class="toast"><span class="toast-ic">RDV</span><span><strong>Nouvelle réservation</strong>Camille D. · mer. 2 déc., 16:30</span><em>démo</em></div>
           </div>
           <div class="tv-slide" data-slide="2">
-            <img class="tv-a" src="img/chiffre-affaires.webp" alt="" width="1200" height="690">
-            <img class="tv-b" src="img/locations.webp" alt="" width="1200" height="690">
+            <img loading="lazy" decoding="async" class="tv-a" src="img/chiffre-affaires.webp" alt="" width="1200" height="690">
+            <img loading="lazy" decoding="async" class="tv-b" src="img/locations.webp" alt="" width="1200" height="690">
           </div>
         </div>
       </div>
@@ -244,6 +249,7 @@
           </dl>
         </div>
       </div>
+      <div class="offers-cta"><a class="btn btn-ink" href="#contact">Recevoir mon devis gratuit</a><span>Réponse par email sous 24 h</span></div>
       <p class="fine">* Prix indicatifs, tarif final sur devis. Abonnements sur 12 mois, puis sans engagement. Frais de mise en service de 0 à 150 €.</p>
     </div>
   </section>

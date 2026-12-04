@@ -118,6 +118,16 @@
     stepItems.forEach(function (li, i) { li.classList.toggle("is-on", reduce || t > (i + 0.5) / stepItems.length - 0.15); });
   }
 
+
+  /* v6 : barre de lecture + compteur des métiers */
+  var readbar = document.getElementById("readbar");
+  var tvN = document.getElementById("tv-n");
+  function readScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    readbar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ")";
+    if (tvN && current >= 0) tvN.textContent = String(current + 1);
+  }
+
   /* v3 : en-tête sombre sur le hero */
   var hero = document.getElementById("hero");
   function heroHeader() {
@@ -274,7 +284,7 @@
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); draw(); parallax(); openOffers(); lightQuote(); });
+    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); readScroll(); draw(); parallax(); openOffers(); lightQuote(); });
   }, { passive: true });
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { gSetup(); gScroll(); build(); }, 150); });
@@ -282,5 +292,5 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { gSetup(); build(); });
   window.addEventListener("load", function () { gSetup(); gScroll(); build(); });
   build();
-  onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); openOffers(); lightQuote(); parallax();
+  onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); readScroll(); openOffers(); lightQuote(); parallax();
 })();
