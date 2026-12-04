@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>L'illusion Cambrésienne · Pâtisserie trompe-l'œil à Cambrai</title>
+<meta name="description" content="Pâtisseries trompe-l'œil, cookies et lattes gourmands au 11 rue du Maréchal de Lattre de Tassigny à Cambrai. Réservez votre bûche de Noël.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f1e8;--cream2:#efe5d6;--cocoa:#2b1d16;--cocoa2:#4a342a;--mango:#f0a12a;--peach:#e8644a;--leaf:#7d9a3c;--mute:#8b7a6c;--line:rgba(43,29,22,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--cream);color:var(--cocoa);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{width:min(1220px,100% - 48px);margin-inline:auto}
+.serif{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1}
+.ey{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:600 15px Figtree,sans-serif;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),background .25s,color .25s}
+.btn:active{transform:scale(.97)}
+.btn.d{background:var(--cocoa);color:var(--cream)}
+.btn.d:hover{background:var(--cocoa2)}
+.btn.o{box-shadow:inset 0 0 0 1.5px var(--cocoa)}
+.btn.o:hover{background:var(--cocoa);color:var(--cream)}
+
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+header.s{background:rgba(247,241,232,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{font-family:'Bodoni Moda',serif;font-size:22px;font-weight:500;text-decoration:none;line-height:1}
+.logo i{font-style:italic}
+.logo small{display:block;font-family:Figtree;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.hd nav{display:flex;gap:28px;font-size:14px;font-weight:600}
+.hd nav a{text-decoration:none;opacity:.8}
+.hd nav a:hover{opacity:1}
+.hd .btn{padding:11px 18px;font-size:14px}
+@media(max-width:900px){.hd nav{display:none}.hd .btn{padding:10px 14px;font-size:13px;white-space:nowrap}}
+
+/* hero */
+.hero{padding:120px 0 80px;position:relative}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(54px,7.4vw,112px)}
+.hero h1 em{font-style:italic;color:var(--peach)}
+.hero .lead{font-size:19px;max-width:470px;margin-top:26px;color:var(--cocoa2)}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hnote{display:flex;gap:22px;margin-top:40px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.hnote b{color:var(--cocoa)}
+.reveal{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:clip;box-shadow:0 40px 80px -30px rgba(43,29,22,.45)}
+.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.reveal:hover img{transform:scale(1.04)}
+.quiz{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(247,241,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quiz p{font-weight:600;font-size:15px;line-height:1.3}
+.quiz p small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.quiz .bt{display:flex;gap:6px}
+.quiz button{border:1.5px solid var(--cocoa);background:transparent;border-radius:999px;padding:8px 14px;font:600 13px Figtree;cursor:pointer;color:var(--cocoa)}
+.quiz button:hover{background:var(--cocoa);color:var(--cream)}
+.ans{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(43,29,22,.72);color:var(--cream);opacity:0;pointer-events:none;transition:opacity .4s;padding:30px}
+.ans.on{opacity:1;pointer-events:auto}
+.ans b{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-size:44px;display:block;line-height:1}
+.ans span{display:block;margin-top:10px;max-width:300px}
+.ans button{margin-top:18px;border:1.5px solid var(--cream);background:none;color:var(--cream);border-radius:999px;padding:8px 16px;font:600 13px Figtree;cursor:pointer}
+@media(max-width:900px){.hero{padding:100px 0 60px}.hg{grid-template-columns:1fr;gap:40px}.reveal{max-width:460px}}
+
+/* bande */
+.band{background:var(--cocoa);color:var(--cream);padding:22px 0;overflow:clip;white-space:nowrap}
+.band div{display:inline-flex;gap:40px;animation:tk 40s linear infinite;font-family:'Bodoni Moda';font-style:italic;font-size:26px}
+.band span::after{content:"✦";font-style:normal;font-size:13px;margin-left:40px;color:var(--mango);vertical-align:middle}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+section{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:54px}
+.sh h2{font-size:clamp(44px,5.6vw,80px)}
+.sh h2 em{font-style:italic;color:var(--peach)}
+.sh p{max-width:420px;color:var(--cocoa2)}
+
+/* univers */
+.uni{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:auto auto;gap:16px}
+.tile{position:relative;border-radius:18px;overflow:clip;background:var(--cream2);min-height:300px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,18,12,.78))}
+.tile .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;color:var(--cream)}
+.tile h3{font-family:'Bodoni Moda';font-weight:500;font-size:30px;line-height:1.05}
+.tile p{font-size:14px;opacity:.9;margin-top:4px}
+.t1{grid-row:span 2;min-height:640px}
+@media(max-width:900px){.uni{grid-template-columns:1fr 1fr}.t1{grid-column:span 2;grid-row:auto;min-height:440px}}
+@media(max-width:560px){.uni{grid-template-columns:1fr}.t1{grid-column:auto}}
+
+/* coffret */
+.cof{background:var(--cream2)}
+.cg{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick{background:var(--cream);border:1.5px solid transparent;border-radius:16px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,transform .2s;position:relative}
+.pick:hover{border-color:var(--line)}
+.pick:active{transform:scale(.98)}
+.pick .sw{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:12px;box-shadow:inset -6px -8px 14px rgba(0,0,0,.18),inset 6px 6px 12px rgba(255,255,255,.35)}
+.pick b{display:block;font-size:15px}
+.pick small{color:var(--mute);font-size:13px}
+.pick .n{position:absolute;top:12px;right:12px;min-width:26px;height:26px;border-radius:13px;background:var(--cocoa);color:var(--cream);font-size:13px;font-weight:700;display:none;place-items:center;padding:0 7px}
+.pick.has{border-color:var(--cocoa)}
+.pick.has .n{display:grid}
+.box{background:var(--cocoa);color:var(--cream);border-radius:22px;padding:30px;position:sticky;top:96px}
+.box h3{font-family:'Bodoni Moda';font-weight:500;font-size:34px;line-height:1.05}
+.size{display:flex;gap:8px;margin:20px 0}
+.size button{flex:1;background:transparent;border:1.5px solid rgba(247,241,232,.3);color:var(--cream);border-radius:999px;padding:10px;font:600 14px Figtree;cursor:pointer}
+.size button.on{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 18px}
+.slot{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(247,241,232,.3);display:grid;place-items:center;overflow:clip}
+.slot i{width:100%;height:100%;border-radius:50%;box-shadow:inset -5px -7px 12px rgba(0,0,0,.25),inset 5px 5px 10px rgba(255,255,255,.3);transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.slot.f i{transform:scale(1)}
+.box .st{font-size:14px;opacity:.8;min-height:22px}
+.box form{display:grid;gap:10px;margin-top:16px}
+.box input,.box select{width:100%;background:rgba(247,241,232,.08);border:1px solid rgba(247,241,232,.2);color:var(--cream);font:500 15px Figtree;padding:13px 14px;border-radius:12px;outline:none}
+.box select option{color:#000}
+.box input::placeholder{color:rgba(247,241,232,.55)}
+.box .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .btn{background:var(--mango);color:var(--cocoa);justify-content:center}
+.box .btn:disabled{opacity:.4;cursor:not-allowed}
+.box .clr{background:none;border:0;color:var(--cream);opacity:.6;font:500 13px Figtree;cursor:pointer;text-decoration:underline}
+@media(max-width:900px){.cg{grid-template-columns:1fr}.box{position:static}}
+@media(max-width:520px){.picks{grid-template-columns:1fr 1fr}.box .two{grid-template-columns:1fr}}
+
+/* bûches */
+.noel{background:var(--cocoa);color:var(--cream)}
+.noel .sh p{color:rgba(247,241,232,.75)}
+.ng{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.ng figure img{border-radius:20px;width:100%}
+.ng figcaption{font-size:13px;opacity:.6;margin-top:10px}
+.bl{display:grid;gap:12px}
+.bu{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border:1.5px solid rgba(247,241,232,.18);border-radius:16px;cursor:pointer;background:none;color:inherit;font:inherit;text-align:left;transition:border-color .2s,background .2s}
+.bu:hover{border-color:rgba(247,241,232,.45)}
+.bu.on{border-color:var(--mango);background:rgba(240,161,42,.08)}
+.bu .dt{width:18px;height:18px;border-radius:50%;border:2px solid rgba(247,241,232,.5)}
+.bu.on .dt{border:5px solid var(--mango)}
+.bu b{font-family:'Bodoni Moda';font-weight:500;font-size:26px;display:block;line-height:1.1}
+.bu small{opacity:.7;font-size:14px}
+.bu em{font-style:normal;font-weight:700;color:var(--mango)}
+.nf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.nf input,.nf select{background:rgba(247,241,232,.08);border:1px solid rgba(247,241,232,.2);color:var(--cream);font:500 15px Figtree;padding:13px 14px;border-radius:12px;outline:none;width:100%}
+.nf select option{color:#000}
+.nf input::placeholder{color:rgba(247,241,232,.55)}
+.nf .btn{grid-column:1/-1;background:var(--mango);color:var(--cocoa);justify-content:center}
+.dl{display:inline-flex;gap:8px;align-items:center;background:rgba(240,161,42,.14);color:var(--mango);padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:22px}
+@media(max-width:900px){.ng{grid-template-columns:1fr;gap:36px}}
+@media(max-width:520px){.nf{grid-template-columns:1fr}}
+
+/* coffee */
+.cof2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dr{border-radius:18px;overflow:clip;background:#fff}
+.dr img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.dr div{padding:18px 20px}
+.dr h3{font-family:'Bodoni Moda';font-weight:500;font-size:26px}
+.dr p{font-size:14px;color:var(--cocoa2)}
+.hh{margin-top:22px;background:#fff;border-radius:18px;padding:22px 26px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hh b{font-family:'Bodoni Moda';font-size:28px;font-weight:500}
+.hh b em{color:var(--peach)}
+@media(max-width:860px){.cof2{grid-template-columns:1fr 1fr}.cof2 .dr:last-child{grid-column:span 2}.cof2 .dr:last-child img{aspect-ratio:16/9}}
+@media(max-width:520px){.cof2{grid-template-columns:1fr}.cof2 .dr:last-child{grid-column:auto}}
+
+/* infos */
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border-radius:20px;padding:34px}
+.card h3{font-family:'Bodoni Moda';font-weight:500;font-size:36px;margin-bottom:18px}
+.hrs div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs .td{font-weight:700}
+.hrs .td span:first-child::after{content:"aujourd'hui";margin-left:8px;font-size:11px;font-weight:700;background:var(--mango);padding:2px 8px;border-radius:999px}
+.hrs .cl{color:var(--mute)}
+.now{margin-top:16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.now i{width:9px;height:9px;border-radius:50%;background:#c4513a}
+.now.op i{background:#5b9a3c}
+.card p{margin-top:6px}
+.card a{font-weight:700}
+@media(max-width:860px){.inf{grid-template-columns:1fr}.card{padding:26px}.hrs .td span:first-child::after{display:block;margin:4px 0 0;width:max-content}}
+
+footer{padding:50px 0 40px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);opacity:0;background:var(--cocoa);color:var(--cream);padding:15px 22px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);z-index:60;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.band div{animation:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w hd">
+  <a class="logo" href="#top">L'illusion <i>Cambrésienne</i><small>Pâtisserie &amp; coffee shop</small></a>
+  <nav><a href="#univers">La boutique</a><a href="#coffret">Mon coffret</a><a href="#noel">Bûches de Noël</a><a href="#infos">Infos</a></nav>
+  <a class="btn d" href="#noel">Réserver ma bûche</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hg">
+    <div class="rv">
+      <div class="ey">Pâtisserie trompe-l'œil · Cambrai</div>
+      <h1 class="serif" style="margin-top:18px">Ceci n'est<br>pas une <em>mangue</em>.</h1>
+      <p class="lead">C'est un dessert. Comme la poire, la pêche, la cabosse et la cacahuète de notre vitrine. Des pâtisseries qui trompent l'œil, des cookies généreux et des lattes gourmands, rue du Maréchal de Lattre de Tassigny.</p>
+      <div class="hcta"><a class="btn d" href="#coffret">Composer mon coffret</a><a class="btn o" href="#infos">Horaires et accès</a></div>
+      <div class="hnote"><span><b>Ouvert</b> du mardi au dimanche</span><span><b>Happy hour</b> le dimanche de 12h à 13h</span></div>
+    </div>
+    <div class="reveal rv" id="rev">
+      <img src="photos/mangues.jpg" alt="Trompe-l'œil en forme de mangues" width="1200" height="1500">
+      <div class="quiz"><p>Vraie mangue ou pâtisserie&nbsp;?<small>Faites votre choix</small></p><div class="bt"><button data-a="0">Vraie</button><button data-a="1">Pâtisserie</button></div></div>
+      <div class="ans" id="ans"><div><b id="ansT">Bien vu.</b><span>Ce sont des pâtisseries trompe-l'œil, faites à la main dans notre boutique de Cambrai.</span><button id="again">Revoir</button></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div>
+  <span>Mangue</span><span>Pêche</span><span>Poire</span><span>Cerise</span><span>Cabosse</span><span>Cacahuète</span><span>Noix de coco</span><span>Cookies</span><span>Matcha latte</span>
+  <span>Mangue</span><span>Pêche</span><span>Poire</span><span>Cerise</span><span>Cabosse</span><span>Cacahuète</span><span>Noix de coco</span><span>Cookies</span><span>Matcha latte</span>
+</div></div>
+
+<section id="univers">
+  <div class="w">
+    <div class="sh rv"><h2 class="serif">La vitrine,<br><em>de près</em></h2><p>Tout est préparé en boutique. Les trompe-l'œil changent au fil des saisons, les cookies sortent chaque jour.</p></div>
+    <div class="uni">
+      <div class="tile t1 rv"><img src="photos/vitrine.jpg" alt="Vitrine de trompe-l'œil" loading="lazy"><div class="t"><h3>Les trompe-l'œil</h3><p>Fruits, cabosse, cacahuète : l'apparence d'un fruit, le cœur d'un entremets.</p></div></div>
+      <div class="tile rv"><img src="photos/cookies.jpg" alt="Cookies garnis" loading="lazy"><div class="t"><h3>Les cookies</h3><p>Épais, fondants, bien garnis.</p></div></div>
+      <div class="tile rv"><img src="photos/tarte.jpg" alt="Tarte au chocolat" loading="lazy"><div class="t"><h3>Les tartes</h3><p>À la part ou entières.</p></div></div>
+      <div class="tile rv"><img src="photos/coco.jpg" alt="Trompe-l'œil noix de coco et cabosse" loading="lazy"><div class="t"><h3>Coco &amp; cabosse</h3><p>Les plus surprenants.</p></div></div>
+      <div class="tile rv"><img src="photos/boite.jpg" alt="Coffret de trompe-l'œil" loading="lazy"><div class="t"><h3>À offrir</h3><p>En coffret, prêts à surprendre.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cof" id="coffret">
+  <div class="w">
+    <div class="sh rv"><h2 class="serif">Composez<br>votre <em>coffret</em></h2><p>Choisissez vos trompe-l'œil, puis le jour où vous passez les chercher. Votre commande arrive directement à la boutique.</p></div>
+    <div class="cg">
+      <div class="picks rv" id="picks"></div>
+      <div class="box rv">
+        <span class="ey" style="color:rgba(247,241,232,.6)">Mon coffret</span>
+        <h3 style="margin-top:8px">Coffret de <span id="cap">6</span></h3>
+        <div class="size"><button data-s="4">4 pièces</button><button class="on" data-s="6">6 pièces</button></div>
+        <div class="slots" id="slots"></div>
+        <div class="st" id="st">Touchez un fruit pour l'ajouter.</div>
+        <form id="cf">
+          <div class="two"><input placeholder="Votre nom" required><input placeholder="Téléphone ou e-mail" required></div>
+          <select id="day" aria-label="Jour de retrait"></select>
+          <button class="btn" id="cbtn" type="submit" disabled>Commander mon coffret</button>
+          <button class="clr" type="button" id="clr">Vider le coffret</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="w ng">
+    <figure class="rv"><img src="photos/buches.jpg" alt="Les bûches de Noël de L'illusion Cambrésienne" loading="lazy"><figcaption>Les créations de Noël 2026</figcaption></figure>
+    <div class="rv">
+      <span class="dl" id="dl">Réservations ouvertes jusqu'au 15 décembre</span>
+      <h2 class="serif" style="font-size:clamp(42px,5vw,72px)">Votre bûche,<br><em style="color:var(--mango)">réservée</em>.</h2>
+      <p style="margin:18px 0 26px;opacity:.8;max-width:480px">Choisissez votre création et votre jour de retrait. La boutique vous recontacte pour valider la réservation avec l'acompte.</p>
+      <div class="bl" id="bl">
+        <button class="bu on" data-b="Sapin de Noël"><span class="dt"></span><span><b>Sapin de Noël</b><small>Le trompe-l'œil vert, en sapin</small></span><em>48 €</em></button>
+        <button class="bu" data-b="Cadeaux mangue"><span class="dt"></span><span><b>Cadeaux mangue</b><small>Des paquets cadeaux rouges à croquer</small></span><em>40 €</em></button>
+        <button class="bu" data-b="Traîneau choco"><span class="dt"></span><span><b>Traîneau choco</b><small>Le traîneau du Père Noël, tout chocolat</small></span><em>35 €</em></button>
+      </div>
+      <form class="nf" id="nf">
+        <input placeholder="Votre nom" required>
+        <input placeholder="Téléphone ou e-mail" required>
+        <select aria-label="Jour de retrait"><option>Retrait le 23 décembre</option><option selected>Retrait le 24 décembre</option><option>Retrait le 31 décembre</option></select>
+        <select aria-label="Quantité"><option>1 bûche</option><option>2 bûches</option><option>3 bûches</option></select>
+        <button class="btn" type="submit">Réserver : <span id="bn">Sapin de Noël</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="coffee">
+  <div class="w">
+    <div class="sh rv"><h2 class="serif">Côté <em>coffee shop</em></h2><p>Un latte, un cookie, et une pause au chaud. Les boissons changent avec les saisons.</p></div>
+    <div class="cof2">
+      <div class="dr rv"><img src="photos/latte.jpg" alt="Latte gourmand avec chantilly" loading="lazy"><div><h3>Les lattes gourmands</h3><p>Pop-corn, caramel, pumpkin spice selon la saison.</p></div></div>
+      <div class="dr rv"><img src="photos/boisson.jpg" alt="Boisson glacée violette" loading="lazy"><div><h3>Les boissons glacées</h3><p>Colorées, fraîches, à emporter.</p></div></div>
+      <div class="dr rv"><img src="photos/cookie.jpg" alt="Cookie sur marbre" loading="lazy"><div><h3>Le duo pause</h3><p>Un cookie avec votre boisson, sur place ou à emporter.</p></div></div>
+    </div>
+    <div class="hh rv"><b>Happy hour <em>du dimanche</em></b><span>De 12h à 13h : un trompe-l'œil acheté, le deuxième à moitié prix.</span></div>
+  </div>
+</section>
+
+<section id="infos" style="padding-top:0">
+  <div class="w inf">
+    <div class="card rv"><h3>Horaires</h3><div class="hrs" id="hrs"></div><div class="now" id="now"><i></i><span></span></div></div>
+    <div class="card rv"><h3>Nous trouver</h3>
+      <p>11 rue du Maréchal de Lattre de Tassigny<br>59400 Cambrai</p>
+      <p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=11+rue+du+Mar%C3%A9chal+de+Lattre+de+Tassigny+59400+Cambrai" target="_blank" rel="noopener">Itinéraire →</a></p>
+      <p style="margin-top:18px">06 26 75 59 64<br>lillusion.cambresienne@gmail.com</p>
+      <p style="margin-top:18px;color:var(--mute)">Instagram · TikTok · Facebook</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w fg"><span>L'illusion Cambrésienne · Pâtisserie &amp; coffee shop · Cambrai</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3800)};
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>30),{passive:true});
+// quiz
+$$('.quiz button').forEach(b=>b.onclick=()=>{$('#ansT').textContent=b.dataset.a==='1'?'Bien vu.':'Perdu !';$('#ans').classList.add('on')});
+$('#again').onclick=()=>$('#ans').classList.remove('on');
+// coffret
+const F=[['Mangue','Le plus demandé','radial-gradient(circle at 35% 30%,#f6d34a,#f08a2a 55%,#c94a2a)'],['Pêche','Douce et fruitée','radial-gradient(circle at 35% 30%,#ffd1a6,#f39a6b 60%,#d0603f)'],['Poire','Jaune et tendre','radial-gradient(circle at 35% 30%,#f6e27a,#d9b83a 65%,#a7882a)'],['Pomme','Rouge brillant','radial-gradient(circle at 35% 30%,#ff8a7a,#d8343a 60%,#8f1d22)'],['Cerise','Le cœur coulant','radial-gradient(circle at 35% 30%,#e86a6a,#b5232f 60%,#6e1019)'],['Cacahuète','Pour les gourmands','radial-gradient(circle at 35% 30%,#f2dcb4,#d2b07a 60%,#a7834a)'],['Cabosse','Tout chocolat','radial-gradient(circle at 35% 30%,#8a5a3a,#5a3622 60%,#2f1b10)'],['Noix de coco','Exotique','radial-gradient(circle at 35% 30%,#a57a5a,#6a4a33 60%,#3d2a1c)'],['Citron vert','Acidulé','radial-gradient(circle at 35% 30%,#d6ef7a,#8fbf3a 60%,#4f7a1f)']];
+let cap=6,box=[];
+$('#picks').innerHTML=F.map((f,i)=>`<button class="pick" data-i="${i}"><span class="n">0</span><span class="sw" style="background:${f[2]}"></span><b>${f[0]}</b><small>${f[1]}</small></button>`).join('');
+function rb(){
+  $('#cap').textContent=cap;
+  $('#slots').innerHTML=Array.from({length:6},(_,i)=>i<cap?`<span class="slot ${box[i]!=null?'f':''}"><i style="background:${box[i]!=null?F[box[i]][2]:'none'}"></i></span>`:`<span class="slot" style="opacity:.15"></span>`).join('');
+  $$('.pick').forEach(p=>{const n=box.filter(x=>x==p.dataset.i).length;p.classList.toggle('has',n>0);p.querySelector('.n').textContent='×'+n});
+  const r=cap-box.length;
+  $('#st').textContent=box.length===0?'Touchez un fruit pour l\'ajouter.':r>0?`Encore ${r} pièce${r>1?'s':''} à choisir.`:'Votre coffret est complet.';
+  $('#cbtn').disabled=r!==0;
+}
+$$('.pick').forEach(p=>p.onclick=()=>{if(box.length<cap){box.push(+p.dataset.i);rb()}else toast('Coffret complet : retirez une pièce ou passez à 6.')});
+$('#slots').onclick=e=>{const s=e.target.closest('.slot');if(!s)return;const i=[...$('#slots').children].indexOf(s);if(box[i]!=null){box.splice(i,1);rb()}};
+$$('.size button').forEach(b=>b.onclick=()=>{$$('.size button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cap=+b.dataset.s;box=box.slice(0,cap);rb()});
+$('#clr').onclick=()=>{box=[];rb()};
+// jours de retrait (fermé le lundi)
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];const opts=[];let d=new Date();
+for(let k=1;opts.length<6&&k<14;k++){const x=new Date(d);x.setDate(d.getDate()+k);if(x.getDay()!==1)opts.push(`Retrait ${J[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}`)}
+$('#day').innerHTML=opts.map(o=>`<option>${o}</option>`).join('');
+$('#cf').onsubmit=e=>{e.preventDefault();toast('Coffret commandé : la boutique vous confirme le retrait.');box=[];rb();e.target.reset()};
+rb();
+// bûches
+$$('.bu').forEach(b=>b.onclick=()=>{$$('.bu').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#bn').textContent=b.dataset.b});
+$('#nf').onsubmit=e=>{e.preventDefault();toast('Réservation envoyée : la boutique vous recontacte pour l\'acompte.');e.target.reset()};
+const lim=new Date(2026,11,15,23,59);const left=Math.ceil((lim-new Date())/864e5);
+if(left>0&&left<30)$('#dl').textContent=`Réservations ouvertes : plus que ${left} jour${left>1?'s':''} (jusqu'au 15 décembre)`;
+// horaires
+const H=[['Lundi',null],['Mardi','10h – 12h30 · 13h30 – 18h'],['Mercredi','10h – 12h30 · 13h30 – 18h'],['Jeudi','10h – 12h30 · 13h30 – 18h'],['Vendredi','10h – 12h30 · 13h30 – 18h'],['Samedi','10h – 12h30 · 13h30 – 18h'],['Dimanche','10h – 13h']];
+const n=new Date(),di=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes();
+$('#hrs').innerHTML=H.map(([j,h],i)=>`<div class="${i===di?'td':''}"><span>${j}</span><span class="${h?'':'cl'}">${h||'Fermé'}</span></div>`).join('');
+const op=di===6?(m>=600&&m<780):di>=1&&di<=5&&((m>=600&&m<750)||(m>=810&&m<1080));
+$('#now').classList.toggle('op',op);$('#now span').textContent=op?'Ouvert en ce moment':'Fermé en ce moment';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
