@@ -200,15 +200,15 @@ def reels_fr():
               '<label>Votre activité et vos réseaux<textarea name="message" rows="4" placeholder="Votre activité, le lien de votre page Facebook ou Instagram…" required></textarea></label>')
     return dict(
       title="Reels clés en main pour commerçants | JoDev Digital",
-      desc="4 Reels par mois créés à partir de vos photos, avec textes, musique et voix off. Sans vous filmer. 99 € par mois.",
-      ld='{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Reels clés en main","serviceType":"Création de vidéos courtes pour les réseaux sociaux","provider":{"@type":"ProfessionalService","name":"JoDev Digital","url":"https://jodevdigital.com/","email":"contact@jodevdigital.com"},"areaServed":["Caudry","Cambrai","Hauts-de-France","France"],"url":"{url}","offers":{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"4 Reels par mois"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://jodevdigital.com/"},{"@type":"ListItem","position":2,"name":"Reels clés en main","item":"{url}"}]}]}',
+      desc="4 Reels par mois créés à partir de vos photos, avec textes, musique et voix off. Sans vous filmer. 49 € par mois.",
+      ld='{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Reels clés en main","serviceType":"Création de vidéos courtes pour les réseaux sociaux","provider":{"@type":"ProfessionalService","name":"JoDev Digital","url":"https://jodevdigital.com/","email":"contact@jodevdigital.com"},"areaServed":["Caudry","Cambrai","Hauts-de-France","France"],"url":"{url}","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR","description":"4 Reels par mois"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://jodevdigital.com/"},{"@type":"ListItem","position":2,"name":"Reels clés en main","item":"{url}"}]}]}',
       body=f'''<section class="op-hero"><div class="op-wrap"><div>
 <p class="op-kicker">Reels clés en main</p>
 <h1>Des vidéos qui font parler de vous, sans vous filmer.</h1>
 <p class="op-lead">Chaque mois, nous transformons vos photos en 4 Reels prêts à publier sur Facebook, Instagram et TikTok : textes accrocheurs, musique, voix off. Vous restez derrière votre comptoir, votre commerce reste visible.</p>
 <ul class="op-facts"><li>4 Reels par mois</li><li>À partir de vos photos</li><li>Prêts à publier</li></ul>
 <div class="op-actions"><a class="op-btn main" href="#demande">Demander un devis gratuit {ARROW}</a><a class="op-btn ghost" href="#inclus">Ce qui est inclus</a></div>
-</div><div class="op-visual">{reel_mock("fr")}<div class="op-price"><b>99 €<small> / mois</small></b><span>4 Reels prêts à publier</span></div></div></div></section>
+</div><div class="op-visual">{reel_mock("fr")}<div class="op-price"><b>49 €<small> / mois</small></b><span>4 Reels prêts à publier</span></div></div></div></section>
 
 <section class="op-section" id="inclus"><div class="op-wrap">
 <div class="op-title"><div><p class="op-kicker">Ce qui est inclus</p><h2>Tout est fait pour vous, chaque mois.</h2></div><p>Les Reels sont les vidéos les plus montrées par Facebook et Instagram. Encore faut-il en publier régulièrement : c’est exactement ce que nous prenons en charge.</p></div>
@@ -231,7 +231,7 @@ def reels_fr():
 <section class="op-section" id="demande"><div class="op-wrap op-ask"><div>
 <p class="op-kicker">Devis gratuit</p><h2>Parlez-nous de votre commerce.</h2>
 <p>Nous vous répondons par email avec une proposition adaptée. L’offre peut s’ajouter à votre site JoDev Digital ou se prendre seule.</p>
-<ul class="op-promise"><li>99 € par mois pour 4 Reels</li><li>Réponse par email uniquement</li><li>Aucun tournage de votre part</li></ul>
+<ul class="op-promise"><li>49 € par mois pour 4 Reels</li><li>Réponse par email uniquement</li><li>Aucun tournage de votre part</li></ul>
 </div>{form("fr","reels",fields,"Demander mon devis gratuit","Vous pouvez aussi écrire à contact@jodevdigital.com")}</div></section>
 
 <section class="op-section tint"><div class="op-wrap">
@@ -252,15 +252,15 @@ def reels_en():
               '<label>Your business and social pages<textarea name="message" rows="4" placeholder="What you do, a link to your Facebook or Instagram page…" required></textarea></label>')
     return dict(
       title="Done-for-you Reels for local businesses | JoDev Digital",
-      desc="4 Reels a month made from your photos, with captions, music and voice-over. No filming needed. €99 per month.",
-      ld='{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Done-for-you Reels","serviceType":"Short social media videos","provider":{"@type":"ProfessionalService","name":"JoDev Digital","url":"https://jodevdigital.com/","email":"contact@jodevdigital.com"},"areaServed":["France","Philippines"],"url":"{url}","offers":{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"4 Reels per month"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jodevdigital.com/en/"},{"@type":"ListItem","position":2,"name":"Done-for-you Reels","item":"{url}"}]}]}',
+      desc="4 Reels a month made from your photos, with captions, music and voice-over. No filming needed. €49 per month.",
+      ld='{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Done-for-you Reels","serviceType":"Short social media videos","provider":{"@type":"ProfessionalService","name":"JoDev Digital","url":"https://jodevdigital.com/","email":"contact@jodevdigital.com"},"areaServed":["France","Philippines"],"url":"{url}","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR","description":"4 Reels per month"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jodevdigital.com/en/"},{"@type":"ListItem","position":2,"name":"Done-for-you Reels","item":"{url}"}]}]}',
       body=f'''<section class="op-hero"><div class="op-wrap"><div>
 <p class="op-kicker">Done-for-you Reels</p>
 <h1>Videos that get people talking, without filming yourself.</h1>
 <p class="op-lead">Every month, we turn your photos into 4 Reels ready to post on Facebook, Instagram and TikTok: catchy captions, music and voice-over. You stay behind the counter, your business stays visible.</p>
 <ul class="op-facts"><li>4 Reels a month</li><li>Made from your photos</li><li>Ready to post</li></ul>
 <div class="op-actions"><a class="op-btn main" href="#request">Get a free quote {ARROW}</a><a class="op-btn ghost" href="#included">What’s included</a></div>
-</div><div class="op-visual">{reel_mock("en")}<div class="op-price"><b>€99<small> / month</small></b><span>4 Reels ready to post</span></div></div></div></section>
+</div><div class="op-visual">{reel_mock("en")}<div class="op-price"><b>€49<small> / month</small></b><span>4 Reels ready to post</span></div></div></div></section>
 
 <section class="op-section" id="included"><div class="op-wrap">
 <div class="op-title"><div><p class="op-kicker">What’s included</p><h2>Everything done for you, every month.</h2></div><p>Reels are the videos Facebook and Instagram show the most. The hard part is posting them regularly: that is exactly what we take care of.</p></div>
@@ -283,7 +283,7 @@ def reels_en():
 <section class="op-section" id="request"><div class="op-wrap op-ask"><div>
 <p class="op-kicker">Free quote</p><h2>Tell us about your business.</h2>
 <p>We reply by email with a tailored proposal. The plan can be added to your JoDev Digital website or taken on its own.</p>
-<ul class="op-promise"><li>€99 a month for 4 Reels</li><li>We reply by email only</li><li>No filming on your side</li></ul>
+<ul class="op-promise"><li>€49 a month for 4 Reels</li><li>We reply by email only</li><li>No filming on your side</li></ul>
 </div>{form("en","reels",fields,"Get my free quote","You can also write to contact@jodevdigital.com")}</div></section>
 
 <section class="op-section tint"><div class="op-wrap">
@@ -304,12 +304,12 @@ def home_section(l):
         head = ('<p class="od-kicker">Nouveau</p><h2 id="offres-titre">Deux nouvelles façons de gagner des clients.</h2>',
                 '<p>Un audit gratuit pour savoir ce qui freine votre site, et des Reels prêts à publier pour faire vivre vos réseaux sociaux sans y passer vos soirées.</p>')
         a = ('/audit-site-gratuit', 'Audit gratuit de votre site', 'Gratuit', 'Vitesse, Google, affichage mobile et liens cassés : 20 points vérifiés et un rapport clair envoyé par email.', 'Demander mon audit')
-        r = ('/reels-reseaux-sociaux', 'Reels clés en main', '<strong>99 €</strong> / mois', '4 vidéos courtes par mois, créées à partir de vos photos, avec textes, musique et voix off. Sans vous filmer.', 'Découvrir l’offre')
+        r = ('/reels-reseaux-sociaux', 'Reels clés en main', '<strong>49 €</strong> / mois', '4 vidéos courtes par mois, créées à partir de vos photos, avec textes, musique et voix off. Sans vous filmer.', 'Découvrir l’offre')
     else:
         head = ('<p class="od-kicker">New</p><h2 id="offres-titre">Two new ways to win customers.</h2>',
                 '<p>A free audit to find out what is holding your website back, and ready-to-post Reels to keep your social media alive without spending your evenings on it.</p>')
         a = ('/en/free-website-audit', 'Free website audit', 'Free', 'Speed, Google, mobile display and broken links: 20 points checked and a clear report sent by email.', 'Get my audit')
-        r = ('/en/social-media-reels', 'Done-for-you Reels', '<strong>€99</strong> / month', '4 short videos a month made from your photos, with captions, music and voice-over. No filming needed.', 'See the offer')
+        r = ('/en/social-media-reels', 'Done-for-you Reels', '<strong>€49</strong> / month', '4 short videos a month made from your photos, with captions, music and voice-over. No filming needed.', 'See the offer')
 
     def card(c, visual, cls):
         href, h3, chip, p, go = c

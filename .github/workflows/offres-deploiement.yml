@@ -1,0 +1,28 @@
+name: Offres Audit et Reels - mise en ligne
+on:
+  push:
+    branches: [claude/project-thread-rxqvyc]
+    paths: ['.github/workflows/offres-deploiement.yml']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sauvegarder, générer, envoyer
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          F="index.html en/index.html sitemap.xml"
+          sshpass -e ssh $O $S "mkdir -p sauvegardes && cd public && tar czf ../sauvegardes/avant-offres-audit-reels-2026-12-04.tgz $F && tar czf - $F" > live.tgz
+          mkdir live w && tar xzf live.tgz -C live
+          python3 outils/offres.py live w
+          (cd w && tar czf ../new.tgz index.html en/index.html sitemap.xml audit-site-gratuit.html reels-reseaux-sociaux.html en/free-website-audit.html en/social-media-reels.html) 
+          mkdir -p w2/assets && cp offres/nouveau/assets/offres.css w2/assets/ && (cd w2 && tar czf ../css.tgz assets/offres.css)
+          sshpass -e ssh $O $S "cd public && tar xzf -" < new.tgz
+          sshpass -e ssh $O $S "cd public && tar xzf -" < css.tgz
+          sshpass -e ssh $O $S "rm -rf public/apercu-offres && ls -la sauvegardes/avant-offres-audit-reels-2026-12-04.tgz"
+          sleep 3
+          for u in / /en/ /audit-site-gratuit /reels-reseaux-sociaux /en/free-website-audit /en/social-media-reels /assets/offres.css /sitemap.xml /apercu-offres/accueil; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)"; done
+          echo "accueil offres.css=$(curl -s --compressed https://jodevdigital.com/ | grep -c offres.css) reels49=$(curl -s --compressed https://jodevdigital.com/reels-reseaux-sociaux | grep -c '49 €') reels99=$(curl -s --compressed https://jodevdigital.com/reels-reseaux-sociaux | grep -c '99 €')"
