@@ -585,3 +585,47 @@ html.intro-d .stage{animation-delay:1.55s}
 }
 .faq summary{transition:color .3s}
 .faq summary:hover{color:var(--teal)}
+
+/* ===== v7 ===== */
+/* menu : section en cours */
+.nav a.is-active::after{transform:scaleX(1)}
+.nav a.is-active{color:var(--ink)}
+.top.is-dark .nav a.is-active{color:#fff}
+
+/* chiffres clés */
+.figures{max-width:var(--max);margin:0 auto;padding:clamp(3rem,6vw,5rem) var(--pad)}
+.figures ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figures li{padding:clamp(1.4rem,3vw,2.4rem) clamp(1rem,2vw,2rem);display:grid;gap:.5rem;align-content:start}
+.figures li+li{border-left:1px solid var(--line)}
+.figures strong{font-family:var(--display);font-weight:700;font-stretch:80%;font-size:clamp(3rem,6.5vw,5.6rem);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.figures li:nth-child(3) strong{color:var(--teal)}
+.figures span{color:var(--ink-3);font-size:.95rem;max-width:22ch}
+@media (max-width:760px){
+  .figures ul{grid-template-columns:1fr 1fr}
+  .figures li:nth-child(3){border-left:0}
+  .figures li:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* choix du projet en pastilles */
+.chips{border:0;margin:0;padding:0;min-width:0}
+.chips legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips legend{width:100%;float:left}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;padding:.55rem .95rem;border-radius:999px;background:var(--sugar);border:1px solid var(--line);font-size:.9rem;font-weight:500;color:var(--ink-2);transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.chips label:hover span{border-color:var(--ink-3);color:var(--ink)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--caramel);outline-offset:2px}
+.chips input:active+span{transform:scale(.96)}
+
+/* heure à Caudry */
+.clock{display:flex;align-items:center;gap:.6rem;margin:1.6rem 0 0;font-size:.95rem;color:var(--ink-2)}
+.clock[hidden]{display:none}
+.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.clock.is-night .dot{background:var(--caramel)}
+.clock .dot{animation:none;box-shadow:none}
+.figures{padding:0 var(--pad)}
+.contact .clock{color:#b8cdc5;align-items:flex-start}
+.clock .dot{margin-top:.45em}
+@media (max-width:760px){.chips span{padding:.5rem .85rem;font-size:.86rem}}
