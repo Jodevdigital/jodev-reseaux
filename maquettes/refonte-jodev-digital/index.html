@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#0a1713">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/logo-jodevdigital.svg">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="intro.js?v=6"></script>
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </head>
 <body>
 
@@ -164,6 +164,15 @@
     <p class="also">Et aussi : référencement Google, hébergement et maintenance, Reels pour vos réseaux sociaux, <a href="https://jodevdigital.com/audit-site-gratuit">audit gratuit de votre site</a>.</p>
   </section>
 
+  <section class="figures" aria-label="JoDev Digital en chiffres">
+    <ul>
+      <li><strong data-count="6">6</strong><span>projets en ligne, sites et logiciels</span></li>
+      <li><strong data-count="24" data-suffix=" h">24 h</strong><span>pour recevoir votre devis par email</span></li>
+      <li><strong data-count="5" data-dec="1">5,0</strong><span>de note moyenne sur Google</span></li>
+      <li><strong data-count="3">3</strong><span>métiers, un seul interlocuteur</span></li>
+    </ul>
+  </section>
+
   <section class="work" id="realisations" aria-labelledby="work-titre">
     <div class="g-sticky" id="g-sticky">
       <div class="head">
@@ -300,6 +309,7 @@
     <div class="contact-copy">
       <h2 id="contact-titre" class="h2"><span class="knot" data-knot>Parlons de</span> votre projet.</h2>
       <p>Décrivez votre besoin en quelques lignes. Vous recevez une réponse claire et un devis gratuit par email, sous 24 h.</p>
+      <p class="clock" id="clock" hidden><span class="dot" aria-hidden="true"></span><span id="clock-txt"></span></p>
       <a class="mail" href="mailto:contact@jodevdigital.com">contact@jodevdigital.com</a>
       <p class="contact-alt">Ou sur <a href="https://www.facebook.com/share/1RMiptRF8k/?mibextid=wwXIfr" target="_blank" rel="noreferrer">Messenger</a>.</p>
     </div>
@@ -310,19 +320,18 @@
       <div class="hp" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="field"><span>Nom ou entreprise</span><input type="text" name="name" autocomplete="organization" required></label>
       <label class="field"><span>Email</span><input type="email" name="contact" id="contact-email" autocomplete="email" required></label>
-      <label class="field"><span>Votre projet</span>
-        <select name="project">
-          <option>Site vitrine</option>
-          <option>Site avec réservation</option>
-          <option>Audit gratuit de mon site</option>
-          <option>Reels pour mes réseaux</option>
-          <option>Application mobile</option>
-          <option>Logiciel sur mesure / CRM</option>
-          <option>Application web</option>
-          <option>SEO local</option>
-          <option>Autre demande</option>
-        </select>
-      </label>
+      <fieldset class="chips">
+        <legend>Votre projet</legend>
+        <label><input type="radio" name="project" value="Site vitrine" checked><span>Site vitrine</span></label>
+        <label><input type="radio" name="project" value="Site avec réservation"><span>Site avec réservation</span></label>
+        <label><input type="radio" name="project" value="Application mobile"><span>Application mobile</span></label>
+        <label><input type="radio" name="project" value="Logiciel sur mesure / CRM"><span>Logiciel sur mesure / CRM</span></label>
+        <label><input type="radio" name="project" value="Application web"><span>Application web</span></label>
+        <label><input type="radio" name="project" value="Audit gratuit de mon site"><span>Audit gratuit de mon site</span></label>
+        <label><input type="radio" name="project" value="Reels pour mes réseaux"><span>Reels pour mes réseaux</span></label>
+        <label><input type="radio" name="project" value="SEO local"><span>SEO local</span></label>
+        <label><input type="radio" name="project" value="Autre demande"><span>Autre demande</span></label>
+      </fieldset>
       <label class="field"><span>Votre besoin</span><textarea name="message" rows="4" placeholder="Votre activité, ce que vous attendez du site…" required></textarea></label>
       <button class="btn btn-ink" type="submit">Envoyer ma demande</button>
     </form>

@@ -281,10 +281,56 @@
   }
 
   var ticking = false;
+
+  /* v7 : section en cours dans le menu */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  var spySecs = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spyScroll() {
+    var mid = window.innerHeight * 0.4, on = -1;
+    spySecs.forEach(function (sec, i) { if (!sec) return; var r = sec.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle("is-active", i === on); if (i === on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  }
+
+  /* v7 : chiffres qui défilent */
+  var counts = document.querySelectorAll("[data-count]");
+  function fmt(el, v) {
+    var dec = +(el.getAttribute("data-dec") || 0), suf = el.getAttribute("data-suffix") || "";
+    el.textContent = v.toFixed(dec).replace(".", ",") + suf;
+  }
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, end = +el.getAttribute("data-count"), t0 = performance.now(), dur = 1400;
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
+          fmt(el, end * ease);
+          if (k < 1) requestAnimationFrame(step); else fmt(el, end);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    counts.forEach(function (el) { fmt(el, 0); io.observe(el); });
+  }
+
+  /* v7 : heure à Caudry */
+  var clock = document.getElementById("clock"), clockTxt = document.getElementById("clock-txt");
+  function tick() {
+    try {
+      var parts = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var h = +parts.find(function (p) { return p.type === "hour"; }).value % 24, m = parts.find(function (p) { return p.type === "minute"; }).value;
+      var night = h >= 22 || h < 7;
+      clockTxt.textContent = "Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h.");
+      clock.classList.toggle("is-night", night);
+      clock.hidden = false;
+    } catch (e) {}
+  }
+  if (clock) { tick(); setInterval(tick, 30000); }
+
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); readScroll(); draw(); parallax(); openOffers(); lightQuote(); });
+    requestAnimationFrame(function () { ticking = false; onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); readScroll(); spyScroll(); draw(); parallax(); openOffers(); lightQuote(); });
   }, { passive: true });
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { gSetup(); gScroll(); build(); }, 150); });
