@@ -2,7 +2,7 @@
 """Génère les pages secondaires de l'aperçu refonte (même design que l'accueil)."""
 import json, os, html
 ROOT = "/home/user/redesign/apercu-refonte"
-V = "1"
+V = "2"
 LIVE = "https://jodevdigital.com"
 STARS = '<span class="stars" aria-hidden="true"><svg viewBox="0 0 100 20"><use href="#s"/><use href="#s" x="20"/><use href="#s" x="40"/><use href="#s" x="60"/><use href="#s" x="80"/></svg></span>'
 DEFS = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -56,7 +56,7 @@ def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, curr
 <link rel="icon" href="{up}img/logo-jodevdigital.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="stylesheet" href="{up}style.css?v=10">
+<link rel="stylesheet" href="{up}style.css?v=11">
 <link rel="stylesheet" href="{up}pages.css?v={V}">
 <script src="{up}page.js?v={V}" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
