@@ -2,7 +2,7 @@
 """Génère les pages secondaires de l'aperçu refonte (même design que l'accueil)."""
 import json, os, html
 ROOT = "/home/user/redesign/apercu-refonte"
-V = "5"
+V = "6"
 LIVE = "https://jodevdigital.com"
 STARS = '<span class="stars" aria-hidden="true"><svg viewBox="0 0 100 20"><use href="#s"/><use href="#s" x="20"/><use href="#s" x="40"/><use href="#s" x="60"/><use href="#s" x="80"/></svg></span>'
 DEFS = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -22,7 +22,7 @@ U = {
    nav=[("Expertises","#metiers",""),("Réalisations","realisations/","realisations"),("Tarifs","tarifs/","tarifs"),("Avis","#avis",""),("Contact","contact/","contact")],
    menu_extra=("English",), foot_lbl="Pied de page",
    foot=[("Réalisations","realisations/"),("Tarifs","tarifs/"),("Audit gratuit","audit-site-gratuit/"),("Reels","reels-reseaux-sociaux/"),("Site web Caudry","creation-site-web-caudry/"),("Site web Cambrai","creation-site-web-cambrai/"),("Contact","contact/")],
-   zones='Agence web basée à Caudry. Nous créons sites internet, applications et logiciels pour les entreprises de <a href="{up}creation-site-web-caudry/">Caudry</a>, <a href="{up}creation-site-web-cambrai/">Cambrai</a>, <a href="{LIVE}/creation-site-web-valenciennes">Valenciennes</a> et de tous les <a href="{LIVE}/creation-site-web-hauts-de-france">Hauts-de-France</a>.',
+   zones='Agence web basée à Caudry. Nous créons sites internet, applications et logiciels pour les entreprises de <a href="{up}creation-site-web-caudry/">Caudry</a>, <a href="{up}creation-site-web-cambrai/">Cambrai</a>, <a href="{up}creation-site-web-valenciennes/">Valenciennes</a> et de tous les <a href="{up}creation-site-web-hauts-de-france/">Hauts-de-France</a>.',
    legal=[("Mentions légales","/mentions-legales"),("CGV","/cgv"),("Confidentialité","/confidentialite")], wa="Nous écrire sur WhatsApp", crumb_lbl="Fil d'Ariane"),
  "en": dict(html="en", locale="en_GB", home="Home", skip="Skip to content", nav_lbl="Main navigation", lang_lbl="Language",
    promo='<strong>Christmas offer</strong><span class="long"> −30% on website or app creation, −20% on one-year subscriptions, for any request before 31 December.</span><span class="court"> −30% creation, −20% subscriptions</span>',
@@ -39,7 +39,8 @@ ALT = {"/": "/en/", "/realisations": "/en/realisations", "/tarifs": "/en/pricing
        "/creation-site-web": "/en/website-creation", "/site-vitrine": "/en/business-website",
        "/application-mobile": "/en/mobile-application", "/application-web": "/en/web-application",
        "/seo-local": "/en/local-seo", "/audit-site-gratuit": "/en/free-website-audit",
-       "/reels-reseaux-sociaux": "/en/social-media-reels"}
+       "/reels-reseaux-sociaux": "/en/social-media-reels", "/excarra-admin": "/en/excarra-admin",
+       "/mentions-legales": "/en/legal-notice", "/cgv": "/en/terms", "/confidentialite": "/en/privacy", "/merci": "/en/thank-you"}
 
 def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, current="", lang="fr", depth=1, alt_path=None):
     """lang: page language. live_path: this page's live URL path. alt_path: the other-language live path (None = none).
@@ -389,7 +390,7 @@ cities = {
    ["Caudry","Cambrai","Le Cateau-Cambrésis","Beauvois-en-Cambrésis","Bertry","Quiévy","Inchy","Ligny-en-Cambrésis","Walincourt-Selvigny","Solesmes","Proville","Escaudœuvres","Neuville-Saint-Rémy"],
    "« coiffeur Caudry », « restaurant Caudry », « artisan Caudrésis »",
    [("Intervenez-vous à Caudry&nbsp;?","Oui. JoDev Digital accompagne les entreprises de Caudry et du Caudrésis, sur place ou à distance."),("Quel type de site créer pour une activité locale&nbsp;?","Le plus efficace est souvent un site vitrine rapide avec pages services, avis, photos, formulaire, WhatsApp, carte et contenu local clair."),("Peut-on se rencontrer à Caudry&nbsp;?","Oui. JoDev Digital est installé à Caudry : on peut se voir sur place si besoin, et tout le suivi se fait aussi très bien par email.")],
-   [("Cambrai","../creation-site-web-cambrai/"),("Valenciennes",LIVE+"/creation-site-web-valenciennes"),("Hauts-de-France",LIVE+"/creation-site-web-hauts-de-france")]),
+   [("Cambrai","../creation-site-web-cambrai/"),("Valenciennes","../creation-site-web-valenciennes/"),("Hauts-de-France","../creation-site-web-hauts-de-france/")]),
  "creation-site-web-cambrai": city("Cambrai","Cambrésis",
    '<span class="knot">Être trouvé</span> dans le Cambrésis.',
    "Cambrai, ville des bêtises et capitale du Cambrésis, concentre commerces, restaurants, artisans, professions libérales et PME autour du centre et de la place Aristide-Briand. Les clients y comparent les professionnels locaux directement sur Google. Une page dédiée à Cambrai et aux communes voisines aide Google à vous associer à votre zone.",
@@ -399,7 +400,7 @@ cities = {
    ["Cambrai","Caudry","Proville","Escaudœuvres","Neuville-Saint-Rémy","Fontaine-Notre-Dame","Raillencourt-Sainte-Olle","Le Cateau-Cambrésis","Beauvois-en-Cambrésis","Bertry","Quiévy","Solesmes","Walincourt-Selvigny"],
    "« boulangerie Cambrai », « plombier Cambrai », « restaurant Cambrésis »",
    [("Intervenez-vous à Cambrai&nbsp;?","Oui. JoDev Digital accompagne les entreprises de Cambrai et du Cambrésis, sur place ou à distance."),("Quel type de site créer pour une activité locale&nbsp;?","Le plus efficace est souvent un site vitrine rapide avec pages services, avis, photos, formulaire, WhatsApp, carte et contenu local clair."),("Peut-on se rencontrer à Cambrai&nbsp;?","Oui. JoDev Digital est basé à Caudry, à une quinzaine de minutes : on peut se voir à Cambrai si besoin, et tout le suivi se fait aussi très bien par email.")],
-   [("Caudry","../creation-site-web-caudry/"),("Valenciennes",LIVE+"/creation-site-web-valenciennes"),("Hauts-de-France",LIVE+"/creation-site-web-hauts-de-france")]),
+   [("Caudry","../creation-site-web-caudry/"),("Valenciennes","../creation-site-web-valenciennes/"),("Hauts-de-France","../creation-site-web-hauts-de-france/")]),
 }
 meta = {
  "creation-site-web-caudry": ("Création de site internet à Caudry | JoDev Digital","Création de site internet à Caudry et dans le Caudrésis par une agence web installée sur place : site vitrine, site restaurant, référencement local. Devis gratuit sous 24 h.","/creation-site-web-caudry","/en/","Site web Caudry"),

@@ -18,7 +18,7 @@ jobs:
           if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
           lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; cls -l sauvegardes/site-jodevdigital-avant-refonte-2026-12-05.zip; bye" sftp://access-5019180324.webspace-host.com:22 | tee /tmp/bk.txt
           grep -q "4770313" /tmp/bk.txt || { echo "SAUVEGARDE ABSENTE, ARRÊT"; exit 1; }
-      - name: Envoi des 26 pages, des fichiers du site et du sitemap
+      - name: Envoi des 41 pages (15 dernières pages au nouveau design, 2026-12-05), des fichiers du site et du sitemap
         env:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: |
@@ -40,7 +40,7 @@ jobs:
             echo "$code new=$new  $p  $title"
             [ "$code" = "200" ] && [ "$new" -ge 1 ] || fail=1
           done
-          for a in /assets/site/style.css?v=13 /assets/site/pages.css?v=5 /assets/site/app.js?v=11 /assets/site/page.js?v=5 /assets/site/fonts/bricolage.woff2 /assets/site/img/og-jodev-digital.jpg /sitemap.xml /fidelite/demo/ /rendez-vous/demo/ /excarra-admin /mentions-legales /en/legal-notice /merci /en/thank-you /creation-site-restaurant; do
+          for a in /assets/site/style.css?v=13 /assets/site/pages.css?v=6 /assets/site/app.js?v=11 /assets/site/page.js?v=6 /assets/site/fonts/bricolage.woff2 /assets/site/img/og-jodev-digital.jpg /sitemap.xml /fidelite/demo/ /rendez-vous/demo/ /excarra-admin /mentions-legales /en/legal-notice /merci /en/thank-you /creation-site-restaurant; do
             code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "https://jodevdigital.com$a"); echo "$code  $a"
             [ "$code" = "200" ] || fail=1
           done

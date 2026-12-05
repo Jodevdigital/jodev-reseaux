@@ -84,11 +84,13 @@ if os.path.exists(LIVE_SITEMAP):
         def g(t):
             e = u.find("s:" + t, ns); return e.text.strip() if e is not None else None
         entries.append([loc, g("lastmod"), g("changefreq"), g("priority")])
+    NOIDX = {"https://jodevdigital.com/merci", "https://jodevdigital.com/en/thank-you"}
+    entries = [e for e in entries if e[0] not in NOIDX]
     locs = [e[0] for e in entries]
     new_paths = {url for url, f in pages.values()}
     for p in sorted(new_paths):
         full = "https://jodevdigital.com" + p
-        if full not in locs:
+        if full not in locs and full not in NOIDX:
             entries.append([full, None, "monthly", "0.7"]); locs.append(full)
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, lm, cf, pr in entries:

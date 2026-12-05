@@ -242,3 +242,42 @@
 @keyframes fix-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes glow{0%,100%{text-shadow:none}40%{text-shadow:0 0 18px rgba(11,122,108,.45)}}
 @media (prefers-reduced-motion:reduce){.js .report .ring{stroke-dasharray:58 100}.js .report .report-list li,.js .report .report-fix{opacity:1}.js .report.is-live,.js .report.is-live *{animation:none!important}.report-scan{display:none}}
+/* v6 : EXCARRA Admin, pages légales, merci */
+.need{margin-top:0}
+.need .local-in{align-items:start}
+.need p:first-child{margin-top:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.2vw,1.8rem)}
+.shot{margin:0;min-width:0}
+.shot-wide{grid-column:1/-1}
+.shot .case-shot{display:block}
+.shot .case-shot img{aspect-ratio:1200/690;object-fit:cover;display:block}
+.shot .case-shot:hover{transform:translateY(-4px)}
+.shot figcaption{display:flex;gap:.7rem;align-items:baseline;margin-top:.9rem;color:var(--ink-2);font-size:.93rem;line-height:1.45}
+.shot figcaption span{font:700 .95rem var(--display);color:var(--caramel);flex:none}
+.shot-wide figcaption{font-size:1rem}
+.legal{max-width:var(--max);margin:0 auto;padding:clamp(3.5rem,7vw,6rem) var(--pad) clamp(4rem,8vw,7rem)}
+.legal-in{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,8fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.legal-text{grid-column:2;max-width:68ch}
+.legal-toc{position:sticky;top:6.5rem;grid-column:1;grid-row:1;font-size:.92rem}
+.legal-toc p{margin:0 0 .9rem;font:700 .8rem var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.legal-toc ol{margin:0;padding:0;list-style:none;border-left:1px solid var(--line);counter-reset:t}
+.legal-toc li{counter-increment:t}
+.legal-toc a{display:flex;gap:.6rem;padding:.42rem 0 .42rem 1rem;margin-left:-1px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;transition:color .2s,border-color .2s}
+.legal-toc a::before{content:counter(t,decimal-leading-zero);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.legal-toc a:hover{color:var(--ink);border-left-color:var(--caramel)}
+.legal-intro{margin:0 0 2.5rem;font-size:clamp(1.08rem,1.5vw,1.22rem);line-height:1.6;color:var(--ink)}
+.legal-art{padding:2rem 0;border-top:1px solid var(--line)}
+.legal-art:first-child,.legal-intro+.legal-art{border-top:0;padding-top:0}
+.legal-art h2{margin:0 0 1rem;font-family:var(--display);font-weight:650;font-stretch:88%;font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.01em;scroll-margin-top:6.5rem}
+.legal-art p,.legal-art li{color:var(--ink-2);line-height:1.7}
+.legal-art p{margin:0 0 1rem}
+.legal-art ul{margin:0 0 1rem;padding-left:1.2rem}
+.legal-art li{margin:.35rem 0}
+.legal-art li::marker{color:var(--caramel)}
+.legal-art strong{color:var(--ink);font-weight:600}
+.legal-art a{color:var(--ink);font-weight:600;text-decoration-color:var(--caramel);text-underline-offset:.2em;overflow-wrap:anywhere}
+.legal-in:not(:has(.legal-toc)) .legal-text{grid-column:1/-1;margin-inline:auto;max-width:72ch}
+@media (max-width:1000px){.shots{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.legal-in{grid-template-columns:1fr}.legal-text,.legal-toc{grid-column:1}.legal-toc{position:static;grid-row:auto}.legal-text{grid-row:auto}}
+@media (max-width:560px){.shots{grid-template-columns:1fr}}
+.thanks{padding-bottom:clamp(4.5rem,9vw,8rem)}
