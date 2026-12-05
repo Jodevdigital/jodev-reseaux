@@ -2,7 +2,7 @@
 """Turn the preview (apercu-refonte/, folder pages, relative links) into the live site:
 flat .html files at their current live names, clean absolute links, assets under /assets/site/."""
 import os, re, shutil, posixpath, sys
-SRC = "/home/user/redesign/apercu-refonte"
+SRC = os.environ.get("SRC", "/home/user/redesign/apercu-fini")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/redesign/prod"
 A = "/assets/site/"
 OG_OLD = "https://jodevdigital.com/apercu-refonte/img/"

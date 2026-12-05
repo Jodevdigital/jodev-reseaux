@@ -375,3 +375,24 @@
   build();
   onScrollHeader(); heroHeader(); stageScroll(); chaptersScroll(); gScroll(); stepsScroll(); readScroll(); openOffers(); lightQuote(); parallax();
 })();
+
+/* poids réel de la page, mesuré par le navigateur (pied de page + bloc « sous le capot ») */
+(function () {
+  var EN = document.documentElement.lang === "en";
+  function show() {
+    try {
+      var nav = performance.getEntriesByType("navigation")[0], res = performance.getEntriesByType("resource"), b = 0, n = 1;
+      if (!nav) return;
+      b += nav.encodedBodySize || nav.transferSize || 0;
+      res.forEach(function (r) { b += r.encodedBodySize || r.transferSize || 0; n++; });
+      if (!b) return;
+      var kb = Math.round(b / 1024), ms = Math.max(1, Math.round(nav.loadEventEnd || nav.domContentLoadedEventEnd || 0)), sec = (ms / 1000).toFixed(1);
+      if (!EN) sec = sec.replace(".", ",");
+      var t = EN ? (kb + " KB, " + n + " files, loaded in " + sec + " s") : (kb + " Ko, " + n + " fichiers, chargée en " + sec + " s");
+      var a = document.querySelector("[data-poids]"), f = document.querySelector("[data-poids-pied]");
+      if (a) { a.textContent = t; a.parentNode.hidden = false; }
+      if (f) f.textContent = (EN ? "This page: " : "Cette page : ") + t + ".";
+    } catch (e) {}
+  }
+  if (document.readyState === "complete") setTimeout(show, 0); else addEventListener("load", function () { setTimeout(show, 0); });
+})();

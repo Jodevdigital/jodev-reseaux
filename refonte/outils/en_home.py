@@ -237,6 +237,7 @@ LINKS = {
  "reels-reseaux-sociaux/": "social-media-reels/",
  "crm-sur-mesure/": "../crm-sur-mesure/", "maintenance-site-web/": "../maintenance-site-web/",
  "creation-site-web-caudry/": "../creation-site-web-caudry/", "creation-site-web-cambrai/": "../creation-site-web-cambrai/",
+ "creation-site-web-valenciennes/": "../creation-site-web-valenciennes/", "creation-site-web-hauts-de-france/": "../creation-site-web-hauts-de-france/",
 }
 
 def build():
