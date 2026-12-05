@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var EN = document.documentElement.lang === "en";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* header border on scroll */
@@ -11,7 +12,7 @@
   var menu = document.getElementById("menu");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    burger.setAttribute("aria-label", open ? (EN ? "Close menu" : "Fermer le menu") : (EN ? "Open menu" : "Ouvrir le menu"));
     menu.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
   }
@@ -26,13 +27,13 @@
     var input = document.getElementById("quick-email");
     var note = document.getElementById("quick-note");
     if (!input.checkValidity()) {
-      note.textContent = "Cette adresse email ne semble pas complète. Vérifiez-la et réessayez.";
+      note.textContent = (EN ? "This email address looks incomplete. Please check it and try again." : "Cette adresse email ne semble pas complète. Vérifiez-la et réessayez.");
       note.classList.add("is-error");
       input.focus();
       return;
     }
     note.classList.remove("is-error");
-    note.textContent = "Réponse par email sous 24 h, sans engagement.";
+    note.textContent = (EN ? "Email reply within 24 hours, no commitment." : "Réponse par email sous 24 h, sans engagement.");
     document.getElementById("contact-email").value = input.value;
     document.getElementById("contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     setTimeout(function () { document.querySelector(".form [name=name]").focus({ preventScroll: true }); }, reduce ? 0 : 700);
@@ -91,7 +92,7 @@
   /* v5 : curseur « Voir » sur les projets */
   if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     var cur = document.createElement("div");
-    cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); cur.textContent = "Voir";
+    cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); cur.textContent = EN ? "View" : "Voir";
     document.body.appendChild(cur);
     var cx = 0, cy = 0, kx = 0, ky = 0, craf = null;
     function cloop() {
@@ -295,7 +296,7 @@
   var counts = document.querySelectorAll("[data-count]");
   function fmt(el, v) {
     var dec = +(el.getAttribute("data-dec") || 0), suf = el.getAttribute("data-suffix") || "";
-    el.textContent = v.toFixed(dec).replace(".", ",") + suf;
+    el.textContent = (EN ? v.toFixed(dec) : v.toFixed(dec).replace(".", ",")) + suf;
   }
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
@@ -320,7 +321,7 @@
       var parts = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
       var h = +parts.find(function (p) { return p.type === "hour"; }).value % 24, m = parts.find(function (p) { return p.type === "minute"; }).value;
       var night = h >= 22 || h < 7;
-      clockTxt.textContent = "Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h.");
+      clockTxt.textContent = EN ? ("It is " + h + ":" + m + " in Caudry, France. " + (night ? "Your message will be read first thing tomorrow." : "Email reply within 24 hours.")) : ("Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h."));
       clock.classList.toggle("is-night", night);
       clock.hidden = false;
     } catch (e) {}
@@ -337,7 +338,7 @@
       b.setAttribute("aria-expanded", "false");
       b.addEventListener("click", function () {
         var open = r.classList.toggle("is-clamped") === false;
-        b.textContent = open ? "Réduire" : "Lire la suite";
+        b.textContent = open ? (EN ? "Show less" : "Réduire") : (EN ? "Read more" : "Lire la suite");
         b.setAttribute("aria-expanded", open ? "true" : "false");
       });
     } else { r.classList.remove("is-clamped"); }
