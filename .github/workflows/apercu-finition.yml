@@ -1,4 +1,4 @@
-name: Suppression de l aperçu privé (refusé par JoDev)
+name: Aperçu privé (jodevdigital.com/apercu-refonte, noindex) - finition pro
 on:
   push:
     branches: [claude/project-thread-ga2rt3]
@@ -15,10 +15,10 @@ jobs:
         env:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: |
-          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; rm -r public/apercu-refonte; bye" sftp://access-5019180324.webspace-host.com:22 || echo absent
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/apercu-refonte; mirror -R --delete --verbose=1 --no-perms refonte/apercu-refonte public/apercu-refonte; bye" sftp://access-5019180324.webspace-host.com:22
       - name: Contrôle depuis internet
         run: |
           sleep 5
-          for u in /apercu-refonte/ /; do
+          for u in /apercu-refonte/ /apercu-refonte/creation-site-web/ /apercu-refonte/style.css?v=14 /apercu-refonte/pages.css?v=7; do
             echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
           done
