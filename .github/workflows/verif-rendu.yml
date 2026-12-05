@@ -1,0 +1,17 @@
+name: Vérification visuelle du site en ligne
+on:
+  push:
+    branches: [claude/project-thread-ga2rt3]
+    paths: ['.github/workflows/verif-rendu.yml', 'outils/verif_rendu.js']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save puppeteer-core@23 >/dev/null 2>&1 && node outils/verif_rendu.js
+      - name: Résultat dans la branche
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verif-rendu && git commit -qm "Vérification visuelle du site en ligne" && git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME}
