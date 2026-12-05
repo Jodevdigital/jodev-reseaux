@@ -1,6 +1,24 @@
 (function () {
   "use strict";
   var EN = document.documentElement.lang === "en";
+
+  /* anti-robot du formulaire (exigé par send-contact.php) : heure d'ouverture + preuve d'interaction humaine */
+  Array.prototype.forEach.call(document.querySelectorAll('form[action$="send-contact.php"]'), function (form) {
+    var opened = String(Math.floor(Date.now() / 1000));
+    function field(n, v) { var i = document.createElement("input"); i.type = "hidden"; i.name = n; i.value = v; form.appendChild(i); return i; }
+    field("form_ts", opened);
+    var human = field("human", "0");
+    ["keydown", "pointerdown", "touchstart", "input"].forEach(function (t) {
+      form.addEventListener(t, function () { human.value = "1"; }, { once: true, passive: true });
+    });
+  });
+
+  /* promo-fin : l'offre de Noël disparaît seule à partir du 1er janvier 2027 (heure de Paris) */
+  try {
+    var dp = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    var pr = document.getElementById("promo");
+    if (pr && dp >= "2027-01-01") pr.hidden = true;
+  } catch (e) {}
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* header border on scroll */

@@ -2,7 +2,7 @@
 """Génère les pages secondaires de l'aperçu refonte (même design que l'accueil)."""
 import json, os, html
 ROOT = "/home/user/redesign/apercu-refonte"
-V = "4"
+V = "5"
 LIVE = "https://jodevdigital.com"
 STARS = '<span class="stars" aria-hidden="true"><svg viewBox="0 0 100 20"><use href="#s"/><use href="#s" x="20"/><use href="#s" x="40"/><use href="#s" x="60"/><use href="#s" x="80"/></svg></span>'
 DEFS = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -35,7 +35,7 @@ U = {
 }
 
 CALLS = []
-ALT = {"/": "/en", "/realisations": "/en/realisations", "/tarifs": "/en/pricing", "/contact": "/en/contact",
+ALT = {"/": "/en/", "/realisations": "/en/realisations", "/tarifs": "/en/pricing", "/contact": "/en/contact",
        "/creation-site-web": "/en/website-creation", "/site-vitrine": "/en/business-website",
        "/application-mobile": "/en/mobile-application", "/application-web": "/en/web-application",
        "/seo-local": "/en/local-seo", "/audit-site-gratuit": "/en/free-website-audit",

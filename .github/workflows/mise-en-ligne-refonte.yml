@@ -1,0 +1,49 @@
+name: Mise en ligne du nouveau site (refonte FR + EN)
+on:
+  push:
+    branches: [claude/project-thread-ga2rt3]
+    paths: ['.github/workflows/mise-en-ligne-refonte.yml']
+concurrency: mise-en-ligne-refonte
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Contrôle de la sauvegarde avant envoi
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; cls -l sauvegardes/site-jodevdigital-avant-refonte-2026-12-05.zip; bye" sftp://access-5019180324.webspace-host.com:22 | tee /tmp/bk.txt
+          grep -q "4770313" /tmp/bk.txt || { echo "SAUVEGARDE ABSENTE, ARRÊT"; exit 1; }
+      - name: Envoi des 26 pages, des fichiers du site et du sitemap
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          find refonte/prod -type f | sed 's|refonte/prod/||' | sort
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mirror -R --verbose=1 --no-perms --parallel=4 refonte/prod public; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Suppression de l'aperçu privé
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; rm -r public/apercu-refonte; bye" sftp://access-5019180324.webspace-host.com:22 || echo "aperçu déjà absent"
+      - name: Contrôle depuis internet
+        run: |
+          sleep 8
+          fail=0
+          for f in $(cd refonte/prod && find . -name '*.html' | sed 's|^\./||' | sort); do
+            p="/${f%.html}"; [ "$p" = "/index" ] && p="/"; [ "$p" = "/en/index" ] && p="/en/"
+            code=$(curl -s -m 30 -o /tmp/p.html -w '%{http_code}' --compressed "https://jodevdigital.com$p")
+            new=$(grep -c 'assets/site/style.css' /tmp/p.html); title=$(grep -o '<title>[^<]*' /tmp/p.html | cut -c8-70)
+            echo "$code new=$new  $p  $title"
+            [ "$code" = "200" ] && [ "$new" -ge 1 ] || fail=1
+          done
+          for a in /assets/site/style.css?v=13 /assets/site/pages.css?v=5 /assets/site/app.js?v=11 /assets/site/page.js?v=5 /assets/site/fonts/bricolage.woff2 /assets/site/img/og-jodev-digital.jpg /sitemap.xml /fidelite/demo/ /rendez-vous/demo/ /excarra-admin /mentions-legales /en/legal-notice /merci /en/thank-you /creation-site-restaurant; do
+            code=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "https://jodevdigital.com$a"); echo "$code  $a"
+            [ "$code" = "200" ] || fail=1
+          done
+          echo "aperçu: $(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com/apercu-refonte/)"
+          curl -sI https://jodevdigital.com/ | grep -i content-security
+          exit $fail

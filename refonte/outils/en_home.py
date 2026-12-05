@@ -247,8 +247,8 @@ def build():
     s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*', r'\g<1>' + DESC, s)
     s = re.sub(r'(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*', r'\g<1>' + TITLE, s)
     s = s.replace('content="fr_FR"', 'content="en_GB"')
-    s = s.replace('<link rel="canonical" href="https://jodevdigital.com/">', '<link rel="canonical" href="https://jodevdigital.com/en">')
-    s = s.replace('<meta property="og:url" content="https://jodevdigital.com/">', '<meta property="og:url" content="https://jodevdigital.com/en">')
+    s = s.replace('<link rel="canonical" href="https://jodevdigital.com/">', '<link rel="canonical" href="https://jodevdigital.com/en/">')
+    s = s.replace('<meta property="og:url" content="https://jodevdigital.com/">', '<meta property="og:url" content="https://jodevdigital.com/en/">')
     s = s.replace('<link rel="alternate" hreflang="x-default" href="https://jodevdigital.com/">', '<link rel="alternate" hreflang="x-default" href="https://jodevdigital.com/">')
     # JSON-LD : English page graph
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + ld(m.group(0)) + '</script>', s, flags=re.S)
@@ -312,11 +312,11 @@ def ld(block):
         t = n.get("@type")
         if t == "WebSite": n["inLanguage"] = ["fr-FR", "en"]
         if t == "WebPage":
-            n.update({"@id": "https://jodevdigital.com/en#webpage", "url": "https://jodevdigital.com/en", "name": TITLE, "description": DESC, "inLanguage": "en"})
+            n.update({"@id": "https://jodevdigital.com/en/#webpage", "url": "https://jodevdigital.com/en/", "name": TITLE, "description": DESC, "inLanguage": "en"})
         if isinstance(t, list):
             n["description"] = "Web studio in Caudry, France: websites, mobile apps and custom software for small businesses."
         if t == "FAQPage":
-            n["@id"] = "https://jodevdigital.com/en#faq"
+            n["@id"] = "https://jodevdigital.com/en/#faq"
             for q in n["mainEntity"]:
                 q["name"] = T[q["name"].rstrip(" ?\xa0")] + "?"
                 q["acceptedAnswer"]["text"] = T[q["acceptedAnswer"]["text"]]
