@@ -4,6 +4,8 @@ on:
     branches: [claude/project-thread-ga2rt3]
     paths: ['.github/workflows/sauvegarde-site.yml']
 concurrency: sauvegarde-site
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -25,7 +27,7 @@ jobs:
         run: |
           cd site && zip -qr9 ../site-jodevdigital-avant-refonte-2026-12-05.zip . && cd ..
           ls -l site-jodevdigital-avant-refonte-2026-12-05.zip
-          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; mkdir -p sauvegardes; put site-jodevdigital-avant-refonte-2026-12-05.zip -o sauvegardes/site-jodevdigital-avant-refonte-2026-12-05.zip; cls -l sauvegardes/; bye" sftp://access-5019180324.webspace-host.com:22
+          # déjà déposé sur le serveur au premier passage (sauvegardes/site-jodevdigital-avant-refonte-2026-12-05.zip)
       - name: Copie chiffrée (lisible seulement avec la clé privée de Claude)
         run: |
           openssl rand -out cle.bin 32
@@ -33,10 +35,8 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey outils/cle-sauvegarde.pub.pem -in cle.bin -out cle.bin.enc
           rm -f cle.bin site-jodevdigital-avant-refonte-2026-12-05.zip
           sha256sum sauvegarde.zip.enc
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sauvegarde-chiffree
-          path: |
-            sauvegarde.zip.enc
-            cle.bin.enc
-          retention-days: 3
+      - name: Copie chiffrée dans la branche (pour Claude)
+        run: |
+          mkdir -p sauvegarde && mv sauvegarde.zip.enc cle.bin.enc sauvegarde/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sauvegarde && git commit -qm "Sauvegarde chiffrée du site avant refonte" && git push -q origin HEAD:${GITHUB_REF_NAME}
