@@ -1,0 +1,49 @@
+(function () {
+  "use strict";
+  var d = document, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  d.documentElement.classList.add("js");
+  var top = d.getElementById("top"), hero = d.querySelector(".phero"), bar = d.getElementById("readbar");
+  function onScroll() {
+    top.classList.toggle("is-scrolled", window.scrollY > 8);
+    if (hero) top.classList.toggle("is-dark", hero.getBoundingClientRect().bottom > top.offsetHeight);
+    var max = d.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ")";
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
+  onScroll();
+
+  var burger = d.querySelector(".burger"), menu = d.getElementById("menu");
+  function setMenu(open) {
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    menu.hidden = !open; d.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function () { setMenu(menu.hidden); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); } });
+
+  var items = d.querySelectorAll(".case,.plan,.soft-card");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }); }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  } else items.forEach(function (el) { el.classList.add("is-in"); });
+
+  if (!reduce && window.matchMedia("(pointer:fine)").matches) {
+    d.querySelectorAll(".btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px"; });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
+
+  var clock = d.getElementById("clock"), txt = d.getElementById("clock-txt");
+  function tick() {
+    try {
+      var p = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+      var h = +p.find(function (x) { return x.type === "hour"; }).value % 24, m = p.find(function (x) { return x.type === "minute"; }).value, night = h >= 22 || h < 7;
+      txt.textContent = "Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h.");
+      clock.classList.toggle("is-night", night); clock.hidden = false;
+    } catch (e) {}
+  }
+  if (clock) { tick(); setInterval(tick, 30000); }
+})();
