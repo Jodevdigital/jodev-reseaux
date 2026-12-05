@@ -1,0 +1,42 @@
+name: Sauvegarde complète du site (zip)
+on:
+  push:
+    branches: [claude/project-thread-ga2rt3]
+    paths: ['.github/workflows/sauvegarde-site.yml']
+concurrency: sauvegarde-site
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp zip >/dev/null
+      - name: Copie complète de public/
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          mkdir -p site
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mirror --verbose=0 --no-perms --parallel=4 -X 'apercu-refonte/' public site; bye" sftp://access-5019180324.webspace-host.com:22
+          echo "fichiers: $(find site -type f | wc -l)"; du -sh site
+      - name: Zip et dépôt sur le serveur (hors public/)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          cd site && zip -qr9 ../site-jodevdigital-avant-refonte-2026-12-05.zip . && cd ..
+          ls -l site-jodevdigital-avant-refonte-2026-12-05.zip
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; mkdir -p sauvegardes; put site-jodevdigital-avant-refonte-2026-12-05.zip -o sauvegardes/site-jodevdigital-avant-refonte-2026-12-05.zip; cls -l sauvegardes/; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Copie chiffrée (lisible seulement avec la clé privée de Claude)
+        run: |
+          openssl rand -out cle.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in site-jodevdigital-avant-refonte-2026-12-05.zip -out sauvegarde.zip.enc -pass file:cle.bin
+          openssl pkeyutl -encrypt -pubin -inkey outils/cle-sauvegarde.pub.pem -in cle.bin -out cle.bin.enc
+          rm -f cle.bin site-jodevdigital-avant-refonte-2026-12-05.zip
+          sha256sum sauvegarde.zip.enc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-chiffree
+          path: |
+            sauvegarde.zip.enc
+            cle.bin.enc
+          retention-days: 3
