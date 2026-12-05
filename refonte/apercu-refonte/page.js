@@ -86,20 +86,3 @@
     else { var ro = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ro.disconnect(); go(); } }, { threshold: .45 }); ro.observe(rep); }
   }
 })();
-
-/* bandeau : les écrans suivent légèrement la souris (ordinateur seulement) */
-(function () {
-  var v = document.querySelector(".phero-vis"), h = v && v.closest(".phero");
-  if (!v || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  var raf = 0;
-  h.addEventListener("pointermove", function (e) {
-    if (raf) return;
-    raf = requestAnimationFrame(function () {
-      raf = 0;
-      var r = h.getBoundingClientRect();
-      v.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-      v.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-    });
-  });
-  h.addEventListener("pointerleave", function () { v.style.setProperty("--mx", 0); v.style.setProperty("--my", 0); });
-})();

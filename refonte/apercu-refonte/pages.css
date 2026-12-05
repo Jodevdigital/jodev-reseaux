@@ -281,26 +281,3 @@
 @media (max-width:860px){.legal-in{grid-template-columns:1fr}.legal-text,.legal-toc{grid-column:1}.legal-toc{position:static;grid-row:auto}.legal-text{grid-row:auto}}
 @media (max-width:560px){.shots{grid-template-columns:1fr}}
 .thanks{padding-bottom:clamp(4.5rem,9vw,8rem)}
-/* v7 : visuel de vrais projets dans le bandeau des pages services et villes */
-.phero.has-vis .phero-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,4vw,4rem);align-items:center}
-.phero.has-vis .phero-h{font-size:clamp(3rem,6.6vw,6.4rem)}
-.phero-vis{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:end;--mx:0;--my:0}
-.pv{position:absolute;overflow:hidden;background:#0b1512;box-shadow:0 2px 0 rgba(255,255,255,.04) inset,0 50px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(163,220,200,.12);transition:transform .9s var(--ease)}
-.pv img{display:block;width:100%;height:auto}
-.pv-win{border-radius:12px}
-.pv-win .case-bar{background:#16231f;border-bottom-color:rgba(163,220,200,.08)}
-.pv-win .case-bar i{background:#2c3d37}
-.pv-win img{aspect-ratio:16/10;object-fit:cover;object-position:top}
-.pv-phone{border-radius:30px;border:7px solid #111a17;width:38%}
-.pv-phone img{aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:22px}
-.pv-win.pv-back{width:92%;top:6%;right:0;transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-8px),0)}
-.pv-win.pv-front{width:70%;bottom:4%;left:0;transform:translate3d(calc(var(--mx)*14px),calc(var(--my)*12px),0)}
-.pv-phone.pv-front{bottom:0;left:4%;transform:translate3d(calc(var(--mx)*16px),calc(var(--my)*12px),0) rotate(-4deg)}
-.is-phones .pv-back{width:42%;top:2%;right:8%;transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-8px),0) rotate(5deg)}
-.is-phones .pv-front{width:42%;bottom:2%;left:10%}
-.pv-win.pv-back + .pv-phone.pv-front{width:34%}
-@keyframes pv-in{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
-.pv-back{animation:pv-in 1.1s var(--ease) .15s both}
-.pv-front{animation:pv-in 1.1s var(--ease) .35s both}
-@media (max-width:1000px){.phero.has-vis .phero-in{grid-template-columns:1fr}.phero-vis{justify-self:start;max-width:440px;aspect-ratio:5/4;margin-top:1rem}.is-phones{aspect-ratio:1/1;max-width:360px}}
-@media (prefers-reduced-motion:reduce){.pv{animation:none;transition:none;transform:none!important}.pv-phone.pv-front{transform:rotate(-4deg)!important}}
