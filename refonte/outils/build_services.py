@@ -66,7 +66,7 @@ S = [
   proof=None,
   steps=[("Audit","Votre site, vos pages, vos mots-clés et votre présence locale."),("Corrections","Bases techniques et liens internes cohérents."),("Contenus","Des pages ciblées par service, ville ou type de client."),("Suivi","Mesure des progrès et ajout de pages utiles.")],
   inc=["Audit gratuit","Fiche Google","Pages locales","Avis Google","Données structurées","Plan du site","Search Console","Vitesse"],
-  rel=[("Audit gratuit",LIVE+"/audit-site-gratuit"),("Site web Caudry","../creation-site-web-caudry/"),("Site web Cambrai","../creation-site-web-cambrai/")]),
+  rel=[("Audit gratuit","../audit-site-gratuit/"),("Site web Caudry","../creation-site-web-caudry/"),("Site web Cambrai","../creation-site-web-cambrai/")]),
  dict(slug="maintenance-site-web", title="Maintenance de site internet : sécurité et mises à jour | JoDev Digital",
   desc="Maintenance de site internet : sécurité, sauvegardes, mises à jour, corrections et petites modifications chaque mois. Incluse dans nos formules dès 59 € par mois.",
   crumb="Maintenance", h1='Maintenance de <em>site internet</em>.',

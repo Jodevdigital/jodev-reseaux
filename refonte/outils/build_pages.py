@@ -2,7 +2,7 @@
 """Génère les pages secondaires de l'aperçu refonte (même design que l'accueil)."""
 import json, os, html
 ROOT = "/home/user/redesign/apercu-refonte"
-V = "2"
+V = "3"
 LIVE = "https://jodevdigital.com"
 STARS = '<span class="stars" aria-hidden="true"><svg viewBox="0 0 100 20"><use href="#s"/><use href="#s" x="20"/><use href="#s" x="40"/><use href="#s" x="60"/><use href="#s" x="80"/></svg></span>'
 DEFS = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
@@ -15,22 +15,71 @@ WA = _h[_h.index('<a class="wa"'):_h.index("</a>", _h.index('<a class="wa"')) + 
 
 def esc(s): return html.escape(s, quote=True)
 
-def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, current=""):
-    up = "../"
-    nav = [("Expertises", up + "#metiers", ""), ("Réalisations", up + "realisations/", "realisations"),
-           ("Tarifs", up + "tarifs/", "tarifs"), ("Avis", up + "#avis", ""), ("Contact", up + "contact/", "contact")]
-    navh = "".join(f'<a href="{h}"{" aria-current=\"page\" class=\"is-active\"" if k and k == current else ""}>{n}</a>' for n, h, k in nav)
+U = {
+ "fr": dict(html="fr", locale="fr_FR", home="Accueil", skip="Aller au contenu", nav_lbl="Navigation principale", lang_lbl="Langue",
+   promo='<strong>Offre de Noël</strong><span class="long"> −30 % sur la création de site ou d\'application, −20 % sur les abonnements d\'un an, pour toute demande avant le 31 décembre.</span><span class="court"> −30 % création, −20 % abonnements</span>',
+   promo_cta="En profiter", quote="Demander un devis", open="Ouvrir le menu", home_lbl="JoDev Digital, accueil",
+   nav=[("Expertises","#metiers",""),("Réalisations","realisations/","realisations"),("Tarifs","tarifs/","tarifs"),("Avis","#avis",""),("Contact","contact/","contact")],
+   menu_extra=("English",), foot_lbl="Pied de page",
+   foot=[("Réalisations","realisations/"),("Tarifs","tarifs/"),("Audit gratuit","audit-site-gratuit/"),("Reels","reels-reseaux-sociaux/"),("Site web Caudry","creation-site-web-caudry/"),("Site web Cambrai","creation-site-web-cambrai/"),("Contact","contact/")],
+   zones='Agence web basée à Caudry. Nous créons sites internet, applications et logiciels pour les entreprises de <a href="{up}creation-site-web-caudry/">Caudry</a>, <a href="{up}creation-site-web-cambrai/">Cambrai</a>, <a href="{LIVE}/creation-site-web-valenciennes">Valenciennes</a> et de tous les <a href="{LIVE}/creation-site-web-hauts-de-france">Hauts-de-France</a>.',
+   legal=[("Mentions légales","/mentions-legales"),("CGV","/cgv"),("Confidentialité","/confidentialite")], wa="Nous écrire sur WhatsApp", crumb_lbl="Fil d'Ariane"),
+ "en": dict(html="en", locale="en_GB", home="Home", skip="Skip to content", nav_lbl="Main navigation", lang_lbl="Language",
+   promo='<strong>Christmas offer</strong><span class="long"> −30% on website or app creation, −20% on one-year subscriptions, for any request before 31 December.</span><span class="court"> −30% creation, −20% subscriptions</span>',
+   promo_cta="Get the offer", quote="Get a quote", open="Open the menu", home_lbl="JoDev Digital, home",
+   nav=[("Expertise","#metiers",""),("Work","realisations/","realisations"),("Pricing","pricing/","pricing"),("Reviews","#avis",""),("Contact","contact/","contact")],
+   menu_extra=("Français",), foot_lbl="Footer",
+   foot=[("Work","realisations/"),("Pricing","pricing/"),("Free audit","free-website-audit/"),("Reels","social-media-reels/"),("Contact","contact/")],
+   zones='Web agency based in Caudry, northern France. We build websites, mobile apps and custom software for businesses in France and abroad, in French and English.',
+   legal=[("Legal notice","/en/legal-notice"),("Terms","/en/terms"),("Privacy","/en/privacy")], wa="Message us on WhatsApp", crumb_lbl="Breadcrumb"),
+}
+
+CALLS = []
+ALT = {"/": "/en", "/realisations": "/en/realisations", "/tarifs": "/en/pricing", "/contact": "/en/contact",
+       "/creation-site-web": "/en/website-creation", "/site-vitrine": "/en/business-website",
+       "/application-mobile": "/en/mobile-application", "/application-web": "/en/web-application",
+       "/seo-local": "/en/local-seo", "/audit-site-gratuit": "/en/free-website-audit",
+       "/reels-reseaux-sociaux": "/en/social-media-reels"}
+
+def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, current="", lang="fr", depth=1, alt_path=None):
+    """lang: page language. live_path: this page's live URL path. alt_path: the other-language live path (None = none).
+    depth: folder depth below the preview root (fr subpage=1, en home=1, en subpage=2)."""
+    L = U[lang]
+    up = "../" * depth                      # to preview root (assets)
+    home = up + ("en/" if lang == "en" else "")   # to this language's home
+    navh = "".join(f'<a href="{home}{h}"{" aria-current=\"page\" class=\"is-active\"" if k and k == current else ""}>{n}</a>' for n, h, k in L["nav"])
+    other_lang = "en" if lang == "fr" else "fr"
+    if lang == "fr":
+        CALLS.append(dict(slug=slug, title=title, desc=desc, live_path=live_path, crumb=crumb, body=body, extra_ld=extra_ld, current=current))
+        alt_path = ALT.get(live_path)
+    # language switch stays inside the preview
+    if lang == "fr":
+        alt_url = up + "en/" + (alt_path[4:].strip("/") + "/" if alt_path and alt_path != "/en/" else "")
+    else:
+        alt_url = up + (alt_path.strip("/") + "/" if alt_path and alt_path != "/" else "")
+    hreflang = f'<link rel="alternate" hreflang="{lang}" href="{LIVE}{live_path}">\n'
+    if alt_path:
+        hreflang += f'<link rel="alternate" hreflang="{other_lang}" href="{LIVE}{alt_path}">\n'
+    xdef = live_path if lang == "fr" else (alt_path or live_path)
+    hreflang += f'<link rel="alternate" hreflang="x-default" href="{LIVE}{xdef}">'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": LIVE + live_path + "#webpage", "url": LIVE + live_path, "name": title, "description": desc,
-         "isPartOf": {"@id": LIVE + "/#website"}, "about": {"@id": LIVE + "/#localbusiness"}, "inLanguage": "fr-FR",
+         "isPartOf": {"@id": LIVE + "/#website"}, "about": {"@id": LIVE + "/#localbusiness"}, "inLanguage": "fr-FR" if lang == "fr" else "en",
          "breadcrumb": {"@id": LIVE + live_path + "#breadcrumb"}},
         {"@type": "BreadcrumbList", "@id": LIVE + live_path + "#breadcrumb", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": LIVE + "/"},
+            {"@type": "ListItem", "position": 1, "name": L["home"], "item": LIVE + ("/en/" if lang == "en" else "/")},
             {"@type": "ListItem", "position": 2, "name": crumb, "item": LIVE + live_path}]}]}
     if extra_ld: ld["@graph"] += extra_ld
     og = LIVE + "/apercu-refonte/img/og-jodev-digital.jpg"
+    fr_btn = f'<a href="{alt_url}">FR</a>' if lang == "en" else '<a href="#" aria-current="true">FR</a>'
+    en_btn = f'<a href="{alt_url}">EN</a>' if lang == "fr" else '<a href="#" aria-current="true">EN</a>'
+    menu = "".join(f'<a href="{home}{h}">{n}</a>' for n, h, k in [(L["home"], "", "")] + L["nav"]) + f'<a href="{alt_url}">{L["menu_extra"][0]}</a>'
+    foot = "".join(f'<a href="{home}{h}">{n}</a>' for n, h in L["foot"])
+    legal = "".join(f'<a href="{LIVE}{h}">{n}</a>' for n, h in L["legal"])
+    zones = L["zones"].replace("{up}", up).replace("{LIVE}", LIVE)
+    contact = home + "contact/"
     return f'''<!DOCTYPE html>
-<html lang="fr">
+<html lang="{L["html"]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,11 +87,9 @@ def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, curr
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{LIVE}{live_path}">
-<link rel="alternate" hreflang="fr" href="{LIVE}{live_path}">
-<link rel="alternate" hreflang="en" href="{LIVE}{en_path}">
-<link rel="alternate" hreflang="x-default" href="{LIVE}{live_path}">
+{hreflang}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="{L["locale"]}">
 <meta property="og:site_name" content="JoDev Digital">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -62,23 +109,23 @@ def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, curr
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body class="sub">
-<a class="skip" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu">{L["skip"]}</a>
 <div class="promo" id="promo">
-  <p><strong>Offre de Noël</strong><span class="long"> −30 % sur la création de site ou d'application, −20 % sur les abonnements d'un an, pour toute demande avant le 31 décembre.</span><span class="court"> −30 % création, −20 % abonnements</span></p>
-  <a href="{up}contact/">En profiter</a>
+  <p>{L["promo"]}</p>
+  <a href="{contact}">{L["promo_cta"]}</a>
 </div>
 <header class="top is-dark" id="top">
-  <a class="brand" href="{up}" aria-label="JoDev Digital, accueil"><img src="{up}img/logo-jodevdigital.svg" alt="" width="34" height="34"><span>JoDev Digital</span></a>
-  <nav class="nav" aria-label="Navigation principale">{navh}</nav>
+  <a class="brand" href="{home}" aria-label="{L["home_lbl"]}"><img src="{up}img/logo-jodevdigital.svg" alt="" width="34" height="34"><span>JoDev Digital</span></a>
+  <nav class="nav" aria-label="{L["nav_lbl"]}">{navh}</nav>
   <div class="top-end">
-    <div class="lang" role="group" aria-label="Langue"><a href="#" aria-current="true">FR</a><a href="{LIVE}{en_path}">EN</a></div>
-    <a class="btn btn-light btn-sm" href="{up}contact/">Demander un devis</a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <div class="lang" role="group" aria-label="{L["lang_lbl"]}">{fr_btn}{en_btn}</div>
+    <a class="btn btn-light btn-sm" href="{contact}">{L["quote"]}</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{L["open"]}"><span></span><span></span></button>
   </div>
 </header>
 <div class="readbar" aria-hidden="true"><span id="readbar"></span></div>
 <div class="menu" id="menu" hidden>
-  <a href="{up}">Accueil</a><a href="{up}#metiers">Expertises</a><a href="{up}realisations/">Réalisations</a><a href="{up}tarifs/">Tarifs</a><a href="{up}#avis">Avis</a><a href="{up}contact/">Contact</a><a href="{LIVE}{en_path}">English</a>
+  {menu}
 </div>
 <main id="contenu">
 {body}
@@ -86,38 +133,37 @@ def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, curr
 <footer class="foot">
   <p class="foot-mark" aria-hidden="true">JoDev Digital</p>
   <div class="foot-row">
-    <a class="brand" href="{up}"><img src="{up}img/logo-jodevdigital.svg" alt="" width="28" height="28"><span>JoDev Digital</span></a>
-    <nav aria-label="Pied de page">
-      <a href="{up}realisations/">Réalisations</a><a href="{up}tarifs/">Tarifs</a><a href="{LIVE}/audit-site-gratuit">Audit gratuit</a><a href="{LIVE}/reels-reseaux-sociaux">Reels</a><a href="{up}creation-site-web-caudry/">Site web Caudry</a><a href="{up}creation-site-web-cambrai/">Site web Cambrai</a><a href="{up}contact/">Contact</a>
-    </nav>
+    <a class="brand" href="{home}"><img src="{up}img/logo-jodevdigital.svg" alt="" width="28" height="28"><span>JoDev Digital</span></a>
+    <nav aria-label="{L["foot_lbl"]}">{foot}</nav>
   </div>
-  <p class="foot-zones">Agence web basée à Caudry. Nous créons sites internet, applications et logiciels pour les entreprises de <a href="{up}creation-site-web-caudry/">Caudry</a>, <a href="{up}creation-site-web-cambrai/">Cambrai</a>, <a href="{LIVE}/creation-site-web-valenciennes">Valenciennes</a> et de tous les <a href="{LIVE}/creation-site-web-hauts-de-france">Hauts-de-France</a>.</p>
+  <p class="foot-zones">{zones}</p>
   <div class="foot-row foot-legal">
     <span>© 2026 JoDev Digital, Caudry</span>
-    <span><a href="{LIVE}/mentions-legales">Mentions légales</a><a href="{LIVE}/cgv">CGV</a><a href="{LIVE}/confidentialite">Confidentialité</a></span>
+    <span>{legal}</span>
   </div>
 </footer>
-{WA}
+{WA.replace('aria-label="Nous écrire sur WhatsApp"', 'aria-label="' + L["wa"] + '"')}
 {DEFS}
 </body>
 </html>
 '''
 
-def hero(crumb, h1, lede, extra=""):
+def hero(crumb, h1, lede, extra="", lang="fr"):
+    L = U[lang]
     return f'''<section class="phero">
   <div class="phero-in">
-    <nav class="crumb" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
+    <nav class="crumb" aria-label="{L["crumb_lbl"]}"><a href="../">{L["home"]}</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></nav>
     <h1 class="phero-h">{h1}</h1>
     <p class="phero-lede">{lede}</p>{extra}
   </div>
 </section>'''
 
-def cta(t="Un projet en tête&nbsp;?", p="Décrivez votre besoin en quelques lignes. Réponse claire et devis gratuit par email, sous 24 h."):
+def cta(t="Un projet en tête&nbsp;?", p="Décrivez votre besoin en quelques lignes. Réponse claire et devis gratuit par email, sous 24 h.", btn="Demander mon devis gratuit"):
     return f'''<section class="pcta">
   <div class="pcta-in">
     <h2 class="h2">{t}</h2>
     <p>{p}</p>
-    <div class="pcta-btns"><a class="btn btn-light" href="../contact/">Demander mon devis gratuit</a><a class="link link-light" href="mailto:contact@jodevdigital.com">contact@jodevdigital.com</a></div>
+    <div class="pcta-btns"><a class="btn btn-light" href="../contact/">{btn}</a><a class="link link-light" href="mailto:contact@jodevdigital.com">contact@jodevdigital.com</a></div>
   </div>
 </section>'''
 
