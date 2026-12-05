@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Le Bistrot des Curieux · Restaurant et soirées à Cambrai</title>
+<meta name="description" content="Restaurant au 11 rue de Douai à Cambrai. Une salle pleine de curiosités, karaoké tous les 3e jeudis, quiz, blind test et dîners-concerts. Réservation en ligne.">
+<meta name="theme-color" content="#0d211c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#0b1a16;--vert:#0f2621;--vert2:#17352e;--vert3:#21463d;
+  --ambre:#eaa64a;--ambre2:#f4c27a;--rouge:#b8302a;--carte:#f2ede3;--encre:#1a1714;
+  --txt:#e9e4d8;--mute:#a7b3ad;--ligne:rgba(233,228,216,.13);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--nuit);color:var(--txt);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.sur{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ambre)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.a{background:var(--ambre);color:var(--encre)}
+.btn.a:hover{background:var(--ambre2)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(233,228,216,.45)}
+.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--txt)}
+:focus-visible{outline:2px solid var(--ambre);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+header.plein{background:rgba(11,26,22,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:40px;height:52px;object-fit:cover;object-position:top;border-radius:6px;background:var(--carte)}
+.marque b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:17px;font-weight:800;line-height:1.05}
+.marque small{display:block;font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.02em}
+.hd nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.hd nav a{text-decoration:none;color:#d4d9d4;transition:color .2s}
+.hd nav a:hover{color:var(--ambre2)}
+.hd .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:880px){.hd nav{display:none}}
+@media(max-width:480px){.marque small{display:none}.marque b{font-size:15px}.marque img{width:34px;height:44px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero picture,.hero img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero img.fond{animation:allume 2.6s steps(1) .3s both,respire 14s ease-in-out 3s infinite alternate}
+@keyframes allume{
+  0%{filter:brightness(.18) saturate(.5)}
+  14%{filter:brightness(.55) saturate(.8)}
+  20%{filter:brightness(.22) saturate(.5)}
+  32%{filter:brightness(.7) saturate(.9)}
+  38%{filter:brightness(.4) saturate(.7)}
+  52%,100%{filter:brightness(.92) saturate(1)}
+}
+@keyframes respire{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,26,22,.7) 0%,rgba(11,26,22,.15) 55%,transparent 75%),linear-gradient(180deg,rgba(11,26,22,.55) 0%,rgba(11,26,22,0) 30%,rgba(11,26,22,.2) 55%,rgba(11,26,22,.96) 100%)}
+.hero .w{padding:140px 0 56px}
+.hero h1{font-size:clamp(46px,8.4vw,112px);max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero p.l{max-width:560px;margin-top:20px;font-size:clamp(17px,1.6vw,20px);color:#ece6da}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .entree{opacity:0;transform:translateY(18px);animation:monte .9s var(--ease) forwards}
+.hero .e1{animation-delay:1.5s}.hero .e2{animation-delay:1.65s}.hero .e3{animation-delay:1.8s}.hero .e4{animation-delay:1.95s}
+@keyframes monte{to{opacity:1;transform:none}}
+.ce-soir{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(11,26,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ligne);font-size:14px;font-weight:500}
+.ce-soir i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--carte);color:var(--rouge);font-size:16px;line-height:1}
+.ce-soir b{color:var(--ambre2);font-weight:600}
+.infos-hero{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:40px;padding-top:22px;border-top:1px solid var(--ligne);font-size:14px;color:var(--mute)}
+.infos-hero span b{color:var(--txt);font-weight:600}
+
+section{padding:clamp(80px,11vw,140px) 0}
+.tete{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:52px}
+.tete h2{font-size:clamp(36px,5vw,64px);margin-top:12px}
+.tete p{color:var(--mute);max-width:470px}
+@media(max-width:860px){.tete{grid-template-columns:1fr}}
+
+/* soirées : le jeu de cartes */
+.soirees{background:radial-gradient(120% 80% at 50% 0%,var(--vert2),var(--vert) 60%,var(--nuit))}
+.tapis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1600px}
+.carte{position:relative;aspect-ratio:5/7.3;cursor:pointer;border:0;background:none;padding:0;text-align:left;
+  transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));transition:transform 1s var(--ease)}
+.carte .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.carte.retournee .in{transform:rotateY(180deg)}
+.face,.dos{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 22px 50px -18px rgba(0,0,0,.65)}
+.dos{background:var(--rouge);display:grid;place-items:center;border:8px solid var(--carte)}
+.dos::before{content:"";position:absolute;inset:6px;border-radius:8px;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 13px),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 13px)}
+.dos img{position:relative;width:46%;border-radius:10px;background:var(--carte);padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.face{transform:rotateY(180deg);background:var(--carte);color:var(--encre);padding:22px 22px 20px;display:flex;flex-direction:column}
+.coin{position:absolute;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;line-height:.95;text-align:center}
+.coin.h1c{top:14px;left:14px}.coin.b{bottom:14px;right:14px;transform:rotate(180deg)}
+.coin span{display:block;font-size:20px}
+.rge{color:var(--rouge)}.noi{color:var(--encre)}
+.face .grand{font-size:64px;line-height:1;margin:22px 0 4px;text-align:center}
+.face h3{font-family:Archivo,sans-serif;font-stretch:105%;font-size:24px;font-weight:800;line-height:1.1;text-align:center}
+.face .regle{font-size:14px;line-height:1.45;color:#4b4640;text-align:center;margin-top:8px}
+.face .proch{margin-top:auto;border-top:1px dashed rgba(26,23,20,.25);padding-top:12px;text-align:center;font-size:13px;color:#5d574f}
+.face .proch b{display:block;font-size:16px;color:var(--encre);font-weight:700}
+.astuce{margin-top:28px;font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:900px){
+  .tapis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 30px;margin-inline:-20px;scrollbar-width:none}
+  .tapis::-webkit-scrollbar{display:none}
+  .carte{scroll-snap-align:center}
+}
+
+/* scène */
+.scene{background:var(--nuit)}
+.artistes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.art{position:relative}
+.art .cad{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--vert2)}
+.art img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+.art:hover img{transform:scale(1.05)}
+.art figcaption{padding:12px 2px 0;font-weight:600}
+.art figcaption small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.note-scene{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-top:34px;padding:22px 26px;border-radius:14px;background:var(--vert);border:1px solid var(--ligne)}
+.note-scene p{max-width:640px;color:#d4d9d4}
+@media(max-width:900px){.artistes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scrollbar-width:none}.art{scroll-snap-align:start}.artistes::-webkit-scrollbar{display:none}}
+
+/* la salle */
+.salle{background:linear-gradient(180deg,var(--nuit),var(--vert))}
+.salle-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.pile{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;margin-inline:auto;touch-action:pan-y}
+.pile figure{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:10px solid var(--carte);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:var(--carte);
+  transition:transform .75s var(--ease),opacity .5s;transform:rotate(var(--r)) translateY(var(--y,0))}
+.pile figure img{width:100%;height:100%;object-fit:cover}
+.pile figure figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(11,26,22,.78);color:var(--txt);font-size:13px;font-weight:600}
+.pile figure.part{transform:translate(120%,-8%) rotate(18deg);opacity:0}
+.salle-txt h2{font-size:clamp(36px,5vw,60px);margin:12px 0 18px}
+.salle-txt p{color:#cfd6d1;margin-bottom:14px;max-width:470px}
+.salle-txt ul{list-style:none;margin:24px 0 30px;display:grid;gap:10px}
+.salle-txt li{display:flex;gap:12px;align-items:baseline;color:#dfe4df}
+.salle-txt li::before{content:"♣";color:var(--ambre);font-size:14px}
+.compteur{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;margin-left:14px}
+@media(max-width:900px){.salle-grille{grid-template-columns:1fr;gap:40px}.pile{max-width:420px}}
+
+/* réveillon */
+.reveillon{background:var(--vert);padding-top:0}
+.rev{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:#0a1512;border:1px solid var(--ligne)}
+.rev .ph{position:relative;min-height:420px}
+.rev .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev .menu{padding:clamp(28px,4vw,56px)}
+.rev h2{font-size:clamp(32px,4vw,48px);margin:10px 0 6px}
+.rev .prix{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;color:var(--ambre2)}
+.rev dl{margin-top:24px;display:grid;gap:16px}
+.rev dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambre);font-weight:600}
+.rev dd{color:#dfe4df;font-size:15.5px;line-height:1.5}
+.rev dd em{font-style:normal;color:var(--mute)}
+@media(max-width:860px){.rev{grid-template-columns:1fr}.rev .ph{min-height:260px}}
+
+/* réservation */
+.resa{background:var(--nuit)}
+.resa-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.resa-grille h2{font-size:clamp(36px,5vw,60px);margin:12px 0 18px}
+.resa-grille>div>p{color:#cfd6d1;max-width:440px}
+.coord{margin-top:32px;display:grid;gap:18px}
+.coord div{display:grid;gap:2px}
+.coord small{color:var(--mute);font-size:13px}
+.coord b{font-weight:600}
+form{background:var(--vert);border:1px solid var(--ligne);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;gap:20px}
+fieldset{border:0;display:grid;gap:10px}
+legend,label.t{font-size:14px;font-weight:600;color:#dfe4df;margin-bottom:8px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0;inset:0}
+.choix span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(233,228,216,.25);font-size:14.5px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.choix input:checked+span{background:var(--ambre);border-color:var(--ambre);color:var(--encre);font-weight:700}
+.choix input:focus-visible+span{outline:2px solid var(--ambre);outline-offset:2px}
+.ligne2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=date],input[type=text],select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(233,228,216,.22);background:#0b1d18;color:var(--txt);font:inherit;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ambre)}
+.nb{display:flex;align-items:center;gap:0;border:1.5px solid rgba(233,228,216,.22);border-radius:12px;width:max-content}
+.nb button{width:50px;height:48px;border:0;background:none;font-size:22px;cursor:pointer}
+.nb output{min-width:44px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.recap{font-size:14px;color:var(--mute);min-height:1.6em}
+.recap b{color:var(--ambre2);font-weight:600}
+@media(max-width:900px){.resa-grille{grid-template-columns:1fr;gap:40px}}
+@media(max-width:480px){.ligne2{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--ligne);padding:40px 0 48px;font-size:14px;color:var(--mute)}
+.pied{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--txt)}
+.demo{margin-top:22px;font-size:12.5px;opacity:.8}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero img.fond{filter:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="w hd">
+    <a class="marque" href="#top" aria-label="Le Bistrot des Curieux, accueil">
+      <img src="photos/logo.webp" alt="" width="40" height="52">
+      <span><b>Le Bistrot des Curieux</b><small>Restaurant · Cambrai</small></span>
+    </a>
+    <nav aria-label="Menu principal">
+      <a href="#soirees">Les soirées</a>
+      <a href="#scene">Sur scène</a>
+      <a href="#salle">La salle</a>
+      <a href="#reveillon">Réveillon</a>
+    </nav>
+    <a class="btn a" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Accueil">
+  <img class="fond" src="photos/salle-guirlandes.webp" alt="La salle du Bistrot des Curieux le soir, guirlandes lumineuses et abat-jour allumés" fetchpriority="high">
+  <div class="w">
+    <p class="ce-soir entree e1" id="ceSoir"><i>♥</i><span>Prochain karaoké : <b id="prochKara">…</b></span></p>
+    <h1 class="h entree e2">Entrez, c'est curieux.</h1>
+    <p class="l entree e3">Un restaurant rue de Douai où chaque recoin cache quelque chose. On y mange bien le midi, et certains soirs, on chante, on joue et on écoute de la musique live.</p>
+    <div class="acts entree e4">
+      <a class="btn a" href="#reserver">Réserver une table</a>
+      <a class="btn o" href="#soirees">Voir les soirées</a>
+    </div>
+    <div class="infos-hero entree e4">
+      <span><b>11 rue de Douai</b>, 59400 Cambrai</span>
+      <span>Ouvert <b>tous les midis</b>, 7 jours sur 7</span>
+      <span><b>4,3/5</b> sur Tripadvisor</span>
+    </div>
+  </div>
+</section>
+
+<section class="soirees" id="soirees">
+  <div class="w">
+    <div class="tete rv">
+      <div><p class="sur">Les soirées</p><h2 class="h">Tirez une carte, on s'occupe du reste.</h2></div>
+      <p>Quatre rendez-vous qui font la réputation de la maison. Touchez une carte pour la retourner : la prochaine date se calcule toute seule.</p>
+    </div>
+    <div class="tapis" id="tapis">
+      <button class="carte" data-k="kara" aria-label="Soirée karaoké">
+        <span class="in">
+          <span class="dos"><img src="photos/logo.webp" alt="" width="120" height="157" loading="lazy"></span>
+          <span class="face">
+            <span class="coin h1c rge">K<span>♥</span></span><span class="coin b rge">K<span>♥</span></span>
+            <span class="grand rge">♥</span>
+            <h3>Soirée karaoké</h3>
+            <span class="regle">Tous les 3<sup>e</sup> jeudis du mois. Micro ouvert, salle pleine, et toujours quelqu'un pour tenter Johnny.</span>
+            <span class="proch">Prochaine<b data-date="kara">…</b></span>
+          </span>
+        </span>
+      </button>
+      <button class="carte" data-k="quiz" aria-label="Soirée quiz">
+        <span class="in">
+          <span class="dos"><img src="photos/logo.webp" alt="" width="120" height="157" loading="lazy"></span>
+          <span class="face">
+            <span class="coin h1c noi">Q<span>♠</span></span><span class="coin b noi">Q<span>♠</span></span>
+            <span class="grand noi">♠</span>
+            <h3>Soirée quiz</h3>
+            <span class="regle">Par équipes, animé par Sébastien Glacet. Culture générale, musique, cinéma : venez à plusieurs.</span>
+            <span class="proch">Prochaine<b>Date annoncée sur Facebook</b></span>
+          </span>
+        </span>
+      </button>
+      <button class="carte" data-k="blind" aria-label="Blind test">
+        <span class="in">
+          <span class="dos"><img src="photos/logo.webp" alt="" width="120" height="157" loading="lazy"></span>
+          <span class="face">
+            <span class="coin h1c rge">A<span>♦</span></span><span class="coin b rge">A<span>♦</span></span>
+            <span class="grand rge">♦</span>
+            <h3>Blind test</h3>
+            <span class="regle">Un jeudi par mois à 21 h. La table qui gagne repart avec le digestif offert.</span>
+            <span class="proch">Prochain<b>Date annoncée sur Facebook</b></span>
+          </span>
+        </span>
+      </button>
+      <button class="carte" data-k="live" aria-label="Dîners-concerts">
+        <span class="in">
+          <span class="dos"><img src="photos/logo.webp" alt="" width="120" height="157" loading="lazy"></span>
+          <span class="face">
+            <span class="coin h1c noi">J<span>♣</span></span><span class="coin b noi">J<span>♣</span></span>
+            <span class="grand noi">♣</span>
+            <h3>Dîner-concert</h3>
+            <span class="regle">Des artistes de la région en live pendant le repas. Places limitées, sur réservation.</span>
+            <span class="proch">Prochain<b>Voir l'affiche ci-dessous</b></span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <p class="astuce" id="astuce">Les cartes se retournent toutes seules. Touchez-en une pour la remettre face cachée.</p>
+  </div>
+</section>
+
+<section class="scene" id="scene">
+  <div class="w">
+    <div class="tete rv">
+      <div><p class="sur">Sur scène</p><h2 class="h">Ils sont déjà venus chanter ici.</h2></div>
+      <p>Variété, pop, guitare-voix, violon : les artistes qui passent au Bistrot jouent dans la salle, à deux mètres des tables.</p>
+    </div>
+    <div class="artistes rv">
+      <figure class="art"><div class="cad"><img src="photos/artiste-sebastien.webp" alt="Sébastien Glacet au micro" loading="lazy"></div><figcaption>Sébastien Glacet<small>Variété, live show</small></figcaption></figure>
+      <figure class="art"><div class="cad"><img src="photos/artiste-sandy.webp" alt="La chanteuse Sandy" loading="lazy"></div><figcaption>Sandy<small>Chant</small></figcaption></figure>
+      <figure class="art"><div class="cad"><img src="photos/artiste-thierry.webp" alt="Thierry à la guitare" loading="lazy"></div><figcaption>Thierry<small>Guitare-voix</small></figcaption></figure>
+      <figure class="art"><div class="cad"><img src="photos/artiste-lea.webp" alt="Léa au micro" loading="lazy"></div><figcaption>Léa<small>Chant</small></figcaption></figure>
+      <figure class="art"><div class="cad"><img src="photos/artiste-armelle.webp" alt="Armelle et son violon" loading="lazy"></div><figcaption>Armelle<small>Violon</small></figcaption></figure>
+    </div>
+    <div class="note-scene rv">
+      <p>Les soirs de concert, la salle se remplit vite. Réservez votre table en indiquant « dîner-concert », on vous confirme par email.</p>
+      <a class="btn a" href="#reserver" data-soiree="Dîner-concert">Réserver un dîner-concert</a>
+    </div>
+  </div>
+</section>
+
+<section class="salle" id="salle">
+  <div class="w salle-grille">
+    <div class="pile" id="pile" aria-live="polite">
+      <figure style="--r:-3deg"><img src="photos/salle-cartes.webp" alt="Salle aux cartes à jouer suspendues et lustre" loading="lazy"><figcaption>Les cartes au plafond</figcaption></figure>
+      <figure style="--r:2.5deg"><img src="photos/salle-lampions.webp" alt="Abat-jour orange et lanternes au-dessus des tables" loading="lazy"><figcaption>Les abat-jour</figcaption></figure>
+      <figure style="--r:-1.5deg"><img src="photos/coin-marilyn.webp" alt="Un coin de la salle avec fauteuils et tableau pop" loading="lazy"><figcaption>Le coin des fauteuils</figcaption></figure>
+      <figure style="--r:3deg"><img src="photos/salle-lustre.webp" alt="Lustre en cristal et guirlandes rouges" loading="lazy"><figcaption>Le lustre</figcaption></figure>
+      <figure style="--r:-2deg"><img src="photos/facade-jour.webp" alt="La façade du Bistrot des Curieux, rue de Douai" loading="lazy"><figcaption>L'entrée, rue de Douai</figcaption></figure>
+      <figure style="--r:1deg"><img src="photos/salle-noel.webp" alt="La salle décorée pour Noël" loading="lazy"><figcaption>La salle à Noël</figcaption></figure>
+    </div>
+    <div class="salle-txt rv">
+      <p class="sur">La salle</p>
+      <h2 class="h">Rien n'est rangé au hasard.</h2>
+      <p>Des cartes à jouer au plafond, des abat-jour de toutes les couleurs, un lustre en cristal et des objets chinés partout. On vient pour manger, on reste pour regarder.</p>
+      <ul>
+        <li>Grande salle et coins plus calmes</li>
+        <li>Terrasse aux beaux jours</li>
+        <li>Groupes, anniversaires, repas d'équipe</li>
+      </ul>
+      <button class="btn o" id="tirer">Tirer une autre photo</button><span class="compteur" id="cpt">1 / 6</span>
+    </div>
+  </div>
+</section>
+
+<section class="reveillon" id="reveillon">
+  <div class="w rev rv">
+    <div class="ph"><img src="photos/facade-nuit.webp" alt="La façade du Bistrot illuminée pour les fêtes" loading="lazy"></div>
+    <div class="menu">
+      <p class="sur">31 décembre</p>
+      <h2 class="h">Le réveillon au Bistrot</h2>
+      <p class="prix">Menu du Nouvel An · 79 €</p>
+      <dl>
+        <div><dt>Apéritif</dt><dd>Coupe de champagne, French 75 ou soft</dd></div>
+        <div><dt>Entrée</dt><dd>Carpaccio de Saint-Jacques, vinaigrette aux agrumes et œufs de truite <em>ou</em> foie gras maison, brioche toastée et confiture d'oignons</dd></div>
+        <div><dt>Plat</dt><dd>Filet de bœuf façon Rossini, endives braisées, purée de patates douces <em>ou</em> pavé de sandre, sauce champagne, purée de panais</dd></div>
+        <div><dt>Trou normand, fromages, dessert</dt><dd>Sorbet pomme ou citron, assiette maroilles, comté et brie de Meaux, demi-éclair façon Paris-Brest</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="btn a" href="#reserver" data-soiree="Réveillon du 31">Réserver le réveillon</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="w resa-grille">
+    <div class="rv">
+      <p class="sur">Réservation</p>
+      <h2 class="h">Votre table vous attend.</h2>
+      <p>Choisissez le jour, le service et le nombre de couverts. La demande part directement chez nous, on vous répond par email.</p>
+      <div class="coord">
+        <div><small>Adresse</small><b>11 rue de Douai, 59400 Cambrai</b></div>
+        <div><small>Téléphone</small><b><a href="tel:+33327734216">03 27 73 42 16</a></b></div>
+        <div><small>Email</small><b><a href="mailto:lebistrotdescurieux@gmail.com">lebistrotdescurieux@gmail.com</a></b></div>
+        <div><small>Horaires</small><b>Tous les midis, du lundi au dimanche · le soir pendant les soirées</b></div>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <fieldset>
+        <legend>Pour quelle occasion ?</legend>
+        <div class="choix" id="occ">
+          <label><input type="radio" name="occ" value="Repas" checked><span>Repas</span></label>
+          <label><input type="radio" name="occ" value="Soirée karaoké"><span>♥ Karaoké</span></label>
+          <label><input type="radio" name="occ" value="Soirée quiz"><span>♠ Quiz</span></label>
+          <label><input type="radio" name="occ" value="Blind test"><span>♦ Blind test</span></label>
+          <label><input type="radio" name="occ" value="Dîner-concert"><span>♣ Dîner-concert</span></label>
+          <label><input type="radio" name="occ" value="Réveillon du 31"><span>Réveillon</span></label>
+        </div>
+      </fieldset>
+      <div class="ligne2">
+        <div><label class="t" for="jour">Jour</label><input type="date" id="jour" required></div>
+        <div><label class="t" for="serv">Service</label>
+          <select id="serv"><option>Midi</option><option>Soir</option></select></div>
+      </div>
+      <div class="ligne2">
+        <div><span class="t" style="display:block;font-size:14px;font-weight:600;margin-bottom:8px">Couverts</span>
+          <div class="nb"><button type="button" id="moins" aria-label="Un couvert de moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Un couvert de plus">+</button></div></div>
+        <div><label class="t" for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name" placeholder="Nom et prénom"></div>
+      </div>
+      <div><label class="t" for="msg">Un mot pour nous (facultatif)</label><textarea id="msg" placeholder="Anniversaire, chaise bébé, allergie…"></textarea></div>
+      <p class="recap" id="recap"></p>
+      <button class="btn a" type="submit">Envoyer la demande</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="pied">
+      <span>Le Bistrot des Curieux · 11 rue de Douai, 59400 Cambrai · <a href="tel:+33327734216">03 27 73 42 16</a></span>
+      <span><a href="https://www.facebook.com/profile.php?id=61557616299390" rel="noopener">Facebook</a> · <a href="https://www.google.com/maps/search/?api=1&query=11+rue+de+Douai+59400+Cambrai" rel="noopener">Itinéraire</a></span>
+    </div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques du Bistrot. L'abus d'alcool est dangereux pour la santé.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const hd=document.getElementById('hd');
+const onS=()=>hd.classList.toggle('plein',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+
+/* dates : 3e jeudi du mois */
+const mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function troisiemeJeudi(y,m){const d=new Date(y,m,1);const dec=(4-d.getDay()+7)%7;return new Date(y,m,1+dec+14)}
+const auj=new Date();auj.setHours(0,0,0,0);
+let k=troisiemeJeudi(auj.getFullYear(),auj.getMonth());
+if(k<auj)k=troisiemeJeudi(auj.getFullYear(),auj.getMonth()+1);
+const diff=Math.round((k-auj)/864e5);
+const txt='jeudi '+k.getDate()+' '+mois[k.getMonth()];
+document.getElementById('prochKara').textContent=diff===0?'ce soir !':(diff===1?'demain soir':txt+' (dans '+diff+' jours)');
+document.querySelectorAll('[data-date=kara]').forEach(e=>e.textContent=txt.charAt(0).toUpperCase()+txt.slice(1)+', 21 h');
+/* Réveillon : masqué après le 1er janvier */
+if(auj.getMonth()<10){document.getElementById('reveillon').hidden=true;document.querySelector('nav a[href="#reveillon"]').remove()}
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* le jeu de cartes : distribué puis retourné */
+const tapis=document.getElementById('tapis');const cartes=[...tapis.children];
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const large=()=>innerWidth>900;
+if(large()&&!reduit){
+  // empile les cartes au centre avant la distribution
+  const r=tapis.getBoundingClientRect();
+  cartes.forEach((c,i)=>{const cr=c.getBoundingClientRect();const cx=r.left+r.width/2-cr.width/2;c.style.setProperty('--dx',(cx-cr.left)+'px');c.style.setProperty('--dy','40px');c.style.setProperty('--r',(i*3-4)+'deg');c.style.zIndex=10-i});
+}
+let distribue=false;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting||distribue)return;distribue=true;
+  cartes.forEach((c,i)=>{
+    setTimeout(()=>{c.style.setProperty('--dx','0px');c.style.setProperty('--dy','0px');c.style.setProperty('--r','0deg')},reduit?0:i*170);
+    setTimeout(()=>c.classList.add('retournee'),reduit?0:900+i*220);
+  });
+}),{threshold:large()?.35:.2});
+io2.observe(tapis);
+cartes.forEach(c=>c.addEventListener('click',()=>c.classList.toggle('retournee')));
+
+/* la pile de photos */
+const pile=document.getElementById('pile');let figs=[...pile.children];const n=figs.length;let idx=0;
+function ordre(){figs.forEach((f,i)=>{f.style.zIndex=n-i;f.style.setProperty('--y',(i*6)+'px')})}ordre();
+function tirer(){
+  const top=figs[0];top.classList.add('part');
+  setTimeout(()=>{top.classList.remove('part');figs.push(figs.shift());ordre()},reduit?0:520);
+  idx=(idx+1)%n;document.getElementById('cpt').textContent=(idx+1)+' / '+n;
+}
+document.getElementById('tirer').addEventListener('click',()=>{tirer();relance()});
+pile.addEventListener('click',()=>{tirer();relance()});
+let x0=null;pile.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+pile.addEventListener('touchend',e=>{if(x0!==null&&Math.abs(e.changedTouches[0].clientX-x0)>40){tirer();relance()}x0=null});
+let auto;function relance(){clearInterval(auto);if(!reduit)auto=setInterval(tirer,4500)}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)relance();else clearInterval(auto)}),{threshold:.3}).observe(pile);
+
+/* réservation */
+const f=document.getElementById('form');const jour=document.getElementById('jour');const nb=document.getElementById('nb');const serv=document.getElementById('serv');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+jour.min=iso(auj);jour.value=iso(auj);
+let couverts=2;
+document.getElementById('plus').onclick=()=>{couverts=Math.min(40,couverts+1);nb.value=couverts;maj()};
+document.getElementById('moins').onclick=()=>{couverts=Math.max(1,couverts-1);nb.value=couverts;maj()};
+function occ(){return f.querySelector('input[name=occ]:checked').value}
+function selOcc(v){const r=f.querySelector('input[name=occ][value="'+v+'"]');if(r){r.checked=true;occChange()}}
+function occChange(){
+  const v=occ();
+  if(v==='Soirée karaoké'){jour.value=iso(k);serv.value='Soir'}
+  else if(v==='Réveillon du 31'){jour.value=auj.getFullYear()+'-12-31';serv.value='Soir'}
+  else if(v!=='Repas'){serv.value='Soir'}
+  maj();
+}
+f.querySelectorAll('input[name=occ]').forEach(r=>r.addEventListener('change',occChange));
+[jour,serv].forEach(e=>e.addEventListener('change',maj));
+function libJour(){if(!jour.value)return'';const d=new Date(jour.value+'T12:00');return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+function maj(){document.getElementById('recap').innerHTML='Votre demande : <b>'+occ().toLowerCase()+'</b>, '+libJour()+', '+serv.value.toLowerCase()+', <b>'+couverts+' couvert'+(couverts>1?'s':'')+'</b>.'}
+maj();
+document.querySelectorAll('[data-soiree]').forEach(a=>a.addEventListener('click',()=>selOcc(a.dataset.soiree)));
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nom=document.getElementById('nom').value.trim();const msg=document.getElementById('msg').value.trim();
+  const corps='Bonjour,\n\nJe souhaite réserver une table :\n- Occasion : '+occ()+'\n- Jour : '+libJour()+'\n- Service : '+serv.value+'\n- Couverts : '+couverts+(nom?'\n- Nom : '+nom:'')+(msg?'\n\n'+msg:'')+'\n\nMerci de me confirmer par email.';
+  location.href='mailto:lebistrotdescurieux@gmail.com?subject='+encodeURIComponent('Réservation · '+occ()+' · '+libJour())+'&body='+encodeURIComponent(corps);
+});
+})();
+</script>
+</body>
+</html>

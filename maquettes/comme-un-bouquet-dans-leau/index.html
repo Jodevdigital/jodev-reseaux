@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Comme un bouquet dans l'eau · Fleuriste à Cambrai</title>
+<meta name="description" content="Lucie et Hélène, fleuristes au 26 avenue de la Victoire à Cambrai. Fleurs françaises de saison, couronnes de l'Avent, compositions, fleurs séchées et décoration de vitrines.">
+<meta name="theme-color" content="#1f2b31">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ardoise:#1f2b31;--ardoise2:#2a3a41;--ardoise3:#3a4d55;
+  --fond:#f6f7f5;--fond2:#eceeea;--encre:#172024;--mute:#5d686c;
+  --baie:#a3263a;--baie2:#c23a4f;--sauge:#6f8f78;--or:#c9a45c;
+  --ligne:rgba(23,32,36,.12);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--fond);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:'Familjen Grotesk',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.02em}
+.sur{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--baie)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--baie);color:#fff}
+.btn.p:hover{background:var(--baie2)}
+.btn.o{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.o:hover{background:rgba(23,32,36,.06)}
+:focus-visible{outline:2px solid var(--baie);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(246,247,245,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.marque{text-decoration:none;font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.marque small{display:block;font-family:Figtree,sans-serif;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.hd nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.hd nav a{text-decoration:none;color:#3c474b;transition:color .2s}
+.hd nav a:hover{color:var(--baie)}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){.hd nav{display:none}.marque{font-size:16px}}
+
+/* hero + reflet dans l'eau */
+.hero{padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,84px)}
+.hero .l{margin-top:22px;font-size:clamp(17px,1.5vw,19px);color:#3a4448;max-width:520px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--ligne);font-size:13.5px;font-weight:500}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--sauge)}
+.vitrine{position:relative}
+.vitrine .cadre{position:relative;aspect-ratio:1/1;border-radius:22px 22px 0 0;overflow:hidden}
+.vitrine .cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s ease}
+.vitrine .cadre img:not(.on){opacity:0}
+.reflet{position:relative;height:clamp(90px,12vw,150px);overflow:hidden;border-radius:0 0 22px 22px;background:var(--ardoise)}
+.reflet .eau{position:absolute;inset:0 0 auto;height:100%;transform:scaleY(-1);transform-origin:top;filter:url(#onde) blur(.6px) brightness(.75) saturate(.9);opacity:.85}
+.reflet .eau img{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:1/1;object-fit:cover;transition:opacity 1.4s ease}
+.reflet .eau img:not(.on){opacity:0}
+.reflet::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,43,49,.15),rgba(31,43,49,.92))}
+.legende{position:absolute;left:16px;bottom:16px;z-index:2;color:#fff;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:10px}
+.legende b{font-weight:700}
+.points{display:flex;gap:6px}
+.points button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);padding:0}
+.points button.on{background:#fff}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr}.vitrine{order:-1}.vitrine .cadre{aspect-ratio:4/4}}
+
+section{padding:clamp(80px,10vw,130px) 0}
+.tete{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:end;margin-bottom:48px}
+.tete h2{font-size:clamp(34px,4.6vw,58px);margin-top:12px}
+.tete p{color:var(--mute);max-width:480px}
+@media(max-width:860px){.tete{grid-template-columns:1fr}}
+
+/* couronne de l'Avent */
+.avent{background:var(--ardoise);color:#eef1ef}
+.avent .sur{color:var(--or)}
+.avent .tete p{color:#b9c4c6}
+.av-g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.av-photo{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--ardoise2)}
+.av-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s var(--ease)}
+.av-photo img.on{opacity:1;transform:none}
+.av-photo .tag{position:absolute;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:rgba(31,43,49,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13.5px;font-weight:600}
+.av-choix h3{font-family:'Familjen Grotesk',sans-serif;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-bottom:10px}
+.av-choix>p{color:#b9c4c6;margin-bottom:28px}
+.bougies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bougie{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 14px;border-radius:16px;border:1.5px solid rgba(238,241,239,.14);transition:border-color .25s,background .25s}
+.bougie:hover{border-color:rgba(238,241,239,.4)}
+.bougie[aria-pressed=true]{border-color:var(--or);background:rgba(201,164,92,.1)}
+.cire{position:relative;display:flex;gap:5px;align-items:flex-end;height:64px}
+.cire span{width:9px;border-radius:2px 2px 1px 1px;background:var(--c)}
+.cire span:nth-child(1){height:44px}.cire span:nth-child(2){height:58px}.cire span:nth-child(3){height:50px}.cire span:nth-child(4){height:40px}
+.cire span::before{content:"";position:absolute;margin:-12px 0 0 1px;width:7px;height:11px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c9,#ffc95a 45%,#ff8a2a 75%,transparent 80%);opacity:0;transform-origin:50% 100%;transition:opacity .3s}
+.bougie[aria-pressed=true] .cire span::before{opacity:1;animation:flamme 1.6s ease-in-out infinite alternate}
+.cire span:nth-child(2)::before{animation-delay:-.4s!important}.cire span:nth-child(3)::before{animation-delay:-.9s!important}.cire span:nth-child(4)::before{animation-delay:-1.2s!important}
+@keyframes flamme{0%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(.9,1.12) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+.bougie b{font-size:14px;font-weight:600}
+.av-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
+.av-act small{color:#b9c4c6;font-size:14px}
+.av-act .btn.o{color:#eef1ef}
+.av-act .btn.o:hover{background:rgba(255,255,255,.08)}
+@media(max-width:900px){.av-g{grid-template-columns:1fr}}
+
+/* saisons */
+.mois{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-bottom:30px}
+.mois::-webkit-scrollbar{display:none}
+.mois button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ligne);font-size:14.5px;font-weight:500;color:#3c474b;transition:background .2s,color .2s,border-color .2s}
+.mois button:hover{border-color:var(--encre)}
+.mois button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.mois button.now::after{content:" ·  maintenant";color:var(--baie2);font-weight:600}
+.mois button[aria-pressed=true].now::after{color:#f3a7b3}
+.saison{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:start}
+.saison h3{font-family:'Familjen Grotesk',sans-serif;font-size:clamp(28px,3vw,40px);line-height:1.08}
+.saison .fl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 18px}
+.saison .fl span{padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--ligne);font-size:14px;font-weight:500}
+.saison p{color:var(--mute)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.galerie figure{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--fond2)}
+.galerie figure:first-child{grid-row:span 2;aspect-ratio:auto}
+.galerie img{width:100%;height:100%;object-fit:cover;animation:entre .7s var(--ease) both}
+.galerie figure:nth-child(2) img{animation-delay:.08s}.galerie figure:nth-child(3) img{animation-delay:.16s}.galerie figure:nth-child(4) img{animation-delay:.24s}.galerie figure:nth-child(5) img{animation-delay:.32s}
+@keyframes entre{from{opacity:0;transform:translateY(14px) scale(1.03)}to{opacity:1;transform:none}}
+@media(max-width:900px){.saison{grid-template-columns:1fr}.galerie{grid-template-columns:1fr 1fr}.galerie figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}.galerie figure:nth-child(n+4){display:none}}
+
+/* commerces */
+.pro{background:var(--fond2)}
+.pro-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pro-g figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#ddd}
+.pro-g figure:nth-child(odd){transform:translateY(28px)}
+.pro-g img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pro-g figure:hover img{transform:scale(1.04)}
+.pro-g figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600}
+.pro-bas{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;margin-top:70px;padding:26px 28px;border-radius:18px;background:#fff;border:1px solid var(--ligne)}
+.pro-bas p{max-width:620px;color:#3a4448}
+@media(max-width:900px){.pro-g{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64vw;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px;scrollbar-width:none}.pro-g::-webkit-scrollbar{display:none}.pro-g figure{scroll-snap-align:start}.pro-g figure:nth-child(odd){transform:none}.pro-bas{margin-top:30px}}
+
+/* mariage + avis */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.carte{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--ligne);display:grid;grid-template-rows:auto 1fr}
+.carte .im{aspect-ratio:16/10;overflow:hidden}
+.carte .im img{width:100%;height:100%;object-fit:cover}
+.carte .tx{padding:28px 30px 30px;display:flex;flex-direction:column;gap:12px}
+.carte h3{font-family:'Familjen Grotesk',sans-serif;font-size:28px;line-height:1.1}
+.carte p{color:var(--mute)}
+.carte .btn{align-self:flex-start;margin-top:6px}
+.avis{background:var(--ardoise);color:#eef1ef;border:0;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.avis .note{font-family:'Familjen Grotesk',sans-serif;font-size:clamp(56px,6vw,84px);line-height:1;font-weight:700;color:#fff}
+.avis .note small{display:block;font-family:Figtree,sans-serif;font-size:15px;font-weight:500;color:#b9c4c6;margin-top:8px}
+.avis blockquote{font-size:clamp(19px,1.8vw,23px);line-height:1.45;color:#eef1ef}
+.avis cite{font-style:normal;color:#b9c4c6;font-size:14px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* venir */
+.venir{background:var(--fond)}
+.venir-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.venir h2{font-size:clamp(34px,4.6vw,58px);margin:12px 0 22px}
+.infos{display:grid;gap:18px;margin-bottom:30px}
+.infos div{display:grid;gap:2px}
+.infos small{color:var(--mute);font-size:13px}
+.infos b{font-weight:600;font-size:17px}
+.infos a{text-decoration:none}
+.infos a:hover{color:var(--baie)}
+.venir figure{border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.venir figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.venir-g{grid-template-columns:1fr}.venir figure{aspect-ratio:4/3}}
+
+footer{background:var(--ardoise);color:#b9c4c6;padding:36px 0 44px;font-size:14px}
+.pied{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.pied a{text-decoration:none}.pied a:hover{color:#fff}
+.demo{margin-top:18px;font-size:12.5px;opacity:.8}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reflet .eau{filter:blur(1px) brightness(.75)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="onde"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+</svg>
+
+<header>
+  <div class="w hd">
+    <a class="marque" href="#top">Comme un bouquet dans l'eau<small>Fleuriste · Cambrai</small></a>
+    <nav aria-label="Menu principal">
+      <a href="#avent">Couronnes de l'Avent</a>
+      <a href="#saisons">Bouquets de saison</a>
+      <a href="#commerces">Pour les commerces</a>
+      <a href="#venir">Venir</a>
+    </nav>
+    <a class="btn p" href="#avent">Commander</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:clamp(60px,8vw,100px)">
+  <div class="w hero-g">
+    <div class="rv">
+      <p class="sur">26 avenue de la Victoire · Cambrai</p>
+      <h1 class="h" style="margin-top:14px">Des fleurs de saison, et une vitrine qui change avec elles.</h1>
+      <p class="l">Lucie et Hélène composent vos bouquets avec des fleurs françaises, au rythme des saisons. Une boutique accueillante où se mêlent fleurs, plantes et curiosités du moment.</p>
+      <div class="acts">
+        <a class="btn p" href="#avent">Réserver une couronne de l'Avent</a>
+        <a class="btn o" href="#saisons">Voir les bouquets</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><i></i>Membre du Collectif de la Fleur Française</span>
+        <span class="badge"><i style="background:var(--baie)"></i>Recommandé à 100 % · 33 avis</span>
+      </div>
+    </div>
+    <div class="vitrine">
+      <div class="cadre" id="cadre">
+        <img class="on" src="photos/facade-noel.webp" alt="La boutique en décembre, Père Noël et sapins devant la porte" fetchpriority="high">
+        <img src="photos/facade-noeuds.webp" alt="La façade avec ses grands nœuds rouges" loading="lazy">
+        <img src="photos/atelier-ext.webp" alt="Couronnes de fleurs séchées devant la boutique" loading="lazy">
+      </div>
+      <div class="reflet" aria-hidden="true">
+        <div class="eau" id="eau">
+          <img class="on" src="photos/facade-noel.webp" alt="">
+          <img src="photos/facade-noeuds.webp" alt="">
+          <img src="photos/atelier-ext.webp" alt="">
+        </div>
+        <div class="legende"><span id="leg">La vitrine en ce moment : <b>Noël</b></span><span class="points" id="points"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avent" id="avent">
+  <div class="w">
+    <div class="tete rv">
+      <div><p class="sur">Décembre</p><h2 class="h">Votre couronne de l'Avent, à vos couleurs.</h2></div>
+      <p>Sapin frais, pommes de pin, rubans et quatre bougies. Choisissez la couleur des bougies : la photo vous montre la vraie couronne, faite à la boutique.</p>
+    </div>
+    <div class="av-g">
+      <div class="av-photo rv" id="avPhoto">
+        <img class="on" data-c="lin" src="photos/avent-lin.webp" alt="Couronne de l'Avent avec bougies couleur lin">
+        <img data-c="sapin" src="photos/avent-sapin.webp" alt="Couronne de l'Avent avec bougies vert sapin et ruban écossais" loading="lazy">
+        <img data-c="foret" src="photos/avent-foret.webp" alt="Couronne de l'Avent avec bougies vert forêt et étoiles" loading="lazy">
+        <img data-c="caramel" src="photos/avent-caramel.webp" alt="Couronne de l'Avent avec bougies caramel et boules dorées" loading="lazy">
+        <img data-c="blanc" src="photos/avent-blanc.webp" alt="Couronne de l'Avent avec bougies blanches et rubans rouges" loading="lazy">
+        <img data-c="rose" src="photos/avent-rose.webp" alt="Couronne de l'Avent avec bougies rose poudré" loading="lazy">
+        <span class="tag" id="avTag">Bougies lin</span>
+      </div>
+      <div class="av-choix rv">
+        <h3>Quelle couleur pour vos bougies ?</h3>
+        <p>Chaque couronne est montée à la main avec la décoration assortie. À réserver, puis à retirer en boutique.</p>
+        <div class="bougies" id="bougies" role="group" aria-label="Couleur des bougies">
+          <button class="bougie" data-c="lin" aria-pressed="true" style="--c:#d8c3a5"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Lin</b></button>
+          <button class="bougie" data-c="sapin" aria-pressed="false" style="--c:#2f6b3c"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Vert sapin</b></button>
+          <button class="bougie" data-c="foret" aria-pressed="false" style="--c:#1f4d33"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Vert forêt</b></button>
+          <button class="bougie" data-c="caramel" aria-pressed="false" style="--c:#c98a3e"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Caramel</b></button>
+          <button class="bougie" data-c="blanc" aria-pressed="false" style="--c:#f3f1ec"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Blanc</b></button>
+          <button class="bougie" data-c="rose" aria-pressed="false" style="--c:#d9a1a0"><span class="cire"><span></span><span></span><span></span><span></span></span><b>Rose poudré</b></button>
+        </div>
+        <div class="av-act">
+          <a class="btn p" id="avBtn" href="#">Réserver cette couronne</a>
+          <small>On vous confirme par email le jour du retrait.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="saisons">
+  <div class="w">
+    <div class="tete rv">
+      <div><p class="sur">Fleurs françaises</p><h2 class="h">Ce qui fleurit en ce moment.</h2></div>
+      <p>Nous travaillons avec des fleurs cultivées en France, au fil des saisons. Choisissez un mois pour voir ce qu'on met dans vos bouquets.</p>
+    </div>
+    <div class="mois rv" id="mois" role="group" aria-label="Choisir un mois"></div>
+    <div class="saison rv">
+      <div>
+        <h3 id="sTitre"></h3>
+        <div class="fl" id="sFleurs"></div>
+        <p id="sTexte"></p>
+        <p style="margin-top:22px"><a class="btn o" id="sBtn" href="#">Commander un bouquet de saison</a></p>
+      </div>
+      <div class="galerie" id="galerie"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pro" id="commerces">
+  <div class="w">
+    <div class="tete rv">
+      <div><p class="sur">Pour les commerces</p><h2 class="h">On habille aussi les vitrines de Cambrai.</h2></div>
+      <p>Couronnes de porte, guirlandes de sapin, balcons et entrées : pour Noël ou toute l'année, nous décorons les façades des commerçants du centre-ville.</p>
+    </div>
+    <div class="pro-g rv">
+      <figure><img src="photos/couronne-porte.webp" alt="Grande couronne de sapin, boules et nœuds dorés sur une porte" loading="lazy"><figcaption>Couronne de porte</figcaption></figure>
+      <figure><img src="photos/vitrine-balcon.webp" alt="Sapins et nœuds dorés sur le balcon d'une boulangerie" loading="lazy"><figcaption>Balcon de boulangerie</figcaption></figure>
+      <figure><img src="photos/vitrine-pharmacie.webp" alt="Deux couronnes à l'entrée d'une pharmacie" loading="lazy"><figcaption>Entrée de pharmacie</figcaption></figure>
+      <figure><img src="photos/vitrine-guirlande.webp" alt="Guirlande de sapin autour d'une vitrine" loading="lazy"><figcaption>Guirlande de vitrine</figcaption></figure>
+    </div>
+    <div class="pro-bas rv">
+      <p>Vous avez un commerce ? Dites-nous la taille de votre vitrine et la période, on vous propose une décoration sur mesure.</p>
+      <a class="btn p" href="mailto:commeunbouquetdansleau@gmail.com?subject=Décoration%20de%20vitrine">Demander une décoration</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w duo">
+    <article class="carte rv">
+      <div class="im"><img src="photos/s-cercle-rose.webp" alt="Cercle de fleurs séchées roses et blanches" loading="lazy" style="object-position:50% 35%"></div>
+      <div class="tx">
+        <p class="sur">Mariages et événements</p>
+        <h3>Votre mariage, du bouquet à la salle.</h3>
+        <p>Bouquet de la mariée, boutonnières, arches et centres de table. Retrouvez nos mariages sur Instagram, puis écrivez-nous avec votre date.</p>
+        <a class="btn o" href="https://www.instagram.com/commeunmariagedanslair/" rel="noopener">Voir @commeunmariagedanslair</a>
+      </div>
+    </article>
+    <article class="carte avis rv">
+      <div class="note">100 %<small>des 33 avis Facebook recommandent la boutique</small></div>
+      <blockquote>« Des fleuristes comme je les aime ! Des bouquets avec de très jolies fleurs et des compositions personnalisables. »</blockquote>
+      <cite>Nadège, cliente</cite>
+    </article>
+  </div>
+</section>
+
+<section class="venir" id="venir" style="padding-top:0">
+  <div class="w venir-g">
+    <div class="rv">
+      <p class="sur">Venir à la boutique</p>
+      <h2 class="h">On vous attend avenue de la Victoire.</h2>
+      <div class="infos">
+        <div><small>Adresse</small><b>26 avenue de la Victoire, 59400 Cambrai</b></div>
+        <div><small>Téléphone</small><b><a href="tel:+33632508583">06 32 50 85 83</a></b></div>
+        <div><small>Email</small><b><a href="mailto:commeunbouquetdansleau@gmail.com">commeunbouquetdansleau@gmail.com</a></b></div>
+      </div>
+      <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=26+avenue+de+la+Victoire+59400+Cambrai" rel="noopener">Itinéraire</a>
+    </div>
+    <figure class="rv"><img src="photos/facade-noeuds.webp" alt="La façade de la boutique avec ses grands nœuds rouges" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="pied">
+      <span>Comme un bouquet dans l'eau · 26 avenue de la Victoire, Cambrai</span>
+      <span><a href="https://www.facebook.com/commeunbouquetdansleau/" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/commeunbouquetdansleau/" rel="noopener">Instagram</a></span>
+    </div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de la boutique.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mail='commeunbouquetdansleau@gmail.com';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* vitrine + reflet */
+const noms=['Noël','les nœuds rouges','les fleurs séchées'];
+const cad=[...document.querySelectorAll('#cadre img')],eau=[...document.querySelectorAll('#eau img')],pts=document.getElementById('points');
+let v=0;
+cad.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Vitrine : '+noms[i]);b.onclick=()=>{vit(i);rel()};pts.appendChild(b)});
+function vit(i){v=i;cad.forEach((im,k)=>im.classList.toggle('on',k===i));eau.forEach((im,k)=>im.classList.toggle('on',k===i));[...pts.children].forEach((b,k)=>b.classList.toggle('on',k===i));document.getElementById('leg').innerHTML='La vitrine en ce moment : <b>'+noms[i]+'</b>'}
+vit(0);let tv;function rel(){clearInterval(tv);if(!reduit)tv=setInterval(()=>vit((v+1)%cad.length),5500)}rel();
+/* l'eau ondule */
+const turb=document.getElementById('turb');let t=0;
+if(!reduit){(function onde(){t+=.004;turb.setAttribute('baseFrequency',(0.006+Math.sin(t)*0.0015).toFixed(4)+' '+(0.09+Math.cos(t*1.3)*0.012).toFixed(4));requestAnimationFrame(onde)})()}
+
+/* couronne de l'Avent */
+const noms2={lin:'lin',sapin:'vert sapin',foret:'vert forêt',caramel:'caramel',blanc:'blanches',rose:'rose poudré'};
+const bs=[...document.querySelectorAll('.bougie')],ims=[...document.querySelectorAll('#avPhoto img')],btn=document.getElementById('avBtn');
+function choix(c){
+  bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+  ims.forEach(im=>im.classList.toggle('on',im.dataset.c===c));
+  document.getElementById('avTag').textContent='Bougies '+noms2[c];
+  btn.href='mailto:'+mail+'?subject='+encodeURIComponent("Réservation couronne de l'Avent, bougies "+noms2[c])+'&body='+encodeURIComponent("Bonjour Lucie et Hélène,\n\nJe souhaite réserver une couronne de l'Avent avec des bougies "+noms2[c]+".\nNom :\nJour de retrait souhaité :\n\nMerci !");
+}
+bs.forEach(b=>b.addEventListener('click',()=>choix(b.dataset.c)));choix('lin');
+
+/* calendrier des saisons */
+const M=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const S={
+  hiver:{t:"L'hiver : sapin, baies et fleurs séchées",f:['Sapin','Houx','Eucalyptus','Hellébore','Amaryllis','Fleurs séchées'],x:"Les couronnes, les compositions de Noël et les bouquets séchés qui durent tout l'hiver.",p:['interieur-sapin','couronne-vitrine','s-bouquets','s-cercle','s-tete']},
+  printemps:{t:'Le printemps : tulipes, renoncules et premières pivoines',f:['Tulipe','Renoncule','Anémone','Jonquille','Pivoine','Muguet'],x:'Les premières fleurs françaises arrivent. Des bouquets légers et colorés pour la fête des grands-mères et des mères.',p:['pivoine','b-blush','b-champetre','b-rose','plante']},
+  ete:{t:"L'été : zinnias, tournesols et dahlias",f:['Zinnia','Tournesol','Dahlia','Cosmos','Hortensia','Lisianthus'],x:'La pleine saison des fleurs de jardin. Des bouquets généreux, cueillis près de chez nous.',p:['b-zinnia','b-tournesol','b-peche','b-rose','b-dahlia']},
+  automne:{t:"L'automne : dahlias, hortensias et couronnes de saison",f:['Dahlia','Hortensia','Chrysanthème','Rose','Feuillages roux','Graminées'],x:"Des couleurs chaudes, des couronnes de porte et les premiers bouquets séchés. C'est aussi la saison des Journées de la Fleur Française.",p:['b-automne','b-couronne-automne','b-hortensia','b-orange','b-couronne-sechee']}
+};
+const saisonDe=m=>m===11||m<=1?'hiver':m<=4?'printemps':m<=7?'ete':m<=9?'automne':'hiver';
+const now=new Date().getMonth();
+const moisEl=document.getElementById('mois');
+M.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;if(i===now)b.classList.add('now');b.onclick=()=>montre(i);moisEl.appendChild(b)});
+const alts={'interieur-sapin':'Intérieur de la boutique à Noël','couronne-vitrine':'Couronne de sapin suspendue','s-bouquets':'Petits bouquets de fleurs séchées','s-cercle':'Cercle de fleurs séchées','s-tete':'Composition séchée dans un vase visage','pivoine':'Une grosse pivoine jaune','b-blush':'Bouquet de dahlias et lisianthus','b-champetre':'Bouquet champêtre rose','b-rose':'Bouquet de dahlias roses','plante':'Plante verte en cache-pot tressé','b-zinnia':'Bouquet de zinnias fuchsia','b-tournesol':'Bouquet avec tournesol','b-peche':'Bouquet pêche et orangé','b-dahlia':'Dahlia rose en vase','b-automne':'Bouquet d\'automne avec tournesol','b-couronne-automne':'Couronne d\'automne','b-hortensia':'Bouquet d\'hortensias et dahlias','b-orange':'Composition orangée','b-couronne-sechee':'Couronne séchée aux couleurs d\'automne'};
+function montre(i){
+  [...moisEl.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  const s=S[saisonDe(i)];
+  document.getElementById('sTitre').textContent=s.t;
+  document.getElementById('sFleurs').innerHTML=s.f.map(x=>'<span>'+x+'</span>').join('');
+  document.getElementById('sTexte').textContent=s.x;
+  document.getElementById('galerie').innerHTML=s.p.map(p=>'<figure><img src="photos/'+p+'.webp" alt="'+alts[p]+'" loading="lazy"></figure>').join('');
+  document.getElementById('sBtn').href='mailto:'+mail+'?subject='+encodeURIComponent('Commande bouquet de saison ('+M[i].toLowerCase()+')')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite commander un bouquet de saison.\nPour le :\nBudget :\nCouleurs préférées :\nLivraison ou retrait en boutique :\n\nMerci !');
+}
+montre(now);
+const c=moisEl.children[now];moisEl.scrollLeft=c.offsetLeft-moisEl.offsetLeft-(moisEl.clientWidth-c.offsetWidth)/2;
+})();
+</script>
+</body>
+</html>
