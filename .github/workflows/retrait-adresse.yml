@@ -1,0 +1,44 @@
+name: Retrait adresse postale (sauf mentions légales)
+on:
+  push:
+    branches: [claude/project-thread-ga2rt3]
+    paths: ['.github/workflows/retrait-adresse.yml', 'outils/retirer_adresse.py']
+concurrency: retrait-adresse
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Copie fraîche des pages HTML en ligne
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then echo "SECRET MANQUANT"; exit 1; fi
+          mkdir -p live
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mirror --verbose=0 --no-perms -I '*.html' -X 'apercu-refonte/' -X 'fidelite/' -X 'rendez-vous/' -X 'adgraille/' public live; bye" sftp://access-5019180324.webspace-host.com:22
+          find live -name '*.html' | wc -l
+          grep -rl Desmoulins live || true
+      - name: Sauvegarde puis modification
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          tar czf avant-retrait-adresse-2026-12-05.tgz -C live $(cd live && grep -rl Desmoulins . | sed 's|^\./||')
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; mkdir -p sauvegardes; put avant-retrait-adresse-2026-12-05.tgz -o sauvegardes/avant-retrait-adresse-2026-12-05.tgz; bye" sftp://access-5019180324.webspace-host.com:22
+          python3 outils/retirer_adresse.py live
+          cat modifies.txt
+      - name: Envoi des fichiers modifiés
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          cmds="set sftp:auto-confirm yes;"
+          while read -r f; do [ -n "$f" ] && cmds="$cmds put live/$f -o public/$f;"; done < modifies.txt
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "$cmds bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5
+          for u in / /creation-site-web-caudry /creation-site-web-cambrai /confidentialite /en/privacy /mentions-legales; do
+            code=$(curl -s -m 30 -o /tmp/p.html -w '%{http_code}' --compressed "https://jodevdigital.com$u")
+            echo "$code  $u  rue=$(grep -c Desmoulins /tmp/p.html)"
+          done
