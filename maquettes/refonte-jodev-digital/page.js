@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var EN = document.documentElement.lang === "en";
   var d = document, reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   d.documentElement.classList.add("js");
   var top = d.getElementById("top"), hero = d.querySelector(".phero"), bar = d.getElementById("readbar");
@@ -16,7 +17,7 @@
   var burger = d.querySelector(".burger"), menu = d.getElementById("menu");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    burger.setAttribute("aria-label", open ? (EN ? "Close menu" : "Fermer le menu") : (EN ? "Open menu" : "Ouvrir le menu"));
     menu.hidden = !open; d.body.style.overflow = open ? "hidden" : "";
   }
   burger.addEventListener("click", function () { setMenu(menu.hidden); });
@@ -41,7 +42,7 @@
     try {
       var p = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
       var h = +p.find(function (x) { return x.type === "hour"; }).value % 24, m = p.find(function (x) { return x.type === "minute"; }).value, night = h >= 22 || h < 7;
-      txt.textContent = "Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h.");
+      txt.textContent = EN ? ("It is " + h + ":" + m + " in Caudry, France. " + (night ? "Your message will be read first thing tomorrow." : "Email reply within 24 hours.")) : ("Il est " + h + " h " + m + " à Caudry. " + (night ? "Votre message sera lu dès demain matin." : "Réponse par email sous 24 h."));
       clock.classList.toggle("is-night", night); clock.hidden = false;
     } catch (e) {}
   }
