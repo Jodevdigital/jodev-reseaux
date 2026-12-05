@@ -47,4 +47,24 @@
     } catch (e) {}
   }
   if (clock) { tick(); setInterval(tick, 30000); }
+
+  /* carte d'audit : s'anime quand elle arrive à l'écran */
+  var rep = d.querySelector(".report");
+  if (rep) {
+    var scan = d.createElement("span"); scan.className = "report-scan"; scan.setAttribute("aria-hidden", "true"); rep.appendChild(scan);
+    var sc = rep.querySelector(".report-score strong"), end = sc ? +sc.textContent : 0;
+    var go = function () {
+      rep.classList.add("is-live");
+      if (!sc || reduce) return;
+      var t0 = performance.now() + 350;
+      sc.textContent = "0";
+      (function step(t) {
+        var k = Math.max(0, Math.min(1, (t - t0) / 1700)), e = 1 - Math.pow(1 - k, 4);
+        sc.textContent = Math.round(end * e);
+        if (k < 1) requestAnimationFrame(step);
+      })(performance.now());
+    };
+    if (reduce || !("IntersectionObserver" in window)) rep.classList.add("is-live");
+    else { var ro = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ro.disconnect(); go(); } }, { threshold: .45 }); ro.observe(rep); }
+  }
 })();

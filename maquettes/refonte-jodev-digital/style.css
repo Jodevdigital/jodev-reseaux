@@ -245,7 +245,7 @@ main>section>*{position:relative;z-index:2}
 @media (max-width:900px){
   .nav,.top-end .btn-sm,.top-end .lang{display:none}
   .burger{display:flex}
-  .hero-copy,.head,.faq,.contact{grid-template-columns:1fr}
+  .hero-copy,.head,.faq,.contact{grid-template-columns:minmax(0,1fr)}
   .hero h1,.hero-side,.hero-rating{grid-row:auto}
   .hero-side{margin-top:1.6rem}
   .hero-rating{order:3;margin-top:2.2rem}
@@ -675,3 +675,8 @@ html.intro-d .stage{animation-delay:1.55s}
 @media (max-width:640px){.promo p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
 /* v12 : pas de débordement horizontal sur mobile */
 html{overflow-x:clip}#avis{overflow-x:clip}
+/* v13 : corrections de l'audit */
+@media (max-width:900px){.hero .hero-copy{grid-template-columns:minmax(0,1fr)}.hero h1,.hero .hero-side,.hero-rating{grid-column:1/-1}}
+@media (max-width:900px){.dev figcaption{font-size:.75rem}}
+.r-more{min-height:32px;padding:.35rem 0}
+.hero .hero-side{grid-template-columns:minmax(0,1fr)}.lede{max-width:min(44ch,100%)}
