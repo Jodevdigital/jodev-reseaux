@@ -1,297 +1,367 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#111110">
-<title>Food Line · Restauration rapide à Caudry</title>
-<meta name="description" content="Food Line, 108 rue de Saint-Quentin à Caudry : burgers, tacos, paninis, chapati. Sur place, à emporter et en livraison.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Line, fast-food à Caudry, ouvert jusqu'à 2 h</title>
+<meta name="description" content="Food Line, 108 rue de Saint-Quentin à Caudry : burgers, chapati, tacos, paninis. Ouvert tous les jours dès midi, jusqu'à 2 h le samedi.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0c09">
+<link rel="icon" href="photos/logo.webp">
+<link rel="preload" href="fonts/sg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--k:#111110;--k2:#1a1918;--g:#f2b400;--g2:#ffc425;--paper:#f7f5f1;--ink:#151413;--mute:#6f6a62;--mute2:#a49e93;--bd:#e6e1d8;--bdk:rgba(255,255,255,.1);--r:14px}
+@font-face{font-family:SG;src:url(fonts/sg.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:SG;src:url(fonts/sg-i.woff2) format('woff2');font-weight:700 900;font-style:italic;font-display:swap}
+:root{--ink:#0e0c09;--ink2:#16130e;--ink3:#211c15;--line:rgba(244,236,222,.13);--paper:#f4ecde;--mute:#b5ab97;--gold:#f4b400;--gold2:#ffc933;--e:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scrollbar-color:#3a3226 var(--ink)}
+body{font-family:SG,system-ui,sans-serif;background:var(--ink);color:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;caret-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a3226;border-radius:10px;border:2px solid var(--ink)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4{font-family:'Inter Tight',sans-serif;letter-spacing:-.02em;line-height:1.1}
-.w{width:min(1200px,100% - 40px);margin-inline:auto}
-.eyebrow{font-size:13px;font-weight:600;color:var(--g);letter-spacing:.02em;margin-bottom:12px;display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,transform .15s}
-.btn:active{transform:scale(.98)}
-.btn.g{background:var(--g);color:#111}
-.btn.g:hover{background:var(--g2)}
-.btn.l{border:1px solid rgba(255,255,255,.25);color:#fff}
-.btn.l:hover{border-color:#fff}
-.btn.d{border:1px solid var(--bd);background:#fff}
-.btn.d:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+svg{flex:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;transition:background .25s,color .25s,border-color .25s,transform .2s var(--e)}
+.btn:active{transform:scale(.97)}
+.btn.g{background:var(--gold);color:var(--ink)}.btn.g:hover{background:var(--gold2)}
+.btn.o{border:1.5px solid var(--line);color:var(--paper)}.btn.o:hover{border-color:var(--paper)}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:rgba(17,17,16,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bdk);color:#fff}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:44px;height:44px;border-radius:50%}
-.brand b{font-family:'Inter Tight';font-weight:800;font-size:18px}
-.brand small{display:block;font-size:12px;color:var(--mute2);font-weight:500;margin-top:-2px}
-.hd nav{display:flex;gap:30px;font-size:14px;font-weight:500;color:#d6d2ca}
-.hd nav a:hover{color:#fff}
-.hr{display:flex;align-items:center;gap:14px}
-.st{display:flex;align-items:center;gap:7px;font-size:13px;color:#d6d2ca;white-space:nowrap}
-.st i{width:8px;height:8px;border-radius:50%;background:#77736b}
-.st.on i{background:#3ecf6e}
-.hd .btn{height:42px;padding:0 18px;font-size:14px}
-@media(max-width:960px){.hd nav{display:none}}
-@media(max-width:520px){.st{display:none}.brand small{display:none}}
+.hd{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px clamp(20px,4vw,48px);transition:background .3s,backdrop-filter .3s}
+.hd.s,.hd{background:rgba(14,12,9,.94);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.brand img{width:46px;height:46px;border-radius:50%}
+.hd nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.hd nav a{color:var(--mute);transition:color .2s}.hd nav a:hover{color:var(--paper)}
+.hd .btn{height:44px;padding:0 20px;font-size:15px}
 
-/* hero */
-.hero{background:var(--k);color:#fff;padding:56px 0 64px}
-.hg{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:800}
-.hero h1 span{color:var(--g)}
-.hero .lead{color:#c9c4bb;font-size:18px;margin:20px 0 30px;max-width:480px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:grid;grid-template-columns:repeat(3,auto);gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--bdk);max-width:520px}
-.facts b{display:block;font-family:'Inter Tight';font-size:17px;font-weight:700}
-.facts span{font-size:13.5px;color:var(--mute2)}
-.hphoto{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:6/5}
-.hphoto img{width:100%;height:100%;object-fit:cover}
-.hphoto .tag{position:absolute;left:16px;bottom:16px;background:rgba(17,17,16,.86);backdrop-filter:blur(6px);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
-.hphoto .tag b{color:var(--g);font-family:'Inter Tight'}
-@media(max-width:900px){.hg{grid-template-columns:1fr;gap:32px}.hero{padding:28px 0 48px}.hphoto{order:-1;aspect-ratio:4/3}.facts{grid-template-columns:repeat(3,1fr);gap:14px}}
+/* the table: pinned scroll */
+.table{height:420vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(400px,41%) 1fr;overflow:hidden}
+.panel{display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(24px,3.6vw,56px) clamp(28px,5vh,56px);position:relative;z-index:2;background:var(--ink)}
+.panel h1{font-size:clamp(38px,4.3vw,66px);font-weight:850;line-height:1;letter-spacing:-.035em;text-wrap:balance;margin-bottom:clamp(26px,5vh,52px)}
+.panel h1 .t{color:var(--gold)}
+.plates{list-style:none;border-top:1px solid var(--line)}
+.pl{border-bottom:1px solid var(--line);position:relative}
+.pl>button{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;text-align:left;color:var(--mute);transition:color .4s var(--e)}
+.pl>button b{font-size:clamp(20px,1.7vw,25px);font-weight:750;letter-spacing:-.015em}
+.pl>button span{font-weight:600}
+.pl.on>button{color:var(--paper)}.pl.on>button span{color:var(--gold)}
+.pl .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--e)}
+.pl.on .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more p{color:var(--mute);max-width:44ch;padding-bottom:14px}
+.add{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--gold);margin-bottom:18px;height:40px}
+.add svg{width:20px;height:20px;transition:transform .3s var(--e)}
+.add:hover svg{transform:rotate(90deg)}
+.add.ok{color:var(--paper)}
+.pl i{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:0}
+.pl.on i{opacity:1}
+.photo{position:relative;overflow:hidden;background:#b88d62}
+.slide{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--e);z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:48% 62%;transform:translateX(14%);transition:transform 1.3s var(--e),filter 1.1s var(--e)}
+.slide.on{clip-path:inset(0 0 0 0);z-index:3}
+.slide.on img{transform:none}
+.slide.was{clip-path:inset(0 0 0 0);z-index:2}
+.slide.was img{transform:translateX(-10%) scale(1.02);filter:brightness(.55)}
+.photo .open{position:absolute;right:clamp(18px,2.4vw,32px);bottom:clamp(18px,3vh,32px);z-index:5;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dot{width:9px;height:9px;border-radius:50%;background:#7d7462}
+.on-now .dot{background:#3ddc84;animation:p 2.4s ease-out infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%,100%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
+.hint{position:absolute;left:clamp(18px,2.4vw,32px);bottom:clamp(18px,3vh,32px);z-index:5;display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;font-size:14px;background:rgba(244,236,222,.92);border-radius:999px;padding:10px 16px;transition:opacity .5s}
+.hint svg{width:16px;height:16px;animation:b 1.8s var(--e) infinite}
+@keyframes b{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.table.moved .hint{opacity:0}
 
 /* sections */
-section{padding:96px 0}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.sh h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-.sh p{color:var(--mute);max-width:440px}
-@media(max-width:700px){section{padding:68px 0}}
+section.s{padding:clamp(80px,12vw,150px) 0}
+.s h2{font-size:clamp(36px,5vw,72px);font-weight:850;letter-spacing:-.035em;line-height:1;text-wrap:balance;max-width:16ch}
+.s .lead{color:var(--mute);font-size:clamp(17px,1.4vw,20px);max-width:52ch;margin-top:22px}
 
-/* specialities */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:0 14px 34px rgba(20,18,15,.08);transform:translateY(-3px)}
-.card .ph{aspect-ratio:4/3;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .ph img{transform:scale(1.04)}
-.card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
-.card .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.card h3{font-size:19px;font-weight:700}
-.card .pr{font-weight:700;font-family:'Inter Tight'}
-.card p{color:var(--mute);font-size:14.5px;margin:6px 0 16px;flex:1}
-.addb{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--bd);border-radius:8px;height:38px;padding:0 14px;align-self:flex-start;transition:border-color .2s,background .2s}
-.addb:hover{border-color:var(--ink)}
-.addb.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
+/* carte */
+.carte{background:var(--paper);color:var(--ink)}
+.carte .lead{color:#5d5446}
+.carte ::selection{background:var(--ink);color:var(--paper)}
+.cg{display:grid;grid-template-columns:1fr 380px;gap:clamp(32px,5vw,80px);margin-top:clamp(40px,6vw,72px);align-items:start}
+.cg>div{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{height:42px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;color:#5d5446;border:1.5px solid rgba(14,12,9,.14);transition:all .25s}
+.tabs button:hover{border-color:var(--ink);color:var(--ink)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row{display:grid;grid-template-columns:1fr auto 44px;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(14,12,9,.12)}
+.row h3{font-size:clamp(19px,1.6vw,23px);font-weight:750;letter-spacing:-.015em;line-height:1.2}
+.row small{display:block;color:#5d5446;font-size:15px;margin-top:3px}
+.row .pr{font-weight:700;font-size:18px;white-space:nowrap}
+.plus{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(14,12,9,.2);display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+.plus svg{width:18px;height:18px}
+.plus:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.plus.ok{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.order{position:sticky;top:96px;background:var(--ink);color:var(--paper);border-radius:22px;padding:26px;box-shadow:0 24px 60px -20px rgba(14,12,9,.45)}
+.order h3{font-size:22px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.order h3 span{font-size:14px;font-weight:500;color:var(--mute)}
+.lines{list-style:none;margin:16px 0;max-height:300px;overflow:auto}
+.lines li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lines li.empty{display:block;color:var(--mute);border:0;padding:18px 0}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.q button:hover{border-color:var(--paper)}
+.q svg{width:14px;height:14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:26px;letter-spacing:-.02em;margin:6px 0 20px}
+.tot small{font-size:14px;color:var(--mute);font-weight:500}
+.order .btn{width:100%;margin-top:10px}
+.order .note{color:var(--mute);font-size:13.5px;margin-top:14px;line-height:1.45}
 
-/* menu */
-.menu{background:#fff;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.mg{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--bd);font-size:14px;font-weight:500;color:var(--mute);transition:all .2s}
-.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.row{display:grid;grid-template-columns:1fr auto 40px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--bd)}
-.row h4{font-size:16.5px;font-weight:700;font-family:'Inter Tight'}
-.row small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-.row .pr{font-weight:600;font-family:'Inter Tight';white-space:nowrap}
-.row .plus{width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);font-size:20px;line-height:1;transition:all .2s}
-.row .plus:hover{border-color:var(--ink)}
-.note{color:var(--mute2);font-size:13px;margin-top:16px}
-.cart{position:sticky;top:96px;border:1px solid var(--bd);border-radius:var(--r);padding:22px;background:var(--paper)}
-.cart h3{font-size:18px;font-weight:700;display:flex;justify-content:space-between}
-.cart h3 span{font-size:13px;color:var(--mute);font-weight:500;font-family:Inter}
-.cart ul{list-style:none;margin:16px 0;display:grid;gap:10px;min-height:24px}
-.cart li{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:14.5px}
-.cart li .q{display:inline-flex;align-items:center;gap:8px}
-.cart li .q button{width:26px;height:26px;border-radius:7px;border:1px solid var(--bd);background:#fff;line-height:1}
-.cart .empty{color:var(--mute);font-size:14px}
-.cart .tot{display:flex;justify-content:space-between;border-top:1px solid var(--bd);padding-top:14px;font-weight:700;font-family:'Inter Tight';font-size:18px}
-.cart .go{display:grid;gap:10px;margin-top:18px}
-.cart .go .btn{width:100%}
-.cart .go .btn.dk{background:var(--ink);color:#fff}
-.cart .hint{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.5}
-.mg>div{min-width:0}
-@media(max-width:980px){.mg{grid-template-columns:1fr}.cart{position:static}}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:12px 12px 12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.bar b{font-family:'Inter Tight'}
-.bar .btn{height:40px;font-size:14px}
-@media(max-width:980px){.bar.show{display:flex}}
+/* hours */
+.wk{margin-top:clamp(40px,6vw,72px)}
+.ax,.d{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.ax div{position:relative;height:22px;color:var(--mute);font-size:13px}
+.ax div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ax div span:first-child{transform:none}.ax div span:last-child{transform:translateX(-100%)}
+.d{padding:11px 0;border-top:1px solid var(--line)}
+.d>b{font-weight:600;color:var(--mute);font-size:16px}
+.d.today>b{color:var(--paper)}
+.tr{position:relative;height:38px;border-radius:999px;background:var(--ink3)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#3a3226;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-size:14px;font-weight:700;transform-origin:left;transform:scaleX(.02);transition:transform 1.2s var(--e)}
+.wk.in .bar{transform:none}
+.d.today .bar{background:var(--gold);color:var(--ink)}
+.bar em{font-style:normal;opacity:0;transition:opacity .4s .9s;white-space:nowrap}.wk.in .bar em{opacity:1}
+.now{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--paper);border-radius:2px;z-index:2}
+.now::after{content:attr(data-t);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;background:var(--paper);color:var(--ink);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
 
-/* infos */
-.ig{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.box{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:28px}
-.box h3{font-size:20px;font-weight:700;margin-bottom:6px}
-.box .open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:#f0ede6;margin-bottom:18px}
-.box .open i{width:8px;height:8px;border-radius:50%;background:#9a958c}
-.box .open.on{background:#e6f7ec;color:#17713a}.box .open.on i{background:#22a653}
-.sched div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--bd);font-size:15px}
-.sched div:last-child{border:0}
-.sched .today{font-weight:700}
-.ci div{padding:12px 0;border-bottom:1px solid var(--bd);font-size:15px}
-.ci span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
-.ci a:hover{text-decoration:underline}
-.map{margin-top:18px;border-radius:12px;overflow:hidden;height:220px;border:1px solid var(--bd)}
-.map iframe{width:100%;height:100%;border:0}
-@media(max-width:860px){.ig{grid-template-columns:1fr}}
+/* salon */
+.salon{background:var(--ink2)}
+.sg{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,96px);align-items:center}
+.sg figure{border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.sg figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s var(--e)}
+.sg figure.in img{transform:scale(1)}
+.dl{margin-top:40px;border-top:1px solid var(--line)}
+.dl div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dl dt{font-weight:700}
+.dl dd{color:var(--mute)}
 
-/* lounge */
-.lounge{background:var(--k);color:#fff}
-.lg2{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.lounge .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:560px}
-.lounge .ph img{width:100%;height:100%;object-fit:cover}
-.lounge h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-.lounge p{color:#c9c4bb;margin:16px 0 26px;max-width:500px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
-.feats div{border:1px solid var(--bdk);border-radius:12px;padding:16px}
-.feats b{display:block;font-family:'Inter Tight';font-weight:700}
-.feats small{color:var(--mute2);font-size:13.5px}
-.age{color:var(--mute2);font-size:13px;margin-top:16px}
-@media(max-width:860px){.lg2{grid-template-columns:1fr;gap:32px}.lounge .ph{aspect-ratio:4/3}}
+/* venir */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:end}
+.ct{list-style:none;margin-top:36px}
+.ct li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+.ct svg{width:22px;height:22px;color:var(--gold)}
+.ct a:hover{color:var(--gold)}
+.map{border-radius:24px;overflow:hidden;height:440px;background:var(--ink3)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
 
-footer{background:var(--k);color:var(--mute2);border-top:1px solid var(--bdk);padding:28px 0 96px;font-size:14px}
-.fg{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+/* mobile order bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 8px 8px 22px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .5s var(--e);max-width:520px;margin:0 auto}
+.mbar.show{transform:none}
+.mbar small{display:block;font-weight:500;font-size:13px}
+.mbar a{background:var(--ink);color:var(--paper);border-radius:999px;height:46px;padding:0 20px;display:flex;align-items:center;font-size:15px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--e),transform .9s var(--e)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (min-width:1001px){.mbar{display:none}}
+@media (max-width:1000px){
+ .hd nav{display:none}
+ .cg,.sg,.vg{grid-template-columns:1fr}
+ .order{position:static}
+}
+@media (max-width:900px){
+ .stage{grid-template-columns:1fr;grid-template-rows:44svh 1fr}
+ .photo{order:-1}
+ .panel{padding:22px 20px 24px;justify-content:flex-start}
+ .panel h1{font-size:clamp(28px,7.6vw,40px);margin-bottom:18px}
+ .pl>button{padding:12px 0}
+ .pl>button b{font-size:19px}
+ .more p{font-size:15px;padding-bottom:8px}
+ .add{margin-bottom:10px}
+ .photo .open{bottom:14px;right:14px;padding:9px 14px;font-size:14px}
+ .hint{display:none}
+ .hd{padding:10px 16px}
+ .hd .btn{height:40px;padding:0 16px}
+ .brand img{width:40px;height:40px}
+ .ax,.d{grid-template-columns:44px 1fr;gap:12px}
+ .bar{padding:0 12px;font-size:13px}
+ .dl div{grid-template-columns:1fr;gap:2px}
+ .map{height:320px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+ .slide{clip-path:none;opacity:0}.slide.on{opacity:1}.slide img{transform:none!important}
+ html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a12 12 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 17 9.5 9h5l3.5 8M9.5 9 8 6H5.5m9 3 1.5-3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-<header>
-  <div class="w hd">
-    <a class="brand" href="#"><img src="photos/logo.webp" alt="Logo Food Line"><span><b>Food Line</b><small>Restauration rapide · Caudry</small></span></a>
-    <nav><a href="#specialites">Spécialités</a><a href="#carte">La carte</a><a href="#infos">Horaires & accès</a><a href="#salon">Salon Vap Line</a></nav>
-    <div class="hr"><span class="st" id="st"><i></i><span>Caudry</span></span><a class="btn g" href="#carte">Commander</a></div>
-  </div>
+<header class="hd" id="hd">
+ <a class="brand" href="#"><img src="photos/logo.webp" alt="Logo Food Line" width="46" height="46">Food Line</a>
+ <nav aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#horaires">Horaires</a><a href="#salon">Le salon</a><a href="#venir">Venir</a></nav>
+ <a class="btn g" href="#carte">Commander</a>
 </header>
 
-<section class="hero">
-  <div class="w hg">
-    <div>
-      <span class="eyebrow">108 rue de Saint-Quentin, Caudry</span>
-      <h1>Burgers, tacos et chapati préparés à la commande.</h1>
-      <p class="lead">Sur place, à emporter ou livrés chez vous jusqu'à minuit en semaine, et jusqu'à 2 h le samedi.</p>
-      <div class="cta"><a class="btn g" href="#carte">Voir la carte et commander</a><a class="btn l" href="#infos">Horaires et accès</a></div>
-      <div class="facts">
-        <div><b>Sur place</b><span>et à emporter</span></div>
-        <div><b>Livraison</b><span>Uber Eats, Deliveroo</span></div>
-        <div><b>Halal</b><span>viandes au choix</span></div>
-      </div>
-    </div>
-    <div class="hphoto"><img src="photos/burger.webp" alt="Hamburger et frites servis chez Food Line"><div class="tag"><b>Hamburger + frites</b> servi chez Food Line</div></div>
+<main>
+<section class="table" id="table" aria-label="Nos plats">
+ <div class="stage">
+  <div class="panel">
+   <h1 id="h1">Food Line, le fast-food de Caudry ouvert jusqu'à 2 h.</h1>
+   <ul class="plates" id="plates"></ul>
   </div>
+  <div class="photo" id="photo">
+   <div class="hint"><svg><use href="#i-down"/></svg>Faites défiler, les plats arrivent</div>
+   <div class="open" id="open"><span class="dot"></span><span>Horaires</span></div>
+  </div>
+ </div>
 </section>
 
-<section id="specialites">
-  <div class="w">
-    <div class="sh rv"><div><span class="eyebrow">Nos spécialités</span><h2>Les plus commandés</h2></div><p>Nos plats tels qu'ils sont servis au restaurant. Ajoutez-les à votre commande en un clic.</p></div>
-    <div class="cards">
-      <article class="card rv"><div class="ph"><img src="photos/chapati.webp" alt="Chapati" loading="lazy"></div><div class="bd"><div class="tt"><h3>Chapati</h3><span class="pr">10 €</span></div><p>Pain rond fait maison, farci : viande au choix, fromage, œuf, légumes, olives.</p><button class="addb" data-add="chapati">Ajouter</button></div></article>
-      <article class="card rv"><div class="ph"><img src="photos/burger-43.webp" alt="Hamburger frites" loading="lazy"></div><div class="bd"><div class="tt"><h3>Hamburger + frites</h3><span class="pr">10 €</span></div><p>Bœuf ou poulet grillé, cheddar, salade, tomate, oignons rouges, pain brioché.</p><button class="addb" data-add="burger">Ajouter</button></div></article>
-      <article class="card rv"><div class="ph"><img src="photos/panini.webp" alt="Panini frites" loading="lazy"></div><div class="bd"><div class="tt"><h3>Panini + frites</h3><span class="pr">8 €</span></div><p>Pressé minute, garniture au choix, frites et sauce au choix.</p><button class="addb" data-add="panini">Ajouter</button></div></article>
-      <article class="card rv"><div class="ph"><img src="photos/finger-food.webp" alt="Finger food" loading="lazy"></div><div class="bd"><div class="tt"><h3>Finger food</h3><span class="pr">7 €</span></div><p>Sticks mozzarella, bouchées camembert ou nuggets, avec frites et sauce.</p><button class="addb" data-add="mozza">Ajouter</button></div></article>
-    </div>
+<section class="s carte" id="carte">
+ <div class="wrap">
+  <h2 class="rv">Toute la carte, prix compris</h2>
+  <p class="lead rv">Composez votre commande ici, puis validez-la sur Uber Eats, Deliveroo ou par téléphone. Viande halal.</p>
+  <div class="cg">
+   <div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Catégories"></div>
+    <div id="rows"></div>
+   </div>
+   <aside class="order" aria-label="Votre commande">
+    <h3>Votre commande <span id="cnt" class="num">0 article</span></h3>
+    <ul class="lines" id="lines"></ul>
+    <div class="tot"><small>Total</small><span id="tot" class="num">0,00 €</span></div>
+    <a class="btn g" href="https://www.ubereats.com/fr/store/food-line/LNNL9UbXU3yw-UHqj3tb5A" target="_blank" rel="noopener">Commander sur Uber Eats</a>
+    <a class="btn o" href="https://deliveroo.fr/fr/menu/Caudry/caudry-centre-ville/foodline" target="_blank" rel="noopener">Commander sur Deliveroo</a>
+    <a class="btn o" href="tel:+33743953850"><svg width="18" height="18"><use href="#i-phone"/></svg>Appeler, 07 43 95 38 50</a>
+    <p class="note">À emporter : appelez ou envoyez un Snap au même numéro, votre commande est prête à votre arrivée.</p>
+   </aside>
   </div>
+ </div>
 </section>
 
-<section class="menu" id="carte">
-  <div class="w">
-    <div class="sh rv"><div><span class="eyebrow">La carte</span><h2>Toute la carte</h2></div><p>Préparez votre commande ici, puis finalisez-la sur Uber Eats, Deliveroo ou par téléphone.</p></div>
-    <div class="mg">
-      <div>
-        <div class="tabs" id="tabs"></div>
-        <div id="rows"></div>
-        <p class="note">Prix indicatifs relevés sur la carte Food Line. Sauces au choix.</p>
-      </div>
-      <aside class="cart" id="cart">
-        <h3>Votre commande <span id="cnt">0 article</span></h3>
-        <ul id="lines"></ul>
-        <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
-        <div class="go">
-          <a class="btn g" href="https://www.ubereats.com/fr/store/food-line/LNNL9UbXU3yw-UHqj3tb5A" target="_blank" rel="noopener">Commander sur Uber Eats</a>
-          <a class="btn dk" href="https://deliveroo.fr/fr/menu/Caudry/caudry-centre-ville/foodline" target="_blank" rel="noopener">Commander sur Deliveroo</a>
-          <a class="btn d" href="tel:+33743953850">Appeler le 07 43 95 38 50</a>
-        </div>
-        <p class="hint">Sur place ou à emporter : montrez simplement votre commande au comptoir.</p>
-      </aside>
-    </div>
+<section class="s" id="horaires">
+ <div class="wrap">
+  <h2 class="rv">Ouvert tous les jours dès midi, tard le week-end</h2>
+  <p class="lead rv">Jusqu'à minuit en semaine, 1 h le vendredi et 2 h le samedi. Sur place, à emporter ou livré chez vous.</p>
+  <div class="wk" id="wk">
+   <div class="ax"><span></span><div><span style="left:0">12 h</span><span style="left:28.57%">16 h</span><span style="left:57.14%">20 h</span><span style="left:85.71%">minuit</span><span style="left:100%">2 h</span></div></div>
+   <div id="days"></div>
   </div>
-</section>
-<div class="bar" id="bar"><span><b id="bart">0,00 €</b> · <span id="barc">0 article</span></span><a class="btn g" href="#cart">Voir ma commande</a></div>
-
-<section id="infos">
-  <div class="w">
-    <div class="sh rv"><div><span class="eyebrow">Horaires & accès</span><h2>Nous trouver</h2></div></div>
-    <div class="ig">
-      <div class="box rv">
-        <h3>Horaires</h3>
-        <div class="open" id="open"><i></i><span>…</span></div>
-        <div class="sched" id="sched"></div>
-      </div>
-      <div class="box rv">
-        <h3>Adresse et contact</h3>
-        <div class="ci">
-          <div><span>Adresse</span>108 rue de Saint-Quentin, 59540 Caudry</div>
-          <div><span>Téléphone et Snapchat</span><a href="tel:+33743953850">07 43 95 38 50</a></div>
-          <div><span>Email</span><a href="mailto:vapline59540@gmail.com">vapline59540@gmail.com</a></div>
-        </div>
-        <div class="map"><iframe title="Plan d'accès Food Line" loading="lazy" src="https://www.google.com/maps?q=108+rue+de+Saint-Quentin,+59540+Caudry&output=embed"></iframe></div>
-      </div>
-    </div>
+  <div class="ways">
+   <a class="btn g" href="https://www.ubereats.com/fr/store/food-line/LNNL9UbXU3yw-UHqj3tb5A" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-bike"/></svg>Livraison Uber Eats</a>
+   <a class="btn o" href="https://deliveroo.fr/fr/menu/Caudry/caudry-centre-ville/foodline" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-bike"/></svg>Livraison Deliveroo</a>
   </div>
+ </div>
 </section>
 
-<section class="lounge" id="salon">
-  <div class="w lg2">
-    <div class="ph rv"><img src="photos/milkshake.webp" alt="Milkshake caramel servi au salon Vap Line" loading="lazy"></div>
-    <div class="rv">
-      <span class="eyebrow">À la même adresse</span>
-      <h2>Le salon Vap Line</h2>
-      <p>Pour prendre le temps : salon de thé et lounge, avec milkshakes, glaces et boissons fraîches. Les grands matchs y sont diffusés en direct.</p>
-      <div class="feats">
-        <div><b>Salle climatisée</b><small>Confortable toute l'année</small></div>
-        <div><b>Milkshakes et glaces</b><small>Oreo, Milka, Spéculoos</small></div>
-        <div><b>Matchs en direct</b><small>Sur grand écran</small></div>
-        <div><b>Tournois FIFA</b><small>Sur PS5</small></div>
-      </div>
-      <p class="age">Espace chicha réservé aux personnes majeures.</p>
-    </div>
+<section class="s salon" id="salon">
+ <div class="wrap sg">
+  <figure id="shake"><img src="photos/milkshake.webp" alt="Milkshake caramel servi au salon Vap Line" loading="lazy" width="1200" height="1500"></figure>
+  <div>
+   <h2 class="rv">Vap Line, le salon à la même adresse</h2>
+   <p class="lead rv">Une salle climatisée pour rester après le repas, entre amis, devant le match.</p>
+   <dl class="dl rv">
+    <div><dt>Milkshakes</dt><dd>Oreo, Milka, Spéculoos et caramel</dd></div>
+    <div><dt>Matchs</dt><dd>Les grandes affiches de foot diffusées en direct</dd></div>
+    <div><dt>Tournois</dt><dd>FIFA sur PS5, annoncés sur la page Facebook</dd></div>
+    <div><dt>Chicha</dt><dd>Espace lounge réservé aux majeurs</dd></div>
+   </dl>
   </div>
+ </div>
 </section>
 
-<footer><div class="w fg"><span>© Food Line · Vap Line, 108 rue de Saint-Quentin, Caudry</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<section class="s" id="venir">
+ <div class="wrap vg">
+  <div>
+   <h2 class="rv">108 rue de Saint-Quentin, Caudry</h2>
+   <ul class="ct rv">
+    <li><svg><use href="#i-pin"/></svg><a href="https://www.google.com/maps/dir/?api=1&amp;destination=108+rue+de+Saint-Quentin+59540+Caudry" target="_blank" rel="noopener">Itinéraire jusqu'au restaurant</a></li>
+    <li><svg><use href="#i-phone"/></svg><a href="tel:+33743953850" class="num">07 43 95 38 50, appel ou Snap</a></li>
+    <li><svg><use href="#i-mail"/></svg><a href="mailto:vapline59540@gmail.com">vapline59540@gmail.com</a></li>
+   </ul>
+  </div>
+  <div class="map rv"><iframe title="Plan d'accès Food Line" loading="lazy" src="https://www.google.com/maps?q=108+rue+de+Saint-Quentin,+59540+Caudry&amp;output=embed"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Food Line, Caudry. Viande halal.</span><span>Maquette réalisée par <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a></span></div></footer>
+
+<div class="mbar" id="mbar"><div><span id="bart" class="num">0,00 €</span><small id="barc">0 article</small></div><a href="#carte">Voir ma commande</a></div>
 
 <script>
+const P=[
+ {k:'burger',img:'t-burger',n:'Hamburger maison',d:'Bœuf ou poulet, cheddar, salade, tomate et oignons rouges, servi avec ses frites.',p:10},
+ {k:'chapati',img:'t-chapati',n:'Chapati',d:'Le pain rond grillé et farci : viande, fromage, œuf, légumes et olives. Avec frites.',p:10},
+ {k:'panini',img:'t-panini',n:'Panini + frites',d:'Pressé minute, garniture et sauce au choix.',p:8},
+ {k:'mozza',img:'t-finger',n:'Finger food',d:'Sticks mozzarella, bouchées camembert ou nuggets, avec frites et sauce.',p:7}
+];
 const M={
- "Spécialités":[["chapati","Chapati","Pain rond fait maison farci : viande, fromage, œuf, légumes, olives",10],["crousty","Tasty Crousty","Riz, poulet croustillant, 3 sauces au choix",10],["fricasse","Fricassé tunisien","Pain frit : thon, œuf, pomme de terre, olives, harissa",3]],
- "Burgers & paninis":[["burger","Hamburger + frites","Bœuf ou poulet, cheddar, salade, tomate, oignons rouges",10],["double","Menu double cheese","Deux steaks, double cheddar, frites et boisson",15],["panini","Panini + frites","Garniture et sauce au choix",8],["paninik","Menu panini kebab","Panini kebab, frites, boisson",10]],
- "Tacos & kebab":[["tacos1","Tacos 1 viande","Viande et sauce au choix",10],["tacos2","Tacos 2 viandes","Viandes et sauce au choix",13],["tacos3","Tacos 3 viandes","Viandes et sauce au choix",15],["box","Box kebab","Viande kebab et frites",13]],
- "Finger food":[["mozza","Sticks mozzarella","6 sticks, frites et sauce",7],["camembert","Bouchées camembert","6 bouchées, frites et sauce",7],["nuggets","Nuggets","Sauce au choix",7],["frites","Grande frites","",4],["fricadelle","Fricadelle","",2.5]],
+ "Spécialités":[["chapati","Chapati","Pain rond farci : viande, fromage, œuf, légumes, olives",10],["crousty","Tasty Crousty","Riz, poulet croustillant, 3 sauces au choix",10],["fricasse","Fricassé tunisien","Pain frit : thon, œuf, pomme de terre, olives, harissa",3]],
+ "Burgers et paninis":[["burger","Hamburger + frites","Bœuf ou poulet, cheddar, salade, tomate, oignons rouges",10],["double","Menu double cheese","Deux steaks, double cheddar, frites et boisson",15],["panini","Panini + frites","Garniture et sauce au choix",8],["paninik","Menu panini kebab","Panini kebab, frites, boisson",10]],
+ "Tacos et kebab":[["tacos1","Tacos 1 viande","Viande et sauce au choix",10],["tacos2","Tacos 2 viandes","Viandes et sauce au choix",13],["tacos3","Tacos 3 viandes","Viandes et sauce au choix",15],["box","Box kebab","Viande kebab et frites",13]],
+ "Finger food":[["mozza","Sticks mozzarella","6 sticks, frites et sauce",7],["camembert","Bouchées camembert","6 bouchées, frites et sauce",7],["nuggets","Nuggets","Sauce au choix",7],["frites","Grande frites","Portion à partager",4],["fricadelle","Fricadelle","",2.5]],
  "Desserts":[["nutella","Panini Nutella banane","Servi chaud",7]]
 };
 const ALL={};Object.values(M).flat().forEach(r=>ALL[r[0]]={n:r[1],p:r[3]});
 const eur=v=>v.toFixed(2).replace('.',',')+' €',art=n=>n+(n>1?' articles':' article');
+const svg=i=>`<svg><use href="#i-${i}"/></svg>`;
+
+/* the table */
+const plates=document.getElementById('plates'),photo=document.getElementById('photo'),table=document.getElementById('table');
+plates.innerHTML=P.map((x,i)=>`<li class="pl"><button type="button" data-go="${i}"><b>${x.n}</b><span class="num">${eur(x.p)}</span></button><div class="more"><div><p>${x.d}</p><button class="add" data-add="${x.k}" type="button">${svg('plus')}<span>Ajouter à ma commande</span></button></div></div><i></i></li>`).join('');
+const slides=P.map((x,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<img src="photos/${x.img}.webp" srcset="photos/${x.img}-s.webp 900w, photos/${x.img}.webp 1800w" sizes="(max-width:900px) 100vw, 60vw" alt="${x.n}, photo du restaurant" width="1800" height="1013">`;photo.insertBefore(s,photo.querySelector('.hint'));return s});
+const items=[...plates.children];let cur=-1;
+function setPlate(i){if(i===cur)return;slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('was',j===cur)});items.forEach((it,j)=>it.classList.toggle('on',j===i));cur=i}
+function onScroll(){const r=table.getBoundingClientRect(),vh=innerHeight,len=table.offsetHeight-vh,p=Math.min(Math.max(-r.top/len,0),.9999),f=p*P.length,i=Math.floor(f);
+ setPlate(i);items.forEach((it,j)=>{it.querySelector('i').style.transform=`scaleX(${j===i?f-i:0})`});
+ table.classList.toggle('moved',-r.top>40);document.getElementById('hd').classList.toggle('s',r.bottom<vh+10)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+plates.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const i=+g.dataset.go,len=table.offsetHeight-innerHeight;scrollTo({top:table.offsetTop+len*(i+.3)/P.length,behavior:'smooth'})});
+
+/* la carte */
 const tabs=document.getElementById('tabs'),rows=document.getElementById('rows');
-function show(c){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===c));rows.innerHTML=M[c].map(r=>`<div class="row"><div><h4>${r[1]}</h4>${r[2]?`<small>${r[2]}</small>`:''}</div><span class="pr">${eur(r[3])}</span><button class="plus" data-add="${r[0]}" aria-label="Ajouter ${r[1]}">+</button></div>`).join('')}
-Object.keys(M).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);tabs.appendChild(b)});show("Spécialités");
+function show(c){[...tabs.children].forEach(b=>{const on=b.textContent===c;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ rows.innerHTML=M[c].map(r=>`<div class="row"><div><h3>${r[1]}</h3>${r[2]?`<small>${r[2]}</small>`:''}</div><span class="pr num">${eur(r[3])}</span><button class="plus" data-add="${r[0]}" aria-label="Ajouter ${r[1]}">${svg('plus')}</button></div>`).join('')}
+Object.keys(M).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>show(c);tabs.appendChild(b)});show("Spécialités");
 const cart={};
 function render(){const ks=Object.keys(cart).filter(k=>cart[k]>0);let t=0,n=0;
- document.getElementById('lines').innerHTML=ks.length?ks.map(k=>{t+=cart[k]*ALL[k].p;n+=cart[k];return `<li><span>${ALL[k].n}</span><span class="q"><button data-rm="${k}" aria-label="Retirer">−</button>${cart[k]}<button data-add="${k}" aria-label="Ajouter">+</button></span><span>${eur(cart[k]*ALL[k].p)}</span></li>`}).join(''):'<li class="empty">Aucun article pour le moment.</li>';
- document.getElementById('tot').textContent=eur(t);document.getElementById('cnt').textContent=art(n);document.getElementById('bart').textContent=eur(t);document.getElementById('barc').textContent=art(n);document.getElementById('bar').classList.toggle('show',n>0);}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render();if(a.classList.contains('addb')){a.classList.add('ok');a.textContent='Ajouté';setTimeout(()=>{a.classList.remove('ok');a.textContent='Ajouter'},1200)}}
+ document.getElementById('lines').innerHTML=ks.length?ks.map(k=>{t+=cart[k]*ALL[k].p;n+=cart[k];return `<li><span>${ALL[k].n}</span><span class="q num"><button data-rm="${k}" aria-label="Retirer ${ALL[k].n}">${svg('minus')}</button>${cart[k]}<button data-add="${k}" aria-label="Ajouter ${ALL[k].n}">${svg('plus')}</button></span><span class="num">${eur(cart[k]*ALL[k].p)}</span></li>`}).join(''):'<li class="empty">Votre commande est vide. Ajoutez un plat avec le bouton +.</li>';
+ document.getElementById('tot').textContent=eur(t);document.getElementById('cnt').textContent=art(n);document.getElementById('bart').textContent=eur(t);document.getElementById('barc').textContent=art(n);document.getElementById('mbar').classList.toggle('show',n>0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render();
+  if(a.classList.contains('plus')){a.classList.add('ok');setTimeout(()=>a.classList.remove('ok'),700)}
+  if(a.classList.contains('add')){const s=a.querySelector('span');a.classList.add('ok');s.textContent='Ajouté à votre commande';setTimeout(()=>{a.classList.remove('ok');s.textContent='Ajouter à ma commande'},1400)}}
  const r=e.target.closest('[data-rm]');if(r){cart[r.dataset.rm]--;render()}});render();
-const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],close={0:24,1:24,2:24,3:24,4:24,5:25,6:26},now=new Date(),day=now.getDay(),h=now.getHours()+now.getMinutes()/60,lbl=c=>c===24?'minuit':(c-24)+' h';
-document.getElementById('sched').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===day?'today':''}"><span>${J[i]}${i===day?' (aujourd\'hui)':''}</span><span>12 h – ${lbl(close[i])}</span></div>`).join('');
-const prev=(day+6)%7;let open=false,until='';if(h>=12){open=true;until=lbl(close[day])}else if(h<close[prev]-24){open=true;until=lbl(close[prev])}
-const op=document.getElementById('open'),st=document.getElementById('st');
-if(open){op.classList.add('on');st.classList.add('on');op.lastElementChild.textContent='Ouvert maintenant, jusqu\'à '+until;st.lastElementChild.textContent='Ouvert jusqu\'à '+until}
-else{op.lastElementChild.textContent='Fermé, ouvre à 12 h';st.lastElementChild.textContent='Ouvre à 12 h'}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* live clock headline + hours chart */
+const J=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],JL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],close={0:24,1:24,2:24,3:24,4:24,5:25,6:26},lbl=c=>c===24?'minuit':(c-24)+' h';
+function state(){const now=new Date(),day=now.getDay(),h=now.getHours()+now.getMinutes()/60,prev=(day+6)%7;
+ if(h>=12)return{open:true,until:lbl(close[day]),now,row:day,x:h-12};
+ if(h<close[prev]-24)return{open:true,until:lbl(close[prev]),now,row:prev,x:h+12};
+ return{open:false,now,row:-1}}
+const today=new Date().getDay();
+document.getElementById('days').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="d${i===today?' today':''}" data-d="${i}"><b>${J[i]}</b><div class="tr" role="img" aria-label="${JL[i]} : de 12 h à ${lbl(close[i])}"><div class="bar" style="width:${(close[i]-12)/14*100}%"><em>12 h – ${lbl(close[i])}</em></div></div></div>`).join('');
+function tick(){const s=state(),hh=String(s.now.getHours()).padStart(2,'0'),mm=String(s.now.getMinutes()).padStart(2,'0'),t=`<span class="t num">${hh}:${mm}</span>`;
+ document.getElementById('h1').innerHTML=s.open?`Il est ${t} à Caudry. La cuisine tourne jusqu'à ${s.until}.`:`Il est ${t} à Caudry. On rallume les plaques à midi.`;
+ const o=document.getElementById('open');o.classList.toggle('on-now',s.open);o.lastElementChild.textContent=s.open?`Ouvert jusqu'à ${s.until}`:'Fermé, ouvre à 12 h';
+ const n=document.querySelector('.now');if(n)n.remove();
+ if(s.open){const tr=document.querySelector(`.d[data-d="${s.row}"] .tr`);if(tr){const m=document.createElement('span');m.className='now';m.dataset.t=`${hh}:${mm}`;m.style.left=(s.x/14*100)+'%';tr.appendChild(m)}}}
+tick();setInterval(tick,20000);
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rv,#wk,#shake').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
