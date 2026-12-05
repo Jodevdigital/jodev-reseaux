@@ -327,6 +327,22 @@
   }
   if (clock) { tick(); setInterval(tick, 30000); }
 
+
+  /* v8 : avis Google, « Lire la suite » */
+  document.querySelectorAll(".review").forEach(function (r) {
+    var t = r.querySelector(".r-text"), b = r.querySelector(".r-more");
+    r.classList.add("is-clamped");
+    if (t.scrollHeight > t.clientHeight + 4) {
+      b.hidden = false;
+      b.setAttribute("aria-expanded", "false");
+      b.addEventListener("click", function () {
+        var open = r.classList.toggle("is-clamped") === false;
+        b.textContent = open ? "Réduire" : "Lire la suite";
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    } else { r.classList.remove("is-clamped"); }
+  });
+
   window.addEventListener("scroll", function () {
     if (ticking) return;
     ticking = true;
