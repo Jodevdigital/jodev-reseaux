@@ -104,7 +104,7 @@ def page(slug, title, desc, live_path, en_path, crumb, body, extra_ld=None, curr
 <link rel="icon" href="{up}img/logo-jodevdigital.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<link rel="stylesheet" href="{up}style.css?v=14">
+<link rel="stylesheet" href="{up}style.css?v=15">
 <link rel="stylesheet" href="{up}pages.css?v={V}">
 <script src="{up}page.js?v={V}" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>

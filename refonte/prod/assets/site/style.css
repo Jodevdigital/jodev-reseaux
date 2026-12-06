@@ -24,7 +24,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--sugar);color:var(--ink);font:400 1.0625rem/1.6 var(--text);font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--sugar);color:var(--ink);font:400 1.0625rem/1.6 var(--text);font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ::selection{background:var(--mint);color:var(--ink)}
@@ -691,3 +691,6 @@ html{overflow-x:clip}#avis{overflow-x:clip}
 .promo a{display:inline-block;padding:.55rem .25rem;margin:-.55rem 0}
 .foot nav a,.foot-legal a{display:inline-block;padding:.45rem 0}
 .foot-zones a{display:inline-block;padding:.2rem 0}
+
+/* pied de page : nom réduit (JoDev 06/12) */
+.foot-mark{font-size:clamp(3rem,9vw,8.5rem);line-height:.9;letter-spacing:-.035em;margin-bottom:clamp(1.5rem,3.5vw,3rem)}

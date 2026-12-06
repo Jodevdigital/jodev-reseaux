@@ -1,0 +1,42 @@
+name: Correctif accueil (bloc vide, en-tête, nom du pied de page)
+on:
+  push:
+    branches: [claude/project-thread-bh5vo1]
+    paths: ['.github/workflows/correctif-accueil.yml']
+concurrency: mise-en-ligne-refonte
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Sécurité - le site en ligne doit être identique à la version précédente (rien écrasé)
+        run: |
+          git show HEAD~1:refonte/prod/assets/site/style.css > /tmp/old.css
+          curl -s -m 30 "https://jodevdigital.com/assets/site/style.css" -o /tmp/live.css
+          cmp /tmp/old.css /tmp/live.css || { echo "style.css en ligne a changé, ARRÊT"; exit 1; }
+          fail=0
+          for f in $(cd refonte/prod && find . -name '*.html' | sed 's|^\./||' | sort); do
+            p="/${f%.html}"; [ "$p" = "/index" ] && p="/"; [ "$p" = "/en/index" ] && p="/en/"
+            curl -s -m 30 --compressed "https://jodevdigital.com$p" -o /tmp/live.html
+            git show "HEAD~1:refonte/prod/$f" > /tmp/old.html
+            if cmp -s /tmp/old.html /tmp/live.html; then echo "identique $p"; else echo "DIFFÉRENT $p"; diff /tmp/old.html /tmp/live.html | head -5; fail=1; fi
+          done
+          exit $fail
+      - name: Envoi des fichiers modifiés
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30; mirror -R --verbose=1 --no-perms --parallel=4 --include-glob '*.html' --include-glob 'assets/site/style.css' --exclude-glob '*' refonte/prod public; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 8; fail=0
+          for f in $(cd refonte/prod && find . -name '*.html' | sed 's|^\./||' | sort); do
+            p="/${f%.html}"; [ "$p" = "/index" ] && p="/"; [ "$p" = "/en/index" ] && p="/en/"
+            curl -s -m 30 --compressed "https://jodevdigital.com$p" -o /tmp/live.html
+            if cmp -s "refonte/prod/$f" /tmp/live.html; then echo "OK $p"; else echo "PAS À JOUR $p"; fail=1; fi
+          done
+          curl -s "https://jodevdigital.com/assets/site/style.css?v=15" | grep -c "nom réduit" || fail=1
+          exit $fail
