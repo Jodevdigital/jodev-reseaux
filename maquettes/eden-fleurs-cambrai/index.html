@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Eden Fleurs · Fleuriste à Cambrai, avenue de la Victoire</title>
+<meta name="description" content="Eden Fleurs, fleuriste au 38 avenue de la Victoire à Cambrai : roses, bouquets, compositions, orchidées, mariages et deuil. Ouvert 7 jours sur 7, le dimanche matin aussi.">
+<meta name="theme-color" content="#10261c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --foret:#10261c;--foret2:#173427;--foret3:#21473a;
+  --feuille:#e9f0e7;--blanc:#fbfcfa;--encre:#13201a;--mute:#5d6b63;
+  --rouge:#c4172c;--rose:#ee8fae;--ivoire:#f4efe2;
+  --or:#d9b26a;--ligne:rgba(19,32,26,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--blanc);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:Urbanist,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.025em}
+.sur{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2f7a55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.r{background:var(--rouge);color:#fff}
+.btn.r:hover{background:#a8101f}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff}
+.btn.o:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn.v{background:var(--foret);color:#fff}
+.btn.v:hover{background:var(--foret3)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .3s}
+header.plein{background:rgba(16,38,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{text-decoration:none;font-family:Urbanist,sans-serif;font-weight:800;font-size:23px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav.menu a{text-decoration:none;opacity:.85}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){nav.menu{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--foret)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,28,.35) 0%,rgba(16,38,28,.15) 35%,rgba(16,38,28,.92) 100%)}
+.hero .w{position:relative;z-index:2;padding:0 0 64px}
+.hero h1{font-size:clamp(50px,7.4vw,108px)}
+.hero .lead{margin-top:16px;font-size:19.5px;max-width:560px;color:#e5efe8}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);font-weight:600;font-size:15px}
+.etat b{width:9px;height:9px;border-radius:50%;background:#aab3ae}
+.etat.ouvert b{background:#6fe29c;box-shadow:0 0 0 4px rgba(111,226,156,.25)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+section{padding:100px 0}
+.tete{max-width:680px;margin-bottom:40px}
+.tete h2{font-size:clamp(34px,4.6vw,58px);margin-top:10px}
+.tete p{margin-top:14px;color:var(--mute);font-size:18px}
+
+/* atelier des roses */
+.atelier{background:var(--foret);color:#fff}
+.atelier .sur{color:var(--or)}
+.atelier .tete p{color:#bcd0c4}
+.at-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.vue{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto}
+.vue svg{width:100%;height:100%;overflow:visible}
+.vue .rose{transform-box:fill-box;transform-origin:center;animation:eclot .6s var(--ease) both}
+@keyframes eclot{from{transform:scale(0) rotate(-60deg);opacity:0}to{transform:none;opacity:1}}
+.vue .compte{position:absolute;left:0;bottom:0;font-family:Urbanist,sans-serif}
+.vue .compte strong{display:block;font-size:clamp(56px,7vw,88px);font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}
+.vue .compte span{font-size:15px;color:#bcd0c4}
+.reglages{display:grid;gap:22px}
+.reglages h3{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bcd0c4;margin-bottom:10px}
+.nombres{display:flex;flex-wrap:wrap;gap:8px}
+.nombres button{min-width:56px;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:none;font-family:Urbanist,sans-serif;font-weight:800;font-size:18px;cursor:pointer;color:#fff;transition:background .2s,border-color .2s}
+.nombres button[aria-pressed=true]{background:#fff;color:var(--foret);border-color:#fff}
+input[type=range]{width:100%;margin-top:14px;accent-color:var(--or);height:28px}
+.couleurs{display:flex;gap:10px;flex-wrap:wrap}
+.couleurs button{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;cursor:pointer;font-weight:600;min-height:46px}
+.couleurs button i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.couleurs button[aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.1)}
+.exemple{display:flex;gap:16px;align-items:center;background:var(--foret2);border-radius:18px;padding:12px;margin-top:4px}
+.exemple img{width:110px;height:130px;object-fit:cover;object-position:50% 25%;border-radius:12px;flex:none;transition:opacity .35s}
+.exemple p{font-size:15px;color:#d3e1d8}
+.exemple b{display:block;color:#fff;font-family:Urbanist,sans-serif;font-size:20px;font-weight:800;margin-bottom:2px}
+@media (max-width:900px){.at-g{grid-template-columns:minmax(0,1fr)}.vue{max-width:380px}}
+
+/* moments */
+.mom-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mom-g figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--feuille)}
+.mom-g img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mom-g figure:hover img{transform:scale(1.05)}
+.mom-g figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 16px;background:linear-gradient(transparent,rgba(16,38,28,.85));color:#fff}
+.mom-g figcaption b{display:block;font-family:Urbanist,sans-serif;font-size:21px;font-weight:800}
+.mom-g figcaption span{font-size:14px;opacity:.9}
+@media (max-width:900px){.mom-g{grid-template-columns:1fr 1fr}}
+
+/* boutique */
+.boutique{background:var(--feuille)}
+.bt-g{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.bt-g figure{border-radius:18px;overflow:hidden;position:relative}
+.bt-g img{width:100%;height:100%;object-fit:cover}
+.bt-g figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 11px;font-size:13.5px;font-weight:600}
+.bt-g .a{grid-row:span 2}
+.bt-g .txt{background:var(--blanc);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.bt-g .txt h3{font-family:Urbanist,sans-serif;font-size:26px;font-weight:800;line-height:1.1;margin-bottom:10px}
+.bt-g .txt p{color:var(--mute);font-size:16px}
+@media (max-width:900px){.bt-g{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}.bt-g .a{grid-row:span 2}.bt-g .txt{grid-column:1/-1}}
+
+/* galerie */
+.galerie{columns:4 230px;column-gap:14px}
+.galerie img{width:100%;border-radius:14px;margin-bottom:14px;break-inside:avoid}
+@media (max-width:700px){.galerie{columns:2;column-gap:10px}.galerie img{margin-bottom:10px}}
+
+/* commande */
+.cmd-g{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+form.cmd{background:var(--feuille);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.cmd h2{grid-column:1/-1;font-size:clamp(30px,3.6vw,46px)}
+form.cmd .pl{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+form.cmd input,form.cmd select,form.cmd textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid rgba(19,32,26,.2);background:#fff;padding:0 14px;font-size:16px}
+form.cmd textarea{padding:12px 14px;min-height:90px;resize:vertical}
+form.cmd input:focus,form.cmd select:focus,form.cmd textarea:focus{outline:none;border-color:#2f7a55;box-shadow:0 0 0 3px rgba(47,122,85,.15)}
+.resume{grid-column:1/-1;background:#fff;border-radius:14px;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:12px}
+.resume i{width:14px;height:14px;border-radius:50%;flex:none}
+.err{grid-column:1/-1;color:#a3101f;font-weight:600;font-size:15px}
+.err:empty{display:none}
+form.cmd .btn{grid-column:1/-1}
+.infos{display:flex;flex-direction:column;gap:16px}
+.infos .bloc{background:var(--foret);color:#fff;border-radius:24px;padding:30px}
+.infos .bloc.clair{background:#fff;color:var(--encre);border:1px solid var(--ligne)}
+.infos h3{font-family:Urbanist,sans-serif;font-size:24px;font-weight:800;margin-bottom:12px}
+.horaires{list-style:none;font-size:15.5px}
+.horaires li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:8px}
+.horaires li.auj{background:rgba(255,255,255,.12);font-weight:700}
+.infos address{font-style:normal;line-height:1.7}
+.infos .liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.infos .liens .btn{min-height:44px;font-size:14px;padding:0 16px}
+.infos .bloc.clair .btn.o{color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(19,32,26,.3)}
+@media (max-width:900px){.cmd-g{grid-template-columns:1fr}}
+@media (max-width:560px){form.cmd{grid-template-columns:1fr;padding:24px}}
+
+footer.pied{background:var(--foret);color:#bcd0c4;padding:44px 0 60px;font-size:14.5px}
+footer.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo{margin-top:22px;font-size:12.5px;opacity:.85}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (max-width:480px){body{font-size:16px}section{padding:72px 0}.hero .lead{font-size:17.5px}.hero .w{padding-bottom:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="w hd">
+    <a class="logo" href="#haut" aria-label="Eden Fleurs, accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c-3 0-5-2-5-5 2 0 3.2.6 4 1.6C11.5 6.5 12 5 12 3c1.6 1.5 2.4 3.4 2.4 5.2C15.6 7.4 16.6 7 18 7c0 3.4-2.6 6-6 6z"/><path d="M12 18c-2.5 0-4-1.2-4.6-3 2 0 3.5.6 4.6 3z"/></svg>Eden Fleurs</a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#roses">Composer mes roses</a><a href="#moments">Pour chaque moment</a><a href="#boutique">La boutique</a><a href="#commander">Commander</a>
+    </nav>
+    <a class="btn r" href="#commander">Commander</a>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero" style="padding:0">
+  <img src="photos/facade-noel.webp" alt="La vitrine illuminée d'Eden Fleurs, avenue de la Victoire" width="1400" height="1050">
+  <div class="w">
+    <h1 class="h">Eden Fleurs</h1>
+    <p class="lead">Roses, bouquets, orchidées et compositions, au 38 avenue de la Victoire à Cambrai. Ouvert tous les jours, même le dimanche matin.</p>
+    <p class="etat" id="etat" role="status"><b></b><span>Horaires du jour</span></p>
+    <div class="ctas">
+      <a class="btn r" href="#roses">Composer mes roses</a>
+      <a class="btn o" href="tel:+33327823600">03 27 82 36 00</a>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="roses">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">L'atelier des roses</p>
+      <h2 class="h">Une rose ou cent une : composez votre bouquet</h2>
+      <p>Choisissez le nombre et la couleur, regardez votre bouquet prendre forme, puis envoyez-nous votre demande. On le prépare pour l'heure qui vous arrange.</p>
+    </div>
+    <div class="at-g">
+      <div class="vue rv" aria-live="polite">
+        <svg id="bouquet" viewBox="-110 -110 220 220" role="img" aria-label="Votre bouquet vu de dessus">
+          <defs>
+            <pattern id="tex" patternUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><image id="texImg" href="photos/texture-rouge.webp" width="200" height="200" preserveAspectRatio="xMidYMid slice"/></pattern><filter id="ombre" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-opacity=".45"/></filter>
+          </defs>
+          <circle r="104" fill="none" stroke="rgba(255,255,255,.08)" stroke-dasharray="2 5"/>
+          <g id="feuilles"></g>
+          <g id="tiges" filter="url(#ombre)"></g>
+        </svg>
+        <div class="compte"><strong id="nb">24</strong><span id="nbTxt">roses rouges</span></div>
+      </div>
+      <div class="reglages">
+        <div>
+          <h3>Nombre de roses</h3>
+          <div class="nombres" id="nombres" role="group" aria-label="Nombres courants">
+            <button type="button" data-n="1">1</button><button type="button" data-n="7">7</button><button type="button" data-n="12">12</button><button type="button" data-n="24" aria-pressed="true">24</button><button type="button" data-n="50">50</button><button type="button" data-n="101">101</button>
+          </div>
+          <label for="curseur" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nombre de roses</label>
+          <input type="range" id="curseur" min="1" max="101" value="24">
+        </div>
+        <div>
+          <h3>Couleur</h3>
+          <div class="couleurs" id="couleurs" role="group" aria-label="Couleur des roses">
+            <button type="button" data-c="rouge" aria-pressed="true"><i style="background:radial-gradient(circle at 40% 35%,#ef3b4f,#a40f22)"></i>Rouges</button>
+            <button type="button" data-c="rose" aria-pressed="false"><i style="background:radial-gradient(circle at 40% 35%,#ffc4d6,#e07399)"></i>Roses</button>
+            <button type="button" data-c="blanc" aria-pressed="false"><i style="background:radial-gradient(circle at 40% 35%,#fff,#ddd6c4)"></i>Blanches</button>
+          </div>
+        </div>
+        <div class="exemple"><img id="exImg" src="photos/roses-rouges-2.webp" alt="Bouquet de roses rouges réalisé par Eden Fleurs"><p><b id="exTitre">Le bouquet généreux</b>Exemple réalisé en boutique. Chaque bouquet est composé à la main, avec le feuillage et l'emballage de saison.</p></div>
+        <a class="btn r" href="#commander" style="justify-self:start">Demander ce bouquet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moments">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">Pour chaque moment</p>
+      <h2 class="h">Dire je t'aime, merci, félicitations ou au revoir</h2>
+    </div>
+    <div class="mom-g">
+      <figure class="rv"><img src="photos/coeur-roses.webp" alt="Cœur de roses roses" loading="lazy"><figcaption><b>Amour</b><span>Cœurs, boîtes et roses</span></figcaption></figure>
+      <figure class="rv"><img src="photos/bouquet-hortensias.webp" alt="Bouquet d'hortensias bleus et pivoines" loading="lazy"><figcaption><b>Anniversaire</b><span>Bouquets de saison</span></figcaption></figure>
+      <figure class="rv"><img src="photos/composition-champetre.webp" alt="Composition champêtre de roses pâles" loading="lazy"><figcaption><b>Mariage</b><span>Compositions et décors</span></figcaption></figure>
+      <figure class="rv"><img src="photos/composition-blanche.webp" alt="Composition de fleurs blanches" loading="lazy"><figcaption><b>Deuil</b><span>Gerbes et compositions</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="boutique" id="boutique">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">La boutique</p>
+      <h2 class="h">Des fleurs, des plantes, et de quoi faire plaisir</h2>
+    </div>
+    <div class="bt-g">
+      <figure class="a rv"><img src="photos/boutique.webp" alt="L'intérieur de la boutique Eden Fleurs" loading="lazy"><figcaption>38 avenue de la Victoire</figcaption></figure>
+      <figure class="rv"><img src="photos/boutique-orchidees.webp" alt="Orchidées et plantes en boutique" loading="lazy"><figcaption>Orchidées et plantes</figcaption></figure>
+      <figure class="rv"><img src="photos/orchidees.webp" alt="Arche d'orchidées blanches" loading="lazy"><figcaption>Compositions d'orchidées</figcaption></figure>
+      <div class="txt rv"><h3>Bougies Yankee Candle et senteurs Mathilde M.</h3><p>Pour accompagner un bouquet ou offrir un petit cadeau, retrouvez aussi bougies parfumées et parfums d'intérieur en boutique.</p></div>
+      <figure class="rv"><img src="photos/yankee-candle.webp" alt="Le présentoir de bougies Yankee Candle" loading="lazy"><figcaption>Bougies parfumées</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="creations">
+  <div class="w">
+    <div class="tete rv"><p class="sur">Nos créations</p><h2 class="h">Quelques bouquets sortis de l'atelier</h2></div>
+    <div class="galerie">
+      <img src="photos/roses-rouges-dome.webp" alt="Grand bouquet rond de roses rouges" loading="lazy">
+      <img src="photos/bouquet-pastel.webp" alt="Bouquet pastel" loading="lazy">
+      <img src="photos/composition-gateau.webp" alt="Composition de fleurs en forme de gâteau" loading="lazy">
+      <img src="photos/roses-roses.webp" alt="Bouquet de roses roses et gypsophile" loading="lazy">
+      <img src="photos/composition-printemps.webp" alt="Composition de printemps" loading="lazy">
+      <img src="photos/bouquet-roses-mauves.webp" alt="Bouquet de roses mauves" loading="lazy">
+      <img src="photos/roses-lys.webp" alt="Roses rouges et lys blancs" loading="lazy">
+      <img src="photos/hortensias-pivoines.webp" alt="Hortensias et pivoines" loading="lazy">
+      <img src="photos/boule-roses.webp" alt="Boule de roses rouges et blanches" loading="lazy">
+      <img src="photos/orchidee.webp" alt="Orchidée blanche sur bois flotté" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="commander" style="padding-top:20px">
+  <div class="w cmd-g">
+    <form class="cmd rv" id="cmd" novalidate>
+      <h2 class="h">Commander des fleurs</h2>
+      <p class="resume" id="resume"><i id="resPastille" style="background:#c4172c"></i><span id="resTxt">24 roses rouges</span></p>
+      <div><label for="occasion">Pour</label><select id="occasion"><option>Un anniversaire</option><option>Dire je t'aime</option><option>Un remerciement</option><option>Une naissance</option><option>Un mariage</option><option>Un deuil</option><option>Sans occasion</option></select></div>
+      <div><label for="date">Date de retrait</label><input type="date" id="date"></div>
+      <div><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
+      <div><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="pl"><label for="msg">Message pour la carte (facultatif)</label><textarea id="msg"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn v" type="submit">Envoyer ma demande</button>
+    </form>
+    <div class="infos">
+      <div class="bloc rv">
+        <h3>Horaires</h3>
+        <ul class="horaires" id="horaires"></ul>
+      </div>
+      <div class="bloc clair rv">
+        <h3>Nous trouver</h3>
+        <address>Eden Fleurs<br>38 avenue de la Victoire, 59400 Cambrai</address>
+        <div class="liens">
+          <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=38+avenue+de+la+Victoire+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn o" href="tel:+33327823600">03 27 82 36 00</a>
+          <a class="btn o" href="https://www.instagram.com/edenfleurscambrai/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="w">
+    <div><strong style="color:#fff">Eden Fleurs</strong><br>38 avenue de la Victoire, Cambrai</div>
+    <div>03 27 82 36 00<br>nadbouc@orange.fr</div>
+  </div>
+  <div class="w"><p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de la boutique.</p></div>
+</footer>
+
+<script>
+(function(){
+  var hd=document.getElementById('hd');
+  function sc(){hd.classList.toggle('plein',scrollY>30)}
+  addEventListener('scroll',sc,{passive:true});sc();
+
+  /* horaires */
+  var H={0:[[9,13.5]],1:[[9.5,19]],2:[[9.5,19.5]],3:[[9.5,19.5]],4:[[9.5,19.5]],5:[[9.5,19.5]],6:[[9.5,19.5]]};
+  var noms=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  function hx(v){var h=Math.floor(v),m=Math.round((v-h)*60);return h+' h'+(m?(m<10?'0':'')+m:'')}
+  var p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
+  var j={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[o.weekday],hr=+o.hour+o.minute/60;
+  var ul=document.getElementById('horaires');
+  [1,2,3,4,5,6,0].forEach(function(k){var li=document.createElement('li');if(k===j)li.className='auj';li.innerHTML='<span>'+noms[k]+'</span><span>'+H[k].map(function(c){return hx(c[0])+' – '+hx(c[1])}).join(' · ')+'</span>';ul.appendChild(li)});
+  var etat=document.getElementById('etat'),msg,ouv=H[j].filter(function(c){return hr>=c[0]&&hr<c[1]})[0];
+  if(ouv){etat.classList.add('ouvert');msg='Ouvert maintenant, jusqu\'à '+hx(ouv[1])}
+  else if(hr<H[j][0][0])msg='Fermé, ouvre aujourd\'hui à '+hx(H[j][0][0]);
+  else{var k=(j+1)%7;msg='Fermé, ouvre demain à '+hx(H[k][0][0])}
+  etat.querySelector('span').textContent=msg;
+
+  /* atelier des roses */
+  var COUL={rouge:{c:['#ff5a6b','#c4172c','#6e0b17'],nom:'rouges',p:'#c4172c'},rose:{c:['#ffe0ea','#f08fb0','#b9506f'],nom:'roses',p:'#ee8fae'},blanc:{c:['#ffffff','#efe9da','#b9b19c'],nom:'blanches',p:'#efe9da'}};
+  var EX={rouge:[[1,'roses-rouges-proches','La rose qui dit tout'],[30,'roses-rouges-2','Le bouquet généreux'],[101,'roses-rouges-dome','Le grand geste']],rose:[[20,'boite-rouge','En boîte à chapeau'],[101,'roses-roses','Le bouquet tendre']],blanc:[[20,'boite-blanche','En boîte à chapeau'],[101,'composition-blanche','Le bouquet tout en blanc']]};
+  EX.rose[0][1]='coeur-roses';EX.rose[0][2]='Le cœur de roses';
+  var svg=document.getElementById('bouquet'),gR=document.getElementById("tiges"),gF=document.getElementById('feuilles'),ns='http://www.w3.org/2000/svg';
+  var n=24,col='rouge',vu=false;
+  var nb=document.getElementById('nb'),nbTxt=document.getElementById('nbTxt'),cur=document.getElementById('curseur'),exImg=document.getElementById('exImg'),exT=document.getElementById('exTitre');
+  var GA=Math.PI*(3-Math.sqrt(5));
+  function taille(N){return Math.max(9,Math.min(46,92/Math.sqrt(N)))}
+  function pos(i,N){var r=N===1?0:(96-taille(N))*Math.sqrt((i+.5)/N),a=i*GA;return [r*Math.cos(a),r*Math.sin(a)]}
+  function rose(x,y,s,d){var g=document.createElementNS(ns,'g');g.setAttribute('class','rose');g.style.animationDelay=d+'s';
+    var c=document.createElementNS(ns,'circle');c.setAttribute('r',s);c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('fill','url(#tex)');c.setAttribute('stroke','rgba(0,0,0,.28)');c.setAttribute('stroke-width','.8');g.appendChild(c);return g;
+  }
+  function feuilles(){gF.innerHTML='';for(var k=0;k<9;k++){var a=k/9*Math.PI*2+.2,e=document.createElementNS(ns,'ellipse');e.setAttribute('rx',13);e.setAttribute('ry',30);e.setAttribute('fill',k%2?'#2c5e44':'#3d7a57');e.setAttribute('transform','rotate('+(a*180/Math.PI+90)+') translate(0 -84)');gF.appendChild(e)}}
+  function dessiner(tout){var s=taille(n);
+    if(tout||true){gR.innerHTML='';for(var i=0;i<n;i++){var p2=pos(i,n);gR.appendChild(rose(p2[0],p2[1],s,Math.min(i*0.012,0.9)))}}
+  }
+  ['rouge','rose','blanc'].forEach(function(k){var i=new Image();i.src='photos/texture-'+k+'.webp'});
+  function majCouleur(){document.getElementById('texImg').setAttribute('href','photos/texture-'+col+'.webp');if(vu)dessiner()}
+  function majTexte(){nb.textContent=n;var t=n>1?'roses '+COUL[col].nom:'rose '+COUL[col].nom.replace(/s$/,'');nbTxt.textContent=t;
+    document.getElementById('resTxt').textContent=n+' '+t;document.getElementById('resPastille').style.background=COUL[col].p;
+    var ex=EX[col].filter(function(e){return n<=e[0]})[0]||EX[col][EX[col].length-1];if(exImg.dataset.k!==ex[1]){exImg.style.opacity=0;setTimeout(function(){exImg.src='photos/'+ex[1]+'.webp';exImg.dataset.k=ex[1];exImg.onload=function(){exImg.style.opacity=1}},200)}exT.textContent=ex[2];
+    document.querySelectorAll('#nombres button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===n)})}
+  var tmr;function regler(v,vite){n=v;cur.value=v;majTexte();clearTimeout(tmr);tmr=setTimeout(dessiner,vite?60:0)}
+  document.querySelectorAll('#nombres button').forEach(function(b){b.onclick=function(){regler(+b.dataset.n)}});
+  cur.addEventListener('input',function(){regler(+cur.value,true)});
+  document.querySelectorAll('#couleurs button').forEach(function(b){b.onclick=function(){col=b.dataset.c;document.querySelectorAll('#couleurs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});majCouleur();majTexte()}});
+  feuilles();majCouleur();majTexte();
+  new IntersectionObserver(function(es){if(es[0].isIntersecting&&!vu){vu=true;dessiner()}},{threshold:.25}).observe(svg);
+
+  /* commande */
+  var f=document.getElementById('cmd'),dt=document.getElementById('date'),err=document.getElementById('err');
+  dt.min=new Date().toISOString().slice(0,10);
+  f.addEventListener('submit',function(e){e.preventDefault();var nom=document.getElementById('nom').value.trim();
+    if(!dt.value){err.textContent='Choisissez une date de retrait.';return}
+    if(!nom){err.textContent='Indiquez votre nom.';return}
+    err.textContent='';var dd=new Date(dt.value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    var corps='Bonjour,\n\nJe souhaite commander :\n- '+document.getElementById('resTxt').textContent+'\n- Pour : '+document.getElementById('occasion').value+'\n- Retrait : '+dd+'\n- Nom : '+nom+'\n- Téléphone : '+document.getElementById('tel').value+'\n- Message pour la carte : '+document.getElementById('msg').value+'\n\nMerci !';
+    location.href='mailto:nadbouc@orange.fr?subject='+encodeURIComponent('Commande de fleurs pour le '+dd)+'&body='+encodeURIComponent(corps)});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
