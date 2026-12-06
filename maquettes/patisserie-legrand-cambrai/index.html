@@ -422,7 +422,7 @@ footer.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
   /* compte à rebours jusqu'au jeudi soir */
   function cible(){var d=new Date(),j=d.getDay(),n=(4-j+7)%7;var c=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,23,59,0);if(c<d)c.setDate(c.getDate()+7);return c}
   var rb=document.getElementById('rbTxt'),j0=new Date().getDay();
-  if(j0===5||j0===6||j0===0)rb.innerHTML='<b>Commandes du week-end prochain :</b> à passer, commandez avant jeudi soir.';
+  if(j0===5||j0===6||j0===0)rb.innerHTML='<b>Pour le week-end prochain,</b> commandez avant jeudi soir.';
   function tic(){var r=Math.max(0,cible()-new Date());var j=Math.floor(r/864e5),h=Math.floor(r/36e5)%24,m=Math.floor(r/6e4)%60;
     document.getElementById('cj').textContent=j;document.getElementById('ch').textContent=(h<10?'0':'')+h;document.getElementById('cm').textContent=(m<10?'0':'')+m}
   tic();setInterval(tic,30000);
