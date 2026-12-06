@@ -1,0 +1,502 @@
+{
+ "_lisezmoi": "Règles écrites AVANT l'animation, à partir du script (qui fait quoi, où, en touchant quoi). Repère unique de la maison : trappe du salon en (0,2) au plafond z=12 = trappe du grenier en (-4.8,-7). Un point du grenier (x,y) tombe dans le salon en (x+4.8, y+9). | v3 (après le 2e refus de JoDev) : plus aucune permission de traverser plafond/cadre ; règle OUVERTURE pour le haut de l'échelle ; CONTINUITÉ de l'échelle entre tous les plans ; INVISIBLE pour la radio avant sa révélation (s3_radio).",
+ "e3_ladder": {
+  "sujets": [
+   "ladder"
+  ],
+  "traverse_permis": [
+   [
+    "^rung",
+    "^rail"
+   ],
+   [
+    "^(rail|rung)",
+    "^(hinge|foot|rubber|topbracket|hatch_open)"
+   ],
+   [
+    "^(rail|topbracket|hatch_open|rung)",
+    "^hole"
+   ]
+  ],
+  "contacts": [
+   {
+    "partie": "^rail",
+    "touche": "^(plank|floor|rug)",
+    "tol": 0.15,
+    "pourquoi": "le pied de l'échelle doit toucher le sol"
+   },
+   {
+    "partie": "^topbracket",
+    "touche": "^hatchframe",
+    "tol": 0.2,
+    "pourquoi": "les crochets du haut accrochés au cadre de la trappe"
+   }
+  ],
+  "par_ouverture": [
+   {
+    "objet": "^(rail|rung|topbracket|hatch_open)",
+    "ouverture": [
+     0,
+     2,
+     1.5,
+     1.5,
+     12.0
+    ],
+    "marge": 0.15,
+    "pourquoi": "le haut de l'échelle passe DANS la trappe, jamais dans le plâtre du plafond"
+   }
+  ],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "g3_climb": {
+  "sujets": [
+   "hero",
+   "ladder",
+   "noe"
+  ],
+  "en_l_air": [
+   "hero"
+  ],
+  "traverse_permis": [
+   [
+    "^rung",
+    "^rail"
+   ],
+   [
+    "^(rail|rung)",
+    "^(hinge|foot|rubber|topbracket|hatch_open)"
+   ],
+   [
+    "^(rail|topbracket|hatch_open|rung)",
+    "^hole"
+   ]
+  ],
+  "contacts": [
+   {
+    "partie": "^hero_shoe",
+    "touche": "^rung",
+    "tol": 0.12,
+    "pourquoi": "les 2 pieds posés sur un barreau"
+   },
+   {
+    "partie": "^hero_arm-?1$",
+    "touche": "^(rung|rail)",
+    "tol": 0.25,
+    "pourquoi": "les 2 mains tiennent l'échelle"
+   },
+   {
+    "partie": "^noe_arm1$",
+    "touche": "^rail",
+    "tol": 0.15,
+    "pourquoi": "« Noé tenait l'échelle et la lampe » : une main sur le montant, l'autre tient sa lampe"
+   }
+  ],
+  "_note": "APPUI vertical inadapté à une échelle inclinée à 70° : les pieds sur les barreaux sont contrôlés par la règle CONTACT (max 12 cm)",
+  "par_ouverture": [
+   {
+    "objet": "^(rail|rung|topbracket|hatch_open)",
+    "ouverture": [
+     0,
+     2,
+     1.5,
+     1.5,
+     12.0
+    ],
+    "marge": 0.15,
+    "pourquoi": "le haut de l'échelle passe DANS la trappe, jamais dans le plâtre du plafond"
+   }
+  ],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "visibilite": {
+   "noe": 0.4
+  }
+ },
+ "o3_lid": {
+  "sujets": [
+   "dog",
+   "trunk"
+  ],
+  "visibilite": {
+   "dog": 0.2
+  },
+  "traverse_permis": [
+   [
+    "^dog_",
+    "^dog_"
+   ],
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "_note": "images 0-10 : couvercle encore fermé, le chien est caché (c'est la révélation) ; contrôle de visibilité à partir de l'image 20"
+ },
+ "p3_dog": {
+  "sujets": [
+   "dog"
+  ],
+  "visibilite": {
+   "dog": 0.3
+  },
+  "traverse_permis": [
+   [
+    "^dog_",
+    "^dog_"
+   ],
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "_note": "pattes cachées par le bord du coffre : normal, le chien est DANS le coffre"
+ },
+ "s3_radio": {
+  "sujets": [
+   "radio"
+  ],
+  "visibilite": {
+   "radio": 0.4
+  }
+ },
+ "r3_laugh": {
+  "sujets": [
+   "radio",
+   "dog",
+   "hero",
+   "lina",
+   "noe"
+  ],
+  "visibilite": {},
+  "en_l_air": [],
+  "traverse_permis": [
+   [
+    "^dog_",
+    "^dog_"
+   ],
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "_note": "la radio n'est révélée qu'au plan s3_radio (« dans un carton, une radio… ») : avant, elle ne doit pas se voir"
+ },
+ "m3_leg": {
+  "sujets": [],
+  "loin_de": [
+   {
+    "objet": "^ceilhole",
+    "de": "^hatchframe",
+    "min": 3.0,
+    "pourquoi": "la jambe passe par la planche pourrie, PAS par la trappe"
+   }
+  ],
+  "position": [
+   {
+    "objet": "^ceilhole",
+    "xy": [
+     4.8,
+     11.0
+    ],
+    "tol": 0.6,
+    "pourquoi": "planche pourrie du grenier (0, 1 à 4) → salon (4.8, 10 à 12) ; jambe du héros grenier (0,1.6) → salon (4.8,10.6)"
+   }
+  ],
+  "traverse_permis": [
+   [
+    "^rung",
+    "^rail"
+   ],
+   [
+    "^(rail|rung)",
+    "^(hinge|foot|rubber|topbracket|hatch_open)"
+   ],
+   [
+    "^(rail|topbracket|hatch_open|rung)",
+    "^hole"
+   ]
+  ],
+  "par_ouverture": [
+   {
+    "objet": "^(rail|rung|topbracket|hatch_open)",
+    "ouverture": [
+     0,
+     2,
+     1.5,
+     1.5,
+     12.0
+    ],
+    "marge": 0.15,
+    "pourquoi": "le haut de l'échelle passe DANS la trappe, jamais dans le plâtre du plafond"
+   }
+  ],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "h3_noe": {
+  "sujets": [
+   "hero",
+   "noe"
+  ],
+  "en_l_air": [
+   "hero"
+  ],
+  "traverse_permis": [
+   [
+    "^rung",
+    "^rail"
+   ],
+   [
+    "^(rail|rung)",
+    "^(hinge|foot|rubber|topbracket|hatch_open)"
+   ],
+   [
+    "^(rail|topbracket|hatch_open|rung)",
+    "^hole"
+   ]
+  ],
+  "contacts": [
+   {
+    "partie": "^hero_shoe",
+    "touche": "^rung",
+    "tol": 0.12,
+    "pourquoi": "les 2 pieds posés sur un barreau"
+   },
+   {
+    "partie": "^hero_arm-?1$",
+    "touche": "^(rung|rail)",
+    "tol": 0.25,
+    "pourquoi": "les 2 mains tiennent l'échelle"
+   },
+   {
+    "partie": "^noe_arm1$",
+    "touche": "^rail",
+    "tol": 0.15,
+    "pourquoi": "« Noé tenait l'échelle et la lampe » : une main sur le montant, l'autre tient sa lampe"
+   }
+  ],
+  "visibilite": {
+   "hero": 0,
+   "noe": 0.4
+  },
+  "par_ouverture": [
+   {
+    "objet": "^(rail|rung|topbracket|hatch_open)",
+    "ouverture": [
+     0,
+     2,
+     1.5,
+     1.5,
+     12.0
+    ],
+    "marge": 0.15,
+    "pourquoi": "le haut de l'échelle passe DANS la trappe, jamais dans le plâtre du plafond"
+   }
+  ],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "q3_noe_dog": {
+  "sujets": [
+   "dog"
+  ],
+  "traverse_permis": [
+   [
+    "^dog_",
+    "^dog_"
+   ],
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "visibilite": {
+   "dog": 0.15
+  },
+  "_note": "chien vu de face : sa tête cache son corps, normal",
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "f3_lina": {
+  "sujets": [],
+  "continuite": [
+   {
+    "objet": "ladder",
+    "fichier": "continuite_ep03.json",
+    "tol": 0.05
+   }
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "b3_title": {
+  "sujets": [
+   "hero",
+   "lina",
+   "noe"
+  ],
+  "visibilite": {
+   "noe": 0.02
+  },
+  "traverse_permis": [
+   [
+    "^hatch$",
+    "^hatchframe"
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "_note": "trappe fermée encastrée dans son cadre ; Noé petit au 2e plan, visible"
+ },
+ "d3_hero_bat": {
+  "sujets": [
+   "hero"
+  ],
+  "traverse_permis": [
+   [
+    "^hatch$",
+    "^hatchframe"
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "u3_faces": {
+  "sujets": [
+   "hero",
+   "lina"
+  ],
+  "traverse_permis": [
+   [
+    "^hatch$",
+    "^hatchframe"
+   ]
+  ]
+ },
+ "n3_trunk": {
+  "sujets": [
+   "hero",
+   "trunk"
+  ],
+  "traverse_permis": [
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  }
+ },
+ "i3_reveal": {
+  "sujets": [
+   "hero",
+   "lina"
+  ],
+  "en_l_air": [
+   "lina"
+  ],
+  "visibilite": {
+   "lina": 0
+  },
+  "traverse_permis": [
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "_note": "Lina monte encore à l'échelle : seule sa tête dépasse de la trappe du grenier"
+ },
+ "k3_fall": {
+  "sujets": [
+   "hero",
+   "lina"
+  ],
+  "en_l_air": [
+   "hero"
+  ],
+  "traverse_permis": [
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "_note": "le héros passe une jambe dans le trou de la planche pourrie : cette jambe ne repose sur rien (normal), l'autre est allongée sur le plancher",
+  "visibilite": {
+   "lina": 0.1
+  }
+ },
+ "j3_walk": {
+  "sujets": [
+   "hero",
+   "lina"
+  ],
+  "appui_max": 0.15,
+  "visibilite": {
+   "lina": 0.1
+  },
+  "traverse_permis": [
+   [
+    "^mote",
+    "."
+   ]
+  ],
+  "invisible": {
+   "radio": 0.02
+  },
+  "_note": "marche : le pied levé à mi-pas peut être à 15 cm du sol"
+ }
+}
