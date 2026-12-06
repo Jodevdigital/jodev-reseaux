@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Legrand · Pâtissier, chocolatier et traiteur à Cambrai</title>
+<meta name="description" content="Pâtisserie Legrand, 19 rue de Selles à Cambrai : gâteaux chiffres et lettres, entremets, macarons, traiteur et salon de thé avec jardin. Commande en ligne.">
+<meta name="theme-color" content="#3a1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --prune:#3a1230;--prune2:#4d1a40;--prune3:#62264f;
+  --rose:#f3b6cf;--rose2:#fbe3ed;--lait:#fff7fa;
+  --vert:#13756f;--vert2:#0e5f5a;--jaune:#f2c230;
+  --encre:#2a0f22;--mute:#7b5d70;--ligne:rgba(42,15,34,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--lait);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:Gabarito,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.j{background:var(--jaune);color:var(--encre)}
+.btn.j:hover{background:#ffd44d}
+.btn.v{background:var(--vert);color:#fff}
+.btn.v:hover{background:var(--vert2)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);color:#fff}
+.btn.o:hover{box-shadow:inset 0 0 0 1.5px #fff}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.sur{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vert)}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.plein{background:rgba(58,18,48,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px;color:#fff}
+.logo{text-decoration:none;line-height:1}
+.logo b{display:block;font-family:Gabarito,sans-serif;font-weight:800;font-size:24px;letter-spacing:.16em}
+.logo small{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav.menu a{text-decoration:none;opacity:.82}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:920px){nav.menu{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(800px 600px at 80% 40%,var(--prune3),transparent 70%),var(--prune);color:#fff;padding:120px 0 80px;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,76px)}
+.hero .lead{margin-top:18px;font-size:19px;color:#f1dbe7;max-width:500px}
+.saisie{margin-top:32px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px}
+.saisie label{display:block;font-size:14px;font-weight:600;color:#f1dbe7;margin-bottom:10px}
+.saisie .ligne{display:flex;gap:10px}
+.saisie input{flex:1;min-width:0;min-height:56px;border-radius:14px;border:0;background:#fff;color:var(--encre);padding:0 18px;font-family:Gabarito,sans-serif;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.saisie input:focus{outline:3px solid var(--jaune);outline-offset:0}
+.decors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.decors button{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.2);background:none;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font-size:14px;font-weight:600;color:#fff;min-height:44px;transition:background .2s,border-color .2s}
+.decors button img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.decors button[aria-pressed=true]{background:#fff;color:var(--encre);border-color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.scene{position:relative;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chiffres{display:flex;justify-content:center;align-items:flex-end;gap:.02em;font-family:Gabarito,sans-serif;font-weight:900;line-height:.86;font-size:clamp(170px,22vw,330px);letter-spacing:-.02em;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45));min-height:1em}
+.chiffres.long{font-size:clamp(120px,15vw,240px)}
+.chiffres span{display:inline-block;background-image:var(--tex);background-size:auto 130%;background-position:30% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pose .7s var(--ease) both, glisse 14s ease-in-out infinite alternate}
+.chiffres span:nth-child(2){animation-delay:.08s,.0s;background-position:70% 40%}
+.chiffres span:nth-child(3){animation-delay:.16s,.0s}
+@keyframes pose{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes glisse{to{background-position:80% 60%}}
+.plateau{width:min(86%,460px);height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);margin-top:8px}
+.vrai{display:flex;align-items:center;gap:14px;margin-top:26px;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 16px 10px 10px;font-size:14px;color:#f1dbe7;max-width:420px}
+.vrai img{width:96px;height:60px;object-fit:cover;border-radius:10px;flex:none}
+.vrai b{color:#fff;display:block;font-size:15px}
+
+/* bandeau compte à rebours */
+.rebours{background:var(--vert);color:#fff}
+.rebours .w{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;flex-wrap:wrap}
+.rebours p{font-size:17px;font-weight:500}
+.rebours p b{font-weight:700}
+.compte{display:flex;gap:8px}
+.compte div{background:rgba(0,0,0,.18);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
+.compte strong{display:block;font-family:Gabarito,sans-serif;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.compte small{font-size:12px;opacity:.85}
+
+section{padding:100px 0}
+.tete{max-width:660px;margin-bottom:42px}
+.tete h2{font-size:clamp(34px,4.4vw,56px);margin-top:12px}
+.tete p{margin-top:14px;color:var(--mute);font-size:18px}
+
+/* boutique */
+.bout-g{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 260px;gap:14px}
+.bout-g figure{border-radius:18px;overflow:hidden;position:relative;background:var(--rose2)}
+.bout-g img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.bout-g figure:hover img{transform:scale(1.04)}
+.bout-g figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 11px;font-size:13.5px;font-weight:600}
+.bout-g .a{grid-row:span 2}
+.bout-g .b{grid-column:span 2}
+@media (max-width:900px){.bout-g{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.bout-g .a{grid-row:span 2}.bout-g .b{grid-column:span 2}}
+
+/* créations */
+.creations{background:#fff}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filtres button{border:1px solid var(--ligne);background:none;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14.5px;cursor:pointer;min-height:44px}
+.filtres button[aria-pressed=true]{background:var(--prune);border-color:var(--prune);color:#fff}
+.grille{columns:4 240px;column-gap:14px}
+@media (max-width:700px){.grille{columns:2;column-gap:10px}.grille figure{margin-bottom:10px}.grille figcaption{font-size:13px;padding:24px 10px 8px}}
+.grille figure{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;position:relative;transition:opacity .35s,transform .35s var(--ease)}
+.grille figure.cache{display:none}
+.grille img{width:100%;height:auto}
+.grille figcaption{position:absolute;inset:auto 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(42,15,34,.75));color:#fff;font-size:14.5px;font-weight:600}
+
+/* traiteur */
+.traiteur-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
+.traiteur-g .txt{background:var(--prune);color:#fff;border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.traiteur-g .txt h2{font-size:clamp(30px,3.4vw,42px);margin:10px 0 14px}
+.traiteur-g .txt .sur{color:var(--rose)}
+.traiteur-g .txt p{color:#f1dbe7}
+.traiteur-g figure{border-radius:22px;overflow:hidden;min-height:360px}
+.traiteur-g figure img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.traiteur-g{grid-template-columns:1fr 1fr}.traiteur-g .txt{grid-column:1/-1}.traiteur-g figure{min-height:260px}}
+
+/* salon */
+.salon{background:var(--rose2)}
+.salon-g{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.photos-salon{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:520px}
+.photos-salon figure{border-radius:18px;overflow:hidden}
+.photos-salon figure:first-child{grid-column:span 2}
+.photos-salon img{width:100%;height:100%;object-fit:cover}
+.infusions{background:#fff;border-radius:22px;padding:32px}
+.infusions h3{font-family:Gabarito,sans-serif;font-size:28px;font-weight:800;margin:0 0 6px}
+.infusions .prixu{color:var(--mute);font-size:15px;margin-bottom:16px}
+.infusions ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.infusions li{padding:10px 0;border-bottom:1px solid var(--ligne);font-weight:500;display:flex;align-items:center;gap:10px;cursor:default}
+.infusions li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--vert));flex:none;transition:transform .3s var(--ease)}
+.infusions li:hover::before{transform:scale(1.6)}
+.tasse{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:14.5px;color:var(--mute)}
+.tasse svg{flex:none}
+.tasse .v{animation:fume 2.8s ease-in-out infinite;transform-origin:bottom}
+.tasse .v:nth-child(2){animation-delay:.9s}
+@keyframes fume{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+@media (max-width:900px){.salon-g{grid-template-columns:1fr}.photos-salon{min-height:420px}}
+@media (max-width:480px){.infusions ul{grid-template-columns:1fr}}
+
+/* commande */
+.cmd-g{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+form.cmd{background:#fff;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 1px 0 var(--ligne)}
+form.cmd h2{grid-column:1/-1;font-size:clamp(30px,3.4vw,44px)}
+form.cmd .pl{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+form.cmd input,form.cmd select,form.cmd textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid rgba(42,15,34,.2);background:var(--lait);padding:0 14px;font-size:16px}
+form.cmd textarea{padding:12px 14px;min-height:96px;resize:vertical}
+form.cmd input:focus,form.cmd select:focus,form.cmd textarea:focus{outline:none;border-color:var(--vert);box-shadow:0 0 0 3px rgba(19,117,111,.15)}
+.err{grid-column:1/-1;color:#b0193f;font-weight:600;font-size:15px}
+.err:empty{display:none}
+form.cmd .btn{grid-column:1/-1}
+.infos{display:flex;flex-direction:column;gap:16px}
+.infos .bloc{background:var(--prune);color:#fff;border-radius:24px;padding:30px}
+.infos .bloc.clair{background:#fff;color:var(--encre)}
+.infos h3{font-family:Gabarito,sans-serif;font-size:24px;font-weight:800;margin-bottom:12px}
+.infos p,.infos address{font-style:normal;line-height:1.7}
+.infos .bloc p.m{color:#f1dbe7}
+.infos .liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.infos .liens .btn{min-height:44px;font-size:14px;padding:0 16px}
+.infos .bloc.clair .btn.o{color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(42,15,34,.35)}
+@media (max-width:900px){.cmd-g{grid-template-columns:1fr}}
+@media (max-width:560px){form.cmd{grid-template-columns:1fr;padding:24px}}
+
+footer.pied{background:var(--prune);color:#f1dbe7;padding:46px 0 60px;font-size:14.5px}
+footer.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.demo{margin-top:22px;font-size:12.5px;opacity:.8}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero{padding-top:100px}
+  .hero-g{grid-template-columns:minmax(0,1fr);gap:10px}
+  .scene{min-height:0;order:-1;padding:10px 0 0}
+  .chiffres{font-size:clamp(150px,46vw,300px)}
+  .chiffres.long{font-size:clamp(110px,32vw,220px)}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  section{padding:72px 0}
+  .hero .lead{font-size:17.5px}
+  .hero h1{font-size:40px}
+  .saisie{padding:16px}
+  .compte div{min-width:56px;padding:6px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="w hd">
+    <a class="logo" href="#haut" aria-label="Legrand pâtissier chocolatier, accueil"><b>LEGRAND</b><small>pâtissier · chocolatier</small></a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#haut">Gâteaux chiffres</a><a href="#boutique">La boutique</a><a href="#creations">Créations</a><a href="#traiteur">Traiteur</a><a href="#salon">Salon de thé</a>
+    </nav>
+    <a class="btn j" href="#commander">Commander</a>
+  </div>
+</header>
+
+<main id="haut">
+<section class="hero">
+  <div class="w hero-g">
+    <div>
+      <h1 class="h">Son âge, en gâteau.</h1>
+      <p class="lead">Gâteaux chiffres et lettres, entremets, macarons et chocolats, faits dans notre atelier du 19 rue de Selles à Cambrai.</p>
+      <div class="saisie">
+        <label for="texte">Écrivez un âge ou des initiales</label>
+        <div class="ligne"><input id="texte" value="30" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="aide"></div>
+        <div class="decors" role="group" aria-label="Décor du gâteau" id="decors">
+          <button type="button" aria-pressed="true" data-tex="photos/texture-fruits.webp" data-nom="Macarons et fruits rouges"><img src="photos/texture-fruits.webp" alt="">Fruits rouges</button>
+          <button type="button" aria-pressed="false" data-tex="photos/texture-chocolat.webp" data-nom="Macarons, caramel et passion"><img src="photos/texture-chocolat.webp" alt="">Gourmand</button>
+          <button type="button" aria-pressed="false" data-tex="photos/texture-blanc.webp" data-nom="Meringues et crème"><img src="photos/texture-blanc.webp" alt="">Meringues</button>
+        </div>
+      </div>
+      <div class="ctas">
+        <a class="btn j" href="#commander" id="versCmd">Commander ce gâteau</a>
+        <a class="btn o" href="#creations">Voir nos créations</a>
+      </div>
+    </div>
+    <div class="scene" aria-live="polite">
+      <div class="chiffres" id="chiffres" style="--tex:url(photos/texture-fruits.webp)" role="img" aria-label="Aperçu du gâteau 30"><span>3</span><span>0</span></div>
+      <div class="plateau" aria-hidden="true"></div>
+      <div class="vrai" id="aide"><img src="photos/gateau-30.webp" alt="Gâteau chiffre 30 réalisé par la pâtisserie"><span><b>Un vrai « 30 » de la boutique</b>Chaque gâteau est monté à la main, avec le décor de votre choix.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rebours">
+  <div class="w">
+    <p id="rbTxt"><b>Un gâteau pour le week-end ?</b> Commandez avant jeudi soir.</p>
+    <div class="compte" aria-label="Temps restant pour commander">
+      <div><strong id="cj">0</strong><small>jours</small></div>
+      <div><strong id="ch">00</strong><small>heures</small></div>
+      <div><strong id="cm">00</strong><small>minutes</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="boutique">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">La boutique</p>
+      <h2 class="h">Une vitrine qui change avec les saisons</h2>
+      <p>Pâtisseries du jour, macarons, chocolats et boîtes cadeaux, au cœur de Cambrai.</p>
+    </div>
+    <div class="bout-g">
+      <figure class="a rv"><img src="photos/facade.webp" alt="Façade de la pâtisserie Legrand, rue de Selles" loading="lazy"><figcaption>19 rue de Selles</figcaption></figure>
+      <figure class="b rv"><img src="photos/vitrine.webp" alt="La vitrine des pâtisseries" loading="lazy"><figcaption>La vitrine</figcaption></figure>
+      <figure class="rv"><img src="photos/tour-macarons.webp" alt="Pièce montée de macarons" loading="lazy"><figcaption>Pièce montée</figcaption></figure>
+      <figure class="rv"><img src="photos/boite-macarons.webp" alt="Boîte de macarons" loading="lazy"><figcaption>Macarons</figcaption></figure>
+      <figure class="b rv"><img src="photos/boutique.webp" alt="L'intérieur de la boutique" loading="lazy"><figcaption>La boutique</figcaption></figure>
+      <figure class="rv"><img src="photos/petits-fours.webp" alt="Plateau de petits fours" loading="lazy"><figcaption>Petits fours</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="creations" id="creations">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">Nos créations</p>
+      <h2 class="h">Pour un anniversaire, une fête ou juste un dimanche</h2>
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer les créations" id="filtres">
+      <button type="button" aria-pressed="true" data-f="tout">Tout</button>
+      <button type="button" aria-pressed="false" data-f="chiffre">Chiffres et lettres</button>
+      <button type="button" aria-pressed="false" data-f="entremets">Entremets</button>
+      <button type="button" aria-pressed="false" data-f="fete">Fêtes</button>
+    </div>
+    <div class="grille" id="grille">
+      <figure data-c="chiffre"><img src="photos/gateau-2.webp" alt="Gâteau chiffre 2 aux macarons et meringues" loading="lazy"><figcaption>Gâteau chiffre</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/entremets-fruits.webp" alt="Entremets chocolat aux fruits" loading="lazy"><figcaption>Entremets chocolat et fruits</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/fraisier.webp" alt="Fraisier" loading="lazy"><figcaption>Fraisier</figcaption></figure>
+      <figure data-c="fete"><img src="photos/fete-des-meres.webp" alt="Gâteau de fête des mères" loading="lazy"><figcaption>Fête des mères</figcaption></figure>
+      <figure data-c="chiffre"><img src="photos/gateau-6.webp" alt="Gâteau chiffre 6 gourmand" loading="lazy"><figcaption>Gâteau chiffre gourmand</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/dome-chocolat.webp" alt="Dôme au chocolat" loading="lazy"><figcaption>Dôme chocolat</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/couronne-macarons.webp" alt="Couronne de macarons et fruits" loading="lazy"><figcaption>Couronne aux macarons</figcaption></figure>
+      <figure data-c="fete"><img src="photos/paques.webp" alt="Gâteau de Pâques" loading="lazy"><figcaption>Pâques</figcaption></figure>
+      <figure data-c="chiffre"><img src="photos/gateau-1.webp" alt="Gâteau chiffre 1 aux fruits rouges" loading="lazy"><figcaption>Premier anniversaire</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/entremets-trio.webp" alt="Trois entremets individuels" loading="lazy"><figcaption>Entremets individuels</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/tartelette.webp" alt="Tartelette aux fruits" loading="lazy"><figcaption>Tartelette</figcaption></figure>
+      <figure data-c="fete"><img src="photos/roses.webp" alt="Arbre de roses en sucre" loading="lazy"><figcaption>Pièce décorative</figcaption></figure>
+      <figure data-c="entremets"><img src="photos/entremets-chocolat.webp" alt="Entremets au chocolat" loading="lazy"><figcaption>Entremets chocolat</figcaption></figure>
+      <figure data-c="chiffre"><img src="photos/gateau-macarons.webp" alt="Gâteau aux macarons et fruits rouges" loading="lazy"><figcaption>Macarons et fruits rouges</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="traiteur">
+  <div class="w traiteur-g">
+    <div class="txt rv">
+      <div>
+        <p class="sur">Traiteur</p>
+        <h2 class="h">Le salé aussi, pour vos réceptions</h2>
+        <p>Pièces cocktail, mignardises et buffets sucrés-salés pour un anniversaire, un baptême, un mariage ou un repas d'entreprise. Dites-nous le nombre d'invités, on s'occupe du reste.</p>
+      </div>
+      <a class="btn j" href="#commander" data-type="Traiteur / buffet">Demander un devis</a>
+    </div>
+    <figure class="rv"><img src="photos/traiteur.webp" alt="Plateau de pièces cocktail salées" loading="lazy"></figure>
+    <figure class="rv"><img src="photos/buffet.webp" alt="Buffet de mignardises pour une réception" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">Salon de thé</p>
+      <h2 class="h">Une pause au salon, ou au jardin</h2>
+      <p>Installez-vous dans le salon coloré ou, dès les beaux jours, sur la terrasse du jardin, avec une pâtisserie de la vitrine.</p>
+    </div>
+    <div class="salon-g">
+      <div class="photos-salon">
+        <figure class="rv"><img src="photos/salon.webp" alt="Le salon de thé aux murs jaunes et bleus" loading="lazy"></figure>
+        <figure class="rv"><img src="photos/jardin.webp" alt="Le jardin et ses fauteuils roses" loading="lazy"></figure>
+        <figure class="rv"><img src="photos/jardin-2.webp" alt="La terrasse du jardin" loading="lazy" style="object-position:30% 50%"></figure>
+      </div>
+      <div class="infusions rv">
+        <h3>Nos infusions</h3>
+        <p class="prixu">3,80 € la théière</p>
+        <ul>
+          <li style="--c:#c77dff">Songe merveilleux</li>
+          <li style="--c:#f2c230">Drôme des couleurs</li>
+          <li style="--c:#b5651d">Pause gourmande</li>
+          <li style="--c:#7cc36b">Tonique estival</li>
+          <li style="--c:#e07a2f">Chaleur automnale</li>
+          <li style="--c:#8fb7e0">Douceur hivernale</li>
+          <li style="--c:#4f9d69">Digestion sereine</li>
+          <li style="--c:#2bb3a3">Détox pure</li>
+          <li style="--c:#e86f9a">Flex et souplesse</li>
+          <li style="--c:#c2344a">Circul'action</li>
+          <li style="--c:#9c8ade">Zénitude</li>
+        </ul>
+        <p class="tasse"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#13756f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="v" d="M15 12c-2-3 2-4 0-7"/><path class="v" d="M22 12c-2-3 2-4 0-7"/><path d="M8 17h22v7a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z"/><path d="M30 19h2a4 4 0 0 1 0 8h-2"/></svg>Servies avec une pâtisserie au choix en vitrine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commander">
+  <div class="w cmd-g">
+    <form class="cmd rv" id="cmd" novalidate>
+      <h2 class="h">Commander un gâteau</h2>
+      <div><label for="type">Je souhaite</label>
+        <select id="type"><option>Gâteau chiffre ou lettre</option><option>Entremets</option><option>Pièce montée de macarons</option><option>Traiteur / buffet</option><option>Autre demande</option></select></div>
+      <div><label for="parts">Nombre de parts</label>
+        <select id="parts"><option>6</option><option selected>8</option><option>10</option><option>12</option><option>15</option><option>20</option><option>Plus de 20</option></select></div>
+      <div><label for="inscr">Chiffre, lettres ou message</label><input id="inscr" value="30"></div>
+      <div><label for="decor">Décor</label>
+        <select id="decor"><option>Macarons et fruits rouges</option><option>Macarons, caramel et passion</option><option>Meringues et crème</option><option>À voir ensemble</option></select></div>
+      <div><label for="retrait">Date de retrait</label><input id="retrait" type="date"></div>
+      <div><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
+      <div class="pl"><label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+      <div class="pl"><label for="msg">Précisions (allergies, thème, couleurs…)</label><textarea id="msg"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn v" type="submit">Envoyer ma commande</button>
+    </form>
+    <div class="infos">
+      <div class="bloc rv">
+        <h3>Bon à savoir</h3>
+        <p class="m">Pour un retrait le samedi ou le dimanche, passez commande avant le jeudi soir. Vous pouvez aussi commander par téléphone ou sur Messenger.</p>
+        <div class="liens"><a class="btn j" href="tel:+33752051373">07 52 05 13 73</a></div>
+      </div>
+      <div class="bloc clair rv">
+        <h3>Nous trouver</h3>
+        <address>Legrand pâtissier · chocolatier<br>19 rue de Selles, 59400 Cambrai</address>
+        <p style="margin-top:8px;color:var(--mute)">Ouvert aussi le dimanche. Horaires et nouveautés sur notre page Facebook.</p>
+        <div class="liens">
+          <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=19+rue+de+Selles+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+          <a class="btn o" href="https://www.facebook.com/profile.php?id=100057203659196" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="w">
+    <div><strong style="color:#fff">Legrand</strong> pâtissier · chocolatier · traiteur<br>19 rue de Selles, Cambrai</div>
+    <div>07 52 05 13 73<br>legrand.patissier@yahoo.fr</div>
+  </div>
+  <div class="w"><p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de la pâtisserie.</p></div>
+</footer>
+
+<script>
+(function(){
+  var hd=document.getElementById('hd');
+  function sc(){hd.classList.toggle('plein',scrollY>30)}
+  addEventListener('scroll',sc,{passive:true});sc();
+
+  /* gâteau chiffre */
+  var inp=document.getElementById('texte'),ch=document.getElementById('chiffres'),inscr=document.getElementById('inscr'),decor=document.getElementById('decor');
+  function rendre(){
+    var v=inp.value.replace(/[^0-9A-Za-zÀ-ÿ&]/g,'').toUpperCase().slice(0,3);
+    if(inp.value.toUpperCase()!==v)inp.value=v;
+    var t=v||'30';ch.innerHTML='';
+    t.split('').forEach(function(c){var s=document.createElement('span');s.textContent=c;ch.appendChild(s)});
+    ch.classList.toggle('long',t.length>2);ch.setAttribute('aria-label','Aperçu du gâteau '+t);
+    inscr.value=t;
+  }
+  inp.addEventListener('input',rendre);
+  ['photos/texture-chocolat.webp','photos/texture-blanc.webp'].forEach(function(u){var i=new Image();i.src=u});
+  var dec=document.querySelectorAll('#decors button');
+  dec.forEach(function(b,i){b.addEventListener('click',function(){
+    dec.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    ch.style.setProperty('--tex','url('+b.dataset.tex+')');decor.selectedIndex=i;rendre();
+  })});
+
+  /* compte à rebours jusqu'au jeudi soir */
+  function cible(){var d=new Date(),j=d.getDay(),n=(4-j+7)%7;var c=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,23,59,0);if(c<d)c.setDate(c.getDate()+7);return c}
+  var rb=document.getElementById('rbTxt'),j0=new Date().getDay();
+  if(j0===5||j0===6||j0===0)rb.innerHTML='<b>Commandes du week-end prochain :</b> à passer, commandez avant jeudi soir.';
+  function tic(){var r=Math.max(0,cible()-new Date());var j=Math.floor(r/864e5),h=Math.floor(r/36e5)%24,m=Math.floor(r/6e4)%60;
+    document.getElementById('cj').textContent=j;document.getElementById('ch').textContent=(h<10?'0':'')+h;document.getElementById('cm').textContent=(m<10?'0':'')+m}
+  tic();setInterval(tic,30000);
+
+  /* filtres */
+  var fb=document.querySelectorAll('#filtres button'),figs=document.querySelectorAll('#grille figure');
+  fb.forEach(function(b){b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    figs.forEach(function(f){f.classList.toggle('cache',b.dataset.f!=='tout'&&f.dataset.c!==b.dataset.f)});
+  })});
+
+  /* liens vers commande */
+  var type=document.getElementById('type');
+  document.querySelectorAll('[data-type]').forEach(function(a){a.addEventListener('click',function(){type.value=a.dataset.type})});
+  document.getElementById('versCmd').addEventListener('click',function(){type.selectedIndex=0});
+
+  /* commande */
+  var f=document.getElementById('cmd'),rt=document.getElementById('retrait'),err=document.getElementById('err');
+  var now=new Date();rt.min=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1).toISOString().slice(0,10);
+  function tropTard(){if(!rt.value)return false;var d=new Date(rt.value+'T12:00:00'),w=d.getDay();if(w!==6&&w!==0)return false;
+    var jeudi=new Date(d);jeudi.setDate(d.getDate()-(w===6?2:3));jeudi.setHours(23,59,0,0);return new Date()>jeudi}
+  rt.addEventListener('change',function(){err.textContent=tropTard()?'Pour ce week-end, les commandes étaient à passer avant jeudi soir. Appelez-nous au 07 52 05 13 73, on regarde ce qui est possible.':''});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var nom=document.getElementById('nom').value.trim();
+    if(!rt.value){err.textContent='Choisissez une date de retrait.';return}
+    if(tropTard()){err.textContent='Pour ce week-end, les commandes étaient à passer avant jeudi soir. Appelez-nous au 07 52 05 13 73, on regarde ce qui est possible.';return}
+    if(!nom){err.textContent='Indiquez votre nom.';return}
+    err.textContent='';
+    var dd=new Date(rt.value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    var corps='Bonjour,\n\nJe souhaite commander :\n- '+type.value+'\n- Inscription : '+inscr.value+'\n- Décor : '+decor.value+'\n- Parts : '+document.getElementById('parts').value+'\n- Retrait : '+dd+'\n- Nom : '+nom+'\n- Téléphone : '+document.getElementById('tel').value+'\n\n'+document.getElementById('msg').value+'\n\nMerci !';
+    location.href='mailto:legrand.patissier@yahoo.fr?subject='+encodeURIComponent('Commande pour le '+dd)+'&body='+encodeURIComponent(corps);
+  });
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
