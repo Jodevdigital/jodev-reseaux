@@ -6,128 +6,165 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Au Trésor du Nord · Bar, brasserie, friterie à Villers-en-Cauchies</title>
 <meta name="description" content="Bar, brasserie et friterie au 1 rue de Cambrai, Villers-en-Cauchies. Tout est frais et cuisiné maison.">
-<meta name="theme-color" content="#21150e">
+<meta name="theme-color" content="#1a110b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/facade.webp">
 <link rel="preload" as="image" href="photos/salle.webp">
 <style>
 :root{
-  --papier:#fbfaf7;--bois:#21150e;--bois-2:#3b2617;--chene:#a8743f;--rouge:#c8243f;--rouge-f:#9f1830;
-  --texte:#22180f;--doux:#6f6256;--trait:#e4ddd2;
+  --papier:#fbfaf7;--bois:#1a110b;--bois-2:#2b1c12;--bois-3:#3d2819;--chene:#b98650;--rouge:#d1233f;--rouge-f:#a3172f;
+  --texte:#22180f;--doux:#6f6256;--trait:#e4ddd2;--creme:#f1e7d6;
   --titre:"Young Serif",Georgia,serif;--corps:"Instrument Sans",system-ui,sans-serif;
-  --e:cubic-bezier(.22,1,.36,1);
+  --e:cubic-bezier(.22,1,.36,1);--ressort:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--papier);color:var(--texte);font-family:var(--corps);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body.visite{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.env{max-width:1220px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-h2{font-family:var(--titre);font-weight:400;font-size:clamp(36px,4.8vw,62px);line-height:1.06;letter-spacing:-.01em}
+.env{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+h2{font-family:var(--titre);font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.015em}
 
-/* ruban (repris de leur carte) */
-.ruban{display:inline-block;position:relative;background:var(--rouge);color:#fff;font-family:var(--titre);font-size:17px;padding:7px 22px;line-height:1.2}
+.ruban{display:inline-block;position:relative;background:var(--rouge);color:#fff;font-family:var(--titre);font-size:16px;padding:7px 22px;line-height:1.2;isolation:isolate}
 .ruban::before,.ruban::after{content:"";position:absolute;top:6px;bottom:-6px;width:16px;background:var(--rouge-f);z-index:-1}
 .ruban::before{left:-10px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
 .ruban::after{right:-10px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
 
-/* ---------- haut ---------- */
-.haut{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--bois);color:#fff;isolation:isolate}
-.haut .photo{position:absolute;inset:0;z-index:-2}
-.haut .photo img{width:100%;height:100%;object-fit:cover;object-position:40% 55%;transform:scale(1.12);filter:blur(10px) brightness(.7);animation:mise 2.4s var(--e) .1s forwards}
-@keyframes mise{to{transform:scale(1);filter:blur(0) brightness(1)}}
-.haut::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,11,6,.86) 0%,rgba(18,11,6,.55) 38%,rgba(18,11,6,0) 70%),linear-gradient(0deg,rgba(18,11,6,.6),rgba(18,11,6,0) 40%)}
-.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,56px);z-index:3}
+/* ================= Entrée animée ================= */
+.scene{position:relative;height:100svh;min-height:580px;overflow:hidden;background:#0c0806;color:#fff;isolation:isolate}
+.plan{position:absolute;inset:0;will-change:transform,opacity,filter}
+.plan img{width:100%;height:100%;object-fit:cover}
+.p1 img{object-position:62% 52%}.p1{transform-origin:72% 66%}
+.p2 img{object-position:40% 55%}.p2{opacity:0;transform-origin:52% 78%}
+.p3 img{object-position:50% 45%}.p3{opacity:0;transform-origin:50% 60%}
+.noir{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,8,6,0) 25%,#0c0806 75%);opacity:0;z-index:2;pointer-events:none}
+.voile{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(14,9,5,.85) 0%,rgba(14,9,5,.45) 40%,rgba(14,9,5,0) 72%),linear-gradient(0deg,rgba(14,9,5,.7),rgba(14,9,5,0) 45%),linear-gradient(180deg,rgba(14,9,5,.5),rgba(14,9,5,0) 22%)}
+.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,56px);z-index:6;opacity:0;transform:translateY(-10px)}
 .nav .m{font-family:var(--titre);font-size:21px;text-decoration:none}
-.nav nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
-.nav nav a{text-decoration:none;opacity:.88;transition:opacity .2s}
-.nav nav a:hover{opacity:1}
-.nav nav a.r{opacity:1;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:8px 16px}
-.titre{position:absolute;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);bottom:clamp(70px,12vh,120px);max-width:760px}
-.titre .ruban{opacity:0;animation:monte .8s var(--e) 1.1s forwards;margin-bottom:26px;font-size:16px}
-.titre h1{font-family:var(--titre);font-weight:400;font-size:clamp(56px,9.4vw,138px);line-height:.95;letter-spacing:-.02em}
-.titre h1 span{display:block;overflow:hidden}
-.titre h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:lettre 1s var(--e) forwards}
-.titre h1 span:nth-child(1) i{animation-delay:.5s}
-.titre h1 span:nth-child(2) i{animation-delay:.65s}
-@keyframes lettre{to{transform:none}}
-.titre p{font-size:clamp(17px,1.6vw,20px);max-width:36ch;margin-top:22px;color:#efe6dc;opacity:0;animation:monte .8s var(--e) 1.3s forwards}
-.actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px;opacity:0;animation:monte .8s var(--e) 1.45s forwards}
-@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.nav nav{display:flex;gap:4px;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px}
+.nav nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s}
+.nav nav a:hover{background:rgba(255,255,255,.14)}
+.nav nav a.r{background:#fff;color:var(--bois)}
+.enseigne{position:absolute;z-index:5;left:clamp(20px,5vw,56px);bottom:clamp(90px,14vh,140px)}
+.enseigne small{display:block;font-size:13px;letter-spacing:.06em;font-weight:600;margin-bottom:12px;opacity:.9}
+.enseigne b{display:block;font-family:var(--titre);font-weight:400;font-size:clamp(54px,9vw,140px);line-height:.92;letter-spacing:-.02em}
+.texte{position:absolute;z-index:5;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);bottom:clamp(80px,12vh,120px);max-width:760px;opacity:0}
+.texte .ruban{margin-bottom:24px}
+.texte h1{font-family:var(--titre);font-weight:400;font-size:clamp(48px,7.6vw,116px);line-height:.96;letter-spacing:-.02em}
+.texte p{font-size:clamp(17px,1.6vw,20px);max-width:38ch;margin-top:20px;color:#efe6dc}
+.actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px;opacity:0}
 .bouton{display:inline-flex;align-items:center;gap:10px;background:var(--rouge);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px;transition:background .25s,transform .2s}
 .bouton:hover{background:var(--rouge-f)}
 .bouton:active{transform:scale(.97)}
 .tel{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+.passer,.revoir{position:absolute;z-index:7;right:clamp(20px,5vw,56px);bottom:26px;font-size:13px;font-weight:600;padding:8px 0;display:flex;gap:8px;align-items:center}
+.revoir{opacity:0}
+.fil{position:absolute;z-index:7;left:0;bottom:0;height:3px;background:var(--rouge);width:0}
 
-/* ---------- bandeau ---------- */
-.bande{background:var(--bois);color:#efe6dc}
+.joue .p1{animation:p1 2.3s cubic-bezier(.55,0,.6,1) forwards}
+@keyframes p1{0%{transform:scale(1.03)}60%{transform:scale(1.28);opacity:1;filter:blur(0)}100%{transform:scale(3.6);opacity:0;filter:blur(7px)}}
+.joue .noir{animation:noir 1.1s ease-in-out 1.35s forwards}
+@keyframes noir{0%{opacity:0}45%{opacity:.95}100%{opacity:0}}
+.joue .p2{animation:p2 2.2s 1.75s forwards}
+@keyframes p2{0%{opacity:0;transform:scale(1.5);filter:blur(10px)}25%{opacity:1}55%{filter:blur(0)}100%{opacity:1;transform:scale(1.18);filter:blur(0)}}
+.joue .p3{animation:p3 1.6s var(--e) 3.55s forwards}
+@keyframes p3{0%{opacity:0;transform:scale(1.35)}40%{opacity:1}100%{opacity:1;transform:scale(1.04)}}
+.joue .enseigne{animation:sort .5s ease-in 1.4s forwards}
+@keyframes sort{to{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
+.joue .texte{animation:entre .9s var(--e) 2.4s forwards}
+@keyframes entre{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.joue .actions{animation:entre .7s var(--e) 4.1s forwards}
+.joue .nav{animation:entre .7s var(--e) 4.2s forwards}
+.joue .revoir{animation:apparait .5s ease 4.6s forwards}
+@keyframes apparait{to{opacity:1}}
+.joue .fil{animation:fil 4.6s linear forwards,cache .3s ease 4.6s forwards}
+@keyframes fil{to{width:100%}}
+@keyframes cache{to{opacity:0}}
+.joue .passer{animation:cache .3s ease 4.3s forwards}
+.fin .p1,.fin .p2{opacity:0}.fin .p3{opacity:1;transform:scale(1.04)}
+.fin .enseigne{opacity:0}.fin .texte,.fin .actions,.fin .nav,.fin .revoir{opacity:1;transform:none}
+.fin .passer,.fin .fil{display:none}
+
+/* ================= bande ================= */
+.bande{background:var(--bois);color:#efe6dc;border-top:1px solid rgba(255,255,255,.06)}
 .bande .env{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:30px;padding-bottom:30px}
-.bande b{display:block;font-family:var(--titre);font-weight:400;font-size:30px;color:#fff;line-height:1.1}
-.bande span{font-size:14px;color:#bba996}
+.bande b{display:block;font-family:var(--titre);font-weight:400;font-size:28px;color:#fff;line-height:1.15}
+.bande span{font-size:14px;color:#b5a28d}
 
-/* ---------- carte / composer ---------- */
-.carte{padding:clamp(72px,10vw,128px) 0}
-.c-tete{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:46px}
-.c-tete p{color:var(--doux);max-width:44ch}
-.c-grille{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:start}
-.rub h3{font-family:var(--titre);font-weight:400;font-size:26px;margin:0 0 6px;display:flex;align-items:baseline;justify-content:space-between}
-.rub h3 small{font-family:var(--corps);font-size:13px;color:var(--doux)}
-.rub+.rub{margin-top:38px}
-.plat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--trait);font-size:17px;transition:background .2s}
-.plat:hover{background:#f3efe8}
+/* ================= La table ================= */
+.carte{background:var(--bois);color:#efe6dc;padding:clamp(72px,10vw,120px) 0}
+.carte h2{color:#fff}
+.c-tete{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:44px}
+.c-tete p{color:#b5a28d;max-width:42ch}
+.c-grille{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:start}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.onglets button{border:1px solid #5b4330;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#d8cbbb;transition:all .2s}
+.onglets button[aria-selected=true]{background:var(--creme);color:var(--bois);border-color:var(--creme)}
+.plat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 6px;border-bottom:1px solid #3a2a1d;font-size:17px;color:#efe6dc;transition:background .2s,padding .25s var(--e)}
+.plat:hover{background:rgba(255,255,255,.04);padding-left:12px}
 .plat .n{flex:1}
-.plat .p{font-variant-numeric:tabular-nums;font-weight:600;color:var(--rouge)}
-.plat .q{min-width:34px;height:30px;border-radius:999px;border:1px solid #cfc5b7;display:grid;place-items:center;font-size:14px;font-weight:700;transition:all .2s}
-.plat.pris .q{background:var(--bois);border-color:var(--bois);color:#fff}
-.plat .vu{width:44px;height:44px;border-radius:6px;object-fit:cover;flex:none}
-.table{position:sticky;top:24px;background:var(--bois);color:#efe6dc;border-radius:10px;padding:28px;overflow:hidden}
-.table h3{font-family:var(--titre);font-weight:400;font-size:30px;color:#fff;line-height:1.1}
-.table .aide{font-size:14px;color:#bba996;margin:6px 0 18px}
-.table ul{list-style:none;min-height:60px;border-top:1px dashed #5a4433;border-bottom:1px dashed #5a4433;padding:10px 0}
-.table li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;animation:monte .35s var(--e)}
-.table li button{color:#bba996;font-size:13px;text-decoration:underline}
-.table .vide{color:#8d7a68;font-size:15px;padding:12px 0}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 20px}
-.total b{font-family:var(--titre);font-weight:400;font-size:40px;color:#fff;font-variant-numeric:tabular-nums}
-.table .bouton{width:100%;justify-content:center}
-.table .note{font-size:12.5px;color:#8d7a68;margin-top:14px}
-.barre{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--bois);color:#fff;border-radius:999px;padding:10px 10px 10px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .35s var(--e)}
-.barre.on{transform:none}
-.barre b{font-family:var(--titre);font-weight:400;font-size:20px}
-.barre span{font-size:13px;color:#bba996;display:block}
-.barre a{background:var(--rouge);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px}
-.survol{position:fixed;z-index:30;width:230px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-115%) scale(.9);transition:opacity .2s,transform .25s var(--e);box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
-.survol.on{opacity:1;transform:translate(-50%,-115%) scale(1)}
-.survol img{width:100%;height:100%;object-fit:cover}
+.plat .p{font-variant-numeric:tabular-nums;font-weight:600;color:#ff8f9f}
+.plat .q{min-width:32px;height:30px;border-radius:999px;border:1px solid #6a503b;display:grid;place-items:center;font-size:14px;font-weight:700;transition:all .2s}
+.plat.pris .q{background:var(--rouge);border-color:var(--rouge);color:#fff}
 
-/* ---------- assiettes ---------- */
-.assiettes{padding:0 0 clamp(72px,10vw,128px)}
-.a-tete{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.a-tete p{color:var(--doux)}
-.mur{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
-.mur figure{overflow:hidden;border-radius:6px;background:#ddd}
-.mur figure img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--e)}
-.mur figure:hover img{transform:scale(1.05)}
-.mur .g{grid-row:span 2}
-.mur .l{grid-column:span 2}
+.nappe{position:sticky;top:20px;border-radius:14px;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 50% 40%,rgba(255,220,170,.16),rgba(0,0,0,0) 60%),
+   repeating-linear-gradient(92deg,rgba(0,0,0,.18) 0 2px,rgba(0,0,0,0) 2px 9px),
+   repeating-linear-gradient(88deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 23px),
+   linear-gradient(180deg,#5a3a22,#3e2716);
+  box-shadow:inset 0 0 80px rgba(0,0,0,.55);padding:22px;min-height:560px;display:flex;flex-direction:column}
+.nappe .haut-t{display:flex;justify-content:space-between;align-items:center;color:#f3e6d3;font-size:14px;font-weight:600}
+.surface{position:relative;flex:1;min-height:420px;margin:14px 0}
+.vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:rgba(243,230,211,.7);font-family:var(--titre);font-size:22px;line-height:1.3;padding:0 30px}
+.assiette{position:absolute;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fffdf8 0 56%,#ece4d6 57% 60%,#fffaf2 61% 100%);
+  box-shadow:0 14px 26px -8px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.3);
+  display:grid;place-items:center;text-align:center;color:var(--texte);animation:pose .6s var(--ressort) both;cursor:pointer}
+.assiette span{font-family:var(--titre);font-size:max(11px,calc(var(--t)*.1));line-height:1.12;max-width:62%;margin-top:-8%}
+.assiette i{position:absolute;bottom:17%;font-style:normal;font-size:calc(var(--t)*.085);font-weight:700;color:var(--rouge)}
+.assiette.photo{background:#fff}
+.assiette.photo img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover}
+.assiette.photo i{bottom:-4px;background:var(--rouge);color:#fff;border-radius:999px;padding:2px 9px}
+.assiette:hover{filter:brightness(.96)}
+@keyframes pose{from{opacity:0;transform:translateY(-50px) scale(1.25) rotate(-12deg)}to{opacity:1;transform:none}}
+.addition{background:#fffaf1;color:var(--texte);border-radius:4px;padding:16px 18px;position:relative;transform:rotate(-.6deg);box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+.addition::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 6px 0,#fffaf1 5px,transparent 5.5px) 0 0/12px 6px}
+.addition .l{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.addition b{font-family:var(--titre);font-weight:400;font-size:34px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.addition small{color:var(--doux);font-size:13px}
+.addition .bouton{width:100%;justify-content:center;margin-top:12px}
 
-/* ---------- cave ---------- */
+/* ================= assiettes défilantes ================= */
+.defile{position:relative;height:300vh;background:var(--papier)}
+.defile .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.defile .tete{padding:0 clamp(20px,5vw,56px);margin-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.defile .tete p{color:var(--doux)}
+.rail{display:flex;gap:18px;padding-left:clamp(20px,5vw,56px);will-change:transform}
+.rail figure{flex:none;height:min(58vh,520px);border-radius:8px;overflow:hidden}
+.rail figure img{height:100%;width:auto;object-fit:cover}
+.rail figure.c img{aspect-ratio:3/4}
+.rail figure.l img{aspect-ratio:4/3}
+
+/* ================= cave ================= */
 .cave{background:var(--bois);color:#efe6dc;overflow:hidden}
 .cave .env{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,72px);padding-top:clamp(72px,10vw,120px);padding-bottom:clamp(72px,10vw,120px)}
-.cave h2{color:#fff}
+.cave h2{color:#fff;margin-top:24px}
 .cave p{margin-top:20px;max-width:42ch;color:#cdbfae}
-.cave figure{border-radius:8px;overflow:hidden;aspect-ratio:4/5}
-.cave figure img{width:100%;height:100%;object-fit:cover}
+.cave figure{border-radius:8px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.cave figure img{width:100%;height:115%;object-fit:cover;object-position:50% 20%;will-change:transform}
 .cave .faits{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
 .cave .faits b{display:block;font-family:var(--titre);font-weight:400;font-size:28px;color:#fff}
 .cave .faits span{font-size:14px;color:#a8977f}
 
-/* ---------- infos ---------- */
+/* ================= infos ================= */
 .infos{padding:clamp(72px,10vw,128px) 0}
 .i-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
-.facade{border-radius:8px;overflow:hidden;aspect-ratio:3/4;max-height:520px;margin-top:30px}
+.facade{border-radius:8px;overflow:hidden;aspect-ratio:3/4;max-height:540px;margin-top:30px}
 .facade img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}
 .heures div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--trait)}
 .heures div.auj{font-weight:700}
@@ -141,10 +178,15 @@ label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,select,textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid #d3c9bb;background:#fff;border-radius:6px;padding:12px 14px;color:var(--texte);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--rouge);outline-offset:1px;border-color:transparent}
 form .bouton{justify-content:center}
-
 footer{background:var(--bois);color:#a8977f;padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:14px}
 footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
+
+.barre{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--rouge);color:#fff;border-radius:999px;padding:10px 10px 10px 20px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .35s var(--e)}
+.barre.on{transform:none}
+.barre b{font-family:var(--titre);font-weight:400;font-size:20px}
+.barre span{font-size:13px;display:block}
+.barre a{background:#fff;color:var(--rouge-f);text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px}
 
 .rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .9s var(--e)}
 .rev.vu{opacity:1;transform:none}
@@ -152,34 +194,40 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
 @media (max-width:900px){
   .nav nav a:not(.r){display:none}
   .c-tete,.c-grille,.cave .env,.i-grille{grid-template-columns:1fr}
-  .table{position:relative;top:0}
-  .mur{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
-  .mur .l{grid-column:span 2}
+  .nappe{position:relative;top:0;min-height:520px}
+  .surface{min-height:340px}
   .bande .env{grid-template-columns:1fr 1fr}
   .bande .env>div:last-child{grid-column:1/-1}
+  .defile{height:auto}
+  .defile .pin{position:relative;height:auto;padding:72px 0}
+  .rail{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:20px;transform:none!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail figure{height:340px;scroll-snap-align:start}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .haut .photo img{object-position:30% 55%}
-  .haut::after{background:linear-gradient(0deg,rgba(18,11,6,.92) 0%,rgba(18,11,6,.55) 50%,rgba(18,11,6,.2) 100%)}
+  .voile{background:linear-gradient(0deg,rgba(14,9,5,.92) 0%,rgba(14,9,5,.5) 48%,rgba(14,9,5,.25) 100%)}
   .duo{grid-template-columns:1fr}
   .plat{font-size:16px}
-  .survol{display:none}
   .barre{display:flex}
+  .defile .tete{flex-direction:column;align-items:flex-start}
 }
-@media (hover:none){.survol{display:none}}
 @media (prefers-reduced-motion:reduce){
-  .haut .photo img,.titre .ruban,.titre p,.actions,.titre h1 span i{animation:none;opacity:1;transform:none;filter:none}
   .rev{opacity:1;transform:none;transition:none}
+  .assiette{animation:none}
 }
 </style>
 </head>
-<body>
+<body class="visite">
 
-<header class="haut">
-  <div class="photo"><img src="photos/salle.webp" alt="Le bar du Trésor du Nord : tonneaux, lampes anciennes et vieux comptoir en bois"></div>
+<section class="scene" id="scene" aria-label="Entrée au Trésor du Nord">
+  <div class="plan p1"><img src="photos/facade.webp" alt="La façade en briques et l'enseigne rouge Au trésor du Nord"></div>
+  <div class="plan p2"><img src="photos/salle.webp" alt="Le bar : tonneaux, lampes anciennes et comptoir en bois"></div>
+  <div class="plan p3"><img src="photos/cave.webp" alt="Un verre de vin devant le comptoir en tonneaux"></div>
+  <div class="noir"></div>
+  <div class="voile"></div>
   <div class="nav">
-    <a class="m" href="#">Au trésor du Nord</a>
+    <a class="m" href="#scene">Au trésor du Nord</a>
     <nav aria-label="Menu">
       <a href="#carte">La carte</a>
       <a href="#cave">La Cave à Fifi</a>
@@ -187,17 +235,21 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
       <a class="r" href="#reserver">Réserver</a>
     </nav>
   </div>
-  <div class="titre">
+  <div class="enseigne"><small>1 rue de Cambrai · Villers-en-Cauchies</small><b>Au trésor<br>du Nord</b></div>
+  <div class="texte">
     <span class="ruban">Tout est frais et cuisiné maison</span>
-    <h1><span><i>Au trésor</i></span><span><i>du Nord</i></span></h1>
-    <p>Bar, brasserie et friterie à Villers-en-Cauchies, entre Cambrai et Valenciennes. Ouvert du mardi au dimanche dès 8 h.</p>
+    <h1>Poussez la porte,<br>on s'occupe du reste.</h1>
+    <p>Bar, brasserie et friterie entre Cambrai et Valenciennes. Ouvert du mardi au dimanche, dès 8 h.</p>
     <div class="actions">
-      <a class="bouton" href="#carte">Voir la carte
+      <a class="bouton" href="#carte">Composer ma table
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <a class="tel" href="tel:+33327790299">03 27 79 02 99</a>
     </div>
   </div>
-</header>
+  <button class="passer" id="passer" type="button">Passer</button>
+  <button class="revoir" id="revoir" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Revoir l'entrée</button>
+  <div class="fil"></div>
+</section>
 
 <section class="bande">
   <div class="env">
@@ -210,40 +262,38 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
 <section class="carte" id="carte">
   <div class="env">
     <div class="c-tete rev">
-      <h2>Composez votre table, on vous la garde.</h2>
-      <p>Touchez un plat pour l'ajouter à votre table : le total se calcule tout seul, et vous envoyez votre réservation avec vos envies. Les prix sont ceux de la carte.</p>
+      <h2>Dressez votre table avant même d'arriver.</h2>
+      <p>Touchez un plat : son assiette se pose sur la table et l'addition se calcule toute seule. Vous réservez ensuite avec vos envies. Les prix sont ceux de la carte.</p>
     </div>
     <div class="c-grille">
-      <div id="liste"></div>
-      <aside class="table rev" aria-live="polite">
-        <h3>Votre table</h3>
-        <p class="aide">Ajoutez autant de plats que de convives.</p>
-        <ul id="choix"></ul>
-        <div class="total"><span>Total estimé</span><b id="total">0,00 €</b></div>
-        <a class="bouton" href="#reserver" id="versResa">Réserver avec ce choix</a>
-        <p class="note">Rien n'est payé en ligne : le restaurant confirme par e-mail ou par téléphone.</p>
-      </aside>
+      <div>
+        <div class="onglets" role="tablist" id="onglets"></div>
+        <div id="liste"></div>
+      </div>
+      <div class="nappe rev" aria-live="polite">
+        <div class="haut-t"><span>Votre table</span><span id="nb">0 assiette</span></div>
+        <div class="surface" id="surface"><p class="vide" id="vide">La table est mise.<br>Choisissez vos plats à gauche.</p></div>
+        <div class="addition">
+          <div class="l"><small>L'addition (estimation)</small><b id="total">0,00 €</b></div>
+          <a class="bouton" href="#reserver">Réserver avec ce choix</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<div class="barre" id="barre"><div><span id="bn">0 plat</span><b id="bt">0,00 €</b></div><a href="#reserver">Réserver</a></div>
-<div class="survol" id="survol" aria-hidden="true"><img alt=""></div>
 
-<section class="assiettes">
-  <div class="env">
-    <div class="a-tete rev">
-      <h2>Dans les assiettes</h2>
-      <p>Photos prises par les clients, à table.</p>
-    </div>
-    <div class="mur rev">
-      <figure class="g"><img src="photos/tartare.webp" alt="Tartare de bœuf maison" loading="lazy"></figure>
-      <figure><img src="photos/moules.webp" alt="Une marmite de moules et ses frites" loading="lazy"></figure>
-      <figure><img src="photos/plat-1.webp" alt="Viande en sauce aux champignons et frites" loading="lazy"></figure>
-      <figure class="g"><img src="photos/burger-2.webp" alt="Hamburger maison et frites" loading="lazy"></figure>
+<section class="defile" id="assiettes">
+  <div class="pin">
+    <div class="tete rev"><h2>Dans les assiettes</h2><p>Photos prises par les clients, à table.</p></div>
+    <div class="rail" id="rail">
+      <figure class="l"><img src="photos/tartare.webp" alt="Tartare de bœuf maison" loading="lazy"></figure>
+      <figure class="c"><img src="photos/burger-2.webp" alt="Hamburger maison et frites" loading="lazy"></figure>
+      <figure class="l"><img src="photos/moules.webp" alt="Une marmite de moules et ses frites" loading="lazy"></figure>
+      <figure class="l"><img src="photos/burger.webp" alt="Hamburger maison, vue de près" loading="lazy"></figure>
+      <figure class="c"><img src="photos/plat-2.webp" alt="Viande aux oignons et frites" loading="lazy"></figure>
       <figure class="l"><img src="photos/volaille.webp" alt="Volaille en sauce crème et frites" loading="lazy"></figure>
-      <figure><img src="photos/plat-2.webp" alt="Viande aux oignons et frites" loading="lazy"></figure>
-      <figure><img src="photos/plat-4.webp" alt="Plat mijoté et frites" loading="lazy"></figure>
-      <figure class="l"><img src="photos/plat-3.webp" alt="Émincé de viande, poivrons et frites" loading="lazy"></figure>
+      <figure class="c"><img src="photos/plat-4.webp" alt="Plat mijoté et frites" loading="lazy"></figure>
+      <figure class="l"><img src="photos/plat-3.webp" alt="Émincé de viande et frites" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -252,14 +302,14 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
   <div class="env">
     <div class="rev">
       <span class="ruban">La Cave à Fifi</span>
-      <h2 style="margin-top:24px">Une bouteille au choix, à déguster sur place.</h2>
+      <h2>Une bouteille au choix, à déguster sur place.</h2>
       <p>Derrière le comptoir, les tonneaux et les étagères en bois : on choisit sa bouteille dans la cave de Fifi et on la déguste à table, avec une planche apéro ou une assiette de fromage.</p>
       <div class="faits">
         <div><b>10,50 €</b><span>planche apéro pour 2</span></div>
         <div><b>6,50 €</b><span>assiette de fromage</span></div>
       </div>
     </div>
-    <figure class="rev"><img src="photos/cave.webp" alt="Un verre de vin blanc devant le comptoir en tonneaux" loading="lazy"></figure>
+    <figure class="rev"><img id="caveImg" src="photos/salle.webp" alt="Le comptoir en tonneaux et les lampes anciennes" loading="lazy" style="object-position:30% 50%"></figure>
   </div>
 </section>
 
@@ -274,7 +324,7 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
       <div class="coord">
         <span>Téléphone : <a href="tel:+33327790299">03 27 79 02 99</a></span>
         <span>E-mail : <a href="mailto:philippegerand@yahoo.fr">philippegerand@yahoo.fr</a></span>
-        <span>Sur place, à emporter</span>
+        <span>Sur place ou à emporter</span>
       </div>
       <form id="reserver" novalidate>
         <h3>Réserver une table</h3>
@@ -287,7 +337,7 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
           <label>Heure<select name="heure"><option>12 h 00</option><option>12 h 30</option><option>13 h 00</option><option>19 h 00</option><option>19 h 30</option><option>20 h 00</option></select></label>
         </div>
         <label>Couverts<select name="pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8 et plus</option></select></label>
-        <label>Vos envies (rempli par « Votre table »)<textarea name="envies" id="envies" rows="3"></textarea></label>
+        <label>Vos envies (remplies par « Votre table »)<textarea name="envies" id="envies" rows="3"></textarea></label>
         <button class="bouton" type="submit">Envoyer ma demande</button>
       </form>
     </div>
@@ -301,47 +351,79 @@ footer b{font-family:var(--titre);font-weight:400;color:#fff;font-size:22px}
     <span>Photos : clients sur Google · Maquette JoDev Digital</span>
   </div>
 </footer>
+<div class="barre" id="barre"><div><span id="bn">0 plat</span><b id="bt">0,00 €</b></div><a href="#reserver">Réserver</a></div>
 
 <script>
 (function(){
-  /* carte recopiée du menu du restaurant */
+  /* ---------- entrée ---------- */
+  var scene=document.getElementById('scene'),body=document.body,reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,tm;
+  function finir(){scene.classList.remove('joue');scene.classList.add('fin');body.classList.remove('visite');clearTimeout(tm)}
+  function jouer(){if(reduit){finir();return}scrollTo(0,0);body.classList.add('visite');scene.classList.remove('fin','joue');void scene.offsetWidth;scene.classList.add('joue');clearTimeout(tm);tm=setTimeout(function(){body.classList.remove('visite')},4600)}
+  var im=[].slice.call(scene.querySelectorAll('.plan img')),n=0;
+  function pret(){if(++n===im.length)jouer()}
+  im.forEach(function(i){if(i.complete)pret();else{i.onload=pret;i.onerror=pret}});
+  setTimeout(function(){if(n<im.length){n=im.length;jouer()}},3500);
+  document.getElementById('passer').onclick=finir;document.getElementById('revoir').onclick=jouer;
+  scene.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){if(body.classList.contains('visite'))finir()})});
+
+  /* ---------- carte (recopiée du menu) ---------- */
   var C=[
-    {t:'Les plats',l:[['Bavette d\'aloyau à l\'échalote',16.5],['Tartare de bœuf maison',17.5,'tartare'],['Émincé de volaille à la normande',15.5],['Filet mignon sauce maroilles',15.5],['Salade de chèvre chaud au miel',15.5],['Hamburger maison (220 g)',15.5,'burger'],['Andouillette de Troyes',15.5],['Carbonade flamande',16.5],['Magret de canard au miel',19.5],['RIB\'s maison',15.5],['½ poulet rôti',13.5],['Welsh royal',15.5],['Fish & chips',15.5],['Darne de saumon sauce béarnaise',16.5],['Tripes maison',17.5]]},
-    {t:'Pour commencer',l:[['Planche apéro 2 personnes',10.5],['Assiette de fromage',6.5]]},
-    {t:'Les desserts',l:[['Tartelette Tatin et sa boule vanille',6.5],['Fondant au chocolat, crème anglaise',6.5],['Tartelette au citron meringuée',6.5],['Banana split',7.5],['Pêche Melba',7.5],['Poire Belle Hélène',7.5],['Profiteroles',7.5],['Coupe de glace, 2 boules',5.5]]},
-    {t:'Pour les petits',l:[['Menu enfant (soda, plat, dessert)',9]]}
+    {t:'Les plats',k:1,l:[['Bavette d\'aloyau à l\'échalote',16.5],['Tartare de bœuf maison',17.5,'tartare','50% 45%'],['Émincé de volaille à la normande',15.5],['Filet mignon sauce maroilles',15.5],['Salade de chèvre chaud au miel',15.5],['Hamburger maison (220 g)',15.5,'burger','40% 55%'],['Andouillette de Troyes',15.5],['Carbonade flamande',16.5],['Magret de canard au miel',19.5],['RIB\'s maison',15.5],['½ poulet rôti',13.5],['Welsh royal',15.5],['Fish & chips',15.5],['Darne de saumon sauce béarnaise',16.5],['Tripes maison',17.5]]},
+    {t:'Pour commencer',k:.85,l:[['Planche apéro 2 personnes',10.5],['Assiette de fromage',6.5]]},
+    {t:'Desserts',k:.8,l:[['Tartelette Tatin, boule vanille',6.5],['Fondant au chocolat, crème anglaise',6.5],['Tartelette au citron meringuée',6.5],['Banana split',7.5],['Pêche Melba',7.5],['Poire Belle Hélène',7.5],['Profiteroles',7.5],['Coupe de glace, 2 boules',5.5]]},
+    {t:'Enfants',k:.8,l:[['Menu enfant (soda, plat, dessert)',9]]}
   ];
-  var q={},liste=document.getElementById('liste'),choix=document.getElementById('choix'),tot=document.getElementById('total');
-  var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
-  liste.innerHTML=C.map(function(r,ri){return '<div class="rub rev"><h3>'+r.t+(ri===0?'<small>touchez pour ajouter</small>':'')+'</h3>'+r.l.map(function(p,pi){var id=ri+'-'+pi;return '<button class="plat" type="button" data-id="'+id+'"'+(p[2]?' data-ph="'+p[2]+'"':'')+'><span class="n">'+p[0]+'</span><span class="p">'+eur(p[1])+'</span><span class="q" aria-label="quantité">+</span></button>'}).join('')+'</div>'}).join('');
-  function trouve(id){var a=id.split('-');return C[a[0]].l[a[1]]}
-  function rendu(){
-    var ids=Object.keys(q).filter(function(k){return q[k]>0}),t=0;
-    choix.innerHTML=ids.length?ids.map(function(id){var p=trouve(id);t+=p[1]*q[id];return '<li><span>'+q[id]+' × '+p[0]+'</span><button type="button" data-moins="'+id+'">retirer</button></li>'}).join(''):'<li class="vide">Aucun plat pour l\'instant.</li>';
-    tot.textContent=eur(t);var n=ids.reduce(function(s,id){return s+q[id]},0);document.getElementById('bt').textContent=eur(t);document.getElementById('bn').textContent=n+(n>1?' plats choisis':' plat choisi');document.getElementById('barre').classList.toggle('on',n>0);
-    document.querySelectorAll('.plat').forEach(function(b){var n=q[b.dataset.id]||0;b.classList.toggle('pris',n>0);b.querySelector('.q').textContent=n>0?n:'+'});
-    document.getElementById('envies').value=ids.map(function(id){return q[id]+' × '+trouve(id)[0]}).join(', ');
+  var eur=function(x){return x.toFixed(2).replace('.',',')+' €'};
+  var ong=document.getElementById('onglets'),liste=document.getElementById('liste'),surf=document.getElementById('surface'),vide=document.getElementById('vide');
+  var poses=[];/* {id,el} */
+  ong.innerHTML=C.map(function(r,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-r="'+i+'">'+r.t+'</button>'}).join('');
+  function montre(ri){liste.innerHTML=C[ri].l.map(function(p,pi){var id=ri+'-'+pi;return '<button class="plat" type="button" data-id="'+id+'"><span class="n">'+p[0]+'</span><span class="p">'+eur(p[1])+'</span><span class="q">+</span></button>'}).join('');ong.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.r==ri)});maj()}
+  ong.addEventListener('click',function(e){var b=e.target.closest('button');if(b)montre(+b.dataset.r)});
+  function cherche(id){var a=id.split('-');return {p:C[a[0]].l[a[1]],k:C[a[0]].k}}
+  function place(){
+    var W=surf.clientWidth,H=surf.clientHeight,N=poses.length,base=Math.min(W/Math.max(1,Math.ceil(Math.sqrt(N*W/H)))*.86,Math.min(W,H)*(N<=2?.5:N<=4?.44:N<=6?.38:.31));
+    var cols=Math.ceil(Math.sqrt(N*W/H)),rows=Math.ceil(N/cols);
+    poses.forEach(function(o,i){var c=i%cols,r=Math.floor(i/cols),t=base*o.k;
+      var x=(c+.5)/cols*W+((r%2)?W/cols*.12:-W/cols*.06),y=(r+.5)/rows*H;
+      o.el.style.setProperty('--t',t+'px');o.el.style.left=x+'px';o.el.style.top=y+'px';o.el.style.transition='left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),width .3s,height .3s,margin .3s';});
   }
-  liste.addEventListener('click',function(e){var b=e.target.closest('.plat');if(!b)return;q[b.dataset.id]=(q[b.dataset.id]||0)+1;rendu()});
-  choix.addEventListener('click',function(e){var id=e.target.dataset.moins;if(!id)return;q[id]--;rendu()});
-  rendu();
+  function maj(){
+    var q={},t=0;poses.forEach(function(o){q[o.id]=(q[o.id]||0)+1;t+=cherche(o.id).p[1]});
+    document.querySelectorAll('.plat').forEach(function(b){var n=q[b.dataset.id]||0;b.classList.toggle('pris',n>0);b.querySelector('.q').textContent=n>0?n:'+'});
+    document.getElementById('total').textContent=eur(t);document.getElementById('bt').textContent=eur(t);
+    var N=poses.length;document.getElementById('nb').textContent=N+(N>1?' assiettes':' assiette');document.getElementById('bn').textContent=N+(N>1?' plats choisis':' plat choisi');
+    document.getElementById('barre').classList.toggle('on',N>0);vide.style.display=N?'none':'grid';
+    document.getElementById('envies').value=Object.keys(q).map(function(id){return q[id]+' × '+cherche(id).p[0]}).join(', ');
+  }
+  liste.addEventListener('click',function(e){
+    var b=e.target.closest('.plat');if(!b)return;if(poses.length>=12)return;
+    var c=cherche(b.dataset.id),p=c.p,el=document.createElement('button');el.type='button';el.title='Retirer';
+    el.className='assiette'+(p[2]?' photo':'');
+    el.innerHTML=p[2]?'<img src="photos/'+p[2]+'.webp" alt="'+p[0]+'" style="object-position:'+p[3]+'"><i>'+eur(p[1])+'</i>':'<span>'+p[0].split(/[,(]/)[0].trim()+'</span><i>'+eur(p[1])+'</i>';
+    var o={id:b.dataset.id,k:c.k,el:el};poses.push(o);surf.appendChild(el);
+    el.onclick=function(){poses.splice(poses.indexOf(o),1);el.remove();place();maj()};
+    place();maj();
+  });
+  addEventListener('resize',place);
+  montre(0);
 
-  /* photo au survol */
-  var sv=document.getElementById('survol'),si=sv.querySelector('img');
-  liste.addEventListener('mousemove',function(e){var b=e.target.closest('.plat[data-ph]');if(!b){sv.classList.remove('on');return}si.src='photos/'+b.dataset.ph+'.webp';sv.style.left=e.clientX+'px';sv.style.top=e.clientY+'px';sv.classList.add('on')});
-  liste.addEventListener('mouseleave',function(){sv.classList.remove('on')});
+  /* ---------- rail horizontal au défilement ---------- */
+  var sec=document.getElementById('assiettes'),rail=document.getElementById('rail');
+  function rails(){if(innerWidth<=900)return;var r=sec.getBoundingClientRect(),max=sec.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-r.top/max));rail.style.transform='translateX('+(-pr*(rail.scrollWidth-innerWidth+80))+'px)'}
+  /* ---------- parallaxe cave ---------- */
+  var ci=document.getElementById('caveImg');
+  function para(){var r=ci.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ci.style.transform='translateY('+(-(1-(r.top+r.height)/(innerHeight+r.height))*13)+'%)'}
+  addEventListener('scroll',function(){rails();para()},{passive:true});
 
-  /* horaires Google */
-  var H=[['Lundi','Fermé'],['Mardi','8 h – 21 h'],['Mercredi','8 h – 21 h'],['Jeudi','8 h – 21 h'],['Vendredi','8 h – 21 h'],['Samedi','8 h – 21 h'],['Dimanche','8 h – 21 h']],a=(new Date().getDay()+6)%7;
-  document.getElementById('heures').innerHTML=H.map(function(h,i){return '<div'+(i===a?' class="auj"':'')+'><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'}).join('');
+  /* ---------- horaires ---------- */
+  var Hh=[['Lundi','Fermé'],['Mardi','8 h – 21 h'],['Mercredi','8 h – 21 h'],['Jeudi','8 h – 21 h'],['Vendredi','8 h – 21 h'],['Samedi','8 h – 21 h'],['Dimanche','8 h – 21 h']],a=(new Date().getDay()+6)%7;
+  document.getElementById('heures').innerHTML=Hh.map(function(h,i){return '<div'+(i===a?' class="auj"':'')+'><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'}).join('');
 
-  /* envoi */
   document.getElementById('reserver').addEventListener('submit',function(e){
     e.preventDefault();var f=e.target,L=['Bonjour,','Je souhaite réserver une table.','Nom : '+f.nom.value,'Téléphone : '+f.tel.value,'Jour : '+f.jour.value+' à '+f.heure.value,'Couverts : '+f.pers.value];
     if(f.envies.value)L.push('Nos envies : '+f.envies.value);
     location.href='mailto:philippegerand@yahoo.fr?subject='+encodeURIComponent('Réservation')+'&body='+encodeURIComponent(L.join('\n'));
   });
-
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12});
   document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
 })();
