@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1d2420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Kalam:wght@400;700&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root{
   --craie:#f4f1e8;--ardoise:#1d2420;--ardoise2:#252e29;--ardoise3:#2f3a34;
@@ -41,9 +41,13 @@ header.plein{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);-webkit
 .hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo{text-decoration:none;display:flex;align-items:center;gap:12px;color:#fff;transition:color .3s}
 header.plein .logo{color:var(--encre)}
-.logo .pastille{width:38px;height:38px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff}
-.logo b{font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;line-height:1;letter-spacing:-.02em;display:block}
-.logo small{font-size:12px;opacity:.75;display:block;margin-top:3px}
+.enseigne{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:4px 18px 8px;border-radius:4px;
+  background:repeating-linear-gradient(180deg,#d9ae74 0 9px,#c79660 9px 10px,#d2a46a 10px 19px,#bf8c56 19px 20px);
+  box-shadow:inset 0 0 0 3px #5b5650,inset 0 0 14px rgba(90,50,10,.35),0 6px 16px -8px rgba(0,0,0,.6)}
+.enseigne span{font-family:'Yellowtail',cursive;font-size:27px;line-height:1;color:#fff;letter-spacing:.01em;
+  text-shadow:0 0 1px #fff,0 0 6px rgba(255,255,255,.75),0 0 14px rgba(255,240,215,.6),1px 2px 2px rgba(70,40,10,.55)}
+.logo small{font-size:12px;opacity:.85;display:block;font-weight:600}
+@media (max-width:420px){.logo small{display:none}.enseigne span{font-size:24px}}
 nav.menu{display:flex;gap:26px;font-size:15px;font-weight:600;color:#fff}
 header.plein nav.menu{color:var(--encre)}
 nav.menu a{text-decoration:none;opacity:.85}
@@ -198,8 +202,8 @@ footer a:hover{color:#fff}
 <header id="hd">
   <div class="w hd">
     <a class="logo" href="#top" aria-label="La Grignotte d'Oscar et Victoire, accueil">
-      <span class="pastille vichy" aria-hidden="true"></span>
-      <span><b>La Grignotte</b><small>d'Oscar et Victoire</small></span>
+      <span class="enseigne"><span>La Grignotte</span></span>
+      <small>d'Oscar<br>et Victoire</small>
     </a>
     <nav class="menu" aria-label="Menu principal">
       <a href="#ardoise">L'ardoise</a>
@@ -363,7 +367,7 @@ footer a:hover{color:#fff}
   <div class="w">
     <div class="ft">
       <div>
-        <h4>La Grignotte d'Oscar et Victoire</h4>
+        <p style="margin-bottom:12px"><span class="enseigne"><span>La Grignotte</span></span></p><h4>d'Oscar et Victoire</h4>
         <p>Cuisine du Cambrésis et producteurs d'à côté.<br>1 rue des Docks, 59400 Cambrai</p>
       </div>
       <div>
