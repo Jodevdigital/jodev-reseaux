@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Restaurant du Musée Matisse · Le Cateau-Cambrésis</title>
+<meta name="description" content="Le Restaurant du Musée Matisse, 17 place du Commandant Édouard Richez au Cateau-Cambrésis : welshs, carbonade, andouillette médaillée d'or, moules du vendredi. En face du musée, terrasse sur la place.">
+<meta name="theme-color" content="#1f3fbf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bleu:#1f3fbf;--bleu2:#16308f;--corail:#e8543a;--jaune:#f6c52e;--vert:#25875a;--rose:#f3a6b5;
+  --papier:#ffffff;--gris:#f3f2ef;--encre:#16161d;--mute:#5d5d6b;--ligne:rgba(22,22,29,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--papier);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.sur{font-size:14px;font-weight:700;color:#c23f27}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.b{background:var(--bleu);color:#fff}
+.btn.b:hover{background:var(--bleu2)}
+.btn.o{box-shadow:inset 0 0 0 1.5px var(--encre);background:transparent}
+.btn.o:hover{background:var(--encre);color:#fff}
+:focus-visible{outline:2.5px solid var(--corail);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{font-family:'Gloock';font-weight:400;font-size:19px;line-height:1;display:block}
+.logo small{font-size:12px;color:var(--mute);display:block;margin-top:4px}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:600}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){nav.menu{display:none}}
+
+/* hero papier découpé */
+.hero{padding:118px 0 70px;position:relative;overflow-x:clip}
+.kick{font-size:16px;color:var(--mute)}
+.hero-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px)}
+.hero h1 em{font-style:normal;color:var(--bleu)}
+.hero .lead{margin-top:18px;font-size:19px;color:var(--mute);max-width:500px}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;font-size:15px}
+.etat i{width:10px;height:10px;border-radius:50%;background:#a4a4ad}
+.etat.ouvert i{background:var(--vert);box-shadow:0 0 0 4px rgba(37,135,90,.2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.avis{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;color:var(--mute)}
+.avis b{font-size:22px;color:var(--encre);font-weight:800}
+.scene{position:relative;aspect-ratio:1/1}
+.scene .photo{position:absolute;inset:9% 7% 11% 9%;border-radius:28px;overflow:hidden;z-index:2;box-shadow:0 30px 60px -30px rgba(22,22,29,.5)}
+.scene .photo img{width:100%;height:100%;object-fit:cover}
+.forme{position:absolute;z-index:1;transition:transform 1.4s var(--ease)}
+.forme.dessus{z-index:3}
+.f1{width:42%;left:-4%;top:-2%;color:var(--bleu)}
+.f2{width:30%;right:-4%;top:4%;color:var(--jaune)}
+.f3{width:34%;right:-2%;bottom:-3%;color:var(--corail)}
+.f4{width:20%;left:2%;bottom:4%;color:var(--vert)}
+.f5{width:13%;right:10%;bottom:16%;color:var(--rose)}
+.f6{width:10%;left:16%;top:12%;color:#fff}
+.forme svg{width:100%;height:auto;display:block}
+.scene.pret .f1{transform:rotate(-8deg)}.scene.pret .f2{transform:rotate(12deg)}.scene.pret .f3{transform:rotate(-6deg)}.scene.pret .f4{transform:rotate(14deg)}
+.scene .f1,.scene .f2,.scene .f3,.scene .f4{transform:scale(.6) rotate(-30deg)}
+@media (max-width:900px){.hero-g{grid-template-columns:1fr;gap:30px}.hero{padding-top:100px}}
+
+/* bande musée */
+.musee{background:var(--bleu);color:#fff;padding:20px 0}
+.musee .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-weight:600}
+.musee span{opacity:.9}
+
+/* welsh */
+.welsh{padding:110px 0}
+.welsh .tete{max-width:680px}
+.welsh h2{font-size:clamp(34px,4.6vw,62px)}
+.welsh .tete p{color:var(--mute);margin-top:12px}
+.atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:44px;align-items:center}
+.plat-svg{position:relative;background:var(--gris);border-radius:28px;aspect-ratio:1/1;overflow:hidden}
+.plat-svg svg{width:100%;height:100%;display:block}
+.couche{transition:transform .7s var(--ease),opacity .4s}
+.couche.cache{opacity:0;transform:translateY(-60px) rotate(-6deg)}
+.prix-badge{position:absolute;right:22px;top:22px;background:var(--encre);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:20px}
+.liste-w{display:grid;gap:8px}
+.wb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--ligne);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.wb:hover{border-color:rgba(22,22,29,.35)}
+.wb[aria-pressed="true"]{border-color:var(--bleu);background:#eef1fc}
+.wb .pt{width:14px;height:14px;border-radius:4px;grid-row:1/3}
+.wb b{font-size:17px}
+.wb .px{font-weight:800}
+.wb small{grid-column:2/4;color:var(--mute);font-size:14px}
+.compo{margin-top:16px;font-size:14px;color:var(--mute);min-height:22px}
+@media (max-width:900px){.atelier{grid-template-columns:1fr}.plat-svg{position:sticky;top:80px;z-index:2;max-width:300px;width:100%;margin-inline:auto;box-shadow:0 12px 30px -16px rgba(0,0,0,.35)}}
+
+/* carte */
+.carte{padding:0 0 110px}
+.carte .tete{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.carte h2{font-size:clamp(34px,4.4vw,58px)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.onglets button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ligne);background:#fff;font-weight:700;cursor:pointer}
+.onglets button[aria-selected="true"]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.plats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin-top:26px}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--ligne)}
+.ligne b{font-size:17px}
+.ligne .px{font-weight:800;color:var(--bleu)}
+.ligne small{color:var(--mute);font-size:14px;grid-column:1/-1}
+.ligne i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#fdf0c7;margin-left:8px;vertical-align:2px}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){.plats{grid-template-columns:1fr}}
+
+/* galerie */
+.galerie{padding:0 0 110px}
+.mosaique{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px}
+.mosaique figure{position:relative;border-radius:20px;overflow:hidden}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaique figure:hover img{transform:scale(1.04)}
+.mosaique figcaption{position:absolute;left:10px;bottom:10px;background:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.g1{grid-row:span 2}.g4{grid-row:span 2}
+@media (max-width:860px){.mosaique{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+
+/* venir */
+.venir{background:var(--gris);padding:100px 0}
+.venir-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.venir h2{font-size:clamp(34px,4.4vw,56px)}
+.venir p{color:var(--mute);margin-top:14px;max-width:480px}
+.horaires{background:#fff;border-radius:22px;overflow:hidden}
+.horaires div{display:grid;grid-template-columns:120px 1fr;padding:13px 20px;border-top:1px solid var(--ligne);font-size:15px}
+.horaires div:first-child{border-top:0}
+.horaires .auj{background:#eef1fc;font-weight:700}
+.horaires .f{color:#9a9aa5}
+.contact{display:grid;gap:6px;margin-top:22px}
+.contact a{font-weight:600}
+@media (max-width:860px){.venir-g{grid-template-columns:1fr}}
+
+footer{padding:44px 0 30px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px;color:var(--mute)}
+.demo{margin-top:20px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="Restaurant du Musée Matisse, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6c8-4 18 2 22 8s4 16-4 20-20 2-24-6S0 10 8 6z" fill="#1f3fbf"/><path d="M14 13c3 1 4 5 2 8s-1 7 3 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Restaurant du Musée Matisse</b><small>Le Cateau-Cambrésis</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#welsh">Les welshs</a>
+      <a href="#carte">La carte</a>
+      <a href="#photos">En images</a>
+      <a href="#venir">Horaires</a>
+    </nav>
+    <a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hero-g">
+    <div>
+      <p class="kick">Le Cateau-Cambrésis, en face du musée</p>
+      <h1 class="h">La cuisine du Nord, <em>découpée</em> à la main.</h1>
+      <p class="lead">Welshs gratinés, carbonade de joue de porc, andouillette médaillée d'or et moules du vendredi. Avant ou après le musée, une table sur la place du Cateau.</p>
+      <div class="etat" id="etat"><i></i><span>…</span></div>
+      <div class="ctas">
+        <a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver une table</a>
+        <a class="btn o" href="#welsh">Choisir mon welsh</a>
+      </div>
+      <p class="avis"><b>4,4</b> sur Google · 161 avis</p>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="forme f1"><svg viewBox="0 0 200 200"><path fill="currentColor" d="M100 8c14 22 6 44 26 52s52-8 62 14-22 34-18 56 30 40 10 56-42-10-62-2-30 34-52 20 4-40-12-56S-4 128 6 104s40-14 46-36S80-6 100 8z"/></svg></div>
+      <div class="forme f2"><svg viewBox="0 0 200 200"><path fill="currentColor" d="M100 4l18 52 54-14-30 46 46 30-54 8 6 56-40-38-40 38 6-56-54-8 46-30-30-46 54 14z"/></svg></div>
+      <div class="forme f3"><svg viewBox="0 0 200 200"><path fill="currentColor" d="M20 60c20-40 70-50 100-30s70 20 70 60-30 50-30 80-40 40-70 20-50-10-70-40 0-50 0-90z"/></svg></div>
+      <div class="forme f4"><svg viewBox="0 0 120 200"><path fill="currentColor" d="M60 0c10 30 50 30 50 60s-40 30-40 50 40 30 30 60-40 30-50 30S10 170 20 140s30-30 20-50S0 60 20 40 50 10 60 0z"/></svg></div>
+      <div class="photo"><img src="photos/facade.webp" alt="La devanture du Restaurant du Musée Matisse et sa terrasse sur la place du Cateau-Cambrésis" fetchpriority="high"></div>
+      <div class="forme f5 dessus"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/></svg></div>
+      <div class="forme f6 dessus"><svg viewBox="0 0 100 100"><path fill="#f6c52e" d="M50 0c6 20 30 14 30 30S60 46 70 60s30 20 14 34-28-4-34 6-18 0-20-14-26-10-28-28 22-14 18-30S44-10 50 0z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<div class="musee"><div class="w"><span>Juste en face du musée départemental Matisse</span><span>Terrasse sur la place</span><span>Café dès 9 h</span><span>Ouvert jusqu'à 23 h le vendredi et le samedi</span></div></div>
+
+<section class="welsh" id="welsh">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">La spécialité</p>
+      <h2 class="h">Six welshs, montés couche par couche.</h2>
+      <p>Choisissez le vôtre : l'assiette se compose sous vos yeux, avec ce qu'il y a vraiment dedans et le prix de la carte.</p>
+    </div>
+    <div class="atelier rv">
+      <div class="plat-svg">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="wt"><title id="wt">Le welsh choisi, dessiné en papiers découpés</title>
+          <ellipse cx="200" cy="300" rx="170" ry="64" fill="#1f3fbf"/>
+          <ellipse cx="200" cy="290" rx="150" ry="52" fill="#fff"/>
+          <g id="couches"></g>
+        </svg>
+        <div class="prix-badge" id="w-prix">18,50 €</div>
+      </div>
+      <div>
+        <div class="liste-w" id="liste-w"></div>
+        <p class="compo" id="compo"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="w">
+    <div class="tete rv">
+      <h2 class="h">La carte</h2>
+      <p class="note">Frites ou salade avec les plats. Les moules, c'est le vendredi.</p>
+    </div>
+    <div class="onglets" role="tablist" id="onglets"></div>
+    <div class="plats" id="plats" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="galerie" id="photos">
+  <div class="w">
+    <div class="mosaique rv">
+      <figure class="g1"><img src="photos/terrasse.webp" alt="La terrasse du restaurant devant les façades en briques de la place" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+      <figure><img src="photos/tartare.webp" alt="Tartare de bœuf au jaune d'œuf et frites" loading="lazy"><figcaption>Tartare</figcaption></figure>
+      <figure><img src="photos/burger.webp" alt="Burger servi avec frites" loading="lazy"><figcaption>Burger</figcaption></figure>
+      <figure class="g4"><img src="photos/musee.webp" alt="Le palais Fénelon qui abrite le musée Matisse, avec sa fontaine" loading="lazy"><figcaption>Le musée, en face</figcaption></figure>
+      <figure><img src="photos/cochonnailles.webp" alt="Assiette de charcuterie et fromage à partager" loading="lazy"><figcaption>À partager</figcaption></figure>
+      <figure><img src="photos/moelleux.webp" alt="Dessert au chocolat, chantilly et glace" loading="lazy"><figcaption>Les desserts</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w venir-g">
+    <div class="rv">
+      <p class="sur">Nous trouver</p>
+      <h2 class="h">Sur la place, en face du musée.</h2>
+      <p>Réservez en ligne en deux clics, ou passez prendre un café dès 9 h.</p>
+      <div class="contact">
+        <span>17 place du Commandant Édouard Richez, 59360 Le Cateau-Cambrésis</span>
+        <a href="tel:+33327840265">03 27 84 02 65</a>
+        <a href="mailto:restaurantmuseematisse@gmail.com">restaurantmuseematisse@gmail.com</a>
+      </div>
+      <div class="ctas"><a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver une table</a></div>
+    </div>
+    <div class="horaires rv" id="horaires"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="ft"><span>Restaurant du Musée Matisse · Le Cateau-Cambrésis</span><span>03 27 84 02 65</span></div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital. Photos et carte : Restaurant du Musée Matisse. Les formes colorées sont un clin d'œil à la technique des papiers découpés, pas des œuvres du musée.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  setTimeout(function(){document.getElementById('scene').classList.add('pret')},150);
+
+  // couches du welsh en papier découpé (de bas en haut)
+  var C={
+    pain:'<path d="M88 258c4-30 30-44 112-44s110 12 114 42c2 14-8 20-20 22-60 6-150 6-192 0-12-2-16-8-14-20z" fill="#9a5a2a"/><path d="M110 236c20-6 40-8 60-6M210 230c26-2 50 2 70 8" stroke="#c88a52" stroke-width="5" stroke-linecap="round" fill="none"/>',
+    jambon:'<path d="M84 222c20-16 40 4 60-10s40 8 58-4 40 6 60-6 40 2 54 12c-6 14-20 16-34 18-60 8-130 8-180 2-14-2-22-6-18-12z" fill="#f3a6b5"/>',
+    steak:'<path d="M100 214c10-22 56-30 100-30s92 8 100 30c-10 16-50 22-100 22s-90-6-100-22z" fill="#5a2e1a"/><path d="M130 206l20-6M180 200l24-4M232 204l22 2" stroke="#7a4128" stroke-width="5" stroke-linecap="round"/>',
+    champi:'<g fill="#c9b9a0"><path d="M120 214c0-20 16-30 30-30s30 10 30 30z"/><path d="M180 208c0-22 18-34 34-34s34 12 34 34z"/><path d="M236 216c0-18 14-28 26-28s26 10 26 28z"/></g><g fill="#efe5d3"><rect x="142" y="212" width="16" height="16" rx="5"/><rect x="206" y="206" width="16" height="20" rx="5"/><rect x="254" y="214" width="14" height="14" rx="5"/></g>',
+    maroilles:'<path d="M140 176l118-4 6 44-122 6z" fill="#e8913a"/><path d="M152 186l94-3 4 26-96 4z" fill="#fbe8b0"/>',
+    burger:'<path d="M96 222c0-46 46-70 104-70s104 24 104 70c-60 8-148 8-208 0z" fill="#b06a2c"/><g fill="#fbe8b0"><ellipse cx="150" cy="186" rx="5" ry="3"/><ellipse cx="190" cy="172" rx="5" ry="3"/><ellipse cx="236" cy="180" rx="5" ry="3"/><ellipse cx="268" cy="198" rx="5" ry="3"/></g><path d="M96 230c40 10 168 10 208 0v12c-50 10-158 10-208 0z" fill="#5a2e1a"/>',
+    cheddar:'<path d="M70 200c30-26 70-30 130-30s104 4 132 30c-6 10-14 10-18 22-4 10-12 4-14-4-4 14-12 26-18 12-6-10-14-4-22-2-20 6-44 6-60 4-14-2-18 18-28 10-6-6-4-18-16-14-12 4-20 10-28-6-8-10-24-12-30-12-12 0-28-4-28-10z" fill="#f08a24"/>',
+    oeuf:'<path d="M150 150c14-26 52-30 70-20s44 4 50 24-10 32-30 36-26 18-52 12-42-14-44-28 0-14 6-24z" fill="#fff" stroke="#16161d" stroke-width="2.5"/><circle cx="208" cy="162" r="20" fill="#f6c52e"/>'
+  };
+  var ORDRE=['pain','burger','jambon','steak','champi','maroilles','cheddar','oeuf'];
+  var W=[
+    {n:'Welsh simple',p:'18,50',c:['pain','jambon','cheddar'],d:'Pain complet, jambon, cheddar'},
+    {n:'Welsh complet',p:'19,50',c:['pain','jambon','cheddar','oeuf'],d:'Pain complet, jambon, cheddar, œuf au plat'},
+    {n:'Welsh royal',p:'20,50',c:['pain','jambon','steak','cheddar','oeuf'],d:'Pain complet, jambon, cheddar, steak haché, œuf au plat'},
+    {n:'Welsh au Maroilles',p:'19,50',c:['pain','jambon','maroilles','cheddar'],d:'Pain complet, jambon, cheddar, Maroilles'},
+    {n:'Welsh burger',p:'20,50',c:['burger','cheddar','oeuf'],d:'Burger au cheddar, gratiné au cheddar, œuf au plat'},
+    {n:'Welsh végétarien',p:'18,50',c:['pain','champi','cheddar'],d:'Pain complet, champignons, cheddar'}
+  ];
+  var COUL=['#f3a6b5','#f6c52e','#5a2e1a','#e8913a','#b06a2c','#25875a'];
+  var g=document.getElementById('couches');
+  var NS='http://www.w3.org/2000/svg',RECOUV={pain:14,burger:14,jambon:20,steak:16,champi:16,maroilles:18,cheddar:42,oeuf:30};
+  ORDRE.forEach(function(k,i){var o=document.createElementNS(NS,'g');o.id='p-'+k;o.style.transition='transform .7s cubic-bezier(.16,1,.3,1)';var e=document.createElementNS(NS,'g');e.setAttribute('class','couche cache');e.id='c-'+k;e.style.transitionDelay=(i*70)+'ms';e.innerHTML=C[k];o.appendChild(e);g.appendChild(o)});
+  function empile(liste){var y=292;ORDRE.forEach(function(k){if(liste.indexOf(k)<0)return;var e=document.getElementById('c-'+k),bb=e.getBBox(),dy=y-(bb.y+bb.height)+RECOUV[k];document.getElementById('p-'+k).style.transform='translateY('+dy+'px)';y=bb.y+dy+ (k==='cheddar'?14:0)})}
+  var lw=document.getElementById('liste-w');
+  function choisir(w,b){
+    lw.querySelectorAll('.wb').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+    empile(w.c);ORDRE.forEach(function(k){document.getElementById('c-'+k).classList.toggle('cache',w.c.indexOf(k)<0)});
+    document.getElementById('w-prix').textContent=w.p+' €';
+    document.getElementById('compo').textContent=w.n+' : '+w.d.toLowerCase()+'. Servi gratiné, avec frites ou salade.';
+  }
+  W.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.className='wb';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="pt" style="background:'+COUL[i]+'"></span><b>'+w.n+'</b><span class="px">'+w.p+' €</span><small>'+w.d+'</small>';
+    b.addEventListener('click',function(){choisir(w,b)});lw.appendChild(b)});
+  var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){choisir(W[2],lw.children[2]);io2.disconnect()}},{threshold:.3});
+  io2.observe(document.querySelector('.plat-svg'));
+
+  // carte
+  var CARTE={
+    'Entrées':[['Œufs cocotte au Maroilles','7,50'],['Tartare aux 2 saumons et ananas','9,50'],['Tarte au Maroilles','7,50'],['Assiette de cochonnailles','7,50'],['Duo de toasts chauds','7,50'],['Burrata royale','9,50'],['Planche à partager','10,00']],
+    'Viandes':[['Pavé de bœuf','19,50','Cœur de rumsteck 180 g'],['Entrecôte de bœuf','24,00','Pièce d\'environ 350 g'],['Bavette d\'aloyau','18,50','Pièce d\'environ 160 g'],['Véritable tartare de bœuf au kimchi','17,90','Taillé au couteau, condiments, sésame'],['Burger au Maroilles','16,90','Steak 180 g, bacon, Maroilles, oignons crispy'],['Andouillette au beurre persillé','19,50','Andouillette à la fraise de veau, « Médaillé d\'or »','or'],['Carbonade de joue de porc','18,50','Recette du chef Guy Dauchez','chef'],['Potjevleesch','18,50','Frites, salade'],['Assiette de kebab végétarien','18,90','Protéines de blé et de pois'],['Burger végétarien','16,90','Galette de légumes, sauce au choix']],
+    'Poissons':[['Tartare aux 2 saumons et ananas','19,50'],['Pavé de saumon rôti','19,50'],['Dos de cabillaud en croûte de chorizo','18,50']],
+    'Le vendredi':[['Moules marinières','15,50'],['Moules au Maroilles','17,00'],['Moules au chorizo','17,00']]
+  };
+  var on=document.getElementById('onglets'),pl=document.getElementById('plats');
+  function montre(cat,b){on.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
+    pl.innerHTML=CARTE[cat].map(function(p){var t=p[3]==='or'?'<i>Médaille d\'or</i>':p[3]==='chef'?'<i>Recette du chef</i>':'';return '<div class="ligne"><b>'+p[0]+t+'</b><span class="px">'+p[1]+' €</span>'+(p[2]?'<small>'+p[2]+'</small>':'')+'</div>'}).join('')}
+  Object.keys(CARTE).forEach(function(cat,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=cat;b.addEventListener('click',function(){montre(cat,b)});on.appendChild(b);if(i===1)montre(cat,b)});
+  var wb=document.createElement('button');wb.type='button';wb.setAttribute('role','tab');wb.textContent='Welshs';wb.addEventListener('click',function(){pl.innerHTML=W.map(function(w){return '<div class="ligne"><b>'+w.n+'</b><span class="px">'+w.p+' €</span><small>'+w.d+'</small></div>'}).join('');on.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});wb.setAttribute('aria-selected','true')});on.insertBefore(wb,on.children[2]);
+
+  // horaires réels (0 = dimanche), en minutes
+  var H={0:[540,990],1:null,2:[540,1020],3:[540,900],4:[540,900],5:[540,1380],6:[540,1380]};
+  var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  function hh(m){var h=Math.floor(m/60),mn=m%60;return h+' h'+(mn?' '+mn:'')}
+  var auj=new Date().getDay();
+  document.getElementById('horaires').innerHTML=[1,2,3,4,5,6,0].map(function(j){var h=H[j];return '<div'+(j===auj?' class="auj"':'')+'><span>'+NOMS[j]+'</span><span'+(h?'':' class="f"')+'>'+(h?hh(h[0])+' – '+hh(h[1]):'Fermé')+'</span></div>'}).join('');
+  (function(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),d=n.getDay(),h=H[d],el=document.getElementById('etat'),s=el.querySelector('span');
+    if(h&&m>=h[0]&&m<h[1]){el.classList.add('ouvert');s.textContent='Ouvert, jusqu\'à '+hh(h[1])}
+    else{for(var i=0;i<8;i++){var j=(d+i)%7;if(!H[j])continue;if(i===0&&m>=H[j][0])continue;s.textContent='Fermé · on rouvre '+(i===0?"aujourd'hui":i===1?'demain':NOMS[j].toLowerCase())+' à '+hh(H[j][0]);break}}})();
+
+  var hd=document.getElementById('hd');function sc(){hd.classList.toggle('plein',scrollY>30)}addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>

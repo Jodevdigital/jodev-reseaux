@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>A la Renommée · Charcuterie & Traiteur Fossé, Le Cateau-Cambrésis</title>
+<meta name="description" content="A la Renommée, charcuterie et traiteur Patrick Fossé, 25 place du Général de Gaulle au Cateau-Cambrésis. 90 ans de charcuterie Fossé, Grand Prix d'Excellence 2026 au concours de l'Entrecôte d'or. Commandes de fêtes.">
+<meta name="theme-color" content="#6e1a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordeaux:#6e1a1f;--bordeaux2:#56131a;--marine:#1c2540;--brique:#c9a46a;--ivoire:#f7f3ec;--blanc:#ffffff;
+  --encre:#1d1a19;--mute:#625a55;--ligne:rgba(29,26,25,.12);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Onest',system-ui,sans-serif;background:var(--blanc);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+.kick{font-family:'Kalam',cursive;font-size:21px;color:var(--bordeaux)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.r{background:var(--bordeaux);color:#fff}
+.btn.r:hover{background:var(--bordeaux2)}
+.btn.o{box-shadow:inset 0 0 0 1.5px currentColor;background:transparent}
+:focus-visible{outline:2.5px solid var(--brique);outline-offset:3px}
+/* étiquette ardoise, comme en vitrine */
+.tag{display:inline-block;background:#1f1f1f;color:#fff;font-family:'Kalam',cursive;font-size:17px;line-height:1.15;padding:7px 12px 6px;border-radius:3px;box-shadow:inset 0 0 0 2px #3a3a3a,0 6px 14px -6px rgba(0,0,0,.6);text-align:center}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{text-decoration:none;line-height:1}
+.logo b{font-family:'Young Serif';font-weight:400;font-size:21px;display:block}
+.logo small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:600}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){nav.menu{display:none}}
+
+/* hero 90 ans : hier / aujourd'hui */
+.hero{padding:112px 0 80px;background:var(--ivoire)}
+.hero-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,80px)}
+.hero h1 span{color:var(--bordeaux)}
+.hero .lead{margin-top:18px;font-size:19px;color:var(--mute);max-width:480px}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:600;font-size:15px}
+.etat i{width:10px;height:10px;border-radius:50%;background:#a49c96}
+.etat.ouvert i{background:#2f8a4e;box-shadow:0 0 0 4px rgba(47,138,78,.2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.temps{position:relative;aspect-ratio:1400/1002;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,26,25,.55);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.temps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.temps .hier{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0);filter:sepia(.45) contrast(.95)}
+.temps .barre{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4)}
+.temps .poignee{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);color:var(--bordeaux);font-weight:800}
+.temps .an{position:absolute;bottom:14px;padding:6px 12px;font-family:'Kalam',cursive;font-size:18px}
+.temps .an.g{left:14px}.temps .an.d{right:14px}
+.temps input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.sous-temps{margin-top:12px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:10px}
+@media (max-width:900px){.hero-g{grid-template-columns:minmax(0,1fr);gap:30px}}
+
+/* distinctions */
+.prix{background:var(--marine);color:#fff;padding:22px 0}
+.prix .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-weight:600}
+.prix b{color:var(--brique)}
+
+/* vitrine à étiquettes */
+.vitrine{padding:110px 0}
+.vitrine .tete{max-width:660px}
+.vitrine h2{font-size:clamp(34px,4.4vw,58px)}
+.vitrine .tete p{color:var(--mute);margin-top:12px}
+.comptoir{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;margin-top:40px;align-items:start}
+.etal{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1400/1050;background:#222}
+.etal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etiq{position:absolute;transform-origin:50% -26px;border:0;cursor:pointer;animation:balance 4s ease-in-out infinite;transition:background .2s}
+.etiq::before{content:"";position:absolute;left:50%;top:-26px;width:1.5px;height:26px;background:rgba(255,255,255,.75)}
+.etiq::after{content:"+";position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:var(--brique);color:#1d1a19;font:800 15px/22px 'Onest';text-align:center}
+.etiq[aria-pressed="true"]{background:var(--bordeaux)}
+.etiq[aria-pressed="true"]::after{content:"✓";background:#fff}
+.etiq:nth-child(2n){animation-delay:-1.3s}.etiq:nth-child(3n){animation-delay:-2.4s}
+@keyframes balance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.panier{background:var(--ivoire);border-radius:14px;padding:26px}
+.panier h3{font-family:'Young Serif';font-weight:400;font-size:25px}
+.panier .aide{color:var(--mute);font-size:14px;margin-top:4px}
+.lignes{list-style:none;margin-top:16px;display:grid;gap:8px}
+.lignes li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:10px 12px}
+.lignes .q{display:flex;align-items:center;gap:4px}
+.lignes .q button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--ligne);background:#fff;font-weight:800;cursor:pointer}
+.lignes .q span{min-width:64px;text-align:center;font-weight:700;font-size:14px}
+.vide{color:var(--mute);font-size:15px;padding:12px 0}
+.retrait{margin-top:18px}
+.retrait p{font-weight:700;font-size:14px;margin-bottom:8px}
+.jours{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px}
+.jours button{flex:none;width:62px;border-radius:10px;border:1.5px solid var(--ligne);background:#fff;padding:8px 0;text-align:center;cursor:pointer}
+.jours button small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.jours button b{font-family:'Young Serif';font-weight:400;font-size:20px}
+.jours button[aria-pressed="true"]{border-color:var(--bordeaux);background:#f6e9e9}
+.jours button:disabled{opacity:.35;cursor:not-allowed}
+.creneau{display:flex;gap:6px;margin-top:6px}
+.creneau button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--ligne);background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.creneau button[aria-pressed="true"]{border-color:var(--bordeaux);background:#f6e9e9;color:var(--bordeaux)}
+.creneau button:disabled{opacity:.35;cursor:not-allowed}
+.panier input{width:100%;margin-top:14px;border:1.5px solid var(--ligne);border-radius:10px;padding:12px 14px;font-size:16px;background:#fff}
+.panier .btn{width:100%;margin-top:12px}
+.recap{font-size:14px;color:var(--mute);margin-top:10px;min-height:20px}
+@media (max-width:900px){.comptoir{grid-template-columns:minmax(0,1fr)}.etal{aspect-ratio:4/5}.tag{font-size:15px}.etiq{max-width:40%;font-size:14px}}
+
+/* 90 ans */
+.histoire{padding:0 0 110px}
+.histoire-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.histoire h2{font-size:clamp(32px,4vw,52px)}
+.histoire p{color:var(--mute);margin-top:14px;max-width:520px}
+.recette{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:24px;background:var(--ivoire);border-radius:14px;padding:14px}
+.recette img{width:150px;height:150px;object-fit:cover;border-radius:10px}
+.recette b{font-family:'Young Serif';font-weight:400;font-size:20px;display:block}
+.recette span{font-size:14px;color:var(--mute)}
+.cadre{position:relative}
+.cadre img{border-radius:14px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.cadre .tag{position:absolute;left:-14px;bottom:28px;transform:rotate(-4deg);font-size:19px}
+@media (max-width:860px){.histoire-g{grid-template-columns:1fr}.recette{grid-template-columns:96px 1fr}.recette img{width:96px;height:96px}.cadre .tag{left:10px}}
+
+/* traiteur */
+.traiteur{background:var(--ivoire);padding:100px 0}
+.traiteur h2{font-size:clamp(32px,4vw,52px);max-width:680px}
+.traiteur .sous{color:var(--mute);margin-top:12px;max-width:560px}
+.mur{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:12px;margin-top:34px}
+.mur figure{position:relative;border-radius:12px;overflow:hidden}
+.mur img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mur figure:hover img{transform:scale(1.04)}
+.mur .tag{position:absolute;left:12px;bottom:12px;font-size:16px}
+.t1{grid-column:span 2;grid-row:span 2}
+@media (max-width:860px){.mur{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+
+/* venir */
+.venir{padding:100px 0}
+.venir-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.venir h2{font-size:clamp(32px,4vw,52px)}
+.contact{display:grid;gap:6px;margin-top:20px;color:var(--mute)}
+.contact a{color:var(--encre);font-weight:600}
+.horaires{border:1px solid var(--ligne);border-radius:14px;overflow:hidden}
+.horaires div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:12px 18px;border-top:1px solid var(--ligne);font-size:15px}
+.horaires div:first-child{border-top:0}
+.horaires .auj{background:#f6e9e9;font-weight:700}
+.horaires .f{color:#a49c96}
+@media (max-width:860px){.venir-g{grid-template-columns:1fr}}
+
+footer{background:var(--bordeaux);color:#fff;padding:44px 0 28px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer p{color:#f1dede;font-size:15px}
+.demo{margin-top:22px;font-size:13px;color:#e6c8c8}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="A la Renommée, accueil"><b>A la Renommée</b><small>Charcuterie & Traiteur Fossé · Le Cateau</small></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#vitrine">Commander</a>
+      <a href="#histoire">90 ans</a>
+      <a href="#traiteur">Traiteur</a>
+      <a href="#venir">Horaires</a>
+    </nav>
+    <a class="btn r" href="#vitrine">Commander</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="w hero-g">
+    <div>
+      <p class="kick">25 place du Général de Gaulle, Le Cateau-Cambrésis</p>
+      <h1 class="h">90 ans de charcuterie, <span>sur la même place.</span></h1>
+      <p class="lead">Charcuterie maison, viandes primées, plats cuisinés et buffets. Patrick Fossé et son équipe vous préparent les fêtes : commandez en ligne, retirez à la boutique.</p>
+      <div class="etat" id="etat"><i></i><span>…</span></div>
+      <div class="ctas">
+        <a class="btn r" href="#vitrine">Préparer ma commande de fêtes</a>
+        <a class="btn o" href="tel:+33327840239">03 27 84 02 39</a>
+      </div>
+    </div>
+    <div>
+      <div class="temps" id="temps">
+        <img src="photos/facade.webp" alt="La boutique A la Renommée aujourd'hui, avec sa vitrine de Noël" fetchpriority="high">
+        <img class="hier" src="photos/boutique-autrefois.webp" alt="La même boutique autrefois, à l'enseigne « Charcuterie A la Renommée Fossé-Gehl »">
+        <div class="barre"></div>
+        <div class="poignee" aria-hidden="true">⇆</div>
+        <span class="tag an g" aria-hidden="true">Autrefois</span>
+        <span class="tag an d" aria-hidden="true">Aujourd'hui</span>
+        <input type="range" min="0" max="100" value="50" id="curseur" aria-label="Glisser entre la boutique d'autrefois et celle d'aujourd'hui">
+      </div>
+      <p class="sous-temps"><span>Glissez pour remonter le temps.</span><span>Charcuterie Fossé depuis 1936</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="prix"><div class="w"><span><b>Grand Prix d'Excellence</b> · concours de l'Entrecôte d'or, Le Cateau 2026</span><span><b>90 ans</b> de charcuterie au nom de Fossé</span><span><b>4,7 / 5</b> sur Google</span></div></div>
+
+<section class="vitrine" id="vitrine">
+  <div class="w">
+    <div class="tete rv">
+      <p class="kick">Commandes de fêtes</p>
+      <h2 class="h">Servez-vous en vitrine, on prépare le reste.</h2>
+      <p>Touchez une étiquette pour l'ajouter à votre commande, choisissez la quantité et le jour de retrait. Seuls les jours et heures d'ouverture de la boutique sont proposés.</p>
+    </div>
+    <div class="comptoir rv">
+      <div class="etal" id="etal">
+        <img src="photos/boutique.webp" alt="Les comptoirs réfrigérés de la boutique A la Renommée">
+      </div>
+      <div class="panier">
+        <h3>Ma commande</h3>
+        <p class="aide">Prix confirmés par e-mail avec le retrait.</p>
+        <ul class="lignes" id="lignes"></ul>
+        <p class="vide" id="vide">Rien pour l'instant : touchez une étiquette dans la vitrine.</p>
+        <div class="retrait">
+          <p>Jour de retrait</p>
+          <div class="jours" id="jours" role="group" aria-label="Jour de retrait"></div>
+          <div class="creneau" role="group" aria-label="Créneau">
+            <button type="button" data-c="0" aria-pressed="false">Matin · 8 h 30 – 13 h</button>
+            <button type="button" data-c="1" aria-pressed="false">Après-midi</button>
+          </div>
+        </div>
+        <input id="nom" placeholder="Votre nom" autocomplete="name" aria-label="Votre nom">
+        <p class="recap" id="recap"></p>
+        <button class="btn r" type="button" id="envoyer">Envoyer ma commande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="histoire" id="histoire">
+  <div class="w histoire-g">
+    <div class="rv">
+      <p class="kick">90 ans de la charcuterie Fossé</p>
+      <h2 class="h">Une maison de famille, primée en 2026.</h2>
+      <p>Le 10 octobre 2026, Patrick Fossé a reçu le Grand Prix d'Excellence au concours de l'Entrecôte d'or du Cateau-Cambrésis. Une belle façon de fêter 90 ans de charcuterie au nom de Fossé, sur la même place.</p>
+      <div class="recette">
+        <img src="photos/choucroute.webp" alt="La choucroûte familiale garnie de la charcuterie maison" loading="lazy">
+        <div><b>La choucroûte familiale</b><span>Choucroûte « Fil d'or » de Krautergersheim, petit salé, saucisse fumée, francfort et saucisson à l'ail de la maison.</span></div>
+      </div>
+    </div>
+    <div class="cadre rv">
+      <img src="photos/diplome.webp" alt="Le diplôme de l'Entrecôte d'or et le trophée Grand Prix d'Excellence 2026" loading="lazy">
+      <span class="tag">Entrecôte d'or 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="traiteur" id="traiteur">
+  <div class="w">
+    <div class="rv">
+      <p class="kick">Traiteur</p>
+      <h2 class="h">Buffets, verrines et pinsas pour vos réceptions.</h2>
+      <p class="sous">Des apéritifs aux plats cuisinés de la semaine : dites-nous combien vous serez, on compose avec vous.</p>
+    </div>
+    <div class="mur rv">
+      <figure class="t1"><img src="photos/verrines.webp" alt="Plateau de verrines et bouchées apéritives" loading="lazy"><span class="tag">Verrines</span></figure>
+      <figure><img src="photos/pinsas.webp" alt="Pinsas garnies en vitrine" loading="lazy"><span class="tag">Pinsas</span></figure>
+      <figure><img src="photos/cote-de-boeuf.webp" alt="Côte de bœuf et pièces de viande" loading="lazy"><span class="tag">Côte à l'os</span></figure>
+      <figure><img src="photos/planche.webp" alt="Planche de charcuterie avec trois bouteilles de vin" loading="lazy"><span class="tag">Planches</span></figure>
+      <figure><img src="photos/saucisses.webp" alt="Saucisses, merguez et viandes marinées en vitrine" loading="lazy"><span class="tag">Saucisses maison</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w venir-g">
+    <div class="rv">
+      <p class="kick">Nous trouver</p>
+      <h2 class="h">Sur la grand-place du Cateau.</h2>
+      <div class="contact">
+        <span>25 place du Général de Gaulle, 59360 Le Cateau-Cambrésis</span>
+        <a href="tel:+33327840239">03 27 84 02 39</a>
+        <a href="mailto:fossetraiteur@gmail.com">fossetraiteur@gmail.com</a>
+      </div>
+    </div>
+    <div class="horaires rv" id="horaires"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="ft"><p>A la Renommée · Charcuterie & Traiteur Fossé</p><p>25 place du Général de Gaulle, Le Cateau-Cambrésis · 03 27 84 02 39</p></div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital. Photos : A la Renommée, charcuterie Fossé.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // avant / après
+  var t=document.getElementById('temps'),c=document.getElementById('curseur');
+  function pose(v){t.style.setProperty('--x',v+'%');t.querySelector('.poignee').style.left=v+'%'}
+  c.addEventListener('input',function(){pose(c.value)});pose(50);
+
+  // étiquettes de vitrine
+  var P=[
+    {n:'Boudin blanc',u:'pièce',x:8,y:22},
+    {n:'Boudin blanc truffé',u:'pièce',x:56,y:12},
+    {n:'Foie gras maison',u:'tranche',x:22,y:58},
+    {n:'Choucroûte familiale',u:'part',x:62,y:46},
+    {n:'Plateau de verrines',u:'plateau',x:10,y:82},
+    {n:'Côte de bœuf',u:'pièce',x:58,y:80}
+  ];
+  var etal=document.getElementById('etal'),cmd={};
+  P.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='tag etiq';b.style.left=p.x+'%';b.style.top=p.y+'%';b.textContent=p.n;b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){if(cmd[p.n]){delete cmd[p.n];b.setAttribute('aria-pressed','false')}else{cmd[p.n]={q:1,u:p.u};b.setAttribute('aria-pressed','true')}liste()});etal.appendChild(b);p.b=b});
+  function pl(q,u){return q+' '+u+(q>1&&u!=='part'?'s':q>1?'s':'')}
+  function liste(){
+    var ul=document.getElementById('lignes'),ks=Object.keys(cmd);document.getElementById('vide').style.display=ks.length?'none':'block';
+    ul.innerHTML=ks.map(function(k){return '<li><span>'+k+'</span><span class="q"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Retirer un">−</button><span>'+pl(cmd[k].q,cmd[k].u)+'</span><button type="button" data-k="'+k+'" data-d="1" aria-label="Ajouter un">+</button></span></li>'}).join('');
+    ul.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;cmd[k].q+=+b.dataset.d;if(cmd[k].q<1){delete cmd[k];P.forEach(function(p){if(p.n===k)p.b.setAttribute('aria-pressed','false')})}liste()})});
+    recap();
+  }
+
+  // horaires réels (0 = dimanche), [matin, après-midi]
+  var H={0:null,1:null,2:['8 h 30 – 13 h','15 h – 18 h 30'],3:['8 h 30 – 13 h','15 h – 18 h 30'],4:['8 h 30 – 13 h',null],5:['8 h 30 – 13 h','15 h – 18 h 30'],6:['8 h 30 – 13 h','15 h – 17 h']};
+  var R={2:[[510,780],[900,1110]],3:[[510,780],[900,1110]],4:[[510,780]],5:[[510,780],[900,1110]],6:[[510,780],[900,1020]]};
+  var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],auj=new Date().getDay();
+  document.getElementById('horaires').innerHTML=[1,2,3,4,5,6,0].map(function(j){var h=H[j];return '<div'+(j===auj?' class="auj"':'')+'><span>'+NOMS[j]+'</span><span'+(h?'':' class="f"')+'>'+(h?h.filter(Boolean).join(' · '):'Fermé')+'</span></div>'}).join('');
+  (function(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),d=n.getDay(),el=document.getElementById('etat'),s=el.querySelector('span');
+    var o=(R[d]||[]).find(function(r){return m>=r[0]&&m<r[1]});
+    function hm(x){return Math.floor(x/60)+' h'+(x%60?' '+x%60:'')}
+    if(o){el.classList.add('ouvert');s.textContent='Ouvert, jusqu\'à '+hm(o[1])}
+    else{for(var i=0;i<8;i++){var j=(d+i)%7;if(!R[j])continue;var r=R[j].find(function(r){return i>0||r[0]>m});if(r){s.textContent='Fermé · on rouvre '+(i===0?"aujourd'hui":i===1?'demain':NOMS[j].toLowerCase())+' à '+hm(r[0]);break}}}})();
+
+  // retrait : 14 prochains jours ouvrés
+  var jours=document.getElementById('jours'),sel={d:null,c:null},cr=document.querySelectorAll('.creneau button');
+  for(var i=1;i<=16;i++){var d=new Date();d.setDate(d.getDate()+i);var h=H[d.getDay()];
+    var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<small>'+NOMS[d.getDay()].slice(0,3)+'</small><b>'+d.getDate()+'</b>';
+    b.setAttribute('aria-label',NOMS[d.getDay()]+' '+d.getDate()+(h?'':', fermé'));if(!h)b.disabled=true;
+    (function(b,d,h){b.addEventListener('click',function(){jours.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');sel.d=d;
+      cr.forEach(function(x,ix){x.disabled=!h[ix];x.textContent=(ix?'Après-midi':'Matin')+(h[ix]?' · '+h[ix]:' · fermé');if(x.disabled&&sel.c==ix){sel.c=null;x.setAttribute('aria-pressed','false')}});
+      if(sel.c===null)cr[0].click();recap()})})(b,d,h);
+    jours.appendChild(b)}
+  cr.forEach(function(x){x.addEventListener('click',function(){cr.forEach(function(y){y.setAttribute('aria-pressed','false')});x.setAttribute('aria-pressed','true');sel.c=+x.dataset.c;recap()})});
+  function recap(){var r=document.getElementById('recap'),ks=Object.keys(cmd);
+    if(!ks.length){r.textContent='';return}
+    r.textContent=ks.map(function(k){return pl(cmd[k].q,cmd[k].u)+' de '+k.toLowerCase()}).join(', ')+(sel.d?' · retrait '+NOMS[sel.d.getDay()].toLowerCase()+' '+sel.d.getDate()+'/'+(sel.d.getMonth()+1)+(sel.c===null?'':sel.c?', après-midi':', matin'):' · choisissez un jour de retrait')}
+  document.getElementById('envoyer').addEventListener('click',function(){var r=document.getElementById('recap'),nom=document.getElementById('nom');
+    if(!Object.keys(cmd).length){document.getElementById('vide').textContent='Ajoutez au moins un produit depuis la vitrine.';return}
+    if(!sel.d){r.textContent='Il manque le jour de retrait.';return}
+    if(!nom.value.trim()){nom.focus();return}
+    location.href='mailto:fossetraiteur@gmail.com?subject='+encodeURIComponent('Commande de fêtes · '+nom.value)+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite commander :\n'+r.textContent+'\nNom : '+nom.value+'\n\nMerci de me confirmer le prix.\n')});
+
+  var hd=document.getElementById('hd');function sc(){hd.classList.toggle('plein',scrollY>30)}addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>
