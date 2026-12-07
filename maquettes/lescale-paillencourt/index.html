@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Escale · Brasserie au bord du canal, Paillencourt</title>
+<meta name="description" content="Bar-brasserie face au canal de la Sensée à Paillencourt. Plats du jour maison, frites fraîches, broche au jardin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f2f4f1;--papier2:#e3e9e4;--encre:#1d2422;--doux:#4b524f;--canal:#23423f;--canal2:#16302d;--serviette:#1d9bb0;--tomate:#b83f28;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--papier);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--serviette);color:#fff}
+:focus-visible{outline:2px solid var(--tomate);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sf{font-family:'Young Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.02}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tomate);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;border:0;font:600 16px 'Figtree',sans-serif;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:#9c3420;transform:translateY(-2px)}
+.btn.clair{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.clair:hover{background:var(--encre);color:var(--papier)}
+
+/* en-tête */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,box-shadow .35s}
+header .w{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:'Young Serif',serif;font-size:26px;text-decoration:none;color:#fff;transition:color .35s}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:500;color:#fff;transition:color .35s}
+nav a.btn{color:#fff;padding:10px 18px}
+header.plein{background:var(--papier);box-shadow:0 1px 0 rgba(29,36,34,.1)}
+header.plein .logo,header.plein nav a:not(.btn){color:var(--encre)}
+@media (max-width:760px){nav a:not(.btn){display:none}}
+
+/* héros */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.08);transition:transform 2.2s var(--ease)}
+.pret .hero .ph img{transform:none}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,18,.45) 0,rgba(10,20,18,0) 28%,rgba(10,20,18,.15) 50%,rgba(10,20,18,.78) 100%)}
+.hero .w{position:relative;padding-bottom:clamp(36px,6vh,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,6.6vw,104px)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.hero h1 span:nth-child(2) i{transition-delay:.12s}
+.pret .hero h1 span i{transform:none}
+.hero .cote{display:flex;flex-direction:column;gap:18px;align-items:flex-start;max-width:400px;justify-self:end}
+.hero .cote p{font-size:18px;color:rgba(255,255,255,.92)}
+.etat{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;background:rgba(10,20,18,.55);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.etat::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa39f}
+.etat.ouvert::before{background:#5fd08a}
+.note{font-size:14px;color:rgba(255,255,255,.85)}
+.note b{color:#fff}
+@media (max-width:860px){.hero .ph img{object-position:34% 60%}.hero .w{grid-template-columns:1fr;gap:22px}.hero .cote{justify-self:start}}
+
+/* intro */
+.intro{padding:clamp(80px,11vw,150px) 0 clamp(60px,8vw,100px)}
+.intro .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.intro h2{font-size:clamp(34px,4vw,58px)}
+.intro p{margin-top:22px;color:var(--doux);font-size:18px;max-width:520px}
+.intro figure{position:relative}
+.intro figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.intro figcaption{margin-top:10px;font-size:14px;color:var(--doux)}
+@media (max-width:860px){.intro .w{grid-template-columns:1fr}}
+
+/* la semaine */
+.semaine{background:var(--canal);color:var(--papier);padding:clamp(70px,9vw,120px) 0}
+.semaine .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.semaine h2{font-size:clamp(38px,4.6vw,66px)}
+.semaine .tete p{max-width:420px;color:rgba(242,244,241,.8)}
+.sem-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);margin-top:50px;align-items:start}
+.menu-j{list-style:none;border-top:1px solid rgba(242,244,241,.25)}
+.menu-j li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(242,244,241,.15);transition:background .3s}
+.menu-j .j{font-size:14px;font-weight:600;letter-spacing:.04em;color:rgba(242,244,241,.7)}
+.menu-j .p{font:400 clamp(24px,2.6vw,38px)/1.1 'Young Serif',serif}
+.menu-j .p small{display:block;font:400 15px/1.5 'Figtree',sans-serif;color:rgba(242,244,241,.75);margin-top:6px}
+.menu-j li.auj{background:linear-gradient(90deg,rgba(29,155,176,.22),transparent 80%);padding-inline:16px;margin-inline:-16px}
+.menu-j li.auj .j{color:#7fd3e0}
+.menu-j li.auj .j::after{content:"Aujourd'hui";display:block;font-weight:500;letter-spacing:0;font-size:13px;margin-top:2px}
+.sem-ph{position:sticky;top:110px}
+.sem-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.sem-ph figcaption{margin-top:10px;font-size:14px;color:rgba(242,244,241,.75)}
+@media (max-width:860px){.sem-g{grid-template-columns:1fr}.menu-j li{grid-template-columns:96px minmax(0,1fr)}.sem-ph{position:static}.sem-ph img{aspect-ratio:4/3}}
+.semaine .pied{margin-top:40px;font-size:15px;color:rgba(242,244,241,.7)}
+
+/* broche */
+.broche{position:relative;background:var(--canal2);color:var(--papier);overflow:hidden}
+.broche .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;width:100%;max-width:none}
+.broche .ph{position:relative;min-height:620px}
+.broche .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.broche .t{padding:clamp(50px,7vw,110px);display:flex;flex-direction:column;justify-content:center}
+.broche h2{font-size:clamp(38px,4.4vw,64px)}
+.broche p{margin-top:20px;font-size:18px;color:rgba(242,244,241,.82);max-width:470px}
+.broche .mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px;max-width:470px}
+.broche .mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+@media (max-width:860px){.broche .w{grid-template-columns:1fr}.broche .ph{min-height:380px}}
+
+/* jardin */
+.jardin{padding:clamp(80px,10vw,140px) 0}
+.jardin .tete{max-width:640px}
+.jardin h2{font-size:clamp(38px,4.6vw,66px)}
+.jardin .tete p{margin-top:18px;color:var(--doux);font-size:18px}
+.mur{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:50px}
+.mur figure{position:relative;overflow:hidden;border-radius:4px}
+.mur img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.mur figure:hover img{transform:scale(1.04)}
+.mur .a{grid-column:1/8;grid-row:span 2;aspect-ratio:4/3}
+.mur .b{grid-column:8/13;aspect-ratio:4/3}
+.mur .c{grid-column:8/13;aspect-ratio:4/3}
+.mur .d{grid-column:1/5;aspect-ratio:3/4}
+.mur .e{grid-column:5/13;aspect-ratio:16/9;align-self:end}
+.mur figcaption{position:absolute;left:12px;bottom:12px;background:rgba(242,244,241,.92);color:var(--encre);font-size:13px;font-weight:500;padding:5px 10px;border-radius:999px}
+@media (max-width:760px){.mur{grid-template-columns:1fr 1fr;gap:10px}.mur .a,.mur .e{grid-column:1/3;grid-row:auto}.mur .b,.mur .c,.mur .d{grid-column:auto}.mur .d{aspect-ratio:4/3}}
+
+/* assiettes */
+.assiettes{background:var(--papier2);padding:clamp(80px,10vw,130px) 0}
+.assiettes .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.assiettes h2{font-size:clamp(38px,4.6vw,66px)}
+.assiettes .tete p{max-width:420px;color:var(--doux)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,26%);gap:18px;margin-top:44px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.rail figure{scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.rail figcaption{margin-top:12px;font-weight:600}
+.rail figcaption span{display:block;font-weight:400;font-size:15px;color:var(--doux)}
+@media (max-width:760px){.rail{grid-auto-columns:78%}}
+
+/* avis */
+.avis{padding:clamp(70px,9vw,110px) 0;text-align:center}
+.avis .n{font-size:clamp(80px,11vw,160px);color:var(--canal)}
+.avis p{margin-top:8px;font-size:19px;color:var(--doux)}
+
+/* venir */
+.venir{background:var(--encre);color:var(--papier);padding:clamp(70px,9vw,120px) 0}
+.venir .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px)}
+.venir h2{font-size:clamp(36px,4vw,56px)}
+.horaires{margin-top:30px;width:100%;border-collapse:collapse;font-size:16px}
+.horaires td{padding:12px 0;border-bottom:1px solid rgba(242,244,241,.14)}
+.horaires td:last-child{text-align:right;color:rgba(242,244,241,.82)}
+.horaires tr.auj td{color:#fff;font-weight:600}
+.horaires tr.auj td:first-child::after{content:" · aujourd'hui";font-weight:400;color:var(--serviette)}
+.adr{margin-top:30px;line-height:1.8;color:rgba(242,244,241,.85)}
+.adr a{color:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:30px}
+form .plein{grid-column:1/3}
+label{display:block;font-size:13px;font-weight:600;color:rgba(242,244,241,.75);margin-bottom:6px}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(242,244,241,.35);color:var(--papier);font:400 17px 'Figtree',sans-serif;padding:10px 0;border-radius:0}
+select option{color:var(--encre)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--serviette)}
+.service{display:flex;gap:10px}
+.service button{flex:1;background:transparent;border:1.5px solid rgba(242,244,241,.35);color:var(--papier);font:500 16px 'Figtree',sans-serif;padding:11px;border-radius:999px;cursor:pointer;transition:all .25s}
+.service button[aria-pressed=true]{background:var(--papier);color:var(--encre);border-color:var(--papier)}
+.service button:disabled{opacity:.35;cursor:not-allowed}
+#recap{font-size:15px;color:rgba(242,244,241,.8)}
+@media (max-width:860px){.venir .w{grid-template-columns:1fr}form{grid-template-columns:1fr}form .plein{grid-column:auto}}
+
+footer{background:var(--encre);color:rgba(242,244,241,.6);border-top:1px solid rgba(242,244,241,.12);padding:28px 0 36px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.hero h1 span i,.hero .ph img{transform:none}}
+</style>
+</head>
+<body>
+<header id="tete">
+  <div class="w">
+    <a class="logo" href="#">L'Escale</a>
+    <nav aria-label="Menu principal">
+      <a href="#semaine">La semaine</a>
+      <a href="#jardin">Le jardin</a>
+      <a href="#venir">Horaires</a>
+      <a class="btn" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="ph"><img src="photos/panorama.webp" alt="La brasserie de L'Escale et sa terrasse aux parasols, au bord de la route du canal à Paillencourt" fetchpriority="high"></div>
+  <div class="w">
+    <h1 class="sf"><span><i>Une brasserie</i></span><span><i>au bord du canal.</i></span></h1>
+    <div class="cote">
+      <p>Plats du jour maison, frites fraîches et grand jardin, face au canal de la Sensée à Paillencourt.</p>
+      <span class="etat" id="etat">…</span>
+      <a class="btn" href="#reserver">Réserver une table <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="w">
+    <div class="rv">
+      <h2 class="sf">Chez Thierry, on vient pour le plat du jour et on reste pour la terrasse.</h2>
+      <p>Le midi en semaine, un plat maison qui change chaque jour. Le week-end, le soir aussi. Les frites sont coupées sur place, la bière est fraîche, et dès qu'il fait beau, tout le monde passe au jardin.</p>
+    </div>
+    <figure class="rv">
+      <img src="photos/bar.webp" alt="Le bar de L'Escale, comptoir en brique et carrelage noir et blanc" loading="lazy">
+      <figcaption>Le comptoir, à l'intérieur.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="semaine" id="semaine">
+  <div class="w">
+    <div class="tete">
+      <h2 class="sf">Cette semaine à L'Escale</h2>
+      <p>Un plat maison par jour, toujours avec les frites fraîches. Exemple d'une semaine à la carte du midi.</p>
+    </div>
+    <div class="sem-g">
+      <ul class="menu-j" id="menu-j"></ul>
+      <figure class="sem-ph rv"><img src="photos/cote-a-los.webp" alt="Une côte à l'os servie avec ses frites" loading="lazy"><figcaption>Le samedi, la côte à l'os, sur réservation.</figcaption></figure>
+    </div>
+    <p class="pied">Lundi : fermé. Le menu de la semaine est aussi publié chaque début de semaine sur la page Facebook.</p>
+  </div>
+</section>
+
+<section class="broche">
+  <div class="w">
+    <div class="ph"><img src="photos/broche.webp" alt="Les rôtis sur la broche au-dessus du feu de bois, dans le jardin de L'Escale" loading="lazy"></div>
+    <div class="t rv">
+      <h2 class="sf">Aux beaux jours, la broche tourne au feu de bois.</h2>
+      <p>Pour les grandes tablées d'été, la viande cuit lentement dans le jardin, au-dessus des braises. On la sert avec les frites maison, sur les tables sous les arbres.</p>
+      <div class="mini">
+        <img src="photos/broche-2.webp" alt="Les rôtis dorés sur la broche" loading="lazy">
+        <img src="photos/grillade.webp" alt="Une grillade sortie de la broche" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jardin" id="jardin">
+  <div class="w">
+    <div class="tete rv">
+      <h2 class="sf">Le jardin, l'été</h2>
+      <p>Des tables dans l'herbe, les serviettes bleues, les copains, les familles. Une terrasse couverte quand le temps hésite.</p>
+    </div>
+    <div class="mur">
+      <figure class="a rv"><img src="photos/tablee.webp" alt="Une grande tablée sous l'abri en bois de la terrasse" loading="lazy"><figcaption>Sous l'abri</figcaption></figure>
+      <figure class="b rv"><img src="photos/jardin-1.webp" alt="Des clients à table dans le jardin" loading="lazy"></figure>
+      <figure class="c rv"><img src="photos/jardin-3.webp" alt="Tables en nappe blanche dans l'herbe" loading="lazy"></figure>
+      <figure class="d rv"><img src="photos/terrasse.webp" alt="La terrasse couverte de L'Escale" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+      <figure class="e rv"><img src="photos/jardin-2.webp" alt="Pique-nique de clients sous les arbres du jardin" loading="lazy"><figcaption>Dans le jardin</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="assiettes">
+  <div class="w">
+    <div class="tete">
+      <h2 class="sf">Dans l'assiette</h2>
+      <p>De la cuisine de brasserie, généreuse, et des desserts faits pour les jours de fête.</p>
+    </div>
+    <div class="rail">
+      <figure><img src="photos/carbonade.webp" alt="Viande en sauce, frites et salade" loading="lazy"><figcaption>Viande en sauce, frites maison<span>Le grand classique de la maison</span></figcaption></figure>
+      <figure><img src="photos/cote-a-los.webp" alt="Une côte à l'os avec ses frites" loading="lazy"><figcaption>La côte à l'os<span>Le samedi, sur réservation</span></figcaption></figure>
+      <figure><img src="photos/planche.webp" alt="Planche de charcuterie et camembert" loading="lazy"><figcaption>La planche<span>Pour l'apéro en terrasse</span></figcaption></figure>
+      <figure><img src="photos/fondant.webp" alt="Fondant au chocolat sur crème anglaise" loading="lazy"><figcaption>Fondant au chocolat<span>Crème anglaise</span></figcaption></figure>
+      <figure><img src="photos/entremets.webp" alt="Entremets aux fruits rouges" loading="lazy"><figcaption>Entremets aux fruits rouges<span>Pour les repas de fête</span></figcaption></figure>
+      <figure><img src="photos/tripel.webp" alt="Un verre de Tripel d'Anvers" loading="lazy"><figcaption>Une Tripel d'Anvers<span>Au comptoir ou au jardin</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="w rv">
+    <div class="n sf">4,5</div>
+    <p>sur 5, d'après 224 avis Google.</p>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w">
+    <div>
+      <h2 class="sf">Horaires</h2>
+      <table class="horaires" id="horaires"></table>
+      <p class="adr">1 rue de Wavrechain-sous-Faulx<br>59295 Paillencourt<br><a href="tel:+33327796917">03 27 79 69 17</a><br><a href="mailto:escale.paillencourt@orange.fr">escale.paillencourt@orange.fr</a></p>
+    </div>
+    <div id="reserver">
+      <h2 class="sf">Réserver une table</h2>
+      <p style="margin-top:12px;color:rgba(242,244,241,.8)">Le samedi, la côte à l'os et les tripes se font sur réservation. On vous répond par e-mail.</p>
+      <form id="f" novalidate>
+        <div><label for="jour">Le jour</label><select id="jour" name="jour"></select></div>
+        <div><label for="nb">Nombre de personnes</label><select id="nb" name="nb"></select></div>
+        <div class="plein"><label>Le service</label><div class="service" id="service"><button type="button" data-s="midi" aria-pressed="true">Le midi</button><button type="button" data-s="soir" aria-pressed="false">Le soir</button></div></div>
+        <div class="plein"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div class="plein"><label for="mot">Un mot (facultatif)</label><textarea id="mot" name="mot" rows="2" placeholder="Une côte à l'os, un anniversaire…"></textarea></div>
+        <p class="plein" id="recap"></p>
+        <div class="plein"><button class="btn" type="submit">Envoyer la demande <span aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <span>L'Escale · Brasserie, Paillencourt</span>
+    <span>Maquette de démonstration réalisée par JoDev Digital. Photos : L'Escale.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  // horaires Google : [ouverture, fermeture] en minutes
+  var H={0:[[600,900]],1:[],2:[[600,840]],3:[[600,840]],4:[[600,840]],5:[[600,840],[1020,1320]],6:[[600,840],[1020,1320]]};
+  function hm(m){var h=Math.floor(m/60),mn=m%60;return h+' h'+(mn?(' '+(mn<10?'0':'')+mn):'')}
+  var now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  // état ouvert / fermé
+  var e=document.getElementById('etat'),ouvert=H[d].some(function(p){return m>=p[0]&&m<p[1]});
+  if(ouvert){var fin=H[d].filter(function(p){return m>=p[0]&&m<p[1]})[0][1];e.textContent='Ouvert, jusqu\'à '+hm(fin);e.classList.add('ouvert')}
+  else{var t=null;var auj=H[d].filter(function(p){return p[0]>m})[0];if(auj)t='aujourd\'hui à '+hm(auj[0]);else{for(var i=1;i<8;i++){var j=(d+i)%7;if(H[j].length){t=(i===1?'demain':NOMS[j].toLowerCase())+' à '+hm(H[j][0][0]);break}}}e.textContent='Fermé, on rouvre '+t}
+  // tableau des horaires
+  var tb=document.getElementById('horaires'),ordre=[1,2,3,4,5,6,0];
+  ordre.forEach(function(j){var tr=document.createElement('tr');if(j===d)tr.className='auj';tr.innerHTML='<td>'+NOMS[j]+'</td><td>'+(H[j].length?H[j].map(function(p){return hm(p[0])+' – '+hm(p[1])}).join(', '):'Fermé')+'</td>';tb.appendChild(tr)});
+
+  // la semaine
+  var S=[
+    {j:2,p:'Tomate farcie',d:'Farcie maison, servie avec ses frites fraîches.'},
+    {j:3,p:'Cuisse de poulet',d:'Rôtie, avec les frites coupées le matin.'},
+    {j:4,p:'Veau aux champignons',d:'Mijoté, sauce aux champignons.'},
+    {j:5,p:'Magret de canard',d:'Le plat du vendredi midi. Le soir, la brasserie est aussi ouverte.'},
+    {j:6,p:'Tripes ou côte à l\'os',d:'Sur réservation. Pensez à le préciser dans votre demande.',img:'cote-a-los.webp',alt:'Une côte à l\'os servie avec ses frites',leg:'La côte à l\'os du samedi.'},
+    {j:0,p:'La carte de L\'Escale',d:'Le dimanche, toute la carte, de 10 h à 15 h.',img:'carbonade.webp',alt:'Une assiette de la carte, viande en sauce et frites',leg:'Une assiette de la carte.'}
+  ];
+  document.getElementById('menu-j').innerHTML=S.map(function(x){return '<li'+(x.j===d?' class="auj"':'')+'><span class="j">'+NOMS[x.j]+'</span><span class="p">'+x.p+'<small>'+x.d+'</small></span></li>'}).join('');
+
+  // formulaire
+  var js=document.getElementById('jour'),nb=document.getElementById('nb'),sv=document.getElementById('service'),rc=document.getElementById('recap'),f=document.getElementById('f');
+  for(var i=0,n=0;n<10&&i<30;i++){var dt=new Date(now.getTime()+i*864e5),k=dt.getDay();if(!H[k].length)continue;if(i===0&&!H[k].some(function(p){return p[1]>m}))continue;var o=document.createElement('option');o.value=dt.toISOString().slice(0,10);o.dataset.j=k;o.textContent=(i===0?'Aujourd\'hui':i===1?'Demain':NOMS[k])+' '+dt.getDate()+'/'+(dt.getMonth()+1);js.appendChild(o);n++}
+  for(var p=1;p<=20;p++){var o2=document.createElement('option');o2.value=p;o2.textContent=p+(p>1?' personnes':' personne');if(p===2)o2.selected=true;nb.appendChild(o2)}
+  var serv='midi';
+  function maj(){var k=+js.selectedOptions[0].dataset.j,soir=H[k].length>1,btnS=sv.querySelector('[data-s=soir]');btnS.disabled=!soir;if(!soir&&serv==='soir'){serv='midi'}
+    [].forEach.call(sv.children,function(b){b.setAttribute('aria-pressed',b.dataset.s===serv)});
+    rc.textContent=js.selectedOptions[0].textContent+', '+(serv==='midi'?'le midi':'le soir')+', '+nb.value+(nb.value>1?' personnes.':' personne.')}
+  sv.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b||b.disabled)return;serv=b.dataset.s;maj()});
+  js.onchange=maj;nb.onchange=maj;maj();
+  f.addEventListener('submit',function(ev){ev.preventDefault();if(!f.nom.value.trim()){f.nom.focus();return}
+    var corps='Bonjour,\n\nJe souhaite réserver : '+rc.textContent+'\nNom : '+f.nom.value+(f.mot.value?'\nMessage : '+f.mot.value:'')+'\n\nMerci !';
+    location.href='mailto:escale.paillencourt@orange.fr?subject='+encodeURIComponent('Réservation · '+f.nom.value)+'&body='+encodeURIComponent(corps)});
+
+  // en-tête et apparitions
+  var hd=document.getElementById('tete');function sc(){hd.classList.toggle('plein',scrollY>window.innerHeight*.75)}addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add('pret')},80)});
+})();
+</script>
+</body>
+</html>
