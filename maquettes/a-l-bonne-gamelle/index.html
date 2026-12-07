@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>A L'Bonne Gamelle · Estaminet à Villers-Guislain</title>
+<meta name="description" content="Bar, estaminet et plats du jour faits maison au 22 rue de la Somme, Villers-Guislain.">
+<meta name="theme-color" content="#1d1712">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/facade.webp">
+<link rel="preload" as="image" href="photos/salle.webp">
+<link rel="preload" as="image" href="photos/tables.webp">
+<style>
+:root{
+  --creme:#f7f5f2;--creme-2:#ece7e0;--encre:#1d1712;--encre-2:#3a2f26;--rouge:#b4232c;--rouge-f:#8f1a22;
+  --bois:#8a5a33;--gris:#6d6158;
+  --serif:"Gloock",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;
+  --e-out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--encre);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.visite{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- Visite d'entrée ---------- */
+.scene{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0d0a08;color:#fff;isolation:isolate}
+.plan{position:absolute;inset:0;will-change:transform,opacity}
+.plan img{width:100%;height:100%;object-fit:cover}
+.p-facade img{object-position:64% 40%}
+.p-salle img{object-position:50% 60%}
+.p-table img{object-position:28% 70%}
+.p-facade{transform-origin:64% 36%}
+.p-salle{transform-origin:50% 62%;opacity:0}
+.p-table{transform-origin:22% 78%;opacity:0}
+.porte{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(13,10,8,0) 30%,#0d0a08 78%);opacity:0;pointer-events:none;z-index:2}
+.voile{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,10,8,.55) 0%,rgba(13,10,8,0) 26%,rgba(13,10,8,0) 48%,rgba(13,10,8,.78) 100%)}
+
+
+.nom,.accroche{position:absolute;z-index:4;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(96px,14vh,150px)}
+.nom .sur{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.9;margin-bottom:14px}
+.nom h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,10vw,150px);line-height:.92;letter-spacing:-.01em}
+.accroche{opacity:0}
+.accroche p.k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:14px;opacity:.9}
+.accroche h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,96px);line-height:1.02;max-width:15ch}
+.accroche h2 em{color:#ff8f86;font-style:italic}
+.accroche .bas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px;opacity:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rouge);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:999px;transition:background .25s,transform .25s var(--e-out)}
+.btn:hover{background:var(--rouge-f)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.lien-tel{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+
+.menu{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,72px);opacity:0;transform:translateY(-10px)}
+.menu .marque{font-family:var(--serif);font-size:24px;text-decoration:none;line-height:1}
+.menu nav{display:flex;gap:4px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px}
+.menu nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s}
+.menu nav a:hover{background:rgba(255,255,255,.16)}
+.menu nav a.res{background:#fff;color:var(--encre)}
+.revoir{position:absolute;z-index:5;right:clamp(20px,5vw,72px);bottom:28px;font-size:13px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;gap:8px;opacity:0;padding:8px 0}
+.revoir svg{width:16px;height:16px}
+.barre{position:absolute;z-index:5;left:0;bottom:0;height:3px;background:var(--rouge);width:0}
+.passer{position:absolute;z-index:6;right:clamp(20px,5vw,72px);bottom:28px;font-size:13px;font-weight:600;opacity:.8;padding:8px 0}
+.defile{position:absolute;z-index:5;left:clamp(20px,5vw,72px);bottom:30px;font-size:13px;opacity:0;display:flex;gap:10px;align-items:center}
+.defile i{display:block;width:1px;height:28px;background:rgba(255,255,255,.6);transform-origin:top;animation:fil 1.8s var(--e-out) infinite}
+@keyframes fil{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* chronologie (≈ 4,6 s) */
+.joue .p-facade{animation:facade 2.5s cubic-bezier(.55,0,.6,1) forwards}
+@keyframes facade{0%{transform:scale(1.02)}62%{transform:scale(1.3);opacity:1;filter:blur(0)}100%{transform:scale(3.4);opacity:0;filter:blur(6px)}}
+.joue .porte{animation:porte 1.2s ease-in-out 1.45s forwards}
+@keyframes porte{0%{opacity:0}45%{opacity:.92}100%{opacity:0}}
+.joue .p-salle{animation:salle 2.3s 1.85s forwards}
+@keyframes salle{0%{opacity:0;transform:scale(1.5)}22%{opacity:1}100%{opacity:1;transform:scale(1.22)}}
+.joue .p-table{animation:table 1.9s var(--e-out) 3.35s forwards}
+@keyframes table{0%{opacity:0;transform:scale(1.42)}35%{opacity:1}100%{opacity:1;transform:scale(1.08)}}
+.joue .nom{animation:sortNom .55s ease-in 1.5s forwards}
+@keyframes sortNom{to{opacity:0;transform:translateY(-14px);filter:blur(4px)}}
+.joue .accroche{animation:entre .9s var(--e-out) 2.45s forwards}
+@keyframes entre{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.joue .accroche .bas{animation:entre .7s var(--e-out) 4.05s forwards}
+.joue .menu{animation:menu .7s var(--e-out) 4.15s forwards}
+@keyframes menu{to{opacity:1;transform:none}}
+.joue .revoir,.joue .defile{animation:apparait .6s ease 4.5s forwards}
+@keyframes apparait{to{opacity:1}}
+.joue .barre{animation:barre 4.6s linear forwards,apparaitInv .4s ease 4.6s forwards}
+@keyframes barre{to{width:100%}}
+@keyframes apparaitInv{to{opacity:0}}
+.joue .passer{animation:apparaitInv .3s ease 4.3s forwards}
+.fini .passer{display:none}
+
+/* état final direct (passer / mouvement réduit) */
+.fin .p-facade{opacity:0}.fin .p-salle{opacity:0}.fin .p-table{opacity:1;transform:scale(1.08)}
+.fin .nom{opacity:0}.fin .accroche,.fin .accroche .bas,.fin .menu,.fin .revoir,.fin .defile{opacity:1;transform:none}
+.fin .passer,.fin .barre{display:none}
+
+/* ---------- Sections ---------- */
+.enveloppe{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.surtitre{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--rouge)}
+h2.t{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.01em}
+h2.t em,.accroche h2 em{font-style:normal}
+h2.t em{color:var(--rouge)}
+
+.bandeau{border-bottom:1px solid #ddd3c6}
+.vichy{height:22px;background-color:#fff;background-image:linear-gradient(90deg,rgba(180,35,44,.55) 50%,transparent 50%),linear-gradient(rgba(180,35,44,.55) 50%,transparent 50%);background-size:22px 22px}
+.bandeau .enveloppe{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-top:34px;padding-bottom:34px;align-items:center}
+.citation{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.citation small{display:block;font-family:var(--sans);font-size:13px;color:var(--gris);margin-top:8px;letter-spacing:.04em}
+.fait b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;display:block}
+.fait span{font-size:14px;color:var(--gris)}
+
+/* ardoise */
+.ardoise{padding:clamp(72px,10vw,130px) 0}
+.ardoise .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.ardoise .tete p{max-width:40ch;color:var(--encre-2)}
+.jours{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.jours button{border:1px solid #cbb89c;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.jours button[aria-selected=true]{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+.jours button:hover:not([aria-selected=true]){border-color:var(--encre)}
+.ard-grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ard-photo{border-radius:6px;overflow:hidden;aspect-ratio:3/4;background:#222;position:relative}
+.ard-photo img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.ard-photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(244,236,223,.92);color:var(--encre);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.carte h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1;margin-bottom:6px}
+.carte .date{color:var(--gris);font-size:15px;margin-bottom:26px}
+.rubrique{border-top:1px solid #d3c2a8;padding:18px 0 8px}
+.rubrique h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:10px}
+.ligne{display:flex;align-items:baseline;gap:12px;padding:6px 0;font-size:18px}
+.ligne .pts{flex:1;border-bottom:1px dotted #b9a587;transform:translateY(-5px)}
+.ligne .px{font-variant-numeric:tabular-nums;font-weight:600}
+.ligne.plat{font-family:var(--serif);font-size:26px;line-height:1.15}
+.ligne.plat .px{font-family:var(--sans);font-size:18px}
+.note{font-size:14px;color:var(--gris);margin-top:22px}
+.carte .anim{animation:entre .5s var(--e-out)}
+
+/* maison */
+.maison{background:var(--encre);color:var(--creme);padding:clamp(72px,10vw,130px) 0;overflow:hidden}
+.maison .surtitre{color:#ff8f86}
+.maison h2.t em{color:#ff8f86}
+.m-grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:50px}
+.m-texte{grid-column:1 / span 5;align-self:center;padding-right:20px}
+.m-texte p{color:#d9ccb8;margin-bottom:18px;font-size:18px}
+.m-texte p strong{color:#fff;font-weight:600}
+.m-texte blockquote{font-family:var(--serif);font-size:30px;line-height:1.1;color:#fff;border-left:2px solid var(--rouge);padding-left:18px;margin-top:28px}
+.m-texte blockquote small{display:block;font-family:var(--sans);font-size:13px;color:#a8998a;margin-top:8px}
+.m-a{grid-column:6 / span 4;grid-row:1 / span 2;aspect-ratio:3/4;border-radius:4px;overflow:hidden}
+.m-b{grid-column:10 / span 3;aspect-ratio:3/4;border-radius:4px;overflow:hidden;margin-top:60px}
+.m-c{grid-column:10 / span 3;aspect-ratio:1;border-radius:4px;overflow:hidden}
+.m-grille figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e-out)}
+.m-grille figure:hover img{transform:scale(1.04)}
+
+/* samedi autos */
+.autos{padding:clamp(72px,10vw,130px) 0}
+.a-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.a-txt p{color:var(--encre-2);margin-top:20px;max-width:44ch}
+.a-heure{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.a-heure div b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+.a-heure div span{font-size:14px;color:var(--gris)}
+.a-photos{position:relative;height:clamp(420px,46vw,600px)}
+.a-photos figure{position:absolute;overflow:hidden;border-radius:4px;box-shadow:0 30px 60px -30px rgba(29,23,18,.55)}
+.a-photos figure img{width:100%;height:100%;object-fit:cover}
+.a-photos .f1{left:0;top:0;width:58%;height:78%}
+.a-photos .f2{right:0;top:12%;width:46%;height:56%}
+.a-photos .f3{left:30%;bottom:0;width:40%;height:44%}
+
+/* infos */
+.infos{background:var(--creme-2);padding:clamp(72px,10vw,130px) 0}
+.i-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.horaires{margin-top:30px}
+.horaires div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #cdbb9f;font-size:17px}
+.horaires div.auj{font-weight:700}
+.horaires div.auj span:first-child::after{content:" · aujourd'hui";color:var(--rouge);font-weight:600;font-size:14px}
+.coord{margin-top:30px;display:grid;gap:6px;font-size:17px}
+.coord a{font-weight:600}
+.avis{display:inline-flex;gap:10px;align-items:center;margin-top:24px;font-size:15px}
+.avis b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+form.resa{background:var(--creme);border-radius:8px;padding:clamp(24px,3.4vw,40px);display:grid;gap:16px;align-self:start}
+form.resa h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+form.resa p{font-size:15px;color:var(--gris);margin-top:-6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;font-size:16px;border:1px solid #cbb89c;background:#fffaf2;border-radius:6px;padding:12px 14px;color:var(--encre);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rouge);outline-offset:1px;border-color:transparent}
+form.resa .btn{justify-content:center;width:100%}
+
+footer{background:var(--encre);color:#bfb2a2;padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px}
+footer .enveloppe{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--creme)}
+
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s var(--e-out)}
+.rev.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .menu nav a:not(.res){display:none}
+  .bandeau .enveloppe{grid-template-columns:1fr 1fr}
+  .bandeau .citation{grid-column:1 / -1}
+  .ard-grille,.a-grille,.i-grille{grid-template-columns:1fr}
+  .ard-photo{max-width:420px}
+  .m-grille{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .m-texte{grid-column:1 / -1;padding:0;margin-bottom:20px}
+  .m-a{grid-column:1 / span 4;grid-row:auto}
+  .m-b{grid-column:5 / span 2;margin-top:40px;align-self:start}
+  .m-c{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .menu .marque{font-size:21px}
+  .accroche h2{max-width:12ch}
+  .accroche .bas{gap:12px 18px}
+  .btn{padding:15px 22px}
+  .ligne.plat{font-size:22px}
+  .duo{grid-template-columns:1fr}
+  .a-photos{height:440px}
+  .m-a{grid-column:1 / span 6}
+  .m-b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .rev{opacity:1;transform:none;transition:none}
+  .defile i{animation:none}
+}
+</style>
+</head>
+<body class="visite">
+
+<section class="scene" id="scene" aria-label="Entrée dans l'estaminet">
+  <div class="plan p-facade"><img src="photos/facade.webp" alt="La façade de l'estaminet A L'Bonne Gamelle, rue de la Somme"></div>
+  <div class="plan p-salle"><img src="photos/salle.webp" alt="La salle : nappes à carreaux rouges, boiseries et vaisselle ancienne"></div>
+  <div class="plan p-table"><img src="photos/tables.webp" alt="Tables dressées avec nappes à carreaux"></div>
+  <div class="porte"></div>
+  <div class="voile"></div>
+
+  <header class="menu">
+    <a class="marque" href="#scene">A L'Bonne Gamelle</a>
+    <nav aria-label="Menu">
+      <a href="#ardoise">L'ardoise</a>
+      <a href="#maison">La maison</a>
+      <a href="#autos">Le samedi</a>
+      <a href="#infos">Horaires</a>
+      <a class="res" href="#reserver">Réserver</a>
+    </nav>
+  </header>
+
+  <div class="nom">
+    <p class="sur">Bar · Estaminet · Villers-Guislain</p>
+    <h1>À l'Bonne<br>Gamelle</h1>
+  </div>
+  <div class="accroche">
+        <h2>Pas de carte.<br>Des plats du jour <em>faits maison.</em></h2>
+    <div class="bas">
+      <a class="btn" href="#reserver">Réserver une table
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="lien-tel" href="tel:+33327732892">03 27 73 28 92</a>
+    </div>
+  </div>
+
+  <div class="defile" aria-hidden="true"><i></i>Découvrir</div>
+  <button class="passer" id="passer" type="button">Passer</button>
+  <button class="revoir" id="revoir" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    Revoir l'entrée</button>
+  <div class="barre"></div>
+</section>
+
+<div class="vichy" aria-hidden="true"></div>
+<section class="bandeau">
+  <div class="enveloppe">
+    <p class="citation rev">« Croyez-nous sur parole, ça vaut le détour ! »<small>Le Petit Futé 2026 · Recommandé</small></p>
+    <p class="fait rev"><b>4,8 / 5</b><span>106 avis Google</span></p>
+    <p class="fait rev"><b>2022</b><span>l'ancien Petit Bistrot reprend vie</span></p>
+  </div>
+</section>
+
+<section class="ardoise" id="ardoise">
+  <div class="enveloppe">
+    <div class="tete rev">
+      <div><h2 class="t">Elle change <em>chaque jour.</em></h2></div>
+      <p>Une entrée à 2 €, des plats mijotés du Nord, des desserts de grand-mère. Trois vraies ardoises de septembre, pour vous donner l'eau à la bouche.</p>
+    </div>
+    <div class="jours" role="tablist" aria-label="Choisir une ardoise">
+      <button role="tab" aria-selected="true" data-j="0">Mer. 2 sept.</button>
+      <button role="tab" aria-selected="false" data-j="1">Jeu. 3 sept.</button>
+      <button role="tab" aria-selected="false" data-j="2">Mer. 9 sept.</button>
+    </div>
+    <div class="ard-grille">
+      <figure class="ard-photo rev"><img id="ardImg" src="photos/ardoise-3.webp" alt="L'ardoise écrite à la craie"><figcaption>L'ardoise, à la craie</figcaption></figure>
+      <div class="carte" id="carte" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="maison" id="maison">
+  <div class="enveloppe">
+        <h2 class="t rev">Un estaminet <em>comme avant,</em><br>à la campagne.</h2>
+    <div class="m-grille">
+      <div class="m-texte rev">
+        <p>En 2022, le bar-tabac du village, Le Petit Bistrot, cherche repreneur. Une cheffe de cuisine et son associé l'achètent et en font <strong>A L'Bonne Gamelle</strong>.</p>
+        <p>Nappes à carreaux rouges, boiseries, émaillés et portraits d'autrefois aux murs : on s'assoit ici comme chez une grand-mère du Cambrésis. En cuisine, Aurélie Toubeau prépare chaque jour les plats de l'ardoise.</p>
+        <blockquote>« Préparés avec amour par une cheffe d'exception. »<small>Le Petit Futé 2026</small></blockquote>
+      </div>
+      <figure class="m-a rev"><img src="photos/coin.webp" alt="Un coin de la salle avec buffet ancien et tables dressées" loading="lazy"></figure>
+      <figure class="m-b rev"><img src="photos/cheminee.webp" alt="La cheminée décorée pour Noël" loading="lazy"></figure>
+      <figure class="m-c rev"><img src="photos/jambonneau.webp" alt="Un jambonneau doré qui sort du four" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="autos" id="autos">
+  <div class="enveloppe a-grille">
+    <div class="a-txt rev">
+            <h2 class="t">Le 1er samedi, les <em>anciennes</em> se garent devant.</h2>
+      <p>Voitures, motos, utilitaires d'époque : la rue de la Somme se remplit de chromes. Les véhicules de plus de 30 ans ont droit à un café ou un soft offert.</p>
+      <div class="a-heure">
+        <div><b>10 h – 13 h</b><span>le 1er samedi</span></div>
+        <div><b>30 ans +</b><span>café ou soft offert</span></div>
+      </div>
+    </div>
+    <div class="a-photos rev">
+      <figure class="f1"><img src="photos/rue-autos.webp" alt="Voitures anciennes alignées rue de la Somme" loading="lazy"></figure>
+      <figure class="f2"><img src="photos/auto-1.webp" alt="Calandre chromée d'une voiture américaine ancienne" loading="lazy"></figure>
+      <figure class="f3"><img src="photos/auto-2.webp" alt="Véhicule ancien lors du rassemblement" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="enveloppe i-grille">
+    <div class="rev">
+            <h2 class="t">22 rue de la Somme,<br><em>Villers-Guislain.</em></h2>
+      <div class="horaires" id="horaires"></div>
+      <div class="coord">
+        <span>Téléphone : <a href="tel:+33327732892">03 27 73 28 92</a></span>
+        <span>E-mail : <a href="mailto:albonnegamelle.villers@gmail.com">albonnegamelle.villers@gmail.com</a></span>
+      </div>
+      <p class="avis"><b>4,8</b> sur 5 · 106 avis Google</p>
+    </div>
+    <form class="resa rev" id="reserver" novalidate>
+      <h3>Réserver une table</h3>
+      <p>On vous confirme par e-mail ou par téléphone.</p>
+      <div class="duo">
+        <label>Nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="duo">
+        <label>Jour<input name="jour" type="date" required></label>
+        <label>Couverts<select name="pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8 et plus</option></select></label>
+      </div>
+      <label>Un mot pour la cuisine ? (facultatif)<textarea name="mot" rows="2"></textarea></label>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+
+<div class="vichy" aria-hidden="true"></div>
+<footer>
+  <div class="enveloppe">
+    <b>A L'Bonne Gamelle</b>
+    <span>Bar · Estaminet · Restauration le midi — 22 rue de la Somme, 59297 Villers-Guislain</span>
+    <span>Photos : A L'Bonne Gamelle · Maquette JoDev Digital</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var scene=document.getElementById('scene'),body=document.body;
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,minuteur;
+  function finir(){scene.classList.remove('joue');scene.classList.add('fin');body.classList.remove('visite');clearTimeout(minuteur)}
+  function jouer(){
+    if(reduit){finir();return}
+    window.scrollTo(0,0);body.classList.add('visite');
+    scene.classList.remove('fin','joue');void scene.offsetWidth;scene.classList.add('joue');
+    clearTimeout(minuteur);minuteur=setTimeout(function(){body.classList.remove('visite')},4600);
+  }
+  var imgs=[].slice.call(scene.querySelectorAll('.plan img')),n=0;
+  function pret(){if(++n===imgs.length)jouer()}
+  imgs.forEach(function(i){if(i.complete)pret();else{i.addEventListener('load',pret);i.addEventListener('error',pret)}});
+  setTimeout(function(){if(n<imgs.length){n=imgs.length;jouer()}},3500);
+  document.getElementById('passer').onclick=finir;
+  document.getElementById('revoir').onclick=jouer;
+  scene.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){if(body.classList.contains('visite'))finir()})});
+
+  /* ardoises (recopiées des vraies ardoises) */
+  var A=[
+    {img:'photos/ardoise-3.webp',t:'Mercredi 2 septembre',e:[['Œuf mayo','2,00'],['Potjevleesch','5,50'],['Velouté','5,50']],p:[['Coq au vin, purée','16,90'],['Welsh','14,90'],['Salade César','13,90']],d:[['Crème brûlée','6,50'],['Riz au lait','6,50'],['Moelleux chocolat','6,50']]},
+    {img:'photos/ardoise-2.webp',t:'Jeudi 3 septembre',e:[['Œuf mayo','2,00'],['Potjevleesch 4 viandes','5,50'],['Velouté','5,50']],p:[['Carbonnade','15,90'],['Welsh','14,90'],['Salade César','13,90']],d:[['Crème brûlée','6,50'],['Moelleux chocolat','6,50'],['Riz au lait','6,50']]},
+    {img:'photos/ardoise-1.webp',t:'Mercredi 9 septembre',e:[['Œuf mayo','2,00'],['Brick de maroilles','6,90'],['Velouté de légumes','5,50']],p:[['Pâtes fraîches ricotta & épinards','14,90'],['Steak haché à cheval','13,90'],['Salade César','13,90']],d:[['Crème brûlée','6,50'],['Riz au lait','6,50'],['Gâteau à la pomme','6,50']]}
+  ];
+  var carte=document.getElementById('carte'),img=document.getElementById('ardImg');
+  function lignes(t,l,c){return '<div class="rubrique"><h4>'+t+'</h4>'+l.map(function(x){return '<div class="ligne '+(c||'')+'"><span>'+x[0]+'</span><span class="pts"></span><span class="px">'+x[1]+' €</span></div>'}).join('')+'</div>'}
+  function montre(i){
+    var a=A[i];img.style.opacity=0;setTimeout(function(){img.src=a.img;img.style.opacity=1},180);
+    carte.innerHTML='<div class="anim"><h3>Au menu ce jour-là</h3><p class="date">'+a.t+'</p>'+lignes('Entrées',a.e)+lignes('Plats',a.p,'plat')+lignes('Desserts',a.d)+'<p class="note">Exemples d\'ardoises de septembre. Celle du jour est publiée sur notre page Facebook.</p></div>';
+    document.querySelectorAll('.jours button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.j==i)});
+  }
+  document.querySelectorAll('.jours button').forEach(function(b){b.onclick=function(){montre(+b.dataset.j)}});
+  montre(0);
+
+  /* horaires (Google) */
+  var H=[['Lundi','10 h – 15 h'],['Mardi','9 h – 20 h'],['Mercredi','9 h – 20 h'],['Jeudi','9 h – 20 h'],['Vendredi','9 h – 22 h'],['Samedi','10 h – 20 h'],['Dimanche','Fermé']];
+  var auj=(new Date().getDay()+6)%7;
+  document.getElementById('horaires').innerHTML=H.map(function(h,i){return '<div'+(i===auj?' class="auj"':'')+'><span>'+h[0]+'</span><span>'+h[1]+'</span></div>'}).join('');
+
+  /* réservation -> e-mail */
+  document.getElementById('reserver').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    var corps='Bonjour,%0D%0AJe souhaite réserver une table.%0D%0ANom : '+encodeURIComponent(f.nom.value)+'%0D%0ATéléphone : '+encodeURIComponent(f.tel.value)+'%0D%0AJour : '+encodeURIComponent(f.jour.value)+'%0D%0ACouverts : '+encodeURIComponent(f.pers.value)+'%0D%0A'+encodeURIComponent(f.mot.value);
+    location.href='mailto:albonnegamelle.villers@gmail.com?subject='+encodeURIComponent('Réservation')+'&body='+corps;
+  });
+
+  /* apparitions */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
