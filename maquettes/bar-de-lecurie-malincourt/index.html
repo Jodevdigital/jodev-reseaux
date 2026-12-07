@@ -24,7 +24,7 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 .w{width:min(1320px,100% - 48px);margin-inline:auto}
 .bs{font-family:'Ultra',Rockwell,serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.005em}
-.gen{font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.42em;font-size:18px;color:var(--laiton);display:flex;align-items:center;gap:18px}
+.gen{font-family:'Big Shoulders Display',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.42em;font-size:18px;color:#e6c584;text-shadow:0 1px 12px rgba(0,0,0,.8);display:flex;align-items:center;gap:18px}
 .gen::before,.gen::after{content:"";height:1px;width:48px;background:currentColor;opacity:.7}
 :focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;border:0;border-radius:2px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
@@ -45,24 +45,25 @@ nav.menu a:hover{color:var(--os)}
 /* ouverture : la photo, puis le nom */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero .ph{position:absolute;inset:0}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.06) translateX(1.5%);animation:pano 30s ease-in-out infinite alternate}
-@keyframes pano{to{transform:scale(1.06) translateX(-1.5%)}}
-@media (max-width:860px){.hero .ph img{object-position:72% 50%}}
-.barre{position:absolute;left:0;right:0;height:var(--bh,9vh);background:#0b0806;z-index:3;transition:height .1s linear}
-.barre.h{top:0}.barre.b{bottom:0}
-.fer{position:absolute;right:clamp(24px,5vw,80px);top:calc(var(--bh,9vh) + 100px);width:clamp(90px,9vw,140px);z-index:4;color:var(--laiton)}
-.fer path,.fer circle{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s var(--ease) .9s,color 1s}
-.pret .fer path,.pret .fer circle{stroke-dashoffset:0}
-.fer{filter:drop-shadow(0 0 10px rgba(255,120,40,.0));animation:braise 2.6s ease-out 1s both}
-@keyframes braise{0%{color:#ffb45a;filter:drop-shadow(0 0 14px rgba(255,120,40,.9))}100%{color:var(--laiton);filter:none}}
-@media (max-width:860px){.fer{display:none}}
-.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,12,.35) 0,rgba(23,17,12,0) 30%,rgba(23,17,12,.25) 55%,rgba(23,17,12,.94) 90%)}
-.hero .w{position:relative;z-index:4;padding-bottom:calc(var(--bh,9vh) - 20px)}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 8s linear}
+.hero .ph img.on{opacity:1;transform:scale(1)}
+.hero .ph img[data-p]{object-position:var(--p)}
+.points{display:flex;gap:8px;margin-top:22px}
+.points button{width:34px;height:3px;border:0;padding:0;background:rgba(239,232,220,.3);cursor:pointer;position:relative;overflow:hidden}
+.points button::after{content:"";position:absolute;inset:0;background:var(--laiton);transform:scaleX(0);transform-origin:left}
+.points button.on::after{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.avis-h{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--os)}
+.avis-h b{font-family:'Ultra',serif;font-weight:400;font-size:22px;color:var(--laiton)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn.o{background:transparent;color:var(--os);box-shadow:inset 0 0 0 1.5px rgba(239,232,220,.6)}.btn.o:hover{background:var(--os);color:var(--noir)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,12,.5) 0,rgba(23,17,12,0) 20%,rgba(23,17,12,.15) 38%,rgba(23,17,12,.62) 60%,rgba(23,17,12,.93) 88%)}
+.hero .w{position:relative;z-index:4}
 .nom{font-size:clamp(64px,12.6vw,210px);display:flex;margin:14px 0 0 -.03em;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .nom span{display:block;opacity:0;transform:scale(1.5);filter:blur(8px);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1),filter .5s;transition-delay:calc(.35s + var(--i) * 70ms)}
 .pret .nom span{opacity:1;transform:none;filter:none}
 .gen{opacity:0;transition:opacity 1s .2s}.pret .gen{opacity:1}
-.bas-hero{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto;gap:24px 48px;align-items:end;padding:26px 0 40px;border-top:1px solid rgba(201,163,91,.35);margin-top:22px}
+.bas-hero{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;gap:24px 48px;align-items:end;padding:26px 0 40px;border-top:1px solid rgba(201,163,91,.35);margin-top:22px}
 .bas-hero p{font-size:clamp(17px,1.5vw,20px);max-width:520px;color:var(--os)}
 .etat{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--os2);white-space:nowrap}
 .etat i{width:8px;height:8px;border-radius:50%;background:var(--gris)}
@@ -207,16 +208,20 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
 
 <main id="top">
 <section class="hero">
-  <div class="ph"><img src="photos/fresque.webp" alt="La fresque du Far West peinte sur le mur de la salle de L'Écurie, une rue de saloon au coucher du soleil" fetchpriority="high"></div>
-  <div class="barre h"></div><div class="barre b"></div>
-  <div class="fer"><svg viewBox="0 0 100 100" aria-hidden="true" class="fer-svg"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5" style="--l:290"/><path d="M30 72V44a20 20 0 0 1 40 0v28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" style="--l:120"/><path d="M38 40v6M62 40v6M36 58v6M64 58v6" stroke="#17110c" stroke-width="3" style="--l:10"/></svg></div>
+  <div class="ph" id="diapo">
+    <img class="on" src="photos/facade.webp" alt="Ludo devant L'Écurie, entre le vieux camion et son cheval noir" data-p style="--p:50% 40%" fetchpriority="high">
+    <img src="photos/terrasse-nuit.webp" alt="La cour et la terrasse éclairées par les guirlandes, le soir" data-p style="--p:50% 60%">
+    <img src="photos/salle.webp" alt="La salle aux tonneaux devant la fresque du Far West" data-p style="--p:50% 50%">
+    <img src="photos/caleche.webp" alt="La calèche dans la cour de L'Écurie" data-p style="--p:50% 60%">
+    <img src="photos/guirlandes.webp" alt="Les tables sous les guirlandes lumineuses" data-p style="--p:50% 30%">
+  </div>
   <div class="w">
-    <p class="gen">Bar · Pub · Malincourt</p>
+    <p class="gen">Le saloon de Malincourt</p>
     <h1 class="bs nom" aria-label="L'Écurie"><span style="--i:0">L</span><span style="--i:1">'</span><span style="--i:2">É</span><span style="--i:3">c</span><span style="--i:4">u</span><span style="--i:5">r</span><span style="--i:6">i</span><span style="--i:7">e</span></h1>
     <div class="bas-hero">
-      <p>Bar pub au 34 rue de Péronne, à Malincourt. Le cheval dans la cour, la bière au comptoir, et du son tous les week-ends.</p>
-      <div class="etat" id="etat"><i></i><span>…</span></div>
-      <a class="btn r" href="#agenda">Voir l'agenda <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <div><p>Bar pub au 34 rue de Péronne. Le cheval dans la cour, la bière au comptoir, DJ le vendredi et concert le samedi.</p><div class="points" id="points" aria-label="Photos"></div></div>
+      <div style="display:grid;gap:12px"><div class="avis-h"><b>4,7</b> sur 5 · 112 avis Google</div><div class="etat" id="etat"><i></i><span>…</span></div></div>
+      <div class="btns"><a class="btn r" href="#agenda">Voir les soirées <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="btn o" href="#venir">Réserver</a></div>
     </div>
   </div>
 </section>
@@ -268,7 +273,7 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
   <div class="t">
     <h2 class="bs">7 285 personnes suivent le bar sur Facebook.</h2>
     <p>Elles y voient passer les soirées, le menu de la semaine et les photos de la cour. Ce site leur donne un endroit à elles : l'agenda, la carte, les horaires, et une table réservée en une minute.</p>
-    <dl><dt>Adresse</dt><dd>34 rue de Péronne, Malincourt</dd><dt>Téléphone</dt><dd>09 87 72 20 06</dd><dt>Ouvert</dt><dd>jeudi, vendredi et samedi</dd></dl>
+    <dl><dt>Adresse</dt><dd>34 rue de Péronne, Malincourt</dd><dt>Téléphone</dt><dd>09 87 72 20 06</dd><dt>Ouvert</dt><dd>du jeudi au dimanche</dd></dl>
   </div>
 </section>
 
@@ -328,6 +333,10 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
 <script>
 (function(){
   requestAnimationFrame(function(){setTimeout(function(){document.body.classList.add('pret')},60)});
+  var ims=[].slice.call(document.querySelectorAll('#diapo img')),pts=document.getElementById('points'),k=0,tm;
+  ims.forEach(function(im,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.onclick=function(){va(i)};pts.appendChild(b)});
+  function va(i){ims[k].classList.remove('on');pts.children[k].classList.remove('on');k=i;ims[k].classList.add('on');var b=pts.children[k];b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){va((k+1)%ims.length)},6000)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)va(0);
 
   // agenda : tri + photo qui suit la souris
   var tb=document.querySelectorAll('#tri button'),evs=document.querySelectorAll('.ev');
@@ -341,11 +350,11 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
   var A=[["Entrecôte, beurre à l'ail",'25 €'],["Bavette à l'échalote",'18 €'],['Tartare de bœuf','16 €'],['Burger fermier','16 €'],['Escalope de poulet, Maroilles ou forestière','16 €'],['Andouillette','16 €'],['Camembert rôti et charcuterie','18 €'],['Welsh','17 €'],['Jarret de porc au miel','21 €'],['Fish and chips','15 €'],['Pavé de saumon, beurre blanc','18 €'],['Moules marinières','15 €'],['Moules au Maroilles','17 €'],['Carbonade flamande','17 €']];
   document.getElementById('carte').innerHTML=A.map(function(a){return '<li><span>'+a[0]+'</span><span>'+a[1]+'</span></li>'}).join('');
 
-  var H={4:'11 h 30 – 14 h, 18 h – 23 h',5:'11 h 30 – 14 h, 18 h – 1 h',6:'à partir de 18 h'};
+  var H={4:'11 h 30 – 14 h, 18 h – 23 h',5:'11 h 30 – 14 h, 18 h – 1 h',6:'18 h – 2 h',0:'18 h – 23 h'};
   var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],auj=new Date().getDay();
   document.getElementById('horaires').innerHTML=[1,2,3,4,5,6,0].map(function(j){var h=H[j];return '<div'+(j===auj?' class="auj"':'')+'><span>'+NOMS[j]+'</span><span'+(h?'':' class="f"')+'>'+(h||'Fermé')+'</span></div>'}).join('');
   (function(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),d=n.getDay(),el=document.getElementById('etat'),s=el.querySelector('span');
-    var R={4:[[690,840],[1080,1380]],5:[[690,840],[1080,1500]],6:[[1080,1560]]},prev=(d+6)%7,ouvert=false;
+    var R={4:[[690,840],[1080,1380]],5:[[690,840],[1080,1500]],6:[[1080,1560]],0:[[1080,1380]]},prev=(d+6)%7,ouvert=false;
     (R[d]||[]).forEach(function(r){if(m>=r[0]&&m<r[1])ouvert=true});
     (R[prev]||[]).forEach(function(r){if(r[1]>1440&&m<r[1]-1440)ouvert=true});
     if(ouvert){el.classList.add('ouvert');s.textContent='Ouvert en ce moment'}
@@ -363,7 +372,6 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
 
   var hd=document.getElementById('hd'),hero=document.querySelector('.hero'),cour=document.querySelector('.cour'),img=cour.querySelector('img');
   function sc(){var y=scrollY,vh=innerHeight;hd.classList.toggle('plein',y>40);
-    hero.style.setProperty('--bh',Math.max(0,9-y/vh*18)+'vh');
     var r=cour.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
     cour.style.setProperty('--z',(1.9-p*0.9).toFixed(3));cour.style.setProperty('--o2',p>.45?1:0)}
   addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
