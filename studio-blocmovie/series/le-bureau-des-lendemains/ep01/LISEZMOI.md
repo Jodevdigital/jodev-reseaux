@@ -8,7 +8,7 @@ Mara reçoit un pli du lendemain dans une gare endormie. Son propre paraphe se d
 - [Titre, description et hashtags](publication.md)
 - [Règles et rapports de vérification](../verif/)
 
-Le montage de travail est en 1080 × 1920, à 24 images par seconde, pour une durée de 72 secondes. Les sous-titres sont incrustés. Le mixage provisoire contient les bruitages et l'ambiance de la gare. Les prises de voix et leur mixage suivront en équipe Claude.
+Le montage de travail est en 1080 × 1920, à 24 images par seconde, pour une durée de 72 secondes. Les sous-titres sont incrustés. Le mixage provisoire contient les bruitages et l'ambiance de la gare. Les [consignes de prise de voix et d'intégration](voix.md) accompagnent le montage. JoDev assurera l'enregistrement et le mixage final.
 
 ## Relancer depuis le dossier studio-blocmovie
 

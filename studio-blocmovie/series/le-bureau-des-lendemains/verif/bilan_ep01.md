@@ -17,4 +17,4 @@
 | Titre, description et hashtags | 1/1 |
 | **Total** | **9/10** |
 
-Les [répliques minutées](../ep01/voix.md) sont prêtes pour la prise de voix par l'équipe Claude. La mise en ligne reste prévue après l'achèvement de la série.
+Les 16 entrées de la [fiche voix](../ep01/voix.md) ont été comparées aux textes et aux minutages des sous-titres du montage. Elles se trouvent dans les plans prévus et leurs plages se suivent sans chevauchement. JoDev assurera l'enregistrement et le mixage final. La mise en ligne reste prévue après l'achèvement de la série.
