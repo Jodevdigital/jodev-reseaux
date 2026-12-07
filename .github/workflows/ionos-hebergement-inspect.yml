@@ -1,0 +1,27 @@
+name: IONOS - capacite hebergement (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-gjkh34]
+    paths: ['.github/workflows/ionos-hebergement-inspect.yml']
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Capacite (lecture seule)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com '
+            echo "--- racine"; ls -la ~ | head -40
+            echo "--- df"; df -h ~ 2>&1 | head; df -h 2>&1 | head -20
+            echo "--- quota"; quota -s 2>&1 | head; 
+            echo "--- du"; du -sh ~/* 2>/dev/null | sort -h | tail -20; du -sh ~ 2>/dev/null
+            echo "--- clickandbuilds"; ls -la ~/clickandbuilds 2>&1; ls ~/clickandbuilds/* 2>&1 | head
+            echo "--- ulimit"; ulimit -a 2>&1
+            echo "--- cpu"; nproc; grep -m1 "model name" /proc/cpuinfo; free -m 2>&1
+            echo "--- php"; php -v | head -1; php -r "foreach([\"memory_limit\",\"max_execution_time\",\"upload_max_filesize\",\"post_max_size\",\"max_input_vars\"] as \$k) echo \$k,\"=\",ini_get(\$k),PHP_EOL;"; php -m | tr "\n" " "; echo
+            echo "--- mysql"; which mysql mariadb 2>&1
+            echo "--- htaccess racine public"; head -30 ~/public/.htaccess 2>&1
+            echo "--- env"; env | grep -iE "^(HOME|USER|SHELL|DOCUMENT|IONOS|SERVER)" 
+          '
