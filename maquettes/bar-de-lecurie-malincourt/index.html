@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bar de l'Écurie · Bar, pub et restaurant à Malincourt</title>
+<meta name="description" content="Le Bar de l'Écurie, 34 rue de Péronne à Malincourt : des chevaux, de la bière et du rock'n'roll. Entrecôte, bavette, carbonade, moules au Maroilles, pizzas, terrasse sous les guirlandes.">
+<meta name="theme-color" content="#1a120c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#1a120c;--bois:#2a1d14;--bois2:#3a281b;--planche:#4a3322;
+  --paille:#f1e4c8;--paille2:#d9c49b;--mute:#b9a88c;--rouille:#c4532b;--rouille2:#a8421f;
+  --ampoule:#ffc46b;--ligne:rgba(241,228,200,.14);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--nuit);color:var(--paille);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:.005em}
+.craie{font-family:'Kalam',cursive}
+.kick{font-family:'Kalam',cursive;font-size:22px;color:var(--ampoule)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.r{background:var(--rouille);color:#fff}
+.btn.r:hover{background:var(--rouille2)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(241,228,200,.5)}
+.btn.o:hover{box-shadow:inset 0 0 0 1.5px var(--paille)}
+:focus-visible{outline:2px solid var(--ampoule);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s}
+header.plein{background:rgba(26,18,12,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{text-decoration:none;line-height:1}
+.logo b{font-family:'Alfa Slab One';font-weight:400;font-size:22px;display:block}
+.logo small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ampoule);display:block;margin-top:5px}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:600}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){nav.menu{display:none}}
+
+/* hero + portes battantes */
+.hero{position:relative;min-height:min(94vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:#000;perspective:1600px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,18,12,.78) 0%,rgba(26,18,12,.35) 50%,rgba(26,18,12,0) 75%),linear-gradient(180deg,rgba(26,18,12,.5) 0%,rgba(26,18,12,0) 25%,rgba(26,18,12,.3) 50%,rgba(26,18,12,.95) 100%);z-index:1}
+@media (max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(26,18,12,.45) 0%,rgba(26,18,12,.2) 20%,rgba(26,18,12,.85) 48%,rgba(26,18,12,.97) 100%)}}
+.hero .w{position:relative;z-index:3;padding-bottom:60px}
+.hero h1{font-size:clamp(42px,7.4vw,104px);max-width:980px;margin-top:8px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 span{color:var(--ampoule)}
+.hero .lead{margin-top:16px;font-size:19px;max-width:560px;color:#eadcc0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.etat i{width:9px;height:9px;border-radius:50%;background:#8a7d6a}
+.etat.ouvert i{background:#8bd36b;box-shadow:0 0 0 4px rgba(139,211,107,.25)}
+.porte{position:absolute;top:12%;bottom:22%;width:34%;z-index:4;pointer-events:none;
+  background:linear-gradient(rgba(70,40,20,.55),rgba(40,22,10,.75)),url(photos/facade.webp) 92% 6%/320% auto,#4f321e;
+  box-shadow:inset 0 0 0 10px #6a4429,inset 0 0 40px rgba(0,0,0,.5),0 20px 50px rgba(0,0,0,.6);
+  transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity .6s ease 1s;}
+.porte::before{content:"";position:absolute;left:12%;right:12%;top:14%;height:30%;border:3px solid #7d5534;border-radius:6px;background:rgba(0,0,0,.22)}
+.porte.g{right:50%;transform-origin:0 50%;clip-path:polygon(0 8%,100% 0,100% 100%,0 100%)}
+.porte.d{left:50%;transform-origin:100% 50%;clip-path:polygon(0 0,100% 8%,100% 100%,0 100%)}
+.ouvre .porte{opacity:0}
+.ouvre .porte.g{transform:translateX(-47%) rotateY(78deg)}
+.ouvre .porte.d{transform:translateX(47%) rotateY(-78deg)}
+@media (max-width:700px){.porte{width:46%;top:14%;bottom:34%}}
+
+/* devise */
+.devise{border-block:1px solid var(--ligne);overflow:hidden;background:var(--bois)}
+.devise .piste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;padding:18px 20px;text-align:center}
+.devise span{font-family:'Alfa Slab One';font-size:22px;color:var(--paille2)}
+.devise span i{font-style:normal;color:var(--rouille);margin-left:40px}
+
+/* le patron et la maison */
+.maison{padding:100px 0}
+.maison-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.maison h2{font-size:clamp(32px,4vw,54px)}
+.maison p{color:var(--mute);margin-top:16px;max-width:520px}
+.faits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.faits b{font-family:'Alfa Slab One';font-weight:400;font-size:32px;color:var(--ampoule);display:block;line-height:1}
+.faits span{font-size:14px;color:var(--mute)}
+.duo{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.duo img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.duo .a{grid-row:span 2;aspect-ratio:3/4}
+.duo .b,.duo .c{aspect-ratio:1/1}
+@media (max-width:860px){.maison-g{grid-template-columns:1fr}.faits{grid-template-columns:1fr 1fr 1fr}}
+
+/* commande au comptoir */
+.comptoir{padding:30px 0 110px}
+.comptoir .tete{max-width:640px}
+.comptoir h2{font-size:clamp(32px,4.2vw,56px)}
+.comptoir .tete p{color:var(--mute);margin-top:12px}
+.zinc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:40px}
+.assiette{position:relative;border-radius:16px;overflow:hidden;min-height:520px;background:#100b07}
+.assiette img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.assiette img.on{opacity:1;transform:none}
+.assiette::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(16,11,7,.92))}
+.assiette .leg{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.assiette .leg b{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.05;display:block}
+.assiette .leg span{color:var(--paille2)}
+.etapes{display:grid;gap:18px;align-content:start}
+.etape p{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ampoule);margin-bottom:8px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{min-height:46px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ligne);background:var(--bois);cursor:pointer;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.choix button:hover{border-color:rgba(241,228,200,.4)}
+.choix button[aria-pressed="true"]{border-color:var(--ampoule);background:var(--bois2);color:#fff}
+.choix button:disabled{opacity:.35;cursor:not-allowed}
+.choix button small{color:var(--mute);font-weight:500;margin-left:6px}
+.bon{background:var(--paille);color:#2a1d14;border-radius:6px;padding:20px 22px;position:relative;font-family:'Kalam',cursive;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);transform:rotate(-1deg)}
+.bon::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:radial-gradient(circle at 6px 0,transparent 6px,var(--paille) 6.5px) repeat-x;background-size:12px 8px}
+.bon h3{font-family:'Alfa Slab One';font-weight:400;font-size:18px;letter-spacing:.04em}
+.bon ul{list-style:none;margin:10px 0;font-size:19px;line-height:1.5}
+.bon li{display:flex;justify-content:space-between;gap:12px}
+.bon .tot{border-top:2px dashed rgba(42,29,20,.35);padding-top:8px;font-size:24px;font-weight:700;display:flex;justify-content:space-between}
+.bon .btn{width:100%;margin-top:12px;font-family:'Archivo'}
+@media (max-width:900px){.zinc{grid-template-columns:1fr}.assiette{min-height:340px}}
+
+/* ardoise complète */
+.carte{padding:0 0 110px}
+.tableau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:16px;overflow:hidden;border:10px solid var(--planche);box-shadow:0 30px 60px -30px #000}
+.noir{background:#1b1d1b;padding:34px 36px;background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.05),transparent 60%)}
+.noir h2{font-family:'Kalam',cursive;font-weight:700;font-size:36px;line-height:1}
+.noir .sous{color:#a9a9a0;font-size:14px;margin:6px 0 18px}
+.ligne{display:flex;justify-content:space-between;gap:14px;font-family:'Kalam',cursive;font-size:20px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.ligne span:last-child{white-space:nowrap;color:var(--ampoule)}
+.noir .pied{margin-top:18px;font-family:'Kalam',cursive;color:#cfcfc6;font-size:17px}
+.midi{margin-top:22px;background:var(--rouille);color:#fff;border-radius:10px;padding:14px 16px;font-family:'Archivo'}
+.midi b{font-family:'Alfa Slab One';font-weight:400;font-size:20px;display:block}
+.cote{position:relative;min-height:100%}
+.cote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.tableau{grid-template-columns:1fr}.cote{min-height:320px}.noir{padding:26px 20px}}
+
+/* ambiance */
+.ambiance{padding:0 0 110px}
+.ambiance h2{font-size:clamp(32px,4vw,52px);max-width:720px}
+.ambiance .sous{color:var(--mute);margin-top:12px;max-width:560px}
+.bande{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
+.bande figure{position:relative;border-radius:12px;overflow:hidden}
+.bande img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.bande figure:hover img{transform:scale(1.05)}
+.bande figcaption{position:absolute;left:10px;bottom:10px;font-size:13px;font-weight:600;background:rgba(26,18,12,.85);padding:5px 10px;border-radius:6px}
+.b1{grid-column:span 2;grid-row:span 2}.b4{grid-row:span 2}
+@media (max-width:860px){.bande{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.b1{grid-column:span 2}.b4{grid-row:span 1}}
+
+/* venir */
+.venir{padding:0 0 110px}
+.venir-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:44px;align-items:start}
+.venir h2{font-size:clamp(32px,4vw,52px)}
+.horaires{margin-top:24px;border:1px solid var(--ligne);border-radius:12px;overflow:hidden}
+.horaires div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--ligne);font-size:15px}
+.horaires div:first-child{border-top:0}
+.horaires div.auj{background:var(--bois2)}
+.horaires .f{color:#857760}
+.adr{margin-top:22px;display:grid;gap:6px;color:var(--mute)}
+.adr a{color:var(--paille)}
+.form{background:var(--bois);border:1px solid var(--ligne);border-radius:16px;padding:28px}
+.form h3{font-family:'Alfa Slab One';font-weight:400;font-size:24px}
+.form .aide{color:var(--mute);font-size:14px;margin-top:4px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.champs label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:6px}
+.champs input,.champs select,.champs textarea{border:1.5px solid var(--ligne);border-radius:10px;padding:12px 14px;background:var(--nuit);font-size:16px;width:100%}
+.champs .large{grid-column:1/-1}
+.recap{margin-top:14px;font-size:14px;color:var(--paille2);min-height:22px}
+.form .btn{width:100%;margin-top:12px}
+@media (max-width:900px){.venir-g{grid-template-columns:minmax(0,1fr)}.form{padding:22px}.champs{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--ligne);padding:50px 0 30px;background:#120c08}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer p,footer a{color:var(--mute);font-size:15px;text-decoration:none}
+footer a:hover{color:var(--paille)}
+.demo{margin-top:30px;font-size:13px;color:#a09079}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.porte{display:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="Bar de l'Écurie, accueil"><b>L'Écurie</b><small>Bar · Pub · Malincourt</small></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#comptoir">Au comptoir</a>
+      <a href="#ardoise">L'ardoise</a>
+      <a href="#ambiance">Ambiance</a>
+      <a href="#venir">Horaires</a>
+    </nav>
+    <a class="btn r" href="#venir">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <img src="photos/facade.webp" alt="Devant le Bar de l'Écurie à Malincourt : la façade en bois, un vieux camion et un cheval noir à côté du patron" fetchpriority="high">
+  <div class="porte g" aria-hidden="true"></div>
+  <div class="porte d" aria-hidden="true"></div>
+  <div class="w">
+    <p class="kick">34 rue de Péronne, Malincourt</p>
+    <h1 class="h">Des chevaux, de la bière <span>et du rock'n'roll.</span></h1>
+    <p class="lead">Un bar-pub en bois, une cour avec chevaux et calèche, une terrasse sous les guirlandes. Et dans l'assiette : entrecôte, carbonade, moules au Maroilles.</p>
+    <div class="etat" id="etat"><i></i><span>…</span></div>
+    <div class="ctas">
+      <a class="btn r" href="#comptoir">Composer mon assiette</a>
+      <a class="btn o" href="#venir">Réserver une table</a>
+    </div>
+  </div>
+</section>
+
+<div class="devise" aria-hidden="true"><div class="piste" id="piste"></div></div>
+
+<section class="maison">
+  <div class="w maison-g">
+    <div class="rv">
+      <p class="kick">La maison</p>
+      <h2 class="h">Un vrai saloon, en plein Cambrésis.</h2>
+      <p>Ici on entre par la cour, on salue les chevaux, et on s'installe sous la grande fresque du Far West. Le midi, on vient pour le menu du chef. Le vendredi soir, on reste jusqu'à une heure du matin.</p>
+      <div class="faits">
+        <div><b>7 285</b><span>abonnés sur Facebook</span></div>
+        <div><b>1 h</b><span>fermeture le vendredi</span></div>
+        <div><b>20 €</b><span>le menu du chef</span></div>
+      </div>
+    </div>
+    <div class="duo rv">
+      <img class="a" src="photos/camion.webp" alt="La portière du vieux camion peinte au logo de L'Écurie, bar pub Malincourt" loading="lazy">
+      <img class="b" src="photos/salle.webp" alt="La salle avec ses tonneaux et la fresque du Far West" loading="lazy">
+      <img class="c" src="photos/caleche.webp" alt="La calèche dans la cour de L'Écurie" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="comptoir" id="comptoir">
+  <div class="w">
+    <div class="tete rv">
+      <p class="kick">Au comptoir</p>
+      <h2 class="h">Composez votre assiette, la cuisine est prévenue.</h2>
+      <p>Choisissez la viande, la sauce et l'accompagnement : le bon s'affiche avec les vrais prix de l'ardoise, et part avec votre réservation.</p>
+    </div>
+    <div class="zinc rv">
+      <div class="assiette" id="assiette">
+        <img data-k="entrecote" src="photos/entrecotes.webp" alt="Entrecôtes crues sur la planche de L'Écurie" class="on">
+        <img data-k="bavette" src="photos/bavette.webp" alt="Bavette, frites et salade" loading="lazy">
+        <img data-k="moules" src="photos/moules.webp" alt="Moules et frites" loading="lazy">
+                <div class="leg"><b id="leg-t">Entrecôte au beurre à l'ail</b><span id="leg-d">La pièce du patron, servie avec la sauce et l'accompagnement de votre choix.</span></div>
+      </div>
+      <div class="etapes">
+        <div class="etape"><p>1 · Dans l'assiette</p><div class="choix" id="c-plat"></div></div>
+        <div class="etape"><p>2 · La sauce</p><div class="choix" id="c-sauce"></div></div>
+        <div class="etape"><p>3 · À côté</p><div class="choix" id="c-acc"></div></div>
+        <div class="bon" aria-live="polite">
+          <h3>BON DE COMMANDE · TABLE ?</h3>
+          <ul id="bon"></ul>
+          <div class="tot"><span>Total</span><span id="tot">0 €</span></div>
+          <a class="btn r" href="#venir" id="bon-btn">Réserver avec cette assiette</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="ardoise">
+  <div class="w">
+    <div class="tableau rv">
+      <div class="noir">
+        <h2>L'ardoise</h2>
+        <p class="sous">Recopiée du tableau de la salle. Elle bouge avec les saisons.</p>
+        <div id="ardoise-l"></div>
+        <p class="pied">Sauces Maroilles ou poivre : 2,50 €<br>Accompagnements : riz, pâtes, frites, épinards</p>
+        <div class="midi"><b>Le midi</b>Menu du chef 20 € · ou le plat seul 13,90 €</div>
+      </div>
+      <div class="cote"><img src="photos/ardoise.webp" alt="L'ardoise manuscrite de L'Écurie avec les plats et les prix" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ambiance" id="ambiance">
+  <div class="w">
+    <div class="rv">
+      <p class="kick">Ambiance</p>
+      <h2 class="h">La terrasse s'allume, les cafés gourmands arrivent.</h2>
+      <p class="sous">Guirlandes au-dessus des tables, coucher de soleil sur la cour, baby-foot et banquette rouge à l'intérieur.</p>
+    </div>
+    <div class="bande rv">
+      <figure class="b1"><img src="photos/terrasse-nuit.webp" alt="La terrasse éclairée par les guirlandes à la tombée de la nuit" loading="lazy"><figcaption>La terrasse, le soir</figcaption></figure>
+      <figure><img src="photos/cafes.webp" alt="Cafés gourmands et chocolats viennois" loading="lazy"><figcaption>Cafés gourmands</figcaption></figure>
+      <figure class="b4"><img src="photos/cocktails.webp" alt="Trois cocktails en couches sur un plateau" loading="lazy"><figcaption>Au bar</figcaption></figure>
+      <figure><img src="photos/pizza.webp" alt="Pizza maison" loading="lazy"><figcaption>Pizzas maison</figcaption></figure>
+      <figure><img src="photos/coucher.webp" alt="Table en bois au soleil couchant avec un petit bouquet" loading="lazy"><figcaption>Fin de journée</figcaption></figure>
+      <figure><img src="photos/babyfoot.webp" alt="Le baby-foot dans la salle en bois" loading="lazy"><figcaption>Le baby-foot</figcaption></figure>
+      <figure class="b1"><img src="photos/fresque.webp" alt="La fresque murale d'une rue du Far West au coucher du soleil" loading="lazy"><figcaption>La fresque de la salle</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w venir-g">
+    <div class="rv">
+      <p class="kick">Horaires</p>
+      <h2 class="h">Le jeudi, le vendredi et le samedi soir.</h2>
+      <div class="horaires" id="horaires"></div>
+      <div class="adr">
+        <span>34 rue de Péronne, 59127 Malincourt</span>
+        <a href="tel:+33987722006">09 87 72 20 06</a>
+        <a href="mailto:bardelecurie@gmail.com">bardelecurie@gmail.com</a>
+      </div>
+    </div>
+    <form class="form rv" id="form" novalidate>
+      <h3>Réserver une table</h3>
+      <p class="aide">Seuls les jours d'ouverture sont proposés. Réponse par e-mail.</p>
+      <div class="champs">
+        <label>Jour<select name="jour" id="jour"></select></label>
+        <label>Service<select name="service" id="service"></select></label>
+        <label>Votre nom<input name="nom" autocomplete="name"></label>
+        <label>Personnes<select name="nb"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 et plus</option></select></label>
+        <label class="large">Un message (anniversaire, groupe, soirée…)<textarea name="mot" rows="2"></textarea></label>
+      </div>
+      <p class="recap" id="recap"></p>
+      <button class="btn r" type="submit">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="ft">
+      <div><p class="kick">L'Écurie · Bar · Pub</p><p>34 rue de Péronne, 59127 Malincourt</p></div>
+      <p><a href="tel:+33987722006">09 87 72 20 06</a> · <a href="mailto:bardelecurie@gmail.com">bardelecurie@gmail.com</a></p>
+    </div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital. Photos et ardoise : Bar de l'Écurie.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hero=document.getElementById('hero');
+  requestAnimationFrame(function(){setTimeout(function(){hero.classList.add('ouvre')},450)});
+  // devise qui défile
+  var t="Des chevaux <i>★</i></span><span>de la bière <i>★</i></span><span>du rock'n'roll <i>★</i></span><span>Malincourt <i>★</i>";
+  document.getElementById('piste').innerHTML='<span>'+t.replace(/ <i>★<\/i>$/,'')+'</span>';
+
+  // composer l'assiette (prix de l'ardoise)
+  var PL=[
+    {k:'entrecote',n:"Entrecôte beurre à l'ail",p:25,img:'entrecote',v:1,d:"La pièce du patron, servie avec la sauce et l'accompagnement de votre choix."},
+    {k:'bavette',n:"Bavette à l'échalote",p:18,img:'bavette',v:1,d:'Bavette poêlée, échalotes fondantes.'},
+    {k:'mm',n:'Moules marinières',p:15,img:'moules',v:0,d:'Une grande cocotte, comme au bord de mer.'},
+    {k:'mx',n:'Moules au Maroilles',p:17,img:'moules',v:0,d:'La version du Nord, crémeuse à souhait.'}
+  ];
+  var SA=[{n:'Sans sauce',p:0},{n:'Maroilles',p:2.5},{n:'Poivre',p:2.5}];
+  var AC=['Frites','Riz','Pâtes','Épinards'];
+  var st={pl:PL[0],sa:SA[0],ac:AC[0]};
+  function euros(x){return (x%1?x.toFixed(2).replace('.',','):x)+' €'}
+  function groupe(id,arr,lab,cb){
+    var box=document.getElementById(id);
+    arr.forEach(function(it,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');
+      b.innerHTML=lab(it);b.addEventListener('click',function(){box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(it);rendu()});box.appendChild(b)});
+  }
+  groupe('c-plat',PL,function(x){return x.n+'<small>'+euros(x.p)+'</small>'},function(x){st.pl=x;var sb=document.querySelectorAll('#c-sauce button');sb.forEach(function(b,i){b.disabled=!x.v&&i>0;if(!x.v){b.setAttribute('aria-pressed',i===0?'true':'false')}});if(!x.v)st.sa=SA[0]});
+  groupe('c-sauce',SA,function(x){return x.n+(x.p?'<small>+'+euros(x.p)+'</small>':'')},function(x){st.sa=x});
+  groupe('c-acc',AC,function(x){return x},function(x){st.ac=x});
+  function rendu(){
+    document.querySelectorAll('#assiette img').forEach(function(i){i.classList.toggle('on',i.dataset.k===st.pl.img)});
+    document.getElementById('leg-t').textContent=st.pl.n;document.getElementById('leg-d').textContent=st.pl.d;
+    var l='<li><span>1 × '+st.pl.n+'</span><span>'+euros(st.pl.p)+'</span></li>';
+    if(st.sa.p)l+='<li><span>Sauce '+st.sa.n+'</span><span>'+euros(st.sa.p)+'</span></li>';
+    l+='<li><span>Avec : '+st.ac.toLowerCase()+'</span><span>inclus</span></li>';
+    document.getElementById('bon').innerHTML=l;document.getElementById('tot').textContent=euros(st.pl.p+st.sa.p);
+    recap();
+  }
+
+  // ardoise complète
+  var A=[["Entrecôte et son beurre à l'ail",'25 €'],["Bavette à l'échalote",'18 €'],['Tartare de bœuf','16 €'],['Burger fermier','16 €'],['Escalope de poulet, sauce Maroilles ou forestière','16 €'],['Andouillette','16 €'],['Camembert rôti et sa charcuterie','18 €'],['Welsh','17 €'],['Jarret de porc au miel','21 €'],['Fish and chips','15 €'],['Pavé de saumon, beurre blanc','18 €'],['Moules marinières','15 €'],['Moules au Maroilles','17 €'],['Carbonade flamande','17 €']];
+  document.getElementById('ardoise-l').innerHTML=A.map(function(a){return '<div class="ligne"><span>'+a[0]+'</span><span>'+a[1]+'</span></div>'}).join('');
+
+  // horaires réels (0 = dimanche)
+  var H={4:[['midi','11 h 30 – 14 h'],['soir','18 h – 23 h']],5:[['midi','11 h 30 – 14 h'],['soir','18 h – 1 h']],6:[['soir','18 h – tard']]};
+  var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],ORD=[1,2,3,4,5,6,0],auj=new Date().getDay();
+  document.getElementById('horaires').innerHTML=ORD.map(function(j){var h=H[j];return '<div'+(j===auj?' class="auj"':'')+'><span>'+NOMS[j]+'</span><span'+(h?'':' class="f"')+'>'+(h?h.map(function(x){return x[1]}).join(' · '):'Fermé')+'</span></div>'}).join('');
+  (function(){
+    var n=new Date(),m=n.getHours()*60+n.getMinutes(),d=n.getDay(),el=document.getElementById('etat'),s=el.querySelector('span');
+    var R={4:[[690,840],[1080,1380]],5:[[690,840],[1080,1500]],6:[[1080,1560]]};
+    var prev=(d+6)%7,ouvert=false,fin='';
+    (R[d]||[]).forEach(function(r){if(m>=r[0]&&m<r[1]){ouvert=true;fin=r[1]}});
+    (R[prev]||[]).forEach(function(r){if(r[1]>1440&&m<r[1]-1440){ouvert=true;fin=r[1]}});
+    if(ouvert){el.classList.add('ouvert');s.textContent=fin>=1500?'Ouvert en ce moment, jusqu\'à tard':'Ouvert en ce moment'}
+    else{for(var i=0;i<8;i++){var j=(d+i)%7;if(!R[j])continue;var r=R[j].find(function(r){return i>0||r[0]>m});if(r){var hh=Math.floor(r[0]/60),mm=r[0]%60;s.textContent='Fermé · on rouvre '+(i===0?"aujourd'hui":i===1?'demain':NOMS[j].toLowerCase())+' à '+hh+' h'+(mm?' '+mm:'');break}}}
+  })();
+
+  // réservation
+  var f=document.getElementById('form'),selJ=document.getElementById('jour'),selS=document.getElementById('service');
+  for(var i=0;i<21;i++){var d=new Date();d.setDate(d.getDate()+i);if(!H[d.getDay()])continue;var o=document.createElement('option');o.value=d.toISOString();o.textContent=NOMS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);selJ.appendChild(o)}
+  function services(){var d=new Date(selJ.value);selS.innerHTML=H[d.getDay()].map(function(x){return '<option value="'+x[0]+'">'+(x[0]==='midi'?'Midi':'Soir')+' · '+x[1]+'</option>'}).join('');recap()}
+  selJ.addEventListener('change',services);
+  function recap(){
+    if(!selJ.value)return;
+    document.getElementById('recap').textContent=selJ.options[selJ.selectedIndex].textContent+' · '+(selS.value==='midi'?'midi':'soir')+' · '+f.nb.value+' pers. · assiette notée : '+st.pl.n+(st.sa.p?', sauce '+st.sa.n.toLowerCase():'')+', '+st.ac.toLowerCase();
+  }
+  [selS,f.nb].forEach(function(x){x.addEventListener('change',recap)});
+  services();rendu();
+  f.addEventListener('submit',function(e){e.preventDefault();if(!f.nom.value.trim()){f.nom.focus();return}
+    var corps='Bonjour,\n\nJe souhaite réserver :\n'+document.getElementById('recap').textContent+'\nNom : '+f.nom.value+(f.mot.value?'\nMessage : '+f.mot.value:'')+'\n\nMerci !';
+    location.href='mailto:bardelecurie@gmail.com?subject='+encodeURIComponent('Réservation · '+f.nom.value)+'&body='+encodeURIComponent(corps)});
+
+  var hd=document.getElementById('hd');function sc(){hd.classList.toggle('plein',scrollY>40)}addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+})();
+</script>
+</body>
+</html>
