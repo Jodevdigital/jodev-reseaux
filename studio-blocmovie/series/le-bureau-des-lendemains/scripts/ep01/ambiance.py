@@ -5,9 +5,10 @@ import wave
 
 import numpy as np
 
+from chronologie import ATTERRISSAGE, DECROCHE, DUREE, DUREE_SONNERIE, SONNERIES
+
 
 FREQ = 48000
-DUREE = 72
 PI2 = 2 * np.pi
 
 
@@ -35,29 +36,29 @@ def creer():
         nappe *= (.4 + .6 * np.sin(t * .17 + frequence) ** 2)
         ajouter(mix, nappe, 0, gain)
     for debut, frequence, gain, pan in (
-        (.04, 138, .31, -.12), (.25, 690, .075, -.2), (7.02, 166, .078, -.52),
-        (16.25, 470, .15, -.14), (19.9, 286, .11, .0), (24.15, 520, .10, .0),
-        (32.91, 157, .08, -.4), (42.12, 432, .12, .0), (61.02, 750, .11, .52),
-        (70.85, 111, .14, .02),
+        (.04, 138, .31, -.12), (.25, 690, .075, -.2), (6.02, 166, .078, -.52),
+        (15.55, 470, .10, -.14), (ATTERRISSAGE, 286, .17, .0), (24.15, 520, .10, .0),
+        (36.12, 157, .08, -.4), (DECROCHE, 750, .11, .52),
+        (62.03, 111, .14, .02),
     ):
         local = temps(.95)
         impulsion = np.exp(-local * 11) * (1 - np.exp(-local * 400))
         note = np.sin(PI2 * frequence * local * (1 - .08 * local))
         note += .22 * np.sin(PI2 * frequence * 2.45 * local)
         ajouter(mix, impulsion * note, debut, gain, pan)
-    local = temps(3.0)
+    local = temps(1.7)
     frottement = rng.standard_normal(len(local)) * (.54 + .46 * np.sin(PI2 * 29 * local))
-    ajouter(mix, frottement * np.sin(np.pi * local / 3) ** 1.5, 16.30, .047, .10)
-    for debut in (52.05, 54.45, 56.9):
-        local = temps(.88)
-        enveloppe = np.minimum(local * 120, 1) * np.minimum((.88 - local) * 55, 1)
+    ajouter(mix, frottement * np.sin(np.pi * local / 1.7) ** 1.5, .02, .047, .10)
+    for debut in SONNERIES:
+        local = temps(DUREE_SONNERIE)
+        enveloppe = np.minimum(local * 120, 1) * np.minimum((DUREE_SONNERIE - local) * 55, 1)
         oscillations = sum(np.sin(PI2 * freq * local) for freq in (427, 504, 868))
         anneau = (.65 + .35 * np.cos(PI2 * 22 * local)) * oscillations / 3
         ajouter(mix, enveloppe * anneau, debut, .34, .58)
-    local = temps(9.9)
+    local = temps(8.7)
     souffle = np.diff(rng.standard_normal(len(local) + 1))
-    ajouter(mix, souffle * np.minimum(1, local * 2) * np.minimum(1, (9.9 - local) * 2),
-            61.0, .012, .54)
+    ajouter(mix, souffle * np.minimum(1, local * 2) * np.minimum(1, (8.7 - local) * 2),
+            DECROCHE, .012, .54)
     mix *= np.clip((DUREE - t) / .32, 0, 1)[:, None]
     return np.rint(np.clip(mix, -.95, .95) * 32767).astype("<i2")
 

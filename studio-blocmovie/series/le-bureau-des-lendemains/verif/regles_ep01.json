@@ -1,102 +1,5 @@
 {
-  "01_reveil": {
-    "sujets": [
-      "guichet",
-      "cadran"
-    ],
-    "visibilite": {
-      "guichet": 0.35,
-      "cadran": 0.45
-    },
-    "contacts": [
-      {
-        "partie": "^guichet_pied",
-        "touche": "^plateau$",
-        "tol": 0.02
-      }
-    ],
-    "invisible": {
-      "^paraphe": 0,
-      "^cachet": 0
-    },
-    "continuite": [
-      {
-        "objet": "plateau",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "guichet_coiffe",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "telephone_socle",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "rail",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      }
-    ]
-  },
-  "02_mara": {
-    "sujets": [
-      "mara",
-      "mara_visage"
-    ],
-    "visibilite": {
-      "mara": 0.4,
-      "mara_visage": 0.4
-    },
-    "contacts": [
-      {
-        "partie": "^mara_shoe",
-        "touche": "^sol$",
-        "tol": 0.02
-      }
-    ],
-    "position": [
-      {
-        "objet": "^mara_veste$",
-        "xy": [
-          -1.31,
-          -0.25
-        ],
-        "tol": 0.02,
-        "pourquoi": "Mara garde son poste à l'ouest du comptoir."
-      }
-    ],
-    "invisible": {
-      "^paraphe": 0,
-      "^cachet": 0
-    },
-    "continuite": [
-      {
-        "objet": "plateau",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "guichet_coiffe",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "telephone_socle",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "rail",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      }
-    ]
-  },
-  "03_sortie": {
+  "01_sortie": {
     "sujets": [
       "pli"
     ],
@@ -107,20 +10,13 @@
       {
         "partie": "^pli_papier$",
         "touche": "^rail$",
-        "tol": 0.02
+        "tol": 0.025
       }
     ],
-    "invisible": {
-      "^paraphe": 0,
-      "^cachet": 0
-    },
     "images": [
-      2,
-      4,
-      6,
-      8,
-      10,
-      12
+      5,
+      11,
+      20
     ],
     "continuite": [
       {
@@ -142,141 +38,551 @@
         "objet": "rail",
         "fichier": "continuite_ep01.json",
         "tol": 0.001
-      }
-    ]
-  },
-  "04_cachet": {
-    "sujets": [
-      "pli",
-      "cachet"
-    ],
-    "visibilite": {
-      "pli": 0.35,
-      "cachet": 0.55
-    },
-    "contacts": [
-      {
-        "partie": "^pli_papier$",
-        "touche": "^rail$",
-        "tol": 0.02
-      }
-    ],
-    "position": [
-      {
-        "objet": "^pli_papier$",
-        "xy": [
-          0,
-          -0.02
-        ],
-        "tol": 0.02,
-        "pourquoi": "Le pli s'immobilise au bout du rail."
       }
     ],
     "invisible": {
+      "^cachet": 0,
       "^paraphe": 0
-    },
-    "continuite": [
-      {
-        "objet": "plateau",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "guichet_coiffe",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "telephone_socle",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "rail",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      }
-    ]
+    }
   },
-  "05_douze_heures": {
+  "02_retourne": {
     "sujets": [
       "mara",
       "mara_visage"
     ],
     "visibilite": {
-      "mara": 0.4,
+      "mara": 0.35,
       "mara_visage": 0.4
     },
     "contacts": [
       {
         "partie": "^mara_shoe",
         "touche": "^sol$",
-        "tol": 0.02
+        "tol": 0.035
       }
     ],
-    "position": [
+    "images": [
+      0,
+      9,
+      16,
+      23
+    ],
+    "continuite": [
       {
-        "objet": "^mara_veste$",
-        "xy": [
-          -1.31,
-          -0.25
-        ],
-        "tol": 0.02,
-        "pourquoi": "Mara garde son poste à l'ouest du comptoir."
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    }
+  },
+  "03_cadran": {
+    "sujets": [
+      "cadran"
+    ],
+    "visibilite": {
+      "cadran": 0.35
+    },
+    "contacts": [],
+    "images": [
+      0
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    }
+  },
+  "04_approche": {
+    "sujets": [
+      "mara"
+    ],
+    "visibilite": {
+      "mara": 0.35
+    },
+    "contacts": [],
+    "images": [
+      2,
+      10,
+      16,
+      22
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "en_l_air": [
+      "mara"
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    }
+  },
+  "05_pas": {
+    "sujets": [
+      "mara"
+    ],
+    "visibilite": {
+      "mara": 0.35
+    },
+    "contacts": [],
+    "images": [
+      0,
+      6,
+      12,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "en_l_air": [
+      "mara"
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    }
+  },
+  "06_saisit": {
+    "sujets": [
+      "mara",
+      "pli"
+    ],
+    "visibilite": {
+      "mara": 0.35,
+      "pli": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      },
+      {
+        "partie": "^pli_papier$",
+        "touche": "^rail$",
+        "tol": 0.025
+      },
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      17,
+      20,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    },
+    "seuil_traverse": 0.03
+  },
+  "07_souleve": {
+    "sujets": [
+      "mara",
+      "pli"
+    ],
+    "visibilite": {
+      "mara": 0.35,
+      "pli": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      },
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      0,
+      5,
+      11,
+      18,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    },
+    "seuil_traverse": 0.03
+  },
+  "08_lit": {
+    "sujets": [
+      "mara_visage",
+      "pli"
+    ],
+    "visibilite": {
+      "mara_visage": 0.4,
+      "pli": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      },
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      0,
+      7,
+      16,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^cachet": 0,
+      "^paraphe": 0
+    }
+  },
+  "09_cachet": {
+    "sujets": [
+      "cachet"
+    ],
+    "visibilite": {
+      "cachet": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      }
+    ],
+    "images": [
+      0
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
       }
     ],
     "invisible": {
       "^paraphe": 0
-    },
-    "continuite": [
-      {
-        "objet": "plateau",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "guichet_coiffe",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "telephone_socle",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      },
-      {
-        "objet": "rail",
-        "fichier": "continuite_ep01.json",
-        "tol": 0.001
-      }
-    ]
+    }
   },
-  "06_paraphe": {
+  "10_surprise": {
     "sujets": [
-      "pli",
-      "paraphe"
+      "mara_visage"
     ],
     "visibilite": {
-      "pli": 0.35,
-      "paraphe": 0.55
+      "mara_visage": 0.4
     },
     "contacts": [
       {
-        "partie": "^pli_papier$",
-        "touche": "^rail$",
-        "tol": 0.02
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
       }
     ],
-    "position": [
+    "images": [
+      0,
+      8,
+      15,
+      23
+    ],
+    "continuite": [
       {
-        "objet": "^pli_papier$",
-        "xy": [
-          0,
-          -0.02
-        ],
-        "tol": 0.02,
-        "pourquoi": "Le pli s'immobilise au bout du rail."
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
       }
+    ],
+    "invisible": {
+      "^paraphe": 0
+    }
+  },
+  "11_heure": {
+    "sujets": [
+      "cachet"
+    ],
+    "visibilite": {
+      "cachet": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      }
+    ],
+    "images": [
+      0
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^paraphe": 0
+    }
+  },
+  "12_douze_heures": {
+    "sujets": [
+      "mara_visage"
+    ],
+    "visibilite": {
+      "mara_visage": 0.4
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      }
+    ],
+    "images": [
+      0,
+      8,
+      17,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ],
+    "invisible": {
+      "^paraphe": 0
+    }
+  },
+  "13_paraphe": {
+    "sujets": [
+      "paraphe"
+    ],
+    "visibilite": {
+      "paraphe": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      }
+    ],
+    "images": [
+      0
     ],
     "continuite": [
       {
@@ -301,35 +607,85 @@
       }
     ]
   },
-  "07_sonnerie": {
+  "14_reconnait": {
     "sujets": [
+      "mara_visage"
+    ],
+    "visibilite": {
+      "mara_visage": 0.4
+    },
+    "contacts": [
+      {
+        "partie": "^mara_main",
+        "touche": "^pli_papier$",
+        "tol": 0.06
+      }
+    ],
+    "images": [
+      0,
+      8,
+      17,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ]
+  },
+  "15_lache": {
+    "sujets": [
+      "mara",
+      "pli",
       "telephone"
     ],
     "visibilite": {
-      "telephone": 0.5
+      "mara": 0.35,
+      "pli": 0.35,
+      "telephone": 0.35
     },
     "contacts": [
       {
         "partie": "^telephone_combine$",
         "touche": "^telephone_socle$",
-        "tol": 0.02
+        "tol": 0.045
       },
       {
         "partie": "^telephone_socle$",
         "touche": "^plateau$",
-        "tol": 0.02
+        "tol": 0.018
+      },
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
       }
     ],
-    "position": [
-      {
-        "objet": "^telephone_socle$",
-        "xy": [
-          0.72,
-          0.11
-        ],
-        "tol": 0.02,
-        "pourquoi": "Le téléphone est à l'est du rail."
-      }
+    "images": [
+      0,
+      4,
+      7,
+      10,
+      13,
+      24,
+      35
     ],
     "continuite": [
       {
@@ -354,53 +710,259 @@
       }
     ]
   },
-  "08_barrage": {
+  "16_au_sol": {
     "sujets": [
-      "mara",
-      "mara_visage",
+      "pli"
+    ],
+    "visibilite": {
+      "pli": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^pli_papier$",
+        "touche": "^sol$",
+        "tol": 0.025
+      }
+    ],
+    "images": [
+      0
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ]
+  },
+  "17_vibre": {
+    "sujets": [
       "telephone"
     ],
     "visibilite": {
-      "mara": 0.4,
-      "mara_visage": 0.4,
       "telephone": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^telephone_combine$",
+        "touche": "^telephone_socle$",
+        "tol": 0.045
+      },
+      {
+        "partie": "^telephone_socle$",
+        "touche": "^plateau$",
+        "tol": 0.018
+      }
+    ],
+    "images": [
+      0,
+      2,
+      4,
+      6,
+      9,
+      12,
+      15,
+      34
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ]
+  },
+  "18_peur": {
+    "sujets": [
+      "mara_visage"
+    ],
+    "visibilite": {
+      "mara_visage": 0.4
     },
     "contacts": [
       {
         "partie": "^mara_shoe",
         "touche": "^sol$",
-        "tol": 0.02
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      0,
+      8,
+      17,
+      23
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
       },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ]
+  },
+  "19_appel": {
+    "sujets": [
+      "telephone"
+    ],
+    "visibilite": {
+      "telephone": 0.35
+    },
+    "contacts": [
       {
         "partie": "^telephone_combine$",
         "touche": "^telephone_socle$",
-        "tol": 0.02
+        "tol": 0.045
       },
       {
         "partie": "^telephone_socle$",
         "touche": "^plateau$",
-        "tol": 0.02
+        "tol": 0.018
       }
     ],
-    "position": [
+    "images": [
+      0
+    ],
+    "continuite": [
       {
-        "objet": "^mara_veste$",
-        "xy": [
-          -1.31,
-          -0.25
-        ],
-        "tol": 0.02,
-        "pourquoi": "Mara garde son poste à l'ouest du comptoir."
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
       },
       {
-        "objet": "^telephone_socle$",
-        "xy": [
-          0.72,
-          0.11
-        ],
-        "tol": 0.02,
-        "pourquoi": "Le téléphone est à l'est du rail."
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
       }
+    ]
+  },
+  "20_ecoute": {
+    "sujets": [
+      "mara_visage"
+    ],
+    "visibilite": {
+      "mara_visage": 0.4
+    },
+    "contacts": [
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      0
+    ],
+    "continuite": [
+      {
+        "objet": "plateau",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "guichet_coiffe",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "telephone_socle",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      },
+      {
+        "objet": "rail",
+        "fichier": "continuite_ep01.json",
+        "tol": 0.001
+      }
+    ]
+  },
+  "21_barrage": {
+    "sujets": [
+      "mara",
+      "telephone"
+    ],
+    "visibilite": {
+      "mara": 0.35,
+      "telephone": 0.35
+    },
+    "contacts": [
+      {
+        "partie": "^pli_papier$",
+        "touche": "^sol$",
+        "tol": 0.025
+      },
+      {
+        "partie": "^telephone_combine$",
+        "touche": "^telephone_socle$",
+        "tol": 0.045
+      },
+      {
+        "partie": "^telephone_socle$",
+        "touche": "^plateau$",
+        "tol": 0.018
+      },
+      {
+        "partie": "^mara_shoe",
+        "touche": "^sol$",
+        "tol": 0.035
+      }
+    ],
+    "images": [
+      0
     ],
     "continuite": [
       {

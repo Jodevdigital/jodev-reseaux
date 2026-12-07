@@ -39,6 +39,14 @@ def texte(nom, contenu, position, taille, couleur, parent=None, a_plat=False):
     return bpy.context.object
 
 
+def cube_mobile(nom, dimensions, position, matiere, chanfrein, parent, rotation=(0, 0, 0)):
+    # box applique ses transformations au maillage. Garder ici l'origine au centre.
+    objet = box(nom, dimensions, (0, 0, 0), matiere, chanfrein, parent)
+    objet.location = position
+    objet.rotation_euler = rotation
+    return objet
+
+
 def paysage():
     nuit = mat("Nuit du canal", (.008, .041, .055), emit=(.012, .075, .11), strength=.35)
     petrole = mat("Faïence pétrole", (.035, .19, .21))
@@ -99,74 +107,92 @@ def guichet(fonce, ivoire, cuivre, allume):
     return cadran
 
 
-def pli(avec_cachet, avec_paraphe):
+def pli():
     papier = mat("Papier du lendemain", (.84, .71, .46), .81)
     encre = mat("Encre du cachet", (.042, .054, .15), .92)
     corail = mat("Paraphe de Mara", (.42, .02, .014), .81)
     rac = racine("pli")
-    box("pli_papier", (.64, .60, .021), (0, 0, 1.2555), papier, .007, rac)
-    if avec_cachet:
-        cachet = racine("cachet", parent=rac)
-        texte("cachet_jour", "DEMAIN", (0, .10, 1.267), .112, encre, cachet, a_plat=True)
-        texte("cachet_heure", "06:17", (0, -.014, 1.267), .115, encre, cachet, a_plat=True)
-        for x in (-.259, .259):
-            box("cachet_cote", (.007, .235, .001), (x, .041, 1.267), encre, 0, cachet)
-        for y in (-.077, .159):
-            box("cachet_bord", (.52, .007, .001), (0, y, 1.267), encre, 0, cachet)
-    if avec_paraphe:
-        paraphe = racine("paraphe", parent=rac)
-        for i, (x, y, largeur, angle) in enumerate((
-            (.098, -.211, .124, -1.08), (.166, -.198, .152, 1.12), (.142, -.192, .163, .16)
-        )):
-            box(f"paraphe_trait_{i}", (largeur, .014, .001), (x, y, 1.267), corail, 0, paraphe, (0, 0, angle))
-    return rac
+    box("pli_papier", (.52, .46, .020), (0, 0, 0), papier, .004, rac)
+    cachet = racine("cachet", parent=rac)
+    texte("cachet_jour", "DEMAIN", (0, .090, .011), .086, encre, cachet, a_plat=True)
+    texte("cachet_heure", "06:17", (0, .002, .011), .099, encre, cachet, a_plat=True)
+    for x in (-.202, .202):
+        box("cachet_cote", (.006, .180, .001), (x, .049, .011), encre, 0, cachet)
+    for y in (-.040, .138):
+        box("cachet_bord", (.41, .006, .001), (0, y, .011), encre, 0, cachet)
+    paraphe = racine("paraphe", parent=rac)
+    for i, (x, y, largeur, angle) in enumerate((
+        (.020, -.135, .091, -1.08), (.070, -.126, .115, 1.12), (.048, -.122, .130, .16)
+    )):
+        box(f"paraphe_trait_{i}", (largeur, .011, .001), (x, y, .011), corail, 0, paraphe, (0, 0, angle))
+    return rac, cachet, paraphe
 
 
-def telephone(fonce, cuivre, actif):
+def telephone(fonce, cuivre):
     rac = racine("telephone", (.72, .11, 0))
     rouge = mat("Bakelite rouge", (.29, .039, .026), .32)
-    temoin = mat("Voyant téléphone", (.56, .055, .028), emit=(1, .12, .04), strength=3.0 if actif else .04)
+    temoin = mat("Voyant téléphone", (.56, .055, .028), emit=(1, .12, .04), strength=.04)
     box("telephone_socle", (.50, .40, .15), (0, 0, 1.275), rouge, .049, rac)
-    box("telephone_combine", (.46, .10, .09), (0, .033, 1.39), fonce, .023, rac)
+    mobile = racine("telephone_mobile", (0, .033, 1.345), rac)
+    box("telephone_combine", (.46, .10, .09), (0, 0, .045), fonce, .023, mobile)
     for x in (-.165, .165):
-        box("telephone_ecouteur", (.115, .145, .10), (x, .033, 1.389), fonce, .023, rac)
+        box("telephone_ecouteur", (.115, .145, .10), (x, 0, .046), fonce, .023, mobile)
     for x in (-.085, -.05, -.015, .02):
         box("telephone_grille", (.014, .06, .003), (x, -.095, 1.351), cuivre, .001, rac)
     box("telephone_voyant", (.085, .047, .017), (.143, -.097, 1.355), temoin, .004, rac)
+    return mobile, temoin.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 
 
 def mara(cuivre):
     peau = mat("Peau de Mara", (.59, .295, .172))
     veste = mat("Veste de Mara", (.63, .16, .055))
     pantalon = mat("Pantalon de Mara", (.061, .115, .14))
-    cheveux = mat("Cheveux de Mara", (.045, .022, .027))
+    cheveux = mat("Cheveux auburn de Mara", (.085, .027, .020))
+    meche = mat("Mèches cuivrées", (.16, .050, .026))
     chaussures = mat("Chaussures de Mara", (.61, .47, .28))
     accent = mat("Épinglette de Mara", (.074, .50, .48), .35)
     blanc = mat("Blanc des yeux", (.81, .73, .56))
-    rac = racine("mara", (-1.31, -.25, 0))
+    iris = mat("Iris de Mara", (.036, .13, .12))
+    bouche = mat("Intérieur de bouche", (.105, .017, .024))
+    levres = mat("Lèvres de Mara", (.36, .083, .073))
+    rac = racine("mara")
+    membres = []
     for cote in (-1, 1):
-        x = cote * .10
-        box("mara_shoe", (.178, .29, .15), (x, -.039, .075), chaussures, .027, rac)
-        box("mara_jambe", (.172, .186, .54), (x, 0, .402), pantalon, .025, rac)
-        box("mara_manche", (.137, .205, .35), (cote * .255, 0, .994), veste, .024, rac)
-        box("mara_main", (.118, .145, .155), (cote * .256, -.008, .754), peau, .027, rac)
+        morceaux = (
+            box("mara_shoe", (.157, .255, .13), (0, 0, 0), chaussures, .020, rac),
+            box("mara_jambe", (.145, .151, 1), (0, 0, 0), pantalon, .018, rac),
+            box("mara_manche", (.121, .140, 1), (0, 0, 0), veste, .020, rac),
+            box("mara_avant_bras", (.105, .114, 1), (0, 0, 0), veste, .016, rac),
+            box("mara_main", (.102, .093, .093), (0, 0, 0), peau, .018, rac),
+        )
+        membres.append(morceaux)
     box("mara_veste", (.393, .28, .53), (0, 0, .925), veste, .038, rac)
     box("mara_fermeture", (.014, .012, .37), (0, -.144, .946), cuivre, .003, rac)
     box("mara_epinglette", (.096, .022, .066), (-.102, -.145, 1.048), accent, .007, rac)
     box("mara_col", (.26, .21, .075), (0, 0, 1.203), pantalon, .014, rac)
     tete = racine("mara_tete", (0, 0, 1.222), rac)
-    box("mara_tete_peau", (.344, .298, .347), (0, 0, .169), peau, .045, tete)
-    box("mara_cheveux", (.378, .33, .106), (0, .013, .327), cheveux, .027, tete)
-    box("mara_meche", (.25, .049, .074), (-.056, -.147, .285), cheveux, .013, tete)
-    box("mara_nuque", (.34, .095, .25), (0, .133, .192), cheveux, .024, tete)
+    box("mara_tete_peau", (.337, .293, .342), (0, 0, .171), peau, .035, tete)
+    box("mara_cheveux", (.376, .335, .108), (-.01, .01, .331), cheveux, .023, tete)
+    box("mara_meche", (.183, .058, .092), (-.089, -.149, .304), meche, .011, tete, (0,.29,0))
+    box("mara_masse", (.089, .170, .169), (-.159, -.006, .268), cheveux, .014, tete)
+    box("mara_nuque", (.331, .084, .230), (0, .139, .190), cheveux, .020, tete)
+    box("mara_boucle", (.040, .045, .045), (.167, -.050, .133), cuivre, .008, tete)
     visage = racine("mara_visage", parent=tete)
-    for x in (-.076, .076):
-        box("mara_visage_oeil", (.057, .013, .048), (x, -.150, .198), blanc, .005, visage)
-        box("mara_visage_pupille", (.023, .008, .039), (x + .006, -.158, .195), cheveux, .003, visage)
-        box("mara_visage_sourcil", (.065, .012, .013), (x, -.151, .249), cheveux, .003, visage)
+    regard = []
+    for signe in (-1, 1):
+        x = signe * .075
+        oeil = cube_mobile("mara_visage_oeil", (.057, .013, .048), (x, -.148, .195), blanc, .005, visage)
+        pupille = cube_mobile("mara_visage_pupille", (.023, .008, .035), (x, -.157, .195), iris, .003, visage)
+        sourcil = cube_mobile("mara_visage_sourcil", (.065, .012, .014), (x, -.150, .250), cheveux, .003, visage)
+        cil = cube_mobile("mara_visage_cil", (.069, .011, .010), (x + signe*.004, -.157, .220), cheveux, .002, visage)
+        pointe = cube_mobile("mara_visage_pointe", (.023, .011, .009), (x + signe*.032, -.158, .223),
+                     cheveux, .002, visage, (0, -signe*.43, 0))
+        regard.append((signe, oeil, pupille, sourcil, cil, pointe))
     box("mara_visage_nez", (.032, .027, .034), (.012, -.152, .150), peau, .007, visage)
-    box("mara_visage_bouche", (.058, .009, .010), (0, -.150, .103), cheveux, .002, visage)
-    return tete
+    cavite = cube_mobile("mara_visage_bouche", (.058, .012, .028), (.009, -.154, .102), bouche, .006, visage)
+    haut = cube_mobile("mara_visage_levre_haute", (.074, .010, .013), (.009, -.159, .111), levres, .004, visage)
+    bas = cube_mobile("mara_visage_levre_basse", (.062, .010, .014), (.009, -.159, .093), levres, .004, visage)
+    return rac, tete, membres, regard, (cavite, haut, bas)
 
 
 def eclairage(scene):
