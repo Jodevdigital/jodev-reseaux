@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les Trois Salazes · Chambre d'hôtes à Cambrai</title>
+<meta name="description" content="Une chambre d'hôtes indépendante et de plain-pied à 1,5 km du centre de Cambrai, accessible à tous. Accueil par Chantal et Joël, petit-déjeuner gourmand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f7f6f4;--blanc:#fff;--encre:#1d1c24;--doux:#55535e;--terre:#a54b31;--terre2:#8a3d27;--indigo:#262a4d;--indigo2:#1b1e39;--ligne:rgba(29,28,36,.14);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--fond);color:var(--encre);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3,.serif{font-family:'Gloock',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--terre);color:#fff;text-decoration:none;padding:15px 26px;border:0;border-radius:999px;font:600 15px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--terre2)}
+.btn:active{transform:scale(.97)}
+.btn.ligne{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn.ligne:hover{background:var(--encre);color:#fff}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(247,246,244,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:'Gloock',serif;font-size:22px;text-decoration:none}
+nav{display:flex;align-items:center;gap:30px}
+nav a{text-decoration:none;font-size:15px;font-weight:500}
+nav a:not(.btn):hover{color:var(--terre)}
+nav .btn{padding:11px 20px}
+@media (max-width:860px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:130px clamp(24px,5vw,80px) 60px max(24px,calc((100vw - 1240px)/2))}
+.hero .lieu{font-size:15px;font-weight:600;color:var(--terre);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.98}
+.hero h1 em{font-style:normal;color:var(--terre)}
+.hero p.intro{font-size:19px;color:var(--doux);max-width:470px;margin-top:28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.faits{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(18px,3vw,40px);margin-top:56px;padding-top:26px;border-top:1px solid var(--ligne);justify-content:start}
+.faits b{display:block;font-family:'Gloock',serif;font-weight:400;font-size:30px;line-height:1}
+.faits span{font-size:13px;color:var(--doux)}
+.hero .img{position:relative;overflow:hidden}
+.hero .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.08);animation:entre 1.6s var(--ease) forwards}
+@keyframes entre{to{transform:scale(1)}}
+.note{position:absolute;left:24px;bottom:24px;background:var(--blanc);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.note b{font-family:'Gloock',serif;font-weight:400;font-size:34px;color:var(--indigo);line-height:1}
+.note span{font-size:13px;line-height:1.35;color:var(--doux)}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .img{order:-1;height:62svh}.hero .txt{padding:40px 24px 50px}.faits{grid-template-columns:repeat(2,auto)}}
+
+/* chemin */
+.chemin{background:var(--indigo);color:#ecebf3;padding:clamp(90px,11vw,140px) 0 0}
+.chemin .tete{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:60px}
+.chemin h2{font-size:clamp(38px,4.6vw,66px);line-height:1.02}
+.chemin .tete p{color:rgba(236,235,243,.78);max-width:470px;justify-self:end}
+.piste{position:relative;height:400vh}
+.scene{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.etapes{list-style:none;position:relative;padding-left:34px}
+.etapes::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:rgba(236,235,243,.18)}
+.etapes .barre{position:absolute;left:7px;top:10px;width:2px;background:var(--terre);height:0}
+.etapes li{position:relative;padding:16px 0;opacity:.38;transition:opacity .4s}
+.etapes li::before{content:"";position:absolute;left:-34px;top:25px;width:16px;height:16px;border-radius:50%;background:var(--indigo);box-shadow:inset 0 0 0 2px rgba(236,235,243,.35);transition:background .3s,box-shadow .3s}
+.etapes li.on{opacity:1}
+.etapes li.on::before{background:var(--terre);box-shadow:none}
+.etapes h3{font-size:28px;line-height:1.1}
+.etapes p{font-size:15px;color:rgba(236,235,243,.75);margin-top:4px;max-width:380px}
+.cadre{position:relative;aspect-ratio:4/5;max-height:76svh;width:100%;justify-self:end;border-radius:18px;overflow:hidden}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s,transform 1.2s var(--ease)}
+.cadre img.on{opacity:1;transform:scale(1)}
+.compteur{position:absolute;right:16px;top:16px;background:rgba(27,30,57,.82);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600}
+.compteur b{color:#f0a689}
+@media (max-width:900px){.chemin .tete{grid-template-columns:1fr}.chemin .tete p{justify-self:start}.piste{height:auto}.scene{position:static;height:auto;grid-template-columns:1fr;padding-bottom:70px}.cadre{aspect-ratio:4/5;max-height:none}.etapes li{opacity:1}}
+
+/* chambre */
+.chambre{padding:clamp(90px,11vw,150px) 0}
+.chambre .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start}
+.chambre h2{font-size:clamp(38px,4.6vw,66px);line-height:1.02}
+.chambre .lead{font-size:19px;color:var(--doux);margin-top:22px;max-width:520px}
+.equip{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ligne)}
+.equip div{padding:16px 0;border-bottom:1px solid var(--ligne);font-size:15px}
+.equip div:nth-child(odd){padding-right:16px}
+.equip b{display:block;font-weight:600}
+.equip span{color:var(--doux)}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.galerie img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.galerie img:first-child{grid-column:1/-1;aspect-ratio:4/4.4}
+@media (max-width:900px){.chambre .w{grid-template-columns:1fr}}
+
+/* acces */
+.acces{background:var(--blanc);padding:clamp(80px,10vw,130px) 0;border-block:1px solid var(--ligne)}
+.acces .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px);align-items:center}
+.acces h2{font-size:clamp(34px,4vw,56px);line-height:1.04}
+.acces p{color:var(--doux);margin-top:18px;max-width:440px}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.labels>div{border:1px solid var(--ligne);border-radius:16px;padding:22px 18px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.labels svg{width:34px;height:34px;color:var(--terre)}
+.labels b{font-weight:600;font-size:16px;line-height:1.3}
+.labels span{font-size:13px;color:var(--doux)}
+@media (max-width:900px){.acces .w{grid-template-columns:1fr}.labels{grid-template-columns:1fr 1fr}}
+
+/* matin */
+.matin{padding:clamp(90px,11vw,150px) 0}
+.matin .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
+.matin .photo{position:relative}
+.matin .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.matin .photo img.petite{position:absolute;width:38%;aspect-ratio:3/4;right:-6%;bottom:-8%;border:6px solid var(--fond);border-radius:16px}
+.matin h2{font-size:clamp(38px,4.6vw,66px);line-height:1.02}
+.matin p{color:var(--doux);font-size:18px;margin-top:22px}
+.carte{list-style:none;margin-top:34px}
+.carte li{display:flex;align-items:baseline;gap:12px;padding:12px 0;font-size:17px}
+.carte li::after{content:"";flex:1;order:1;border-bottom:1px dotted rgba(29,28,36,.35)}
+.carte li span:last-child{order:2;color:var(--doux);font-size:15px}
+@media (max-width:900px){.matin .w{grid-template-columns:1fr}.matin .photo img.petite{right:-2%}}
+
+/* jardin */
+.jardin{padding:0 0 clamp(90px,11vw,150px)}
+.bande{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.bande figure{position:relative;overflow:hidden;border-radius:18px}
+.bande img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1s var(--ease)}
+.bande figure:hover img{transform:scale(1.04)}
+.bande figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.jardin h2{font-size:clamp(34px,4vw,56px);line-height:1.04;max-width:760px;margin-bottom:40px}
+@media (max-width:760px){.bande{grid-template-columns:1fr 1fr}.bande figure:first-child{grid-column:1/-1}}
+
+/* hotes + avis */
+.hotes{background:var(--terre);color:#fff;padding:clamp(80px,10vw,130px) 0}
+.hotes .w{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.gros{font-family:'Gloock',serif;font-size:clamp(110px,15vw,210px);line-height:.85}
+.gros small{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:15px;margin-top:16px;opacity:.85}
+.hotes h2{font-size:clamp(30px,3.4vw,46px);line-height:1.12}
+.hotes p{margin-top:18px;max-width:620px;opacity:.9;font-size:18px}
+
+@media (max-width:760px){.hotes .w{grid-template-columns:1fr}}
+/* resa */
+.resa{background:var(--indigo2);color:#ecebf3;padding:clamp(90px,11vw,140px) 0 50px}
+.resa .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,100px)}
+.resa h2{font-size:clamp(40px,5vw,70px);line-height:1}
+.infos{margin-top:34px;display:grid;gap:18px;font-size:15px}
+.infos b{display:block;font-weight:600;color:#fff}
+.infos span,.infos a{color:rgba(236,235,243,.78)}
+.prix{display:flex;gap:14px;margin-top:30px}
+.prix div{flex:1;border:1px solid rgba(236,235,243,.2);border-radius:16px;padding:18px}
+.prix b{font-family:'Gloock',serif;font-weight:400;font-size:38px;color:#fff;display:block;line-height:1}
+.prix span{font-size:13px;color:rgba(236,235,243,.7)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;align-content:start}
+form .plein{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:rgba(236,235,243,.85)}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(236,235,243,.22);border-radius:12px;color:#fff;font:16px 'Hanken Grotesk',sans-serif;padding:14px 14px;color-scheme:dark}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #f0a689;outline-offset:1px}
+select option{color:var(--encre);background:#fff}
+#recap{font-size:15px;color:rgba(236,235,243,.85);min-height:24px}
+footer{margin-top:90px;padding-top:26px;border-top:1px solid rgba(236,235,243,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(236,235,243,.6)}
+@media (max-width:900px){.resa .w{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero .img img{transform:none}}
+</style>
+</head>
+<body>
+
+<header id="haut">
+  <div class="w">
+    <a class="logo" href="#">Les Trois Salazes</a>
+    <nav>
+      <a href="#chemin">L'arrivée</a>
+      <a href="#chambre">La chambre</a>
+      <a href="#matin">Le petit-déjeuner</a>
+      <a class="btn" href="#resa">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="txt">
+    <p class="lieu">Chambre d'hôtes · Cambrai</p>
+    <h1>Une seule chambre. <em>Toute à vous.</em></h1>
+    <p class="intro">Une entrée indépendante, de plain-pied, au calme d'un jardin, à 1,5 km du centre de Cambrai. Chantal et Joël vous accueillent, le petit-déjeuner est servi chaque matin.</p>
+    <div class="actions"><a class="btn" href="#resa">Réserver une nuit</a><a class="btn ligne" href="#chambre">Voir la chambre</a></div>
+    <div class="faits">
+      <div><b>1</b><span>chambre, 2 personnes</span></div>
+      <div><b>0</b><span>marche jusqu'au lit</span></div>
+      <div><b>1,5 km</b><span>du centre-ville</span></div>
+      <div><b>160</b><span>cm, lit queen size</span></div>
+    </div>
+  </div>
+  <div class="img">
+    <img src="photos/chambre.webp" alt="La chambre indienne des Trois Salazes, lit queen size et tenture brodée">
+    <div class="note"><b>9,7</b><span>sur 10 sur Booking<br>57 avis de voyageurs</span></div>
+  </div>
+</section>
+
+<section class="chemin" id="chemin">
+  <div class="w">
+    <div class="tete rv">
+      <h2>Du portail à votre lit, sans une seule marche.</h2>
+      <p>La chambre a été entièrement rénovée pour être accessible à tous. Voici le chemin que vous ferez en arrivant.</p>
+    </div>
+  </div>
+  <div class="piste" id="piste">
+    <div class="w scene">
+      <ol class="etapes" id="etapes">
+        <span class="barre" id="barre"></span>
+        <li class="on"><h3>Le 305, rue Saint-Ladre</h3><p>Le portail s'ouvre sur la cour. Vous êtes à 1,5 km de la cathédrale et du centre.</p></li>
+        <li><h3>La cour et le parking</h3><p>Votre voiture reste devant la chambre, sur un parking privé. Un abri fermé accueille aussi vélos et motos.</p></li>
+        <li><h3>La terrasse</h3><p>Une table et deux chaises au soleil, entourées de fleurs. Votre entrée indépendante est juste là.</p></li>
+        <li><h3>La chambre indienne</h3><p>Insonorisée, bien isolée, avec sa salle d'eau. Vous êtes arrivés.</p></li>
+      </ol>
+      <div class="cadre" id="cadre">
+        <img class="on" src="photos/portail.webp" alt="Le portail blanc et la boîte aux lettres du 305 rue Saint-Ladre">
+        <img src="photos/cour.webp" alt="La cour et le parking devant la chambre">
+        <img src="photos/terrasse.webp" alt="La terrasse fleurie avec table et chaises">
+        <img src="photos/chambre.webp" alt="La chambre indienne">
+        <div class="compteur">Marches franchies : <b>0</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chambre" id="chambre">
+  <div class="w">
+    <div class="rv">
+      <h2>La chambre indienne.</h2>
+      <p class="lead">Des murs couleur terre, une tenture brodée au-dessus du lit, un banc en bois sculpté et un vieux buffet en pin. Une chambre pour bien dormir, au calme, que vous veniez pour visiter Cambrai, pour la famille ou pour le travail.</p>
+      <div class="equip">
+        <div><b>Lit queen size</b><span>160 × 200 cm</span></div>
+        <div><b>Salle d'eau</b><span>douche à l'italienne, barres d'appui</span></div>
+        <div><b>Insonorisée</b><span>et bien isolée</span></div>
+        <div><b>Entrée indépendante</b><span>de plain-pied</span></div>
+        <div><b>Wi-Fi et télévision</b><span>sèche-cheveux</span></div>
+        <div><b>Parking privé</b><span>abri vélos et motos</span></div>
+      </div>
+    </div>
+    <div class="galerie rv">
+      <img src="photos/chambre.webp" alt="Le lit et la tenture brodée" loading="lazy">
+      <img src="photos/salle-eau.webp" alt="La salle d'eau aux murs terre cuite" loading="lazy">
+      <img src="photos/lavabo.webp" alt="Le lavabo abaissé de la salle d'eau" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="acces">
+  <div class="w">
+    <div class="rv">
+      <h2>Labellisée Tourisme&nbsp;&amp;&nbsp;Handicap, pour les quatre handicaps.</h2>
+      <p>C'est rare : la chambre a reçu le label pour les quatre familles de handicap. Lavabo abaissé, toilettes rehaussées avec barres d'appui, douche de plain-pied avec siège.</p>
+    </div>
+    <div class="labels rv">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 5M12 10h4"/><path d="M9.5 11.5a5 5 0 1 0 6 6.5"/></svg><div><b>Moteur</b><br><span>fauteuil roulant</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Visuel</b><br><span>repères adaptés</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 9a5 5 0 1 1 9.5 2.2c-.8 1.4-2.5 2-2.5 4.3a3 3 0 0 1-5.6 1.5"/><path d="M10 9.5a2 2 0 1 1 3 1.7"/></svg><div><b>Auditif</b><br><span>accueil malentendant</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.1 2 3.5 2s2.5-.7 3.5-2"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg><div><b>Mental</b><br><span>accueil attentif</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="matin" id="matin">
+  <div class="w">
+    <div class="photo rv">
+      <img src="photos/petit-dej.webp" alt="Le petit-déjeuner servi : croissants, jus d'orange, confitures, fruits" loading="lazy">
+      <img class="petite" src="photos/buffet.webp" alt="Le buffet en pin et la vaisselle du petit-déjeuner" loading="lazy">
+    </div>
+    <div class="rv">
+      <h2>Le petit-déjeuner gourmand.</h2>
+      <p>Croissants, confitures maison, jus et fruits : un vrai petit-déjeuner pour bien commencer la journée à Cambrai.</p>
+      <ul class="carte">
+        <li><span>Viennoiseries et pain</span><span>chaque matin</span></li>
+        <li><span>Confitures</span><span>maison</span></li>
+        <li><span>Jus de fruit et fruits frais</span><span>de saison</span></li>
+        <li><span>Laitages et céréales</span><span>au choix</span></li>
+        <li><span>Thé ou café</span><span>au choix</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="jardin">
+  <div class="w">
+    <h2 class="rv">Un jardin pour vous, une maison au style nordique.</h2>
+    <div class="bande rv">
+      <figure><img src="photos/terrasse.webp" alt="La terrasse fleurie devant la chambre" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+      <figure><img src="photos/jardin.webp" alt="Le bouddha du jardin parmi les fleurs" loading="lazy"><figcaption>Le jardin</figcaption></figure>
+      <figure><img src="photos/abri.webp" alt="L'abri fermé pour les vélos et les motos" loading="lazy"><figcaption>L'abri vélos et motos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="hotes">
+  <div class="w">
+    <div class="gros rv">9,7<small>sur 10, d'après 57 avis Booking</small></div>
+    <div class="rv">
+      <h2>« Le meilleur accueil vous sera réservé par Chantal et Joël. »</h2>
+      <p>Pour un week-end à Cambrai, une visite à la famille ou un déplacement professionnel. Nous parlons français et anglais.</p>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="resa">
+  <div class="w">
+    <div class="rv">
+      <h2>Réserver la chambre</h2>
+      <div class="prix">
+        <div><b>88 €</b><span>la nuit pour deux</span></div>
+        <div><b>82 €</b><span>la nuit pour une personne</span></div>
+      </div>
+      <div class="infos">
+        <div><b>Arrivée et départ</b><span>Arrivée de 16 h à 20 h, départ avant 11 h</span></div>
+        <div><b>Adresse</b><span>305 rue Saint-Ladre, 59400 Cambrai</span></div>
+        <div><b>Contact</b><span><a href="tel:+33786167392">07 86 16 73 92</a> · <a href="mailto:leleuchantal@gmail.com">leleuchantal@gmail.com</a></span></div>
+        <div><b>Paiement</b><span>Chèque, espèces ou virement. Non-fumeur, animaux non acceptés.</span></div>
+      </div>
+    </div>
+    <form id="form" class="rv">
+      <div><label for="arr">Arrivée</label><input type="date" id="arr" required></div>
+      <div><label for="dep">Départ</label><input type="date" id="dep" required></div>
+      <div><label for="pers">Personnes</label><select id="pers"><option value="1">1 personne</option><option value="2" selected>2 personnes</option></select></div>
+      <div><label for="nom">Votre nom</label><input id="nom" autocomplete="name" required></div>
+      <div class="plein"><label for="msg">Un message (facultatif)</label><textarea id="msg" placeholder="Heure d'arrivée, besoin particulier pour l'accessibilité…"></textarea></div>
+      <p class="plein" id="recap" aria-live="polite"></p>
+      <div class="plein"><button class="btn" type="submit">Envoyer la demande</button></div>
+    </form>
+  </div>
+  <div class="w">
+    <footer><span>Les Trois Salazes · Chambre d'hôtes à Cambrai</span><span>Maquette de démonstration réalisée par JoDev Digital. Photos : Les Trois Salazes.</span></footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var h=document.getElementById('haut');
+  function nav(){h.classList.toggle('plein',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  var piste=document.getElementById('piste'),lis=document.querySelectorAll('#etapes li'),ims=document.querySelectorAll('#cadre img'),barre=document.getElementById('barre'),cur=-1;
+  function chemin(){
+    if(innerWidth<=900){barre.style.height='0';return}
+    var r=piste.getBoundingClientRect(),tot=piste.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+    var i=Math.min(3,Math.floor(p*4));
+    var ol=document.getElementById('etapes');barre.style.height=(p*(ol.offsetHeight-20))+'px';
+    if(i!==cur){cur=i;lis.forEach(function(l,k){l.classList.toggle('on',k<=i)});ims.forEach(function(m,k){m.classList.toggle('on',k===i)})}
+  }
+  chemin();addEventListener('scroll',chemin,{passive:true});addEventListener('resize',chemin);
+
+  var arr=document.getElementById('arr'),dep=document.getElementById('dep'),pers=document.getElementById('pers'),recap=document.getElementById('recap');
+  var d=new Date();d.setDate(d.getDate()+7);var d2=new Date(d);d2.setDate(d.getDate()+1);
+  function iso(x){return x.toISOString().slice(0,10)}
+  arr.value=iso(d);dep.value=iso(d2);arr.min=iso(new Date());
+  function fr(s){return new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
+  function maj(){
+    if(!arr.value||!dep.value){recap.textContent='';return}
+    var n=Math.round((new Date(dep.value)-new Date(arr.value))/864e5);
+    if(n<1){recap.textContent='La date de départ doit être après l\'arrivée.';return}
+    var prix=(pers.value==='2'?88:82)*n;
+    recap.textContent='Du '+fr(arr.value)+' au '+fr(dep.value)+', '+n+' nuit'+(n>1?'s':'')+', '+pers.value+' personne'+(pers.value>1?'s':'')+'. Soit '+prix+' €, petit-déjeuner compris.';
+  }
+  [arr,dep,pers].forEach(function(x){x.addEventListener('change',maj)});maj();
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();maj();
+    var corps='Bonjour Chantal et Joël,\n\nJe souhaite réserver la chambre.\n'+recap.textContent+'\n\nNom : '+document.getElementById('nom').value+'\n'+document.getElementById('msg').value;
+    location.href='mailto:leleuchantal@gmail.com?subject='+encodeURIComponent('Demande de réservation, Les Trois Salazes')+'&body='+encodeURIComponent(corps);
+  });
+})();
+</script>
+</body>
+</html>
