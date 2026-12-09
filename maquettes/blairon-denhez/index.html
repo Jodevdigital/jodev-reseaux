@@ -89,7 +89,7 @@ h1 .l span{display:block;transform:translateY(110%)}
 .row .th{display:none}
 .list:hover .row h3{color:#9aa3a9}
 .list .row:hover h3{color:var(--ink);transform:translateX(18px)}
-.float{position:fixed;left:0;top:0;width:340px;height:420px;pointer-events:none;z-index:30;overflow:hidden;clip-path:inset(50% 50% 50% 50%);transition:clip-path .55s var(--ease)}
+.float{position:fixed;left:0;top:0;width:300px;height:380px;pointer-events:none;z-index:30;overflow:hidden;clip-path:inset(50% 50% 50% 50%);transition:clip-path .55s var(--ease)}
 .float.on{clip-path:inset(0 0 0 0)}
 .float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .4s,transform .8s var(--ease)}
 .float img.on{opacity:1;transform:none}
@@ -253,8 +253,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="fr" id="f1"><div class="h"><img src="https://static.wixstatic.com/media/545493_6ecd1b5648a34de59496023a556558dd~mv2_d_4032_3024_s_4_2.jpeg/v1/fill/w_2400,h_1600,al_c,q_85,usm_0.66_1.00_0.01/545493_6ecd1b5648a34de59496023a556558dd%7Emv2_d_4032_3024_s_4_2.jpeg" alt=""></div><div class="h"><img src="https://static.wixstatic.com/media/545493_6ecd1b5648a34de59496023a556558dd~mv2_d_4032_3024_s_4_2.jpeg/v1/fill/w_2400,h_1600,al_c,q_85,usm_0.66_1.00_0.01/545493_6ecd1b5648a34de59496023a556558dd%7Emv2_d_4032_3024_s_4_2.jpeg" alt=""></div></div>
  <div class="vig"></div>
  <i class="laser" id="lz1"></i><i class="laser" id="lz2"></i><i class="spark" id="sp1"></i><i class="spark" id="sp2"></i>
- <div class="cap"><b>Le bloc</b><span>Caudry, depuis 1900</span></div>
  <div class="cap"><b>La taille</b><span>au centre d’usinage 5 axes</span></div>
+ <div class="cap"><b>La finition</b><span>à la main, dans notre atelier</span></div>
  <div class="cap"><b>La pose</b><span>chez vous</span></div>
  <button class="skip" id="skip">Passer l'intro</button>
  <i class="prog" id="prog"></i>
@@ -485,7 +485,7 @@ const fl=$('#float'),fimgs=[...fl.querySelectorAll('img')];let mx=0,my=0,fx=0,fy
 $$('#list .row').forEach(r=>{r.onmouseenter=()=>{fl.classList.add('on');act=true;fimgs.forEach((m,i)=>m.classList.toggle('on',i==r.dataset.i))}});
 $('#list').onmouseleave=()=>{fl.classList.remove('on');act=false};
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-(function loop(){fx+=(mx-fx)*.12;fy+=(my-fy)*.12;fl.style.transform=`translate(${fx+28}px,${fy-210}px) rotate(${(mx-fx)*.03}deg)`;requestAnimationFrame(loop)})();
+const lst=$('#list');(function loop(){const lr=lst.getBoundingClientRect(),tx=lr.left+lr.width*.6;fx+=(tx+(mx-tx)*.08-fx)*.12;fy+=(my-fy)*.12;fl.style.transform=`translate(${fx}px,${fy-190}px) rotate(${(mx-fx)*.004}deg)`;requestAnimationFrame(loop)})();
 
 /* ---------- réalisations : défilement horizontal épinglé ---------- */
 const real=$('#realisations'),track=$('#track'),cards=$$('.card'),cnum=$('#cnum');
