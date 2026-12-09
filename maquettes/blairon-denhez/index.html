@@ -488,7 +488,7 @@ const fl=$('#float'),fimgs=[...fl.querySelectorAll('img')];let mx=0,my=0,fx=0,fy
 $$('#list .row').forEach(r=>{r.onmouseenter=()=>{fl.classList.add('on');act=true;fimgs.forEach((m,i)=>m.classList.toggle('on',i==r.dataset.i))}});
 $('#list').onmouseleave=()=>{fl.classList.remove('on');act=false};
 addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-const lst=$('#list');(function loop(){const lr=lst.getBoundingClientRect(),tx=lr.left+lr.width*.6;fx+=(tx+(mx-tx)*.08-fx)*.12;fy+=(my-fy)*.12;fl.style.transform=`translate(${fx}px,${fy-190}px) rotate(${(mx-fx)*.004}deg)`;requestAnimationFrame(loop)})();
+const lst=$('#list');(function loop(){const lr=lst.getBoundingClientRect(),tx=lr.left+lr.width*.67;fx+=(tx+(mx-tx)*.08-fx)*.12;fy+=(my-fy)*.12;fl.style.transform=`translate(${fx}px,${fy-190}px) rotate(${(mx-fx)*.004}deg)`;requestAnimationFrame(loop)})();
 
 /* ---------- réalisations : défilement horizontal épinglé ---------- */
 const real=$('#realisations'),track=$('#track'),cards=$$('.card'),cnum=$('#cnum');
