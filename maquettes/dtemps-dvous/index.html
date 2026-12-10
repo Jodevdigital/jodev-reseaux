@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>D'temps D'vous · Institut de beauté · Cambrai</title>
+<meta name="description" content="D'temps D'vous, institut de beauté au 28 rue des Rôtisseurs à Cambrai : épilations, soins visage et corps, cils, ongles semi-permanents, avec ou sans rendez-vous, avec ou sans abonnement.">
+<meta name="theme-color" content="#2b1523">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/facade.webp">
+<style>
+:root{--prune:#2b1523;--prune-2:#3a1d30;--rose:#d81f6c;--rose-doux:#f7d9e6;--lilas:#ece5f4;--lilas-2:#dcd0ec;--papier:#fbf8f6;--encre:#24131d;--gris:#6f5e68;--ligne:rgba(36,19,29,.12);
+  --titre:"Young Serif",Georgia,serif;--texte:"Hanken Grotesk",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.env{width:min(1240px,100% - 40px);margin-inline:auto}
+.monte{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e)}
+.monte.vu{opacity:1;transform:none}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,64px)}
+.chapo{font-size:clamp(17px,1.4vw,19px);color:var(--gris);max-width:56ch}
+
+/* tête */
+.tete{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(20px,calc((100% - 1240px)/2));transition:background .4s,box-shadow .4s}
+.tete.pleine{background:rgba(251,248,246,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--ligne)}
+.marque{font-family:var(--titre);font-size:22px;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--rose)}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;opacity:.8}.nav a:hover{opacity:1;color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;transition:transform .3s var(--e),background .3s}
+.btn-rose{background:var(--rose);color:#fff}.btn-rose:hover{background:#b9155a}
+.btn-trait{border:1.5px solid currentColor}
+.btn:active{transform:scale(.97)}
+.tete .btn{padding:10px 18px;font-size:14.5px}
+@media (max-width:860px){.nav{display:none}}
+
+/* héro */
+.hero{padding:110px 0 70px;position:relative;overflow:hidden}
+.hero-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.etat{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--lilas)}
+.etat i{width:8px;height:8px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 4px rgba(34,160,107,.18)}
+.etat.ferme i{background:#b9155a;box-shadow:0 0 0 4px rgba(216,31,108,.15)}
+.hero h1{font-size:clamp(58px,9.2vw,138px);margin:22px 0 18px;letter-spacing:-.025em}
+.hero h1>span{display:block}
+.hero h1 .apos{color:var(--rose)}
+.hero .chapo{margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.faits{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:var(--gris)}
+.faits b{color:var(--encre);font-weight:600}
+.hero-photo{position:relative;aspect-ratio:4/5;border-radius:260px 260px 28px 28px;overflow:hidden;background:var(--lilas)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:respire 14s var(--e) forwards}
+@keyframes respire{to{transform:scale(1)}}
+.hero-pastille{position:absolute;left:-26px;bottom:44px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px rgba(43,21,35,.16);display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.3}
+.hero-pastille strong{font-family:var(--titre);font-size:30px;font-weight:400;color:var(--rose)}
+.hero-ongle{position:absolute;right:-18px;top:40px;width:120px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 40px rgba(43,21,35,.18);transform:rotate(6deg)}
+.hero-ongle img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+  .hero{padding:92px 0 40px}
+  .hero-grille{grid-template-columns:1fr;gap:34px}
+  .hero-photo{aspect-ratio:1/1;border-radius:200px 200px 24px 24px;margin-inline:6px}
+  .hero-pastille{left:12px;bottom:16px}
+  .hero-ongle{right:8px;top:18px;width:86px}
+}
+
+/* bandeau ongles */
+.bande{overflow:hidden;padding:12px 0 6px}
+.bande-piste{display:flex;gap:14px;width:max-content;animation:defile 60s linear infinite}
+.bande img{width:170px;height:220px;object-fit:cover;border-radius:14px}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (max-width:700px){.bande img{width:120px;height:156px}}
+
+/* calculateur */
+.calc{background:var(--prune);color:#fbeef4;padding:110px 0;margin-top:70px;position:relative}
+.calc h2 em{font-style:normal;color:#ff8fbd}
+.calc .chapo{color:#d9bfcd;margin-top:16px}
+.calc-grille{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;margin-top:52px;align-items:start}
+.presta-liste{display:grid;gap:2px;border-radius:22px;overflow:hidden}
+.ligne-p{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:15px 20px;background:var(--prune-2)}
+.ligne-p .nom{font-weight:500}
+.ligne-p .nom small{display:block;color:#c8a9b9;font-size:13.5px;font-weight:400}
+.ligne-p .px{font-size:14px;color:#d9bfcd;text-align:right;white-space:nowrap}
+.ligne-p .px b{color:#fff;font-weight:600}
+.cpt{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.07);border-radius:999px;padding:4px}
+.cpt button{width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s}
+.cpt button:hover{background:rgba(255,255,255,.12)}
+.cpt output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.ligne-p.actif{background:#4a2340}
+.ticket{position:sticky;top:96px;background:var(--papier);color:var(--encre);border-radius:26px;padding:30px}
+.ticket h3{font-size:26px;margin-bottom:18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo div{border-radius:16px;padding:16px;background:var(--lilas)}
+.duo div.abo{background:var(--rose-doux)}
+.duo span{display:block;font-size:13.5px;color:var(--gris);line-height:1.35}
+.duo strong{display:block;font-family:var(--titre);font-weight:400;font-size:34px;margin-top:6px;font-variant-numeric:tabular-nums}
+.verdict{margin-top:18px;padding:16px 18px;border-radius:16px;background:var(--prune);color:#fff;font-size:15.5px;line-height:1.45}
+.verdict b{color:#ff8fbd}
+.ticket .note{font-size:13px;color:var(--gris);margin-top:14px;line-height:1.5}
+.ticket .btn{margin-top:18px;width:100%;justify-content:center}
+@media (max-width:900px){
+  .calc{padding:76px 0}
+  .calc-grille{grid-template-columns:1fr;gap:22px;margin-top:34px}
+  .ticket{position:sticky;top:auto;bottom:10px;padding:16px;border-radius:20px;box-shadow:0 -6px 30px rgba(0,0,0,.25);order:2}
+  .ticket h3,.ticket .note{display:none}
+  .duo strong{font-size:26px}
+  .verdict{margin-top:10px;padding:11px 14px;font-size:14.5px}
+  .ticket .btn{margin-top:10px;padding:12px}
+  .ligne-p{grid-template-columns:1fr auto;padding:13px 14px;gap:8px 12px}
+  .ligne-p .px{grid-column:1;grid-row:2;text-align:left}
+  .ligne-p .cpt{grid-column:2;grid-row:1/3}
+}
+
+/* tarifs */
+.tarifs{padding:110px 0 40px}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 26px}
+.onglets button{padding:11px 18px;border-radius:999px;background:var(--lilas);font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.onglets button[aria-selected=true]{background:var(--encre);color:#fff}
+.carte{display:none;grid-template-columns:1fr 1fr;gap:0 56px}
+.carte.ouverte{display:grid}
+.carte-entete{grid-column:1/-1;display:flex;justify-content:flex-end;gap:28px;font-size:13px;color:var(--gris);padding-bottom:8px;border-bottom:1px solid var(--ligne)}
+.carte-entete span{width:86px;text-align:right}
+.l{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--ligne)}
+.l .n{flex:1}
+.l .n small{color:var(--gris);font-size:14px}
+.l .v{width:86px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.l .v.a{color:var(--rose);font-weight:700}
+.carte-col{display:contents}
+@media (max-width:800px){.carte.ouverte{grid-template-columns:1fr}.carte-entete span,.l .v{width:64px}.carte-entete{gap:12px}.l{gap:12px}}
+.abo-encart{margin-top:40px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--lilas);border-radius:24px;padding:26px 30px}
+.abo-encart .gros{font-family:var(--titre);font-size:52px;line-height:1;color:var(--rose)}
+.abo-encart .gros small{font-size:18px;color:var(--encre)}
+.abo-encart p{color:var(--gris);font-size:15.5px}
+.abo-encart p b{color:var(--encre)}
+@media (max-width:800px){.abo-encart{grid-template-columns:1fr;gap:12px;padding:22px}}
+
+/* avant après */
+.aa{padding:100px 0}
+.aa-grille{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.aa-choix{display:flex;gap:8px;margin:26px 0}
+.aa-choix button{padding:10px 16px;border-radius:999px;border:1.5px solid var(--ligne);font-weight:600;font-size:15px}
+.aa-choix button[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
+.comparo{position:relative;aspect-ratio:var(--r,1.2);border-radius:26px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:var(--lilas);width:min(100%,calc(var(--r,.6)*72vh));margin-inline:auto}
+.comparo .c{position:absolute;inset:0;background-size:200% auto;background-repeat:no-repeat}
+.comparo .apres{background-position:100% 42%}
+.comparo .avant{background-position:0 42%;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.poignee{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.poignee::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d81f6c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.etiq{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:700}
+.etiq.g{left:16px}.etiq.d{right:16px;color:var(--rose)}
+@media (max-width:900px){.aa{padding:70px 0}.aa-grille{grid-template-columns:1fr;gap:6px}}
+
+/* ongles */
+.ongles{padding:100px 0;background:var(--lilas)}
+.ongles-tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.mur{columns:4 220px;column-gap:14px;margin-top:44px}
+.mur figure{break-inside:avoid;margin-bottom:14px;border-radius:18px;overflow:hidden;position:relative}
+.mur img{width:100%;height:auto;transition:transform .8s var(--e)}
+.mur figure:hover img{transform:scale(1.04)}
+@media (max-width:700px){.mur{columns:2;column-gap:10px}.mur figure{margin-bottom:10px;border-radius:14px}}
+
+/* institut */
+.institut{padding:110px 0}
+.inst-grille{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:44px}
+.inst-grille figure{border-radius:22px;overflow:hidden;position:relative}
+.inst-grille img{width:100%;height:100%;object-fit:cover}
+.inst-grille figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
+.i1{grid-column:span 7;aspect-ratio:4/3}.i2{grid-column:span 5}.i2 img{position:absolute;inset:0}.i3{grid-column:span 4;aspect-ratio:3/4}.i4{grid-column:span 4;aspect-ratio:3/4}.i5{grid-column:span 4;aspect-ratio:3/4}
+.inst-txt{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.inst-txt h3{font-size:24px;margin-bottom:8px}
+.inst-txt p{color:var(--gris);font-size:16px}
+@media (max-width:800px){.inst-grille{grid-template-columns:1fr 1fr;gap:10px}.i1{grid-column:1/-1}.i2{grid-column:1/-1;aspect-ratio:4/3}.i3,.i4{grid-column:span 1}.i5{grid-column:1/-1;aspect-ratio:4/3}.inst-txt{grid-template-columns:1fr;gap:20px}}
+
+/* infos */
+.infos{background:var(--prune);color:#fbeef4;padding:110px 0 60px}
+.infos-grille{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.horaires{margin-top:28px;border-top:1px solid rgba(255,255,255,.14)}
+.horaires div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
+.horaires div.auj{color:#ff8fbd;font-weight:700}
+.coord{margin-top:28px;display:grid;gap:8px;color:#d9bfcd}
+.coord a{color:#fff;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+form{display:grid;gap:12px;margin-top:22px}
+label{font-size:14px;color:#d9bfcd;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 15px;width:100%}
+select option{color:#000}
+textarea{min-height:110px;resize:vertical}
+.duo-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.infos{padding:76px 0 40px}.infos-grille{grid-template-columns:1fr;gap:46px}.duo-f{grid-template-columns:1fr}}
+.pied{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13.5px;color:#b893a8;padding-top:60px}
+.section-tete{display:grid;gap:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="tete" id="tete">
+  <a class="marque" href="#">D<em>'</em>temps D<em>'</em>vous</a>
+  <nav class="nav"><a href="#abonnement">Abonnement</a><a href="#tarifs">Tarifs</a><a href="#ongles">Ongles</a><a href="#institut">L'institut</a><a href="#infos">Horaires</a></nav>
+  <a class="btn btn-rose" href="#infos">Rendez-vous</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="env hero-grille">
+    <div>
+      <span class="etat" id="etat"><i></i><span>Institut de beauté à Cambrai</span></span>
+      <h1><span>D<span class="apos">'</span>temps</span><span>D<span class="apos">'</span>vous</span></h1>
+      <p class="chapo">Épilations, soins du visage et du corps, réhaussement de cils et ongles semi-permanents, au 28 rue des Rôtisseurs. On vient avec ou sans rendez-vous, avec ou sans abonnement.</p>
+      <div class="hero-actions">
+        <a class="btn btn-rose" href="#infos">Demander un rendez-vous</a>
+        <a class="btn btn-trait" href="#abonnement">Calculer mon abonnement</a>
+      </div>
+      <div class="faits"><span><b>4,6 ★</b> · 142 avis Google</span><span><b>Lun. → ven.</b> 9 h – 20 h</span><span><b>Sam.</b> 9 h – 19 h</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="hero-photo"><img src="photos/facade.webp" alt="La façade de l'institut D'temps D'vous, rue des Rôtisseurs à Cambrai" fetchpriority="high"></div>
+      <div class="hero-ongle"><img src="photos/o10.webp" alt="Ongles semi-permanents rose et blanc"></div>
+      <div class="hero-pastille"><strong>9,90 €</strong><span>l'abonnement<br>par mois</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="bande" aria-hidden="true"><div class="bande-piste" id="bande"></div></div>
+
+<section class="calc" id="abonnement">
+  <div class="env">
+    <div class="section-tete monte">
+      <h2>Abonnée ou pas&nbsp;? <em>Faites le compte.</em></h2>
+      <p class="chapo">Choisissez ce que vous faites en général dans un mois. Le calcul compare le prix normal et le prix abonnée, abonnement de 9,90 € compris.</p>
+    </div>
+    <div class="calc-grille">
+      <div class="presta-liste monte" id="liste"></div>
+      <aside class="ticket" aria-live="polite">
+        <h3>Votre mois chez nous</h3>
+        <div class="duo">
+          <div><span>Sans abonnement</span><strong id="tSans">0 €</strong></div>
+          <div class="abo"><span>Avec abonnement<br>(9,90 € compris)</span><strong id="tAvec">9,90 €</strong></div>
+        </div>
+        <p class="verdict" id="verdict">Ajoutez une prestation pour voir la différence.</p>
+        <p class="note">Abonnement 9,90 € par mois (8,50 € pour les étudiantes), ou 30 € pour 3 mois, 60 € pour 6 mois, 90 € pour 12 mois.</p>
+        <a class="btn btn-rose" href="#infos" id="calcRdv">Demander un rendez-vous</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="env">
+    <div class="section-tete monte">
+      <h2>Les tarifs, sans surprise</h2>
+      <p class="chapo">Deux prix pour chaque prestation : le prix abonnée en rose, le prix normal à côté.</p>
+    </div>
+    <div class="onglets" role="tablist" id="onglets"></div>
+    <div id="cartes"></div>
+    <div class="abo-encart monte">
+      <div class="gros">9,90 €<small> /mois</small></div>
+      <p><b>L'abonnement D'temps D'vous.</b> 8,50 € pour les étudiantes. Aussi en formule 3 mois (30 €), 6 mois (60 €) ou 12 mois (90 €). Espace UV sur place.</p>
+      <a class="btn btn-trait" href="#abonnement">Faire le calcul</a>
+    </div>
+  </div>
+</section>
+
+<section class="aa">
+  <div class="env aa-grille">
+    <div class="monte">
+      <h2>Glissez pour voir</h2>
+      <p class="chapo" style="margin-top:16px">Des résultats photographiés à l'institut, avant et après. Faites glisser le curseur sur la photo.</p>
+      <div class="aa-choix" id="aaChoix">
+        <button aria-pressed="true" data-img="photos/cils.webp" data-r="0.6">Réhaussement de cils</button>
+        <button aria-pressed="false" data-img="photos/avant-apres.webp" data-r="0.6">Soin du regard</button>
+      </div>
+      <p style="font-size:15px;color:var(--gris)">Réhaussement de cils : 20 € abonnée, 30 € sans abonnement.</p>
+    </div>
+    <div class="comparo monte" id="comparo">
+      <div class="c apres"></div><div class="c avant"></div>
+      <span class="etiq g">Avant</span><span class="etiq d">Après</span>
+      <div class="poignee"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ongles" id="ongles">
+  <div class="env">
+    <div class="ongles-tete monte">
+      <div class="section-tete"><h2>Ongles semi-permanents</h2><p class="chapo">Couleurs franches, french, motifs, paillettes : quelques poses faites à l'institut. Pose semi-permanent 20 € abonnée, 25 € sans abonnement.</p></div>
+      <a class="btn btn-rose" href="#infos" data-presta="Pose semi-permanent">Réserver une pose</a>
+    </div>
+    <div class="mur" id="mur"></div>
+  </div>
+</section>
+
+<section class="institut" id="institut">
+  <div class="env">
+    <div class="section-tete monte">
+      <h2>Un institut en plein centre</h2>
+      <p class="chapo">Une cabine de soins, un coin ongles, un espace UV, et l'accueil où l'on peut passer sans avoir appelé avant.</p>
+    </div>
+    <div class="inst-grille">
+      <figure class="i1 monte"><img src="photos/accueil.webp" alt="L'accueil de l'institut" loading="lazy"><figcaption>L'accueil</figcaption></figure>
+      <figure class="i2 monte"><img src="photos/cabine.webp" alt="La cabine de soins" loading="lazy"><figcaption>La cabine</figcaption></figure>
+      <figure class="i3 monte"><img src="photos/entree.webp" alt="L'entrée et l'espace UV" loading="lazy"><figcaption>Espace UV</figcaption></figure>
+      <figure class="i4 monte"><img src="photos/vitrine.webp" alt="La vitrine rue des Rôtisseurs" loading="lazy"><figcaption>La vitrine</figcaption></figure>
+      <figure class="i5 monte"><img src="photos/vernis.webp" alt="Le nuancier de vernis semi-permanents" loading="lazy" style="object-position:center"><figcaption>Le nuancier</figcaption></figure>
+    </div>
+    <div class="inst-txt">
+      <div class="monte"><h3>Avec ou sans rendez-vous</h3><p>Passez quand vous voulez, ou réservez votre créneau pour être sûre d'être prise tout de suite.</p></div>
+      <div class="monte"><h3>Avec ou sans abonnement</h3><p>Les deux prix sont affichés partout. À vous de voir ce qui est le plus avantageux.</p></div>
+      <div class="monte"><h3>Ouvert jusqu'à 20 h</h3><p>Du lundi au vendredi, pour venir après le travail. Le samedi jusqu'à 19 h.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="env infos-grille">
+    <div class="monte">
+      <h2>Horaires et accès</h2>
+      <div class="horaires" id="horaires"></div>
+      <div class="coord">
+        <span>28 rue des Rôtisseurs, 59400 Cambrai</span>
+        <span><a href="tel:+33972465808">09 72 46 58 08</a> · <a href="tel:+33623273055">06 23 27 30 55</a></span>
+        <span><a href="mailto:segolenemuchemble@yahoo.fr">segolenemuchemble@yahoo.fr</a></span>
+      </div>
+    </div>
+    <div class="monte">
+      <h2>Demander un rendez-vous</h2>
+      <form id="form">
+        <div class="duo-f">
+          <label>Votre prénom<input name="prenom" required autocomplete="given-name"></label>
+          <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+        </div>
+        <div class="duo-f">
+          <label>Prestation<select name="presta" id="selPresta"></select></label>
+          <label>Jour souhaité<input name="jour" placeholder="ex. samedi matin"></label>
+        </div>
+        <label>Message<textarea name="msg" id="msg"></textarea></label>
+        <button class="btn btn-rose" type="submit" style="justify-content:center">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+  <footer class="env pied"><span>D'temps D'vous · Institut de beauté · Cambrai</span><span>Maquette de démonstration</span></footer>
+</section>
+</main>
+
+<script>
+const eur=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',').replace(',00','')+' €';
+const tete=document.getElementById('tete');
+addEventListener('scroll',()=>tete.classList.toggle('pleine',scrollY>30),{passive:true});
+
+/* Tarifs (abonnée / sans abonnement) */
+const TARIFS={
+ 'Épilation femme':[['Sourcils',4,8],['Lèvres',4,8],['Aisselles',5,10],['Maillot simple',5,10],['Maillot échancré',10,17],['Maillot semi-intégral',15,22],['Maillot intégral',18,25],['Bras',9,15]],
+ 'Épilation homme':[['Sourcils',5,8],['Dos',13,20],['Torse',13,20]],
+ 'Visage':[['Soin visage 30 min',23,32],['Soin visage 50 min',42,55],['Option vapozone',9,12],['Option Starvac anti-âge',12,16]],
+ 'Corps & minceur':[['Gommage corps',25,35],['Gommage + modelage du dos sous vapeur',20,30],['Soin pierres chaudes 30 min',35,47],['Peau d\'orange Starvac 40 min',32,45],['Cure minceur 10 séances',220,350],['Enveloppement minceur',20,30]],
+ 'Cils & ongles':[['Réhaussement de cils (1 h)',20,30],['Pose semi-permanent',20,25]]
+};
+const onglets=document.getElementById('onglets'),cartes=document.getElementById('cartes');
+Object.entries(TARIFS).forEach(([cat,l],i)=>{
+  const b=document.createElement('button');b.role='tab';b.textContent=cat;b.setAttribute('aria-selected',i===0);onglets.append(b);
+  const c=document.createElement('div');c.className='carte'+(i===0?' ouverte':'');
+  c.innerHTML='<div class="carte-entete"><span>Abonnée</span><span>Sans abo.</span></div>'+l.map(([n,a,s])=>`<div class="l"><span class="n">${n}</span><span class="v a">${eur(a)}</span><span class="v">${eur(s)}</span></div>`).join('');
+  cartes.append(c);
+  b.onclick=()=>{[...onglets.children].forEach(x=>x.setAttribute('aria-selected',x===b));[...cartes.children].forEach(x=>x.classList.toggle('ouverte',x===c))};
+});
+
+/* Calculateur */
+const CALC=[['Sourcils','Épilation',4,8,1],['Lèvres','Épilation',4,8,0],['Aisselles','Épilation',5,10,0],['Maillot échancré','Épilation',10,17,0],['Maillot intégral','Épilation',18,25,0],['Bras','Épilation',9,15,0],['Pose semi-permanent','Ongles',20,25,1],['Réhaussement de cils','Cils',20,30,0],['Soin visage 30 min','Visage',23,32,0],['Soin visage 50 min','Visage',42,55,0],['Gommage corps','Corps',25,35,0],['Soin pierres chaudes','Corps',35,47,0]];
+const ABO=9.9,liste=document.getElementById('liste');
+const q=CALC.map(x=>x[4]);
+CALC.forEach(([n,c,a,s],i)=>{
+  const d=document.createElement('div');d.className='ligne-p';
+  d.innerHTML=`<span class="nom">${n}<small>${c}</small></span><span class="px"><b>${eur(a)}</b> abonnée · ${eur(s)}</span><span class="cpt"><button aria-label="Retirer ${n}">−</button><output>0</output><button aria-label="Ajouter ${n}">+</button></span>`;
+  const [m,o,p]=d.querySelectorAll('button,output');
+  m.onclick=()=>{q[i]=Math.max(0,q[i]-1);maj()};p.onclick=()=>{q[i]=Math.min(9,q[i]+1);maj()};
+  liste.append(d);
+});
+function maj(){
+  let sans=0,avec=ABO;const choisis=[];
+  CALC.forEach(([n,c,a,s],i)=>{sans+=s*q[i];avec+=a*q[i];const d=liste.children[i];d.querySelector('output').textContent=q[i];d.classList.toggle('actif',q[i]>0);if(q[i])choisis.push((q[i]>1?q[i]+' × ':'')+n)});
+  document.getElementById('tSans').textContent=eur(sans);
+  document.getElementById('tAvec').textContent=eur(avec);
+  const v=document.getElementById('verdict'),diff=sans-avec;
+  if(!choisis.length)v.textContent='Ajoutez une prestation pour voir la différence.';
+  else if(diff>0.005)v.innerHTML=`Avec l'abonnement, vous économisez <b>${eur(diff)}</b> ce mois-ci, soit environ <b>${eur(diff*12)}</b> sur un an.`;
+  else if(Math.abs(diff)<0.005)v.innerHTML='Les deux reviennent au même. Une prestation de plus et l\'abonnement devient gagnant.';
+  else v.innerHTML=`Pour ce mois-ci, sans abonnement c'est <b>${eur(-diff)}</b> de moins. Ajoutez une prestation pour comparer.`;
+  window.__choix=choisis;
+}
+maj();
+document.getElementById('calcRdv').addEventListener('click',()=>{if(window.__choix?.length)document.getElementById('msg').value='Bonjour, je voudrais prendre rendez-vous pour : '+window.__choix.join(', ')+'.'});
+
+/* Bandeau + mur d'ongles */
+const ON=[1,10,3,5,12,2,8,13,4,7,14,6,9,11,15];
+const bande=document.getElementById('bande');
+[...ON,...ON].forEach(n=>{const i=new Image();i.src=`photos/o${n}.webp`;i.alt='';i.loading='lazy';bande.append(i)});
+const mur=document.getElementById('mur');
+ON.slice(0,12).forEach(n=>{const f=document.createElement('figure');f.className='monte';f.innerHTML=`<img src="photos/o${n}.webp" alt="Pose d'ongles semi-permanents réalisée à l'institut" loading="lazy" width="1050" height="1400">`;mur.append(f)});
+
+/* Avant / après */
+const comp=document.getElementById('comparo');
+function setImg(b){comp.querySelectorAll('.c').forEach(c=>c.style.backgroundImage=`url(${b.dataset.img})`);comp.style.setProperty('--r',b.dataset.r);comp.style.setProperty('--x','50%')}
+document.querySelectorAll('#aaChoix button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#aaChoix button').forEach(x=>x.setAttribute('aria-pressed',x===b));setImg(b)});
+setImg(document.querySelector('#aaChoix button'));
+let tire=false;
+const bouge=e=>{const r=comp.getBoundingClientRect();const x=Math.min(98,Math.max(2,((e.clientX??e.touches[0].clientX)-r.left)/r.width*100));comp.style.setProperty('--x',x+'%')};
+comp.addEventListener('pointerdown',e=>{tire=true;bouge(e);comp.setPointerCapture(e.pointerId)});
+comp.addEventListener('pointermove',e=>{if(tire)bouge(e)});
+comp.addEventListener('pointerup',()=>tire=false);comp.addEventListener('pointercancel',()=>tire=false);
+
+/* Horaires + état */
+const H=[['Lundi','9 h – 20 h',9,20],['Mardi','9 h – 20 h',9,20],['Mercredi','9 h – 20 h',9,20],['Jeudi','9 h – 20 h',9,20],['Vendredi','9 h – 20 h',9,20],['Samedi','9 h – 19 h',9,19],['Dimanche','Fermé',0,0]];
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));const j=(now.getDay()+6)%7,h=now.getHours()+now.getMinutes()/60;
+document.getElementById('horaires').innerHTML=H.map(([d,t],i)=>`<div class="${i===j?'auj':''}"><span>${d}</span><span>${t}</span></div>`).join('');
+const ouv=h>=H[j][2]&&h<H[j][3],etat=document.getElementById('etat');
+etat.querySelector('span').textContent=ouv?`Ouvert maintenant · jusqu'à ${H[j][3]} h`:'Fermé pour le moment · institut de beauté à Cambrai';
+if(!ouv)etat.classList.add('ferme');
+
+/* Formulaire */
+const sel=document.getElementById('selPresta');
+sel.innerHTML='<option>Je ne sais pas encore</option>'+Object.values(TARIFS).flat().map(x=>`<option>${x[0]}</option>`).join('');
+document.querySelectorAll('[data-presta]').forEach(a=>a.addEventListener('click',()=>sel.value=a.dataset.presta));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  const corps=`Bonjour,\n\nJe souhaite un rendez-vous.\nPrestation : ${f.get('presta')}\nJour souhaité : ${f.get('jour')||'-'}\nTéléphone : ${f.get('tel')||'-'}\n\n${f.get('msg')||''}\n\n${f.get('prenom')}`;
+  location.href='mailto:segolenemuchemble@yahoo.fr?subject='+encodeURIComponent('Demande de rendez-vous')+'&body='+encodeURIComponent(corps)});
+
+/* Apparition */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.monte').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
