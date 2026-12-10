@@ -7,12 +7,8 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Verif
+      - name: Verif DNS
         run: |
-          dig +short NS jodevdigital.com
-          for v in tls1_2 tls1_3; do echo "== $v"; echo | timeout 20 openssl s_client -$v -connect jodevdigital.com:443 -servername jodevdigital.com 2>&1 | grep -E "Protocol|Cipher is|Verify return" ; done
-          echo | timeout 20 openssl s_client -connect jodevdigital.com:443 -servername jodevdigital.com -showcerts 2>/dev/null | grep -E "^ ?[0-9] s:|i:"
-          curl -sS "https://api.ssllabs.com/api/v3/analyze?host=jodevdigital.com&startNew=on&all=done" -o /dev/null
-          for i in $(seq 1 25); do sleep 20; r=$(curl -sS "https://api.ssllabs.com/api/v3/analyze?host=jodevdigital.com&all=done"); s=$(echo "$r" | jq -r .status); echo "$s"; [ "$s" = READY ] || [ "$s" = ERROR ] && break; done
-          echo "$r" | jq -c '.endpoints[] | {ip: .ipAddress, grade, status: .statusMessage, protocols: [.details.protocols[]? | .name+" "+.version], certs: [.details.certChains[]?.issues]}'
-          echo "$r" | jq -c '.certs[]? | {subject, issuerSubject, notAfter, issues}'
+          for ns in ns1096.ui-dns.biz 1.1.1.1 8.8.8.8 9.9.9.9; do echo "== $ns A=$(dig +short A jodevdigital.com @$ns | tr '\n' ' ') AAAA=$(dig +short AAAA jodevdigital.com @$ns | tr '\n' ' ') TTL=$(dig +noall +answer AAAA jodevdigital.com @$ns | awk '{print $2}')"; done
+          dig +noall +authority AAAA jodevdigital.com @ns1096.ui-dns.biz
+          for p in / /en/ /realisations /contact; do curl -sS -o /dev/null -w "$p %{http_code}\n" https://jodevdigital.com$p || true; done
