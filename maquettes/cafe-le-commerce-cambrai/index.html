@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="photos/bar.webp">
+<link rel="preload" as="image" href="photos/cappuccino.webp">
+<link rel="preload" as="image" href="photos/terrasse.webp">
+<link rel="preload" as="image" href="photos/aperol.webp">
 <style>
 :root{--fond:#f6efe6;--fond-2:#efe4d6;--encre:#2a1c15;--doux:#77655a;--terre:#d4693c;--terre-f:#b4522a;--feuille:#6c7a55;--ligne:rgba(42,28,21,.14);
   --titre:"Libre Bodoni",Georgia,serif;--texte:"Manrope",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
@@ -178,9 +181,30 @@ form .btn{justify-self:start}
   .br b{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}}
+
+/* entrée : une journée en 4 secondes */
+.intro{position:fixed;inset:0;z-index:60;background:var(--encre);overflow:hidden;clip-path:inset(0px 0px 0px 0px round 0px);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1),opacity .45s}
+.intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12)}
+.intro img.on{opacity:1;transform:scale(1);transition:opacity .45s ease,transform 1.4s cubic-bezier(.22,1,.36,1)}
+.intro .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,28,21,.2),rgba(42,28,21,.6));transition:opacity .5s}
+.intro-heure{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;transition:opacity .4s}
+.intro-heure b{font-family:var(--titre);font-weight:500;font-size:clamp(90px,17vw,250px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 8px 50px rgba(0,0,0,.35)}
+.intro-heure span{font-size:clamp(15px,1.6vw,20px);font-weight:600;letter-spacing:.02em;margin-top:14px}
+.intro .passer{position:absolute;right:22px;bottom:22px;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2;transition:opacity .3s}
+.rideau .intro-heure,.rideau .intro .passer,.rideau .intro .voile{opacity:0}
+body.attente{overflow:hidden}
+.attente .h-haut>*,.attente .tete,.attente .bulle{opacity:0;transform:translateY(26px)}
+.h-haut>*,.tete,.bulle{transition:opacity 1s var(--e),transform 1s var(--e),background .4s,box-shadow .4s}
+.h-haut>:nth-child(2){transition-delay:.12s}.bulle{transition-delay:.4s}
 </style>
 </head>
-<body>
+<body class="attente">
+<div class="intro" id="intro" aria-hidden="true">
+  <img src="photos/cappuccino.webp" alt=""><img src="photos/terrasse.webp" alt=""><img src="photos/aperol.webp" alt=""><img src="photos/bar.webp" alt="">
+  <div class="voile"></div>
+  <div class="intro-heure"><b id="iH">06:30</b><span id="iL">Le premier café</span></div>
+  <button class="passer" id="passer" type="button">Passer</button>
+</div>
 
 <header class="tete" id="tete">
   <a href="#" class="marque">Café le <em>Commerce</em></a>
@@ -198,7 +222,7 @@ form .btn{justify-self:start}
     </div>
   </div>
   <div class="env h-photo">
-    <img src="photos/bar.webp" alt="Le grand comptoir du Café le Commerce">
+    <img id="heroPhoto" src="photos/bar.webp" alt="Le grand comptoir du Café le Commerce">
     <div class="bulle"><strong>4,3 ★</strong> · 1 317 avis Google</div>
   </div>
 </section>
@@ -374,6 +398,22 @@ poser(Math.round(depart/10)*10);
 document.getElementById('form').addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(ev.target);
   const corps='Nom : '+f.get('nom')+'\nTéléphone : '+f.get('tel')+'\nDate : '+f.get('date')+'\nPersonnes : '+f.get('pers')+'\nPour : '+f.get('pour')+'\n\n'+f.get('msg');
   location.href='mailto:laurent.zannier80@orange.fr?subject='+encodeURIComponent('Demande de table · '+f.get('date'))+'&body='+encodeURIComponent(corps)});
+
+(function(){const intro=document.getElementById('intro'),b=document.body,imgs=intro.querySelectorAll('img'),H=document.getElementById('iH'),L=document.getElementById('iL');let fini=false,raf,t;
+ const etapes=[[390,'Le premier café'],[690,'Le midi en terrasse'],[1020,"L'apéro"],[1260,'Les soirées de match']];
+ function fin(direct){if(fini)return;fini=true;cancelAnimationFrame(raf);clearTimeout(t);
+  if(direct){intro.remove();b.classList.remove('attente');return}
+  scrollTo(0,0);const el=document.getElementById('heroPhoto'),r=el.getBoundingClientRect(),W=innerWidth,Hh=innerHeight,rad=getComputedStyle(el).borderRadius||'0px';
+  b.classList.add('rideau');const c=v=>Math.max(0,v);intro.style.clipPath=`inset(${c(Math.min(r.top,Hh-120))}px ${c(W-r.right)}px ${c(Hh-r.bottom)}px ${c(r.left)}px round ${rad})`;
+  setTimeout(()=>b.classList.remove('attente'),500);setTimeout(()=>{intro.style.opacity=0;setTimeout(()=>intro.remove(),500)},1100)}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){fin(true);return}
+ document.getElementById('passer').onclick=()=>fin(true);
+ const D=3200,t0=performance.now();let cur=-1;
+ (function pas(now){const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,m=Math.round(390+e*(1380-390));
+  H.textContent=String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  let i=0;etapes.forEach((x,j)=>{if(m>=x[0])i=j});if(i!==cur){cur=i;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));L.textContent=etapes[i][1]}
+  if(k<1)raf=requestAnimationFrame(pas);else t=setTimeout(()=>fin(false),500)})(t0);
+})();
 </script>
 </body>
 </html>

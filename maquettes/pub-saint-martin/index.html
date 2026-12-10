@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="photos/facade-jour.webp">
+<link rel="preload" as="image" href="photos/facade-nuit.webp">
+<link rel="preload" as="image" href="photos/bar.webp">
 <style>
 :root{--nuit:#141211;--nuit-2:#1d1a18;--nuit-3:#27221f;--creme:#f1e7da;--doux:#a99b8c;--laiton:#d2a877;--neon:#ff4a3d;--ligne:rgba(241,231,218,.14);
   --titre:"Bricolage Grotesque",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--texte:"Inter Tight",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
@@ -198,9 +200,34 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--nuit)}
   .grammes button b{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}}
+
+/* entrée : les néons s'allument, on entre */
+.intro{position:fixed;inset:0;z-index:60;background:#050404;overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.75,0,.2,1)}
+.intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro .n1{filter:brightness(.08) saturate(.4);transform-origin:50% 62%;animation:neon 2.4s steps(1,end) .2s forwards,pousse 1.3s cubic-bezier(.6,0,.35,1) 2.35s forwards}
+@keyframes neon{0%{filter:brightness(.08) saturate(.4)}8%{filter:brightness(.9) saturate(1.2)}11%{filter:brightness(.12) saturate(.5)}17%{filter:brightness(1) saturate(1.25)}20%{filter:brightness(.25) saturate(.6)}26%,100%{filter:brightness(1) saturate(1.2)}}
+@keyframes pousse{to{transform:scale(2.4)}}
+.intro .n2{opacity:0;transform:scale(1.3);animation:dedans 1.2s cubic-bezier(.22,1,.36,1) 2.95s forwards}
+@keyframes dedans{to{opacity:1;transform:scale(1)}}
+.intro .ombre{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(5,4,4,0) 20%,rgba(5,4,4,.75) 100%)}
+.intro-nom{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--titre);font-weight:800;font-size:clamp(58px,12vw,190px);line-height:.9;letter-spacing:-.03em;color:#fff;opacity:0;animation:nomneon 2.9s linear .55s forwards}
+.intro-nom i{font-family:var(--serif);font-weight:400;color:var(--laiton);font-size:.62em}
+@keyframes nomneon{0%{opacity:0}4%{opacity:1;text-shadow:0 0 18px var(--neon),0 0 60px var(--neon)}7%{opacity:.15}12%{opacity:1}15%{opacity:.3}20%,72%{opacity:1;text-shadow:0 0 14px rgba(255,74,61,.9),0 0 50px rgba(255,74,61,.6),0 0 120px rgba(255,74,61,.35)}100%{opacity:0;text-shadow:none;transform:scale(1.15)}}
+.intro .passer{position:absolute;right:22px;bottom:22px;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}
+body.attente{overflow:hidden}
+.attente .heros .env>*,.attente .tete{opacity:0;transform:translateY(26px)}
+.heros .env>*,.tete{transition:opacity 1s var(--e),transform 1s var(--e),background .4s}
+.heros .env>:nth-child(2){transition-delay:.1s}.heros .env>:nth-child(3){transition-delay:.2s}.heros .env>:nth-child(4){transition-delay:.3s}
 </style>
 </head>
-<body>
+<body class="attente">
+<div class="intro" id="intro" aria-hidden="true">
+  <img class="n1" src="photos/facade-nuit.webp" alt="">
+  <img class="n2" src="photos/bar.webp" alt="">
+  <div class="ombre"></div>
+  <div class="intro-nom"><span>Pub</span><span><i>Saint</i>-Martin</span></div>
+  <button class="passer" id="passer" type="button">Passer</button>
+</div>
 
 <header class="tete" id="tete">
   <a href="#" class="marque">Pub <i>Saint-Martin</i></a>
@@ -453,6 +480,13 @@ const rail=document.getElementById('rail');rail.innerHTML+=rail.innerHTML;
 document.getElementById('form').addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(ev.target);
   const corps='Nom : '+f.get('nom')+'\nTéléphone : '+f.get('tel')+'\nDate : '+f.get('date')+'\nPersonnes : '+f.get('pers')+'\nService : '+f.get('service')+'\n\n'+f.get('msg');
   location.href='mailto:pubsaintmartin@outlook.com?subject='+encodeURIComponent('Réservation · '+f.get('date')+' · '+f.get('pers')+' pers.')+'&body='+encodeURIComponent(corps)});
+
+(function(){const intro=document.getElementById('intro'),b=document.body;let fini=false,t;
+ function finir(direct){if(fini)return;fini=true;clearTimeout(t);
+  if(direct){intro.remove();b.classList.remove('attente');return}
+  intro.style.clipPath='inset(0 0 100% 0)';setTimeout(()=>b.classList.remove('attente'),350);setTimeout(()=>intro.remove(),1100)}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){finir(true);return}
+ document.getElementById('passer').onclick=()=>finir(true);t=setTimeout(()=>finir(false),4300)})();
 </script>
 </body>
 </html>
