@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr" data-mode="jour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>O'Claire · Chambres d'hôtes à Saint-Martin-sur-Écaillon</title>
+<meta name="description" content="Deux chambres d'hôtes dans une maison de briques avec jardin, piscine et billard, 11 rue Villars à Saint-Martin-sur-Écaillon.">
+<meta name="theme-color" content="#efe8dd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/facade.webp">
+<link rel="preload" as="image" href="photos/spa-nuit.webp">
+<style>
+:root{--fond:#efe8dd;--fond-2:#e4dacb;--encre:#241b16;--doux:#6b5d52;--brique:#8a3b2a;--lierre:#46552f;--ligne:rgba(36,27,22,.14);--carte:#f7f2ea;
+  --titre:"Libre Caslon Display",Georgia,serif;--texte:"Hanken Grotesk",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
+[data-mode=nuit]{--fond:#141010;--fond-2:#1d1716;--encre:#f3e7d6;--doux:#b5a593;--brique:#f2b46b;--lierre:#7fd3e6;--ligne:rgba(243,231,214,.14);--carte:#1f1918}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .8s var(--e),color .8s var(--e)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.env{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1}
+h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.01em}
+h2 i{color:var(--brique);transition:color .8s}
+
+/* en-tête */
+.tete{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(20px,calc((100vw - 1200px)/2));color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.tete.pleine{background:color-mix(in srgb,var(--fond) 92%,transparent);color:var(--encre);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne)}
+.marque{font-family:var(--titre);font-size:30px;text-decoration:none;line-height:1}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+.droite{display:flex;align-items:center;gap:12px}
+.resa-btn{font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;background:var(--brique);color:#fff;text-decoration:none;transition:background .8s}
+[data-mode=nuit] .resa-btn{color:#1a1210}
+
+/* interrupteur jour / nuit */
+.inter{position:relative;display:flex;align-items:center;width:92px;height:40px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.tete.pleine .inter{background:var(--fond-2);box-shadow:inset 0 0 0 1px var(--ligne)}
+.inter span{position:relative;z-index:2;flex:1;text-align:center;font-size:13px;font-weight:600}
+.inter::before{content:"";position:absolute;top:4px;left:4px;width:42px;height:32px;border-radius:999px;background:#fff;transition:transform .6s var(--e),background .6s}
+[data-mode=nuit] .inter::before{transform:translateX(42px);background:#f2b46b}
+.inter span:first-child{color:#241b16}
+[data-mode=nuit] .inter span:first-child{color:inherit}
+[data-mode=nuit] .inter span:last-child{color:#1a1210}
+
+/* héros */
+.heros{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#000}
+.heros .ph{position:absolute;inset:0}
+.heros .ph img{width:100%;height:100%;object-fit:cover}
+.heros .ph.jour img{object-position:50% 70%;animation:respire 18s ease-in-out infinite alternate}
+.heros .ph.nuit{clip-path:circle(0 at var(--cx,85%) var(--cy,40px));transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+[data-mode=nuit] .heros .ph.nuit{clip-path:circle(150% at var(--cx,85%) var(--cy,40px))}
+@keyframes respire{to{transform:scale(1.07)}}
+.heros::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.78));pointer-events:none}
+.heros .txt{position:absolute;z-index:3;inset:auto 0 0;padding:0 max(20px,calc((100vw - 1200px)/2)) clamp(34px,7vh,80px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.heros h1{font-size:clamp(76px,15vw,230px);letter-spacing:-.02em;line-height:.85}
+.heros .lieu{font-size:clamp(17px,1.6vw,20px);margin-top:16px;max-width:520px;color:#f2e9dc}
+.legende{position:relative;min-height:3.2em;max-width:290px;text-align:right;font-size:15px;color:#f2e9dc}
+.legende p{position:absolute;right:0;bottom:0;width:290px;transition:opacity .6s,transform .6s var(--e)}
+.legende .ln{opacity:0;transform:translateY(10px)}
+[data-mode=nuit] .legende .lj{opacity:0;transform:translateY(-10px)}
+[data-mode=nuit] .legende .ln{opacity:1;transform:none}
+.astuce{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.astuce b{width:8px;height:8px;border-radius:50%;background:#f2b46b;box-shadow:0 0 0 0 rgba(242,180,107,.7);animation:pouls 1.8s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(242,180,107,0)}100%{box-shadow:0 0 0 0 rgba(242,180,107,0)}}
+
+/* atouts */
+.atouts{border-bottom:1px solid var(--ligne)}
+.atouts .env{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 0;font-size:15px;font-weight:500;color:var(--doux)}
+.atouts strong{color:var(--encre);font-weight:700}
+.note{display:flex;align-items:center;gap:8px;color:var(--encre)}
+.note i{font-style:normal;color:#e0a33a;letter-spacing:2px}
+
+/* paires jour / nuit */
+.paire{position:relative;overflow:hidden;border-radius:4px;background:var(--fond-2)}
+.paire img{width:100%;height:100%;object-fit:cover;transition:opacity .9s var(--e),transform 1.4s var(--e)}
+.paire .n{position:absolute;inset:0;opacity:0;transform:scale(1.06)}
+[data-mode=nuit] .paire .n{opacity:1;transform:none}
+[data-mode=nuit] .paire .j{opacity:0}
+
+/* maison */
+.maison{padding:clamp(80px,12vw,150px) 0}
+.maison .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end}
+.maison .intro p{color:var(--doux);font-size:19px;max-width:480px}
+.grille{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:clamp(40px,6vw,70px)}
+.grille figure{position:relative}
+.grille figcaption{margin-top:10px;font-size:14px;color:var(--doux);display:flex;justify-content:space-between;gap:10px}
+.grille figcaption b{color:var(--encre);font-weight:600}
+.g1{grid-column:1/8}.g1 .paire{aspect-ratio:4/3}
+.g2{grid-column:8/13;margin-top:120px}.g2 .paire{aspect-ratio:3/4}
+.g3{grid-column:2/6;margin-top:-60px}.g3 .paire{aspect-ratio:3/4}
+.g4{grid-column:7/13}.g4 .paire{aspect-ratio:4/3}
+
+/* chambres */
+.chambres{background:var(--fond-2);padding:clamp(80px,12vw,150px) 0;transition:background .8s}
+.chambres .haut{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.chambres .haut p{max-width:420px;color:var(--doux)}
+.lit{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(40px,6vw,70px)}
+.lit+.lit{margin-top:clamp(60px,8vw,110px)}
+.lit.inv{grid-template-columns:1fr 1.35fr}.lit.inv .vues{order:2}
+.vues{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#000;touch-action:pan-y}
+.vues img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--e),transform 1.2s var(--e);transform:scale(1.04)}
+.vues img.on{opacity:1;transform:none}
+.points{position:absolute;z-index:2;left:16px;bottom:16px;display:flex;gap:6px}
+.points button{width:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.45);padding:0}
+.points button[aria-current=true]{background:#fff}
+.fleche{position:absolute;z-index:2;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(255,255,255,.88);color:#241b16;font-size:20px;display:grid;place-items:center}
+.fleche.g{left:14px}.fleche.d{right:14px}
+.lit h3{font-size:clamp(34px,4vw,52px)}
+.lit .num{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--brique);transition:color .8s}
+.lit ul{list-style:none;margin-top:20px;border-top:1px solid var(--ligne)}
+.lit li{padding:12px 0;border-bottom:1px solid var(--ligne);display:flex;justify-content:space-between;gap:20px;font-size:16px}
+.lit li span{color:var(--doux)}
+.lit .choisir{margin-top:24px;display:inline-flex;font-weight:600;padding:13px 22px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none}
+.lit .choisir:hover{background:var(--encre);color:var(--fond)}
+
+/* billard plein écran */
+.billard{position:relative;min-height:88svh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.billard .paire{position:absolute;inset:0;border-radius:0}
+.billard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 60%)}
+.billard .env{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,80px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.billard h2 i{color:#f2b46b}
+.billard p{max-width:420px;color:#efe5d6}
+
+/* matin */
+.matin{padding:clamp(80px,12vw,150px) 0;overflow:hidden}
+.matin .haut{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.matin .haut p{color:var(--doux);max-width:440px;justify-self:end}
+.rail{display:flex;gap:16px;margin-top:50px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1200px)/2));padding:0 max(20px,calc((100vw - 1200px)/2)) 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 clamp(250px,30vw,380px);scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.rail figcaption{margin-top:10px;font-size:14px;color:var(--doux)}
+
+/* réservation */
+.resa{padding:clamp(80px,12vw,150px) 0;border-top:1px solid var(--ligne)}
+.resa .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px)}
+.resa .gauche p{color:var(--doux);margin-top:18px;max-width:420px}
+.infos{margin-top:30px;display:grid;gap:14px;font-size:16px}
+.infos div{display:flex;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--ligne)}
+.infos span{min-width:96px;color:var(--doux)}
+form{background:var(--carte);padding:clamp(22px,3vw,36px);border-radius:6px;box-shadow:0 1px 0 var(--ligne);display:grid;grid-template-columns:1fr 1fr;gap:14px;transition:background .8s}
+form .plein{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--doux)}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:4px;border:1px solid var(--ligne);background:var(--fond);font-size:16px;color:var(--encre);transition:background .8s}
+textarea{min-height:90px;resize:vertical}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--ligne);border-radius:4px;color:var(--encre);font-size:15px;cursor:pointer}
+.ch input{width:auto;accent-color:var(--brique)}
+.ch label:has(input:checked){border-color:var(--brique);box-shadow:inset 0 0 0 1px var(--brique)}
+.envoyer{grid-column:1/-1;padding:16px;border-radius:999px;background:var(--brique);color:#fff;font-weight:700;font-size:16px;transition:background .8s}
+[data-mode=nuit] .envoyer{color:#1a1210}
+.mention{grid-column:1/-1;font-size:13px;color:var(--doux);text-align:center}
+
+footer{border-top:1px solid var(--ligne);padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px;color:var(--doux)}
+footer .env{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{font-family:var(--titre);font-weight:400;font-size:26px;color:var(--encre)}
+
+.cn{display:none}[data-mode=nuit] .cj{display:none}[data-mode=nuit] .cn{display:inline}
+.monte{opacity:0;transform:translateY(30px);transition:opacity 1s var(--e),transform 1s var(--e)}
+.monte.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .marque{font-size:26px}
+  .resa-btn{display:none}
+  .heros .txt{grid-template-columns:1fr}
+  .legende{text-align:left;max-width:none}.legende p{left:0;right:auto;width:100%}
+  .maison .intro,.matin .haut,.resa .cols{grid-template-columns:1fr}
+  .matin .haut p{justify-self:start}
+  .grille{grid-template-columns:1fr 1fr;gap:10px}
+  .g1,.g4{grid-column:1/-1;margin:0}.g2,.g3{grid-column:auto;margin:0}
+  .lit,.lit.inv{grid-template-columns:1fr}.lit.inv .vues{order:0}
+  form{grid-template-columns:1fr}
+  .billard{min-height:70svh}
+  .grille figcaption{flex-direction:column;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.monte{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="tete" id="tete">
+  <a class="marque" href="#">O'Claire</a>
+  <nav class="nav"><a href="#maison">La maison</a><a href="#chambres">Les chambres</a><a href="#matin">Le matin</a><a href="#reserver">Contact</a></nav>
+  <div class="droite">
+    <button class="inter" id="inter" aria-label="Voir la maison de jour ou de nuit"><span>Jour</span><span>Nuit</span></button>
+    <a class="resa-btn" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<section class="heros" id="heros">
+  <div class="ph jour"><img src="photos/facade.webp" alt="La façade en briques d'O'Claire et son grand escalier"></div>
+  <div class="ph nuit"><img src="photos/spa-nuit.webp" alt="Le coin détente d'O'Claire le soir, bain à remous et cheminée"></div>
+  <div class="txt">
+    <div>
+      <h1>O'Claire</h1>
+      <p class="lieu">Deux chambres d'hôtes dans une maison de briques, au calme de Saint-Martin-sur-Écaillon.</p>
+      <button class="astuce" id="astuce"><b></b><span id="astuce-txt">Voir la maison à la nuit tombée</span></button>
+    </div>
+    <div class="legende" aria-live="polite">
+      <p class="lj">Le jour : le jardin, la piscine et le grand escalier.</p>
+      <p class="ln">Le soir : les guirlandes, la cheminée et le bain à remous.</p>
+    </div>
+  </div>
+</section>
+
+<div class="atouts"><div class="env">
+  <span class="note"><i>★★★★★</i><strong>5,0</strong> sur Google · 28 avis</span>
+  <span><strong>2</strong> chambres</span>
+  <span>Jardin et piscine</span>
+  <span>Billard</span>
+  <span>Wi-Fi · parking privé</span>
+</div></div>
+
+<section class="maison" id="maison">
+  <div class="env">
+    <div class="intro monte">
+      <h2>Une maison qui change <i>avec l'heure.</i></h2>
+      <p>Briques, poutres, carreaux bleus et blancs, cheminée. Le jour, on vit dehors. Le soir, tout s'allume à l'intérieur. Touchez « Nuit » en haut de la page pour voir la différence.</p>
+    </div>
+    <div class="grille">
+      <figure class="g1 monte"><div class="paire"><img class="j" src="photos/allee.webp" alt="L'allée qui mène à la maison" loading="lazy"><img class="n" src="photos/cheminee.webp" alt="Le salon et la cheminée allumée" loading="lazy"></div><figcaption><b class="cj">L'arrivée</b><b class="cn">Le salon</b><span class="cj">Allée privée · parking</span><span class="cn">Cheminée allumée</span></figcaption></figure>
+      <figure class="g2 monte"><div class="paire"><img class="j" src="photos/jardin.webp" alt="Le jardin et sa terrasse" loading="lazy"><img class="n" src="photos/spa.webp" alt="Le bain à remous ouvert sur le jardin" loading="lazy"></div><figcaption><b class="cj">Le jardin</b><b class="cn">Le bain à remous</b><span class="cj">Terrasse au soleil</span><span class="cn">Ouvert sur le jardin</span></figcaption></figure>
+      <figure class="g3 monte"><div class="paire"><img class="j" src="photos/salon-jardin.webp" alt="Le salon de jardin sous la végétation" loading="lazy"><img class="n" src="photos/spa-2.webp" alt="Le coin bain à remous éclairé" loading="lazy"></div><figcaption><b class="cj">Sous la végétation</b><b class="cn">Le coin à soi</b></figcaption></figure>
+      <figure class="g4 monte"><div class="paire"><img class="j" src="photos/salle.webp" alt="La grande salle aux carreaux bleus et blancs" loading="lazy"><img class="n" src="photos/aperitif.webp" alt="Un apéritif préparé près de la cheminée" loading="lazy"></div><figcaption><b class="cj">La grande salle</b><b class="cn">L'apéritif</b><span>Espaces communs</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chambres" id="chambres">
+  <div class="env">
+    <div class="haut monte">
+      <h2>Deux chambres, <i>pas une de plus.</i></h2>
+      <p>Une maison d'hôtes à taille humaine : vous partagez la salle de bain, la cuisine et le salon avec, au plus, une autre chambre.</p>
+    </div>
+
+    <article class="lit monte">
+      <div class="vues" data-vues>
+        <img class="on" src="photos/voilages.webp" alt="Chambre aux voilages, lit décoré de pétales" loading="lazy">
+        <img src="photos/voilages-2.webp" alt="Chambre aux voilages, coin fauteuil" loading="lazy">
+        <img src="photos/voilages-3.webp" alt="Chambre aux voilages, vue du lit" loading="lazy">
+        <button class="fleche g" aria-label="Photo précédente">‹</button><button class="fleche d" aria-label="Photo suivante">›</button>
+        <div class="points"></div>
+      </div>
+      <div>
+        <span class="num">Chambre 1</span>
+        <h3>Les voilages</h3>
+        <ul><li>Ambiance<span>Blanc, bois, voilages</span></li><li>Salle de bain<span>Commune</span></li><li>Pour<span>Un séjour en amoureux</span></li></ul>
+        <a class="choisir" href="#reserver" data-ch="Chambre aux voilages">Demander cette chambre</a>
+      </div>
+    </article>
+
+    <article class="lit inv monte">
+      <div class="vues" data-vues>
+        <img class="on" src="photos/prune.webp" alt="Chambre au lit en fer forgé et coussins prune" loading="lazy">
+        <img src="photos/coiffeuse.webp" alt="Le coin coiffeuse et son papier peint fleuri" loading="lazy">
+        <button class="fleche g" aria-label="Photo précédente">‹</button><button class="fleche d" aria-label="Photo suivante">›</button>
+        <div class="points"></div>
+      </div>
+      <div>
+        <span class="num">Chambre 2</span>
+        <h3>Le fer forgé</h3>
+        <ul><li>Ambiance<span>Pierre, fer forgé, prune</span></li><li>Salle de bain<span>Commune</span></li><li>Pour<span>Une étape au calme</span></li></ul>
+        <a class="choisir" href="#reserver" data-ch="Chambre au fer forgé">Demander cette chambre</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="billard">
+  <div class="paire"><img class="j" src="photos/salle-billard.webp" alt="La salle du billard sous les voûtes de briques" loading="lazy"><img class="n" src="photos/billard.webp" alt="Les boules de billard prêtes pour la partie du soir" loading="lazy"></div>
+  <div class="env">
+    <h2>Une partie <i>avant de monter ?</i></h2>
+    <p>Le billard vous attend sous les voûtes de briques, à côté de la cheminée.</p>
+  </div>
+</section>
+
+<section class="matin" id="matin">
+  <div class="env haut monte">
+    <h2>Le matin, <i>à la grande table.</i></h2>
+    <p>Plateaux de fromages, fruits, viennoiseries : faites glisser pour voir ce qui vous attend en descendant.</p>
+  </div>
+  <div class="rail">
+    <figure><img src="photos/plateau.webp" alt="Grand plateau garni sur la table de bois" loading="lazy"><figcaption>La grande table</figcaption></figure>
+    <figure><img src="photos/matin.webp" alt="Petit-déjeuner servi pour deux" loading="lazy"><figcaption>Servi pour deux</figcaption></figure>
+    <figure><img src="photos/plateau-3.webp" alt="Pains, fromages et fruits" loading="lazy"><figcaption>Pains, fromages, fruits</figcaption></figure>
+    <figure><img src="photos/plateau-2.webp" alt="Planches garnies près de la fenêtre" loading="lazy"><figcaption>Près de la fenêtre</figcaption></figure>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="env cols">
+    <div class="gauche monte">
+      <h2>Venez <i>dormir ici.</i></h2>
+      <p>Choisissez votre chambre et vos dates : votre demande arrive directement par mail, nous vous répondons avec la disponibilité et le tarif.</p>
+      <div class="infos">
+        <div><span>Adresse</span>11 rue Villars, 59213 Saint-Martin-sur-Écaillon</div>
+        <div><span>Téléphone</span><a href="tel:+33327266520">03 27 26 65 20</a></div>
+        <div><span>Sur place</span>Wi-Fi, parking privé, cuisine commune</div>
+        <div><span>Animaux</span>Non acceptés</div>
+      </div>
+    </div>
+    <form id="form" class="monte">
+      <div class="plein"><label style="margin-bottom:8px">Chambre</label>
+        <div class="ch">
+          <label><input type="radio" name="chambre" value="Chambre aux voilages" checked>Les voilages</label>
+          <label><input type="radio" name="chambre" value="Chambre au fer forgé">Le fer forgé</label>
+        </div>
+      </div>
+      <label>Arrivée<input type="date" name="arrivee" id="arrivee" required></label>
+      <label>Départ<input type="date" name="depart" id="depart" required></label>
+      <label>Personnes<select name="pers"><option>1</option><option selected>2</option></select></label>
+      <label>Nom<input name="nom" autocomplete="name" required></label>
+      <label class="plein">Email<input type="email" name="email" autocomplete="email" required></label>
+      <label class="plein">Message (facultatif)<textarea name="msg" placeholder="Heure d'arrivée, occasion particulière…"></textarea></label>
+      <button class="envoyer" type="submit">Envoyer ma demande</button>
+      <p class="mention" id="nuits">Choisissez vos dates</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="env"><b>O'Claire</b><span>Chambres d'hôtes à Saint-Martin-sur-Écaillon · Photos : O'Claire et ses hôtes · Maquette JoDev Digital</span></div></footer>
+
+<script>
+const root=document.documentElement,inter=document.getElementById('inter'),astuce=document.getElementById('astuce'),at=document.getElementById('astuce-txt'),heros=document.getElementById('heros');
+function bascule(src){
+  const r=(src||inter).getBoundingClientRect(),h=heros.getBoundingClientRect();
+  heros.style.setProperty('--cx',(r.left+r.width/2-h.left)+'px');heros.style.setProperty('--cy',(r.top+r.height/2-h.top)+'px');
+  const nuit=root.dataset.mode!=='nuit';root.dataset.mode=nuit?'nuit':'jour';
+  at.textContent=nuit?'Revenir au jour':'Voir la maison à la nuit tombée';
+  document.querySelector('meta[name=theme-color]').content=nuit?'#141010':'#efe8dd';
+}
+inter.onclick=()=>bascule(inter);astuce.onclick=()=>bascule(astuce);
+
+const tete=document.getElementById('tete');
+const majTete=()=>tete.classList.toggle('pleine',scrollY>innerHeight-90);addEventListener('scroll',majTete,{passive:true});majTete();
+
+document.querySelectorAll('[data-vues]').forEach(v=>{
+  const imgs=[...v.querySelectorAll('img')],pts=v.querySelector('.points');let i=0;
+  imgs.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(k+1));b.onclick=()=>va(k);pts.appendChild(b)});
+  function va(k){i=(k+imgs.length)%imgs.length;imgs.forEach((im,n)=>im.classList.toggle('on',n===i));[...pts.children].forEach((b,n)=>b.setAttribute('aria-current',n===i))}
+  v.querySelector('.g').onclick=()=>va(i-1);v.querySelector('.d').onclick=()=>va(i+1);va(0);
+  let x0=null;v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+  v.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)va(i+(dx<0?1:-1));x0=null});
+});
+
+document.querySelectorAll('.choisir').forEach(a=>a.addEventListener('click',()=>{const r=document.querySelector(`input[value="${a.dataset.ch}"]`);if(r)r.checked=true}));
+
+const ar=document.getElementById('arrivee'),de=document.getElementById('depart'),nuits=document.getElementById('nuits');
+const iso=d=>d.toISOString().slice(0,10);ar.min=iso(new Date());
+function calc(){const n=ar.value&&de.value?Math.round((new Date(de.value)-new Date(ar.value))/864e5):0;nuits.textContent=n>0?`${n} nuit${n>1?'s':''} · réponse par mail avec le tarif`:'Choisissez vos dates'}
+ar.addEventListener('change',()=>{const d=new Date(ar.value);d.setDate(d.getDate()+1);de.min=iso(d);if(!de.value||de.value<=ar.value)de.value=iso(d);calc()});de.addEventListener('change',calc);
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  const corps=`Bonjour,\n\nJe souhaite réserver chez O'Claire.\nChambre : ${f.get('chambre')}\nArrivée : ${f.get('arrivee')}\nDépart : ${f.get('depart')}\nPersonnes : ${f.get('pers')}\nNom : ${f.get('nom')}\nEmail : ${f.get('email')}\n${f.get('msg')?'\n'+f.get('msg')+'\n':''}\nMerci !`;
+  location.href='mailto:jeanjacquesgabez@gmail.com?subject='+encodeURIComponent('Demande de réservation')+'&body='+encodeURIComponent(corps)});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.monte').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
