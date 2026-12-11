@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Trèfle Conduite · Auto-école à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#1c3aa6;--nuit:#0b1440;--trefle:#a3e635;--trefle2:#7cc21f;--creme:#f6f8ef;--gris:#5b6480;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--nuit);background:var(--creme);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.it{font-family:Fraunces,serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.pill{display:inline-flex;align-items:center;gap:.55em;padding:.95em 1.5em;border-radius:99px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s;border:0;cursor:pointer;font-family:inherit}
+.pill:active{transform:scale(.97)}
+.pill.b{background:var(--nuit);color:#fff}
+.pill.b:hover{background:var(--bleu)}
+.pill.l{background:#fff;color:var(--nuit)}
+.pill.l:hover{background:var(--nuit);color:#fff}
+
+/* NAV */
+nav{position:absolute;inset:0 0 auto;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;font-stretch:112%;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}
+.logo span{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-stretch:100%}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;opacity:.8}
+nav ul a:hover{opacity:1}
+@media(max-width:860px){nav ul{display:none}.navcta{padding:.75em 1.1em;font-size:14px}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:var(--trefle);overflow:hidden;display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 10%,#d9f99d 0,transparent 55%),radial-gradient(90% 70% at 0% 100%,#84cc16 0,transparent 60%);opacity:.9}
+.road{position:absolute;left:-5%;right:-5%;bottom:-2px;height:34%;background:#1a1f2e;transform:perspective(900px) rotateX(58deg);transform-origin:bottom;border-top:6px solid #f5f5f4}
+.road::after{content:"";position:absolute;left:0;right:0;top:46%;height:10px;background:repeating-linear-gradient(90deg,#fff 0 90px,transparent 90px 170px);animation:lane 1.4s linear infinite}
+@keyframes lane{to{background-position:-170px 0}}
+.hero .txt{position:relative;z-index:5;padding-top:clamp(120px,17vh,170px)}
+.kick{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.kick b{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bleu)}
+h1{font-size:clamp(42px,6vw,92px);line-height:.92;letter-spacing:-.045em;font-weight:900;font-stretch:115%;margin-top:22px;max-width:640px}
+h1 .it{display:block;color:var(--bleu);font-weight:500;font-stretch:100%;letter-spacing:-.03em;font-size:.92em}
+.sub{max-width:470px;font-size:18px;line-height:1.5;margin-top:24px;font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.car{position:absolute;z-index:6;right:-6vw;bottom:6%;width:min(60vw,860px);filter:drop-shadow(0 40px 40px rgba(11,20,64,.45));will-change:transform}
+.disc{position:absolute;z-index:7;width:clamp(86px,9vw,130px);right:clamp(20px,8vw,140px);top:clamp(110px,16vh,170px);background:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.22);animation:float 5s ease-in-out infinite}
+.disc span{font-weight:900;font-size:clamp(54px,6vw,86px);color:#e11d2a;font-stretch:100%;line-height:1;transform:translateY(4%)}
+@keyframes float{50%{transform:translateY(-14px) rotate(-8deg)}}
+.band{position:relative;z-index:8;margin-top:auto;background:var(--nuit);color:#fff;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.band .note{position:relative;z-index:2;flex:none;padding:16px 26px;font-weight:800;background:var(--bleu);display:flex;gap:8px;align-items:center}
+.band .note i{color:#facc15;font-style:normal}
+.marq{display:flex;gap:60px;padding-left:40px;animation:marq 40s linear infinite;font-family:Fraunces,serif;font-style:italic;font-size:18px;opacity:.9}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(max-width:860px){
+ .hero .txt{padding-top:110px}
+ .sub{font-size:16px}
+ .car{position:relative;width:122vw;max-width:none;right:auto;bottom:auto;margin:18px 0 -20px -6vw}
+ .disc{right:18px;top:auto;bottom:calc(30% + 60px);width:70px}
+ .kick .lg{display:none}
+ .hero{min-height:0}
+ .disc span{font-size:50px}
+ .road{height:26%}
+}
+.pret .kick,.pret h1,.pret .sub,.pret .ctas{opacity:0;transform:translateY(26px)}
+.pret .car{opacity:0;transform:translateX(60vw)}
+.go .kick,.go h1,.go .sub,.go .ctas{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.go h1{transition-delay:.1s}.go .sub{transition-delay:.25s}.go .ctas{transition-delay:.38s}
+.go .car{opacity:1;transform:none;transition:transform 1.6s cubic-bezier(.16,.9,.2,1) .2s,opacity .4s .2s}
+
+/* SECTIONS */
+section{padding:clamp(80px,11vw,140px) 0}
+h2{font-size:clamp(36px,5.2vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:900;font-stretch:115%}
+h2 .it{color:var(--bleu);font-stretch:100%;font-weight:500}
+.lead{font-size:18px;line-height:1.55;color:var(--gris);max-width:540px;margin-top:18px}
+
+/* FORMULES */
+.formules .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;background:#fff;padding:6px;border-radius:99px;box-shadow:0 4px 20px rgba(11,20,64,.06)}
+.tabs button{border:0;background:none;font:700 15px Archivo;padding:.8em 1.3em;border-radius:99px;cursor:pointer;color:var(--gris);transition:.25s}
+.tabs button.on{background:var(--nuit);color:#fff}
+.panel{margin-top:50px;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.panel .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.3;background:#dfe7c8}
+.panel .ph img{width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s}
+.panel .big{font-size:clamp(90px,13vw,190px);font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.06em;color:var(--trefle2)}
+.panel h3{font-size:30px;letter-spacing:-.02em;margin-top:18px;font-stretch:110%}
+.panel p{font-size:17px;line-height:1.6;color:var(--gris);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.facts div{background:#fff;border-radius:16px;padding:16px}
+.facts b{display:block;font-size:22px;font-stretch:115%}
+.facts small{font-size:13px;color:var(--gris);font-weight:600}
+.swap{animation:swap .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:860px){.panel{grid-template-columns:1fr}.tabs{width:100%;justify-content:space-between}.tabs button{padding:.8em .9em;font-size:14px}.facts b{font-size:18px}}
+
+/* QUIZ */
+.quiz{background:var(--nuit);color:#fff;border-radius:40px;margin:0 clamp(10px,2vw,24px);position:relative;overflow:hidden}
+.quiz::after{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-180px;background:radial-gradient(circle,rgba(163,230,53,.35),transparent 65%)}
+.quiz h2 .it{color:var(--trefle)}
+.quiz .lead{color:#b9c1dd}
+.qgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;margin-top:50px;position:relative;z-index:2}
+.sign{width:min(300px,70vw);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
+.sign svg{width:100%;height:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.qcount{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--trefle)}
+.qtext{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:12px 0 24px;font-stretch:108%}
+.answers{display:grid;gap:10px}
+.answers button{text-align:left;font:600 17px Archivo;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;cursor:pointer;transition:.2s;display:flex;gap:14px;align-items:center}
+.answers button:hover{background:rgba(255,255,255,.13)}
+.answers button em{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.answers button.ok{background:var(--trefle);color:var(--nuit);border-color:var(--trefle)}
+.answers button.ko{background:#ef4444;border-color:#ef4444}
+.expl{min-height:52px;margin-top:16px;color:#cbd5f5;line-height:1.5;font-size:15px}
+.qend{display:none;text-align:left}
+.qend .score{font-size:clamp(70px,9vw,120px);font-weight:900;font-stretch:125%;color:var(--trefle);line-height:1}
+@media(max-width:860px){.qgrid{grid-template-columns:1fr;gap:20px}.sign{width:180px}}
+
+/* PARCOURS */
+.parcours .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.steps{position:relative;padding-left:70px}
+.steps .lane{position:absolute;left:22px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(#1a1f2e 0 18px,transparent 18px 30px);border-radius:3px;opacity:.15}
+.steps .fill{position:absolute;left:22px;top:0;width:6px;background:var(--bleu);border-radius:3px;height:0}
+.steps .pin{position:absolute;left:5px;top:0;width:40px;height:40px;border-radius:50%;background:var(--trefle);display:grid;place-items:center;box-shadow:0 8px 20px rgba(28,58,166,.3);transition:top .1s linear}
+.step{padding:0 0 60px}
+.step:last-child{padding-bottom:0}
+.step small{font-weight:800;color:var(--trefle2);letter-spacing:.12em;font-size:13px}
+.step h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;font-stretch:110%;margin:6px 0 8px}
+.step p{color:var(--gris);line-height:1.6;font-size:16px;max-width:430px}
+.sticky{position:sticky;top:100px;align-self:start}
+.sticky .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;position:relative}
+.sticky img{width:100%;height:100%;object-fit:cover}
+.sticky .tag{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:99px;padding:10px 16px;font-weight:700;font-size:14px}
+@media(max-width:860px){.parcours .grid{grid-template-columns:1fr}.sticky{position:relative;top:0}.sticky .ph{aspect-ratio:4/3}}
+
+/* EQUIPE */
+.equipe{background:#fff}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.card{border-radius:var(--r);background:var(--creme);padding:30px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-start;gap:26px;position:relative;overflow:hidden}
+.card .ini{width:64px;height:64px;border-radius:50%;background:var(--bleu);color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px;font-stretch:120%}
+.card h3{font-size:28px;letter-spacing:-.02em;font-stretch:110%}
+.card p{color:var(--gris);line-height:1.55;margin-top:6px}
+.card.g{background:var(--trefle)}
+.card.g .ini{background:var(--nuit)}
+.card.g p{color:#29400a}
+.card q{quotes:none;font-family:Fraunces,serif;font-style:italic;font-size:15px;color:var(--bleu);display:block;margin-top:14px}
+@media(max-width:860px){.eq{grid-template-columns:1fr}.card{min-height:0;gap:20px}}
+
+/* AVIS */
+.avis .top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-size:64px;font-weight:900;font-stretch:120%;letter-spacing:-.04em;line-height:1}
+.stars{color:#f59e0b;font-size:20px;letter-spacing:2px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:16px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(400px,84vw);scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rv p{font-family:Fraunces,serif;font-style:italic;font-size:20px;line-height:1.4}
+.rv footer{display:flex;align-items:center;gap:12px;font-weight:700}
+.rv footer i{width:40px;height:40px;border-radius:50%;background:var(--trefle);display:grid;place-items:center;font-style:normal}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(11,20,64,.15);background:#fff;cursor:pointer;font-size:20px}
+
+/* INSCRIPTION */
+.insc{padding-top:0}
+.box{background:var(--bleu);color:#fff;border-radius:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+.box .l{padding:clamp(34px,5vw,70px)}
+.box h2 .it{color:var(--trefle)}
+.box .info{margin-top:34px;display:grid;gap:18px}
+.box .info>div{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.5}
+.box .info b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--trefle);margin-bottom:2px}
+.hr{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:15px}
+.hr .now{color:var(--trefle);font-weight:800}
+form{background:#fff;color:var(--nuit);margin:14px;border-radius:30px;padding:clamp(26px,4vw,50px);display:grid;gap:14px;align-content:start}
+form h3{font-size:26px;font-stretch:110%;letter-spacing:-.02em}
+label{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+input,select,textarea{width:100%;font:500 16px Archivo;padding:15px 16px;border-radius:14px;border:1.5px solid #dfe3ee;background:var(--creme);margin-top:6px;color:var(--nuit)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bleu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chips button{border:1.5px solid #dfe3ee;background:#fff;border-radius:99px;padding:.7em 1.1em;font:700 14px Archivo;cursor:pointer;color:var(--nuit)}
+.chips button.on{background:var(--nuit);border-color:var(--nuit);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.box{grid-template-columns:1fr;border-radius:28px}.row2{grid-template-columns:1fr}}
+footer.f{padding:40px 0 60px;color:var(--gris);font-size:14px;text-align:center}
+.rev{opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero pret" id="top">
+  <nav><div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40"><g fill="#1c3aa6"><circle cx="14" cy="13" r="8"/><circle cx="26" cy="13" r="8"/><circle cx="14" cy="25" r="8"/><circle cx="26" cy="25" r="8"/></g><path d="M20 20 C 24 30, 26 34, 30 38" stroke="#0b1440" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Trèfle <span>Conduite</span></a>
+    <ul><li><a href="#formules">Formules</a></li><li><a href="#code">Le code</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#avis">Avis</a></li></ul>
+    <a class="pill b navcta" href="#inscription">S'inscrire</a>
+  </div></nav>
+  <div class="road" aria-hidden="true"></div>
+  <div class="wrap txt">
+    <div class="kick"><b></b>Auto-école · Caudry<span class="lg"> · Permis B · AAC · Supervisée</span></div>
+    <h1>Le permis sans pression,<span class="it">et un trèfle pour la chance.</span></h1>
+    <p class="sub">Fabien et Vincent vous accompagnent de la première question de code jusqu'au jour de l'examen, au 100 rue de la République.</p>
+    <div class="ctas"><a class="pill b" href="#inscription">Demander mon inscription →</a><a class="pill l" href="#code">Tester mon code</a></div>
+  </div>
+  <div class="disc" aria-hidden="true"><span>A</span></div>
+  <img class="car" src="photos/voiture.webp" alt="La voiture-école Trèfle Conduite, une Renault Captur bleue aux couleurs de l'auto-école">
+  <div class="band"><div class="note"><i>★</i> 4,9 sur Google · 49 avis</div>
+    <div class="marq" id="marq"></div></div>
+</header>
+
+<section class="formules" id="formules"><div class="wrap">
+  <div class="top rev">
+    <div><h2>Trois chemins,<br><span class="it">un seul permis.</span></h2>
+    <p class="lead">Choisissez la formation qui vous ressemble. On vous explique tout à l'accueil, sans jargon.</p></div>
+    <div class="tabs" role="tablist"><button class="on" data-f="0">Permis B</button><button data-f="1">AAC</button><button data-f="2">Supervisée</button></div>
+  </div>
+  <div class="panel rev" id="panel">
+    <div class="ph"><img id="fimg" src="photos/arriere.webp" alt=""></div>
+    <div id="ftxt"></div>
+  </div>
+</div></section>
+
+<section class="quiz" id="code"><div class="wrap">
+  <div class="rev"><h2>Trois panneaux,<br><span class="it">êtes-vous prêt ?</span></h2>
+  <p class="lead">Un petit avant-goût du code de la route. Répondez, on vous corrige tout de suite.</p></div>
+  <div class="qgrid">
+    <div class="sign" id="sign"></div>
+    <div>
+      <div id="qbody">
+        <div class="qcount" id="qcount"></div>
+        <div class="qtext" id="qtext"></div>
+        <div class="answers" id="answers"></div>
+        <div class="expl" id="expl"></div>
+      </div>
+      <div class="qend" id="qend">
+        <div class="qcount">Votre score</div>
+        <div class="score" id="qscore"></div>
+        <p class="qtext" id="qmsg"></p>
+        <div class="ctas"><a class="pill l" href="#inscription">Je m'inscris au code</a><button class="pill b" style="background:rgba(255,255,255,.12)" id="qagain">Recommencer</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="parcours" id="parcours"><div class="wrap grid">
+  <div>
+    <h2 class="rev">De l'inscription<br><span class="it">à la carte rose.</span></h2>
+    <p class="lead rev" style="margin-bottom:60px">Votre parcours, étape par étape. La voiture avance avec vous.</p>
+    <div class="steps" id="steps">
+      <div class="lane"></div><div class="fill" id="fill"></div>
+      <div class="pin" id="pin"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1440"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 2-2zm2.1 0h9.8l-1.2-3.6a.5.5 0 0 0-.5-.4H8.8a.5.5 0 0 0-.5.4z"/></svg></div>
+      <div class="step"><small>ÉTAPE 01</small><h3>L'inscription</h3><p>On fait le point ensemble au bureau : votre âge, vos disponibilités, la formule qui vous convient. Vous repartez avec votre livret d'apprentissage.</p></div>
+      <div class="step"><small>ÉTAPE 02</small><h3>Le code</h3><p>Séances de code à l'auto-école et entraînement de votre côté, jusqu'à être prêt pour l'examen.</p></div>
+      <div class="step"><small>ÉTAPE 03</small><h3>Les leçons de conduite</h3><p>Avec Fabien ou Vincent, au volant de la Captur. Des moniteurs calmes, même quand on cale au feu rouge.</p></div>
+      <div class="step"><small>ÉTAPE 04</small><h3>L'examen</h3><p>On vous présente quand vous êtes prêt, pas avant. Et on croise les doigts… ou les feuilles de trèfle.</p></div>
+      <div class="step"><small>ÉTAPE 05</small><h3>Le permis !</h3><p>Le A sur la lunette arrière, et la route est à vous. Bravo.</p></div>
+    </div>
+  </div>
+  <div class="sticky rev"><div class="ph"><img src="photos/livret-photo.webp" alt="Le livret d'apprentissage Trèfle Conduite et le disque A"><span class="tag">🍀 Votre livret d'apprentissage</span></div></div>
+</div></section>
+
+<section class="equipe" id="equipe"><div class="wrap">
+  <h2 class="rev">Une petite équipe,<br><span class="it">qui connaît votre prénom.</span></h2>
+  <div class="eq">
+    <div class="card rev"><div class="ini">F</div><div><h3>Fabien</h3><p>Moniteur. Patient, pédagogue, et toujours de bonne humeur.</p><q>« merci à Fabien et Vincent d'accompagner leurs élèves vers la réussite »</q></div></div>
+    <div class="card rev"><div class="ini">V</div><div><h3>Vincent</h3><p>Moniteur. Des conseils clairs pour corriger votre conduite, sans pression.</p><q>« ils savent rester calmes en cas d'erreur »</q></div></div>
+    <div class="card g rev"><div class="ini">☎</div><div><h3>L'accueil</h3><p>Une secrétaire au top pour vos plannings, vos questions et vos papiers.</p><q style="color:#0b1440">« une secrétaire au top qui offre un aspect convivial »</q></div></div>
+  </div>
+</div></section>
+
+<section class="avis" id="avis"><div class="wrap">
+  <div class="top rev">
+    <div><h2>Ils ont eu<br><span class="it">leur permis ici.</span></h2></div>
+    <div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+      <div class="score"><b>4,9</b><div><div class="stars">★★★★★</div><small style="color:var(--gris);font-weight:600">49 avis Google</small></div></div>
+      <div class="arrows"><button id="prev" aria-label="Avis précédent">←</button><button id="next" aria-label="Avis suivant">→</button></div>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+</div></section>
+
+<section class="insc" id="inscription"><div class="wrap">
+  <div class="box rev">
+    <div class="l">
+      <h2>On démarre<br><span class="it">quand vous voulez.</span></h2>
+      <div class="info">
+        <div><span>📍</span><div><b>Adresse</b>100 rue de la République<br>59540 Caudry</div></div>
+        <div><span>📞</span><div><b>Téléphone</b><a href="tel:+33695495170">06 95 49 51 70</a></div></div>
+        <div><span>🕒</span><div><b>Bureau <span id="ouvert" style="letter-spacing:0;text-transform:none;color:#fff;font-weight:600"></span></b>
+          <div class="hr" id="hr"></div></div></div>
+      </div>
+    </div>
+    <form id="f">
+      <h3>Demande d'inscription</h3>
+      <div><label>Formule</label><div class="chips" id="chips"><button type="button" class="on">Permis B</button><button type="button">AAC (dès 15 ans)</button><button type="button">Conduite supervisée</button><button type="button">Code seul</button></div></div>
+      <div class="row2"><div><label for="nom">Prénom et nom</label><input id="nom" required placeholder="Léa Martin"></div><div><label for="age">Âge</label><input id="age" type="number" min="15" max="99" placeholder="17"></div></div>
+      <div><label for="tel">Téléphone ou email</label><input id="tel" required placeholder="06 00 00 00 00"></div>
+      <div><label for="msg">Vos disponibilités</label><textarea id="msg" rows="3" placeholder="Plutôt le mercredi et le samedi…"></textarea></div>
+      <button class="pill b" style="justify-content:center;padding:1.1em">Envoyer ma demande →</button>
+    </form>
+  </div>
+</div></section>
+
+<footer class="f">Trèfle Conduite · 100 rue de la République, 59540 Caudry · Maquette de démonstration réalisée par JoDev Digital</footer>
+
+<script>
+const MAIL='trefleconduite@gmail.com';
+// hero
+addEventListener('load',()=>requestAnimationFrame(()=>document.querySelector('.hero').classList.add('go')));
+setTimeout(()=>document.querySelector('.hero').classList.add('go'),1200);
+const car=document.querySelector('.car');
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)car.style.translate=(-y*.5)+'px '+(y*.08)+'px'},{passive:true});
+
+// avis
+const AV=[
+ ["Linsey","Les moniteurs nous accompagnent réellement et sont derrière nous tout le long. Ils savent rester calmes en cas d'erreur."],
+ ["Léa Verriez","Pour la patience, la gentillesse, la pédagogie et l'écoute. Et si finalement, le trèfle portait vraiment chance ? 🍀"],
+ ["Paul Varé","Les moniteurs sont très compétents, pédagogues et toujours de bonne humeur. Réussi au premier passage."],
+ ["Melinda Telliez","Je recommande les yeux fermés. Au plaisir d'inscrire nos enfants dans quelques années."],
+ ["Mathias Blin","Personnel très accueillant, une secrétaire au top, et un apprentissage de très bonne qualité."],
+ ["Kyle Bouchart","Toujours de bonne humeur malgré vos erreurs, et de très bons conseils pour corriger votre conduite."],
+ ["Sarah Carpentier","Auto-école très professionnelle, formation faite très rapidement. Merci à toute l'équipe !"]];
+const tr=document.getElementById('track');
+tr.innerHTML=AV.map(a=>`<article class="rv"><p>« ${a[1]} »</p><footer><i>${a[0][0]}</i><div>${a[0]}<div class="stars" style="font-size:13px">★★★★★</div></div></footer></article>`).join('');
+const mq=document.getElementById('marq');const ms=AV.map(a=>'« '+a[1].split('.')[0]+' » — '+a[0]).join('<span>✦</span>');mq.innerHTML=ms+'<span>✦</span>'+ms;
+document.getElementById('next').onclick=()=>tr.scrollBy({left:420,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>tr.scrollBy({left:-420,behavior:'smooth'});
+
+// formules
+const F=[
+ {big:'B',t:'Le permis B classique',p:"La formule de référence pour conduire une voiture. Code, leçons de conduite et accompagnement jusqu'à l'examen pratique.",img:'photos/arriere.webp',k:[['Dès 17 ans','âge de l\'examen'],['Code + conduite','avec la même équipe'],['Renault Captur','la voiture-école']]},
+ {big:'15',t:'L\'apprentissage anticipé',p:"La conduite accompagnée dès 15 ans : vous apprenez avec l'auto-école, puis vous roulez avec un proche pour prendre de l'expérience avant l'examen.",img:'photos/flanc.webp',k:[['Dès 15 ans','pour commencer'],['3 000 km','minimum avec un proche'],['1 an','au moins de route']]},
+ {big:'CS',t:'La conduite supervisée',p:"Après la formation initiale, vous roulez avec un accompagnateur pour gagner en assurance. Idéal si vous avez déjà 18 ans.",img:'photos/disque.webp',k:[['Dès 18 ans','pour s\'inscrire'],['1 000 km','minimum conseillés'],['Sans durée','minimale imposée']]}];
+const ft=document.getElementById('ftxt'),fi=document.getElementById('fimg');
+function showF(i){const f=F[i];ft.innerHTML=`<div class="swap"><div class="big">${f.big}</div><h3>${f.t}</h3><p>${f.p}</p><div class="facts">${f.k.map(k=>`<div><b>${k[0]}</b><small>${k[1]}</small></div>`).join('')}</div><div class="ctas"><a class="pill b" href="#inscription" data-pick="${i}">Choisir cette formule →</a></div></div>`;fi.style.opacity=0;setTimeout(()=>{fi.src=f.img;fi.style.opacity=1},250);document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',i==j))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showF(+b.dataset.f));showF(0);
+ft.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p)pick(+p.dataset.pick)});
+
+// quiz
+const SG={
+ stop:'<svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#fff"/><polygon points="31.5,6 68.5,6 94,31.5 94,68.5 68.5,94 31.5,94 6,68.5 6,31.5" fill="#d71920"/><text x="50" y="60" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#fff">STOP</text></svg>',
+ prio:'<svg viewBox="0 0 100 100"><path d="M50 6 L96 88 H4 Z" fill="#d71920" stroke="#d71920" stroke-width="6" stroke-linejoin="round"/><path d="M50 22 L82 80 H18 Z" fill="#fff"/><path d="M38 48 L62 72 M62 48 L38 72" stroke="#111" stroke-width="7" stroke-linecap="round"/></svg>',
+ interdit:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="45" fill="#d71920"/><rect x="18" y="41" width="64" height="18" rx="2" fill="#fff"/></svg>',
+ vitesse:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#d71920"/><circle cx="50" cy="50" r="38" fill="#fff"/><text x="50" y="63" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="36" fill="#111">30</text></svg>'};
+const Q=[
+ {s:'prio',q:'Que signifie ce panneau ?',a:['Route prioritaire','Intersection avec priorité à droite','Passage à niveau'],c:1,e:'C\'est le fameux « X » : à la prochaine intersection, je cède le passage aux véhicules venant de ma droite.'},
+ {s:'stop',q:'Au panneau STOP, je dois…',a:['Ralentir et passer si personne ne vient','M\'arrêter complètement à la limite de la chaussée','Klaxonner avant de passer'],c:1,e:'Arrêt obligatoire, roues immobiles, même si la route est vide. Un grand classique de l\'examen.'},
+ {s:'interdit',q:'Face à ce panneau, je peux…',a:['Entrer dans la rue','Entrer seulement à vélo','Ne pas entrer : c\'est un sens interdit'],c:2,e:'Sens interdit à tout véhicule. On fait demi-tour ou on prend une autre rue.'}];
+let qi=0,sc=0,lock=false;const $=id=>document.getElementById(id);
+function showQ(){const q=Q[qi];lock=false;$('sign').innerHTML='<div class="swap" style="width:100%;height:100%">'+SG[q.s]+'</div>';$('qcount').textContent='Question '+(qi+1)+' sur '+Q.length;$('qtext').textContent=q.q;$('expl').textContent='';
+ $('answers').innerHTML=q.a.map((a,i)=>`<button data-i="${i}"><em>${'ABC'[i]}</em>${a}</button>`).join('')}
+$('answers').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;const q=Q[qi],i=+b.dataset.i;
+ [...$('answers').children].forEach((x,j)=>{if(j==q.c)x.classList.add('ok');else if(j==i)x.classList.add('ko')});if(i==q.c)sc++;$('expl').textContent=(i==q.c?'Bonne réponse ! ':'Pas tout à fait. ')+q.e;
+ setTimeout(()=>{qi++;if(qi<Q.length)showQ();else end()},2600)};
+function end(){$('qbody').style.display='none';$('qend').style.display='block';$('qscore').textContent=sc+'/3';$('sign').innerHTML='<div class="swap" style="width:100%;height:100%">'+SG.vitesse+'</div>';
+ $('qmsg').textContent=sc==3?'Sans faute ! Le code, vous êtes fait pour ça.':sc==2?'Presque ! Quelques séances de code et c\'est dans la poche.':'Pas de panique : c\'est exactement pour ça qu\'on est là.'}
+$('qagain').onclick=()=>{qi=0;sc=0;$('qend').style.display='none';$('qbody').style.display='block';showQ()};showQ();
+
+// parcours
+const steps=$('steps'),fill=$('fill'),pin=$('pin');
+function road(){const r=steps.getBoundingClientRect(),h=r.height-40;let p=(innerHeight*.55-r.top)/h;p=Math.max(0,Math.min(1,p));fill.style.height=(p*h+20)+'px';pin.style.top=(p*h)+'px'}
+addEventListener('scroll',road,{passive:true});road();
+
+// horaires
+const H={1:[[18,19]],3:[[17,19]],5:[[18,19]],6:[[11,12]]};const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const now=new Date(),d=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+$('hr').innerHTML=[1,2,3,4,5,6,0].map(j=>`<span class="${j==d?'now':''}">${J[j]}</span><span class="${j==d?'now':''}">${H[j]?H[j].map(x=>x[0]+'h – '+x[1]+'h').join(', '):'Fermé'}</span>`).join('');
+$('ouvert').textContent=(H[d]||[]).some(x=>hh>=x[0]&&hh<x[1])?'· ouvert maintenant':'';
+
+// form
+let formule='Permis B';
+function pick(i){const b=$('chips').children[i];[...$('chips').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');formule=b.textContent}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick([...$('chips').children].indexOf(b))};
+$('f').onsubmit=e=>{e.preventDefault();const body=`Bonjour,\n\nJe souhaite m'inscrire chez Trèfle Conduite.\n\nFormule : ${formule}\nNom : ${$('nom').value}\nÂge : ${$('age').value}\nContact : ${$('tel').value}\nDisponibilités : ${$('msg').value}\n\nMerci !`;
+ location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande d\'inscription – '+formule)+'&body='+encodeURIComponent(body)};
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
