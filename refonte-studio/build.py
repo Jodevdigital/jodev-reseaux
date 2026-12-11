@@ -426,7 +426,7 @@ def home_c(src, lang):
 </div></section>
 
 <section class="c-split" id="{h["method_id"]}" aria-labelledby="part-h">
-  <div class="c-split-img"><img src="/assets/studio/img/p-commerce-900.webp" srcset="/assets/studio/img/p-commerce-600.webp 600w, /assets/studio/img/p-commerce-900.webp 900w" sizes="(max-width: 900px) 100vw, 50vw" alt="{esc(t["part_img_alt"])}" width="900" height="675" loading="lazy" decoding="async"></div>
+  <div class="c-split-img"><img src="/assets/studio/img/p-bureau-900.webp" srcset="/assets/studio/img/p-bureau-600.webp 600w, /assets/studio/img/p-bureau-900.webp 900w" sizes="(max-width: 900px) 100vw, 50vw" alt="{esc(t["part_img_alt"])}" width="900" height="675" loading="lazy" decoding="async"></div>
   <div class="c-split-txt rise">
     <h2 id="part-h">{t["part_h"]}</h2>
     <p>{t["part_p"]}</p>
