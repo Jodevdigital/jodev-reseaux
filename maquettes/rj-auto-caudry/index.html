@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RJ Auto · Nettoyage et esthétique automobile à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0a0a0b;--gris:#141416;--ligne:#26262a;--blanc:#f4f4f2;--alu:#a7a9ae;--led:#fff7e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--blanc);font-family:Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.it{font-family:Newsreader,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pill{display:inline-flex;align-items:center;gap:.6em;padding:1em 1.6em;border-radius:99px;font:600 15px Sora;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.pill:active{transform:scale(.97)}
+.pill.w{background:var(--blanc);color:var(--noir)}
+.pill.w:hover{background:#fff;box-shadow:0 0 40px rgba(255,247,230,.35)}
+.pill.o{background:transparent;color:var(--blanc);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.pill.o:hover{box-shadow:inset 0 0 0 1.5px #fff}
+
+/* INTRO : les néons s'allument */
+.intro{position:fixed;inset:0;z-index:100;background:var(--noir);display:grid;place-items:center;pointer-events:none;transition:opacity .9s .1s}
+.intro.off{opacity:0}
+.bars{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9vh;padding:0 14vw;transform:perspective(700px) rotateX(48deg)}
+.bars i{display:block;height:6px;border-radius:6px;background:var(--led);opacity:0;box-shadow:0 0 30px 6px rgba(255,247,230,.55),0 0 90px 20px rgba(255,247,230,.18)}
+.bars i.on{animation:neon .5s forwards}
+@keyframes neon{0%{opacity:0}20%{opacity:1}30%{opacity:.2}45%{opacity:1}55%{opacity:.5}100%{opacity:1}}
+.intro .mk{position:relative;font-weight:800;font-size:clamp(40px,7vw,90px);letter-spacing:.12em;opacity:0;transition:opacity .6s}
+.intro .mk.on{opacity:1}
+.skip{position:fixed;right:20px;bottom:20px;z-index:101;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:99px;padding:.7em 1.1em;font:600 13px Sora;cursor:pointer;pointer-events:auto;transition:opacity .4s}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+nav.sc{background:rgba(10,10,11,.72);backdrop-filter:blur(14px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.14em;font-size:17px}
+.logo b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);font-size:13px;letter-spacing:.04em}
+nav ul{display:flex;gap:32px;list-style:none;font-size:14px;color:var(--alu)}
+nav ul a{text-decoration:none}nav ul a:hover{color:#fff}
+@media(max-width:860px){nav ul{display:none}.navcta{padding:.8em 1.1em;font-size:13px}}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.hero .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:140px clamp(20px,5vw,80px) 70px max(20px,calc((100vw - 1200px)/2))}
+.kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--alu);display:flex;gap:14px;align-items:center}
+.kick::before{content:"";width:40px;height:1px;background:var(--alu)}
+h1{font-size:clamp(46px,6.6vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:700;margin:26px 0 0}
+h1 .it{display:block;font-size:1.02em;color:var(--led);text-shadow:0 0 50px rgba(255,247,230,.25)}
+.sub{color:var(--alu);font-size:17px;line-height:1.6;max-width:440px;margin-top:26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.stat{display:flex;gap:34px;margin-top:56px;padding-top:26px;border-top:1px solid var(--ligne)}
+.stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.stat small{color:var(--alu);font-size:13px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 2.4s cubic-bezier(.16,.9,.2,1),filter 2s;filter:brightness(.35)}
+.go .hero .ph img{transform:scale(1);filter:brightness(1)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noir) 0,transparent 30%),linear-gradient(0deg,rgba(10,10,11,.6),transparent 40%)}
+.sweep{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%);transform:translateX(-60%);z-index:2;pointer-events:none}
+.go .sweep{animation:sweep 2.2s cubic-bezier(.4,0,.2,1) .5s forwards}
+@keyframes sweep{to{transform:translateX(60%)}}
+.tag{position:absolute;z-index:3;right:24px;bottom:24px;background:rgba(10,10,11,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:12px 16px;border-radius:14px;font-size:13px;color:var(--alu)}
+.tag b{color:#fff;display:block;font-size:14px}
+.pret .kick,.pret h1,.pret .sub,.pret .ctas,.pret .stat{opacity:0;transform:translateY(24px)}
+.go .kick,.go h1,.go .sub,.go .ctas,.go .stat{opacity:1;transform:none;transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.go h1{transition-delay:.12s}.go .sub{transition-delay:.25s}.go .ctas{transition-delay:.35s}.go .stat{transition-delay:.45s}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;grid-template-rows:62svh auto}
+ .hero .ph{grid-row:1}
+ .hero .ph::after{background:linear-gradient(0deg,var(--noir) 0,transparent 45%)}
+ .hero .txt{grid-row:2;padding:0 20px 50px;margin-top:-90px;position:relative;z-index:3}
+ .hero .ph .tag{display:none}
+ .stat{gap:18px;margin-top:36px}.stat b{font-size:19px;white-space:nowrap}
+}
+
+section{padding:clamp(90px,12vw,160px) 0}
+h2{font-size:clamp(36px,5vw,70px);line-height:.98;letter-spacing:-.04em;font-weight:700}
+h2 .it{color:var(--led)}
+.lead{color:var(--alu);font-size:17px;line-height:1.6;max-width:520px;margin-top:18px}
+
+/* PRESTATIONS */
+.list{margin-top:60px;border-top:1px solid var(--ligne)}
+.row{display:grid;grid-template-columns:70px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--ligne);cursor:pointer;position:relative;transition:padding .4s}
+.row::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--led);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px var(--led)}
+.row:hover::before,.row.open::before{transform:scaleX(1)}
+.row .n{color:var(--alu);font-size:14px}
+.row h3{font-size:clamp(24px,3vw,40px);font-weight:600;letter-spacing:-.03em}
+.row p{color:var(--alu);line-height:1.6;font-size:15px}
+.row .pl{width:36px;height:36px;border-radius:50%;border:1px solid var(--ligne);display:grid;place-items:center;transition:transform .4s,background .3s}
+.row.open .pl{transform:rotate(45deg);background:var(--blanc);color:var(--noir)}
+.det{grid-column:2/-1;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.row.open .det{max-height:200px}
+.det ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+.det li{border:1px solid var(--ligne);border-radius:99px;padding:.55em 1em;font-size:13px;color:#d4d4d8}
+@media(max-width:860px){.row{grid-template-columns:40px 1fr 36px;gap:14px}.row p{grid-column:2/3;grid-row:2}.row .pl{grid-row:1;grid-column:3}}
+
+/* STUDIO : passage sous les néons */
+.studio{padding:0;height:250vh;position:relative}
+.studio .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.studio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.25) saturate(.6)}
+.studio .led{position:absolute;left:-10%;right:-10%;height:5px;border-radius:5px;background:var(--led);box-shadow:0 0 30px 6px rgba(255,247,230,.6),0 0 120px 40px rgba(255,247,230,.15);opacity:.9}
+.studio .cap{position:relative;z-index:3;text-align:center;padding:0 20px}
+.studio .cap h2{font-size:clamp(40px,7vw,110px)}
+.studio .cap p{color:#d4d4d8;margin-top:14px;font-size:17px}
+
+/* RESERVER */
+.rdv .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.panel{background:var(--gris);border:1px solid var(--ligne);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.step{margin-bottom:26px}
+.step label{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--alu);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:transparent;color:var(--blanc);border:1px solid var(--ligne);border-radius:14px;padding:.85em 1.1em;font:500 14px Sora;cursor:pointer;transition:.25s}
+.chips button:hover{border-color:#555}
+.chips button.on{background:var(--blanc);color:var(--noir);border-color:var(--blanc)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.days button{background:transparent;border:1px solid var(--ligne);border-radius:14px;padding:12px 4px;color:var(--blanc);font:500 13px Sora;cursor:pointer;text-align:center;transition:.25s}
+.days button b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.days button.on{background:var(--blanc);color:var(--noir)}
+input{width:100%;background:var(--noir);border:1px solid var(--ligne);border-radius:14px;padding:15px 16px;color:var(--blanc);font:400 15px Sora}
+input:focus{outline:none;border-color:var(--alu)}
+.recap{border-top:1px solid var(--ligne);padding-top:22px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.recap p{color:var(--alu);font-size:14px;line-height:1.5}
+.recap p b{color:#fff;font-weight:600}
+@media(max-width:860px){.rdv .grid{grid-template-columns:1fr}}
+
+/* AVIS */
+.quote{font-family:Newsreader,serif;font-style:italic;font-size:clamp(30px,4.4vw,64px);line-height:1.12;letter-spacing:-.02em;max-width:1000px;min-height:3.4em;transition:opacity .5s}
+.who{margin-top:26px;color:var(--alu);display:flex;gap:14px;align-items:center}
+.who b{color:#fff;font-weight:600}
+.dots{display:flex;gap:8px;margin-top:40px}
+.dots button{width:34px;height:4px;border-radius:4px;border:0;background:var(--ligne);cursor:pointer;transition:.3s}
+.dots button.on{background:var(--led);box-shadow:0 0 12px var(--led)}
+.gscore{display:flex;align-items:baseline;gap:12px;margin-bottom:40px;color:var(--alu)}
+.gscore b{font-size:56px;color:#fff;font-weight:700;letter-spacing:-.03em}
+
+/* INFOS */
+.infos .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--gris);border:1px solid var(--ligne);border-radius:28px;padding:34px;overflow:hidden;position:relative}
+.card.ph{padding:0;min-height:460px}
+.card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card h3{font-size:28px;letter-spacing:-.02em;font-weight:600;margin-bottom:22px}
+.hr{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;font-size:15px;color:var(--alu)}
+.hr .now{color:var(--led);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin-bottom:22px;padding:.5em .9em;border-radius:99px;background:rgba(255,255,255,.06)}
+.live i{width:8px;height:8px;border-radius:50%;background:#71717a}
+.live.on i{background:#4ade80;box-shadow:0 0 10px #4ade80}
+.ad{margin-top:28px;padding-top:24px;border-top:1px solid var(--ligne);display:grid;gap:10px;color:var(--alu);font-size:15px}
+.ad b{color:#fff;font-weight:600}
+@media(max-width:860px){.infos .grid{grid-template-columns:1fr}.card.ph{min-height:420px}}
+footer{padding:50px 0 70px;text-align:center;color:#71717a;font-size:13px}
+.rev{opacity:0;transform:translateY(36px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.intro{display:none}}
+</style>
+</head>
+<body class="pret">
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="bars"><i></i><i></i><i></i><i></i></div>
+  <div class="mk" id="mk">RJ&nbsp;AUTO</div>
+</div>
+<button class="skip" id="skip">Passer l'intro</button>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><b>RJ</b>AUTO</a>
+  <ul><li><a href="#prestations">Prestations</a></li><li><a href="#rdv">Rendez-vous</a></li><li><a href="#avis">Avis</a></li><li><a href="#infos">Infos</a></li></ul>
+  <a class="pill w navcta" href="#rdv">Prendre rendez-vous</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <div class="kick">Nettoyage &amp; esthétique auto · Caudry</div>
+    <h1>Plus neuve qu'à la sortie<span class="it">de concession.</span></h1>
+    <p class="sub">Intérieur, extérieur, céramique : Romain prend soin de votre voiture ou de votre moto comme si c'était la sienne, au 81 bis rue de Valenciennes.</p>
+    <div class="ctas"><a class="pill w" href="#rdv">Réserver un créneau →</a><a class="pill o" href="#prestations">Voir les prestations</a></div>
+    <div class="stat"><div><b>4,7★</b><small>23 avis Google</small></div><div><b>Lun–Ven</b><small>de 9h à 18h</small></div><div><b>Auto · Moto</b><small>tous véhicules</small></div></div>
+  </div>
+  <div class="ph"><img src="photos/studio.webp" alt="Une Porsche noire dans l'atelier RJ Auto, sous les néons"><div class="sweep"></div>
+    <div class="tag"><b>L'atelier RJ Auto</b>Sous les néons, rien ne s'échappe.</div></div>
+</header>
+
+<section id="prestations"><div class="wrap">
+  <div class="rev"><h2>Le soin du détail,<br><span class="it">pièce par pièce.</span></h2>
+  <p class="lead">Cliquez sur une prestation pour voir ce qu'elle comprend. Chaque véhicule est différent : on fait le point avec vous avant de commencer.</p></div>
+  <div class="list rev" id="list"></div>
+</div></section>
+
+<section class="studio" id="studio">
+  <div class="st">
+    <img src="photos/panamera.webp" alt="Une Porsche Panamera grise dans l'atelier RJ Auto" id="simg">
+    <div class="led" id="l1"></div><div class="led" id="l2"></div><div class="led" id="l3"></div>
+    <div class="cap"><h2>Votre voiture<br><span class="it">sous les projecteurs.</span></h2><p>« Un magicien. Un bonheur de lui confier les clefs de mes bébés. »</p></div>
+  </div>
+</section>
+
+<section class="rdv" id="rdv"><div class="wrap grid">
+  <div class="rev">
+    <h2>Un créneau,<br><span class="it">trois clics.</span></h2>
+    <p class="lead">Choisissez votre véhicule, la prestation et le jour qui vous arrange. Romain vous confirme l'heure par retour.</p>
+  </div>
+  <form class="panel rev" id="f">
+    <div class="step"><label>1 · Votre véhicule</label><div class="chips" data-k="veh"><button type="button" class="on">Citadine</button><button type="button">Berline / SUV</button><button type="button">Utilitaire</button><button type="button">Moto</button></div></div>
+    <div class="step"><label>2 · La prestation</label><div class="chips" data-k="pre"><button type="button" class="on">Intérieur</button><button type="button">Extérieur</button><button type="button">Complet</button><button type="button">Céramique</button></div></div>
+    <div class="step"><label>3 · Le jour</label><div class="days" id="days"></div></div>
+    <div class="step"><label>4 · Vos coordonnées</label><input id="nom" placeholder="Prénom et téléphone" required></div>
+    <div class="recap"><p id="recap"></p><button class="pill w">Envoyer la demande →</button></div>
+  </form>
+</div></section>
+
+<section id="avis"><div class="wrap">
+  <div class="gscore rev"><b>4,7</b><span>sur 5 · 23 avis Google</span></div>
+  <p class="quote" id="q"></p>
+  <div class="who"><b id="qn"></b><span>· avis Google</span></div>
+  <div class="dots" id="dots"></div>
+</div></section>
+
+<section class="infos" id="infos"><div class="wrap grid">
+  <div class="card rev">
+    <div class="live" id="live"><i></i><span></span></div>
+    <h3>Horaires</h3>
+    <div class="hr" id="hr"></div>
+    <div class="ad">
+      <div><b>Adresse</b><br>81 bis rue de Valenciennes, 59540 Caudry</div>
+      <div><b>Téléphone</b><br><a href="tel:+33618781547">06 18 78 15 47</a></div>
+    </div>
+  </div>
+  <div class="card ph rev"><img src="photos/facade.webp" alt="La façade de l'atelier RJ Auto, rue de Valenciennes à Caudry"><div class="tag"><b>Rue de Valenciennes</b>Parking devant l'atelier</div></div>
+</div></section>
+
+<footer>RJ Auto · 81 bis rue de Valenciennes, 59540 Caudry · Maquette de démonstration réalisée par JoDev Digital</footer>
+
+<script>
+const MAIL='rjautocaudry59@gmail.com';
+const $=id=>document.getElementById(id);
+// intro
+const bars=[...document.querySelectorAll('.bars i')];let done=false;
+function finish(){if(done)return;done=true;$('intro').classList.add('off');$('skip').style.opacity=0;document.body.classList.remove('pret');document.body.classList.add('go');setTimeout(()=>{$('intro').remove();$('skip').remove()},1100)}
+bars.forEach((b,i)=>setTimeout(()=>b.classList.add('on'),250+i*330));
+setTimeout(()=>$('mk').classList.add('on'),1700);setTimeout(finish,2700);$('skip').onclick=finish;
+addEventListener('scroll',()=>$('nav').classList.toggle('sc',scrollY>40),{passive:true});
+
+// prestations
+const P=[
+ ['Nettoyage intérieur','Sièges, tapis, plastiques, vitres : l\'habitacle retrouve sa fraîcheur, même quand les sièges sont très sales.',['Aspiration complète','Sièges et tissus','Plastiques et tableau de bord','Vitres intérieures']],
+ ['Nettoyage extérieur','Lavage soigné de la carrosserie, des jantes et des vitres, pour un brillant qu\'on ne retrouve pas au rouleau.',['Carrosserie','Jantes et pneus','Vitres','Finitions à la main']],
+ ['Le complet','Intérieur et extérieur, de A à Z. La formule de ceux qui veulent récupérer « une voiture comme neuve ».',['Intérieur complet','Extérieur complet','Contrôle des détails']],
+ ['Céramique','Une protection longue durée qui fait perler l\'eau et garde la brillance de la peinture.',['Préparation de la peinture','Pose de la céramique','Conseils d\'entretien']],
+ ['Motos','Parce qu\'une moto mérite le même soin qu\'une voiture : nettoyage minutieux, chromes et détails.',['Nettoyage complet','Chromes et métaux','Finitions']]];
+$('list').innerHTML=P.map((p,i)=>`<div class="row" tabindex="0"><span class="n">0${i+1}</span><h3>${p[0]}</h3><p>${p[1]}</p><span class="pl">+</span><div class="det"><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+$('list').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const o=r.classList.contains('open');document.querySelectorAll('.row').forEach(x=>x.classList.remove('open'));if(!o)r.classList.add('open')});
+document.querySelector('.row').classList.add('open');
+
+// studio : les néons passent au-dessus de la voiture
+const st=$('studio'),L=[$('l1'),$('l2'),$('l3')],si=$('simg');
+function studio(){const r=st.getBoundingClientRect(),h=r.height-innerHeight;let p=Math.max(0,Math.min(1,-r.top/h));
+ L.forEach((l,i)=>{const y=(-20+p*150-i*28);l.style.top=y+'%';l.style.transform=`perspective(600px) rotateX(55deg) scaleX(${1+i*.1})`});
+ si.style.filter=`brightness(${.25+p*.85}) saturate(${.6+p*.5})`;si.style.transform=`scale(${1.15-p*.15})`}
+addEventListener('scroll',studio,{passive:true});studio();
+
+// rendez-vous
+const sel={veh:'Citadine',pre:'Intérieur',day:''};
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...c.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[c.dataset.k]=b.textContent;recap()}));
+const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],dd=[];let d=new Date();d.setDate(d.getDate()+1);
+while(dd.length<5){if(d.getDay()>0&&d.getDay()<6)dd.push(new Date(d));d.setDate(d.getDate()+1)}
+$('days').innerHTML=dd.map((x,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${J[x.getDay()]}<b>${x.getDate()}</b></button>`).join('');
+const fmt=x=>x.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});sel.day=fmt(dd[0]);
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('days').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');sel.day=fmt(dd[+b.dataset.i]);recap()};
+function recap(){$('recap').innerHTML=`<b>${sel.pre}</b> · ${sel.veh}<br>${sel.day}`}recap();
+$('f').onsubmit=e=>{e.preventDefault();const body=`Bonjour Romain,\n\nJe souhaite prendre rendez-vous.\n\nVéhicule : ${sel.veh}\nPrestation : ${sel.pre}\nJour souhaité : ${sel.day}\nContact : ${$('nom').value}\n\nMerci !`;location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Rendez-vous '+sel.pre+' – '+sel.day)+'&body='+encodeURIComponent(body)};
+
+// avis
+const A=[["Ludovik","Une voiture plus neuve qu'à sa sortie de concession. Un gars passionné par son travail."],["Tatiana Dupont","Minutie et professionnalisme sont au rendez-vous. Un professionnel qui saura sublimer votre véhicule."],["Geneviève Boittiaux","Ma Chevrolet de 16 ans a retrouvé son brillant d'origine."],["noam morelle","Professionnalisme et travail impeccable pour le nettoyage et la pose de céramique sur ma voiture."],["maxime","Nettoyage intérieur parfaitement réalisé alors que les sièges étaient dans un très sale état."],["Tophe Defosse","Quelqu'un de très professionnel. Ma voiture est comme neuve, merci Romain."]];
+let ai=0,at;$('dots').innerHTML=A.map((_,i)=>`<button aria-label="Avis ${i+1}"></button>`).join('');
+function show(i){ai=i;$('q').style.opacity=0;setTimeout(()=>{$('q').textContent='« '+A[i][1]+' »';$('qn').textContent=A[i][0];$('q').style.opacity=1},300);[...$('dots').children].forEach((b,j)=>b.classList.toggle('on',i==j));clearTimeout(at);at=setTimeout(()=>show((ai+1)%A.length),6000)}
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b)show([...$('dots').children].indexOf(b))};show(0);
+
+// horaires
+const H={1:1,2:1,3:1,4:1,5:1},JJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];const n=new Date(),t=n.getHours()+n.getMinutes()/60,wd=n.getDay();
+$('hr').innerHTML=[1,2,3,4,5,6,0].map(j=>`<span class="${j==wd?'now':''}">${JJ[j]}</span><span class="${j==wd?'now':''}">${H[j]?'9h – 18h':'Fermé'}</span>`).join('');
+const op=H[wd]&&t>=9&&t<18;$('live').classList.toggle('on',!!op);$('live').querySelector('span').textContent=op?'Ouvert en ce moment':'Fermé en ce moment';
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
