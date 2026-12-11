@@ -7,273 +7,454 @@
 <title>Cochese Tattoo · Tatouage et piercing à Caudry</title>
 <meta name="description" content="Cochese Tattoo, salon de tatouage et piercing au 112 rue Aristide Briand à Caudry.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--papier:#e9e5de;--carte:#f3f0ea;--encre:#161514;--gris:#6e6963;--trait:#cdc6bb;--rouge:#c3161c}
+:root{--encre:#131110;--encre2:#1c1918;--ligne:#332e2b;--creme:#f2ebe0;--papier:#fbf8f2;--gris:#a29a91;--rouge:#d01a21;--rouge2:#a81218;--violet:#5d47b5}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--papier);color:var(--encre);font:400 17px/1.55 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+@media (max-width:980px){html{scroll-behavior:auto}}
+body{background:var(--encre);color:var(--creme);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
-::selection{background:var(--rouge);color:#fff}
+button{font:inherit;color:inherit}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.t{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:.98}
+.mono{font-family:"IBM Plex Mono",monospace}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-r{background:var(--rouge);color:#fff;box-shadow:0 8px 24px -8px rgba(208,26,33,.7)}
+.btn-r:hover{background:#e3242b}
+.btn-g{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px #4b4441}
+.btn-g:hover{box-shadow:inset 0 0 0 1.5px var(--creme)}
 
-.barre{position:sticky;top:0;z-index:20;background:rgba(233,229,222,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
-.barre .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
-.marque{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.marque img{height:38px;width:auto;border-radius:3px}
-.barre nav{display:flex;gap:28px;font-size:15px}
-.barre nav a{text-decoration:none;color:var(--gris);transition:color .2s}
-.barre nav a:hover{color:var(--encre)}
-.barre nav a.rdv{color:var(--encre);font-weight:600;border-bottom:2px solid var(--rouge);padding-bottom:2px}
+/* tête */
+.tete{position:sticky;top:0;z-index:30;background:rgba(19,17,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #26221f}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
+.logo img{height:40px;width:auto;border-radius:6px}
+.tete nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.tete nav a{text-decoration:none;color:#cfc7bc}
+.tete nav a:hover{color:#fff}
+.tete nav .btn{height:42px;padding:0 18px;font-size:15px;color:#fff}
 
-.ouv{padding:22px 0 0}
-.ligne-info{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--gris);padding-bottom:16px}
-.ligne-info b{color:var(--encre);font-weight:600}
-.ligne-info .pt{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9a948c;margin-right:8px;vertical-align:1px}
-.ligne-info .pt.on{background:#2f9e44}
-.trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;height:min(72vh,760px)}
-.trio figure{position:relative;overflow:hidden;background:#cfc8bd}
-.trio img{width:100%;height:100%;object-fit:cover}
-.trio figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.titre{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end;padding:44px 0 90px;border-bottom:1px solid var(--trait)}
-.titre h1{font-size:clamp(44px,6.4vw,104px);line-height:.95;letter-spacing:-.035em;font-weight:600}
-.titre h1 span{color:var(--gris)}
-.titre p{font-size:19px;max-width:440px;margin-bottom:22px}
-.lien{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--rouge);padding-bottom:3px}
-.lien:hover{color:var(--rouge)}
+/* héros */
+.heros{position:relative;padding:64px 0 86px;overflow:hidden}
+.heros::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 78% 40%,rgba(208,26,33,.16),transparent 70%);pointer-events:none}
+.heros .g{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.heros h1{font-size:clamp(52px,7.2vw,104px)}
+.heros h1 em{font-style:normal;color:var(--rouge)}
+.heros .lead{font-size:19px;color:#d3cbc0;max-width:520px;margin:26px 0 32px}
+.heros .btns{display:flex;gap:12px;flex-wrap:wrap}
+.faits{display:flex;gap:34px;margin-top:44px;padding-top:26px;border-top:1px solid #2c2725;flex-wrap:wrap}
+.faits b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;letter-spacing:-.02em;color:#fff}
+.faits span{font-size:14px;color:var(--gris)}
+.faits .ouv b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b645e;margin-right:9px;vertical-align:4px}
+.faits .ouv.on b::before{background:#38c172;box-shadow:0 0 0 4px rgba(56,193,114,.2)}
 
-section{padding:96px 0}
-.entete{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-h2{font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.03em;font-weight:600}
-.entete small{font-size:15px;color:var(--gris)}
+/* stencil */
+.peau{position:relative;justify-self:end;width:min(100%,470px)}
+.cadre{position:relative;aspect-ratio:562/1000;max-height:78vh;margin-left:auto;border-radius:16px;overflow:hidden;background:#efe6d8;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cadre canvas,.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cadre .fini{clip-path:inset(0 0 0 var(--x,100%))}
+.aiguille{position:absolute;top:0;bottom:0;left:var(--x,100%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7);pointer-events:none}
+.poignee{position:absolute;top:50%;left:var(--x,100%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:var(--encre);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none;opacity:0;transition:opacity .4s}
+.poignee svg{width:22px;height:22px}
+.cadre.pret .poignee{opacity:1}
+.etiq{position:absolute;top:14px;padding:6px 10px;border-radius:6px;font-size:12px;letter-spacing:.04em;background:rgba(19,17,16,.72);color:#fff;pointer-events:none;opacity:0;transition:opacity .4s}
+.etiq.g1{left:14px}.etiq.g2{right:14px}
+.cadre.pret .etiq{opacity:1}
+.peau .note{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--gris);margin-top:14px}
+.adr{position:absolute;left:-26px;bottom:42px;background:var(--rouge);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.35;box-shadow:0 12px 26px -10px rgba(0,0,0,.6)}
+.adr b{display:block;font-size:15px}
 
-.filtres{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:16px;margin-bottom:28px}
-.filtres button{background:none;border:0;font:inherit;color:var(--gris);cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
-.filtres button:hover{color:var(--encre)}
-.filtres button[aria-pressed="true"]{color:var(--encre);border-color:var(--encre)}
-.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 18px}
-.piece{cursor:zoom-in;background:none;border:0;text-align:left;font:inherit;color:inherit}
-.piece .cadre{aspect-ratio:4/5;overflow:hidden;background:#d6cfc4}
-.piece img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:0}
-.piece img.ok{opacity:1}
-.piece:hover img{transform:scale(1.03)}
-.piece .leg{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding-top:10px}
-.piece .leg span:last-child{color:var(--gris)}
-.piece[hidden]{display:none}
+/* sections */
+.sec{padding:110px 0}
+.sec h2{font-size:clamp(38px,4.6vw,64px)}
+.sec .sous{color:#bdb5aa;max-width:560px;margin-top:16px;font-size:18px}
+.clair{background:var(--creme);color:var(--encre)}
+.clair .sous{color:#5f5852}
 
-.vis{position:fixed;inset:0;z-index:50;background:#0e0d0c;display:none;grid-template-rows:1fr auto;color:#eee}
-.vis.ouvert{display:grid}
-.vis .scene{display:flex;align-items:center;justify-content:center;padding:24px 70px 0;min-height:0}
-.vis .scene img{max-height:100%;max-width:100%;object-fit:contain}
-.vis .bas{display:flex;justify-content:space-between;align-items:center;padding:16px 24px 22px;font-size:15px}
-.vis .bas span{color:#9a958f}
-.vis button{background:none;border:0;color:#eee;font:inherit;cursor:pointer}
-.vis .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:30px;padding:20px;opacity:.7}
-.vis .nav:hover{opacity:1}
-.vis .prec{left:6px}.vis .suiv{right:6px}
-.vis .fermer{font-size:15px;border-bottom:1px solid #777}
+/* styles */
+.styles .g{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;margin-top:50px;align-items:stretch}
+.liste{background:var(--encre2);border:1px solid #2a2523;border-radius:18px;padding:12px}
+.liste button{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:18px 18px;border-radius:12px;transition:background .2s}
+.liste button+button{border-top:1px solid #2a2523}
+.liste b{font-family:"Bricolage Grotesque";font-weight:700;font-size:24px;letter-spacing:-.01em;color:#e9e2d7;transition:color .2s}
+.liste small{display:block;font-size:14px;color:var(--gris);margin-top:2px}
+.liste i{font-style:normal;font-size:13px;color:var(--gris);border:1px solid #3a3431;border-radius:20px;padding:3px 10px}
+.liste button[aria-selected="true"]{background:#241f1d}
+.liste button[aria-selected="true"] b{color:#fff}
+.liste button[aria-selected="true"] i{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.vitrine{position:relative;border-radius:18px;overflow:hidden;background:#000;min-height:520px}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.vitrine img.on{opacity:1;transform:none}
+.vitrine .bas{position:absolute;left:0;right:0;bottom:0;padding:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vitrine .bas span{font-size:14px;color:#ddd}
+.vitrine .bas a{font-size:14px;font-weight:600;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:9px 14px;border-radius:8px}
 
-.salon{background:var(--carte);border-block:1px solid var(--trait)}
-.salon .g{display:grid;grid-template-columns:1.45fr .8fr 1fr;gap:18px;align-items:start}
-.salon figure img{width:100%;object-fit:cover}
-.salon .f1 img{aspect-ratio:3/2}
-.salon .f2 img{aspect-ratio:2/3}
-.salon figcaption{font-size:14px;color:var(--gris);padding-top:8px}
-.salon .txt{padding-left:18px}
-.salon .txt h2{margin-bottom:22px}
-.salon .txt p{margin-bottom:14px}
-.salon .van{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--trait);font-size:15px}
-.salon .van img{width:96px;border-radius:4px}
-.salon .van p{margin:0}
+/* book */
+.book .haut{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 26px}
+.filtres button{border:1px solid #c9bfb1;background:transparent;border-radius:30px;padding:9px 16px;font-size:15px;cursor:pointer;color:#4a443f;transition:.2s}
+.filtres button:hover{border-color:var(--encre);color:var(--encre)}
+.filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+.mur{columns:4 240px;column-gap:14px}
+.mur button{display:block;width:100%;margin-bottom:14px;border:0;padding:0;background:#ddd3c5;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;break-inside:avoid}
+.mur img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mur button:hover img{transform:scale(1.04)}
+.mur button span{position:absolute;left:10px;bottom:10px;background:rgba(19,17,16,.78);color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;opacity:0;transform:translateY(4px);transition:.25s}
+.mur button:hover span,.mur button:focus-visible span{opacity:1;transform:none}
+.mur button[hidden]{display:none}
 
-.avis .tete{display:grid;grid-template-columns:1fr 2.6fr;gap:48px;align-items:start}
-.avis .note{font-size:clamp(60px,7vw,104px);font-weight:600;letter-spacing:-.04em;line-height:.9}
-.avis .note small{display:block;font-size:15px;letter-spacing:0;font-weight:400;color:var(--gris);margin-top:12px}
-.citations{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.citations figure{border-top:2px solid var(--encre);padding-top:18px}
-.citations blockquote{font-size:18px;line-height:1.5;margin-bottom:16px}
-.citations figcaption{font-size:14px;color:var(--gris)}
+/* visionneuse */
+.vis{position:fixed;inset:0;z-index:60;background:rgba(10,9,8,.96);display:none;align-items:center;justify-content:center;padding:60px 70px}
+.vis.on{display:flex}
+.vis img{max-width:100%;max-height:100%;border-radius:8px}
+.vis button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px}
+.vis .x{top:16px;right:16px}.vis .p{left:14px;top:50%;margin-top:-24px}.vis .n{right:14px;top:50%;margin-top:-24px}
+.vis p{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:14px;color:#ccc}
 
-.projet{background:#b5141a;color:#fff}
-.projet .g{display:grid;grid-template-columns:1fr 1.2fr;gap:70px}
-.projet .intro p{color:#f6d6d4;margin-top:20px;max-width:420px}
-.projet .intro ol{list-style:none;margin-top:34px;counter-reset:e;border-top:1px solid rgba(255,255,255,.35)}
-.projet .intro li{counter-increment:e;display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.35);font-size:16px}
-.projet .intro li::before{content:counter(e,decimal-leading-zero);color:#f2b9b6}
-form{display:grid;gap:22px}
-.champ label,.champ legend{display:block;font-size:14px;color:#f6d6d4;margin-bottom:8px}
-.champ input,.champ textarea,.champ select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;font:inherit;font-size:18px;padding:8px 0;border-radius:0;outline:none;-webkit-appearance:none;appearance:none}
-.champ select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23bbb' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center no-repeat}
-.champ select option{color:#111}
-.champ textarea{min-height:96px;resize:vertical}
-.champ ::placeholder{color:rgba(255,255,255,.6)}
-.champ input:focus,.champ textarea:focus,.champ select:focus{border-color:#fff}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-fieldset{border:0}
-.radios{display:flex;gap:10px;flex-wrap:wrap}
-.radios label{margin:0;cursor:pointer;position:relative}
-.radios input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.radios span{display:inline-block;padding:9px 16px;border:1px solid rgba(255,255,255,.55);border-radius:40px;font-size:16px;color:#fff;transition:.2s}
-.radios input:checked+span{background:#fff;color:#b5141a;border-color:#fff}
-.radios input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.envoyer{justify-self:start;background:var(--encre);color:#fff;border:0;font:inherit;font-weight:600;font-size:17px;padding:15px 26px;cursor:pointer;transition:background .2s}
-.envoyer:hover{background:#000}
-.retour{display:none;border-left:3px solid #fff;padding:12px 16px;background:rgba(0,0,0,.22);font-size:16px}
-.retour.vu{display:block}
+/* projet */
+.projet .g{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:50px;align-items:start}
+.etape{margin-bottom:30px}
+.etape h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:14px}
+.etape h3 em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--encre);color:#fff;font-size:13px}
+.puces{display:flex;gap:8px;flex-wrap:wrap}
+.puces button{border:1px solid #cbc1b3;background:#fff;border-radius:10px;padding:11px 16px;font-size:15px;cursor:pointer;transition:.2s}
+.puces button:hover{border-color:var(--encre)}
+.puces button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+.corps{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #e0d7ca;border-radius:16px;padding:18px 22px}
+.corps svg{width:100%;height:auto;max-height:420px}
+.corps .z{fill:#efe7dc;stroke:#b3a899;stroke-width:1;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.corps .z:hover{fill:#f4c9c6}
+.corps .z.on{fill:var(--rouge);stroke:var(--rouge2)}
+.corps .n{fill:#f6f1ea;stroke:#cfc6b9;stroke-width:1.2}
+.corps .cote{display:inline-flex;background:#f1ebe2;border-radius:9px;padding:4px;margin-bottom:14px}
+.corps .cote button{border:0;background:none;padding:7px 14px;border-radius:7px;cursor:pointer;font-size:14px;color:#6a625a}
+.corps .cote button[aria-pressed="true"]{background:#fff;color:var(--encre);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.corps .choisi{font-family:"Bricolage Grotesque";font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.05}
+.corps .aide{font-size:14px;color:#7a7168;margin-top:6px}
+.taille{background:#fff;border:1px solid #e0d7ca;border-radius:16px;padding:18px 22px}
+.taille .val{display:flex;justify-content:space-between;align-items:baseline}
+.taille .val b{font-family:"Bricolage Grotesque";font-weight:800;font-size:30px}
+.taille .val span{font-size:14px;color:#7a7168}
+.taille input{width:100%;margin:14px 0 6px;accent-color:var(--rouge);height:28px}
+.regle{height:14px;background:repeating-linear-gradient(90deg,#b6ac9f 0 1px,transparent 1px 10%);border-bottom:1px solid #b6ac9f}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.champs textarea{grid-column:1/-1;min-height:96px;resize:vertical}
+.champs input,.champs textarea{width:100%;border:1px solid #cbc1b3;background:#fff;border-radius:10px;padding:13px 14px;font:inherit;font-size:16px;color:var(--encre);outline:none}
+.champs input:focus,.champs textarea:focus{border-color:var(--encre);box-shadow:0 0 0 3px rgba(19,17,16,.08)}
 
-.infos .g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.infos h3{font-size:15px;font-weight:600;color:var(--gris);margin-bottom:14px}
-.infos p{font-size:19px;line-height:1.45}
-.horaires{list-style:none;font-size:16px}
-.horaires li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--trait)}
-.horaires li.ferme span:last-child{color:#9a948c}
-.horaires li.auj{font-weight:600}
-.infos .liens{display:grid;gap:12px;margin-top:18px;justify-items:start}
-footer{border-top:1px solid var(--trait);padding:26px 0 34px;font-size:13px;color:var(--gris)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fiche{position:sticky;top:96px;background:var(--papier);border-radius:4px;padding:26px 24px 22px;box-shadow:0 30px 60px -28px rgba(0,0,0,.45),0 0 0 1px #e6ddd0}
+.fiche::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 7px -2px,transparent 7px,var(--papier) 7.5px) 0 0/14px 10px repeat-x}
+.fiche .ent{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:16px;border-bottom:1.5px dashed #cfc5b7}
+.fiche .ent img{height:46px;border-radius:5px}
+.fiche .ent div{text-align:right;font-size:12px;color:#7c7369;line-height:1.5}
+.fiche h4{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;letter-spacing:-.01em;margin:16px 0 4px}
+.fiche .num{font-size:12px;color:#8a8177}
+.fiche dl{margin:16px 0 18px}
+.fiche .l{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #ebe3d7;font-size:14px}
+.fiche dt{color:#8a8177;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.fiche dd{font-family:"IBM Plex Mono";font-size:14px;color:var(--encre);word-break:break-word}
+.fiche dd.vide{color:#b9afa3}
+.fiche dd.flash{animation:flash .6s}
+@keyframes flash{0%{background:#ffe0de}100%{background:transparent}}
+.fiche .btn{width:100%;justify-content:center;margin-top:4px}
+.fiche .btn[disabled]{background:#e3dbd0;color:#9a9086;box-shadow:none;cursor:not-allowed}
+.fiche .msg{font-size:13px;color:#7c7369;text-align:center;margin-top:10px}
+.fiche .msg.demo{color:var(--encre);background:#fff3d6;border-radius:8px;padding:10px 12px;text-align:left}
+.tampon{position:absolute;right:20px;top:120px;border:3px solid var(--rouge);color:var(--rouge);border-radius:8px;padding:6px 10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;letter-spacing:.04em;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;mix-blend-mode:multiply}
+.mini{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--encre);color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);font-size:14px;transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mini b{display:block;font-size:12px;color:#bdb5aa;font-weight:500}
+.mini span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58vw}
+.mini a{flex:none;background:var(--rouge);color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:9px}
+.mini.on{transform:none}
+@media (max-width:980px){.mini{display:flex}}
+
+/* salon */
+.salon .g{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:46px}
+.salon figure{position:relative;border-radius:16px;overflow:hidden}
+.salon figure img{width:100%;height:100%;object-fit:cover}
+.salon figcaption{position:absolute;left:14px;bottom:14px;background:rgba(19,17,16,.75);color:#fff;font-size:13px;padding:6px 10px;border-radius:6px}
+.salon .f1{aspect-ratio:3/2}
+.salon .col{display:grid;gap:18px}
+.salon .van{background:var(--rouge);border-radius:16px;padding:22px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;color:#fff}
+.salon .van img{border-radius:8px}
+.salon .van p{font-size:16px;line-height:1.45}
+.salon .van b{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;display:block;margin-bottom:4px}
+
+/* avis */
+.avis .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.avis figure{background:var(--encre2);border:1px solid #2a2523;border-radius:16px;padding:26px}
+.avis blockquote{font-size:18px;line-height:1.5;color:#ece5da}
+.avis figcaption{margin-top:20px;font-size:14px;color:var(--gris)}
+.avis .etoiles{color:var(--rouge);letter-spacing:2px;margin-bottom:14px;font-size:15px}
+.avis .haut{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.avis .note{font-family:"Bricolage Grotesque";font-weight:800;font-size:64px;line-height:1}
+.avis .note small{font-family:Figtree;font-weight:400;font-size:15px;color:var(--gris);margin-left:8px}
+
+/* accès */
+.acces .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.acces .bloc{background:#fff;border:1px solid #e0d7ca;border-radius:16px;padding:24px}
+.acces h3{font-size:14px;color:#7a7168;font-weight:600;margin-bottom:12px}
+.acces p{font-size:18px;line-height:1.45}
+.acces ul{list-style:none;font-size:15px}
+.acces li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee6da}
+.acces li.f span:last-child{color:#a99f92}
+.acces li.a{font-weight:700;color:var(--rouge)}
+.acces .lien{display:inline-block;margin-top:14px;font-weight:600;color:var(--encre);border-bottom:2px solid var(--rouge);text-decoration:none}
+footer{background:var(--encre);color:var(--gris);font-size:13px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.vu{opacity:1;transform:none}
 
 @media (max-width:980px){
- .barre nav a:not(.rdv){display:none}
- .trio{grid-template-columns:1fr 1fr;height:auto}
- .trio figure{aspect-ratio:3/4}
- .trio figure:first-child{display:none}
- .titre{grid-template-columns:1fr;gap:22px;padding:30px 0 64px}
- .grille{grid-template-columns:repeat(2,1fr);gap:26px 12px}
- .salon .g{grid-template-columns:1fr 1fr}
- .salon .txt{grid-column:1/-1;padding:16px 0 0}
- .avis .tete{grid-template-columns:1fr;gap:28px}
- .citations{grid-template-columns:1fr;gap:26px}
- .projet .g{grid-template-columns:1fr;gap:44px}
- .infos .g{grid-template-columns:1fr;gap:34px}
- section{padding:70px 0}
+ .tete nav a:not(.btn){display:none}
+ .heros{padding:34px 0 64px}
+ .heros .g{grid-template-columns:1fr;gap:40px}
+ .peau{justify-self:center}
+ .adr{left:-8px}
+ .styles .g,.projet .g,.salon .g{grid-template-columns:1fr}
+ .vitrine{min-height:420px}
+ .fiche{position:relative;top:0;transform:none}
+ .avis .g,.acces .g{grid-template-columns:1fr}
+ .sec{padding:76px 0}
 }
 @media (max-width:560px){
  .wrap{width:calc(100% - 32px)}
- .ligne-info{flex-direction:column;gap:4px}
- .marque span{display:none}
- .trio{gap:4px}
- .filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+ .logo span{display:none}
+ .heros h1{font-size:50px}
+ .heros .lead{font-size:17px}
+ .faits{gap:22px}
+ .faits b{font-size:22px}
+ .btn{height:50px}
+ .heros .btns{flex-direction:column}
+ .heros .btns .btn{width:100%;justify-content:center}
+ .peau{order:-1}
+ .cadre{aspect-ratio:1/1}
+ .heros .g{gap:30px}
+ .adr{display:none}
+ .cadre{max-height:none}
+ .liste b{font-size:20px}
+ .liste button{padding:14px}
+ .mur{columns:2;column-gap:10px}
+ .mur button{margin-bottom:10px}
+ .filtres{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
  .filtres::-webkit-scrollbar{display:none}
  .filtres button{white-space:nowrap}
- .piece .leg{font-size:13px;flex-direction:column;gap:0}
- .deux{grid-template-columns:1fr}
- .vis .scene{padding:16px 8px 0}
- .vis .nav{display:none}
+ .corps{grid-template-columns:120px 1fr;gap:16px;padding:14px}
+ .corps .choisi{font-size:24px}
+ .champs{grid-template-columns:1fr}
+ .vis{padding:60px 10px}
+ .vis .p,.vis .n{display:none}
+ .salon .van{grid-template-columns:80px 1fr}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="barre">
+<header class="tete">
  <div class="wrap">
-  <a class="marque" href="#"><img src="photos/logo.webp" alt="Logo Cochese Tampississapik Tattoo"><span>Cochese Tattoo</span></a>
-  <nav><a href="#realisations">Réalisations</a><a href="#salon">Le salon</a><a href="#avis">Avis</a><a href="#infos">Infos</a><a class="rdv" href="#projet">Proposer un projet</a></nav>
+  <a class="logo" href="#"><img src="photos/logo.webp" alt="Logo Cochese Tampississapik Tattoo"><span>Cochese Tattoo</span></a>
+  <nav><a href="#styles">Styles</a><a href="#book">Réalisations</a><a href="#salon">Le salon</a><a href="#acces">Horaires</a><a class="btn btn-r" href="#projet">Mon projet</a></nav>
  </div>
 </header>
 
 <main>
-<div class="ouv">
- <div class="wrap">
-  <div class="ligne-info"><span>112 rue Aristide Briand, Caudry</span><span id="etat"><i class="pt"></i>Horaires</span></div>
- </div>
- <div class="trio">
-  <figure><img src="photos/lion.webp" alt="Tatouage lion en noir et gris sur l'épaule"><figcaption>Lion</figcaption></figure>
-  <figure><img src="photos/camion.webp" alt="Le camion rouge de Cochese Tattoo"><figcaption>Le camion du salon</figcaption></figure>
-  <figure><img src="photos/loup.webp" alt="Tatouage loup en couleur"><figcaption>Loup</figcaption></figure>
- </div>
- <div class="wrap">
-  <div class="titre">
-   <h1>Tatouage et piercing <span>à Caudry.</span></h1>
-   <div>
-    <p>Du prénom sur le poignet au bras complet en noir et gris. Venez avec votre idée, on en parle au salon.</p>
-    <a class="lien" href="#projet">Proposer un projet <span aria-hidden="true">→</span></a>
+<section class="heros">
+ <div class="wrap g">
+  <div>
+   <h1 class="t">Tant pis<br>si ça <em>pique.</em></h1>
+   <p class="lead">Tatouage et piercing au 112 rue Aristide Briand, à Caudry. Du prénom en lettrage au lion sur l'épaule : vous venez avec une idée, vous repartez avec une pièce.</p>
+   <div class="btns"><a class="btn btn-r" href="#projet">Préparer mon projet</a><a class="btn btn-g" href="#book">Voir les réalisations</a></div>
+   <div class="faits">
+    <div><b>4,1 / 5</b><span>54 avis Google</span></div>
+    <div><b>32 pièces</b><span>dans le book</span></div>
+    <div class="ouv" id="ouv"><b>Horaires</b><span></span></div>
    </div>
   </div>
+  <div class="peau">
+   <div class="cadre" id="cadre" aria-label="Avant et après : le stencil puis le tatouage terminé">
+    <canvas id="stencil" width="562" height="1000"></canvas>
+    <img class="fini" id="fini" src="photos/lion.webp" alt="Tatouage lion en noir et gris sur l'épaule">
+    <span class="etiq g1 mono">STENCIL</span><span class="etiq g2 mono">TERMINÉ</span>
+    <span class="aiguille"></span>
+    <span class="poignee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+   </div>
+   <div class="adr"><b>112 rue Aristide Briand</b>Caudry</div>
+   <div class="note"><span>Glissez sur la photo : du stencil à l'encre.</span><span>Lion, épaule</span></div>
+  </div>
  </div>
-</div>
+</section>
 
-<section id="realisations">
+<section class="sec styles" id="styles">
  <div class="wrap">
-  <div class="entete"><h2>Réalisations</h2><small id="compte"></small></div>
+  <h2 class="t rv">Ce qui sort<br>de l'aiguille.</h2>
+  <p class="sous rv">Six styles qu'on retrouve dans le book du salon. Choisissez-en un pour voir une pièce.</p>
+  <div class="g">
+   <div class="liste rv" id="liste" role="tablist"></div>
+   <div class="vitrine rv" id="vitrine"><div class="bas"><span id="vitLeg"></span><a href="#book" id="vitLien">Voir tout le style</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec book clair" id="book">
+ <div class="wrap">
+  <div class="haut"><div><h2 class="t rv">Le book.</h2><p class="sous rv">Des pièces réalisées au salon. Touchez une photo pour l'agrandir.</p></div></div>
   <div class="filtres" id="filtres" role="group" aria-label="Filtrer par style"></div>
-  <div class="grille" id="grille"></div>
+  <div class="mur" id="mur"></div>
  </div>
 </section>
 
-<section class="salon" id="salon">
- <div class="wrap g">
-  <figure class="f1"><img src="photos/facade.webp" alt="La façade du salon, vitrine rouge et rideau peint"><figcaption>La vitrine, rue Aristide Briand</figcaption></figure>
-  <figure class="f2"><img src="photos/salon.webp" alt="L'intérieur du salon"><figcaption>À l'intérieur</figcaption></figure>
-  <div class="txt">
-   <h2>Le salon</h2>
-   <p>Une vitrine rouge, une porte bleue et un rideau peint à la bombe&#8239;: difficile de passer à côté au 112 rue Aristide Briand.</p>
-   <p>Tatouage et piercing, sur rendez-vous ou en passant les jours d'ouverture.</p>
-   <div class="van"><img src="photos/logo.webp" alt="" loading="lazy"><p>Et si vous croisez un camion rouge marqué «&#8239;Tampississapik&#8239;» dans Caudry, c'est le nôtre. Tant pis si ça pique.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="avis" id="avis">
+<section class="sec projet clair" id="projet" style="background:#ebe3d6">
  <div class="wrap">
-  <div class="tete">
-   <div class="note">4,1<small>sur 5, 54 avis Google</small></div>
-   <div class="citations">
-    <figure><blockquote>Plusieurs tatouages et piercings, jamais déçue. Il fait toujours mieux que ce qu'on lui demande. Mon homme et mon fils sont fidèles aussi.</blockquote><figcaption>Vanessa C.</figcaption></figure>
-    <figure><blockquote>Hygiène nickel, boulot soigné et accueil super sympa. Bravo l'artiste&#8239;!</blockquote><figcaption>Ch'deul Trojan Skin</figcaption></figure>
-    <figure><blockquote>Prix abordable, tatoueur au top aussi bien pour son travail que pour son relationnel.</blockquote><figcaption>Julien</figcaption></figure>
+  <h2 class="t rv">Votre projet,<br>sur une fiche.</h2>
+  <p class="sous rv">Remplissez en une minute, la fiche se complète en direct. Le salon la reçoit et vous répond pour en parler.</p>
+  <div class="g">
+   <div>
+    <div class="etape"><h3><em>1</em>C'est pour</h3><div class="puces" id="type"><button type="button" aria-pressed="true">Un tatouage</button><button type="button">Un piercing</button><button type="button">Une retouche</button></div></div>
+    <div class="etape"><h3><em>2</em>Où ?</h3>
+     <div class="corps">
+      <svg viewBox="0 0 200 430" id="silh" aria-label="Choisir l'emplacement sur le corps">
+       <ellipse class="n" cx="100" cy="34" rx="19" ry="24"/>
+       <path class="z" data-f="Cou" data-d="Nuque" d="M90 54h20l2 20H88z"/>
+       <path class="z" data-f="Épaule" data-d="Épaule" d="M86 76c-14 0-27 3-33 10-4 5-5 12-4 18l20-2 6-20z"/>
+       <path class="z" data-f="Épaule" data-d="Épaule" d="M114 76c14 0 27 3 33 10 4 5 5 12 4 18l-20-2-6-20z"/>
+       <path class="z" data-f="Poitrine" data-d="Haut du dos" d="M77 79h46l7 22-3 40H73l-3-40z"/>
+       <path class="z" data-f="Ventre" data-d="Bas du dos" d="M73 144h54l-2 26c-1 9 0 18 2 26H73c2-8 3-17 2-26z"/>
+       <path class="z" data-f="Bras" data-d="Bras" d="M49 107l20 2-3 56-20-2c-2-18-1-38 3-56z"/>
+       <path class="z" data-f="Bras" data-d="Bras" d="M151 107l-20 2 3 56 20-2c2-18 1-38-3-56z"/>
+       <path class="z" data-f="Avant-bras" data-d="Avant-bras" d="M46 166l20 2-4 60-15-1c-3-20-3-41-1-61z"/>
+       <path class="z" data-f="Avant-bras" data-d="Avant-bras" d="M154 166l-20 2 4 60 15-1c3-20 3-41 1-61z"/>
+       <path class="z" data-f="Main" data-d="Main" d="M47 230h15c2 8 1 18-3 26-5 5-11 3-13-3-2-8-1-16 1-23z"/>
+       <path class="z" data-f="Main" data-d="Main" d="M153 230h-15c-2 8-1 18 3 26 5 5 11 3 13-3 2-8 1-16-1-23z"/>
+       <path class="n" d="M73 199h54c2 10 3 20 2 32H71c-1-12 0-22 2-32z"/>
+       <path class="z" data-f="Cuisse" data-d="Arrière de la cuisse" d="M71 234h28l-2 86H77c-4-28-6-57-6-86z"/>
+       <path class="z" data-f="Cuisse" data-d="Arrière de la cuisse" d="M129 234h-28l2 86h20c4-28 6-57 6-86z"/>
+       <path class="z" data-f="Mollet" data-d="Mollet" d="M77 324h20l-1 74H82c-5-24-6-50-5-74z"/>
+       <path class="z" data-f="Mollet" data-d="Mollet" d="M123 324h-20l1 74h14c5-24 6-50 5-74z"/>
+       <path class="z" data-f="Pied" data-d="Cheville" d="M82 401h14l1 14c-6 4-17 4-21 0z"/>
+       <path class="z" data-f="Pied" data-d="Cheville" d="M118 401h-14l-1 14c6 4 17 4 21 0z"/>
+      </svg>
+      <div>
+       <div class="cote" role="group" aria-label="Vue"><button type="button" aria-pressed="true" id="face">Face</button><button type="button" id="dos">Dos</button></div>
+       <div class="choisi" id="choisi">Touchez une zone</div>
+       <p class="aide" id="aideZone">Bras, épaule, dos, jambe… choisissez sur la silhouette.</p>
+      </div>
+     </div>
+    </div>
+    <div class="etape"><h3><em>3</em>Quelle taille ?</h3>
+     <div class="taille"><div class="val"><b id="cm">8 cm</b><span id="comp">la taille d'une carte bancaire</span></div><input type="range" id="range" min="2" max="40" value="8" aria-label="Taille en centimètres"><div class="regle"></div></div>
+    </div>
+    <div class="etape"><h3><em>4</em>Le style</h3><div class="puces" id="style"></div></div>
+    <div class="etape"><h3><em>5</em>Votre idée</h3>
+     <div class="champs"><textarea id="idee" placeholder="Ex. : une rose avec le prénom de ma fille, en noir et gris"></textarea><input id="prenom" placeholder="Votre prénom" autocomplete="given-name"><input id="email" type="email" placeholder="Votre email" autocomplete="email" inputmode="email"></div>
+    </div>
+   </div>
+   <aside class="fiche" id="fiche">
+    <div class="ent"><img src="photos/logo.webp" alt=""><div>112 rue Aristide Briand<br>59540 Caudry</div></div>
+    <h4>Fiche projet</h4>
+    <div class="num mono" id="num"></div>
+    <dl>
+     <div class="l"><dt>Projet</dt><dd id="fType">Tatouage</dd></div>
+     <div class="l"><dt>Zone</dt><dd id="fZone" class="vide">à choisir</dd></div>
+     <div class="l"><dt>Taille</dt><dd id="fTaille">8 cm</dd></div>
+     <div class="l"><dt>Style</dt><dd id="fStyle" class="vide">à choisir</dd></div>
+     <div class="l"><dt>Idée</dt><dd id="fIdee" class="vide">à décrire</dd></div>
+     <div class="l"><dt>Client</dt><dd id="fClient" class="vide">prénom et email</dd></div>
+    </dl>
+        <button class="btn btn-r" id="envoi" type="button" disabled>Envoyer la fiche au salon</button>
+    <p class="msg" id="msg">Choisissez au moins la zone et décrivez votre idée.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec salon" id="salon">
+ <div class="wrap">
+  <h2 class="t rv">La boutique<br>au rideau peint.</h2>
+  <p class="sous rv">Vitrine rouge, porte bleue, rideau tagué : au 112 rue Aristide Briand, impossible de passer à côté.</p>
+  <div class="g">
+   <figure class="f1 rv"><img src="photos/facade.webp" alt="La façade du salon avec sa vitrine rouge et son rideau peint"><figcaption>La vitrine, rue Aristide Briand</figcaption></figure>
+   <div class="col">
+    <figure class="rv" style="aspect-ratio:4/3"><img src="photos/salon.webp" alt="L'intérieur du salon" style="object-position:50% 40%"><figcaption>À l'intérieur</figcaption></figure>
+    <div class="van rv"><img src="photos/camion.webp" alt="Le camion rouge Cochese Tampississapik Tattoo"><p><b>Tampississapik</b>Le camion rouge aux os croisés qui roule dans Caudry, c'est aussi celui du salon.</p></div>
    </div>
   </div>
  </div>
 </section>
 
-<section class="projet" id="projet">
- <div class="wrap g">
-  <div class="intro">
-   <h2>Proposer un projet</h2>
-   <p>Décrivez votre idée en quelques mots. Le salon vous répond pour en discuter et fixer un rendez-vous.</p>
-   <ol><li>Vous décrivez votre idée</li><li>On en parle ensemble</li><li>On fixe le rendez-vous</li></ol>
+<section class="sec avis" id="avis" style="padding-top:0">
+ <div class="wrap">
+  <div class="haut"><h2 class="t rv">Ils sont<br>revenus.</h2><div class="note rv">4,1<small>sur 5 · 54 avis Google</small></div></div>
+  <div class="g">
+   <figure class="rv"><blockquote>Plusieurs tatouages et piercings, jamais déçue. Il fait toujours mieux que ce qu'on lui demande. Mon homme et mon fils sont fidèles aussi.</blockquote><figcaption>Vanessa C.</figcaption></figure>
+   <figure class="rv"><blockquote>Hygiène nickel, boulot soigné et accueil super sympa. Bravo l'artiste&#8239;!</blockquote><figcaption>Ch'deul Trojan Skin</figcaption></figure>
+   <figure class="rv"><blockquote>Prix abordable, tatoueur au top aussi bien pour son travail que pour son relationnel.</blockquote><figcaption>Julien</figcaption></figure>
   </div>
-  <form id="form" novalidate>
-   <fieldset class="champ"><legend>C'est pour</legend>
-    <div class="radios"><label><input type="radio" name="type" value="Tatouage" checked><span>Un tatouage</span></label><label><input type="radio" name="type" value="Piercing"><span>Un piercing</span></label><label><input type="radio" name="type" value="Retouche"><span>Une retouche</span></label></div>
-   </fieldset>
-   <div class="champ"><label for="idee">Votre idée</label><textarea id="idee" placeholder="Ex. : une rose avec un prénom, en noir et gris"></textarea></div>
-   <div class="deux">
-    <div class="champ"><label for="zone">Emplacement</label><select id="zone"><option>Avant-bras</option><option>Bras</option><option>Épaule</option><option>Dos</option><option>Jambe</option><option>Main ou doigts</option><option>Oreille</option><option>Autre</option></select></div>
-    <div class="champ"><label for="taille">Taille</label><select id="taille"><option>Petite (moins de 5 cm)</option><option>Moyenne (environ 10 cm)</option><option>Grande</option><option>Je ne sais pas encore</option></select></div>
-   </div>
-   <div class="deux">
-    <div class="champ"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div>
-    <div class="champ"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" inputmode="email"></div>
-   </div>
-   <button class="envoyer" type="submit">Envoyer ma demande</button>
-   <p class="retour" id="retour" role="status"></p>
-  </form>
  </div>
 </section>
 
-<section class="infos" id="infos">
- <div class="wrap g">
-  <div><h3>Adresse</h3><p>112 rue Aristide Briand<br>59540 Caudry</p><div class="liens"><a class="lien" href="https://www.google.com/maps/search/?api=1&query=Cochese+Tattoo+112+rue+Aristide+Briand+Caudry" target="_blank" rel="noopener">Itinéraire</a></div></div>
-  <div><h3>Horaires</h3><ul class="horaires" id="horaires"></ul></div>
-  <div><h3>Suivre le salon</h3><p>Les dernières pièces sont publiées sur Facebook.</p><div class="liens"><a class="lien" href="https://www.facebook.com/CocheseTattoo" target="_blank" rel="noopener">Facebook</a></div></div>
+<section class="sec acces clair" id="acces">
+ <div class="wrap">
+  <h2 class="t rv">Passer au salon.</h2>
+  <div class="g">
+   <div class="bloc rv"><h3>Adresse</h3><p>112 rue Aristide Briand<br>59540 Caudry</p><a class="lien" href="https://www.google.com/maps/search/?api=1&query=Cochese+Tattoo+112+rue+Aristide+Briand+Caudry" target="_blank" rel="noopener">Itinéraire</a></div>
+   <div class="bloc rv"><h3>Horaires</h3><ul id="horaires"></ul></div>
+   <div class="bloc rv"><h3>Nouvelles pièces</h3><p>Le salon publie ses dernières réalisations sur Facebook.</p><a class="lien" href="https://www.facebook.com/CocheseTattoo" target="_blank" rel="noopener">Page Facebook</a></div>
+  </div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Cochese Tattoo, Caudry</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="mini" id="mini" aria-hidden="true"><div><b>Ma fiche projet</b><span id="miniTxt">Zone à choisir</span></div><a href="#fiche">Voir la fiche</a></div>
+<footer><div class="wrap"><span>Cochese Tattoo · Caudry</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div></footer>
 
-<div class="vis" id="vis" role="dialog" aria-modal="true" aria-label="Photo agrandie">
- <div class="scene"><img id="visImg" alt=""></div>
- <button class="nav prec" id="prec" aria-label="Photo précédente">←</button>
- <button class="nav suiv" id="suiv" aria-label="Photo suivante">→</button>
- <div class="bas"><p id="visLeg"></p><button class="fermer" id="fermer">Fermer</button></div>
-</div>
+<div class="vis" id="vis" role="dialog" aria-modal="true" aria-label="Photo agrandie"><img id="visImg" alt=""><button class="x" id="vx" aria-label="Fermer">✕</button><button class="p" id="vp" aria-label="Précédente">←</button><button class="n" id="vn" aria-label="Suivante">→</button><p id="visLeg"></p></div>
 
 <script>
 (function(){
+ /* ---------- stencil ---------- */
+ var cadre=document.getElementById('cadre'),cv=document.getElementById('stencil'),fini=document.getElementById('fini');
+ var src=new Image();src.src='photos/lion.webp';
+ function dessiner(){
+  var w=cv.width,h=cv.height,c=cv.getContext('2d');
+  c.fillStyle='#efe6d8';c.fillRect(0,0,w,h);
+  try{
+   var t=document.createElement('canvas');t.width=w;t.height=h;var tc=t.getContext('2d');tc.drawImage(src,0,0,w,h);
+   var d=tc.getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+   for(var i=0;i<w*h;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
+   var b=new Float32Array(w*h);
+   for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var k=y*w+x;b[k]=(g[k]*4+(g[k-1]+g[k+1]+g[k-w]+g[k+w])*2+g[k-w-1]+g[k-w+1]+g[k+w-1]+g[k+w+1])/16}
+   var o=c.getImageData(0,0,w,h),od=o.data;
+   for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){k=y*w+x;
+    var gx=-b[k-w-1]-2*b[k-1]-b[k+w-1]+b[k-w+1]+2*b[k+1]+b[k+w+1];
+    var gy=-b[k-w-1]-2*b[k-w]-b[k-w+1]+b[k+w-1]+2*b[k+w]+b[k+w+1];
+    var m=Math.sqrt(gx*gx+gy*gy);if(m>78){var a=Math.min(1,(m-78)/80),p=k*4;
+     od[p]=od[p]*(1-a)+93*a;od[p+1]=od[p+1]*(1-a)+71*a;od[p+2]=od[p+2]*(1-a)+181*a}}
+   c.putImageData(o,0,0);
+  }catch(e){c.globalAlpha=.55;c.filter='grayscale(1) contrast(1.6) brightness(1.5)';c.drawImage(src,0,0,w,h)}
+ }
+ var X=0;function poser(v){X=Math.max(0,Math.min(100,v));cadre.style.setProperty('--x',X+'%')}
+ poser(0);
+ function intro(){
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduit){poser(50);cadre.classList.add('pret');return}
+  poser(100);var t0=null;
+  setTimeout(function(){requestAnimationFrame(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1900),e=1-Math.pow(1-p,3);poser(100-e*50);if(p<1&&!touche)requestAnimationFrame(f);else cadre.classList.add('pret')})},650);
+ }
+ var touche=false;
+ src.onload=function(){dessiner();intro()};if(src.complete&&src.naturalWidth){dessiner();intro()}
+ var drag=false;
+ function pos(e){var r=cadre.getBoundingClientRect();poser((e.clientX-r.left)/r.width*100)}
+ cadre.addEventListener('pointerdown',function(e){drag=true;touche=true;cadre.classList.add('pret');pos(e)});
+ window.addEventListener('pointermove',function(e){if(drag)pos(e)});
+ window.addEventListener('pointerup',function(){drag=false});
+ cadre.addEventListener('mousemove',function(e){if(!drag&&e.pointerType!=='touch'&&cadre.classList.contains('pret')){touche=true;pos(e)}});
+
+ /* ---------- données ---------- */
  var P=[['lion','Animaux','Lion'],['roses-crane','Roses','Crâne et roses'],['hugo','Lettrage','Hugo'],['pin-up','Old school','Pin-up'],
  ['bouddha','Réalisme','Bouddha'],['loup-capteur','Animaux','Loup et capteur de rêves'],['mandala','Ornemental','Mandala'],['ingrid','Lettrage','Ingrid'],
  ['harley','Réalisme','Portrait'],['roses','Roses','Roses'],['fee','Old school','Fée'],['chien','Animaux','Portrait de chien'],
@@ -282,38 +463,82 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  ['felin','Animaux','Félin'],['enfant','Réalisme','Enfant'],['boussole','Ornemental','Boussole'],['couronne','Roses','Couronne et roses'],
  ['chats','Animaux','Chats'],['jack','Old school','Jack'],['dragon','Animaux','Dragon'],['banderole','Lettrage','Banderole'],
  ['chateau','Réalisme','Château'],['phalanges','Old school','Phalanges'],['loup','Animaux','Loup'],['cloche','Lettrage','Cloche']];
- var g=document.getElementById('grille'),f=document.getElementById('filtres'),compte=document.getElementById('compte');
- P.forEach(function(p,i){
-  var b=document.createElement('button');b.className='piece';b.type='button';b.dataset.cat=p[1];b.dataset.i=i;
-  b.innerHTML='<div class="cadre"><img loading="lazy" src="photos/'+p[0]+'.webp" alt="Tatouage '+p[2].toLowerCase()+'"></div><div class="leg"><span>'+p[2]+'</span><span>'+p[1]+'</span></div>';
-  var im=b.querySelector('img');if(im.complete)im.classList.add('ok');else im.onload=function(){im.classList.add('ok')};
-  b.onclick=function(){ouvrir(i)};g.appendChild(b);
+ var S=[['Réalisme','Portraits, visages, scènes','harley'],['Animaux','Lion, loup, cerf, chien…','loup'],['Roses','Seules ou avec crâne, bijou, couronne','roses-crane'],['Lettrage','Prénoms, dates, banderoles','hugo'],['Old school','Pin-up, fée, cartes','pin-up'],['Ornemental','Mandala, géométrique, dentelle','mandala']];
+ function nb(c){return P.filter(function(p){return p[1]===c}).length}
+
+ /* ---------- styles ---------- */
+ var liste=document.getElementById('liste'),vit=document.getElementById('vitrine'),vl=document.getElementById('vitLeg'),imgs={};
+ S.forEach(function(s,i){
+  var im=document.createElement('img');im.src='photos/'+s[2]+'.webp';im.alt='Tatouage style '+s[0].toLowerCase();vit.insertBefore(im,vit.firstChild);imgs[s[0]]=im;
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<span><b>'+s[0]+'</b><small>'+s[1]+'</small></span><i>'+nb(s[0])+' pièces</i>';
+  b.onmouseenter=b.onfocus=b.onclick=function(){choisirStyle(s[0])};liste.appendChild(b);
  });
- var cats=['Tout','Animaux','Réalisme','Roses','Lettrage','Old school','Ornemental'];
- function maj(c){var n=0;[].forEach.call(g.children,function(el){var v=c==='Tout'||el.dataset.cat===c;el.hidden=!v;if(v)n++});compte.textContent=n+(n>1?' pièces':' pièce');[].forEach.call(f.children,function(b){b.setAttribute('aria-pressed',b.textContent===c)})}
- cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){maj(c)};f.appendChild(b)});
- maj('Tout');
+ var styleCourant='Réalisme';
+ function choisirStyle(c){styleCourant=c;[].forEach.call(liste.children,function(b,i){b.setAttribute('aria-selected',S[i][0]===c)});for(var k in imgs)imgs[k].classList.toggle('on',k===c);
+  var s=S.filter(function(x){return x[0]===c})[0],p=P.filter(function(x){return x[0]===s[2]})[0];vl.textContent=p[2]+' · '+c}
+ choisirStyle('Réalisme');
+ document.getElementById('vitLien').onclick=function(){filtrer(styleCourant)};
 
- var vis=document.getElementById('vis'),vi=document.getElementById('visImg'),vl=document.getElementById('visLeg'),cur=0;
- function vus(){return [].filter.call(g.children,function(e){return !e.hidden}).map(function(e){return +e.dataset.i})}
- function montrer(i){cur=i;vi.src='photos/'+P[i][0]+'.webp';vi.alt='Tatouage '+P[i][2].toLowerCase();vl.innerHTML=P[i][2]+' <span>· '+P[i][1]+'</span>'}
- function ouvrir(i){montrer(i);vis.classList.add('ouvert');document.body.style.overflow='hidden';document.getElementById('fermer').focus()}
- function fermer(){vis.classList.remove('ouvert');document.body.style.overflow=''}
+ /* ---------- book ---------- */
+ var mur=document.getElementById('mur'),fil=document.getElementById('filtres');
+ P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.dataset.c=p[1];b.dataset.i=i;b.innerHTML='<img loading="lazy" src="photos/'+p[0]+'.webp" alt="Tatouage '+p[2].toLowerCase()+'"><span>'+p[2]+'</span>';b.onclick=function(){ouvrir(i)};mur.appendChild(b)});
+ ['Tout'].concat(S.map(function(s){return s[0]})).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){filtrer(c)};fil.appendChild(b)});
+ function filtrer(c){[].forEach.call(mur.children,function(b){b.hidden=!(c==='Tout'||b.dataset.c===c)});[].forEach.call(fil.children,function(b){b.setAttribute('aria-pressed',b.textContent===c)})}
+ filtrer('Tout');
+ var vis=document.getElementById('vis'),vi=document.getElementById('visImg'),vleg=document.getElementById('visLeg'),cur=0;
+ function vus(){return [].filter.call(mur.children,function(b){return !b.hidden}).map(function(b){return +b.dataset.i})}
+ function montrer(i){cur=i;vi.src='photos/'+P[i][0]+'.webp';vi.alt='Tatouage '+P[i][2].toLowerCase();vleg.textContent=P[i][2]+' · '+P[i][1]}
+ function ouvrir(i){montrer(i);vis.classList.add('on');document.body.style.overflow='hidden'}
+ function fermer(){vis.classList.remove('on');document.body.style.overflow=''}
  function pas(d){var l=vus(),k=l.indexOf(cur);montrer(l[(k+d+l.length)%l.length])}
- document.getElementById('fermer').onclick=fermer;document.getElementById('prec').onclick=function(){pas(-1)};document.getElementById('suiv').onclick=function(){pas(1)};
- vis.addEventListener('click',function(e){if(e.target===vis||e.target.classList.contains('scene'))fermer()});
- document.addEventListener('keydown',function(e){if(!vis.classList.contains('ouvert'))return;if(e.key==='Escape')fermer();if(e.key==='ArrowLeft')pas(-1);if(e.key==='ArrowRight')pas(1)});
- var x0=null;vis.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
- vis.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)pas(dx<0?1:-1);x0=null});
+ document.getElementById('vx').onclick=fermer;document.getElementById('vp').onclick=function(){pas(-1)};document.getElementById('vn').onclick=function(){pas(1)};
+ vis.onclick=function(e){if(e.target===vis)fermer()};
+ document.addEventListener('keydown',function(e){if(!vis.classList.contains('on'))return;if(e.key==='Escape')fermer();if(e.key==='ArrowLeft')pas(-1);if(e.key==='ArrowRight')pas(1)});
+ var x0=null;vis.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});vis.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)pas(dx<0?1:-1);x0=null});
 
+ /* ---------- fiche ---------- */
+ var F={type:'Tatouage',zone:'',taille:8,style:'',idee:'',prenom:'',email:''},dos=false;
+ var d=new Date();document.getElementById('num').textContent='N° '+(d.getMonth()+1)*100+d.getDate()+' · '+d.toLocaleDateString('fr-FR');
+ function flash(id,txt,vide){var el=document.getElementById(id);if(el.textContent===txt)return;el.textContent=txt;el.classList.toggle('vide',!!vide);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+ function puces(id,vals,cb){var box=document.getElementById(id);if(vals){vals.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;box.appendChild(b)})}
+  [].forEach.call(box.children,function(b){b.onclick=function(){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed',x===b)});cb(b.textContent)}})}
+ puces('type',null,function(v){F.type=v.replace(/^Un(e)? /,'').replace(/^./,function(c){return c.toUpperCase()});maj()});
+ puces('style',S.map(function(s){return s[0]}).concat(['Je ne sais pas']),function(v){F.style=v;maj()});
+ var zones=document.querySelectorAll('#silh .z'),choisi=document.getElementById('choisi');
+ zones.forEach(function(z){z.addEventListener('click',function(){zones.forEach(function(x){x.classList.remove('on')});z.classList.add('on');F.zone=z.getAttribute(dos?'data-d':'data-f');F.zEl=z;choisi.textContent=F.zone;maj()})});
+ function vue(v){dos=v;document.getElementById('face').setAttribute('aria-pressed',!v);document.getElementById('dos').setAttribute('aria-pressed',v);if(F.zEl){F.zone=F.zEl.getAttribute(v?'data-d':'data-f');choisi.textContent=F.zone;maj()}}
+ document.getElementById('face').onclick=function(){vue(false)};document.getElementById('dos').onclick=function(){vue(true)};
+ var range=document.getElementById('range'),comp=document.getElementById('comp');
+ function compar(c){return c<=4?'la taille d\'une pièce de 2 €':c<=9?'la taille d\'une carte bancaire':c<=15?'la taille d\'une main':c<=25?'un avant-bras':'une grande pièce, en plusieurs séances'}
+ range.oninput=function(){F.taille=+range.value;document.getElementById('cm').textContent=F.taille+' cm';comp.textContent=compar(F.taille);maj()};
+ ['idee','prenom','email'].forEach(function(id){document.getElementById(id).addEventListener('input',function(e){F[id]=e.target.value.trim();maj()})});
+ var fiche=document.getElementById('fiche'),envoi=document.getElementById('envoi'),msg=document.getElementById('msg');
+ function maj(){
+  flash('fType',F.type);flash('fZone',F.zone||'à choisir',!F.zone);flash('fTaille',F.taille+' cm · '+compar(F.taille));
+  flash('fStyle',F.style||'à choisir',!F.style);flash('fIdee',F.idee?(F.idee.length>90?F.idee.slice(0,90)+'…':F.idee):'à décrire',!F.idee);
+  var cl=[F.prenom,F.email].filter(Boolean).join(' · ');flash('fClient',cl||'prénom et email',!cl);
+  var ok=F.zone&&F.idee.length>2;envoi.disabled=!ok;fiche.classList.toggle('prete',ok&&!!F.prenom);
+  msg.className='msg';msg.textContent=ok?'Prêt à partir.':'Choisissez au moins la zone et décrivez votre idée.';
+ }
+ var mini=document.getElementById('mini'),mt=document.getElementById('miniTxt'),inProj=false,inFiche=false;
+ function majMini(){mt.textContent=[F.zone||'Zone à choisir',F.taille+' cm',F.style].filter(Boolean).join(' · ');mini.classList.toggle('on',inProj&&!inFiche)}
+ new IntersectionObserver(function(e){inProj=e[0].isIntersecting;majMini()},{threshold:0.05}).observe(document.querySelector('#projet .g > div'));
+ new IntersectionObserver(function(e){inFiche=e[0].isIntersecting;majMini()},{threshold:0.15}).observe(fiche);
+ var _m=maj;maj=function(){_m();majMini()};
+ envoi.onclick=function(){msg.className='msg demo';msg.textContent='Ceci est une démo : sur votre vrai site, cette fiche vous arriverait directement par email, prête à être lue.'};
+ maj();
+
+ /* ---------- horaires ---------- */
  var H=[['Lundi','14h – 19h'],['Mardi',''],['Mercredi',''],['Jeudi','14h – 19h'],['Vendredi',''],['Samedi',''],['Dimanche','']];
- var now=new Date(),auj=(now.getDay()+6)%7,ul=document.getElementById('horaires');
- H.forEach(function(h,i){var li=document.createElement('li');if(!h[1])li.className='ferme';if(i===auj)li.className+=' auj';li.innerHTML='<span>'+h[0]+'</span><span>'+(h[1]||'Fermé')+'</span>';ul.appendChild(li)});
- var e=document.getElementById('etat'),hm=now.getHours()+now.getMinutes()/60,ouvert=H[auj][1]&&hm>=14&&hm<19;
- e.innerHTML='<i class="pt'+(ouvert?' on':'')+'"></i>'+(ouvert?'<b>Ouvert</b> jusqu\'à 19h':H[auj][1]?'Aujourd\'hui 14h – 19h':'Fermé aujourd\'hui · ouvert lundi et jeudi, 14h – 19h');
+ var auj=(d.getDay()+6)%7,ul=document.getElementById('horaires');
+ H.forEach(function(h,i){var li=document.createElement('li');li.className=(h[1]?'':'f')+(i===auj?' a':'');li.innerHTML='<span>'+h[0]+'</span><span>'+(h[1]||'Fermé')+'</span>';ul.appendChild(li)});
+ var hm=d.getHours()+d.getMinutes()/60,ouvert=!!H[auj][1]&&hm>=14&&hm<19,ov=document.getElementById('ouv');
+ ov.classList.toggle('on',ouvert);ov.querySelector('b').textContent=ouvert?'Ouvert':'Fermé';
+ ov.querySelector('span').textContent=ouvert?'jusqu\'à 19h aujourd\'hui':'ouvert lundi et jeudi, 14h – 19h';
 
- document.getElementById('form').addEventListener('submit',function(ev){ev.preventDefault();var r=document.getElementById('retour');
-  r.textContent='Ceci est une démo : sur votre vrai site, cette demande vous arriverait directement par email, avec l\'idée, l\'emplacement et la taille.';r.classList.add('vu')});
+ /* ---------- apparition ---------- */
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
