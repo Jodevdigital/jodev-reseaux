@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cochese Tattoo · Tampississapik · Caudry</title>
+<meta name="theme-color" content="#b3141a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#b3141a;--rouge2:#8c0f14;--noir:#121011;--noir2:#1c191a;--creme:#f0e7d6;--chrome:#c9c6c0;--gris:#8f8a83}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--noir);color:var(--creme);font:400 17px/1.55 Barlow,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:.95;letter-spacing:.005em}
+.cond{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font:700 16px "Barlow Condensed";text-transform:uppercase;letter-spacing:.08em;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-r{background:var(--rouge);color:#fff;box-shadow:0 4px 0 var(--rouge2)}
+.btn-r:hover{background:#cc1a21}
+.btn-c{background:var(--creme);color:var(--noir);box-shadow:0 4px 0 #b9ad97}
+.btn-l{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px var(--creme)}
+.btn-l:hover{background:var(--creme);color:var(--noir)}
+
+/* ---------- barre ---------- */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s}
+header.plein{background:rgba(18,16,17,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;text-decoration:none}
+.logo span{color:var(--rouge)}
+nav{display:flex;gap:26px;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:#ff6b6f}
+header .btn{padding:10px 16px;font-size:14px}
+
+/* ---------- HERO : le mur de flashs ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:90px 0 60px}
+.mur{position:absolute;inset:-4%;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;transform:rotate(-4deg)}
+.mur img{width:100%;aspect-ratio:3/4;object-fit:cover;opacity:0;transform:scale(1.25) rotate(var(--r,0deg));filter:grayscale(.2) brightness(.8);animation:pose .5s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d,0s)}
+@keyframes pose{to{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(18,16,17,.72) 0%,rgba(18,16,17,.45) 75%)}
+.centre{position:relative;z-index:2;text-align:center;padding:0 20px}
+.badge{width:min(520px,82vw);margin:0 auto;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.08);opacity:0;transform:translateY(-60px) rotate(-6deg) scale(1.1);animation:tombe .8s cubic-bezier(.2,1.4,.4,1) 1.5s forwards}
+@keyframes tombe{to{opacity:1;transform:rotate(-2deg)}}
+.hero h1{font-size:clamp(46px,7.6vw,110px);margin:34px 0 14px;opacity:0;animation:monte .7s ease 2.1s forwards}
+.hero h1 em{font-style:normal;color:#ff4148;text-shadow:0 0 30px rgba(179,20,26,.5)}
+.hero .sous{font-size:19px;max-width:600px;margin:0 auto 28px;color:#ddd3c2;opacity:0;animation:monte .7s ease 2.3s forwards}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:monte .7s ease 2.45s forwards}
+.hero .meta{margin-top:26px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:var(--chrome);font-size:15px;opacity:0;animation:monte .7s ease 2.6s forwards}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.passer{position:absolute;right:18px;bottom:18px;z-index:3;background:rgba(0,0,0,.4);color:var(--chrome);border:1px solid rgba(255,255,255,.2);padding:8px 14px;font:600 13px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+body.vite .mur img,body.vite .badge,body.vite .hero h1,body.vite .hero .sous,body.vite .hero .ctas,body.vite .hero .meta{animation-delay:0s!important;animation-duration:.01s!important}
+
+/* ---------- bande rouge défilante ---------- */
+.bande{background:var(--rouge);color:#fff;overflow:hidden;border-block:3px solid #1a0405;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3}
+.bande div{display:flex;gap:42px;width:max-content;padding:14px 0;animation:defile 28s linear infinite;font-size:30px}
+.bande span::after{content:"✦";margin-left:42px;color:#ffd2d3}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- LA BOUTIQUE ---------- */
+.boutique{padding:120px 0 100px}
+.boutique .g{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.boutique h2{font-size:clamp(40px,5vw,72px);margin-bottom:22px}
+.boutique h2 em{font-style:normal;color:#ff4148}
+.boutique p{color:#d6ccbb;font-size:18px;max-width:520px}
+.boutique p+p{margin-top:14px}
+.photo-tilt{position:relative}
+.photo-tilt img{width:100%;aspect-ratio:3/2;object-fit:cover;border:10px solid var(--creme);box-shadow:0 30px 50px rgba(0,0,0,.5);transform:rotate(2deg)}
+.photo-tilt .scotch{position:absolute;top:-14px;left:50%;width:120px;height:30px;background:rgba(240,231,214,.55);transform:translateX(-50%) rotate(-3deg)}
+.photo-tilt figcaption{position:absolute;right:-8px;bottom:-22px;background:var(--rouge);color:#fff;padding:8px 14px;transform:rotate(-3deg);font-size:15px}
+.chiffres{display:flex;gap:40px;margin-top:34px}
+.chiffres div{color:var(--gris);font-size:15px}
+.chiffres b{display:block;font-family:"Alfa Slab One";font-weight:400;font-size:48px;color:var(--creme);line-height:1}
+
+/* ---------- LE MUR (galerie filtrable) ---------- */
+.galerie{padding:100px 0 110px;background:var(--noir2);border-top:3px solid var(--rouge)}
+.galerie .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px;flex-wrap:wrap}
+.galerie h2{font-size:clamp(40px,5vw,72px)}
+.galerie .tete p{color:var(--gris);max-width:380px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;position:sticky;top:64px;z-index:5;background:var(--noir2);padding:10px 0}
+.filtres button{background:transparent;color:var(--creme);border:2px solid #3b3537;padding:9px 16px;font:600 15px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.filtres button:hover{border-color:var(--creme)}
+.filtres button.on{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.filtres button sup{font-size:11px;margin-left:4px;opacity:.7}
+.grille{columns:4;column-gap:12px}
+.grille figure{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;cursor:zoom-in;transition:opacity .35s,transform .35s}
+.grille figure.cache{display:none}
+.grille figure.entre{animation:entre .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes entre{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.grille img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.grille figure:hover img{transform:scale(1.05)}
+.grille figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px;opacity:0;transition:opacity .25s}
+.grille figure:hover figcaption{opacity:1}
+#boite{position:fixed;inset:0;z-index:90;background:rgba(10,8,9,.94);display:none;place-items:center;padding:20px}
+#boite.on{display:grid}
+#boite img{max-height:86vh;max-width:92vw;border:8px solid var(--creme)}
+#boite button{position:absolute;top:16px;right:16px;background:var(--rouge);color:#fff;border:0;width:46px;height:46px;font-size:24px;cursor:pointer}
+
+/* ---------- BON DE COMMANDE ---------- */
+.commande{padding:110px 0;background:var(--rouge);position:relative;overflow:hidden}
+.commande::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M0 0L300 300M0 0L300 150M0 0L150 300M0 0L300 60M0 0L60 300'/%3E%3Cpath d='M60 0Q50 50 0 60M120 0Q100 100 0 120M190 0Q160 160 0 190M260 0Q220 220 0 260'/%3E%3C/g%3E%3C/svg%3E") 0 0/300px no-repeat}
+.commande .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center;position:relative}
+.commande h2{font-size:clamp(42px,5.4vw,80px);color:#fff}
+.commande .g>div>p{color:#ffe0e1;font-size:18px;margin-top:18px;max-width:440px}
+.ticket{background:var(--creme);color:var(--noir);padding:30px 30px 26px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1deg);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--creme) 7.5px) 0 0/16px 12px repeat-x}
+.ticket::before{top:-12px;transform:scaleY(-1)}
+.ticket::after{bottom:-12px}
+.ticket .ent{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #b9ad97;padding-bottom:12px;margin-bottom:18px}
+.ticket .ent b{font-family:"Alfa Slab One";font-weight:400;font-size:24px}
+.ticket .ent span{color:#7c7469;font-size:14px}
+.champ{margin-bottom:18px}
+.champ label,.champ .lab{display:block;font:600 14px "Barlow Condensed";letter-spacing:.1em;text-transform:uppercase;color:#6d655b;margin-bottom:8px}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix button{background:#fff;border:2px solid #d8ccb6;color:var(--noir);font:600 15px Barlow;padding:8px 13px;cursor:pointer;transition:all .15s}
+.choix button:hover{border-color:#9d917c}
+.choix button.on{background:var(--noir);border-color:var(--noir);color:var(--creme)}
+.ticket textarea,.ticket input{width:100%;border:2px solid #d8ccb6;background:#fff;font:400 16px Barlow;padding:11px 13px;color:var(--noir);resize:vertical}
+.ticket textarea:focus,.ticket input:focus{outline:none;border-color:var(--noir)}
+.ticket .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ticket .bas{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px dashed #b9ad97;padding-top:18px;margin-top:6px;flex-wrap:wrap}
+.tampon{font-family:"Alfa Slab One";color:var(--rouge);border:3px solid var(--rouge);padding:4px 10px;transform:rotate(-8deg);font-size:15px;opacity:.25;transition:opacity .3s,transform .3s}
+.tampon.ok{opacity:1;transform:rotate(-8deg) scale(1.08)}
+
+/* ---------- AVIS ---------- */
+.avis{padding:110px 0}
+.avis .tete{display:flex;align-items:flex-end;gap:26px;margin-bottom:46px;flex-wrap:wrap}
+.avis .note{font-size:clamp(90px,11vw,150px);color:#ff4148;line-height:.8}
+.avis .tete p{color:var(--gris)}
+.avis .tete p b{display:block;color:var(--creme);font-size:22px}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.carte{background:var(--noir2);border-left:4px solid var(--rouge);padding:26px}
+.carte q{display:block;font-size:20px;line-height:1.4;quotes:"« " " »"}
+.carte .qui{margin-top:14px;color:var(--gris);font-size:14px}
+
+/* ---------- INFOS ---------- */
+.infos{padding:100px 0 110px;background:var(--creme);color:var(--noir)}
+.infos .g{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:50px}
+.infos h2{font-size:clamp(40px,5vw,72px);margin-bottom:40px}
+.infos h3{font:600 14px "Barlow Condensed";letter-spacing:.12em;text-transform:uppercase;color:#7c7469;margin-bottom:12px}
+.infos .adr{font-size:24px;font-weight:600;line-height:1.3}
+.horaires{list-style:none}
+.horaires li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d8ccb6}
+.horaires li.auj{color:var(--rouge);font-weight:700}
+.horaires li.ferme span:last-child{color:#a39a8c}
+.infos .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:18px}
+footer{background:var(--noir);color:var(--gris);text-align:center;padding:26px 20px;font-size:13px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .wrap{padding:0 18px}
+ nav{display:none}
+ header .wrap{height:58px}
+ .mur{grid-template-columns:repeat(4,1fr);inset:-8%}
+ .hero{padding:80px 0 60px}
+ .hero h1{margin-top:22px}
+ .badge{width:68vw}
+ .hero .sous{font-size:17px}
+ .bande div{font-size:22px}
+ .boutique,.galerie,.commande,.avis,.infos{padding:76px 0}
+ .boutique .g,.commande .g{grid-template-columns:1fr;gap:40px}
+ .photo-tilt img{border-width:7px}
+ .grille{columns:2;column-gap:8px}.grille figure{margin-bottom:8px}
+ .grille figcaption{opacity:1;font-size:12px;padding:18px 8px 6px}
+ .filtres{top:58px;flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 22px;padding:10px 18px;scrollbar-width:none}
+ .filtres::-webkit-scrollbar{display:none}
+ .filtres button{flex:0 0 auto}
+ .ticket{padding:24px 18px 22px;transform:none}
+ .ticket .duo{grid-template-columns:1fr}
+ .cartes{grid-template-columns:1fr}
+ .infos .g{grid-template-columns:1fr;gap:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mur img,.badge,.hero h1,.hero .sous,.hero .ctas,.hero .meta{opacity:1;transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="barre">
+ <div class="wrap">
+  <a class="logo slab" href="#">Cochese <span>Tattoo</span></a>
+  <nav class="cond"><a href="#boutique">La boutique</a><a href="#mur">Le mur</a><a href="#commande">Mon projet</a><a href="#avis">Avis</a><a href="#infos">Infos</a></nav>
+  <a class="btn btn-r" href="#commande">Mon projet</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="mur" id="murHero" aria-hidden="true"></div>
+ <div class="centre">
+  <img class="badge" src="photos/logo.webp" alt="Le logo Cochese Tampississapik Tattoo peint sur leur camion rouge">
+  <h1 class="slab">Tant pis <em>si ça pique.</em></h1>
+  <p class="sous">Tatouage et piercing à Caudry. Lettrage, réalisme, roses, animaux, old school&#8239;: on dessine, on pique, vous repartez avec une pièce unique.</p>
+  <div class="ctas"><a class="btn btn-r" href="#commande">Préparer mon tatouage</a><a class="btn btn-l" href="#mur">Voir le mur</a></div>
+  <div class="meta cond"><span>112 rue Aristide Briand · Caudry</span><span>4,1/5 · 54 avis Google</span></div>
+ </div>
+ <button class="passer" id="passer" type="button">Passer</button>
+</section>
+
+<div class="bande slab" aria-hidden="true"><div id="bandeTxt"><span>Tampississapik</span><span>Tatouage</span><span>Piercing</span><span>Caudry</span><span>Tampississapik</span><span>Tatouage</span><span>Piercing</span><span>Caudry</span></div></div>
+
+<section class="boutique" id="boutique">
+ <div class="wrap g">
+  <div class="rv">
+   <h2 class="slab">La boutique au <em>graff'</em>, rue Aristide Briand.</h2>
+   <p>Vous la reconnaîtrez tout de suite&#8239;: la vitrine rouge, la porte bleue et le rideau peint. À l'intérieur, on parle de votre idée et on la dessine avant de piquer.</p>
+   <p>Tatouage et piercing, du petit lettrage au bras complet. Et le camion rouge aux os croisés, c'est aussi le nôtre.</p>
+   <div class="chiffres"><div><b>54</b>avis Google</div><div><b>32</b>pièces sur le mur</div></div>
+  </div>
+  <figure class="photo-tilt rv"><span class="scotch"></span><img src="photos/facade.webp" alt="La façade de Cochese Tattoo avec sa vitrine rouge et son rideau peint"><figcaption class="cond">112 rue Aristide Briand</figcaption></figure>
+ </div>
+</section>
+
+<section class="galerie" id="mur">
+ <div class="wrap">
+  <div class="tete">
+   <h2 class="slab rv">Le mur</h2>
+   <p class="rv">Des pièces sorties de la boutique. Choisissez un style pour trier le mur, touchez une photo pour l'agrandir.</p>
+  </div>
+  <div class="filtres" id="filtres"></div>
+  <div class="grille" id="grille"></div>
+ </div>
+</section>
+
+<section class="commande" id="commande">
+ <div class="wrap g">
+  <div class="rv">
+   <h2 class="slab">Votre bon de commande.</h2>
+   <p>Cochez, écrivez votre idée en deux lignes&#8239;: le bon part directement à la boutique par e-mail. Vous recevez la réponse dans votre boîte mail.</p>
+  </div>
+  <div class="ticket rv" id="ticket">
+   <div class="ent"><b>Bon n° <span id="num">0000</span></b><span>Cochese Tattoo · Caudry</span></div>
+   <div class="champ"><span class="lab">Je veux</span><div class="choix" data-k="type"><button class="on">Un tatouage</button><button>Un piercing</button><button>Un recouvrement</button></div></div>
+   <div class="champ" id="ch-style"><span class="lab">Le style</span><div class="choix" data-k="style"><button>Lettrage</button><button>Réalisme</button><button>Roses / fleurs</button><button>Animal</button><button>Old school</button><button>Ornemental</button><button>Je ne sais pas</button></div></div>
+   <div class="champ"><span class="lab">Où&#8239;?</span><div class="choix" data-k="zone"><button>Avant-bras</button><button>Bras</button><button>Épaule</button><button>Dos</button><button>Jambe</button><button>Main / doigts</button><button>Oreille</button><button>Visage</button></div></div>
+   <div class="champ" id="ch-couleur"><span class="lab">Encre</span><div class="choix" data-k="encre"><button>Noir &amp; gris</button><button>Couleur</button></div></div>
+   <div class="champ"><label for="idee">Mon idée</label><textarea id="idee" rows="2" placeholder="Ex. : le prénom de ma fille avec une rose"></textarea></div>
+   <div class="duo">
+    <div class="champ"><label for="prenom">Prénom</label><input id="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom"></div>
+    <div class="champ"><span class="lab">J'ai 18 ans ou plus</span><div class="choix" data-k="majeur"><button>Oui</button><button>Non (avec un parent)</button></div></div>
+   </div>
+   <div class="bas"><span class="tampon" id="tampon">Bon pour piquer</span><a class="btn btn-r" id="envoyer" href="#">Envoyer mon bon</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="avis" id="avis">
+ <div class="wrap">
+  <div class="tete rv"><div class="note slab">4,1</div><p><b>sur 5 · 54 avis Google</b>Ce que les clients fidèles en disent.</p></div>
+  <div class="cartes">
+   <div class="carte rv"><q>Plusieurs tatouages et piercings, jamais déçue. Il fait toujours mieux que ce qu'on lui demande. Mon homme et mon fils sont fidèles aussi.</q><div class="qui cond">Vanessa C. · Google</div></div>
+   <div class="carte rv"><q>Hygiène nickel, boulot soigné et accueil super sympa. Bravo l'artiste&#8239;!</q><div class="qui cond">Ch'deul Trojan Skin · Google</div></div>
+   <div class="carte rv"><q>Prix abordable, tatoueur au top aussi bien pour son travail que pour son relationnel.</q><div class="qui cond">Julien · Google</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div class="wrap">
+  <h2 class="slab rv">Passez à la boutique</h2>
+  <div class="g">
+   <div class="rv"><h3>Adresse</h3><p class="adr">112 rue Aristide Briand<br>59540 Caudry</p><div class="btns"><a class="btn btn-c" style="background:var(--noir);color:var(--creme);box-shadow:none" href="https://www.google.com/maps/search/?api=1&amp;query=Cochese+Tattoo+112+rue+Aristide+Briand+Caudry" target="_blank" rel="noopener">Itinéraire</a></div></div>
+   <div class="rv"><h3>Horaires</h3><ul class="horaires" id="horaires"></ul></div>
+   <div class="rv"><h3>Contact</h3><p>Par e-mail avec votre bon de commande, ou sur la page Facebook de la boutique.</p><div class="btns"><a class="btn btn-r" href="#commande">Remplir mon bon</a><a class="btn btn-c" style="background:transparent;box-shadow:inset 0 0 0 2px var(--noir)" href="https://www.facebook.com/CocheseTattoo" target="_blank" rel="noopener">Facebook</a></div></div>
+  </div>
+ </div>
+</section>
+
+<footer>Cochese Tattoo · Tampississapik · 112 rue Aristide Briand, 59540 Caudry · Maquette de démonstration réalisée par JoDev Digital</footer>
+
+<div id="boite" role="dialog" aria-label="Photo agrandie"><button type="button" aria-label="Fermer">×</button><img alt=""></div>
+
+<script>
+(function(){
+ var P=[
+  ['roses-crane','Roses','Crâne et roses'],['hugo','Lettrage','Hugo'],['lion','Animaux','Lion'],['pin-up','Old school','Pin-up'],
+  ['bouddha','Réalisme','Bouddha'],['mandala','Ornemental','Mandala'],['loup','Animaux','Loup'],['ingrid','Lettrage','Ingrid'],
+  ['harley','Réalisme','Portrait'],['roses','Roses','Roses'],['fee','Old school','Fée'],['chien','Animaux','Portrait de chien'],
+  ['geometrique','Ornemental','Géométrique'],['danseur','Réalisme','Danseur'],['calavera','Old school','Calavera'],['dos-roses','Roses','Roses et bijou'],
+  ['cerf','Animaux','Cerf'],['horloge','Lettrage','Horloge et prénoms'],['alice','Old school','Alice'],['biomeca','Ornemental','Biomécanique'],
+  ['felin','Animaux','Félin'],['enfant','Réalisme','Enfant'],['boussole','Ornemental','Boussole'],['couronne','Roses','Couronne et roses'],
+  ['chats','Animaux','Chats'],['jack','Old school','Jack'],['dragon','Animaux','Dragon'],['banderole','Lettrage','Banderole'],
+  ['chateau','Réalisme','Château'],['phalanges','Old school','Phalanges'],['loup-capteur','Animaux','Loup et capteur de rêves'],['cloche','Lettrage','Cloche']
+ ];
+ /* mur du hero : les photos se posent une à une */
+ var mur=document.getElementById('murHero'),n=window.innerWidth<900?28:48;
+ for(var i=0;i<n;i++){var p=P[(i*7)%P.length],im=document.createElement('img');im.src='photos/'+p[0]+'.webp';im.alt='';
+  im.style.setProperty('--d',(0.04*i+Math.random()*.25).toFixed(2)+'s');im.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');mur.appendChild(im);}
+ document.getElementById('passer').onclick=function(){document.body.classList.add('vite');this.remove();};
+ setTimeout(function(){var b=document.getElementById('passer');b&&b.remove();},3400);
+
+ var barre=document.getElementById('barre');
+ addEventListener('scroll',function(){barre.classList.toggle('plein',scrollY>40);},{passive:true});
+
+ /* galerie filtrable */
+ var grille=document.getElementById('grille'),filtres=document.getElementById('filtres');
+ P.forEach(function(p){var f=document.createElement('figure');f.dataset.s=p[1];f.innerHTML='<img src="photos/'+p[0]+'.webp" alt="Tatouage : '+p[2]+'" loading="lazy"><figcaption class="cond">'+p[2]+' · '+p[1]+'</figcaption>';grille.appendChild(f);});
+ var cats=['Tout'];P.forEach(function(p){if(cats.indexOf(p[1])<0)cats.push(p[1]);});
+ cats.forEach(function(c,i){var b=document.createElement('button');var nb=c==='Tout'?P.length:P.filter(function(p){return p[1]===c;}).length;b.innerHTML=c+'<sup>'+nb+'</sup>';if(!i)b.className='on';
+  b.onclick=function(){filtres.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+   grille.querySelectorAll('figure').forEach(function(f){var vis=c==='Tout'||f.dataset.s===c;f.classList.toggle('cache',!vis);f.classList.remove('entre');if(vis){void f.offsetWidth;f.classList.add('entre');}});};filtres.appendChild(b);});
+ var boite=document.getElementById('boite');
+ grille.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;boite.querySelector('img').src=f.querySelector('img').src;boite.querySelector('img').alt=f.querySelector('img').alt;boite.classList.add('on');});
+ boite.addEventListener('click',function(){boite.classList.remove('on');});
+ addEventListener('keydown',function(e){if(e.key==='Escape')boite.classList.remove('on');});
+
+ /* bon de commande */
+ document.getElementById('num').textContent=String(Math.floor(1000+Math.random()*8999));
+ var etat={type:'Un tatouage',style:'',zone:'',encre:'',majeur:''};
+ document.querySelectorAll('.choix').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+  var deja=b.classList.contains('on');if(g.dataset.k==='type'&&deja)return;
+  g.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});if(!deja)b.classList.add('on');etat[g.dataset.k]=deja?'':b.textContent;maj();};});});
+ ['idee','prenom'].forEach(function(id){document.getElementById(id).addEventListener('input',maj);});
+ function maj(){
+  var pie=etat.type==='Un piercing';
+  document.getElementById('ch-style').style.display=pie?'none':'';
+  document.getElementById('ch-couleur').style.display=pie?'none':'';
+  var pr=document.getElementById('prenom').value.trim(),idee=document.getElementById('idee').value.trim();
+  document.getElementById('tampon').classList.toggle('ok',!!(etat.zone&&(pie||etat.style)&&pr));
+  var c='Bonjour,\n\nVoici mon bon de commande n° '+document.getElementById('num').textContent+' :\n- Je veux : '+etat.type+(pie?'':'\n- Style : '+(etat.style||'?')+'\n- Encre : '+(etat.encre||'?'))+'\n- Où : '+(etat.zone||'?')+'\n- Majeur : '+(etat.majeur||'?')+'\n- Mon idée : '+idee+'\n\nMerci de me répondre par e-mail.\n'+pr;
+  document.getElementById('envoyer').href='mailto:cochesetattoo@aol.com?subject='+encodeURIComponent('Bon de commande '+etat.type.toLowerCase()+(pr?' – '+pr:''))+'&body='+encodeURIComponent(c);
+ }
+ maj();
+
+ /* horaires (fiche Google) */
+ var H=[['Lundi','14h – 19h'],['Mardi',''],['Mercredi',''],['Jeudi','14h – 19h'],['Vendredi',''],['Samedi',''],['Dimanche','']];
+ var auj=(new Date().getDay()+6)%7,ul=document.getElementById('horaires');
+ H.forEach(function(x,i){var li=document.createElement('li');if(!x[1])li.className='ferme';if(i===auj)li.className+=' auj';li.innerHTML='<span>'+x[0]+'</span><span>'+(x[1]||'Fermé')+'</span>';ul.appendChild(li);});
+
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}});},{threshold:.12});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
