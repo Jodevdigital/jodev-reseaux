@@ -223,8 +223,8 @@ HOME = {
              "deliv": "Exemple livré : EXCARRA Admin, le logiciel qui pilote une plateforme de location.",
              "items": [("Logiciel Windows et CRM sur mesure", "/crm-sur-mesure", "dès 790&nbsp;€"),
                        ("Automatisation par l’IA", "/tarifs", "dès 149&nbsp;€"),
-                       ("Bot Discord ou Telegram", "/tarifs", "sur devis"),
-                       ("Étude de cas EXCARRA Admin", "/excarra-admin", "à lire")]},
+                       ("Bot Discord ou Telegram", "/tarifs", "sur devis")
+                       ]},
             {"name": "Visibilité", "from": "audit <b>offert</b>",
              "txt": "Un beau site ne suffit pas : il faut qu’on vous trouve. Nous vérifions votre site, travaillons votre place sur Google et animons vos réseaux sociaux, sans que vous ayez à vous filmer.",
              "deliv": "Vous validez chaque publication avant qu’elle parte.",
@@ -280,8 +280,8 @@ HOME = {
              "deliv": "Delivered example: EXCARRA Admin, the software that runs a rental platform.",
              "items": [("Custom Windows software and CRM", "/en/pricing", "from €790"),
                        ("AI automation", "/en/pricing", "from €149"),
-                       ("Discord or Telegram bot", "/en/pricing", "on quote"),
-                       ("EXCARRA Admin case study", "/en/excarra-admin", "read")]},
+                       ("Discord or Telegram bot", "/en/pricing", "on quote")
+                       ]},
             {"name": "Visibility", "from": "audit <b>free</b>",
              "txt": "A beautiful website isn't enough: people need to find you. We check your site, work on your Google ranking and run your social media, without you having to film anything.",
              "deliv": "You approve every post before it goes out.",
