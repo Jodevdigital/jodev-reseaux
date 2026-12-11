@@ -1,0 +1,26 @@
+name: Aperçu privé refonte studio (jodevdigital.com/apercu-refonte-2, noindex)
+on:
+  push:
+    branches: [claude/project-thread-vg7mn0]
+    paths: ['.github/workflows/apercu-studio.yml', 'refonte-studio/out/apercu/**']
+concurrency: apercu-studio
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Envoyer uniquement public/apercu-refonte-2 (le site en ligne n'est pas touché)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/apercu-refonte-2; mirror -R --delete --verbose=1 --no-perms refonte-studio/out/apercu public/apercu-refonte-2; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5; fail=0
+          for u in / /realisations/ /tarifs/ /contact/ /site-vitrine/ /en/ /en/pricing/ /mentions-legales/ /assets/studio/studio.css?v=1 /assets/studio/archivo.woff2 /assets/studio/img/nadine-1440.webp; do
+            c=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "https://jodevdigital.com/apercu-refonte-2$u"); echo "$c  $u"; [ "$c" = "200" ] || fail=1
+          done
+          echo "Site en ligne (doit rester inchangé) : $(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com/)"
+          exit $fail
