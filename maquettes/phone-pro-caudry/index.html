@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Phone Pro Caudry · Réparation de téléphones, déblocage, achat et vente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,700;1,700;1,800;1,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0e0e0f;--anth:#18181a;--gris:#26262a;--ligne:#323236;--blanc:#f6f5f2;--muet:#a3a29d;--or:#ff6a13;--or2:#ff8a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--blanc);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.k{font-family:Kanit,sans-serif;font-style:italic;font-weight:800;letter-spacing:-.01em;line-height:.92}
+.or{color:var(--or)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:1.05em 1.7em;border-radius:14px;font:600 15px "DM Sans";text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn.o{background:var(--or);color:#140800}.btn.o:hover{background:var(--or2);box-shadow:0 10px 40px rgba(255,106,19,.35)}
+.btn.g{background:transparent;color:var(--blanc);box-shadow:inset 0 0 0 1.5px var(--ligne)}.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--blanc)}
+
+/* INTRO : l'écran cassé se répare */
+.intro{position:fixed;inset:0;z-index:100;background:var(--noir);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.intro.off{opacity:0;visibility:hidden}
+.tel{position:relative;width:min(240px,52vw);aspect-ratio:9/19;border-radius:36px;background:#050506;box-shadow:0 0 0 8px #1d1d20,0 0 0 9px #3a3a3e,0 40px 80px rgba(0,0,0,.6);overflow:hidden}
+.tel .ecran{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 110%,rgba(255,106,19,.55),transparent 60%),#0b0b0c;display:grid;place-items:center;opacity:.25;transition:opacity .5s}
+.tel .ecran b{font:900 italic 30px Kanit;color:var(--or);opacity:0;transform:scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.2,1.3,.3,1)}
+.tel svg{position:absolute;inset:0;width:100%;height:100%}
+.tel svg path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.3;stroke-linecap:round}
+.tel .scan{position:absolute;left:0;right:0;height:46px;top:-50px;background:linear-gradient(180deg,transparent,rgba(255,106,19,.9),transparent);filter:blur(2px)}
+.intro.r .tel .scan{animation:scan .9s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes scan{to{top:105%}}
+.intro.r .tel .ecran{opacity:1;transition-delay:.4s}
+.intro.r .tel .ecran b{opacity:1;transform:none;transition-delay:.7s}
+.intro .leg{position:absolute;bottom:14vh;left:0;right:0;text-align:center;color:var(--muet)}
+.intro .skip{position:absolute;right:20px;bottom:20px;background:none;border:0;color:var(--muet);font:500 13px "DM Sans";cursor:pointer;padding:10px}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+header.sc{background:rgba(14,14,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--gris)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{font:800 italic 26px Kanit;color:var(--or);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+.nav ul a{text-decoration:none;color:var(--muet)}.nav ul a:hover{color:var(--blanc)}
+.nav .btn{padding:.75em 1.2em;font-size:14px}
+
+/* HERO */
+.hero{padding:120px 0 40px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(56px,7vw,112px)}.hero h1 span{white-space:nowrap}
+.hero h1 span{display:block}
+.hero .sous{margin:28px 0 30px;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#d4d2cc;max-width:500px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.panneau{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:760/659;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.panneau img{width:100%;height:100%;object-fit:cover}
+.panneau .glow{position:absolute;left:0;right:0;top:0;height:36%;background:linear-gradient(180deg,rgba(255,106,19,.0),rgba(255,106,19,.18));mix-blend-mode:screen;animation:neon 4s infinite}
+@keyframes neon{0%,100%{opacity:.6}50%{opacity:1}}
+.panneau .note{position:absolute;right:14px;bottom:14px;background:rgba(14,14,15,.82);backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.panneau .note b{font:800 italic 34px Kanit;color:var(--or);line-height:1}
+.panneau .note small{display:block;font-size:12px;color:var(--muet)}
+.bande{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:44px;padding-top:22px;border-top:1px solid var(--gris)}
+.bande span{color:var(--muet)}
+.bande span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--or);transform:skewX(-14deg);margin-right:10px;vertical-align:1px}
+
+/* DIAGNOSTIC */
+.sec{padding:120px 0}
+.titre{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.titre h2{font-size:clamp(44px,5.6vw,84px)}
+.titre p{max-width:420px;color:#c9c7c1;line-height:1.6}
+.diag{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;background:var(--anth);border-radius:28px;padding:44px;box-shadow:inset 0 0 0 1px var(--gris)}
+.schema{position:sticky;top:96px;display:grid;place-items:center}
+.schema svg{width:min(100%,460px);height:auto;overflow:visible}
+.schema .corps{fill:#121214;stroke:#4a4a50;stroke-width:3}
+.zone{cursor:pointer}
+.zone .hit{fill:rgba(255,106,19,0);stroke:rgba(255,106,19,0);stroke-width:2;transition:fill .25s,stroke .25s}
+.zone:hover .hit{fill:rgba(255,106,19,.12);stroke:rgba(255,106,19,.6)}
+.zone.on .hit{fill:rgba(255,106,19,.22);stroke:var(--or)}
+.zone .pt{fill:var(--or)}
+.zone .pt2{fill:none;stroke:var(--or);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.zone .ld{fill:none;stroke:#3a3a40;stroke-width:1;transition:stroke .25s}.zone.on .ld,.zone:hover .ld{stroke:var(--or)}
+.zone text{font:500 13px "JetBrains Mono";fill:var(--muet);letter-spacing:.05em;text-transform:uppercase}
+.zone.on text{fill:var(--or)}
+.etapes{display:grid;gap:30px}
+.etape .lab{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.etape .lab i{font:800 italic 22px Kanit;color:var(--or);font-style:italic}
+.etape .lab b{font-weight:600;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid var(--ligne);background:transparent;color:var(--blanc);border-radius:12px;padding:11px 16px;font:500 14px "DM Sans";cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.chip:hover{border-color:#6a6a70}
+.chip[aria-pressed=true]{background:var(--or);color:#140800;border-color:var(--or)}
+.chip:active{transform:scale(.96)}
+.champ input{width:100%;background:var(--noir);border:1px solid var(--ligne);border-radius:12px;padding:14px 16px;color:var(--blanc);font:400 16px "DM Sans";outline:none}
+.champ input:focus{border-color:var(--or)}
+.ticket{background:var(--noir);border-radius:18px;padding:22px;display:grid;gap:12px;box-shadow:inset 0 0 0 1px var(--gris)}
+.ticket .l{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--ligne)}
+.ticket .l span:first-child{color:var(--muet)}
+.ticket .vide{color:#6c6b67}
+.ticket .btn{justify-content:center;margin-top:6px}
+.ticket small{color:var(--muet);font-size:13px;text-align:center}
+
+/* AUSSI */
+.aussi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.carte{background:var(--anth);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:260px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--gris);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.carte:hover{transform:translateY(-6px)}
+.carte .n{font:800 italic 64px Kanit;color:transparent;-webkit-text-stroke:1.5px var(--or);line-height:1}
+.carte h3{font:700 italic 26px Kanit;line-height:1}
+.carte p{color:#c9c7c1;line-height:1.55;font-size:15px}
+.carte q{quotes:none;margin-top:auto;font-size:13.5px;color:var(--muet);font-style:italic}
+
+/* VITRINE */
+.vitrine{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px}
+.vitrine figure{position:relative;border-radius:20px;overflow:hidden}
+.vitrine figure:first-child{grid-row:span 2}
+.vitrine img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.vitrine figure:hover img{transform:scale(1.05)}
+.vitrine figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,14,15,.8);backdrop-filter:blur(8px);padding:8px 12px;border-radius:10px;font-size:13px}
+
+/* AVIS */
+.avis-h{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;margin-bottom:46px}
+.compteur{font:800 italic clamp(90px,12vw,170px) Kanit;color:var(--or);line-height:.8}
+.compteur small{display:block;font:500 15px "DM Sans";font-style:normal;color:var(--muet);margin-top:16px}
+.mots{display:flex;flex-wrap:wrap;gap:10px}
+.mots span{border:1px solid var(--ligne);border-radius:99px;padding:9px 16px;font-size:15px}
+.mots span b{color:var(--or);font-weight:600;margin-left:6px}
+.avis{columns:3;column-gap:16px}
+.av{break-inside:avoid;background:var(--anth);border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:inset 0 0 0 1px var(--gris)}
+.av.o{background:var(--or);color:#140800;box-shadow:none}
+.av .et{color:var(--or);letter-spacing:2px;font-size:13px}
+.av.o .et{color:#140800}
+.av q{quotes:none;display:block;margin:10px 0 14px;font-size:16.5px;line-height:1.55}
+.av.gros q{font:700 italic 28px/1.1 Kanit}
+.av cite{font-style:normal;font-size:13px;opacity:.7}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.horaires{background:var(--anth);border-radius:24px;padding:40px;box-shadow:inset 0 0 0 1px var(--gris);display:flex;flex-direction:column;gap:22px}
+.horaires h2{font-size:clamp(40px,4.6vw,66px)}
+.ouv{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--muet)}
+.ouv i{width:9px;height:9px;border-radius:50%;background:#5c5b58}.ouv.on i{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.18)}
+.jours{display:grid}
+.jours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--ligne);font-size:15px}
+.jours div span:first-child{color:var(--muet)}
+.jours .auj{color:var(--or)}.jours .auj span:first-child{color:var(--or);font-weight:600}
+.horaires .liens{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.contact .ph{border-radius:24px;overflow:hidden;position:relative;min-height:460px}
+.contact .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact .ph .adr{position:absolute;left:16px;bottom:16px;background:rgba(14,14,15,.85);backdrop-filter:blur(10px);padding:16px 18px;border-radius:14px;line-height:1.5}
+
+footer{padding:60px 0 70px;text-align:center;color:#77766f;font-size:13px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .nav ul{display:none}
+ .hero{padding-top:96px}
+ .hgrid{grid-template-columns:1fr;gap:28px}
+ .hero h1{font-size:clamp(44px,13.4vw,84px)}
+ .hero .sous{margin:20px 0 22px}
+ .diag{grid-template-columns:1fr;padding:0;background:none;box-shadow:none;gap:24px}
+ .schema{position:sticky;top:72px;z-index:3;background:var(--noir);padding:10px 0;margin:0 -20px;border-bottom:1px solid var(--gris)}
+ .schema svg{width:100%;height:36vh}.zone text{font-size:17px}
+ .aussi{grid-template-columns:1fr 1fr}
+ .carte{min-height:0;padding:22px}
+ .carte .n{font-size:46px}
+ .vitrine{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
+ .vitrine figure:first-child{grid-column:span 2;grid-row:auto}
+ .avis-h{grid-template-columns:1fr;gap:20px}
+ .avis{columns:1}
+ .contact{grid-template-columns:1fr}
+ .contact .ph{min-height:300px}
+ .horaires{padding:28px 22px}
+ .sec{padding:84px 0}
+}
+@media (max-width:520px){.aussi{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="tel"><div class="ecran"><b>Réparé.</b></div>
+  <svg viewBox="0 0 100 210" preserveAspectRatio="none" id="fissures"></svg>
+  <div class="scan"></div></div>
+ <p class="leg mono" id="leg">Écran cassé…</p>
+ <button class="skip" id="skip">Passer →</button>
+</div>
+
+<header id="hd"><div class="wrap nav">
+ <a class="logo" href="#top">Phone Pro</a>
+ <ul><li><a href="#diagnostic">Réparation</a></li><li><a href="#aussi">Services</a></li><li><a href="#vitrine">Boutique</a></li><li><a href="#avis">Avis</a></li><li><a href="#contact">Horaires</a></li></ul>
+ <a class="btn o" href="#diagnostic">Devis réparation</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hgrid">
+  <div class="rv">
+   <p class="mono or">Caudry · rue du Maréchal Leclerc</p>
+   <h1 class="k" style="margin-top:18px"><span>Écran cassé&#8239;?</span><span class="or">Réglé ici.</span></h1>
+   <p class="sous">Réparation de smartphones, tablettes, consoles et ordinateurs, déblocage, achat et vente de téléphones, accessoires. Et surtout un conseil honnête : si ce n'est pas cassé, on vous le dit.</p>
+   <div class="cta"><a class="btn o" href="#diagnostic">Décrire ma panne →</a><a class="btn g" href="tel:+33327765155">03 27 76 51 55</a></div>
+  </div>
+  <div class="panneau rv"><img src="photos/facade.webp" alt="La boutique Phone Pro à Caudry"><i class="glow"></i><div class="note"><b>4,8</b><div><span style="color:var(--or)">★★★★★</span><small>80 avis Google</small></div></div></div>
+ </div>
+ <div class="wrap bande"><span>Réparation</span><span>Déblocage</span><span>Achat / vente</span><span>Téléphonie</span><span>Informatique</span><span>Accessoires</span></div>
+</section>
+
+<section class="sec" id="diagnostic" style="padding-top:40px">
+ <div class="wrap">
+  <div class="titre rv"><h2 class="k">Où est<br><span class="or">le problème ?</span></h2><p>Touchez la partie de votre téléphone qui ne va pas, choisissez la marque : votre demande arrive en boutique et on vous répond avec un prix.</p></div>
+  <div class="diag rv">
+   <div class="schema">
+    <svg viewBox="-175 -20 550 480" id="phone" aria-label="Schéma du téléphone">
+     <rect class="corps" x="0" y="0" width="200" height="420" rx="34"/>
+     <rect x="10" y="10" width="180" height="400" rx="26" fill="#0a0a0b"/>
+     <rect x="80" y="20" width="40" height="10" rx="5" fill="#1d1d20"/><rect x="200" y="112" width="5" height="46" rx="2" fill="#4a4a50"/><rect x="-5" y="100" width="5" height="30" rx="2" fill="#4a4a50"/><rect x="-5" y="140" width="5" height="30" rx="2" fill="#4a4a50"/><text x="100" y="78" text-anchor="middle" style="font:700 44px Kanit;fill:#2a2a2e">10:42</text><path d="M128 205 l-24 30 l12 6 l-30 44 M104 235 l-40 -8 M116 241 l40 22" stroke="#2c2c31" stroke-width="1.4" fill="none"/><rect x="85" y="400" width="30" height="6" rx="3" fill="#2a2a2e"/>
+    </svg>
+   </div>
+   <div class="etapes">
+    <div class="etape"><div class="lab"><i>1</i><b>La panne</b></div><div class="chips" id="pannes"></div></div>
+    <div class="etape"><div class="lab"><i>2</i><b>La marque</b></div><div class="chips" id="marques"></div></div>
+    <div class="etape"><div class="lab"><i>3</i><b>Le modèle (si vous le connaissez)</b></div><div class="champ"><input id="modele" type="text" placeholder="ex. iPhone 13, Galaxy A54…"></div></div>
+    <div class="ticket" aria-live="polite">
+     <div class="l"><span>Panne</span><span id="t-panne" class="vide">à choisir</span></div>
+     <div class="l"><span>Appareil</span><span id="t-app" class="vide">à choisir</span></div>
+     <a class="btn o" id="envoi" href="#">Demander un devis →</a>
+     <small>Réponse par email. Vous pouvez aussi passer directement en boutique.</small>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="aussi" style="padding-top:20px">
+ <div class="wrap">
+  <div class="titre rv"><h2 class="k">On vous dépanne<br><span class="or">aussi pour…</span></h2></div>
+  <div class="aussi rv">
+   <div class="carte"><span class="n">01</span><h3>Déblocage</h3><p>Téléphone bloqué ? Souvent réglé en quelques minutes, sur place.</p><q>« Ils ont mis seulement 5 min à débloquer mon téléphone. »</q></div>
+   <div class="carte"><span class="n">02</span><h3>Achat &amp; vente</h3><p>Des téléphones en vitrine, avec le prix affiché, et des conseils pour bien choisir.</p><q>« Contente de mon achat. »</q></div>
+   <div class="carte"><span class="n">03</span><h3>Accessoires</h3><p>Coques, chargeurs, câbles, protections d'écran : tout un mur, à prix raisonnables.</p><q>« Les prix des accessoires sont très raisonnables. »</q></div>
+   <div class="carte"><span class="n">04</span><h3>Colis &amp; impressions</h3><p>Vous pouvez retirer vos colis à la boutique et imprimer vos documents.</p><q>« Je viens en général pour la réception de colis. »</q></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="vitrine" style="padding-top:20px">
+ <div class="wrap">
+  <div class="titre rv"><h2 class="k">La boutique</h2><p>Smartphones, accessoires et réparations, au 6 rue du Maréchal Leclerc.</p></div>
+  <div class="vitrine rv">
+   <figure><img src="photos/mur.webp" alt="Le mur d'accessoires"><figcaption>Le mur d'accessoires</figcaption></figure>
+   <figure><img src="photos/iphones.webp" alt="iPhone en vitrine"><figcaption>En vitrine</figcaption></figure>
+   <figure><img src="photos/vitrine-1.webp" alt="Smartphones Android en vitrine"><figcaption>Android</figcaption></figure>
+   <figure><img src="photos/vitrine-2.webp" alt="Vitrine de téléphones"><figcaption>Téléphones</figcaption></figure>
+   <figure><img src="photos/banniere.webp" alt="Réparation smartphone, tablette, console"><figcaption>Réparation de précision</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="avis" style="padding-top:20px">
+ <div class="wrap">
+  <div class="avis-h rv"><div class="compteur">4,8<small>80 avis Google</small></div>
+   <div><h2 class="k" style="font-size:clamp(36px,4vw,58px);margin-bottom:22px">Ce qui revient<br><span class="or">dans les avis</span></h2>
+    <div class="mots"><span>Accueil<b>✓</b></span><span>Rapide<b>✓</b></span><span>Pas cher<b>✓</b></span><span>Honnête<b>✓</b></span><span>À l'écoute<b>✓</b></span></div></div></div>
+  <div class="avis rv">
+   <div class="av o gros"><span class="et">★★★★★</span><q>Très pro et très honnête !</q><cite>Fred</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Je suis allé au magasin pour mon écran à changer, c'était pas l'écran mais la protection. Je suis reparti sans frais à payer, très honnêtes.</q><cite>Olivier C.</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Téléphone récupéré en très bon état en à peine 1h. Prix très abordable !</q><cite>Camille S.</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Encore merci pour la réparation de mon MacBook Pro et à bientôt !</q><cite>Corentin L.</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Ma batterie était tout simplement déconnectée. Bravo pour l'honnêteté.</q><cite>Patrice F.</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Ma fille a récupéré son iPhone comme neuf. Je recommande fortement.</q><cite>Mélanie G.</cite></div>
+   <div class="av"><span class="et">★★★★★</span><q>Le livreur a déposé mon colis chez Phone Pro. On me l'a apporté jusqu'à ma voiture. Encore merci !</q><cite>Mathilde P.</cite></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:20px">
+ <div class="wrap contact">
+  <div class="horaires rv">
+   <h2 class="k">Passez<br><span class="or">nous voir.</span></h2>
+   <span class="ouv" id="ouv"><i></i><span></span></span>
+   <div class="jours" id="jours"></div>
+   <div class="liens"><a class="btn o" href="mailto:phoneprocaudry@gmail.com">phoneprocaudry@gmail.com</a><a class="btn g" href="tel:+33327765155">03 27 76 51 55</a></div>
+  </div>
+  <div class="ph rv"><img src="photos/vitrine-3.webp" alt="Vitrine Phone Pro"><div class="adr"><b>Phone Pro Caudry</b><br>6 rue du Maréchal Leclerc, 59540 Caudry<br><a href="https://www.google.com/maps/search/?api=1&query=Phone+Pro+Caudry">Itinéraire →</a></div></div>
+ </div>
+</section>
+</main>
+
+<footer>Phone Pro Caudry · 6 rue du Maréchal Leclerc, 59540 Caudry · Maquette de démonstration réalisée par JoDev Digital</footer>
+
+<script>
+const MAIL='phoneprocaudry@gmail.com';
+// intro : fissures puis réparation
+const fis=document.getElementById('fissures');
+(function(){let d='';const cx=62,cy=58;for(let i=0;i<11;i++){let x=cx,y=cy,a=Math.PI*2*i/11+Math.random()*.4;d+=`M${cx} ${cy}`;for(let s=0;s<5;s++){a+=(Math.random()-.5)*.7;const l=10+Math.random()*22;x+=Math.cos(a)*l;y+=Math.sin(a)*l*1.6;d+=`L${x.toFixed(1)} ${y.toFixed(1)}`}}
+ for(let r=6;r<30;r+=9){d+=`M${cx+r} ${cy}A${r} ${r*1.6} 0 1 1 ${cx+r-.1} ${cy}`}
+ fis.innerHTML=`<path d="${d}"/>`})();
+const intro=document.getElementById('intro');let fini=false;
+function lance(){if(fini)return;fini=true;intro.classList.add('off');document.body.classList.add('go')}
+let deja=null;try{deja=sessionStorage.getItem('pp-intro')}catch(e){}
+if(deja||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.style.display='none'}
+else{try{sessionStorage.setItem('pp-intro',1)}catch(e){}
+ setTimeout(()=>{intro.classList.add('r');document.getElementById('leg').textContent='Réparation en cours…';const p=fis.querySelector('path');p.style.transition='opacity .5s .35s';p.style.opacity=0},700);
+ setTimeout(()=>document.getElementById('leg').textContent='Phone Pro · Caudry',1500);
+ setTimeout(lance,2500)}
+document.getElementById('skip').onclick=lance;
+
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+// horaires
+const H={1:[[600,750],[810,1080]],2:[[600,750],[810,1080]],3:[[600,750],[810,1080]],4:[[600,750],[810,1080]],5:[[600,720],[810,1080]],6:[[600,750],[810,1080]],0:[]};
+const N=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const hm=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+(function(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),j=d.getDay(),m=d.getHours()*60+d.getMinutes();
+ const box=document.getElementById('jours');[1,2,3,4,5,6,0].forEach(k=>{const r=document.createElement('div');if(k===j)r.className='auj';r.innerHTML=`<span>${N[k]}</span><span>${H[k].length?H[k].map(p=>hm(p[0])+' – '+hm(p[1])).join(' · '):'Fermé'}</span>`;box.appendChild(r)});
+ const cr=H[j].find(p=>m>=p[0]&&m<p[1]);const o=document.getElementById('ouv');
+ if(cr){o.classList.add('on');o.querySelector('span').textContent='Ouvert maintenant · jusqu\'à '+hm(cr[1])}else o.querySelector('span').textContent='Fermé en ce moment'})();
+
+// diagnostic
+const PANNES=[
+ {k:'ecran',n:'Écran cassé',x:104,y:235,w:172,h:336,lx:225,ly:235},
+ {k:'vitre',n:'Vitre arrière',x:55,y:120,w:80,h:70,lx:-170,ly:120},
+ {k:'batterie',n:'Batterie',x:80,y:320,w:110,h:70,lx:-170,ly:320},
+ {k:'charge',n:'Ne charge plus',x:100,y:403,w:60,h:22,lx:225,ly:425},
+ {k:'camera',n:'Caméra',x:100,y:25,w:50,h:26,lx:-170,ly:25},
+ {k:'bloque',n:'Téléphone bloqué',lab:'Bloqué',x:203,y:135,w:24,h:60,lx:225,ly:135},
+ {k:'autre',n:'Autre / je ne sais pas',x:0,y:0,w:0,h:0}
+];
+const MARQ=['iPhone','Samsung','Xiaomi / Redmi','Oppo','Autre téléphone','Tablette','Console','Ordinateur'];
+const st={panne:null,marque:null};
+const svg=document.getElementById('phone'),ns='http://www.w3.org/2000/svg';
+PANNES.filter(p=>p.w).forEach(p=>{const g=document.createElementNS(ns,'g');g.setAttribute('class','zone');g.dataset.k=p.k;
+ g.innerHTML=`<rect class="hit" x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="12"/><circle class="pt2" cx="${p.x}" cy="${p.y}" r="5"/><circle class="pt" cx="${p.x}" cy="${p.y}" r="5"/><polyline class="ld" points="${p.x},${p.y} ${p.lx<0?p.lx+118:p.lx-12},${p.ly} ${p.lx<0?p.lx+128:p.lx-4},${p.ly}"/><text x="${p.lx<0?p.lx+124-8:p.lx}" y="${p.ly+4}" text-anchor="${p.lx<0?'end':'start'}">${p.lab||p.n}</text>`;
+ g.onclick=()=>choisir(p.k);svg.appendChild(g)});
+const pb=document.getElementById('pannes');PANNES.forEach(p=>{const b=document.createElement('button');b.className='chip';b.textContent=p.n;b.dataset.k=p.k;b.setAttribute('aria-pressed','false');b.onclick=()=>choisir(p.k);pb.appendChild(b)});
+const mb=document.getElementById('marques');MARQ.forEach(m=>{const b=document.createElement('button');b.className='chip';b.textContent=m;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{st.marque=m;mb.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));maj()};mb.appendChild(b)});
+document.getElementById('modele').addEventListener('input',maj);
+function choisir(k){st.panne=k;pb.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));svg.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',z.dataset.k===k));maj()}
+function maj(){const p=PANNES.find(x=>x.k===st.panne),mod=document.getElementById('modele').value.trim();
+ const tp=document.getElementById('t-panne'),ta=document.getElementById('t-app');
+ tp.textContent=p?p.n:'à choisir';tp.classList.toggle('vide',!p);
+ const app=[st.marque,mod].filter(Boolean).join(' · ');ta.textContent=app||'à choisir';ta.classList.toggle('vide',!app);
+ const corps=`Bonjour,\n\nJe voudrais un devis pour une réparation.\n\nPanne : ${p?p.n:'?'}\nAppareil : ${st.marque||'?'}${mod?' ('+mod+')':''}\n\nMerci !`;
+ document.getElementById('envoi').href=`mailto:${MAIL}?subject=${encodeURIComponent('Devis réparation - '+(p?p.n:'mon téléphone'))}&body=${encodeURIComponent(corps)}`}
+maj();
+</script>
+</body>
+</html>
