@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lady Bianca · Toilettage chiens et chats à Caudry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#fbfaf6;--carreau:#ffffff;--joint:#e9e7e1;--encre:#141414;--gris:#6c6a65;--rouge:#e0141e;--rouge2:#b80d16;--vert:#1d6b56}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papier);color:var(--encre);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.s{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.rouge{color:var(--rouge)}
+
+/* carrelage du salon : blanc avec petits carrés noirs */
+.carrelage{background-color:var(--carreau);background-image:
+ linear-gradient(var(--joint) 1px,transparent 1px),linear-gradient(90deg,var(--joint) 1px,transparent 1px);
+ background-size:96px 96px}
+.carrelage::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(var(--encre),var(--encre)),linear-gradient(var(--encre),var(--encre));
+ background-size:14px 14px,14px 14px;background-repeat:no-repeat;opacity:.0}
+
+/* INTRO : la donne */
+#intro{position:fixed;inset:0;z-index:100;background:var(--vert);display:grid;place-items:center;overflow:hidden;transition:opacity .6s .1s,visibility 0s .8s}
+#intro.fin{opacity:0;visibility:hidden}
+#intro .tapis{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#2a8a70 0,#1d6b56 45%,#124537 100%)}
+.paquet{position:relative;width:min(34vw,220px);aspect-ratio:646/996}
+.paquet .c{position:absolute;inset:0;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform-origin:50% 120%;background:#fff;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.paquet .dos{background:var(--rouge) repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,255,255,.18) 8px 10px);border:8px solid #fff}
+.paquet .dos::after{content:"LB";position:absolute;inset:0;display:grid;place-items:center;font:400 46px "Young Serif";color:#fff}
+.paquet .face{background:#fff url(photos/as-de-coeur.webp) center/cover}
+#intro .leg{position:absolute;bottom:13vh;left:0;right:0;text-align:center;color:#fff;font:400 clamp(26px,3.4vw,44px)/1 "Young Serif";opacity:0;transform:translateY(10px);transition:.6s}
+#intro.dit .leg{opacity:1;transform:none}
+#passer{position:absolute;right:20px;bottom:20px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:600 14px Figtree;cursor:pointer}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.plein{background:rgba(251,250,246,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--joint)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:400 25px "Young Serif";white-space:nowrap}
+.logo i{color:var(--rouge);font-style:normal;font-size:22px}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.75}.nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:14px 24px;font:600 15px Figtree;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.r{background:var(--rouge);color:#fff}.btn.r:hover{background:var(--rouge2)}
+.btn.n{background:var(--encre);color:#fff}
+.btn.l{background:transparent;box-shadow:inset 0 0 0 1.5px var(--encre)}
+
+/* HERO */
+.hero{position:relative;padding:130px 0 70px;overflow:hidden}
+.hero .carrelage{position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(90deg,transparent 0,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 60%)}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero .ou{font-weight:600;font-size:14px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.hero .ou span{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--rouge);transform:rotate(45deg)}
+.hero h1{font-size:clamp(50px,5.8vw,92px);margin:22px 0 26px}
+.hero h1 em{font-style:normal;color:var(--rouge)}
+.hero p.sous{max-width:520px;font-size:19px;color:#3a3936}
+.hero .act{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.note{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:14px;color:var(--gris)}
+.note b{font:400 40px "Young Serif";color:var(--encre)}
+.note .et{color:var(--rouge);letter-spacing:2px}
+.main{position:relative;height:min(64vw,600px)}
+.carte{position:absolute;width:min(25vw,300px);aspect-ratio:646/996;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -10px rgba(20,20,20,.35),0 0 0 1px rgba(0,0,0,.05);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.carte img{width:100%;height:100%;object-fit:cover}
+.carte .idx{position:absolute;top:10px;left:12px;font:400 30px/0.9 "Young Serif";color:var(--rouge);text-align:center;text-shadow:0 0 12px #fff}
+.carte .idx small{display:block;font-size:24px}
+.carte .idx.b{top:auto;left:auto;bottom:10px;right:12px;transform:rotate(180deg)}
+.carte.photo{border:10px solid #fff}
+.main .c1{left:0;top:16%;transform:rotate(-16deg)}
+.main .c2{left:20%;top:5%;transform:rotate(-5deg)}
+.main .as{left:42%;top:8%;transform:rotate(7deg);z-index:3;width:min(28vw,330px)}
+.main:hover .c1{transform:rotate(-20deg) translate(-20px,10px)}
+.main:hover .as{transform:rotate(10deg) translate(16px,-8px)}
+
+/* bande */
+.bande{background:var(--encre);color:#fff;overflow:hidden;padding:18px 0}
+.bande .piste{display:flex;gap:48px;width:max-content;animation:defil 32s linear infinite;font:400 26px "Young Serif";white-space:nowrap}
+.bande .piste span::after{content:"♥";color:var(--rouge);margin-left:48px;font-size:20px}
+@keyframes defil{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{padding:120px 0}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:54px}
+.tete h2{font-size:clamp(42px,5.4vw,80px)}
+.tete p{max-width:430px;color:#45443f}
+
+/* MODULE : votre main */
+.table{background:var(--vert);border-radius:30px;padding:44px;color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:44px}
+.table::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 0,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.q{margin-bottom:30px;position:relative}
+.q h3{font:400 24px "Young Serif";margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
+.q h3 i{font-style:normal;font-size:16px;color:#ffd3d5;font-family:Figtree;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 16px;font:500 15px Figtree;cursor:pointer;transition:.2s}
+.opt:hover{border-color:#fff}
+.opt[aria-pressed=true]{background:#fff;color:var(--encre);border-color:#fff}
+.soins{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.soin{aspect-ratio:3/4.2;border-radius:12px;background:#fff;color:var(--encre);border:0;cursor:pointer;position:relative;padding:10px;text-align:left;font:600 14px/1.2 Figtree;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.soin .v{position:absolute;top:8px;left:10px;font:400 22px "Young Serif";color:var(--rouge)}
+.soin .n{position:absolute;left:10px;right:10px;bottom:10px}
+.soin .g{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--rouge);opacity:.16}
+.soin:hover{transform:translateY(-6px)}
+.soin[aria-pressed=true]{transform:translateY(-14px);box-shadow:0 0 0 3px var(--rouge),0 16px 30px rgba(0,0,0,.35)}
+.jours{display:flex;gap:8px;flex-wrap:wrap}
+.jour{min-width:84px;text-align:center}
+.jour b{display:block;font:400 22px "Young Serif"}
+.jour small{font-size:12px;opacity:.75}
+
+.recap{background:#fff;color:var(--encre);border-radius:20px;padding:26px;position:sticky;top:96px;align-self:start}
+.recap h3{font:400 26px "Young Serif";margin-bottom:6px}
+.recap .sous{font-size:14px;color:var(--gris);margin-bottom:18px}
+.eventail{position:relative;height:170px;margin:8px 0 18px}
+.eventail .m{position:absolute;bottom:0;left:50%;width:84px;height:122px;margin-left:-42px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18),0 0 0 1px #eee;transform-origin:50% 140%;transition:transform .5s cubic-bezier(.2,.8,.2,1);padding:8px;font:600 11px/1.15 Figtree}
+.eventail .m .v{font:400 18px "Young Serif";color:var(--rouge);display:block;margin-bottom:4px}
+.eventail .vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--gris);border:1.5px dashed #d8d6cf;border-radius:14px}
+.lignes{border-top:1px solid #eee;margin-bottom:16px}
+.lignes div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;font-size:14px}
+.lignes span{color:var(--gris)}
+.lignes b{font-weight:600;text-align:right}
+.recap input{width:100%;border:1.5px solid #e2e0da;border-radius:12px;padding:12px 14px;font:500 15px Figtree;margin-bottom:10px;background:#fbfaf6}
+.recap .btn{width:100%;justify-content:center}
+.recap .pt{font-size:12.5px;color:var(--gris);text-align:center;margin-top:10px}
+
+/* LE JEU : cartes qui se retournent */
+.jeu{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.flip{perspective:1200px;aspect-ratio:3/4.3;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.tourne .in{transform:rotateY(180deg)}
+.flip .f,.flip .d{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 36px -12px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05)}
+.flip .f{background:#fff;border:10px solid #fff}
+.flip .f img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.flip .f .idx{position:absolute;top:14px;left:16px;font:400 28px/0.9 "Young Serif";color:var(--rouge);text-align:center;background:#fff;border-radius:0 0 10px 0;padding:4px 6px 6px 2px}
+.flip .f .idx small{display:block;font-size:20px}
+.flip .f .nom{position:absolute;left:20px;right:20px;bottom:20px;color:#fff;font:600 14px Figtree;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.flip .d{transform:rotateY(180deg);background:var(--rouge);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .d q{font:400 21px/1.3 "Young Serif";quotes:none}
+.flip .d small{font-weight:600;opacity:.85}
+.flip:nth-child(even) .d{background:var(--encre)}
+.astuce{margin-top:22px;font-size:14px;color:var(--gris)}
+
+/* 18 ans */
+.fidele{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.fidele .grand{font:400 clamp(110px,15vw,220px)/.8 "Young Serif";color:var(--rouge)}
+.fidele .grand small{display:block;font-size:.2em;color:var(--encre);margin-top:18px;line-height:1.1}
+.fidele blockquote{font:400 clamp(28px,3vw,42px)/1.2 "Young Serif"}
+.fidele cite{display:block;margin-top:18px;font-style:normal;font-weight:600;color:var(--gris)}
+.mots{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.mots span{border:1.5px solid var(--encre);border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px}
+.avis{columns:3;column-gap:22px;margin-top:70px}
+.avis div{break-inside:avoid;background:#fff;border-radius:16px;padding:22px;margin-bottom:22px;box-shadow:0 0 0 1px var(--joint)}
+.avis .et{color:var(--rouge);letter-spacing:2px;font-size:13px}
+.avis p{margin:10px 0 12px}
+.avis small{color:var(--gris);font-weight:600}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.horaires{background:var(--encre);color:#fff;border-radius:28px;padding:44px}
+.horaires h2{font-size:clamp(40px,4.6vw,66px);margin-bottom:12px}
+.etat{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:26px;color:#ccc}
+.etat i{width:9px;height:9px;border-radius:50%;background:#888}
+.etat.ok i{background:#33d17a;box-shadow:0 0 0 4px rgba(51,209,122,.2)}
+.etat.ok{color:#fff}
+.h{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2c2c2c;font-size:15px}
+.h.auj{color:#ff8a8f;font-weight:600}
+.horaires .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.horaires .btn.l{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+.photos2{display:grid;grid-template-rows:1fr 1fr;gap:26px}
+.photos2 figure{position:relative;border-radius:28px;overflow:hidden;min-height:250px}
+.photos2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photos2 figcaption{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.photos2 figcaption a{color:var(--rouge)}
+footer{padding:40px 0 50px;text-align:center;font-size:13px;color:var(--gris)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.vu{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .wrap{padding:0 20px}
+ .nav ul{display:none}
+ .hero{padding-top:100px}
+ .hg{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(44px,12.4vw,76px)}
+ .main{height:96vw}
+ .carte{width:42vw}.main .as{width:48vw;left:42%}.main .c1{left:0}.main .c2{left:18%}
+ .table{grid-template-columns:1fr;padding:24px 18px;gap:26px}
+ .soins{grid-template-columns:repeat(3,1fr)}
+ .recap{position:static}
+ .jeu{grid-template-columns:1fr 1fr;gap:14px}
+ .flip .d{padding:16px}.flip .d q{font-size:16px}
+ .fidele{grid-template-columns:1fr;gap:30px}
+ .avis{columns:1}
+ .contact{grid-template-columns:1fr}
+ .horaires{padding:28px 22px}
+ .sec{padding:84px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+ <div class="tapis"></div>
+ <div class="paquet" id="paquet"></div>
+ <p class="leg">Lady Bianca abat ses cartes…</p>
+ <button id="passer" type="button">Passer</button>
+</div>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="logo" href="#"><b>Lady Bianca</b><i>♥</i></a>
+  <ul><li><a href="#rdv">Rendez-vous</a></li><li><a href="#jeu">Nos toutous</a></li><li><a href="#avis">Avis</a></li><li><a href="#horaires">Horaires</a></li></ul>
+  <a class="btn r" href="#rdv" style="padding:11px 20px">Rendez-vous</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="carrelage"></div>
+ <div class="wrap hg">
+  <div class="rv">
+   <p class="ou"><span></span>Toilettage chiens &amp; chats · 30 rue Gambetta, Caudry</p>
+   <h1 class="s">Ils repartent<br>beaux comme<br>des <em>As.</em></h1>
+   <p class="sous">Bain, coupe aux ciseaux, épilation des teckels, coupe des griffes, même pour les chats. Un toiletteur qui aime son métier, et des clients fidèles depuis plus de 18 ans.</p>
+   <div class="act"><a class="btn r" href="#rdv">Composer ma demande →</a><a class="btn l" href="tel:+33327858024">03 27 85 80 24</a></div>
+   <div class="note"><b>4,9</b><div><span class="et">★★★★★</span><br>79 avis Google</div></div>
+  </div>
+  <div class="main rv" id="main">
+   <div class="carte photo c1"><img src="photos/yorkshire.webp" alt="Yorkshire après toilettage" style="object-position:50% 75%"><span class="idx">V<small>♥</small></span></div>
+   <div class="carte photo c2"><img src="photos/caniche-blanc.webp" alt="Caniche blanc toiletté" style="object-position:55% 40%"><span class="idx">R<small>♥</small></span></div>
+   <div class="carte as"><img src="photos/as-de-coeur.webp" alt="L'as de cœur de Lady Bianca"></div>
+  </div>
+ </div>
+</section>
+
+<div class="bande"><div class="piste">
+ <span>Bain &amp; séchage</span><span>Coupe aux ciseaux</span><span>Épilation des teckels</span><span>Coupe des griffes</span><span>Les chats aussi</span><span>Sur rendez-vous</span>
+ <span>Bain &amp; séchage</span><span>Coupe aux ciseaux</span><span>Épilation des teckels</span><span>Coupe des griffes</span><span>Les chats aussi</span><span>Sur rendez-vous</span>
+</div></div>
+
+<section class="sec" id="rdv">
+ <div class="wrap">
+  <div class="tete rv"><h2 class="s">Abattez<br><span class="rouge">votre jeu.</span></h2><p>Dites-nous qui vient et ce qu'il lui faut : chaque soin est une carte à ajouter à votre main. Votre demande part par email et on vous répond avec un créneau.</p></div>
+  <div class="table rv">
+   <div>
+    <div class="q"><h3>Qui vient ? <i>1</i></h3><div class="opts" id="animal"></div></div>
+    <div class="q"><h3>Son gabarit <i>2</i></h3><div class="opts" id="taille"></div></div>
+    <div class="q"><h3>Son poil <i>3</i></h3><div class="opts" id="poil"></div></div>
+    <div class="q"><h3>Les soins <i>4 · touchez les cartes</i></h3><div class="soins" id="soins"></div></div>
+    <div class="q" style="margin-bottom:0"><h3>Quel jour ? <i>5</i></h3><div class="opts jours" id="jours"></div></div>
+   </div>
+   <aside class="recap">
+    <h3>Votre main</h3>
+    <p class="sous">Ce que Lady Bianca va recevoir</p>
+    <div class="eventail" id="eventail"><div class="vide">Touchez les cartes « soins »<br>pour composer votre main</div></div>
+    <div class="lignes">
+     <div><span>Animal</span><b id="r-a">à choisir</b></div>
+     <div><span>Gabarit · poil</span><b id="r-t">à choisir</b></div>
+     <div><span>Jour souhaité</span><b id="r-j">à choisir</b></div>
+    </div>
+    <input id="nom" placeholder="Votre prénom et le nom de votre animal">
+    <input id="tel" placeholder="Votre téléphone" inputmode="tel">
+    <a class="btn r" id="envoi" href="#">Envoyer ma demande →</a>
+    <p class="pt">Réponse par email ou téléphone. Pensez à réserver : l'agenda se remplit vite.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="jeu" style="padding-top:20px">
+ <div class="wrap">
+  <div class="tete rv"><h2 class="s">Le jeu<br><span class="rouge">complet.</span></h2><p>Quelques passages sur la table de toilettage. Retournez une carte : au dos, ce qu'en disent leurs maîtres.</p></div>
+  <div class="jeu rv">
+   <div class="flip"><div class="in"><div class="f"><img src="photos/caniche-marron.webp" alt="Caniche toiletté" loading="eager"><span class="idx">D<small>♥</small></span><span class="nom">Coupe caniche</span></div><div class="d"><q>« Nous avons enfin trouvé un toiletteur qui a su faire une coupe comme on le souhaitait. »</q><small>Philippe G.</small></div></div></div>
+   <div class="flip"><div class="in"><div class="f"><img src="photos/yorkshire.webp" alt="Yorkshire"><span class="idx">V<small>♥</small></span><span class="nom">Petit format</span></div><div class="d"><q>« Le Monsieur a été adorable avec mon chien. Il m'a expliqué le travail qu'il a effectué. »</q><small>Alexandrine T.</small></div></div></div>
+   <div class="flip"><div class="in"><div class="f"><img src="photos/caniche-gris.webp" alt="Caniche gris"><span class="idx">10<small>♥</small></span><span class="nom">Brushing</span></div><div class="d"><q>« Ma belle Yumie est toujours resplendissante et sent tellement bon. »</q><small>Émilie S.</small></div></div></div>
+   <div class="flip"><div class="in"><div class="f"><img src="photos/trio.webp" alt="Trois chiens après toilettage"><span class="idx">9<small>♥</small></span><span class="nom">Toute la bande</span></div><div class="d"><q>« Tous nos teckels se font bichonner chez Lady Bianca ! Ils en redemandent ! »</q><small>Cécile B.</small></div></div></div>
+  </div>
+  <p class="astuce rv">Sur téléphone, touchez une carte pour la retourner.</p>
+ </div>
+</section>
+
+<section class="sec" id="avis" style="background:#fff">
+ <div class="wrap">
+  <div class="fidele rv">
+   <div class="grand">18 ans<small>de fidélité, et ça continue.</small></div>
+   <div>
+    <blockquote>« Cliente depuis plus de 18 ans, tout est toujours parfait ! Il aime vraiment son métier et prend soin de nos animaux. »</blockquote>
+    <cite>Iris W. · 4,9 sur 5 sur 79 avis Google</cite>
+    <div class="mots"><span>Confiance</span><span>Doux avec les animaux</span><span>Épilation teckel</span><span>Les chats aussi</span><span>Ponctuel</span></div>
+   </div>
+  </div>
+  <div class="avis rv">
+   <div><span class="et">★★★★★</span><p>J'amène mon westie depuis 5 ans, il en sort toujours très beau ! Très professionnel et de plus très agréable.</p><small>Cassandre D.</small></div>
+   <div><span class="et">★★★★★</span><p>Un grand merci d'avoir coupé les ongles aux chats de mon grand-père. Accueil très sympathique, rendez-vous très rapide.</p><small>Maxime N.</small></div>
+   <div><span class="et">★★★★★</span><p>Ici le toutou est chouchouté, et ressort tout beau, tout propre et bien coiffé. Veillez à prendre rendez-vous !</p><small>Yann P.</small></div>
+   <div><span class="et">★★★★★</span><p>Très professionnel. On se sent en confiance en sachant que l'on peut confier son animal sans inquiétude.</p><small>Marie V.</small></div>
+   <div><span class="et">★★★★★</span><p>Je fais toiletter ma petite Shih-Tzu Ophélie chez ce toiletteur et je suis très satisfait du résultat.</p><small>John M.</small></div>
+   <div><span class="et">★★★★★</span><p>Toujours contente de confier Maya dans les mains de M. Mattel.</p><small>Régine R.</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="horaires">
+ <div class="wrap contact">
+  <div class="horaires rv">
+   <h2 class="s">Passez<br>nous voir.</h2>
+   <span class="etat" id="etat"><i></i><span>…</span></span>
+   <div id="hlist"></div>
+   <div class="act"><a class="btn r" href="mailto:isadom.mattel@hotmail.fr">isadom.mattel@hotmail.fr</a><a class="btn l" href="tel:+33327858024">03 27 85 80 24</a></div>
+  </div>
+  <div class="photos2 rv">
+   <figure><img src="photos/caniche-blanc.webp" alt="Caniche blanc sur la table de toilettage" style="object-position:50% 30%"><figcaption>Lady Bianca · 30 rue Gambetta, 59540 Caudry · <a href="https://www.google.com/maps/search/?api=1&query=Lady+Bianca+30+rue+Gambetta+Caudry" target="_blank" rel="noopener">Itinéraire →</a></figcaption></figure>
+   <figure><img src="photos/voiture.webp" alt="La voiture Lady Bianca"><figcaption>Vous la reconnaîtrez dans Caudry</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<footer>Lady Bianca · Toilettage · 30 rue Gambetta, 59540 Caudry · Maquette de démonstration réalisée par JoDev Digital</footer>
+
+<script>
+const MAIL='isadom.mattel@hotmail.fr';
+/* INTRO */
+(function(){
+ const intro=document.getElementById('intro'),pq=document.getElementById('paquet');
+ if(sessionStorage.getItem('lb-vu')||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove();return}
+ document.body.style.overflow='hidden';
+ const cartes=[];for(let i=0;i<6;i++){const c=document.createElement('div');c.className='c '+(i===5?'face':'dos');c.style.transform=`translateY(${-i*2}px)`;pq.appendChild(c);cartes.push(c)}
+ const fin=()=>{intro.classList.add('fin');document.body.style.overflow='';try{sessionStorage.setItem('lb-vu',1)}catch(e){}};
+ document.getElementById('passer').onclick=fin;
+ setTimeout(()=>{cartes.forEach((c,i)=>{const a=(i-2.5)*13;c.style.transform=`rotate(${a}deg) translateY(${Math.abs(i-2.5)*6}px)`})},250);
+ setTimeout(()=>{cartes.forEach((c,i)=>{if(i<5){c.style.transform=`translate(${(i%2?1:-1)*(60+i*30)}vw,${(i-2)*20}vh) rotate(${(i-2)*40}deg)`}else{c.style.transform='scale(1.25)';c.style.zIndex=9}})},1150);
+ setTimeout(()=>intro.classList.add('dit'),1500);
+ setTimeout(fin,2900);
+})();
+/* NAV */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('plein',scrollY>30),{passive:true});
+/* REVEAL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* cartes qui se retournent au toucher */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('tourne')));
+
+/* MODULE */
+const st={animal:null,taille:null,poil:null,soins:[],jour:null};
+function chips(id,list,key){const el=document.getElementById(id);list.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=v;b.setAttribute('aria-pressed','false');b.onclick=()=>{st[key]=v;el.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));maj()};el.appendChild(b)})}
+chips('animal',['Un chien','Un chat'],'animal');
+chips('taille',['Petit','Moyen','Grand'],'taille');
+chips('poil',['Court','Long','Frisé (caniche…)','Dur (teckel…)'],'poil');
+const SOINS=[['A','Bain & séchage','♥'],['R','Coupe aux ciseaux','✂'],['D','Épilation','♥'],['V','Coupe des griffes','♥'],['10','Démêlage','♥']];
+const so=document.getElementById('soins');
+SOINS.forEach(([v,n,g])=>{const b=document.createElement('button');b.type='button';b.className='soin';b.setAttribute('aria-pressed','false');b.innerHTML=`<span class="v">${v}</span><span class="g">${g}</span><span class="n">${n}</span>`;b.onclick=()=>{const i=st.soins.indexOf(n);i<0?st.soins.push(n):st.soins.splice(i,1);b.setAttribute('aria-pressed',i<0);maj()};so.appendChild(b)});
+/* jours ouverts : lun, mar, jeu, ven 7h30-18h30 ; mer, sam 7h30-12h ; dim fermé */
+const H={1:[[450,1110]],2:[[450,1110]],3:[[450,720]],4:[[450,1110]],5:[[450,1110]],6:[[450,720]],0:[]};
+const JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const jr=document.getElementById('jours');let d=new Date(),n=0;
+while(n<5){d.setDate(d.getDate()+1);if(!H[d.getDay()].length)continue;const dd=new Date(d);const lib=JN[dd.getDay()]+' '+dd.getDate();const b=document.createElement('button');b.type='button';b.className='opt jour';b.setAttribute('aria-pressed','false');b.innerHTML=`<small>${JN[dd.getDay()].slice(0,3)}.</small><b>${dd.getDate()}</b><small>${H[dd.getDay()][0][1]===720?'matin':'journée'}</small>`;b.onclick=()=>{st.jour=lib;jr.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));maj()};jr.appendChild(b);n++}
+function maj(){
+ const ev=document.getElementById('eventail');const k=st.soins.length;
+ if(!k){ev.innerHTML='<div class="vide">Touchez les cartes « soins »<br>pour composer votre main</div>'}
+ else{ev.innerHTML='';st.soins.forEach((s,i)=>{const v=SOINS.find(x=>x[1]===s)[0];const m=document.createElement('div');m.className='m';m.innerHTML=`<span class="v">${v}</span>${s}`;const a=(i-(k-1)/2)*14;m.style.transform=`rotate(0deg)`;ev.appendChild(m);requestAnimationFrame(()=>requestAnimationFrame(()=>m.style.transform=`translateX(${(i-(k-1)/2)*46}px) rotate(${a}deg)`))})}
+ document.getElementById('r-a').textContent=st.animal||'à choisir';
+ document.getElementById('r-t').textContent=(st.taille||st.poil)?[st.taille,st.poil].filter(Boolean).join(' · '):'à choisir';
+ document.getElementById('r-j').textContent=st.jour||'à choisir';
+ const corps=`Bonjour,\n\nJe souhaite prendre rendez-vous pour un toilettage.\n\nAnimal : ${st.animal||'-'}\nGabarit : ${st.taille||'-'}\nPoil : ${st.poil||'-'}\nSoins : ${st.soins.join(', ')||'-'}\nJour souhaité : ${st.jour||'-'}\n\nNom : ${document.getElementById('nom').value||'-'}\nTéléphone : ${document.getElementById('tel').value||'-'}\n\nMerci !`;
+ document.getElementById('envoi').href=`mailto:${MAIL}?subject=${encodeURIComponent('Demande de rendez-vous toilettage')}&body=${encodeURIComponent(corps)}`;
+}
+['nom','tel'].forEach(i=>document.getElementById(i).addEventListener('input',maj));maj();
+
+/* HORAIRES */
+(function(){const ordre=[1,2,3,4,5,6,0],f=m=>{const h=Math.floor(m/60),mm=m%60;return h+'h'+(mm?String(mm).padStart(2,'0'):'')};
+ const now=new Date(),j=now.getDay(),m=now.getHours()*60+now.getMinutes();
+ document.getElementById('hlist').innerHTML=ordre.map(k=>`<div class="h${k===j?' auj':''}"><span>${JN[k]}</span><span>${H[k].length?H[k].map(p=>f(p[0])+' – '+f(p[1])).join(' · '):'Fermé'}</span></div>`).join('');
+ const ouv=H[j].some(p=>m>=p[0]&&m<p[1]);const e=document.getElementById('etat');e.classList.toggle('ok',ouv);e.querySelector('span').textContent=ouv?'Ouvert en ce moment':'Fermé en ce moment';})();
+</script>
+</body>
+</html>
