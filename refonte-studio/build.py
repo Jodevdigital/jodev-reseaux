@@ -17,10 +17,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 SRC = os.path.join(ROOT, "..", "refonte", "prod")
 OUT = os.path.join(ROOT, "out")
-V = "1"  # version des fichiers CSS/JS (à augmenter à chaque changement, cache 1 mois)
+V = "3"  # version des fichiers CSS/JS (à augmenter à chaque changement, cache 1 mois)
 PREVIEW_BASE = "/apercu-refonte-2"
 
-from content import HOME, WORK, PRICING, CONTACT, UI  # textes FR/EN
+from content import HOME, HOME_C, WORK, PRICING, CONTACT, UI  # textes FR/EN
 
 MAIL = re.search(r'mailto:([^"?]+)', open(os.path.join(SRC, "contact.html"), encoding="utf-8").read()).group(1)
 
@@ -82,7 +82,7 @@ def header(lang, path, alt):
 {{PROMO}}
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a class="brand" href="{home_of(lang)}" aria-label="{u["brand_label"]}">{MONO}<span>JoDev Digital</span></a>
+    <a class="brand" href="{home_of(lang)}" aria-label="{u["brand_label"]}"><img src="/assets/site/img/logo-jodevdigital.svg" alt="" width="44" height="44"><span>JoDev Digital</span></a>
     <nav class="nav" aria-label="{u["nav_label"]}">{nav}</nav>
     {langsw}
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{u["menu_open"]}"><span></span><span></span></button>
@@ -118,7 +118,7 @@ def footer(src_soup, lang):
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-id">
-        <a class="brand" href="{home_of(lang)}">{mono_light}<span>JoDev Digital</span></a>
+        <a class="brand" href="{home_of(lang)}"><img src="/assets/site/img/logo-jodevdigital.svg" alt="" width="44" height="44"><span>JoDev Digital</span></a>
         <p>{zones_txt}</p>
         <a class="foot-mail" href="mailto:{{{{MAIL}}}}">{{{{MAIL}}}}</a>
       </div>
@@ -136,9 +136,10 @@ def head_html(src_soup, preview):
     for el in h.find_all("link", rel="preload"): el.decompose()
     for el in h.find_all("script", src=True): el.decompose()
     tc = h.find("meta", attrs={"name": "theme-color"})
-    if tc: tc["content"] = "#f4f0e6"
-    extra = (f'<link rel="preload" href="/assets/studio/archivo.woff2" as="font" type="font/woff2" crossorigin>\n'
+    if tc: tc["content"] = "#14171f"
+    extra = (f'<link rel="preload" href="/assets/studio/fonts/merriweather-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
              f'<link rel="stylesheet" href="/assets/studio/studio.css?v={V}">\n'
+             f'<link rel="stylesheet" href="/assets/studio/classique.css?v={V}">\n'
              f'<script src="/assets/studio/studio.js?v={V}" defer></script>\n')
     if preview:
         rb = h.find("meta", attrs={"name": "robots"})
@@ -308,7 +309,8 @@ def home(src, lang):
         c = cards[key]
         im = c.get("home_img") or c["img"]
         target = ' target="_blank" rel="noreferrer"' if c["url"].startswith("http") else ""
-        return f'''<a class="work {cls}" href="{c["url"]}"{target}>
+        cur = ("View" if lang == "en" else "Voir") if c["url"].startswith("http") else ("Case study" if lang == "en" else "L’étude")
+        return f'''<a class="work {cls}" href="{c["url"]}"{target} data-cursor="{cur}">
   <span class="shot {ratio}{" rise" if rise else ""}">{img_tag(im, c["alt"], sizes, eager)}</span>
   <span class="work-cap"><h3>{c["name"]}</h3><span class="kind">{c["kind"]}</span><p>{c["short"]}</p></span>
 </a>'''
@@ -318,7 +320,7 @@ def home(src, lang):
                 card("comptoir", "w-d", sizes="(max-width: 860px) 100vw, 50vw") +
                 card("dynastia", "w-e", sizes="(max-width: 860px) 100vw, 50vw"))
     nad = cards["nadine"]
-    hero_fig = f'''<a class="hero-fig" href="{nad["url"]}" target="_blank" rel="noreferrer">
+    hero_fig = f'''<a class="hero-fig" href="{nad["url"]}" target="_blank" rel="noreferrer" data-cursor="{"View" if lang == "en" else "Voir"}">
     <span class="shot"><picture><source media="(max-width: 700px)" srcset="/assets/studio/img/nadine-mobile-390.webp" width="390" height="844"><img src="{nad["img"]["src"]}" srcset="{nad["img"]["srcset"]}" sizes="(max-width: 1080px) 100vw, 40vw" alt="{esc(nad["alt"])}" width="1440" height="900" fetchpriority="high" decoding="async"></picture></span>
     <span class="hero-cap"><b>{nad["name"]}</b><span>{nad["kind"]}</span></span>
   </a>'''
@@ -346,6 +348,8 @@ def home(src, lang):
   <div class="grid works">{projects}</div>
 </div></section>
 
+<div class="band" aria-hidden="true"><div class="band-track">{t["band"] * 4}</div></div>
+
 <section class="section" id="services" aria-labelledby="services-h"><div class="wrap">
   <div class="sec-top"><p class="label">{t["svc_label"]}</p><h2 id="services-h">{t["svc_h"]}</h2><p class="lede">{t["svc_p"]}</p></div>
   <div class="svc-list">{services}</div>
@@ -360,13 +364,95 @@ def home(src, lang):
 <section class="section" id="avis" aria-labelledby="avis-h"><div class="wrap">
   <div class="sec-top"><p class="label">{t["rev_label"]}</p><h2 id="avis-h">{t["rev_h"]}</h2></div>
   <div class="voices">
-    <figure class="v-main"><blockquote>{revs[0]["text"]}</blockquote><figcaption class="v-who"><b>{revs[0]["name"]}</b>, {revs[0]["when"]}</figcaption></figure>
+    <figure class="v-main"><blockquote class="scrub">{revs[0]["text"]}</blockquote><figcaption class="v-who"><b>{revs[0]["name"]}</b>, {revs[0]["when"]}</figcaption></figure>
     <div class="v-side">{side}</div>
     <div class="v-score"><span class="n">5,0</span><span class="stars" aria-hidden="true">{STAR * 5}</span><span>{t["rev_score"]}</span><a class="link" href="https://share.google/q4X2vjofs7EDtCbCH" target="_blank" rel="noreferrer">{t["rev_link"]}</a></div>
   </div>
 </div></section>
 
 {contact_section(lang, home=True)}'''
+
+
+QUOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 5C6 6.6 3.8 9.6 3.8 13.6c0 3 1.8 5.2 4.3 5.2 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.6.4-1.9 1.9-3.6 3.9-4.6L9.6 5Zm9 0c-3.6 1.6-5.8 4.6-5.8 8.6 0 3 1.8 5.2 4.3 5.2 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.6.4-1.9 1.9-3.6 3.9-4.6L18.6 5Z"/></svg>'
+CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8 13.6 4.4 10l-1.4 1.4L8 16.4l9-9-1.4-1.4z"/></svg>'
+
+
+def home_c(src, lang):
+    """accueil « classique » : photo sombre, titres serif, bleu marine (d'après la page Webador de JoDev)"""
+    t, h, u = HOME_C[lang], HOME[lang], UI[lang]
+    contact = contact_of(lang)
+    trust = "".join("<li>%s%s</li>" % (CHECK, x) for x in t["trust"])
+    cards = ""
+    for c, sv in zip(t["cards"], h["services"]):
+        items = "".join('<li><a href="%s">%s</a><span>%s</span></li>' % (hh, n, p) for n, hh, p in sv["items"])
+        cards += f'''<article class="c-card rise">
+  <a class="c-card-img" href="{c["href"]}" tabindex="-1" aria-hidden="true"><img src="{c["img"]}" srcset="{c["img_s"]} 600w, {c["img"]} 900w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" alt="" width="900" height="675" loading="lazy" decoding="async"></a>
+  <div class="c-card-body">
+    <h3><a href="{c["href"]}">{sv["name"]}</a></h3>
+    <p class="c-from">{sv["from"]}</p>
+    <p>{sv["txt"]}</p>
+    <ul class="c-items">{items}</ul>
+    <a class="c-more" href="{c["href"]}">{t["more"]} {ARR}</a>
+  </div>
+</article>'''
+    steps = "".join('<li><span class="c-n">%d</span><div><h3>%s <small>%s</small></h3><p>%s</p></div></li>' % (i + 1, s[1], s[0], s[2]) for i, s in enumerate(h["steps"]))
+    projs = ""
+    for c in WORK[lang]["projects"]:
+        im = c.get("home_img") or c["img"]
+        target = ' target="_blank" rel="noreferrer"' if c["url"].startswith("http") else ""
+        srcset = ' srcset="%s" sizes="(max-width: 700px) 100vw, 33vw"' % im["srcset"] if im.get("srcset") else ""
+        projs += f'''<a class="c-proj rise" href="{c["url"]}"{target}>
+  <span class="c-proj-img"><img src="{im["src"]}"{srcset} alt="{esc(c["alt"])}" width="{im["w"]}" height="{im["h"]}" loading="lazy" decoding="async"></span>
+  <span class="c-proj-txt"><b>{c["name"]}</b><span>{c["kind"]}</span></span>
+</a>'''
+    revs = "".join(f'''<figure class="c-rev rise"><span class="c-q">{QUOTE}</span><blockquote>{r["text"]}</blockquote><figcaption><b>{r["name"]}</b><span>{r["when"]}</span></figcaption></figure>''' for r in h["reviews"])
+    return f'''<section class="c-hero">
+  <picture class="c-hero-bg"><source media="(max-width: 760px)" srcset="/assets/studio/img/p-hero-m.webp"><img src="/assets/studio/img/p-hero-1920.webp" srcset="/assets/studio/img/p-hero-1100.webp 1100w, /assets/studio/img/p-hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
+  <div class="wrap c-hero-in">
+    <div class="c-hero-txt">
+      <h1>{t["h1"]}</h1>
+      <p class="c-lede">{t["lede"]}</p>
+      <div class="c-act"><a class="btn c-btn" href="{contact}">{u["cta"]}</a><a class="btn c-btn-ghost" href="#projets">{t["btn2"]}</a></div>
+      <ul class="c-trust">{trust}</ul>
+    </div>
+  </div>
+  <svg class="c-curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V40C240 0 480 0 720 20S1200 60 1440 28V80Z" fill="currentColor"/></svg>
+</section>
+
+<section class="c-sec" id="services" aria-labelledby="services-h"><div class="wrap">
+  <div class="c-head rise"><h2 id="services-h">{t["sol_h"]}</h2><p>{t["sol_p"]}</p></div>
+  <div class="c-cards">{cards}</div>
+  <p class="c-also rise">{h["svc_also"]}</p>
+</div></section>
+
+<section class="c-split" id="{h["method_id"]}" aria-labelledby="part-h">
+  <div class="c-split-img"><img src="/assets/studio/img/p-commerce-900.webp" srcset="/assets/studio/img/p-commerce-600.webp 600w, /assets/studio/img/p-commerce-900.webp 900w" sizes="(max-width: 900px) 100vw, 50vw" alt="{esc(t["part_img_alt"])}" width="900" height="675" loading="lazy" decoding="async"></div>
+  <div class="c-split-txt rise">
+    <h2 id="part-h">{t["part_h"]}</h2>
+    <p>{t["part_p"]}</p>
+    <ol class="c-steps">{steps}</ol>
+    <a class="btn c-btn" href="{contact}">{u["cta"]}</a>
+  </div>
+</section>
+
+<section class="c-sec c-tint" id="projets" aria-labelledby="projets-h"><div class="wrap">
+  <div class="c-head rise"><h2 id="projets-h">{t["work_h"]}</h2><p>{t["work_p"]}</p></div>
+  <div class="c-projs">{projs}</div>
+  <p class="c-center rise"><a class="btn c-btn-line" href="{h["work_all_href"]}">{t["work_all"]}</a></p>
+</div></section>
+
+<section class="c-sec" id="avis" aria-labelledby="avis-h"><div class="wrap">
+  <div class="c-head rise"><h2 id="avis-h">{t["rev_h"]}</h2></div>
+  <div class="c-revs">{revs}</div>
+  <p class="c-center c-note rise"><span class="c-stars" aria-hidden="true">{STAR * 5}</span> {t["rev_note"]} <a href="https://share.google/q4X2vjofs7EDtCbCH" target="_blank" rel="noreferrer">{h["rev_link"]}</a></p>
+</div></section>
+
+<section class="c-end" id="contact" aria-labelledby="end-h"><div class="wrap rise">
+  <h2 id="end-h">{t["end_h"]}</h2>
+  <p>{t["end_p"]}</p>
+  <a class="btn c-btn-light" href="{contact}">{t["end_btn"]}</a>
+  <p class="c-or">{t["end_or"]} <a href="mailto:{{{{MAIL}}}}">{{{{MAIL}}}}</a></p>
+</div></section>'''
 
 
 def contact_section(lang, home=False):
@@ -486,7 +572,7 @@ def build_page(f, preview):
     alt = alt_of(src, lang)
     name = os.path.basename(f)
     if name == "index.html":
-        main, body_cls = home(src, lang), "home"
+        main, body_cls = home_c(src, lang), "home-c"
     elif name == "realisations.html":
         main, body_cls = work_page(src, lang), "work-page"
     elif name in ("tarifs.html", "pricing.html"):

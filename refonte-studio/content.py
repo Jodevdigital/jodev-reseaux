@@ -32,8 +32,8 @@ UI = {
 }
 
 # ------------------------------------------------------------------ projets (réels, publiés sur le site en ligne)
-ROLE_FR = "Conception, design, développement et mise en ligne, sans sous-traitant."
-ROLE_EN = "Concept, design, development and launch, with no subcontractor."
+ROLE_FR = "Nous avons créé ce projet de A à Z."
+ROLE_EN = "We built this project from start to finish."
 TODO_ROLE = "confirmer le rôle exact de JoDev Digital sur ce projet (texte actuel : conception, design, développement, mise en ligne)."
 
 WORK = {
@@ -193,12 +193,13 @@ WORK = {
 HOME = {
     "fr": {
         "label": "Studio web indépendant · Caudry, Hauts-de-France",
+        "band": "<span>Sites web</span><i></i><span>Applications</span><i></i><span>Logiciels</span><i></i><span>Visibilité</span><i></i>",
         "h1": "Sites internet, applications et logiciels, conçus et codés à Caudry.",
         "lede": "JoDev Digital crée les outils numériques des commerces, artisans et PME : un site vitrine dès 49&nbsp;€/mois, une application, un logiciel de gestion sur mesure, et la visibilité sur Google et les réseaux qui va avec.",
         "see_work": "Voir les projets",
         "work_label": "Projets en ligne", "work_all": "Le détail de chaque projet", "work_all_href": "/realisations",
         "svc_label": "Services", "svc_h": "Ce que nous faisons, et ce que vous recevez.",
-        "svc_p": "Quatre métiers, un seul interlocuteur. Chaque projet est conçu, codé, mis en ligne et suivi par nous, sans sous-traitant.",
+        "svc_p": "Quatre métiers, un seul interlocuteur. Chaque projet est conçu, codé, mis en ligne et suivi par nous.",
         "services": [
             {"name": "Sites web", "from": "dès <b>49&nbsp;€/mois</b> ou <b>420&nbsp;€</b>",
              "txt": "Un site rapide, pensé pour le téléphone et prêt pour Google dès le premier jour. Il présente votre activité, rassure, et transforme les visites en appels, réservations ou commandes.",
@@ -251,12 +252,13 @@ HOME = {
     },
     "en": {
         "label": "Independent web studio · Caudry, northern France",
+        "band": "<span>Websites</span><i></i><span>Apps</span><i></i><span>Software</span><i></i><span>Visibility</span><i></i>",
         "h1": "Websites, apps and software, designed and built in Caudry, France.",
         "lede": "JoDev Digital builds the digital tools of shops, tradespeople and small businesses: a business website from €49/month, an app, custom management software, and the visibility on Google and social media that goes with it.",
         "see_work": "See the work",
         "work_label": "Live projects", "work_all": "Every project in detail", "work_all_href": "/en/realisations",
         "svc_label": "Services", "svc_h": "What we do, and what you get.",
-        "svc_p": "Four trades, one point of contact. Every project is designed, coded, launched and maintained by us, with no subcontractor.",
+        "svc_p": "Four trades, one point of contact. Every project is designed, coded, launched and maintained by us.",
         "services": [
             {"name": "Websites", "from": "from <b>€49/month</b> or <b>€420</b>",
              "txt": "A fast website, built for phones and ready for Google from day one. It presents your business, builds trust and turns visits into calls, bookings or orders.",
@@ -407,3 +409,67 @@ CONTACT = {
                     ("Then", "A first version to test on your phone.")],
            "form": form("en")},
 }
+
+
+# ---------------------------------------------------------------- accueil « classique » (11/12, d'après la page Webador de JoDev)
+SI = "/assets/site/img/"
+HOME_C = {
+    "fr": {
+        "h1": "Développez votre présence digitale <em>sans vous ruiner</em>",
+        "lede": "JoDev Digital conçoit à Caudry des sites internet, des applications et des logiciels sur mesure pour les commerces, artisans et PME, à des tarifs clairs : un site vitrine dès 49&nbsp;€/mois, devis gratuit.",
+        "btn2": "Voir nos réalisations",
+        "trust": ["5,0 sur Google, 12 avis", "Réponse sous 24 h", "Basé à Caudry"],
+        "sol_h": "Des solutions adaptées à chaque étape",
+        "sol_p": "Chaque petite entreprise mérite un outil numérique performant. Nous transformons vos projets en outils simples à utiliser, sans complexité technique pour vous.",
+        "more": "En savoir plus",
+        "cards": [
+            {"img": "/assets/studio/img/p-vitrine-900.webp", "img_s": "/assets/studio/img/p-vitrine-600.webp", "alt": "Ordinateur portable affichant un site internet sur un bureau", "href": "/creation-site-web"},
+            {"img": "/assets/studio/img/p-appli-900.webp", "img_s": "/assets/studio/img/p-appli-600.webp", "alt": "Application ouverte sur un téléphone", "href": "/application-mobile"},
+            {"img": "/assets/studio/img/p-logiciel-900.webp", "img_s": "/assets/studio/img/p-logiciel-600.webp", "alt": "Deux écrans affichant des maquettes de logiciel", "href": "/crm-sur-mesure"},
+            {"img": "/assets/studio/img/p-visibilite-900.webp", "img_s": "/assets/studio/img/p-visibilite-600.webp", "alt": "Téléphone ouvert sur les réseaux sociaux", "href": "/audit-site-gratuit"},
+        ],
+        "part_h": "Un partenaire à l’écoute des petites entreprises",
+        "part_p": "Chez JoDev Digital, nous pensons qu’un bon site ne devrait pas être réservé aux grands groupes. Nous accompagnons les artisans, indépendants et TPE du Cambrésis et de toute la France avec un seul interlocuteur, des échanges par écrit, clairs, et des prix pensés pour votre budget.",
+        "part_img_alt": "Commerçante souriante dans son café",
+        "work_h": "Des créations modernes et orientées résultats",
+        "work_p": "Des sites et des logiciels soignés, rapides et parfaits sur téléphone, déjà en ligne pour nos clients.",
+        "work_all": "Voir le détail de chaque projet",
+        "rev_h": "Ils nous ont fait confiance",
+        "rev_note": "5,0 sur 5, 12 avis sur notre fiche Google.",
+        "end_h": "Donnons vie à votre projet ensemble",
+        "end_p": "Vous avez une idée en tête ou souhaitez moderniser votre présence en ligne ? Décrivez-nous votre activité : nous vous répondons sous 24 h avec un devis gratuit et sans engagement.",
+        "end_btn": "Demander un devis gratuit",
+        "end_or": "ou écrivez-nous à",
+    },
+    "en": {
+        "h1": "Grow your online presence <em>without breaking the bank</em>",
+        "lede": "From Caudry, France, JoDev Digital designs websites, apps and custom software for shops, tradespeople and small businesses, at clear prices: a business website from €49/month, free quote.",
+        "btn2": "See our work",
+        "trust": ["5.0 on Google, 12 reviews", "Reply within 24 hours", "Based in Caudry, France"],
+        "sol_h": "Solutions for every stage of your business",
+        "sol_p": "Every small business deserves a digital tool that works. We turn your projects into tools that are simple to use, with no technical hassle for you.",
+        "more": "Learn more",
+        "cards": [
+            {"img": "/assets/studio/img/p-vitrine-900.webp", "img_s": "/assets/studio/img/p-vitrine-600.webp", "alt": "Laptop showing a website on a desk", "href": "/en/website-creation"},
+            {"img": "/assets/studio/img/p-appli-900.webp", "img_s": "/assets/studio/img/p-appli-600.webp", "alt": "App open on a phone", "href": "/en/mobile-application"},
+            {"img": "/assets/studio/img/p-logiciel-900.webp", "img_s": "/assets/studio/img/p-logiciel-600.webp", "alt": "Two screens showing software designs", "href": "/en/excarra-admin"},
+            {"img": "/assets/studio/img/p-visibilite-900.webp", "img_s": "/assets/studio/img/p-visibilite-600.webp", "alt": "Phone open on social media apps", "href": "/en/free-website-audit"},
+        ],
+        "part_h": "A partner who listens to small businesses",
+        "part_p": "At JoDev Digital, we believe a good website shouldn't be reserved for big companies. We support tradespeople, freelancers and small businesses with a single contact, clear written exchanges and prices built around your budget.",
+        "part_img_alt": "Smiling shop owner in her café",
+        "work_h": "Modern work, built for results",
+        "work_p": "Polished, fast websites and software that look perfect on phones, already live for our clients.",
+        "work_all": "See every project in detail",
+        "rev_h": "What our clients say",
+        "rev_note": "5.0 out of 5, 12 reviews on our Google profile.",
+        "end_h": "Let's bring your project to life",
+        "end_p": "Have an idea in mind or want to modernise your online presence? Tell us about your business: we reply within 24 hours with a free, no-obligation quote.",
+        "end_btn": "Ask for a free quote",
+        "end_or": "or write to us at",
+    },
+}
+
+# JoDev 11/12 : Le Comptoir Alsacien retiré du nouveau site pour l'instant
+for _l in WORK:
+    WORK[_l]["projects"] = [p for p in WORK[_l]["projects"] if p["key"] != "comptoir"]

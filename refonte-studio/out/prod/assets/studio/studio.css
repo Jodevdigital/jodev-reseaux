@@ -548,3 +548,83 @@ main .svc-items li a:hover { color: var(--blue); background-size: 100% 1.5px; }
 @media (max-width: 960px) { .blk-wide .blk-head { grid-column: 1 / -1; } }
 .legal-text:first-child { grid-column: 1 / span 8; }
 @media (max-width: 960px) { .legal-text:first-child { grid-column: 1 / -1; } }
+
+/* =====================================================================
+   MISE EN SCÈNE (accueil) — tout est coupé si « mouvement réduit »
+   ===================================================================== */
+/* entrée du titre : chaque mot monte de derrière un masque */
+.fx .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.fx .hero h1 .wi { display: inline-block; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 55ms + 150ms); }
+.fx.go .hero h1 .wi { transform: none; }
+.fx .hero .label, .fx .hero-side > * { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.fx .hero .label { transition-delay: .05s; }
+.fx .hero-side > :nth-child(1) { transition-delay: .75s; }
+.fx .hero-side > :nth-child(2) { transition-delay: .9s; }
+.fx.go .hero .label, .fx.go .hero-side > * { opacity: 1; transform: none; }
+.fx .hero .label::before { transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) .2s; }
+.fx.go .hero .label::before { transform: scaleX(1); }
+/* grande image : rideau qui s'ouvre + zoom qui se pose */
+.fx .hero-fig .shot { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.77, 0, .18, 1) .35s; }
+.fx .hero-fig .shot img { transform: scale(1.35); transition: transform 2.2s cubic-bezier(.16, 1, .3, 1) .35s; }
+.fx.go .hero-fig .shot { clip-path: inset(0 0 0 0); }
+.fx.go .hero-fig .shot img { transform: scale(1.06); }
+.fx .hero-cap { opacity: 0; transition: opacity .8s var(--ease) 1.4s; }
+.fx.go .hero-cap { opacity: 1; }
+
+/* projets : rideau à l'entrée, parallaxe de l'image dans son cadre */
+.fx .work .shot { clip-path: inset(0 0 100% 0); transition: clip-path 1.25s cubic-bezier(.77, 0, .18, 1); }
+.fx .work.is-in .shot { clip-path: inset(0 0 0 0); }
+.fx .work .shot img, .fx .hero-fig .shot img { will-change: transform; }
+.fx .work .shot img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: none; }
+.fx .work:hover .shot img { transform: translate3d(0, var(--py, 0px), 0) scale(1.18); transition: transform .9s var(--ease); }
+.fx .work .work-cap { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease) .35s, transform .8s var(--ease) .35s; }
+.fx .work.is-in .work-cap { opacity: 1; transform: none; }
+
+/* curseur « Voir » sur les projets (souris uniquement) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 660; font-stretch: 110%; font-size: .92rem; letter-spacing: .01em; pointer-events: none; transform: translate3d(var(--cx, -200px), var(--cy, -200px), 0) scale(0); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.cursor.on { transform: translate3d(var(--cx), var(--cy), 0) scale(1); }
+.has-cursor .work, .has-cursor .hero-fig { cursor: none; }
+
+/* bandeau géant qui défile avec le scroll */
+.band { overflow: hidden; border-block: 1px solid var(--ink); padding-block: clamp(14px, 2vw, 26px); margin-top: clamp(20px, 3vw, 40px); }
+.band-track { display: flex; align-items: center; gap: clamp(22px, 3vw, 48px); white-space: nowrap; width: max-content; transform: translate3d(var(--bx, 0px), 0, 0); will-change: transform; }
+.band span { font-family: var(--display); font-weight: 760; font-stretch: 118%; font-size: clamp(3rem, 1.4rem + 7vw, 9.5rem); line-height: .92; letter-spacing: -.045em; }
+.band span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.band i { width: clamp(16px, 2vw, 30px); height: clamp(16px, 2vw, 30px); background: var(--blue); flex: none; transform: rotate(45deg); }
+
+/* services : la ligne se remplit d'encre au survol */
+.fx .svc-row { position: relative; isolation: isolate; transition: color .45s var(--ease); }
+.fx .svc-row::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .55s cubic-bezier(.77, 0, .18, 1); }
+@media (hover: hover) and (min-width: 1081px) {
+  .fx .svc-row:hover { color: var(--ivory); }
+  .fx .svc-row:hover::before { transform: scaleY(1); }
+  .fx .svc-row:hover p, .fx .svc-row:hover .svc-from, .fx .svc-row:hover .p { color: #cfc8b6; }
+  .fx .svc-row:hover .svc-from b { color: #fff; }
+  .fx .svc-row:hover li { border-color: #3a372f; }
+  .fx main .svc-row:hover .svc-items li a { color: #fff; }
+  .fx main .svc-row:hover .svc-items li a:hover { color: #9fb0ff; background-image: linear-gradient(#9fb0ff, #9fb0ff); }
+}
+.fx .svc-row h3 { transition: transform .6s var(--ease); }
+@media (hover: hover) and (min-width: 1081px) { .fx .svc-row:hover h3 { transform: translateX(12px); } }
+.fx .svc-row > * { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease), color .45s; }
+.fx .svc-row.is-in > * { opacity: 1; transform: none; }
+.fx .svc-row.is-in > :nth-child(2) { transition-delay: .08s; }
+.fx .svc-row.is-in > :nth-child(3) { transition-delay: .16s; }
+
+/* titres de section : montée par masque */
+.fx .sec-top h2 { clip-path: inset(0 0 100% 0); transform: translateY(30px); transition: clip-path 1.1s cubic-bezier(.77, 0, .18, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+.fx .sec-top.is-in h2 { clip-path: inset(-10% 0 -10% 0); transform: none; }
+
+/* méthode : la ligne bleue avance avec le scroll, les étapes s'allument */
+.steps { position: relative; }
+.fx .steps::after { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 100%; background: var(--blue); transform: scaleX(var(--prog, 0)); transform-origin: left; }
+.fx .steps li::before { display: none; }
+.fx .steps li { opacity: .28; transition: opacity .6s var(--ease); }
+.fx .steps li.lit { opacity: 1; }
+
+/* avis : le texte s'éclaire mot à mot au défilement */
+.fx .scrub .sw { opacity: .16; transition: opacity .25s linear; }
+.fx .scrub .sw.lit { opacity: 1; }
+
+/* bouton principal magnétique */
+.fx .btn.mag { transition: background .2s var(--ease), translate .35s cubic-bezier(.16, 1, .3, 1); }
