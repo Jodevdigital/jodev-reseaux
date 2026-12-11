@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 SRC = os.path.join(ROOT, "..", "refonte", "prod")
 OUT = os.path.join(ROOT, "out")
-V = "3"  # version des fichiers CSS/JS (à augmenter à chaque changement, cache 1 mois)
+V = "4"  # version des fichiers CSS/JS (à augmenter à chaque changement, cache 1 mois)
 PREVIEW_BASE = "/apercu-refonte-2"
 
 from content import HOME, HOME_C, WORK, PRICING, CONTACT, UI  # textes FR/EN
@@ -140,7 +140,8 @@ def head_html(src_soup, preview):
     extra = (f'<link rel="preload" href="/assets/studio/fonts/merriweather-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
              f'<link rel="stylesheet" href="/assets/studio/studio.css?v={V}">\n'
              f'<link rel="stylesheet" href="/assets/studio/classique.css?v={V}">\n'
-             f'<script src="/assets/studio/studio.js?v={V}" defer></script>\n')
+             f'<script src="/assets/studio/studio.js?v={V}" defer></script>\n'
+             f'<script src="/assets/studio/classique.js?v={V}" defer></script>\n')
     if preview:
         rb = h.find("meta", attrs={"name": "robots"})
         if rb: rb.decompose()
