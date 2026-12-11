@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -330,7 +330,7 @@ h2 em{font-style:normal;color:var(--bleu)}
    <div class="actions rv">
     <a class="btn btn-w" href="https://www.google.com/maps/search/?api=1&amp;query=Garage+auto+davy+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
     <a class="btn btn-o" href="tel:+33971478012">09 71 47 80 12</a>
-    <a class="btn btn-o" href="mailto:davy.delcroix@sfr.fr">davy.delcroix@sfr.fr</a>
+    <a class="btn btn-o" href="mailto:demo">adresse masquée (démo)</a>
    </div>
   </div>
   <div class="rv">
@@ -393,7 +393,7 @@ const D={
 const lab={puissance:"Perte de puissance",chauffe:"Surchauffe",turbo:"Souci de turbo",injecteur:"Injecteurs",introuvable:"Panne introuvable"};
 const sb=[...document.querySelectorAll("#symptomes button")],fi=[...document.querySelectorAll(".fiche-photo img")],q=document.getElementById("f-q"),cc=document.getElementById("f-c"),ep=[...document.querySelectorAll("#etapes span")],vo=document.getElementById("f-voit"),env=document.getElementById("f-envoi");
 let cur="puissance",tt=[];
-function lien(){const corps="Bonjour Davy,\n\nVoiture : "+(vo.value.trim()||"(à préciser)")+"\nSymptôme : "+lab[cur]+"\n\nDescription de la panne :\n\n\nMerci de me recontacter pour un diagnostic.";env.href="mailto:davy.delcroix@sfr.fr?subject="+encodeURIComponent("Panne : "+lab[cur]+(vo.value.trim()?" · "+vo.value.trim():""))+"&body="+encodeURIComponent(corps)}
+function lien(){const corps="Bonjour Davy,\n\nVoiture : "+(vo.value.trim()||"(à préciser)")+"\nSymptôme : "+lab[cur]+"\n\nDescription de la panne :\n\n\nMerci de me recontacter pour un diagnostic.";env.href="mailto:demo?subject="+encodeURIComponent("Panne : "+lab[cur]+(vo.value.trim()?" · "+vo.value.trim():""))+"&body="+encodeURIComponent(corps)}
 function montre(s){cur=s;sb.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));fi.forEach(i=>i.classList.toggle("on",i.dataset.s===s));
  q.textContent=D[s].q;cc.innerHTML="<b>"+D[s].c.split(" · ")[0]+"</b> · "+D[s].c.split(" · ")[1];
  tt.forEach(clearTimeout);ep.forEach(e=>e.classList.remove("on"));ep.forEach((e,i)=>tt.push(setTimeout(()=>e.classList.add("on"),red?0:150+i*280)));lien()}

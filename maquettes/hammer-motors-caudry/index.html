@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -352,10 +352,10 @@ section{position:relative}
    <div class="coord rev">
     <span>209 rue Henri-Barbusse, 59540 Caudry</span>
     <a href="tel:+33643320841">06 43 32 08 41</a>
-    <a href="mailto:hammermotors59@gmail.com">hammermotors59@gmail.com</a>
+    <a href="mailto:demo">adresse masquée (démo)</a>
    </div>
    <div class="actions rev">
-    <a class="btn plein" href="mailto:hammermotors59@gmail.com?subject=Demande%20depuis%20le%20site">Écrire à l'atelier</a>
+    <a class="btn plein" href="mailto:demo?subject=Demande%20depuis%20le%20site">Écrire à l'atelier</a>
     <a class="btn vide" href="https://www.google.com/maps/search/?api=1&query=Hammer+Motors+209+rue+Henri+Barbusse+Caudry" target="_blank" rel="noopener">Itinéraire</a>
    </div>
   </div>
@@ -366,7 +366,7 @@ section{position:relative}
 
 <footer class="pied"><div class="wrap"><span>Hammer Motors · 209 rue Henri-Barbusse · Caudry</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
 <div class="demo">Maquette de démonstration · <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a></div>
-<div class="barre"><a href="tel:+33643320841">Appeler</a><a href="mailto:hammermotors59@gmail.com">Écrire</a></div>
+<div class="barre"><a href="tel:+33643320841">Appeler</a><a href="mailto:demo">Écrire</a></div>
 
 <script>
 (()=>{
@@ -424,7 +424,7 @@ function choisir(k){
  document.getElementById("m-titre").textContent=m.t;
  document.getElementById("m-lead").textContent=m.l;
  document.getElementById("m-liste").innerHTML=m.li.map((x,i)=>`<li><i>0${i+1}</i>${x}</li>`).join("");
- document.getElementById("m-btn").href="mailto:hammermotors59@gmail.com?subject="+encodeURIComponent("Rendez-vous atelier ("+m.s+")")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite un rendez-vous pour mon "+m.s+".\nMarque et modèle : \nCe que je voudrais faire : \n\nMerci !");
+ document.getElementById("m-btn").href="mailto:demo?subject="+encodeURIComponent("Rendez-vous atelier ("+m.s+")")+"&body="+encodeURIComponent("Bonjour Romain,\n\nJe souhaite un rendez-vous pour mon "+m.s+".\nMarque et modèle : \nCe que je voudrais faire : \n\nMerci !");
 }
 tabs.forEach(b=>b.onclick=()=>choisir(b.dataset.m));
 choisir("route");

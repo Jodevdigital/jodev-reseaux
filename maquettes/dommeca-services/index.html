@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -503,7 +503,7 @@ footer.site .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
         <dt>Atelier</dt><dd>71 rue Charles Gide, Caudry</dd>
       </dl>
       <div class="act">
-        <a class="btn btn-p" id="send" href="mailto:lhussierdominique@gmail.com">Envoyer à Dominique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-p" id="send" href="mailto:demo">Envoyer à Dominique <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-o" href="tel:+33607180041">Ou appeler le 06 07 18 00 41</a>
       </div>
       <p class="note">Votre demande part par e-mail, rien n'est enregistré sur le site.</p>
@@ -594,7 +594,7 @@ footer.site .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
       <h2 class="x" style="font-size:clamp(32px,3.4vw,46px)">Passer à l'atelier</h2>
       <div class="contact-list">
         <a href="tel:+33607180041"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>Téléphone</small><b>06 07 18 00 41</b></span></a>
-        <a href="mailto:lhussierdominique@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>E-mail</small><b>lhussierdominique@gmail.com</b></span></a>
+        <a href="mailto:demo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>E-mail</small><b>adresse masquée (démo)</b></span></a>
         <a href="https://www.google.com/maps/dir/?api=1&destination=71+rue+Charles+Gide+59540+Caudry" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><small>Adresse · itinéraire</small><b>71 rue Charles Gide, 59540 Caudry</b></span></a>
       </div>
     </div>
@@ -691,7 +691,7 @@ const render=()=>{
   const filled=state.souci||$('#veh').value.trim()||state.jours.length;
   $('#tno').textContent=filled?'N° '+String(now.getDate()).padStart(2,'0')+String(now.getMonth()+1).padStart(2,'0')+'-'+String(100+((state.souci.length*7+state.jours.length*13)%900)).slice(-3):'N° ——';
   const body=`Bonjour Dominique,\n\nJe souhaite prendre rendez-vous à l'atelier.\n\nSouci : ${state.souci||'-'}\nVéhicule : ${$('#veh').value.trim()||'-'}\nJours possibles : ${state.jours.join(', ')||'-'}\nMoment : ${state.moment||'indifférent'}\n${$('#msg').value.trim()?'\nDétails : '+$('#msg').value.trim()+'\n':''}\nMerci !`;
-  $('#send').href='mailto:lhussierdominique@gmail.com?subject='+encodeURIComponent('Demande de rendez-vous'+(state.souci?' : '+state.souci:''))+'&body='+encodeURIComponent(body);
+  $('#send').href='mailto:demo?subject='+encodeURIComponent('Demande de rendez-vous'+(state.souci?' : '+state.souci:''))+'&body='+encodeURIComponent(body);
 };
 $$('.chips').forEach(g=>{const k=g.dataset.k,multi=g.classList.contains('multi');
   g.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{

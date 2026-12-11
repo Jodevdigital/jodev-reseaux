@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -311,7 +311,7 @@ footer.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
 <footer class="pied">
   <div class="w">
     <div><strong style="color:#fff">Eden Fleurs</strong><br>38 avenue de la Victoire, Cambrai</div>
-    <div>03 27 82 36 00<br>nadbouc@orange.fr</div>
+    <div>03 27 82 36 00<br>adresse masquée (démo)</div>
   </div>
   <div class="w"><p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de la boutique.</p></div>
 </footer>
@@ -374,7 +374,7 @@ footer.pied .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
     if(!nom){err.textContent='Indiquez votre nom.';return}
     err.textContent='';var dd=new Date(dt.value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
     var corps='Bonjour,\n\nJe souhaite commander :\n- '+document.getElementById('resTxt').textContent+'\n- Pour : '+document.getElementById('occasion').value+'\n- Retrait : '+dd+'\n- Nom : '+nom+'\n- Téléphone : '+document.getElementById('tel').value+'\n- Message pour la carte : '+document.getElementById('msg').value+'\n\nMerci !';
-    location.href='mailto:nadbouc@orange.fr?subject='+encodeURIComponent('Commande de fleurs pour le '+dd)+'&body='+encodeURIComponent(corps)});
+    window.__demoMail='mailto:demo?subject='+encodeURIComponent('Commande de fleurs pour le '+dd)+'&body='+encodeURIComponent(corps)});
 
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -415,7 +415,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="wrap">
   <h2 class="rv">Parlons de <em>votre pierre</em>.</h2>
   <div class="cgrid">
-   <div><a class="big" href="tel:+33327764444">03 27 76 44 44</a><p><a class="u" href="mailto:contact@blairon-denhez.com">contact@blairon-denhez.com</a></p></div>
+   <div><a class="big" href="tel:+33327764444">03 27 76 44 44</a><p><a class="u" href="mailto:demo">adresse masquée (démo)</a></p></div>
    <div><h4>Atelier de Caudry</h4><p>70 rue Aristide Briand<br>59540 Caudry</p></div>
    <div><h4>Horaires</h4><p>Du lundi au vendredi<br>9h – 12h · 14h – 18h<br>Samedi matin sur rendez-vous</p></div>
    <div><h4>Marbrerie Braillon</h4><p>1326 route d'Arras<br>59554 Raillencourt-Sainte-Olle<br>03 27 81 13 01</p></div>
@@ -535,7 +535,7 @@ document.getElementById('svg').innerHTML=
 '<line x1="'+(x+w+12)+'" y1="'+(y+d*.5+4)+'" x2="'+(x+w+d*.5+12)+'" y2="'+(y+4)+'" stroke="#c4261d" stroke-width="1.5"/>'+
 '<text x="'+(x+w+d*.5+18)+'" y="'+(y+d*.25+10)+'" fill="#fff" font-size="13" font-family="Instrument Sans">'+P+' cm</text>';
 const body='Bonjour,%0D%0A%0D%0AJe souhaite un devis :%0D%0A- Ouvrage : '+S.ouvrage+'%0D%0A- Matériau : '+S.mat+'%0D%0A- Dimensions : '+L+' x '+P+' x '+E+' cm%0D%0A- Finition : '+S.fin+'%0D%0A- '+S.pose+'%0D%0A- Ville : '+(document.getElementById('ville').value||'')+'%0D%0A%0D%0A'+(document.getElementById('nom').value||'')+' '+(document.getElementById('mail').value||'');
-document.getElementById('send').href='mailto:contact@blairon-denhez.com?subject='+encodeURIComponent('Demande de devis : '+S.ouvrage)+'&body='+body}
+document.getElementById('send').href='mailto:demo?subject='+encodeURIComponent('Demande de devis : '+S.ouvrage)+'&body='+body}
 ['nom','ville','mail'].forEach(id=>document.getElementById(id).oninput=upd);upd();
 
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -298,7 +298,7 @@ footer{background:var(--ardoise);color:#b9c4c6;padding:36px 0 44px;font-size:14p
     </div>
     <div class="pro-bas rv">
       <p>Vous avez un commerce ? Dites-nous la taille de votre vitrine et la période, on vous propose une décoration sur mesure.</p>
-      <a class="btn p" href="mailto:commeunbouquetdansleau@gmail.com?subject=Décoration%20de%20vitrine">Demander une décoration</a>
+      <a class="btn p" href="mailto:demo?subject=Décoration%20de%20vitrine">Demander une décoration</a>
     </div>
   </div>
 </section>
@@ -330,7 +330,7 @@ footer{background:var(--ardoise);color:#b9c4c6;padding:36px 0 44px;font-size:14p
       <div class="infos">
         <div><small>Adresse</small><b>26 avenue de la Victoire, 59400 Cambrai</b></div>
         <div><small>Téléphone</small><b><a href="tel:+33632508583">06 32 50 85 83</a></b></div>
-        <div><small>Email</small><b><a href="mailto:commeunbouquetdansleau@gmail.com">commeunbouquetdansleau@gmail.com</a></b></div>
+        <div><small>Email</small><b><a href="mailto:demo">adresse masquée (démo)</a></b></div>
       </div>
       <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=26+avenue+de+la+Victoire+59400+Cambrai" rel="noopener">Itinéraire</a>
     </div>
@@ -352,7 +352,7 @@ footer{background:var(--ardoise);color:#b9c4c6;padding:36px 0 44px;font-size:14p
 <script>
 (()=>{
 const reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mail='commeunbouquetdansleau@gmail.com';
+const mail='adresse masquée (démo)';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 

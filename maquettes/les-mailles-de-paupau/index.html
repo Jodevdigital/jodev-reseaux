@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -391,7 +391,7 @@ footer .j{color:var(--gold2)}
   <span class="sig rv">Une idée ?</span>
   <h2 class="rv">Écrivez-moi.</h2>
   <p class="rv">Un cadeau, une couleur précise, un modèle à adapter : décrivez votre envie, je vous réponds avec plaisir.</p>
-  <a class="mail rv" href="mailto:lesmaillesdepaupau@gmail.com">lesmaillesdepaupau@gmail.com</a>
+  <a class="mail rv" href="mailto:demo">adresse masquée (démo)</a>
   <div class="soc rv">
     <a href="https://www.facebook.com/LesMaillesdePaupau"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.6 2 11 3.6 11 6v2H9v3h2v11h3V11h2.5l.4-3z"/></svg>Facebook</a>
     <a href="https://www.tiktok.com/@lesmaillesdepaupau"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.1a2.9 2.9 0 1 1-2.1-2.8V9a6.2 6.2 0 1 0 5.4 6.1V8.7a7.6 7.6 0 0 0 4.4 1.4V6.8a4.4 4.4 0 0 1-4.4-4.8z"/></svg>TikTok</a>
@@ -462,7 +462,7 @@ function upd(){
   $('#pvT').textContent=(model.textContent==='Autre idée'?'Création sur mesure':model.textContent);
   $('#pvC').textContent='Miami n°'+col0[0]+(isP&&pail?' · fil pailleté':'');
   const body=`Bonjour Pauline,\n\nJe souhaiterais commander : ${model.dataset.m}\nCouleur : Annell Miami n°${col0[0]}${isP&&pail?' (fil pailleté)':''}\n\n${$('#msg').value}\n\nMerci !`;
-  $('#send').href='mailto:lesmaillesdepaupau@gmail.com?subject='+encodeURIComponent('Demande de création · '+model.dataset.m)+'&body='+encodeURIComponent(body);
+  $('#send').href='mailto:demo?subject='+encodeURIComponent('Demande de création · '+model.dataset.m)+'&body='+encodeURIComponent(body);
 }
 upd();
 

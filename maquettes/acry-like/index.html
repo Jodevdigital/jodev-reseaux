@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -353,7 +353,7 @@ footer a.j{color:var(--paper);border-bottom:1px solid var(--violet)}
     <h2 class="h2" style="margin-bottom:40px">On en<br><em>parle ?</em></h2>
     <div class="rows">
       <div><span>Téléphone</span><a class="bg" href="tel:+33626629505">06 26 62 95 05</a></div>
-      <div><span>Email</span><a class="bg" href="mailto:colas.jordan@laposte.net">colas.jordan@laposte.net</a></div>
+      <div><span>Email</span><a class="bg" href="mailto:demo">adresse masquée (démo)</a></div>
       <div><span>Basé à</span><div class="bg">Avesnes-lès-Aubert</div></div>
       <div><span>Facebook</span><a class="bg" href="https://www.facebook.com/jordan.colas.18" target="_blank" rel="noopener">Acry Like</a></div>
     </div>
@@ -441,7 +441,7 @@ const pv=$('#pv');pv.innerHTML='';for(let i=0;i<6;i++){const s=document.createEl
 const what={'Une vitrine':`Vitrine ${st.occ==="Toute l'année"?"à l'année":(/^[AEIOUH]/.test(st.occ)?"d'":'de ')+(st.occ.match(/^[AEIOUH]/)?st.occ:st.occ)}, ${st.panes} vitre${st.panes>1?'s':''}`,'Une fresque murale':'Fresque murale','Des baskets':'Baskets personnalisées','Une casquette':'Casquette personnalisée','Une toile':'Toile sur commande'}[st.type];
 $('#rec').textContent=what.replace('de Halloween',"d'Halloween");$('#s1').textContent=st.type;$('#s2').textContent=isV?st.occ:'—';$('#s3').textContent=$('#ville').value.trim()||'À préciser';
 const body=`Bonjour Jordan,\n\nJe souhaite un devis pour : ${$('#rec').textContent}.\nLieu : ${$('#ville').value.trim()||'à préciser'}\nNom / commerce : ${$('#nom').value.trim()||''}\n\nMerci !`;
-$('#send').href=`mailto:colas.jordan@laposte.net?subject=${encodeURIComponent('Demande de devis : '+$('#rec').textContent)}&body=${encodeURIComponent(body)}`}
+$('#send').href=`mailto:demo?subject=${encodeURIComponent('Demande de devis : '+$('#rec').textContent)}&body=${encodeURIComponent(body)}`}
 $$('.ch').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st[g.dataset.k]=b.textContent;render()}));
 $('#pm').onclick=()=>{st.panes=Math.max(1,st.panes-1);render()};$('#pp').onclick=()=>{st.panes=Math.min(6,st.panes+1);render()};
 ['#ville','#nom'].forEach(s=>$(s).addEventListener('input',render));render();

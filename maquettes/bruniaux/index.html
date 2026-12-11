@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head><meta name="robots" content="noindex,nofollow">
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boulangerie-Pâtisserie Benjamin Bruniaux · Walincourt-Selvigny</title>
@@ -451,7 +451,7 @@ footer a:hover{color:var(--cream)}
           <address>5 rue Faidherbe<br>59127 Walincourt-Selvigny</address>
           <div class="contact">
             <a href="tel:+33327755676"><svg width="22" height="22" aria-hidden="true"><use href="#ic-phone"/></svg>03 27 75 56 76</a>
-            <a href="mailto:benjamin.59@hotmail.com"><svg width="22" height="22" aria-hidden="true"><use href="#ic-mail"/></svg>benjamin.59@hotmail.com</a>
+            <a href="mailto:demo"><svg width="22" height="22" aria-hidden="true"><use href="#ic-mail"/></svg>adresse masquée (démo)</a>
             <a href="https://www.facebook.com/profile.php?id=100083242903556" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#ic-fb"/></svg>1,8 K abonnés sur Facebook</a>
           </div>
           <div class="acts">
@@ -546,7 +546,7 @@ footer a:hover{color:var(--cream)}
     e.preventDefault();
     if(!date.value||date.value<date.min){$('#f-date').classList.add('bad');date.focus();return}
     const body=`Bonjour,%0D%0A%0D%0AJe souhaite commander : ${encodeURIComponent($('#recap').textContent)}.%0D%0AThème / inscription : ${encodeURIComponent($('#theme').value||'à définir ensemble')}.%0D%0A%0D%0AMerci de me recontacter.`;
-    location.href=`mailto:benjamin.59@hotmail.com?subject=${encodeURIComponent('Commande de gâteau – '+val('#occ'))}&body=${body}`;
+    window.__demoMail=`mailto:demo?subject=${encodeURIComponent('Commande de gâteau – '+val('#occ'))}&body=${body}`;
   });
   setP(12);
 })();

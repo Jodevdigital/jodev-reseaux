@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -338,7 +338,7 @@ footer a.j{color:var(--chalk);border-bottom:1px solid var(--lime)}
         <tr data-d="3"><td>Mercredi</td><td>8h30 – 19h</td></tr><tr data-d="4"><td>Jeudi</td><td>8h30 – 19h</td></tr>
         <tr data-d="5"><td>Vendredi</td><td>8h30 – 19h</td></tr><tr data-d="6"><td>Samedi</td><td>8h30 – 19h</td></tr>
         <tr data-d="0"><td>Dimanche</td><td>9h – 12h30</td></tr></table><p class="open" id="op"></p></div></div>
-      <div><span>Contact</span><div><p class="bg">03 27 85 21 16<small>primeur-du-clos@orange.fr</small></p><div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-l" href="#panier">Commander un panier</a><a class="btn btn-o" href="#infos">Itinéraire</a></div></div></div>
+      <div><span>Contact</span><div><p class="bg">03 27 85 21 16<small>adresse masquée (démo)</small></p><div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn btn-l" href="#panier">Commander un panier</a><a class="btn btn-o" href="#infos">Itinéraire</a></div></div></div>
     </div>
   </div>
 </div></section>
@@ -397,7 +397,7 @@ function upd(){$('#wh').textContent=$('#occ .on').textContent;
  const sel=$$('#in .on').map(b=>b.textContent);tags.innerHTML=sel.length?sel.map(x=>`<span>${x}</span>`).join(''):'<span style="opacity:.6">Composé par le primeur</span>';
  $('#s1').textContent=$('#how .on').textContent;const d=$('#dt').value;$('#s2').textContent=d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()):'—';
  const body=`Bonjour,\n\nJe souhaite commander un panier garni.\nOccasion : ${$('#wh').textContent}\nDans le panier : ${sel.join(', ')||'à votre choix'}\nRécupération : ${$('#s1').textContent}\nDate : ${$('#s2').textContent}\n${$('#msg').value?'Précisions : '+$('#msg').value+'\n':''}\nMerci !`;
- $('#send').href='mailto:primeur-du-clos@orange.fr?subject='+encodeURIComponent('Demande de panier garni')+'&body='+encodeURIComponent(body)}
+ $('#send').href='mailto:demo?subject='+encodeURIComponent('Demande de panier garni')+'&body='+encodeURIComponent(body)}
 $('#occ').onclick=e=>{const b=e.target.closest('.op');if(!b)return;$$('#occ .op').forEach(x=>x.classList.toggle('on',x===b));upd()};
 $('#how').onclick=e=>{const b=e.target.closest('.op');if(!b)return;$$('#how .op').forEach(x=>x.classList.toggle('on',x===b));upd()};
 $('#in').onclick=e=>{const b=e.target.closest('.op');if(!b)return;b.classList.toggle('on');upd()};

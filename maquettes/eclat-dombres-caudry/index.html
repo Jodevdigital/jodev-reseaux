@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -458,7 +458,7 @@ footer{border-top:1.5px solid var(--encre);padding:26px 0;text-align:center;colo
   document.getElementById('f-resume').textContent=res||'À compléter';
   var corps=t?('Bonjour,\n\nJe souhaite un tatouage :\n- Style : '+(etat.style||'?')+'\n- Emplacement : '+(etat.zone||'?')+'\n- Taille : '+(etat.taille||'?')+'\n- Mon idée : '+(document.getElementById('idee').value||'')+'\n\nMerci de me recontacter par e-mail.\n'+pr)
    :('Bonjour,\n\nJe souhaite un piercing :\n- Endroit : '+(etat.zones.join(', ')||'?')+'\n- Pour : '+(etat.pour||'?')+'\n\nMerci de me recontacter par e-mail.\n'+pr);
-  document.getElementById('envoyer').href='mailto:blaandine_chatelain@hotmail.fr?subject='+encodeURIComponent('Fiche projet '+(t?'tatouage':'piercing')+(pr?' – '+pr:''))+'&body='+encodeURIComponent(corps);
+  document.getElementById('envoyer').href='mailto:demo?subject='+encodeURIComponent('Fiche projet '+(t?'tatouage':'piercing')+(pr?' – '+pr:''))+'&body='+encodeURIComponent(corps);
  }
  maj();
 

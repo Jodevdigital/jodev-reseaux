@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -303,7 +303,7 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
     <div>
       <h2 class="bs">Horaires</h2>
       <div class="horaires" id="horaires"></div>
-      <div class="adr"><span>34 rue de Péronne, 59127 Malincourt</span><a href="tel:+33987722006">09 87 72 20 06</a><a href="mailto:bardelecurie@gmail.com">bardelecurie@gmail.com</a></div>
+      <div class="adr"><span>34 rue de Péronne, 59127 Malincourt</span><a href="tel:+33987722006">09 87 72 20 06</a><a href="mailto:demo">adresse masquée (démo)</a></div>
     </div>
     <form class="form" id="form" novalidate>
       <h3 class="bs">Réserver une table</h3>
@@ -324,7 +324,7 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
 
 <footer>
   <div class="w">
-    <div class="ft"><span>L'Écurie · 34 rue de Péronne, 59127 Malincourt</span><span><a href="tel:+33987722006">09 87 72 20 06</a> · <a href="mailto:bardelecurie@gmail.com">bardelecurie@gmail.com</a></span></div>
+    <div class="ft"><span>L'Écurie · 34 rue de Péronne, 59127 Malincourt</span><span><a href="tel:+33987722006">09 87 72 20 06</a> · <a href="mailto:demo">adresse masquée (démo)</a></span></div>
     <p class="bs ft-nom" aria-hidden="true">L'Écurie</p>
     <p class="demo">Maquette de démonstration réalisée par JoDev Digital. Photos, soirées et ardoise : L'Écurie, Malincourt.</p>
   </div>
@@ -368,7 +368,7 @@ footer{border-top:1px solid var(--ligne);padding:40px 0 30px}
   recap();
   f.addEventListener('submit',function(e){e.preventDefault();if(!f.nom.value.trim()){f.nom.focus();return}
     var corps='Bonjour,\n\nJe souhaite réserver : '+document.getElementById('recap').textContent+'\nNom : '+f.nom.value+(f.mot.value?'\nMessage : '+f.mot.value:'')+'\n\nMerci !';
-    location.href='mailto:bardelecurie@gmail.com?subject='+encodeURIComponent('Réservation · '+f.nom.value)+'&body='+encodeURIComponent(corps)});
+    window.__demoMail='mailto:demo?subject='+encodeURIComponent('Réservation · '+f.nom.value)+'&body='+encodeURIComponent(corps)});
 
   var hd=document.getElementById('hd'),hero=document.querySelector('.hero'),cour=document.querySelector('.cour'),img=cour.querySelector('img');
   function sc(){var y=scrollY,vh=innerHeight;hd.classList.toggle('plein',y>40);

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr">
-<head>
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -357,7 +357,7 @@ body.attente{overflow:hidden}
       <div class="coord">
         <span>28 rue des Rôtisseurs, 59400 Cambrai</span>
         <span><a href="tel:+33972465808">09 72 46 58 08</a> · <a href="tel:+33623273055">06 23 27 30 55</a></span>
-        <span><a href="mailto:segolenemuchemble@yahoo.fr">segolenemuchemble@yahoo.fr</a></span>
+        <span><a href="mailto:demo">adresse masquée (démo)</a></span>
       </div>
     </div>
     <div class="monte">
@@ -460,7 +460,7 @@ sel.innerHTML='<option>Je ne sais pas encore</option>'+Object.values(TARIFS).fla
 document.querySelectorAll('[data-presta]').forEach(a=>a.addEventListener('click',()=>sel.value=a.dataset.presta));
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
   const corps=`Bonjour,\n\nJe souhaite un rendez-vous.\nPrestation : ${f.get('presta')}\nJour souhaité : ${f.get('jour')||'-'}\nTéléphone : ${f.get('tel')||'-'}\n\n${f.get('msg')||''}\n\n${f.get('prenom')}`;
-  location.href='mailto:segolenemuchemble@yahoo.fr?subject='+encodeURIComponent('Demande de rendez-vous')+'&body='+encodeURIComponent(corps)});
+  window.__demoMail='mailto:demo?subject='+encodeURIComponent('Demande de rendez-vous')+'&body='+encodeURIComponent(corps)});
 
 /* Entrée : façade → porte → accueil → la photo se range dans l'arche */
 (function(){
