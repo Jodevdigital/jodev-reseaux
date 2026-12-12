@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Capucine · Fleuriste à Bertry, Beauvois-en-Cambrésis et Avesnes-lès-Aubert</title>
+<meta name="description" content="Capucine, fleuriste : trois boutiques à Bertry, Beauvois-en-Cambrésis et Avesnes-lès-Aubert. Bouquets, compositions, deuil, plantes et décoration.">
+<meta name="theme-color" content="#f5efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#f5efe4;--kraft:#c9a77c;--kraft-f:#a98558;--bois:#7a5a3c;--feuille:#24382c;--feuille2:#3d5a46;--rose:#c2456a;--encre:#221d19;--doux:#6e6258;--trait:#e0d4c2;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--feuille2) var(--papier)}
+body{font-family:var(--sans);background:var(--papier);color:var(--encre);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--feuille);color:var(--papier)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--papier)}::-webkit-scrollbar-thumb{background:var(--feuille2);border-radius:9px;border:2px solid var(--papier)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.005em}
+h2{font-size:clamp(38px,5vw,64px)}
+.main{font-family:"Caveat",cursive;font-weight:500}
+
+header{border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
+.marque{font-family:var(--serif);font-size:30px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;line-height:1}
+.marque small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.32em;color:var(--doux);margin-top:4px}
+header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline}
+
+/* ouverture */
+.ouv{padding:50px 0 0}
+.ouv h1{font-size:clamp(40px,6.6vw,96px);max-width:1050px;margin-bottom:30px}
+.boutiques{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0}
+.boutiques div{padding:16px 20px 18px 0}
+.boutiques div+div{padding-left:20px;border-left:1px solid var(--trait)}
+.boutiques b{font-family:var(--serif);font-weight:400;font-size:26px;display:block;line-height:1.1}
+.boutiques span{display:block;font-size:15px;color:var(--doux)}
+.boutiques a{font-size:15px;font-weight:500;text-decoration:none}
+.etat{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;margin-top:6px;color:var(--doux)}
+.etat:before{content:"";width:8px;height:8px;border-radius:50%;background:#b9ada2}
+.etat.ouvert{color:var(--feuille2)}.etat.ouvert:before{background:#3f8a55;box-shadow:0 0 0 3px rgba(63,138,85,.18)}
+
+/* l'établi : photos à manipuler */
+.etabli{position:relative;height:min(720px,82vh);min-height:560px;background:#b98f63;overflow:hidden;touch-action:pan-y;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 140px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px),linear-gradient(180deg,#c49a6c,#a97f55)}
+.etabli:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 30px 60px -30px rgba(0,0,0,.35),inset 0 -40px 60px -40px rgba(0,0,0,.3)}
+.photo{position:absolute;left:0;top:0;width:230px;background:#fbf8f2;padding:10px 10px 34px;box-shadow:0 2px 3px rgba(0,0,0,.18),0 14px 24px -12px rgba(0,0,0,.45);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.photo.tient{cursor:grabbing;box-shadow:0 4px 6px rgba(0,0,0,.15),0 34px 44px -16px rgba(0,0,0,.5)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.photo i{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:"Caveat",cursive;font-style:normal;font-size:20px;color:#4a3f37;line-height:1}
+.photo.large{width:300px}.photo.large img{aspect-ratio:4/3}
+#petales{position:absolute;inset:0;pointer-events:none;z-index:900}
+.consigne{position:absolute;left:24px;bottom:20px;z-index:950;background:rgba(245,239,228,.92);padding:8px 14px;font-size:14px;pointer-events:none}
+
+/* saison */
+.sec{padding:110px 0}
+.saison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.saison .ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.saison .ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.saison .ph img:last-child{margin-top:60px}
+.saison p{margin-top:18px;max-width:470px;color:#4a4038}
+.saison dl{margin-top:24px;border-top:1px solid var(--trait);max-width:470px}
+.saison dl div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--trait);font-size:15.5px}
+.saison dt{color:var(--doux)}
+
+/* l'atelier */
+.atelier{background:var(--feuille);color:#e6e1d6}
+.atelier h2{color:#f5efe4}
+.atelier .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.atelier .tete p{max-width:460px;color:#c9c6b8}
+.rang{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:16px;margin-top:44px;align-items:start}
+.rang figure img{width:100%;object-fit:cover}
+.rang figure:nth-child(1) img{aspect-ratio:3/4}
+.rang figure:nth-child(2) img{aspect-ratio:3/5}
+.rang figure:nth-child(3) img{aspect-ratio:3/4;margin-top:70px}
+.rang figure:nth-child(4) img{aspect-ratio:4/5}
+.rang figcaption{font-size:14.5px;color:#c9c6b8;margin-top:8px}
+.rang figure:nth-child(3) figcaption{margin-top:8px}
+
+/* deuil */
+.deuil{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:center}
+.deuil .ph{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.deuil .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9)}
+.deuil p{margin-top:16px;color:#4a4038}
+
+/* carte de message */
+.carte-sec{background:#ece3d4;padding:110px 0}
+.carte-sec .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start}
+.carte-sec p.intro{margin-top:16px;color:#4a4038;max-width:440px}
+form{margin-top:26px;max-width:460px}
+label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin-top:16px}
+input,select,textarea{width:100%;margin-top:6px;background:#fbf8f2;border:1px solid #d3c4ad;border-radius:2px;padding:11px 12px;font-size:16px;outline:0;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus{border-color:var(--feuille2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.occ{display:flex;flex-wrap:wrap;gap:0;margin-top:8px;border:1px solid #d3c4ad;border-radius:2px;overflow:hidden;background:#fbf8f2}
+.occ label{margin:0;flex:1 1 auto;text-transform:none;letter-spacing:0;font-size:14.5px;color:var(--encre);position:relative}
+.occ input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.occ span{display:block;text-align:center;padding:9px 10px;border-left:1px solid #e3d7c4;cursor:pointer}
+.occ label:first-child span{border-left:0}
+.occ input:checked+span{background:var(--feuille);color:#fff}
+.occ input:focus-visible+span{outline:2px solid var(--rose);outline-offset:-2px}
+.btn{display:inline-block;margin-top:22px;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:14px 26px;border-radius:2px;font-size:16px;font-weight:500}
+.btn:hover{background:#a63556}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.demo{display:none;margin-top:16px;padding:14px 16px;background:#fbf8f2;border-left:2px solid var(--rose);font-size:15px}
+.demo.vu{display:block}
+.vitrine{position:relative;aspect-ratio:3/4;max-width:520px;overflow:hidden;background:#ddd}
+.vitrine>img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pique{position:absolute;left:46%;top:14%;width:48%;transform-origin:20% 100%;transform:rotate(-7deg)}
+.pique .tige{position:absolute;left:18%;top:96%;width:3px;height:120px;background:linear-gradient(#e6ddd0,#b8ab98);border-radius:2px;transform:rotate(6deg);transform-origin:top}
+.pique .fourche{position:absolute;left:calc(18% - 9px);top:calc(96% - 6px);width:20px;height:16px;border:3px solid #e6ddd0;border-top:0;border-radius:0 0 10px 10px}
+.mini{position:relative;background:#fffdf8;padding:16px 16px 18px;box-shadow:0 2px 2px rgba(0,0,0,.12),0 18px 26px -14px rgba(0,0,0,.55);font-family:"Caveat",cursive;color:#2c3a6e;line-height:1.05}
+.mini .ent{font-family:var(--serif);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--feuille);border-bottom:1px solid #e7ddcf;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.mini .ent em{font-family:"Caveat",cursive;font-size:18px;letter-spacing:0;text-transform:none;color:var(--rose)}
+.mini .msg{font-size:clamp(19px,2vw,25px);min-height:2.1em;word-wrap:break-word;white-space:pre-line}
+.mini .sig{font-size:20px;text-align:right;margin-top:6px}
+.vitrine .leg{position:absolute;left:12px;bottom:12px;background:rgba(245,239,228,.92);font-size:13.5px;padding:5px 10px}
+
+/* infos */
+.infos{background:var(--encre);color:#d9d0c4;padding:80px 0}
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:34px}
+.infos h2{color:#fff;font-size:clamp(30px,3.5vw,44px)}
+.infos h3{font-size:26px;color:#fff}
+.infos p{font-size:15.5px;margin-top:6px}
+.infos a{color:#fff}
+footer{background:#161310;color:#8f857a;font-size:13.5px;padding:16px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  header nav{display:none}
+  .saison,.deuil,.carte-sec .wrap{grid-template-columns:1fr;gap:34px}
+  .rang{grid-template-columns:1fr 1fr}
+  .rang figure:nth-child(3) img{margin-top:0}
+  .infos .wrap{grid-template-columns:1fr 1fr}
+  .sec,.carte-sec{padding:76px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  body{font-size:16.5px}
+  .marque{font-size:24px}
+  .boutiques{grid-template-columns:1fr}
+  .boutiques div,.boutiques div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--trait)}
+  .etabli{height:560px;min-height:0}
+  .photo{width:150px;padding:7px 7px 26px}
+  .photo.large{width:190px}
+  .photo i{font-size:16px;bottom:4px}
+  .consigne{left:12px;right:12px;bottom:12px;text-align:center}
+  .deuil .ph{grid-template-columns:1fr 1fr}
+  .deuil .ph img:last-child{display:none}
+  .infos .wrap{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="marque" href="#">Capucine<small>FLEURISTE</small></a>
+  <nav aria-label="Navigation"><a href="#saison">Sapins de Noël</a><a href="#atelier">L'atelier</a><a href="#deuil">Deuil</a><a href="#carte">Commander</a><a href="#infos">Les boutiques</a></nav>
+ </div>
+</header>
+
+<main>
+<section class="ouv">
+ <div class="wrap">
+  <h1>Fleuriste à Bertry, Beauvois et Avesnes&#8209;lès&#8209;Aubert</h1>
+ </div>
+ <div class="etabli" id="etabli" aria-label="Photos des bouquets de Capucine, posées sur l'établi : attrapez-les et lancez-les">
+  <canvas id="petales"></canvas>
+  <p class="consigne">Attrapez les photos et lancez-les : ce sont nos vrais bouquets.</p>
+ </div>
+ <div class="wrap">
+  <div class="boutiques" id="boutiques">
+   <div data-b="bertry"><b>Bertry</b><span>2 rue Jules Guesde</span><a href="tel:+33327751822">03 27 75 18 22</a><br><span class="etat">…</span></div>
+   <div data-b="beauvois"><b>Beauvois-en-Cambrésis</b><span>89 rue Victor Watremez</span><a href="tel:+33327758655">03 27 75 86 55</a><br><span class="etat">…</span></div>
+   <div data-b="avesnes"><b>Avesnes-lès-Aubert</b><span>9 place Jean Jaurès, la petite dernière</span><br><span class="etat">…</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="saison">
+ <div class="wrap saison">
+  <div>
+   <h2>Les sapins Nordmann sont arrivés</h2>
+   <p>En pot scellé ou taillé, de 80 cm à 250 cm. Et pour la table de fête, nos compositions de Noël et nos couronnes en fleurs séchées, entièrement réalisées à la main dans notre atelier.</p>
+   <dl>
+    <div><dt>Sapins Nordmann</dt><dd>de 80 cm à 250 cm</dd></div>
+    <div><dt>Couronnes séchées</dt><dd>pièces uniques</dd></div>
+    <div><dt>Petits cadeaux</dt><dd>bougies, mugs, chaussettes</dd></div>
+   </dl>
+  </div>
+  <div class="ph">
+   <img src="photos/sapins.webp" alt="Les sapins Nordmann devant la boutique" loading="lazy" width="526" height="701">
+   <img src="photos/couronne-sechee.webp" alt="Couronne en fleurs séchées faite à l'atelier" loading="lazy" width="526" height="713">
+  </div>
+ </div>
+</section>
+
+<section class="sec atelier" id="atelier">
+ <div class="wrap">
+  <div class="tete">
+   <h2>Fait à la main, à l'atelier</h2>
+   <p>« Chaque création est unique et confectionnée avec passion. » Bouquets de saison, compositions, plantes vertes et fleuries : on vous conseille selon l'occasion, le budget et la personne à qui vous les offrez.</p>
+  </div>
+  <div class="rang">
+   <figure><img src="photos/bouquet-hortensia.webp" alt="Bouquet rond à l'hortensia bleu" loading="lazy" width="443" height="590"><figcaption>Bouquet rond, hortensia et fleurs de saison</figcaption></figure>
+   <figure><img src="photos/oiseau-paradis.webp" alt="Bouquet à l'oiseau de paradis" loading="lazy" width="526" height="876"><figcaption>Oiseau de paradis et herbes sèches</figcaption></figure>
+   <figure><img src="photos/bouquet-rose-vase.webp" alt="Composition rose et blanche en vase" loading="lazy" width="443" height="590"><figcaption>Douceur rose et blanche</figcaption></figure>
+   <figure><img src="photos/boutique-interieur.webp" alt="L'intérieur d'une boutique Capucine" loading="lazy" width="442" height="590"><figcaption>En boutique, les bouquets du jour</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="deuil">
+ <div class="wrap deuil">
+  <div>
+   <h2>Dans les moments difficiles</h2>
+   <p>« Nous vous accompagnons dans les bons comme dans les mauvais moments. » Cœurs, raquettes et dessus de cercueil sont réalisés sur commande, avec les fleurs et les couleurs que vous choisissez. Appelez la boutique la plus proche, nous nous occupons du reste.</p>
+  </div>
+  <div class="ph">
+   <img src="photos/deuil-coeur.webp" alt="Cœur de roses rouges et blanches" loading="lazy" width="526" height="701">
+   <img src="photos/deuil-raquette.webp" alt="Raquette de fleurs rouges et blanches" loading="lazy" width="451" height="590">
+   <img src="photos/deuil-dessus.webp" alt="Composition de deuil aux lys" loading="lazy" width="512" height="640">
+  </div>
+ </div>
+</section>
+
+<section class="carte-sec" id="carte">
+ <div class="wrap">
+  <div>
+   <h2>Le petit mot qui accompagne vos fleurs</h2>
+   <p class="intro">Choisissez l'occasion, écrivez votre message : il s'écrit sur la carte piquée dans le bouquet. On prépare le tout pour le jour voulu.</p>
+   <form id="cmd" novalidate>
+    <label>L'occasion</label>
+    <div class="occ" role="radiogroup">
+     <label><input type="radio" name="occ" value="anniv" checked><span>Anniversaire</span></label>
+     <label><input type="radio" name="occ" value="amour"><span>Amour</span></label>
+     <label><input type="radio" name="occ" value="merci"><span>Merci</span></label>
+     <label><input type="radio" name="occ" value="noel"><span>Noël</span></label>
+     <label><input type="radio" name="occ" value="deuil"><span>Deuil</span></label>
+    </div>
+    <label for="msg">Votre message</label>
+    <textarea id="msg" name="msg" maxlength="140">Joyeux anniversaire Maman, on t'aime fort !</textarea>
+    <div class="duo">
+     <div><label for="sig">Signé</label><input id="sig" name="sig" maxlength="30" value="Julie et Thomas"></div>
+     <div><label for="bout">Boutique</label><select id="bout" name="bout"><option>Bertry</option><option>Beauvois-en-Cambrésis</option><option>Avesnes-lès-Aubert</option></select></div>
+    </div>
+    <div class="duo">
+     <div><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" maxlength="40" required></div>
+     <div><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="20"></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Envoyer ma demande</button>
+    <p class="demo" id="demo" role="status">Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.</p>
+   </form>
+  </div>
+  <div class="vitrine" id="vitrine">
+   <img id="vimg" src="photos/bouquet-tournesol.webp" alt="Bouquet de Capucine" width="443" height="590">
+   <div class="pique" id="pique"><div class="tige"></div><div class="fourche"></div>
+    <div class="mini"><div class="ent">Capucine <em id="vocc">Anniversaire</em></div><div class="msg" id="vmsg"></div><div class="sig" id="vsig"></div></div>
+   </div>
+   <span class="leg" id="vleg">Un vrai bouquet de la boutique</span>
+  </div>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div class="wrap">
+  <h2>Trois boutiques, une même équipe</h2>
+  <div><h3>Bertry</h3><p>2 rue Jules Guesde<br>59980 Bertry<br><a href="tel:+33327751822">03 27 75 18 22</a></p><p>Mardi au samedi 9 h – 12 h 30 et 14 h 30 – 19 h<br>Dimanche 10 h – 13 h</p></div>
+  <div><h3>Beauvois-en-Cambrésis</h3><p>89 rue Victor Watremez<br>59157 Beauvois-en-Cambrésis<br><a href="tel:+33327758655">03 27 75 86 55</a></p><p>Mardi au samedi 10 h – 13 h et 15 h – 19 h<br>Dimanche 10 h – 13 h</p></div>
+  <div><h3>Avesnes-lès-Aubert</h3><p>9 place Jean Jaurès<br>59129 Avesnes-lès-Aubert</p><p>Mardi au samedi 9 h – 12 h 30 et 14 h 30 – 19 h<br>Dimanche et jours fériés 10 h – 13 h<br>Fermé le lundi</p></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Capucine, fleuriste · Bertry, Beauvois-en-Cambrésis, Avesnes-lès-Aubert</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- ouvert / fermé, heure de Paris ---------- */
+var H={ // [jour 0=dim..6=sam] => plages en minutes
+ bertry:{0:[[600,780]],2:[[540,750],[870,1140]],3:[[540,750],[870,1140]],4:[[540,750],[870,1140]],5:[[540,750],[870,1140]],6:[[540,750],[870,1140]]},
+ beauvois:{0:[[600,780]],2:[[600,780],[900,1140]],3:[[600,780],[900,1140]],4:[[600,780],[900,1140]],5:[[600,780],[900,1140]],6:[[600,780],[900,1140]]},
+ avesnes:{0:[[600,780]],2:[[540,750],[870,1140]],3:[[540,750],[870,1140]],4:[[540,750],[870,1140]],5:[[540,750],[870,1140]],6:[[540,750],[870,1140]]}
+};
+function paris(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});
+  var j={"dim.":0,"lun.":1,"mar.":2,"mer.":3,"jeu.":4,"ven.":5,"sam.":6}[o.weekday];return {j:j,m:+o.hour*60+ +o.minute}}
+function hm(m){var h=Math.floor(m/60),mn=m%60;return h+" h"+(mn?" "+(mn<10?"0":"")+mn:"")}
+function etat(){
+  var t=paris();
+  [].forEach.call(document.querySelectorAll("#boutiques [data-b]"),function(el){
+    var pl=H[el.dataset.b][t.j]||[],s=el.querySelector(".etat"),txt="Fermé",ouv=false;
+    for(var i=0;i<pl.length;i++){if(t.m>=pl[i][0]&&t.m<pl[i][1]){ouv=true;txt="Ouvert jusqu'à "+hm(pl[i][1]);break}if(t.m<pl[i][0]){txt="Fermé, ouvre à "+hm(pl[i][0]);break}}
+    if(!ouv&&txt==="Fermé"){for(var k=1;k<=7;k++){var jj=(t.j+k)%7;if(H[el.dataset.b][jj]){txt="Fermé, ouvre "+(k===1?"demain":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"][jj])+" à "+hm(H[el.dataset.b][jj][0][0]);break}}}
+    s.textContent=txt;s.classList.toggle("ouvert",ouv);
+  });
+}
+etat();setInterval(etat,60000);
+
+/* ---------- l'établi : photos lancées, frottement, rebonds, pétales ---------- */
+var etabli=document.getElementById("etabli"),cv=document.getElementById("petales"),cx=cv.getContext("2d");
+var liste=[
+ ["bouquet-tournesol","Tournesols et roses"],["bouquet-hortensia","Hortensia bleu"],["roses-brassee","Une brassée de roses"],["bouquet-blanc","Tout en blanc"],
+ ["paques-composition","Composition de Pâques",1],["champetre-tournesols","Champêtre"],["bouquet-rose-caisse","Roses et lisianthus"],["boutique-etal","La boutique"],
+ ["tulipes-mimosa","Tulipes et mimosa"],["sechees","Fleurs séchées"],["etal-tulipes","L'étal du printemps"],["bouquet-offert","Le plaisir d'offrir",1],["fleurs-eternelles","Fleurs éternelles"],["chrysanthemes","Pomponnettes"]
+];
+var P=[],W=0,Hh=0,mobile=false,z=10;
+function mesure(){var r=etabli.getBoundingClientRect();W=r.width;Hh=r.height;mobile=W<640;var d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=Hh*d;cv.style.width=W+"px";cv.style.height=Hh+"px";cx.setTransform(d,0,0,d,0,0)}
+mesure();
+function rnd(a){var x=Math.sin(a*99.17)*43758.5453;return x-Math.floor(x)}
+if(innerWidth<640)liste=liste.slice(0,9);
+liste.forEach(function(it,i){
+  var el=document.createElement("figure");el.className="photo"+(it[2]?" large":"");
+  el.innerHTML='<img src="photos/'+it[0]+'.webp" alt="'+it[1]+'" draggable="false"><i>'+it[1]+'</i>';
+  etabli.appendChild(el);
+  var p={el:el,x:0,y:0,r:0,vx:0,vy:0,vr:0,w:0,h:0,tient:false};P.push(p);
+  el.style.zIndex=10+i;
+});
+function placer(){
+  mesure();
+  P.forEach(function(p,i){
+    p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;
+    // disposition éparpillée mais qui laisse voir chaque bouquet
+    var cols=mobile?2:5,c=i%cols,l=Math.floor(i/cols),rows=Math.ceil(P.length/cols);
+    var cw=W/cols,rh=(Hh-p.h)/Math.max(1,rows-1);
+    p.x=c*cw+cw/2-p.w/2+(rnd(i+1)-.5)*cw*.5;p.y=Math.min(Hh-p.h-10,l*rh*.92+(rnd(i+7)-.5)*40+10);
+    if(mobile){p.x=c*cw+cw/2-p.w/2+(rnd(i+1)-.5)*40;p.y=(Hh-p.h-20)*(i/(P.length-1))+((rnd(i+3)-.5)*20)}
+    p.x=Math.max(8,Math.min(W-p.w-8,p.x));p.y=Math.max(-10,p.y);
+    p.r=(rnd(i+11)-.5)*24;draw(p);
+  });
+}
+function draw(p){p.el.style.transform="translate3d("+p.x.toFixed(1)+"px,"+p.y.toFixed(1)+"px,0) rotate("+p.r.toFixed(2)+"deg)"}
+var actif=null,ox=0,oy=0,hist=[];
+P.forEach(function(p){
+  p.el.addEventListener("pointerdown",function(e){
+    e.preventDefault();actif=p;p.tient=true;p.el.classList.add("tient");p.el.style.zIndex=++z;p.el.setPointerCapture(e.pointerId);
+    var r=etabli.getBoundingClientRect();ox=e.clientX-r.left-p.x;oy=e.clientY-r.top-p.y;hist=[[e.clientX,e.clientY,performance.now()]];p.vx=p.vy=0;
+  });
+  p.el.addEventListener("pointermove",function(e){
+    if(actif!==p)return;var r=etabli.getBoundingClientRect();
+    var nx=e.clientX-r.left-ox,ny=e.clientY-r.top-oy;
+    // la photo pivote selon l'endroit où on la tient (couple)
+    var bx=ox-p.w/2,by=oy-p.h/2,dx=nx-p.x,dy=ny-p.y;p.r+=(bx*dy-by*dx)*0.0009;
+    p.x=nx;p.y=ny;draw(p);hist.push([e.clientX,e.clientY,performance.now()]);if(hist.length>6)hist.shift();
+  });
+  function lache(){
+    if(actif!==p)return;actif=null;p.tient=false;p.el.classList.remove("tient");
+    if(hist.length>1){var a=hist[0],b=hist[hist.length-1],dt=Math.max(16,b[2]-a[2]);p.vx=(b[0]-a[0])/dt*16;p.vy=(b[1]-a[1])/dt*16;
+      var bx=ox-p.w/2,by=oy-p.h/2;p.vr=(bx*p.vy-by*p.vx)*0.0022;
+      var v=Math.hypot(p.vx,p.vy);if(v>9)semer(p.x+p.w/2,p.y+p.h/2,p.vx,p.vy,Math.min(26,v*1.2|0))}
+    boucle();
+  }
+  p.el.addEventListener("pointerup",lache);p.el.addEventListener("pointercancel",lache);
+});
+var pet=[],couleurs=["#e8889f","#f2b7c4","#f6d26b","#ffffff","#d9506f","#f0a35e"];
+function semer(x,y,vx,vy,n){if(reduit)return;for(var i=0;i<n;i++)pet.push({x:x+(Math.random()-.5)*60,y:y+(Math.random()-.5)*60,vx:vx*.25+(Math.random()-.5)*3,vy:vy*.25-Math.random()*2,a:Math.random()*6.28,va:(Math.random()-.5)*.2,s:5+Math.random()*6,c:couleurs[i%couleurs.length],t:0})}
+var tourne=false,last=0;
+function boucle(){if(tourne)return;tourne=true;last=performance.now();requestAnimationFrame(pas)}
+function pas(t){
+  var k=Math.min(2,(t-last)/16.67);last=t;var bouge=false;
+  P.forEach(function(p){
+    if(p.tient)return;
+    if(Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.vr)<.05){p.vx=p.vy=p.vr=0;return}
+    bouge=true;
+    p.x+=p.vx*k;p.y+=p.vy*k;p.r+=p.vr*k;
+    var f=Math.pow(.9,k);p.vx*=f;p.vy*=f;p.vr*=Math.pow(.88,k);
+    // rebords de l'établi
+    if(p.x<-p.w*.35){p.x=-p.w*.35;p.vx=-p.vx*.5;p.vr+=p.vy*.02}
+    if(p.x>W-p.w*.65){p.x=W-p.w*.65;p.vx=-p.vx*.5;p.vr-=p.vy*.02}
+    if(p.y<-p.h*.3){p.y=-p.h*.3;p.vy=-p.vy*.5}
+    if(p.y>Hh-p.h*.7){p.y=Hh-p.h*.7;p.vy=-p.vy*.5}
+    draw(p);
+  });
+  cx.clearRect(0,0,W,Hh);
+  for(var i=pet.length-1;i>=0;i--){var q=pet[i];q.t+=k;q.vy+=.12*k;q.vx*=Math.pow(.97,k);q.vy*=Math.pow(.97,k);q.x+=(q.vx+Math.sin(q.t*.08+i)*.6)*k;q.y+=q.vy*k;q.a+=q.va*k;
+    var al=Math.max(0,1-q.t/110);if(al<=0||q.y>Hh+20){pet.splice(i,1);continue}
+    cx.save();cx.globalAlpha=al;cx.translate(q.x,q.y);cx.rotate(q.a);cx.fillStyle=q.c;cx.beginPath();cx.ellipse(0,0,q.s,q.s*.55,0,0,6.283);cx.fill();cx.globalAlpha=al*.25;cx.fillStyle="#000";cx.beginPath();cx.ellipse(q.s*.2,q.s*.1,q.s*.5,q.s*.15,0,0,6.283);cx.fill();cx.restore()}
+  if(bouge||pet.length||actif)requestAnimationFrame(pas);else tourne=false;
+}
+addEventListener("load",placer);
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){var ow=W;mesure();if(Math.abs(ow-W)>40)placer()},150)});
+placer();
+
+/* ---------- la carte piquée dans le bouquet ---------- */
+var occ={anniv:["Anniversaire","bouquet-tournesol","Joyeux anniversaire Maman, on t'aime fort !"],amour:["Amour","roses-brassee","Pour toi, toujours."],merci:["Merci","bouquet-rose-vase","Merci pour tout !"],noel:["Noël","couronne-sechee","Joyeux Noël à toute la famille"],deuil:["Deuil","deuil-coeur","Avec toute notre affection"]};
+var msg=document.getElementById("msg"),sig=document.getElementById("sig"),vmsg=document.getElementById("vmsg"),vsig=document.getElementById("vsig"),vocc=document.getElementById("vocc"),vimg=document.getElementById("vimg"),pique=document.getElementById("pique");
+var defauts=Object.keys(occ).map(function(k){return occ[k][2]});
+function maj(){vmsg.textContent=msg.value||" ";vsig.textContent=sig.value?"— "+sig.value:""}
+[].forEach.call(document.querySelectorAll("input[name=occ]"),function(r){r.addEventListener("change",function(){
+  var o=occ[r.value];vocc.textContent=o[0];
+  if(!msg.value.trim()||defauts.indexOf(msg.value)>=0)msg.value=o[2];
+  vimg.style.opacity=0;setTimeout(function(){vimg.src="photos/"+o[1]+".webp";vimg.onload=function(){vimg.style.opacity=1}},reduit?0:300);
+  // la carte se remet en place dans le bouquet : petit balancement amorti
+  var t0=performance.now();(function b(t){var u=(t-t0)/1000,a=-7+(reduit?0:9*Math.exp(-u*3.2)*Math.cos(u*13));pique.style.transform="rotate("+a.toFixed(2)+"deg)";if(u<1.6&&!reduit)requestAnimationFrame(b)})(t0);
+  maj();
+})});
+msg.addEventListener("input",maj);sig.addEventListener("input",maj);maj();
+document.getElementById("cmd").addEventListener("submit",function(e){
+  e.preventDefault();if(document.getElementById("site").value)return;
+  var n=document.getElementById("nom");if(!n.value.trim()){n.focus();return}
+  document.getElementById("demo").classList.add("vu");
+});
+})();
+</script>
+</body>
+</html>
