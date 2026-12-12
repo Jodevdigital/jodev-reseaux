@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ClimXpress · Climatisation automobile à Marcory, Abidjan</title>
+<meta name="description" content="ClimXpress, spécialiste du froid automobile à Marcory (Abidjan) : diagnostic, pièces au standard constructeur et montage en moins de 3 heures. Garantie 12 mois pièces et main-d'œuvre.">
+<meta name="theme-color" content="#071634">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&family=Barlow:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#050f26;--marine:#071634;--marine2:#0c2452;--bleu:#1d6fe8;--glace:#7cc4ff;--givre:#e6f4ff;--jaune:#ffc928;--jaune2:#f2b400;--chaud:#ff6a2b;--texte:#dbe6f7;--gris:#8fa3c4;
+ --titre:"Saira",system-ui,sans-serif;--corps:"Barlow",system-ui,sans-serif;--script:"Yellowtail",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--bleu) var(--nuit)}
+body{font-family:var(--corps);font-size:18px;line-height:1.55;color:var(--texte);background:var(--nuit);overflow-x:hidden}
+::selection{background:var(--jaune);color:var(--marine)}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,calc(100% - 44px));margin:0 auto}
+.t{font-family:var(--titre);font-style:italic;font-weight:850;font-stretch:118%;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+h2.t{font-size:clamp(32px,4.4vw,58px);color:#fff}
+h2.t em{font-style:italic;color:var(--jaune)}
+.sur{font-family:var(--titre);font-weight:700;font-stretch:112%;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--glace)}
+
+/* bandeau de confiance */
+.confiance{background:var(--jaune);color:var(--marine);font-family:var(--titre);font-weight:700;font-stretch:110%;font-size:14px;letter-spacing:.02em}
+.confiance .wrap{display:flex;gap:22px;align-items:center;justify-content:space-between;padding:8px 0;flex-wrap:wrap}
+.confiance span{display:inline-flex;align-items:center;gap:8px}
+.confiance i{width:8px;height:8px;border-radius:50%;background:var(--marine);display:inline-block}
+
+/* en-tête */
+.tete{position:absolute;left:0;right:0;z-index:20}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:54px;height:54px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.marque b{font-family:var(--titre);font-style:italic;font-weight:900;font-stretch:122%;font-size:27px;color:#fff;letter-spacing:-.02em}
+.marque b span{color:var(--jaune)}
+.tete nav{display:flex;gap:26px;font-family:var(--titre);font-weight:600;font-stretch:108%;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.tete nav a{text-decoration:none;color:#fff;opacity:.85}
+.tete nav a:hover{opacity:1;color:var(--jaune)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--titre);font-style:italic;font-weight:800;font-stretch:115%;font-size:16px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;padding:15px 22px 15px 24px;background:var(--jaune);color:var(--marine);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{background:#ffd75a}
+.btn svg{flex:none}
+.btn.creux{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);clip-path:none;border-radius:2px}
+.btn.creux:hover{background:rgba(255,255,255,.08)}
+
+/* ouverture : la façade sous la chaleur */
+.ouverture{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden;background:var(--marine)}
+.ouverture canvas{position:absolute;inset:0;width:100%;height:100%}
+#givre{pointer-events:none;mix-blend-mode:screen}
+.voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,15,38,.92) 0%,rgba(5,15,38,.72) 38%,rgba(5,15,38,.1) 70%),linear-gradient(0deg,rgba(5,15,38,.95) 0%,rgba(5,15,38,0) 45%)}
+.teinte{position:absolute;inset:0;pointer-events:none;transition:opacity .2s linear}
+.teinte.chaud{background:radial-gradient(120% 90% at 70% 30%,rgba(255,120,40,.38),rgba(255,80,0,.12) 60%,transparent);mix-blend-mode:overlay}
+.teinte.froid{background:linear-gradient(180deg,rgba(124,196,255,.28),rgba(29,111,232,.2));mix-blend-mode:screen;opacity:0}
+.ouverture .wrap{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end;padding:150px 0 70px}
+.ouverture h1{font-size:clamp(38px,4.9vw,72px);color:#fff;max-width:15ch}
+.ouverture h1 em{font-style:italic;color:var(--jaune)}
+.chapo{margin-top:24px;max-width:560px;font-size:19px;color:#c8d6ee}
+.chapo b{color:#fff;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+/* le bouton de clim du tableau de bord */
+.commande{justify-self:end;width:min(100%,330px);text-align:center}
+.commande .ecran{font-family:var(--titre);font-weight:300;font-stretch:100%;font-size:15px;letter-spacing:.2em;color:var(--gris);text-transform:uppercase}
+.molette{position:relative;width:250px;height:250px;margin:14px auto 0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.molette:active{cursor:grabbing}
+.molette svg{width:100%;height:100%;overflow:visible}
+.lecture{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.lecture b{display:block;font-family:var(--titre);font-weight:300;font-stretch:90%;font-size:64px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.lecture b sup{font-size:24px;vertical-align:top;margin-left:2px}
+.lecture small{display:block;margin:6px auto 0;max-width:120px;line-height:1.3;font-family:var(--titre);font-weight:700;font-stretch:105%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--glace)}
+.commande p{margin-top:12px;font-size:15px;color:#a9bbda}
+.commande p b{color:#fff;font-weight:600}
+
+/* marques de pièces */
+.pieces{border-top:1px solid rgba(124,196,255,.18);border-bottom:1px solid rgba(124,196,255,.18);background:var(--marine)}
+.pieces .wrap{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;padding:26px 0}
+.pieces ul{list-style:none;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.pieces li{font-family:var(--titre);font-weight:800;font-stretch:125%;font-size:clamp(18px,2vw,26px);letter-spacing:.06em;color:#fff;opacity:.82}
+.pieces li:nth-child(2n){font-style:italic}
+
+/* le stock */
+.stock{padding:110px 0 90px;background:radial-gradient(80% 60% at 50% 0%,#0d2a5e 0%,var(--nuit) 70%)}
+.stock-tete{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.stock-tete p{color:#b2c3df;max-width:520px}
+.recherche{margin-top:44px;display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start}
+.recherche label{display:block;font-family:var(--titre);font-weight:700;font-stretch:112%;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--glace);margin-bottom:10px}
+.recherche input{width:100%;font:inherit;font-size:19px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(124,196,255,.35);border-radius:3px;padding:15px 16px}
+.recherche input::placeholder{color:#6e84aa}
+.recherche input:focus{outline:none;border-color:var(--jaune);background:rgba(255,255,255,.09)}
+.modeles{display:flex;flex-wrap:wrap;gap:8px}
+.modeles button{font:inherit;font-family:var(--titre);font-weight:600;font-stretch:108%;font-size:15px;color:#dbe8ff;background:transparent;border:1px solid rgba(124,196,255,.3);border-radius:40px;padding:7px 14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.modeles button:hover{border-color:var(--glace)}
+.modeles button[aria-pressed="true"]{background:var(--jaune);border-color:var(--jaune);color:var(--marine)}
+.modeles button.cache{display:none}
+.reponse{margin-top:16px;min-height:54px;font-size:16.5px;color:#c9d7ef}
+.reponse b{color:#fff}
+.reponse .oui{color:var(--jaune)}
+.vitrine{margin-top:56px;position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;perspective:900px}
+.vitrine::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-18px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,196,255,.22),transparent);filter:blur(4px)}
+.piece{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.piece img{width:100%;filter:drop-shadow(0 24px 22px rgba(0,0,0,.55));transition:filter .4s}
+.piece figcaption{margin-top:14px;font-size:13.5px;color:var(--gris);text-align:center}
+.piece.choisi img{filter:drop-shadow(0 24px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(124,196,255,.55))}
+.piece.choisi figcaption{color:#fff}
+.photo-modele{display:none;margin-top:18px;gap:16px;align-items:center}
+.photo-modele.vu{display:flex}
+.photo-modele img{width:140px;height:140px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.photo-modele span{font-size:15px;color:#b2c3df}
+
+/* dossier atelier */
+.dossier{padding:110px 0;background:var(--givre);color:#0d1d3d}
+.dossier .sur{color:var(--bleu)}
+.dossier h2.t{color:var(--marine)}
+.dossier h2.t em{color:var(--bleu)}
+.citation{font-family:var(--titre);font-style:italic;font-weight:700;font-stretch:112%;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--marine);max-width:640px;margin-top:22px}
+.citation::before{content:"« "}
+.citation::after{content:" »"}
+.citation + p{margin-top:12px;color:#3d5276;max-width:640px}
+.banc{margin-top:46px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:64px;align-items:center}
+.cadre{position:relative;aspect-ratio:1/1.1;max-width:360px;width:100%;overflow:hidden;background:#0c2452;border-radius:2px;box-shadow:0 30px 60px -30px rgba(7,22,52,.6)}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .9s}
+.cadre img.on{opacity:1;transform:none}
+.cadre .num{position:absolute;left:16px;bottom:10px;font-family:var(--titre);font-style:italic;font-weight:900;font-stretch:120%;font-size:76px;line-height:1;color:var(--jaune);text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.etapes{list-style:none;display:grid;gap:0}
+.etapes li{border-top:1px solid #b9cbe6;padding:18px 0 18px 54px;position:relative;cursor:pointer;transition:color .2s}
+.etapes li:last-child{border-bottom:1px solid #b9cbe6}
+.etapes li b{display:block;font-family:var(--titre);font-style:italic;font-weight:800;font-stretch:115%;font-size:21px;text-transform:uppercase;color:#7d91b3;transition:color .2s}
+.etapes li span{display:block;max-height:0;overflow:hidden;color:#3d5276;transition:max-height .4s ease,margin .4s}
+.etapes li::before{content:attr(data-n);position:absolute;left:0;top:17px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:16px;color:#7d91b3;box-shadow:inset 0 0 0 2px #b9cbe6;transition:all .2s}
+.etapes li.on b{color:var(--marine)}
+.etapes li.on span{max-height:120px;margin-top:6px}
+.etapes li.on::before{background:var(--jaune);color:var(--marine);box-shadow:none}
+.regle{margin-top:26px;position:relative;height:44px;touch-action:none;cursor:ew-resize}
+.regle .rail{position:absolute;left:0;right:0;top:20px;height:4px;background:#c4d4ec}
+.regle .plein{position:absolute;left:0;top:20px;height:4px;background:var(--bleu);width:0}
+.regle .curseur{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--marine);box-shadow:0 0 0 5px rgba(29,111,232,.25)}
+.regle small{position:absolute;top:-4px;font-size:12px;color:#5a6f93;transform:translateX(-50%);white-space:nowrap}
+
+/* garanties */
+.garanties{padding:90px 0;background:var(--marine)}
+.garanties ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px}
+.garanties li{padding:6px 26px 6px 0;border-left:1px solid rgba(124,196,255,.22);padding-left:24px}
+.garanties li:first-child{border-left:0;padding-left:0}
+.garanties b{display:block;font-family:var(--titre);font-style:italic;font-weight:800;font-stretch:115%;font-size:22px;text-transform:uppercase;color:#fff;line-height:1.1}
+.garanties span{display:block;margin-top:10px;font-size:16px;color:#a9bbda}
+.devise{margin-top:56px;font-family:var(--script);font-size:clamp(40px,5vw,66px);color:var(--jaune);line-height:1}
+.devise + p{font-family:var(--titre);font-weight:700;font-stretch:115%;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-top:6px}
+
+/* fiche de réception */
+.reception{padding:110px 0;background:radial-gradient(70% 60% at 80% 20%,#0f2c63 0%,var(--nuit) 70%)}
+.reception-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+.formulaire{display:grid;gap:18px}
+.formulaire .duo{display:grid;grid-template-columns:1fr 1fr 110px;gap:12px}
+.formulaire label{display:block;font-family:var(--titre);font-weight:700;font-stretch:112%;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--glace);margin-bottom:8px}
+.formulaire input,.formulaire select{width:100%;font:inherit;font-size:17px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(124,196,255,.32);border-radius:3px;padding:13px 14px}
+.formulaire select option{color:#000}
+.formulaire input:focus,.formulaire select:focus{outline:none;border-color:var(--jaune)}
+.symptomes{display:flex;flex-wrap:wrap;gap:8px}
+.symptomes button{font:inherit;font-size:15.5px;color:#dbe8ff;background:transparent;border:1px solid rgba(124,196,255,.3);border-radius:3px;padding:9px 13px;cursor:pointer}
+.symptomes button[aria-pressed="true"]{background:var(--glace);border-color:var(--glace);color:var(--marine);font-weight:600}
+.envoi{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.note-demo{font-size:15px;color:var(--jaune);min-height:22px}
+/* le bon (papier) */
+.bon{position:relative;background:#fbfdff;color:#13254a;padding:30px 30px 34px;font-size:15.5px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7);transform:rotate(1.2deg);transition:transform .4s}
+.bon::before,.bon::after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 6px -2px,transparent 6px,#fbfdff 6.5px) repeat-x;background-size:12px 10px}
+.bon::before{top:-10px;transform:scaleY(-1)}
+.bon::after{bottom:-10px}
+.bon-tete{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--marine);padding-bottom:14px}
+.bon-tete b{font-family:var(--titre);font-style:italic;font-weight:900;font-stretch:122%;font-size:26px;color:var(--marine)}
+.bon-tete b span{color:var(--jaune2)}
+.bon-tete small{display:block;font-family:var(--titre);font-weight:700;font-stretch:110%;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5a6f93}
+.bon-tete .no{text-align:right;font-family:var(--titre);font-weight:700;font-size:14px;color:#13254a}
+.bon dl{display:grid;grid-template-columns:130px 1fr;gap:0;margin-top:14px}
+.bon dt,.bon dd{padding:9px 0;border-bottom:1px dashed #c6d3e8}
+.bon dt{font-family:var(--titre);font-weight:700;font-stretch:108%;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5a6f93}
+.bon dd{font-weight:600;min-height:40px}
+.bon dd.vide{color:#9fb0cc;font-weight:400;font-style:italic}
+.bon .cases{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+.bon .cases span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#9fb0cc}
+.bon .cases span::before{content:"";width:13px;height:13px;border:1.5px solid #9fb0cc;border-radius:2px}
+.bon .cases span.x{color:#13254a;font-weight:600}
+.bon .cases span.x::before{border-color:#13254a;background:linear-gradient(45deg,transparent 42%,#13254a 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#13254a 42% 58%,transparent 58%)}
+.bon .pied{margin-top:16px;font-size:13px;color:#5a6f93}
+.tampon{position:absolute;right:24px;bottom:28px;font-family:var(--titre);font-weight:900;font-stretch:118%;font-size:22px;letter-spacing:.08em;color:#1d6fe8;border:3px solid #1d6fe8;border-radius:6px;padding:6px 12px;transform:rotate(-12deg) scale(2.2);opacity:0;pointer-events:none}
+.tampon.pose{animation:tampon .38s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes tampon{to{transform:rotate(-12deg) scale(1);opacity:.85}}
+
+footer{background:#030a1b;padding:64px 0 110px;color:#8fa3c4;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+footer b{display:block;font-family:var(--titre);font-weight:700;font-stretch:112%;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--glace);margin-bottom:10px}
+footer .tel{font-family:var(--titre);font-style:italic;font-weight:800;font-stretch:112%;font-size:22px;color:#fff}
+footer .bas{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(124,196,255,.15);padding-top:22px;font-size:14px}
+.barre{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.barre.vue{transform:none}
+.barre .btn{width:100%;justify-content:center}
+
+@media (max-width:980px){
+ .tete nav{display:none}
+ .ouverture .wrap{grid-template-columns:1fr;padding:41vh 0 40px}
+ .voile{background:linear-gradient(180deg,rgba(5,15,38,.55) 0,rgba(5,15,38,.05) 14vh,rgba(5,15,38,.3) 30vh,rgba(5,15,38,.97) 43vh,#050f26 50vh)}
+ .commande{justify-self:start}
+ .molette{width:210px;height:210px;margin-left:0}
+ .commande{text-align:left}
+ .stock-tete,.recherche,.banc,.reception-grille{grid-template-columns:1fr}
+ .vitrine{grid-template-columns:repeat(3,1fr)}
+ .vitrine .piece:nth-child(n+4){display:none}
+ .garanties ul{grid-template-columns:1fr 1fr;row-gap:30px}
+ .garanties li:nth-child(3){border-left:0;padding-left:0}
+ .pieces .wrap{grid-template-columns:1fr;gap:14px}
+ footer .wrap{grid-template-columns:1fr}
+ .barre{display:block}
+}
+@media (max-width:560px){
+ body{font-size:17px}
+ .confiance .wrap{justify-content:center;gap:6px 16px;font-size:12.5px}
+ .confiance span:nth-child(3){display:none}
+ .marque b{font-size:22px}
+ .marque img{width:44px;height:44px}
+ .tete .btn{display:none}
+ .formulaire .duo{grid-template-columns:1fr 1fr}
+ .formulaire .duo div:last-child{grid-column:1/-1}
+ .bon{transform:none;padding:24px 20px 30px}
+ .bon dl{grid-template-columns:104px 1fr}
+ .garanties ul{grid-template-columns:1fr}
+ .garanties li{border-left:0;padding-left:0}
+ .cadre .num{font-size:56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="confiance"><div class="wrap"><span><i></i>Marcory, Abidjan</span><span><i></i>Intervention en moins de 3 h</span><span><i></i>Garantie 12 mois pièces et main-d'œuvre</span></div></div>
+
+<header class="tete">
+ <div class="wrap">
+  <a class="marque" href="#"><img src="photos/badge.webp" alt="Logo ClimXpress" width="54" height="54"><b>CLIM<span>X</span>PRESS</b></a>
+  <nav aria-label="Menu"><a href="#stock">Pièces</a><a href="#atelier">Atelier</a><a href="#garanties">Garanties</a><a href="#reception">Diagnostic</a></nav>
+  <a class="btn" href="#reception">Diagnostic</a>
+ </div>
+</header>
+
+<section class="ouverture" aria-label="Accueil">
+ <canvas id="chaleur" aria-hidden="true"></canvas>
+ <div class="teinte chaud" aria-hidden="true"></div>
+ <div class="teinte froid" aria-hidden="true"></div>
+ <canvas id="givre" aria-hidden="true"></canvas>
+ <div class="voile" aria-hidden="true"></div>
+ <div class="wrap">
+  <div>
+   <p class="sur">Spécialiste du froid automobile</p>
+   <h1 class="t" style="margin-top:16px">La clim de votre voiture, <em>réparée en moins de 3 heures.</em></h1>
+   <p class="chapo">Diagnostic, pièces au standard constructeur et montage dans notre atelier de <b>Marcory</b>. Toutes marques, véhicules hybrides compris.</p>
+   <div class="actions">
+    <a class="btn" href="#reception">Demander un diagnostic <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn creux" href="#stock">Trouver ma pièce</a>
+   </div>
+  </div>
+  <div class="commande">
+   <p class="ecran">Température habitacle</p>
+   <div class="molette" id="molette" role="slider" tabindex="0" aria-label="Température dans la voiture" aria-valuemin="18" aria-valuemax="38" aria-valuenow="38" aria-valuetext="38 degrés">
+    <svg viewBox="-125 -125 250 250" aria-hidden="true">
+     <defs>
+      <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#c9d9f2"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+      <radialGradient id="metal" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#3a4a68"/><stop offset=".55" stop-color="#162443"/><stop offset="1" stop-color="#0a142b"/></radialGradient>
+     </defs>
+     <path id="arcfond" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10" stroke-linecap="round"/>
+     <path id="arcplein" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round"/>
+     <g id="crans"></g>
+     <circle r="86" fill="url(#metal)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+     <circle r="74" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10" stroke-dasharray="1.5 4.3"/>
+     <g id="index"><rect x="-3" y="-82" width="6" height="18" rx="3" fill="#ffc928"/></g>
+    </svg>
+    <div class="lecture"><div><b id="deg">38<sup>°</sup></b><small id="etat">Tournez pour refroidir</small></div></div>
+   </div>
+   <p id="phrase">Il fait <b>38 °C</b> dans une voiture garée à Abidjan à midi.</p>
+  </div>
+ </div>
+</section>
+
+<section class="pieces" aria-label="Marques de pièces">
+ <div class="wrap"><p class="sur">Pièces d'origine et premium</p>
+  <ul><li>DENSO</li><li>VALEO</li><li>DOOWON</li><li>DYNE</li><li>HANON</li><li>SANDEN</li></ul>
+ </div>
+</section>
+
+<section class="stock" id="stock">
+ <div class="wrap">
+  <div class="stock-tete">
+   <div><p class="sur">Le stock de l'atelier</p><h2 class="t" style="margin-top:14px">Le bon compresseur, <em>du premier coup.</em></h2></div>
+   <p>Chaque véhicule a son compresseur. Dites-nous lequel vous conduisez : on vous confirme la pièce, le prix et le délai avant de toucher à la voiture.</p>
+  </div>
+  <div class="recherche">
+   <div>
+    <label for="cherche">Votre véhicule</label>
+    <input id="cherche" type="text" placeholder="ex. Hyundai i20, Peugeot 3008…" autocomplete="off">
+    <div class="photo-modele" id="photoModele"><img id="photoModeleImg" alt=""><span id="photoModeleTxt"></span></div>
+   </div>
+   <div>
+    <label>Compresseurs déjà publiés sur notre page</label>
+    <div class="modeles" id="modeles"></div>
+    <p class="reponse" id="reponse" aria-live="polite">Touchez un modèle ou tapez le vôtre.</p>
+   </div>
+  </div>
+  <div class="vitrine" id="vitrine">
+   <figure class="piece"><img src="photos/compresseur-1.webp" alt="Compresseur de climatisation neuf, poulie et connecteur" loading="lazy"><figcaption>Compresseur à embrayage</figcaption></figure>
+   <figure class="piece"><img src="photos/compresseur-2.webp" alt="Compresseur de climatisation neuf avec bouchons de protection" loading="lazy"><figcaption>Compresseur Dyne</figcaption></figure>
+   <figure class="piece"><img src="photos/compresseur-5.webp" alt="Compresseur de climatisation neuf à cylindrée variable" loading="lazy"><figcaption>Cylindrée variable</figcaption></figure>
+   <figure class="piece"><img src="photos/compresseur-3.webp" alt="Compresseur de climatisation neuf" loading="lazy"><figcaption>Compresseur Dyne</figcaption></figure>
+   <figure class="piece"><img src="photos/compresseur-4.webp" alt="Compresseur de climatisation neuf, raccord rouge" loading="lazy"><figcaption>Compresseur neuf</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="dossier" id="atelier">
+ <div class="wrap">
+  <p class="sur">Dossier atelier · Toyota C-HR Hybride</p>
+  <h2 class="t" style="margin-top:14px">Un seul diagnostic, <em>la bonne solution.</em></h2>
+  <p class="citation">Après avoir tourné dans presque toute la ville…</p>
+  <p>notre client a finalement trouvé la solution chez ClimXpress. Voici ce qu'on a fait sur sa voiture, étape par étape.</p>
+  <div class="banc">
+   <div class="cadre" id="cadre">
+    <img class="on" src="photos/chr-etape-1.webp" alt="Compresseur hybride défectueux posé à l'atelier">
+    <img src="photos/chr-etape-2.webp" alt="Compresseur défectueux retiré du véhicule">
+    <img src="photos/chr-etape-3.webp" alt="Étiquette DENSO d'origine sur la pièce défectueuse">
+    <img src="photos/chr-etape-4.webp" alt="Nouveau compresseur hybride prêt à être monté">
+    <span class="num" id="num">01</span>
+   </div>
+   <div>
+    <ol class="etapes" id="etapes">
+     <li class="on" data-n="1"><b>Diagnostic</b><span>Après plusieurs vérifications, notre équipe a identifié le compresseur hybride défectueux.</span></li>
+     <li data-n="2"><b>Dépose</b><span>Le compresseur défectueux a été soigneusement retiré.</span></li>
+     <li data-n="3"><b>Ancien compresseur</b><span>Référence d'origine constatée sur la pièce défectueuse (DENSO).</span></li>
+     <li data-n="4"><b>Nouveau compresseur</b><span>Installation du nouveau compresseur hybride, conforme et prêt à assurer de nouveau votre confort.</span></li>
+    </ol>
+    <div class="regle" id="regle" role="slider" tabindex="0" aria-label="Étape du dossier" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+     <div class="rail"></div><div class="plein" id="plein"></div><div class="curseur" id="curseur"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="garanties" id="garanties">
+ <div class="wrap">
+  <p class="sur">Ce que vous retrouvez en sortant</p>
+  <h2 class="t" style="margin-top:14px">Votre confort, <em>notre priorité.</em></h2>
+  <ul>
+   <li><b>Froid retrouvé</b><span>Performance et confort dès la première utilisation.</span></li>
+   <li><b>Pièce adaptée aux hybrides</b><span>Qualité et fiabilité, au standard constructeur.</span></li>
+   <li><b>Garantie 12 mois</b><span>Pièces et main-d'œuvre (entretien trimestriel requis).</span></li>
+   <li><b>Gain de temps</b><span>Évitez les déplacements inutiles : intervention en moins de 3 h.</span></li>
+  </ul>
+  <p class="devise">Faites confiance à l'expertise !</p>
+  <p>Toyota · Lexus · Hyundai · Kia · Nissan · Honda · Suzuki · Mitsubishi · Ford · BMW · Mercedes · Audi</p>
+ </div>
+</section>
+
+<section class="reception" id="reception">
+ <div class="wrap">
+  <p class="sur">Fiche de réception</p>
+  <h2 class="t" style="margin-top:14px">Préparez votre passage <em>à l'atelier.</em></h2>
+  <div class="reception-grille">
+   <form class="formulaire" id="form" novalidate>
+    <div class="duo">
+     <div><label for="fMarque">Marque</label><input id="fMarque" placeholder="Toyota" autocomplete="off"></div>
+     <div><label for="fModele">Modèle</label><input id="fModele" placeholder="C-HR" autocomplete="off"></div>
+     <div><label for="fAnnee">Année</label><input id="fAnnee" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off"></div>
+    </div>
+    <div><label>Ce que vous constatez</label>
+     <div class="symptomes" id="symptomes">
+      <button type="button" aria-pressed="false">Souffle chaud</button><button type="button" aria-pressed="false">Froid puis chaud</button><button type="button" aria-pressed="false">Bruit à l'allumage</button><button type="button" aria-pressed="false">Mauvaise odeur</button><button type="button" aria-pressed="false">Ventilation faible</button><button type="button" aria-pressed="false">Voyant hybride</button>
+     </div></div>
+    <div class="duo" style="grid-template-columns:1fr 1fr">
+     <div><label for="fNom">Votre nom</label><input id="fNom" autocomplete="off" placeholder="Nom"></div>
+     <div><label for="fJour">Passage souhaité</label><select id="fJour"><option value="">Choisir</option><option>Aujourd'hui</option><option>Demain matin</option><option>Demain après-midi</option><option>Cette semaine</option></select></div>
+    </div>
+    <div class="envoi"><button class="btn" type="submit">Envoyer la fiche</button><p class="note-demo" id="noteDemo" aria-live="polite"></p></div>
+   </form>
+   <div class="bon" id="bon" aria-label="Aperçu de la fiche">
+    <div class="bon-tete"><div><b>CLIM<span>X</span>PRESS</b><small>Ordre de réception véhicule</small></div><div class="no">N° <span id="bonNo">CX-0000</span><small id="bonDate"></small></div></div>
+    <dl>
+     <dt>Véhicule</dt><dd id="bVeh" class="vide">à remplir</dd>
+     <dt>Constat</dt><dd><div class="cases" id="bCases"></div></dd>
+     <dt>Client</dt><dd id="bNom" class="vide">à remplir</dd>
+     <dt>Passage</dt><dd id="bJour" class="vide">à choisir</dd>
+    </dl>
+    <p class="pied">Diagnostic à l'atelier, devis avant toute intervention. Garantie 12 mois pièces et main-d'œuvre.</p>
+    <span class="tampon" id="tampon">REÇU</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b>ClimXpress</b><p>Spécialiste du froid automobile. Pièces de climatisation auto, vente et montage professionnel.</p></div>
+  <div><b>Atelier</b><p>Marcory, Abidjan<br>Côte d'Ivoire</p></div>
+  <div><b>Téléphone</b><p class="tel">05 02 32 30 30</p><p class="tel">05 02 32 37 37</p></div>
+  <div class="bas"><span>© ClimXpress</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div>
+ </div>
+</footer>
+<div class="barre"><a class="btn" href="#reception">Demander un diagnostic</a></div>
+
+<script>
+(function(){
+"use strict";
+var reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ===== 1. La façade sous la chaleur (mirage) + givre ===== */
+var cv=document.getElementById("chaleur"),cx=cv.getContext("2d");
+var gv=document.getElementById("givre"),gx=gv.getContext("2d");
+var hero=document.querySelector(".ouverture");
+var tChaud=document.querySelector(".teinte.chaud"),tFroid=document.querySelector(".teinte.froid");
+var img=new Image();img.src="photos/facade.webp";
+var W=0,H=0,dpr=1,froid=0; /* froid : 0 = 38 °C, 1 = 18 °C */
+function taille(){dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
+ [cv,gv].forEach(function(c){c.width=W*dpr;c.height=H*dpr});cx.setTransform(dpr,0,0,dpr,0,0);gx.setTransform(dpr,0,0,dpr,0,0);cristaux();dessineGivre()}
+/* position de la photo : couvre, ancrée à droite sur grand écran */
+function cadre(){var r=img.width/img.height,w,h;if(W<=980){h=Math.max(W/r,innerHeight*.5);w=h*r;return{x:(W-w)/2,y:0,w:w,h:h}}if(W/H>r){w=W;h=w/r}else{h=H;w=h*r}
+ var x=W>980?W-w:(W-w)/2,y=(H-h)*.42;return{x:x,y:y,w:w,h:h}}
+var t0=performance.now();
+function boucle(t){if(!img.complete||!img.width){requestAnimationFrame(boucle);return}
+ var c=cadre(),amp=(1-froid)*3.2,s=(t-t0)/1000,bande=3;
+ cx.fillStyle="#071634";cx.fillRect(0,0,W,H);
+ if(amp<.05||reduit){cx.drawImage(img,c.x,c.y,c.w,c.h)}
+ else{var sy=img.height/c.h;
+  for(var y=0;y<H;y+=bande){var yy=y-c.y;if(yy<0||yy>c.h)continue;
+   var monte=(H-y)/H; /* l'air chaud ondule surtout près du sol */
+   var dx=Math.sin(y*.045+s*4.2)*amp*(0.35+monte*.0)+Math.sin(y*.11-s*6.1)*amp*.45;
+   cx.drawImage(img,0,yy*sy,img.width,bande*sy,c.x+dx,y,c.w,bande)}}
+ if(!reduit)requestAnimationFrame(boucle)}
+img.onload=function(){taille();requestAnimationFrame(boucle)};
+addEventListener("resize",function(){taille();if(reduit)boucle(performance.now())});
+
+/* givre : cristaux ramifiés qui poussent depuis les bords quand on refroidit */
+var segs=[];
+function alea(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function cristaux(){segs=[];var k=0;var nb=Math.round((W+H)*2/26);
+ for(var i=0;i<nb;i++){var bord=i%4,p=alea(i+3),x,y,a;
+  if(bord===0){x=p*W;y=0;a=Math.PI/2}else if(bord===1){x=W;y=p*H;a=Math.PI}else if(bord===2){x=p*W;y=H;a=-Math.PI/2}else{x=0;y=p*H;a=0}
+  pousse(x,y,a+(alea(i+9)-.5)*1.1,Math.min(W,H)*(.035+alea(i+5)*.075),0,i*31)}
+ segs.sort(function(a,b){return a.o-b.o})}
+function pousse(x,y,a,l,niv,graine){if(l<5||niv>4)return;var x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;
+ segs.push({x:x,y:y,x2:x2,y2:y2,o:niv*.9+alea(graine)*1.2,w:Math.max(.35,1.4-niv*.3)});
+ var n=2+(niv<2?1:0);for(var j=1;j<=n;j++){var f=j/(n+1),bx=x+(x2-x)*f,by=y+(y2-y)*f,s=(j%2?1:-1);
+  pousse(bx,by,a+s*(Math.PI/3),l*(.38+alea(graine+j)*.14),niv+1,graine*7+j);pousse(bx,by,a-s*(Math.PI/3),l*(.3+alea(graine+j+5)*.12),niv+2,graine*11+j)}
+ pousse(x2,y2,a+(alea(graine+2)-.5)*.3,l*.55,niv+1,graine*3+1)}
+function dessineGivre(){gx.clearRect(0,0,W,H);if(froid<.08)return;var lim=froid*5.2;
+ gx.lineCap="round";
+ for(var i=0;i<segs.length;i++){var g=segs[i];if(g.o>lim)break;var al=Math.min(1,(lim-g.o)*1.2)*.6;
+  gx.strokeStyle="rgba(214,238,255,"+al+")";gx.lineWidth=g.w;gx.shadowColor="rgba(124,196,255,.9)";gx.shadowBlur=4;
+  gx.beginPath();gx.moveTo(g.x,g.y);gx.lineTo(g.x2,g.y2);gx.stroke()}
+ /* buée blanche dans les coins */
+ var r=Math.max(W,H)*.32*froid;[[0,0],[W,0],[0,H],[W,H]].forEach(function(c){var gr=gx.createRadialGradient(c[0],c[1],0,c[0],c[1],r);gr.addColorStop(0,"rgba(220,240,255,"+(.28*froid)+")");gr.addColorStop(1,"rgba(220,240,255,0)");gx.fillStyle=gr;gx.fillRect(0,0,W,H)})}
+
+/* ===== 2. La molette de clim ===== */
+var mol=document.getElementById("molette"),idx=document.getElementById("index"),deg=document.getElementById("deg"),etat=document.getElementById("etat"),phrase=document.getElementById("phrase");
+var A0=-135,A1=135; /* angle de 18 °C à 38 °C */
+function pt(a,r){var t=(a-90)*Math.PI/180;return[Math.cos(t)*r,Math.sin(t)*r]}
+function arcD(a,b,r){var p=pt(a,r),q=pt(b,r);return"M"+p[0]+" "+p[1]+" A"+r+" "+r+" 0 "+(b-a>180?1:0)+" 1 "+q[0]+" "+q[1]}
+document.getElementById("arcfond").setAttribute("d",arcD(A0,A1,108));
+var crans=document.getElementById("crans");
+for(var i=0;i<=20;i++){var a=A0+(A1-A0)*i/20,p=pt(a,96),q=pt(a,i%5?92:88);var l=document.createElementNS("http://www.w3.org/2000/svg","line");
+ l.setAttribute("x1",p[0]);l.setAttribute("y1",p[1]);l.setAttribute("x2",q[0]);l.setAttribute("y2",q[1]);l.setAttribute("stroke","rgba(255,255,255,"+(i%5?.25:.6)+")");l.setAttribute("stroke-width",i%5?1.2:2);crans.appendChild(l)}
+var temp=38;
+function regle(v,doux){temp=Math.max(18,Math.min(38,v));var f=(temp-18)/20,a=A0+(A1-A0)*f;
+ idx.setAttribute("transform","rotate("+a+")");
+ document.getElementById("arcplein").setAttribute("d",arcD(A0,Math.max(A0+.01,a),108));
+ var r=Math.round(temp);deg.innerHTML=r+"<sup>°</sup>";
+ mol.setAttribute("aria-valuenow",r);mol.setAttribute("aria-valuetext",r+" degrés");
+ froid=1-f;tChaud.style.opacity=f;tFroid.style.opacity=froid;
+ etat.textContent=r>=34?"Tournez pour refroidir":r>=26?"Ça respire":r>=21?"Clim au top":"Frais comme neuf";
+ phrase.innerHTML=r>=34?"Il fait <b>"+r+" °C</b> dans une voiture garée à Abidjan à midi.":r>=24?"La clim reprend : <b>"+r+" °C</b> dans l'habitacle.":"<b>"+r+" °C</b> : c'est ce qu'on vous rend après notre passage.";
+ dessineGivre();if(reduit)boucle(performance.now())}
+function angleDe(e){var b=mol.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;var a=Math.atan2(y,x)*180/Math.PI+90;if(a>180)a-=360;return a}
+var tient=false,auto=null;
+mol.addEventListener("pointerdown",function(e){tient=true;mol.setPointerCapture(e.pointerId);stopAuto();suit(e)});
+mol.addEventListener("pointermove",function(e){if(tient)suit(e)});
+mol.addEventListener("pointerup",function(){tient=false});
+function suit(e){var a=Math.max(A0,Math.min(A1,angleDe(e)));regle(18+20*(a-A0)/(A1-A0))}
+mol.addEventListener("keydown",function(e){if(/Arrow(Left|Down)/.test(e.key)){regle(temp-1);stopAuto();e.preventDefault()}if(/Arrow(Right|Up)/.test(e.key)){regle(temp+1);stopAuto();e.preventDefault()}});
+mol.addEventListener("wheel",function(e){e.preventDefault();stopAuto();regle(temp+(e.deltaY>0?-1:1))},{passive:false});
+function stopAuto(){if(auto){cancelAnimationFrame(auto);auto=null}}
+regle(38);
+/* une démonstration douce, une seule fois, sans bloquer la page */
+if(!reduit)setTimeout(function(){var d=performance.now();(function pas(t){var k=Math.min(1,(t-d)/2600),e=1-Math.pow(1-k,3);regle(38-16*e);if(k<1)auto=requestAnimationFrame(pas);else auto=null})(d)},1400);
+
+/* ===== 3. Le stock : recherche de véhicule ===== */
+var modeles=[["Toyota Rush","toyota"],["Toyota Corolla","toyota"],["Toyota C-HR Hybride","toyota"],["Hyundai i20","hyundai"],["Hyundai Grand i10","hyundai"],["Hyundai Sonata","hyundai"],["Hyundai Santa Fe / Kia Sorento","hyundai kia"],["Mazda 3 / CX-7","mazda"],["Mazda 6 / CX-5","mazda"],["Mazda CX-5 / CX-9","mazda"],["Peugeot 307","peugeot"],["Peugeot 3008","peugeot"],["Peugeot 4008","peugeot"],["Ford Explorer","ford"],["Ford Escape","ford"],["Range Rover Evoque","range rover land"],["Range Rover 3.0","range rover land"],["Discovery Sport","land rover discovery"]];
+var photos={"Mazda 3 / CX-7":"photos/mazda3-cx7.webp","Mazda 6 / CX-5":"photos/mazda6-cx5.webp","Toyota C-HR Hybride":"photos/chr-etape-4.webp"};
+var box=document.getElementById("modeles"),rep=document.getElementById("reponse"),champ=document.getElementById("cherche");
+var pm=document.getElementById("photoModele"),pmi=document.getElementById("photoModeleImg"),pmt=document.getElementById("photoModeleTxt");
+var pieces=[].slice.call(document.querySelectorAll(".piece"));
+modeles.forEach(function(m,i){var b=document.createElement("button");b.type="button";b.textContent=m[0];b.setAttribute("aria-pressed","false");b.dataset.cle=(m[0]+" "+m[1]).toLowerCase();
+ b.addEventListener("click",function(){choisit(b,m[0],i)});box.appendChild(b)});
+function choisit(b,nom,i){[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ rep.innerHTML="<span class='oui'>✓</span> <b>"+nom+"</b> : compresseur déjà publié sur notre page. Envoyez l'année du véhicule, on vous confirme la référence et le délai.";
+ pieces.forEach(function(p,k){p.classList.toggle("choisi",k===i%pieces.length)});
+ if(photos[nom]){pmi.src=photos[nom];pmi.alt="Compresseur pour "+nom;pmt.textContent="Photo publiée par ClimXpress pour ce modèle.";pm.classList.add("vu")}else pm.classList.remove("vu")}
+function norme(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ")}
+champ.addEventListener("input",function(){var q=norme(champ.value).trim(),mots=q.split(/\s+/).filter(Boolean),vus=0,der=null;
+ [].forEach.call(box.children,function(b){var ok=!mots.length||mots.every(function(w){return norme(b.dataset.cle).indexOf(w)>-1});b.classList.toggle("cache",!ok);if(ok){vus++;der=b}});
+ if(!mots.length){rep.textContent="Touchez un modèle ou tapez le vôtre.";return}
+ if(vus===0){rep.innerHTML="<b>"+champ.value.replace(/[<>&]/g,"")+"</b> : pas encore publié, mais nous travaillons sur <b>toutes les marques</b>. Envoyez-nous le modèle et l'année : on vous trouve la pièce.";pm.classList.remove("vu");pieces.forEach(function(p){p.classList.remove("choisi")})}
+ else if(vus===1){der.click()}
+ else rep.textContent=vus+" modèles correspondent : touchez le vôtre."});
+/* légère inclinaison 3D des pièces au survol */
+pieces.forEach(function(p){p.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var b=p.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;p.style.transform="rotateY("+(x*26)+"deg) rotateX("+(-y*16)+"deg) translateY(-8px)"});
+ p.addEventListener("pointerleave",function(){p.style.transform=""})});
+
+/* ===== 4. Dossier atelier : règle à faire glisser ===== */
+var lis=[].slice.call(document.querySelectorAll("#etapes li")),ims=[].slice.call(document.querySelectorAll("#cadre img")),num=document.getElementById("num");
+var regleEl=document.getElementById("regle"),plein=document.getElementById("plein"),curseur=document.getElementById("curseur");
+var noms=["Diagnostic","Dépose","Ancien","Nouveau"];
+noms.forEach(function(n,i){var s=document.createElement("small");s.textContent=n;s.style.left=(i/3*100)+"%";if(i===0)s.style.transform="none";if(i===3)s.style.transform="translateX(-100%)";regleEl.appendChild(s)});
+var etape=0;
+function va(i,pos){etape=i;lis.forEach(function(l,k){l.classList.toggle("on",k===i)});ims.forEach(function(m,k){m.classList.toggle("on",k===i)});num.textContent="0"+(i+1);
+ var p=pos==null?i/3:pos;plein.style.width=(p*100)+"%";curseur.style.left=(p*100)+"%";regleEl.setAttribute("aria-valuenow",i+1)}
+lis.forEach(function(l,i){l.addEventListener("click",function(){va(i)})});
+var glisse=false;
+function suitR(e){var b=regleEl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));va(Math.round(p*3),p)}
+regleEl.addEventListener("pointerdown",function(e){glisse=true;regleEl.setPointerCapture(e.pointerId);suitR(e)});
+regleEl.addEventListener("pointermove",function(e){if(glisse)suitR(e)});
+regleEl.addEventListener("pointerup",function(){glisse=false;va(etape)});
+regleEl.addEventListener("keydown",function(e){if(e.key==="ArrowRight"&&etape<3){va(etape+1);e.preventDefault()}if(e.key==="ArrowLeft"&&etape>0){va(etape-1);e.preventDefault()}});
+va(0);
+
+/* ===== 5. Fiche de réception qui se remplit ===== */
+var f={m:document.getElementById("fMarque"),o:document.getElementById("fModele"),a:document.getElementById("fAnnee"),n:document.getElementById("fNom"),j:document.getElementById("fJour")};
+var sy=[].slice.call(document.querySelectorAll("#symptomes button")),cases=document.getElementById("bCases");
+var no="CX-"+String(Math.floor(1000+Math.random()*8999));document.getElementById("bonNo").textContent=no;
+var d=new Date();document.getElementById("bonDate").textContent=d.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+sy.forEach(function(b){var s=document.createElement("span");s.textContent=b.textContent;cases.appendChild(s);
+ b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);s.classList.toggle("x",on)})});
+function txt(el,v,def){el.textContent=v||def;el.classList.toggle("vide",!v)}
+function maj(){txt(document.getElementById("bVeh"),[f.m.value,f.o.value].join(" ").trim()+(f.a.value?" ("+f.a.value+")":""),"à remplir");
+ txt(document.getElementById("bNom"),f.n.value.trim(),"à remplir");txt(document.getElementById("bJour"),f.j.value,"à choisir")}
+f.a.addEventListener("input",function(){f.a.value=f.a.value.replace(/\D/g,"").slice(0,4)});
+["m","o","a","n"].forEach(function(k){f[k].addEventListener("input",maj)});f.j.addEventListener("change",maj);
+document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();
+ var t=document.getElementById("tampon");t.classList.remove("pose");void t.offsetWidth;t.classList.add("pose");
+ document.getElementById("noteDemo").textContent="Ceci est une démo : sur votre vrai site, les fiches de vos clients vous arriveront directement par email."});
+/* barre d'action mobile : seulement après la première page */
+var barre=document.querySelector(".barre");new IntersectionObserver(function(e){barre.classList.toggle("vue",!e[0].isIntersecting)},{threshold:.05}).observe(document.querySelector(".ouverture .actions"));
+})();
+</script>
+</body>
+</html>
