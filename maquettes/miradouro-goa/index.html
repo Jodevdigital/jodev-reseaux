@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Miradouro · Bakery &amp; Café in Panjim, Goa</title>
+<meta name="description" content="Miradouro Bakery & Café, first floor above Cotton King, Terreno, Panaji. Breakfast, bakes, burgers, pizza, desserts and coffee. Open every day except Tuesday.">
+<meta name="theme-color" content="#1d4fb5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Karla:wght@400;500;700&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+<style>
+:root{
+ --wall:#f7efda;--wall2:#efe3c3;--ochre:#e2a527;--ochre2:#c98a12;--cobalt:#1d4fb5;--cobalt2:#163f93;--sign:#1f7fd8;
+ --oxide:#a63c2b;--oxide2:#8a2f21;--wood:#6b3b22;--ink:#1f1a16;--muted:#6d6151;--paper:#fffdf6;--red:#e0313b;
+ --serif:"Playfair Display",Georgia,serif;--sans:"Karla",system-ui,sans-serif;--hand:"Patrick Hand SC","Comic Sans MS",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--cobalt) var(--wall2)}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--ink);background:var(--wall);overflow-x:hidden}
+::selection{background:var(--cobalt);color:#fff}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.05;letter-spacing:-.01em;font-weight:800}
+h2{font-size:clamp(32px,4.2vw,54px);color:var(--cobalt2)}
+.hair{border:0;border-top:1px solid rgba(31,26,22,.18)}
+
+/* demo strip */
+.demo{background:var(--ink);color:#f3ead5;font-size:13px;text-align:center;padding:7px 14px;letter-spacing:.02em}
+.demo b{color:var(--ochre)}
+
+/* top bar with their sign */
+.top{padding:18px 0 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sign{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border-radius:6px;padding:8px 22px 7px;box-shadow:0 1px 0 #d9cfb6,0 10px 24px -14px rgba(60,40,10,.45);text-decoration:none;color:var(--sign);position:relative}
+.sign small{font-family:var(--serif);font-weight:800;font-size:10.5px;letter-spacing:.14em}
+.sign strong{font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:.035em;line-height:1}
+.sign i{font-style:normal;font-family:var(--serif);font-weight:800;font-size:10px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.sign i::before,.sign i::after{content:"";width:46px;height:1.5px;background:var(--sign);opacity:.8}
+.now{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
+.dot.off{background:var(--oxide);box-shadow:0 0 0 4px rgba(166,60,43,.18)}
+.top nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:currentColor}
+
+/* hero: the blue shutters */
+.hero{padding:26px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .wrap>div:first-child{position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,5.6vw,76px);color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--cobalt)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin-top:22px;color:#3d342a}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-size:15px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:4px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn:hover{background:var(--cobalt2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--wall)}
+
+.window{position:relative;aspect-ratio:4/5;max-height:600px;max-width:460px;margin:0 auto;width:100%;perspective:2600px;touch-action:pan-y}
+.window .wallshade{position:absolute;inset:-60px -40px -60px -60px;background:radial-gradient(60% 55% at 50% 45%,rgba(255,214,120,.0),rgba(0,0,0,0));pointer-events:none;transition:none}
+.frame{position:absolute;inset:0;background:var(--ochre);padding:16px;border-radius:3px;box-shadow:0 0 0 6px #f1c25a inset,0 30px 60px -30px rgba(70,40,0,.55)}
+.frame::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-18px;height:22px;background:linear-gradient(#d6981c,#b7800f);border-radius:2px;box-shadow:0 14px 24px -12px rgba(60,30,0,.6)}
+.opening{position:absolute;inset:16px;overflow:hidden;background:#20160f}
+.opening img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transform-origin:50% 60%}
+.light{position:absolute;inset:16px;pointer-events:none;background:linear-gradient(180deg,rgba(255,240,200,.0),rgba(255,230,170,.0));mix-blend-mode:soft-light}
+.leaf{position:absolute;top:16px;bottom:16px;width:calc(50% - 16px);transform-style:preserve-3d;cursor:grab;will-change:transform}
+.leaf.l{left:16px;transform-origin:0 50%}
+.leaf.r{right:16px;transform-origin:100% 50%}
+.leaf:active{cursor:grabbing}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;border:9px solid var(--cobalt);background:
+ repeating-linear-gradient(180deg,#2457c4 0 9px,#163f93 9px 11px,#2b62d1 11px 14px);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.leaf .face::before{content:"";position:absolute;left:0;right:0;top:46%;height:9px;background:var(--cobalt);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.leaf .back{transform:rotateY(180deg);background:repeating-linear-gradient(180deg,#1b479f 0 9px,#123577 9px 11px,#2050b2 11px 14px)}
+.leaf .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;backface-visibility:hidden}
+.leaf .knob{position:absolute;top:48%;width:7px;height:22px;border-radius:4px;background:#d8b25a;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.leaf.l .knob{right:6px}.leaf.r .knob{left:6px}
+.pot{position:absolute;bottom:-18px;left:12%;width:90px;height:70px;pointer-events:none}
+.hero .wrap>div:last-child{position:relative}
+.hint{position:absolute;left:0;right:0;justify-content:center;bottom:-46px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.hint svg{width:18px;height:18px}
+
+/* stairs */
+.stairs{padding:40px 0 90px}
+.stairs .wrap{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:end}
+.stairs figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.stairs figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.stairs p{font-size:20px;max-width:30em;margin-top:20px}
+.steps{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:30px;font-size:16px;color:#3d342a;max-width:30em}
+.steps span{font-family:var(--serif);font-weight:800;color:var(--ochre2)}
+
+/* floor plan */
+.plan{background:var(--paper);padding:90px 0 100px;border-top:1px solid #e3d7b9;border-bottom:1px solid #e3d7b9}
+.plan .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.plan .head p{max-width:27em;color:var(--muted)}
+.plan .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+svg.floor{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(90,40,10,.18))}
+.zone{cursor:pointer;outline:none}
+.zone .area{fill:var(--oxide);transition:fill .25s}
+.zone:hover .area,.zone:focus-visible .area{fill:#b9493a}
+.zone.on .area{fill:var(--cobalt)}
+.zone text{font-family:Karla,sans-serif;font-size:11px;fill:#fbe9d6;font-weight:700;letter-spacing:.06em;pointer-events:none}
+.zone .num{font-family:"Playfair Display",serif;font-size:17px;font-weight:900}
+.zone.counter{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.legend button{border:1.5px solid rgba(31,26,22,.25);background:transparent;padding:8px 14px;border-radius:2px;font-size:15px}
+.legend button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+
+.hang{position:relative;padding-top:64px;display:flex;flex-direction:column;align-items:center}
+.nail{position:absolute;top:0;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9d4c9,#6f6a60);box-shadow:0 2px 3px rgba(0,0,0,.3);z-index:3}
+.swing{width:100%;position:relative;transform-origin:50% -58px;will-change:transform}
+.chain{position:absolute;left:0;top:-58px;width:100%;height:60px;pointer-events:none}
+.poster{background:#141414;padding:12px;box-shadow:0 26px 40px -22px rgba(0,0,0,.6)}
+.poster .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.poster img.show{opacity:1}
+.spotinfo{width:100%;margin-top:28px}
+.spotinfo h3{font-size:30px;color:var(--ink)}
+.spotinfo p{color:#3d342a;margin-top:8px}
+.thumbs{display:flex;gap:8px;margin-top:16px}
+.thumbs button{width:58px;height:58px;border:2px solid transparent;padding:0;overflow:hidden;border-radius:2px;background:#ddd}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--cobalt)}
+.spotinfo .btn{margin-top:22px}
+
+/* counter / menu */
+.counter{padding:100px 0 40px}
+.dessert{font-family:var(--hand);color:var(--red);font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:.02em;display:block}
+.dessert svg{width:.62em;height:.62em;display:inline-block;vertical-align:-.02em;margin:0 .02em}
+.counter .intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.counter .intro p{color:#3d342a;max-width:28em}
+.tray{margin-top:54px;display:flex;gap:22px;overflow-x:auto;padding:0 max(20px,calc((100vw - 1160px)/2)) 26px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:thin;user-select:none;-webkit-user-select:none}
+.tray.drag{cursor:grabbing;scroll-snap-type:none}
+.tray figure{flex:0 0 clamp(230px,26vw,330px);scroll-snap-align:start}
+.tray img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;pointer-events:none}
+.tray figcaption{margin-top:12px;font-size:16px}
+.tray figcaption b{display:block;font-family:var(--serif);font-size:21px;font-weight:800}
+.tray figcaption span{color:var(--muted);font-size:15px}
+
+/* reserve */
+.reserve{padding:90px 0 100px}
+.reserve .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+form{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+label.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:0;border-bottom:2px solid rgba(31,26,22,.35);background:rgba(255,255,255,.55);color:var(--ink);border-radius:2px 2px 0 0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);background:#fff}
+textarea{min-height:70px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.formfoot small{color:var(--muted);font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.table3d{perspective:1100px;display:flex;justify-content:center;padding:40px 0}
+.tabletop{width:min(520px,100%);position:relative;display:flex;justify-content:center;padding:30px 0 62px;perspective:1100px;isolation:isolate}
+.tabletop::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:120px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#a6683f,#6b3b22 70%);box-shadow:0 40px 60px -30px rgba(60,25,5,.6),inset 0 -10px 30px rgba(0,0,0,.25)}
+.tabletop::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:120px;border-radius:50%;background:repeating-radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.04) 0 6px,rgba(0,0,0,.04) 6px 13px);pointer-events:none}
+.tent{position:relative;z-index:2;width:310px;height:190px;transform-style:preserve-3d;will-change:transform}
+.tent .side{position:absolute;inset:0;background:var(--paper);border:1px solid #e1d6bd;padding:16px 18px;transform-origin:50% 100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 14px -8px rgba(0,0,0,.4);overflow:hidden}
+.tent .front{transform:rotateX(8deg)}
+.tent .rear{transform:translateZ(-1px) rotateX(-8deg) rotateY(180deg);backface-visibility:hidden;background:#f1e8d2}
+.tent .front{backface-visibility:hidden;transform-style:flat}
+.tent .tag{font-family:var(--serif);font-weight:900;color:var(--sign);font-size:11px;letter-spacing:.2em}
+.tent .who{font-family:var(--hand);font-size:38px;line-height:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tent .meta{font-size:15px;color:var(--muted);line-height:1.35}
+.tent .meta b{color:var(--ink)}
+.tent .stamp{position:absolute;right:10px;top:12px;font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.12em;color:var(--oxide);border:2px solid var(--oxide);padding:3px 8px;transform:rotate(8deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.tent.done .stamp{opacity:.9;transform:rotate(8deg) scale(1)}
+.tent .warn{color:var(--oxide);font-weight:700}
+.reply{grid-column:1/-1;font-size:15px;background:#fff;border-left:3px solid var(--cobalt);padding:12px 16px;display:none}
+.reply.show{display:block}
+
+/* visit */
+.visit{background:var(--cobalt);color:#eaf0ff;padding:90px 0}
+.visit h2{color:#fff}
+.visit .grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:56px;margin-top:40px}
+.visit h3{font-family:var(--sans);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#a9c0f3;font-weight:700;margin-bottom:12px}
+.hours{width:100%;border-collapse:collapse;font-size:17px}
+.hours td{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.hours td+td{text-align:right}
+.hours tr.today td{color:#fff;font-weight:700}
+.hours tr.closed td+td{color:#ffb4a6}
+.visit a.btn{background:var(--ochre);color:var(--ink);margin-top:18px}
+.visit a.btn:hover{background:#f1bb44}
+.visit p{font-size:17px}
+.visit .small{font-size:14px;color:#a9c0f3;margin-top:10px}
+
+footer{background:#0f2a66;color:#c7d5f7;font-size:14px}
+canvas.azulejo{display:block;width:100%;height:96px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 34px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+ body{font-size:17px}
+ .hero .wrap,.stairs .wrap,.plan .grid,.reserve .grid,.counter .intro,.visit .grid{grid-template-columns:1fr;gap:38px}
+ .hero{padding-top:10px}
+ .hero .wrap>div:last-child{order:-1}
+ .window{max-width:300px;margin:6px auto 0}
+ .hint{margin-top:44px!important}
+ .top nav{display:none}
+ .hint{position:static;margin-top:58px;justify-content:center}
+ .stairs figure{order:2}
+ form{grid-template-columns:1fr}
+ .table3d{padding:10px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Miradouro, with your own photos. Not your official site (yet).</div>
+
+<header class="top">
+ <div class="wrap">
+  <a class="sign" href="#" aria-label="Miradouro Bakery and Café, Goa">
+   <small>BAKERY &amp; CAFE</small><strong>MIRADOURO</strong><i>GOA</i>
+  </a>
+  <div class="now" id="now"><span class="dot" id="nowdot"></span><span id="nowtext">Checking our hours…</span></div>
+  <nav aria-label="Sections"><a href="#spots">Tables</a><a href="#counter">Menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a></nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Bakery &amp; café on the first floor, <em>in Panjim</em></h1>
+   <p class="lede">Breakfast plates, fresh bakes, burgers, pizza and good coffee, above Cotton King in Terreno. Pull up a chair by the blue windows and watch the street go by.</p>
+   <div class="facts">
+    <span><b>4.7/5</b> from 525 ratings on Swiggy Dineout</span>
+    <span><b>Closed</b> on Tuesdays</span>
+   </div>
+   <div class="acts">
+    <a class="btn" href="#spots">Choose your table</a>
+    <a class="btn ghost" href="#counter">See the counter</a>
+   </div>
+  </div>
+  <div>
+   <div class="window" id="window">
+    <div class="frame"></div>
+    <div class="opening"><img id="view" src="photos/balcony.webp" alt="The Miradouro balcony: wooden tables along the window, the street of Panjim below" fetchpriority="high"></div>
+    <div class="light" id="light"></div>
+    <div class="leaf l" id="leafL" role="button" tabindex="0" aria-label="Open or close the left shutter"><div class="face"><span class="knob"></span></div><div class="face back"></div><div class="shade"></div></div>
+    <div class="leaf r" id="leafR" role="button" tabindex="0" aria-label="Open or close the right shutter"><div class="face"><span class="knob"></span></div><div class="face back"></div><div class="shade"></div></div>
+   </div>
+   <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.8-2.4L3.5 15a1.5 1.5 0 0 1 2.3-1.9L8 15"/></svg>Swing the shutters open</p>
+  </div>
+ </div>
+</section>
+
+<section class="stairs">
+ <div class="wrap">
+  <figure>
+   <img src="photos/staircase-sign.webp" alt="The blue Miradouro sign and the lit staircase up to the café" loading="lazy">
+   <figcaption>Dr Atmaram Borkar Road, Terreno</figcaption>
+  </figure>
+  <div>
+   <h2>Look up for the blue sign</h2>
+   <p>We are on the first floor of an old Panjim house. The yellow walls, the blue shutters and the red floor were there before us; we just added the coffee machine, the cake counter and a lot of plants.</p>
+   <div class="steps">
+    <span>1</span><div>Find Cotton King on Dr Atmaram Borkar Road.</div>
+    <span>2</span><div>Look up: our blue sign hangs right above the door.</div>
+    <span>3</span><div>Climb the stairs with the fairy lights. The balcony table is often free before noon.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="plan" id="spots">
+ <div class="wrap">
+  <div class="head">
+   <h2>Pick your spot upstairs</h2>
+   <p>Every corner of the café feels different. Tap a room on the plan to see it, then keep that table for your visit.</p>
+  </div>
+  <div class="grid">
+   <div>
+    <svg class="floor" viewBox="0 0 420 320" role="group" aria-label="Floor plan of the café">
+     <defs>
+      <pattern id="rail" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#4a2a18" stroke-width="1.6"/></pattern>
+      <pattern id="tiles" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f4efe4"/><path d="M5 1L9 5L5 9L1 5Z" fill="#2c5fc4" opacity=".55"/></pattern>
+     </defs>
+     <rect x="0" y="0" width="420" height="320" fill="#f2e7cd"/>
+     <text x="210" y="14" text-anchor="middle" font-family="Karla" font-size="10" fill="#7a6b55" letter-spacing="3">STREET SIDE</text>
+     <g class="zone" data-spot="balcony" tabindex="0" role="button" aria-label="Balcony">
+      <rect class="area" x="10" y="22" width="400" height="56"/>
+      <rect x="10" y="22" width="400" height="9" fill="url(#rail)"/>
+      <g fill="#6b3b22"><rect x="40" y="44" width="44" height="20" rx="2"/><rect x="120" y="44" width="44" height="20" rx="2"/><rect x="200" y="44" width="44" height="20" rx="2"/><rect x="280" y="44" width="44" height="20" rx="2"/></g>
+      <text class="num" x="360" y="62">1</text><text x="345" y="44">BALCONY</text>
+     </g>
+     <g class="zone" data-spot="poster" tabindex="0" role="button" aria-label="Poster room">
+      <rect class="area" x="10" y="86" width="176" height="104"/>
+      <g fill="#111"><rect x="24" y="90" width="22" height="30"/><rect x="56" y="90" width="22" height="30"/><rect x="88" y="90" width="22" height="30"/></g>
+      <g fill="#6b3b22"><rect x="30" y="140" width="34" height="22" rx="2"/><rect x="90" y="140" width="34" height="22" rx="2"/><rect x="146" y="140" width="28" height="22" rx="2"/></g>
+      <text class="num" x="160" y="114">2</text><text x="22" y="182">POSTER ROOM</text>
+     </g>
+     <g class="zone" data-spot="main" tabindex="0" role="button" aria-label="Main room">
+      <rect class="area" x="194" y="86" width="124" height="124"/>
+      <g fill="#6b3b22"><circle cx="226" cy="120" r="12"/><circle cx="286" cy="120" r="12"/><circle cx="226" cy="170" r="12"/><circle cx="286" cy="170" r="12"/></g>
+      <text class="num" x="296" y="204">3</text><text x="200" y="204">MAIN ROOM</text>
+     </g>
+     <g class="zone" data-spot="window" tabindex="0" role="button" aria-label="Blue window table for two">
+      <rect class="area" x="326" y="86" width="84" height="124"/>
+      <rect x="402" y="100" width="8" height="90" fill="#1d4fb5"/>
+      <circle cx="370" cy="146" r="13" fill="#6b3b22"/>
+      <text class="num" x="336" y="114">4</text><text x="332" y="202">WINDOW</text>
+     </g>
+     <g class="zone" data-spot="long" tabindex="0" role="button" aria-label="Long room">
+      <rect class="area" x="10" y="198" width="176" height="112"/>
+      <g fill="#6b3b22"><circle cx="44" cy="236" r="12"/><circle cx="98" cy="236" r="12"/><circle cx="152" cy="236" r="12"/><circle cx="70" cy="278" r="12"/><circle cx="126" cy="278" r="12"/></g>
+      <text class="num" x="164" y="300">5</text><text x="20" y="302">LONG ROOM</text>
+     </g>
+     <g class="zone counter" data-spot="counter" tabindex="0" role="button" aria-label="Cake counter">
+      <rect class="area" x="194" y="218" width="216" height="92" style="fill:url(#tiles)"/>
+      <rect x="214" y="236" width="176" height="26" fill="#fff" stroke="#9fb6e6" opacity=".9"/>
+      <text class="num" x="384" y="300" style="fill:#1d4fb5">6</text><text x="214" y="290" style="fill:#1d4fb5">CAKE COUNTER</text>
+     </g>
+    </svg>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div>
+    <div class="hang">
+     <span class="nail"></span>
+     <div class="swing" id="swing">
+      <svg class="chain" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 2 L8 58 M50 2 L92 58" stroke="#9a948a" stroke-width="1.2" stroke-dasharray="3 2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <div class="poster"><div class="pic" id="pic"></div></div>
+     </div>
+     <div class="spotinfo">
+      <h3 id="spotname">Balcony</h3>
+      <p id="spotdesc"></p>
+      <div class="thumbs" id="thumbs"></div>
+      <button class="btn" id="keep" type="button">Keep this spot for me</button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="counter" id="counter">
+ <div class="wrap">
+  <div class="intro">
+   <h2 class="dessert-wrap"><span class="dessert" aria-label="Save room for dessert">SAVE R<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C6 21 1 15.5 1 9.3 1 4.6 4.7 1 9.2 1c2.8 0 5.3 1.5 6.8 3.8C17.5 2.5 20 1 22.8 1 27.3 1 31 4.6 31 9.3 31 15.5 26 21 16 29z" fill="currentColor"/></svg><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C6 21 1 15.5 1 9.3 1 4.6 4.7 1 9.2 1c2.8 0 5.3 1.5 6.8 3.8C17.5 2.5 20 1 22.8 1 27.3 1 31 4.6 31 9.3 31 15.5 26 21 16 29z" fill="currentColor"/></svg>M<br>F<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C6 21 1 15.5 1 9.3 1 4.6 4.7 1 9.2 1c2.8 0 5.3 1.5 6.8 3.8C17.5 2.5 20 1 22.8 1 27.3 1 31 4.6 31 9.3 31 15.5 26 21 16 29z" fill="currentColor"/></svg>R DESSERT</span></h2>
+   <p>That is the poster on our wall, and we mean it. Here is what comes out of our kitchen and our glass counter, photographed on our own tables. Drag the tray to see more.</p>
+  </div>
+ </div>
+ <div class="tray" id="tray">
+  <figure><img src="photos/breakfast-table.webp" alt="Pancakes, eggs, bacon, French toast and coffee on a Miradouro table" loading="lazy"><figcaption><b>The breakfast table</b><span>Pancakes, eggs your way, French toast</span></figcaption></figure>
+  <figure><img src="photos/pastry-counter.webp" alt="The Miradouro glass cake counter with a sugar-dusted bun in front" loading="lazy"><figcaption><b>From the glass counter</b><span>Buns, tarts and cakes of the day</span></figcaption></figure>
+  <figure><img src="photos/burger.webp" alt="Burger with fries, slaw and sauce" loading="lazy"><figcaption><b>Burger &amp; fries</b><span>With slaw and house sauce</span></figcaption></figure>
+  <figure><img src="photos/chocolate-cake.webp" alt="Slice of layered chocolate cake with a strawberry" loading="lazy"><figcaption><b>Chocolate cake</b><span>Layered, with a strawberry on top</span></figcaption></figure>
+  <figure><img src="photos/pepperoni-pizza.webp" alt="Pepperoni pizza" loading="lazy"><figcaption><b>Pepperoni pizza</b><span>For sharing, or not</span></figcaption></figure>
+  <figure><img src="photos/desserts-table.webp" alt="Cheesecake, chocolate cake, cappuccino and pastries on a table" loading="lazy"><figcaption><b>The dessert round</b><span>Cheesecake, cake, a cappuccino</span></figcaption></figure>
+  <figure><img src="photos/drinks-balcony.webp" alt="Iced coffee and a purple mojito on the balcony ledge" loading="lazy"><figcaption><b>On the balcony ledge</b><span>Iced coffee and a purple mojito</span></figcaption></figure>
+  <figure><img src="photos/brunch-plates.webp" alt="Sausages, eggs, fries, focaccia sandwich and buns" loading="lazy"><figcaption><b>Brunch for the table</b><span>Sausages, eggs, focaccia, buns</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="reserve" id="reserve">
+ <div class="wrap grid">
+  <div>
+   <h2>Keep a table</h2>
+   <p style="margin-top:14px;color:#3d342a;max-width:30em">Tell us when you are coming and where you would like to sit. This card is the one we put on your table.</p>
+   <form id="form" novalidate>
+    <label>Your name<input id="fname" name="name" autocomplete="name" maxlength="40" placeholder="Priya" required></label>
+    <label>Guests<select id="fguests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    <label>Date<input id="fdate" name="date" type="date" required></label>
+    <label>Time<select id="ftime" name="time"></select></label>
+    <label class="full">Where would you like to sit?<select id="fspot" name="spot"></select></label>
+    <label class="full">Anything we should know?<textarea id="fnote" name="note" maxlength="200" placeholder="A birthday cake, a high chair…"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" name="website"></label>
+    <div class="formfoot"><button class="btn" id="send" type="submit">Reserve this table</button><small>We reply by email or WhatsApp.</small></div>
+    <p class="reply" id="reply" role="status"></p>
+   </form>
+  </div>
+  <div class="table3d" aria-hidden="true">
+   <div class="tabletop">
+    <div class="tent" id="tent">
+     <div class="side front">
+      <span class="tag">MIRADOURO · RESERVED</span>
+      <span class="who" id="twho">Your name</span>
+      <span class="meta" id="tmeta">Pick a day and a time</span>
+      <span class="stamp">SEE YOU</span>
+     </div>
+     <div class="side rear"><span class="tag">BAKERY &amp; CAFE · GOA</span><span class="meta">Save room for dessert</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <h2>Come up and say hello</h2>
+  <div class="grid">
+   <div>
+    <h3>Where</h3>
+    <p>House 10/8/2-3, first floor<br>Dr Atmaram Borkar Road, Terreno<br>Panaji, Goa, above Cotton King</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Miradouro+Bakery+and+Cafe+Panaji" target="_blank" rel="noopener">Get directions</a>
+   </div>
+   <div>
+    <h3>Hours</h3>
+    <table class="hours" id="hours"></table>
+    <p class="small">Times shown in India time.</p>
+   </div>
+   <div>
+    <h3>Follow us</h3>
+    <p>New bakes go up on Instagram first.</p>
+    <a class="btn" href="https://www.instagram.com/miradourogoa/" target="_blank" rel="noopener">@miradourogoa</a>
+    <p class="small">Dine in, takeaway, and delivery on Swiggy and Zomato.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <canvas class="azulejo" id="azulejo" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <span>Miradouro Bakery &amp; Café · Panjim, Goa</span>
+  <span>Demo website by <a href="https://jodevdigital.com/" target="_blank" rel="noopener">JoDev Digital</a>. Photos: Miradouro and its guests.</span>
+ </div>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hours, India time ---------- */
+const HOURS={0:[9,22],1:[10,22],2:null,3:[10,22],4:[10,22],5:[10,22],6:[9,22]};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function ist(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const g=t=>p.find(x=>x.type===t).value;const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));return{d:wd,h:+g('hour'),m:+g('minute')}}
+const fmt=h=>{const ap=h>=12?'pm':'am';let x=h%12;if(!x)x=12;return x+' '+ap};
+function status(){const n=ist(),t=n.h+n.m/60,o=HOURS[n.d],dot=document.getElementById('nowdot'),tx=document.getElementById('nowtext');
+ if(o&&t>=o[0]&&t<o[1]){dot.className='dot';tx.textContent='Open now in Panjim · until '+fmt(o[1]);return}
+ dot.className='dot off';let d=n.d,first=true;
+ for(let i=0;i<8;i++){const oo=HOURS[d];if(oo&&(!first||t<oo[0])){tx.textContent='Closed now · opens '+(i===0?'today':i===1?'tomorrow':DAYS[d])+' at '+fmt(oo[0]);return}d=(d+1)%7;first=false}}
+status();setInterval(status,60000);
+const tb=document.getElementById('hours'),today=ist().d;
+[1,2,3,4,5,6,0].forEach(d=>{const tr=document.createElement('tr');if(d===today)tr.className='today';if(!HOURS[d])tr.classList.add('closed');
+ tr.innerHTML='<td>'+DAYS[d]+'</td><td>'+(HOURS[d]?fmt(HOURS[d][0])+' – '+fmt(HOURS[d][1]):'Closed')+'</td>';tb.appendChild(tr)});
+
+/* ---------- shutters with spring physics ---------- */
+const win=document.getElementById('window'),leaves=[{el:document.getElementById('leafL'),s:-1},{el:document.getElementById('leafR'),s:1}];
+const light=document.getElementById('light'),view=document.getElementById('view');
+const OPEN=matchMedia('(max-width:900px)').matches?88:96;leaves.forEach(L=>{L.a=0;L.v=0;L.user=null;L.shade=L.el.querySelector('.shade')});
+let scrollT=0;
+function onScroll(){scrollT=58+Math.max(0,Math.min(1,scrollY/380))*(OPEN-58)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+let drag=null;
+leaves.forEach(L=>{
+ L.el.addEventListener('pointerdown',e=>{drag={L,x:e.clientX,a0:L.a,moved:false};L.el.setPointerCapture(e.pointerId)});
+ L.el.addEventListener('pointermove',e=>{if(!drag||drag.L!==L)return;const dx=(e.clientX-drag.x)*(L.s===-1?-1:1)*-1;if(Math.abs(dx)>4)drag.moved=true;
+  const w=L.el.offsetWidth;L.user=Math.max(0,Math.min(OPEN,drag.a0+dx/w*-150*(L.s)))});
+ const end=()=>{if(!drag||drag.L!==L)return;if(!drag.moved){L.user=(L.a>50)?0:OPEN;L.v+=L.user?-40:40}else{L.user=L.user>50?OPEN:0}drag=null};
+ L.el.addEventListener('pointerup',end);L.el.addEventListener('pointercancel',end);
+ L.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();L.user=(L.a>50)?0:OPEN}});
+});
+let last=performance.now();
+function tick(now){const dt=Math.min(.033,(now-last)/1000);last=now;
+ leaves.forEach(L=>{const target=L.user!==null?L.user:scrollT;
+  if(drag&&drag.L===L){L.a+= (target-L.a)*.5;L.v=0}else{const k=reduce?400:70,c=reduce?40:9;L.v+=(k*(target-L.a)-c*L.v)*dt;L.a+=L.v*dt}
+  if(L.a<0){L.a=0;L.v*=-.35}
+  L.el.style.transform='rotateY('+(L.s===-1?-L.a:L.a)+'deg)';L.shade.style.opacity=(Math.min(1,L.a/120)*.35).toFixed(3)});
+ const open=(leaves[0].a+leaves[1].a)/2/OPEN;
+ light.style.background='linear-gradient(115deg,rgba(255,236,190,'+(open*.55).toFixed(3)+'),rgba(255,236,190,0) 60%)';
+ view.style.transform='scale('+(1.06-open*.06).toFixed(4)+')';
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- floor plan + hanging frame ---------- */
+const SPOTS={
+ balcony:{name:'Balcony',desc:'Wooden tables along the open window, right above the street. Morning light, a breeze, and the best seat for people-watching.',pics:[['balcony','The balcony tables'],['balcony-morning','Morning on the balcony'],['drinks-balcony','Drinks on the balcony ledge']],book:true},
+ poster:{name:'Poster room',desc:'Under The Breakfast Club and Save Room For Dessert. Bigger tables, good for groups and long brunches.',pics:[['poster-wall','The poster wall'],['poster-room','Poster room under the skylight']],book:true},
+ main:{name:'Main room',desc:'Yellow walls, blue doors and the plates on the wall. Close to the counter, so your coffee arrives hot.',pics:[['main-room','The main room'],['plates-wall','Blue doors and the plate wall']],book:true},
+ window:{name:'Blue window table',desc:'A small round table for two in the blue window, between the plants. Ask for it, it goes fast.',pics:[['blue-window-table','The blue window table'],['blue-shutters','The blue shutters']],book:true},
+ long:{name:'Long room',desc:'The long room with warm lamps and windows over the street. Quieter in the evening.',pics:[['long-room-evening','The long room in the evening']],book:true},
+ counter:{name:'Cake counter',desc:'Not a table, but the reason many people come up the stairs. Buns, tarts and cakes change every day.',pics:[['pastry-counter','The cake counter']],book:false}
+};
+const pic=document.getElementById('pic'),thumbs=document.getElementById('thumbs'),legend=document.getElementById('legend');
+const keep=document.getElementById('keep'),fspot=document.getElementById('fspot');
+let cur='balcony';
+const imgs={};
+Object.entries(SPOTS).forEach(([k,s],i)=>{
+ s.pics.forEach(([f,alt])=>{if(imgs[f])return;const im=new Image();im.alt=alt;im.loading='lazy';im.src='photos/'+f+'.webp';pic.appendChild(im);imgs[f]=im});
+ const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+s.name;b.dataset.spot=k;b.addEventListener('click',()=>select(k));legend.appendChild(b);
+ if(s.book){const o=document.createElement('option');o.value=k;o.textContent=s.name;fspot.appendChild(o)}
+});
+const anyO=document.createElement('option');anyO.value='any';anyO.textContent='Anywhere is fine';fspot.appendChild(anyO);
+let th=0,om=0;
+function show(f){Object.entries(imgs).forEach(([k,im])=>im.classList.toggle('show',k===f));[...thumbs.children].forEach(b=>b.setAttribute('aria-current',b.dataset.f===f))}
+function select(k,kick=true){cur=k;const s=SPOTS[k];
+ document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',z.dataset.spot===k));
+ [...legend.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.spot===k));
+ document.getElementById('spotname').textContent=s.name;document.getElementById('spotdesc').textContent=s.desc;
+ thumbs.innerHTML='';s.pics.forEach(([f,alt])=>{const b=document.createElement('button');b.type='button';b.dataset.f=f;b.setAttribute('aria-label',alt);b.innerHTML='<img src="photos/'+f+'.webp" alt="">';
+  b.addEventListener('click',()=>{show(f);om+=1.4});thumbs.appendChild(b)});
+ show(s.pics[0][0]);
+ keep.textContent=s.book?'Keep this spot for me':'Order a cake for your visit';
+ if(kick)om+=(Math.random()>.5?1:-1)*2.6}
+document.querySelectorAll('.zone').forEach(z=>{z.addEventListener('click',()=>select(z.dataset.spot));z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(z.dataset.spot)}})});
+keep.addEventListener('click',()=>{if(SPOTS[cur].book){fspot.value=cur}else{fspot.value='any';const n=document.getElementById('fnote');if(!n.value)n.value='Please keep a slice of the cake of the day for us.'}update();document.getElementById('reserve').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+select('balcony',false);
+const swing=document.getElementById('swing');let pl=performance.now();
+function pend(now){const dt=Math.min(.033,(now-pl)/1000);pl=now;om+=(-14*Math.sin(th)-1.6*om)*dt;th+=om*dt;
+ if(reduce){th=0;om=0}swing.style.transform='rotate('+(th*180/Math.PI).toFixed(3)+'deg)';requestAnimationFrame(pend)}
+requestAnimationFrame(pend);
+
+/* ---------- tray: drag with inertia ---------- */
+const tray=document.getElementById('tray');let tx=null,ts=0,tv=0,tl=0;
+tray.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ts=tray.scrollLeft;tv=0;tl=e.clientX;tray.classList.add('drag')});
+addEventListener('pointermove',e=>{if(tx===null)return;tray.scrollLeft=ts-(e.clientX-tx);tv=e.clientX-tl;tl=e.clientX});
+addEventListener('pointerup',()=>{if(tx===null)return;tx=null;let v=-tv*1.6;(function glide(){if(Math.abs(v)<.5){tray.classList.remove('drag');return}tray.scrollLeft+=v;v*=.93;requestAnimationFrame(glide)})()});
+
+/* ---------- reservation card ---------- */
+const fname=document.getElementById('fname'),fdate=document.getElementById('fdate'),ftime=document.getElementById('ftime'),fg=document.getElementById('fguests');
+const twho=document.getElementById('twho'),tmeta=document.getElementById('tmeta'),tent=document.getElementById('tent'),send=document.getElementById('send'),reply=document.getElementById('reply');
+const n0=ist();const base=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+fdate.min=iso(base);let dflt=new Date(base);dflt.setDate(dflt.getDate()+1);if(dflt.getDay()===2)dflt.setDate(dflt.getDate()+1);fdate.value=iso(dflt);
+function times(){const d=fdate.value?new Date(fdate.value+'T12:00').getDay():1;const o=HOURS[d]||[10,22];const keepV=ftime.value;ftime.innerHTML='';
+ for(let h=o[0];h<o[1];h+=.5){const op=document.createElement('option');const hh=Math.floor(h),mm=h%1?'30':'00';op.value=hh+':'+mm;op.textContent=(hh%12||12)+':'+mm+(hh>=12?' pm':' am');ftime.appendChild(op)}
+ if([...ftime.options].some(o=>o.value===keepV))ftime.value=keepV;else ftime.value=(o[0]+1)+':00'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function update(){tent.classList.remove('done');reply.classList.remove('show');
+ twho.textContent=fname.value.trim()||'Your name';
+ if(!fdate.value){tmeta.textContent='Pick a day and a time';return}
+ const d=new Date(fdate.value+'T12:00');
+ if(d.getDay()===2){tmeta.innerHTML='<span class="warn">We are closed on Tuesdays.</span><br>Pick another day?';send.disabled=true;return}
+ send.disabled=false;const ds=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+ const spot=fspot.options[fspot.selectedIndex]?fspot.options[fspot.selectedIndex].textContent:'';
+ tmeta.innerHTML='<b>'+esc(ds)+'</b> · '+esc(ftime.options[ftime.selectedIndex]?ftime.options[ftime.selectedIndex].textContent:'')+'<br>'+fg.value+(fg.value==='1'?' guest':' guests')+' · '+esc(spot)}
+fdate.addEventListener('change',()=>{times();update()});
+[fname,ftime,fg,fspot].forEach(el=>el.addEventListener('input',update));[ftime,fg,fspot].forEach(el=>el.addEventListener('change',update));
+times();fspot.value='balcony';update();
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.website.value)return;
+ if(!fname.value.trim()){fname.focus();fname.style.borderColor='#a63c2b';return}fname.style.borderColor='';
+ tent.classList.add('done');tv2+=9;
+ reply.textContent='This is a demo, so nothing was sent. On your real website, each booking would arrive straight in your inbox, with the guest’s name, day, time and table.';reply.classList.add('show')});
+/* tilt the card with the pointer, spring back */
+let rx=0,ry=0,vx=0,vy=0,trx=0,try_=0,tv2=0;const td=document.querySelector('.table3d');
+td.addEventListener('pointermove',e=>{const r=td.getBoundingClientRect();try_=((e.clientX-r.left)/r.width-.5)*36;trx=((e.clientY-r.top)/r.height-.5)*-18});
+td.addEventListener('pointerleave',()=>{trx=0;try_=0});
+let tl2=performance.now();
+(function tilt(now){const dt=Math.min(.033,(now-tl2)/1000)||.016;tl2=now;
+ vx+=(120*(trx-rx)-14*vx)*dt;vy+=(120*(try_-ry+tv2)-14*vy)*dt;rx+=vx*dt;ry+=vy*dt;tv2*=.9;
+ if(reduce){rx=0;ry=0}
+ tent.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';requestAnimationFrame(tilt)})(tl2);
+
+/* ---------- azulejo band, drawn ---------- */
+const cv=document.getElementById('azulejo'),cx=cv.getContext('2d');
+function tiles(){const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ const s=h/2;cx.fillStyle='#f4efe4';cx.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=s)for(let x=0;x<w+s;x+=s){cx.save();cx.translate(x+s/2,y+s/2);
+  cx.strokeStyle='rgba(29,79,181,.25)';cx.lineWidth=1;cx.strokeRect(-s/2,-s/2,s,s);
+  for(let q=0;q<4;q++){cx.save();cx.rotate(q*Math.PI/2);
+   cx.fillStyle='#1d4fb5';cx.beginPath();cx.moveTo(0,-s*.08);cx.bezierCurveTo(s*.12,-s*.2,s*.06,-s*.38,0,-s*.42);cx.bezierCurveTo(-s*.06,-s*.38,-s*.12,-s*.2,0,-s*.08);cx.fill();
+   cx.beginPath();cx.arc(s*.5,-s*.5,s*.2,Math.PI/2,Math.PI);cx.lineTo(s*.5,-s*.5);cx.fill();
+   cx.fillStyle='#e2a527';cx.beginPath();cx.arc(s*.3,-s*.3,s*.035,0,7);cx.fill();cx.restore()}
+  cx.fillStyle='#f4efe4';cx.beginPath();cx.arc(0,0,s*.09,0,7);cx.fill();cx.fillStyle='#1d4fb5';cx.beginPath();cx.arc(0,0,s*.05,0,7);cx.fill();cx.restore()}}
+tiles();addEventListener('resize',tiles);
+})();
+</script>
+</body>
+</html>
