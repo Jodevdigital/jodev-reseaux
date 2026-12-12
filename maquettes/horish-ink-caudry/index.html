@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Horish'Ink Tatoo · Salon de tatouage à Caudry</title>
+<meta name="description" content="Horish'Ink Tatoo, 123 rue de Saint-Quentin à Caudry : oldschool, minimalisme, manga, pop culture. Flash book et demandes de projet.">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f3f1ec;--blanc:#fff;--encre:#121212;--gris:#66635d;--rouge:#d7261e;--ligne:#d9d5cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--papier);color:var(--encre);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.mk{font-family:"Permanent Marker",cursive;color:var(--rouge);text-transform:none;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 24px;border-radius:4px;font-weight:700;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-e{background:var(--encre);color:#fff}.btn-e:hover{background:var(--rouge)}
+.btn-l{box-shadow:inset 0 0 0 2px var(--encre)}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+
+.hd{position:sticky;top:0;z-index:50;background:rgba(243,241,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--encre)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{text-decoration:none;font-family:"Archivo Black";font-size:22px;text-transform:uppercase;letter-spacing:-.01em}
+.logo span{color:var(--rouge)}
+nav.m{display:flex;gap:24px;font-weight:600;font-size:15px}
+nav.m a{text-decoration:none}nav.m a:hover{color:var(--rouge)}
+.hd .btn{height:42px;padding:0 16px;font-size:15px}
+@media(max-width:880px){nav.m,.hd .btn{display:none}}
+
+/* hero */
+.hero{padding:50px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(44px,5.8vw,86px);overflow-wrap:break-word}
+.hero h1 .mk{display:block;font-size:.62em;margin-top:.12em}
+.hero p{font-size:19px;color:var(--gris);max-width:38ch;margin:24px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.styles{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.styles li{list-style:none;padding:6px 12px;border:2px solid var(--encre);border-radius:999px;font-weight:700;font-size:14px}
+.feuille{position:relative;background:#fff;border:2px solid var(--encre);padding:14px;box-shadow:10px 10px 0 var(--encre)}
+.feuille img{width:100%;aspect-ratio:408/590;object-fit:cover}
+.feuille svg{position:absolute;pointer-events:none}
+.feuille .c1{left:30%;top:32%;width:44%;height:30%}
+.feuille .c1 path{stroke-dasharray:420;stroke-dashoffset:420;animation:trace 1.4s .6s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.feuille .note{position:absolute;right:-14px;top:18%;background:var(--rouge);color:#fff;font-family:"Permanent Marker";font-size:18px;padding:6px 12px;opacity:0;animation:pop .4s 1.9s forwards}
+@keyframes pop{to{opacity:1}}
+@media(max-width:940px){.hero{padding:30px 0 56px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.feuille{margin-right:10px}.feuille .note{right:6px}}
+
+/* bande */
+.bande{background:var(--encre);color:#fff}
+.bande .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.bande div{padding:18px 16px 18px 0}
+.bande b{display:block}
+.bande span{font-size:14px;color:#aaa69e}
+.bande .on b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ccf6e;margin-right:8px;vertical-align:1px}
+@media(max-width:800px){.bande .wrap{grid-template-columns:1fr 1fr}}
+
+section{padding:96px 0}
+.tt{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.tt h2{font-size:clamp(40px,5.6vw,78px);max-width:13ch}
+.tt p{color:var(--gris);max-width:42ch}
+
+/* flash book */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:30px;align-items:start}
+.planches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.planches button{height:44px;padding:0 16px;border:2px solid var(--encre);border-radius:999px;font-weight:700;font-size:14.5px}
+.planches button[aria-pressed=true]{background:var(--encre);color:#fff}
+.zone{position:relative;background:#fff;border:2px solid var(--encre);padding:12px;cursor:crosshair;touch-action:manipulation;max-width:640px}
+.zone img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.zone .rond{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;pointer-events:none}
+.zone .rond path{stroke-dasharray:300;stroke-dashoffset:300;animation:trace .5s forwards}
+.zone .aide{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--encre);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.fiche{position:sticky;top:90px;background:#fff;border:2px solid var(--encre);padding:24px}
+.fiche h3{font-size:24px;margin-bottom:6px}
+.fiche .s{color:var(--gris);font-size:15px;margin-bottom:16px}
+.choix{list-style:none;border-top:2px dashed var(--ligne);border-bottom:2px dashed var(--ligne);padding:10px 0;margin-bottom:14px;min-height:64px}
+.choix li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-weight:600;font-size:15px}
+.choix li button{width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;color:var(--gris)}
+.choix li button:hover{background:var(--papier);color:var(--rouge)}
+.choix .vide{color:var(--gris);font-weight:400}
+.fiche label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 6px}
+.fiche input,.fiche textarea{width:100%;border:2px solid var(--encre);border-radius:4px;background:var(--papier);padding:12px;font-size:16px}
+.fiche textarea{min-height:76px;resize:vertical}
+.fiche .btn{width:100%;margin-top:14px}
+.hp{position:absolute;left:-9999px}
+.demo{display:none;margin-top:12px;padding:12px;border:2px solid var(--rouge);font-size:14.5px}
+.demo.on{display:block}
+@media(max-width:940px){.book{grid-template-columns:minmax(0,1fr)}.fiche{position:static}}
+
+/* réalisations */
+.reals{columns:4 240px;column-gap:14px}
+.reals figure{break-inside:avoid;margin-bottom:14px;border:2px solid var(--encre);background:#fff;padding:8px}
+.reals img{width:100%;height:auto}
+.reals figcaption{font-family:"Permanent Marker";font-size:16px;color:var(--rouge);padding:6px 2px 0}
+@media(max-width:560px){.reals{columns:2;column-gap:10px}.reals figure{margin-bottom:10px;padding:5px}}
+
+/* salon + guest */
+.salon{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.salon .ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.salon .ph img{width:100%;height:100%;object-fit:cover;border:2px solid var(--encre);aspect-ratio:4/3}
+.salon .ph img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.evt{background:var(--encre);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.evt .mk{font-size:22px;color:#ff5a4f}
+.evt h3{font-size:clamp(30px,3.4vw,46px)}
+.evt p{color:#c9c5bd}
+.evt .cad{display:flex;gap:16px;align-items:center;padding-top:20px;border-top:1px solid #333}
+.evt .cad img{width:120px;border-radius:4px}
+.evt .cad b{display:block}
+@media(max-width:900px){.salon{grid-template-columns:minmax(0,1fr)}.evt{padding:22px}}
+
+.inf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.carte{background:#fff;border:2px solid var(--encre);padding:28px}
+.carte dl{display:grid;grid-template-columns:110px 1fr;gap:12px 14px}
+.carte dt{color:var(--gris)}
+.carte dd{font-weight:700}
+.hor div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--ligne);font-size:15.5px}
+.hor div.auj{color:var(--rouge);font-weight:700}
+@media(max-width:900px){.inf{grid-template-columns:minmax(0,1fr)}.carte{padding:22px}section{padding:70px 0}}
+footer{border-top:2px solid var(--encre);padding:28px 0 34px;font-size:14px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.mini{display:none}
+@media(max-width:700px){.wrap{padding:0 18px}.mini{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px}.mini a{flex:1;height:52px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}footer{padding-bottom:96px}.hero .cta .btn{flex:1;padding:0 12px;white-space:nowrap}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.vu{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.feuille .c1 path,.zone .rond path{animation:none;stroke-dashoffset:0}.feuille .note{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="#top">Horish'<span>Ink</span></a>
+ <nav class="m" aria-label="Menu"><a href="#flash">Flash book</a><a href="#realisations">Réalisations</a><a href="#salon">Le salon</a><a href="#infos">Infos</a></nav>
+ <a class="btn btn-e" href="#flash">Choisir mon flash</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div class="rv">
+  <h1>Entourez-le, on le pique.<span class="mk">rue de Saint-Quentin, Caudry</span></h1>
+  <p>Oldschool, minimalisme, manga, pop culture : un salon tout neuf, des planches de flashs qui changent souvent, et des projets dessinés pour vous.</p>
+  <div class="cta"><a class="btn btn-e" href="#flash">Ouvrir le flash book</a><a class="btn btn-l" href="tel:+33782262304">07 82 26 23 04</a></div>
+  <ul class="styles"><li>Oldschool</li><li>Minimalisme</li><li>Manga</li><li>Pop culture</li></ul>
+ </div>
+ <figure class="feuille rv" aria-label="Planche de flashs One Piece">
+  <img src="photos/flash-onepiece.webp" alt="Planche de flashs inspirés de One Piece">
+  <svg class="c1" viewBox="0 0 200 140" aria-hidden="true"><path d="M30 78C24 40 78 12 128 20s66 52 40 84-104 34-130 2C24 92 30 60 64 44" fill="none" stroke="#d7261e" stroke-width="5" stroke-linecap="round"/></svg>
+  <span class="note" aria-hidden="true">Celui-là !</span>
+ </figure>
+</div></section>
+
+<div class="bande"><div class="wrap">
+ <div id="ouv"><b id="ouvT">…</b><span id="ouvS">&nbsp;</span></div>
+ <div><b>123 rue de Saint-Quentin</b><span>59540 Caudry</span></div>
+ <div><b><a href="tel:+33782262304">07 82 26 23 04</a></b><span>prise de rendez-vous</span></div>
+ <div><b>Salon ouvert en octobre</b><span>ancien salon Ted Infiniti Art</span></div>
+</div></div>
+
+<section id="flash"><div class="wrap">
+ <div class="tt rv"><h2>Le flash book.</h2><p>Choisissez une planche, puis touchez le motif qui vous plaît : il est entouré au feutre et ajouté à votre demande.</p></div>
+ <div class="book">
+  <div class="rv">
+   <div class="planches" role="group" aria-label="Planches">
+    <button type="button" aria-pressed="true" data-src="photos/flash-onepiece.webp" data-n="One Piece">One Piece</button>
+    <button type="button" aria-pressed="false" data-src="photos/flash-pokemon.webp" data-n="Pokémon">Pokémon</button>
+    <button type="button" aria-pressed="false" data-src="photos/flash-astro.webp" data-n="Signes astro">Signes astro</button>
+    <button type="button" aria-pressed="false" data-src="photos/flash-mini.webp" data-n="Minimaliste">Minimaliste</button>
+    <button type="button" aria-pressed="false" data-src="photos/flash-halloween.webp" data-n="Dark &amp; mignon">Dark &amp; mignon</button>
+   </div>
+   <div class="zone" id="zone"><img id="planche" src="photos/flash-onepiece.webp" alt="Planche de flashs : One Piece" draggable="false"><span class="aide" id="aide">Touchez un motif</span></div>
+  </div>
+  <form class="fiche rv" id="form" novalidate>
+   <h3>Ma demande</h3><p class="s">Vos motifs entourés :</p>
+   <ul class="choix" id="choix"><li class="vide">Aucun motif pour l'instant.</li></ul>
+   <label for="emp">Emplacement et taille</label><input id="emp" name="emp" placeholder="Ex. : avant-bras, 5 cm">
+   <label for="idee">Une idée en plus ?</label><textarea id="idee" name="idee" placeholder="Un prénom, une date, une modification…"></textarea>
+   <label for="ct">Prénom et téléphone</label><input id="ct" name="ct" autocomplete="off">
+   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn btn-e" type="submit">Envoyer ma demande</button>
+   <p class="demo" id="demo" role="status">Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.</p>
+  </form>
+ </div>
+</div></section>
+
+<section id="realisations" style="padding-top:0"><div class="wrap">
+ <div class="tt rv"><h2>Fraîchement piqués.</h2><p>Quelques pièces réalisées au salon, du prénom en lettrage fin au gros projet sur le torse.</p></div>
+ <div class="reals">
+  <figure class="rv"><img src="photos/phenix.webp" alt="Phénix en traits fins sur l'avant-bras" loading="lazy"><figcaption>Phénix fineline</figcaption></figure>
+  <figure class="rv"><img src="photos/vw-days.webp" alt="Logo VW Days tatoué sur le torse" loading="lazy"><figcaption>VW Days</figcaption></figure>
+  <figure class="rv"><img src="photos/lys.webp" alt="Lys araignée sur l'épaule" loading="lazy"><figcaption>Lys araignée</figcaption></figure>
+  <figure class="rv"><img src="photos/arbre.webp" alt="Arbre de vie sur le mollet" loading="lazy"><figcaption>Arbre de vie</figcaption></figure>
+  <figure class="rv"><img src="photos/shuriken.webp" alt="Shuriken noir plein sur le coude" loading="lazy"><figcaption>Shuriken</figcaption></figure>
+  <figure class="rv"><img src="photos/eclair.webp" alt="Motif manga électrique sur l'avant-bras" loading="lazy"><figcaption>Manga</figcaption></figure>
+  <figure class="rv"><img src="photos/always.webp" alt="Lettrage Always and forever avec trait rouge" loading="lazy"><figcaption>Lettrage</figcaption></figure>
+  <figure class="rv"><img src="photos/fleur-epaule.webp" alt="Fleur et prénom sur l'épaule" loading="lazy"><figcaption>Fleur et prénom</figcaption></figure>
+  <figure class="rv"><img src="photos/diamant.webp" alt="Diamant géométrique sur le poignet" loading="lazy"><figcaption>Minimaliste</figcaption></figure>
+  <figure class="rv"><img src="photos/liam.webp" alt="Prénom Liam en écriture fine" loading="lazy"><figcaption>Prénom</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="salon" style="padding-top:0"><div class="wrap">
+ <div class="tt rv"><h2>Le salon.</h2><p>Un salon propre et lumineux, au 123 rue de Saint-Quentin. Hygiène soignée, suivi personnalisé.</p></div>
+ <div class="salon">
+  <div class="ph rv"><img src="photos/facade.webp" alt="Vitrine du salon Horish'Ink, Tattoo shop" loading="lazy"><img src="photos/salon.webp" alt="Intérieur du salon avec l'accueil" loading="lazy"><img src="photos/tatoueur.webp" alt="Le tatoueur au travail" loading="lazy"></div>
+  <div class="evt rv">
+   <div><span class="mk">Du 14 au 20 décembre</span><h3>Semaine guest avec Ted Infiniti Art</h3><p style="margin-top:12px">Horish'Ink accueille Ted Infiniti Art au salon pendant une semaine. Pensez à réserver votre place.</p></div>
+   <div class="cad"><img src="photos/carte-cadeau.webp" alt="Carte cadeau Horish'Ink" loading="lazy"><div><b>Carte cadeau</b><span style="color:#c9c5bd;font-size:15px">Offrez plus qu'un cadeau : une œuvre sur peau.</span></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="infos" style="padding-top:0"><div class="wrap">
+ <div class="tt rv"><h2>Passez au salon.</h2><p>Du lundi au vendredi, et le samedi sur rendez-vous.</p></div>
+ <div class="inf">
+  <div class="carte rv"><dl><dt>Adresse</dt><dd>123 rue de Saint-Quentin<br>59540 Caudry</dd><dt>Téléphone</dt><dd><a href="tel:+33782262304">07 82 26 23 04</a></dd><dt>Styles</dt><dd>Oldschool, minimalisme, manga, pop culture</dd></dl>
+   <a class="btn btn-e" style="margin-top:22px" href="https://www.google.com/maps/search/?api=1&query=123+rue+de+Saint-Quentin+59540+Caudry" target="_blank" rel="noopener">Itinéraire</a></div>
+  <div class="carte hor rv" id="hor"></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© Horish'Ink Tatoo · Caudry</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="mini"><a class="btn btn-e" href="tel:+33782262304">Appeler</a><a class="btn btn-l" style="background:#fff" href="#flash">Flash book</a></div>
+
+<script>
+const H={1:[[10,18]],2:[[10,18]],3:[[10,18]],4:[[10,18]],5:[[10,18]],6:[],0:[]};
+const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+(function(){const d=new Date(),j=d.getDay(),h=d.getHours()+d.getMinutes()/60,pl=H[j];const cur=pl.find(([a,b])=>h>=a&&h<b);
+document.getElementById('ouv').classList.toggle('on',!!cur);document.getElementById('ouvT').textContent=cur?'Ouvert maintenant':(j===6?'Samedi : sur rendez-vous':'Fermé en ce moment');
+document.getElementById('ouvS').textContent=cur?"jusqu'à 18h":'lun → ven 10h-18h';
+const hor=document.getElementById('hor');[1,2,3,4,5,6,0].forEach(k=>{const r=document.createElement('div');if(k===j)r.className='auj';r.innerHTML='<span>'+J[k]+'</span><span>'+(H[k].length?'10h – 18h':(k===6?'Sur rendez-vous':'Fermé'))+'</span>';hor.appendChild(r)})})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const zone=document.getElementById('zone'),img=document.getElementById('planche'),choix=document.getElementById('choix'),aide=document.getElementById('aide');
+let planche='One Piece';const sel=[];
+const svg='<svg class="rond" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 56C12 30 40 10 66 16s32 34 20 54-52 22-68 4C8 60 16 40 38 30" fill="none" stroke="#d7261e" stroke-width="5" stroke-linecap="round"/></svg>';
+function rendu(){zone.querySelectorAll('.rond').forEach(r=>r.remove());sel.filter(s=>s.p===planche).forEach(s=>{zone.insertAdjacentHTML('beforeend',svg);const r=zone.lastElementChild;r.style.left=s.x*100+'%';r.style.top=s.y*100+'%'});
+choix.innerHTML=sel.length?sel.map((s,i)=>'<li><span>Motif n°'+(i+1)+' · planche '+s.p+'</span><button type="button" data-i="'+i+'" aria-label="Retirer ce motif">×</button></li>').join(''):'<li class="vide">Aucun motif pour l’instant.</li>';
+choix.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.i,1);rendu()})}
+zone.addEventListener('click',e=>{const r=img.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1)return;
+if(sel.length>=6)return;const zr=zone.getBoundingClientRect();sel.push({p:planche,x:(e.clientX-zr.left)/zr.width,y:(e.clientY-zr.top)/zr.height});aide.style.opacity=0;rendu()});
+document.querySelectorAll('.planches button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.planches button').forEach(x=>x.setAttribute('aria-pressed',x===b));img.src=b.dataset.src;img.alt='Planche de flashs : '+b.dataset.n;planche=b.textContent;rendu()}));
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(e.target.site.value)return;document.getElementById('demo').classList.add('on')});
+</script>
+</body>
+</html>
