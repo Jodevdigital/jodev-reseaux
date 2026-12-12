@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Au Fournil de Clary · Artisan boulanger pâtissier à Clary</title>
+<meta name="description" content="Au Fournil de Clary, artisan boulanger pâtissier, 12 place des Écossais à Clary. Tout est fait maison : pains au levain, viennoiseries, pâtisseries, snacking. Carte de Noël.">
+<meta name="theme-color" content="#1c1f23">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Swash:wght@400;700&family=Great+Vibes&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#1c1f23;--nuit2:#2a2e33;--blanc:#fbfaf8;--papier:#f6f2ec;--vin:#8b2343;--vin2:#6d1832;--taupe:#85766d;--taupe2:#6c5f57;--moutarde:#c9a24a;--encre:#2b2522;--gris:#6f6762;
+ --sw:"Cherry Swash",Georgia,serif;--gv:"Great Vibes",cursive;--sans:"Alegreya Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--taupe) var(--papier)}
+body{background:var(--papier);color:var(--encre);font:400 18px/1.6 var(--sans);overflow-x:hidden}
+::selection{background:var(--vin);color:#fff}
+:focus-visible{outline:2px solid var(--moutarde);outline-offset:3px;border-radius:2px}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--papier)}::-webkit-scrollbar-thumb{background:var(--taupe);border:3px solid var(--papier);border-radius:9px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+h2{font-family:var(--sw);font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.08;color:var(--encre)}
+.gv{font-family:var(--gv);font-weight:400;color:var(--vin)}
+
+/* ---------- l'enseigne ---------- */
+.enseigne{background:var(--nuit);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.enseigne:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 220px at var(--lx,30%) var(--ly,40%),rgba(255,255,255,.07),transparent 70%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px)}
+.enseigne .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 0 26px}
+.enseigne h1{font-weight:400;line-height:1}
+.enseigne .caps{display:block;font-family:var(--sw);font-weight:700;font-size:clamp(25px,4.3vw,58px);letter-spacing:.035em;color:#fff;
+ text-shadow:0 0 2px #fff,0 0 10px rgba(235,245,255,.75),0 0 26px rgba(210,230,255,.45),0 0 60px rgba(190,215,255,.25)}
+.enseigne .nom{display:block;font-family:var(--sw);font-weight:700;font-size:clamp(21px,2.7vw,36px);margin:8px 0 0 clamp(60px,16vw,250px);color:#fff;
+ text-shadow:0 0 2px #fff,0 0 10px rgba(235,245,255,.7),0 0 24px rgba(210,230,255,.4)}
+.enseigne.jour .caps,.enseigne.jour .nom{text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.enseigne .sceau{width:clamp(84px,10vw,128px);flex:none;filter:drop-shadow(0 0 14px rgba(220,235,255,.35))}
+.sous{background:var(--nuit2);color:#d9d4cf;font-size:15.5px}
+.sous .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px 0}
+.sous nav{display:flex;gap:24px}
+.sous nav a{text-decoration:none}
+.sous nav a:hover{color:#fff}
+.sous .tel{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+
+/* ---------- la boutique (hero photo) ---------- */
+.boutique{padding:36px 0 0}
+.boutique .tete{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:18px}
+.boutique .tete p{font-size:20px;max-width:640px}
+.boutique .tete p b{font-family:var(--sw)}
+.etat{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;white-space:nowrap;background:#fff;border:1px solid #e3dbd2;padding:7px 14px;border-radius:30px}
+.etat:before{content:"";width:9px;height:9px;border-radius:50%;background:#b9aea6}
+.etat.ouvert{color:#2f6b3a}.etat.ouvert:before{background:#3f8a4b;box-shadow:0 0 0 3px rgba(63,138,75,.2)}
+.scene{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:#333}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.etiq{position:absolute;transform:translate(-50%,-50%);font:700 13px/1.15 var(--sans);background:#f1c9d3;color:#5a1d2e;border:0;padding:7px 10px 6px;border-radius:2px;cursor:pointer;
+ box-shadow:0 3px 8px rgba(0,0,0,.35);text-align:left;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.etiq:before{content:"";position:absolute;left:50%;top:-5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.etiq b{display:block;font-family:var(--sw);font-size:15px}
+.etiq span{display:none;font-weight:500;font-size:13px;margin-top:3px}
+.etiq:hover,.etiq.vu{transform:translate(-50%,-50%) scale(1.12) rotate(-2deg);z-index:2}
+.etiq:hover span,.etiq.vu span{display:block}
+.legende{font-size:14.5px;color:var(--gris);margin-top:10px}
+
+/* ---------- carte de Noël ---------- */
+.noel{padding:110px 0 100px;position:relative}
+.noel .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:42px}
+.noel .intro p{font-size:19px}
+.noel .intro .gv{font-size:46px;line-height:1;display:block;margin-bottom:4px}
+.atelier-noel{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:start}
+.livret{position:relative;perspective:2200px}
+.plie{position:relative;will-change:transform}
+.pages{margin-left:50%;background:#fff;box-shadow:0 30px 60px -30px rgba(60,30,20,.45),0 2px 0 #e9e2da;border-radius:2px;position:relative}
+.pages:before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(0,0,0,.1),transparent);pointer-events:none;z-index:1}
+.fetes{font-size:15px;color:var(--gris);margin-top:16px;text-align:center}
+.fetes b{color:var(--encre)}
+.page{padding:34px 34px 70px;position:relative;min-height:680px}
+.page h3{font-family:var(--gv);font-weight:400;color:var(--vin);font-size:34px;line-height:1.1;border-bottom:1px solid rgba(139,35,67,.55);padding-bottom:2px;margin:18px 0 8px}
+.page h3:first-child{margin-top:0}
+.page h4{font-family:var(--sw);color:var(--vin);font-size:15.5px;margin-top:10px}
+.ligne{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-family:var(--sw);font-size:14.5px;line-height:1.35;padding:2px 0}
+.ligne .p{white-space:nowrap}
+.ligne small{display:block;font-family:var(--sans);font-size:13px;color:var(--gris)}
+.plus{width:24px;height:24px;border-radius:50%;border:1px solid var(--vin);background:#fff;color:var(--vin);font:700 15px/1 var(--sans);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.plus:hover{background:var(--vin);color:#fff}
+.plus:active{transform:scale(.85)}
+.parfums{font:inherit;font-family:var(--sans);font-size:13.5px;border:1px solid #ddd3ca;border-radius:3px;padding:2px 4px;margin:3px 0 0;max-width:100%}
+.deco{position:absolute;left:0;right:0;bottom:8px;height:56px;pointer-events:none}
+/* la couverture */
+.couv{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;z-index:3}
+.couv:active{cursor:grabbing}
+.couv .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:2px;overflow:hidden}
+.couv .f.avant{box-shadow:-2px 0 0 #eee,0 30px 60px -30px rgba(60,30,20,.5)}
+.couv .f.dos{transform:rotateY(180deg);background:#fff;min-height:0;box-shadow:0 30px 60px -30px rgba(60,30,20,.45)}
+.couv .f.dos:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:linear-gradient(270deg,rgba(0,0,0,.1),transparent);pointer-events:none}
+.couv svg.orn{position:absolute;inset:0;width:100%;height:100%}
+.couv .sceau-c{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%)}
+.couv .ombre{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%);opacity:0;pointer-events:none}
+.ouvrir{position:absolute;right:14px;bottom:14px;z-index:4;font:700 15px var(--sans);background:var(--vin);color:#fff;border:0;border-radius:30px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.livret.ouvert .ouvrir{display:none}
+/* le sac */
+.sac{position:sticky;top:20px}
+.sac .papier{position:relative;background:#cfae84 linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%);color:#3b2a1b;padding:44px 24px 26px;
+ clip-path:polygon(0 14px,4% 0,8% 14px,12% 0,16% 14px,20% 0,24% 14px,28% 0,32% 14px,36% 0,40% 14px,44% 0,48% 14px,52% 0,56% 14px,60% 0,64% 14px,68% 0,72% 14px,76% 0,80% 14px,84% 0,88% 14px,92% 0,96% 14px,100% 0,100% 100%,0 100%);
+ box-shadow:inset 0 -30px 40px -30px rgba(0,0,0,.25);min-height:420px}
+.sac .papier:before{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23k)'/%3E%3C/svg%3E")}
+.sac h3{font-family:var(--sw);font-size:22px;position:relative}
+.sac .vide{font-size:15px;opacity:.8;margin-top:8px;position:relative}
+.sac ul{list-style:none;position:relative;margin-top:12px;font-size:15px}
+.sac li{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:start;padding:5px 0;border-bottom:1px dashed rgba(59,42,27,.35)}
+.sac li .q{font-weight:700}
+.sac li button{border:0;background:transparent;color:#3b2a1b;font-size:17px;line-height:1;cursor:pointer;padding:0 2px}
+.sac .total{display:flex;justify-content:space-between;font-family:var(--sw);font-size:22px;margin-top:12px;position:relative}
+.sac label{display:block;font-weight:700;font-size:14.5px;margin-top:14px;position:relative}
+.sac select,.sac input{width:100%;font:inherit;font-size:15.5px;padding:8px 10px;border:1px solid rgba(59,42,27,.4);background:rgba(255,255,255,.55);border-radius:3px;color:#3b2a1b;position:relative}
+.sac .btn{width:100%;margin-top:16px;font:700 16px var(--sans);background:var(--nuit);color:#fff;border:0;border-radius:3px;padding:14px;cursor:pointer;position:relative}
+.sac .btn:disabled{opacity:.45;cursor:not-allowed}
+.sac .collant{position:absolute;right:12px;top:18px;width:68px;transform:scale(0) rotate(-40deg);opacity:0;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));z-index:3}
+.sac.scelle .collant{animation:coller .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes coller{to{transform:scale(1) rotate(-12deg);opacity:1}}
+#demo{display:none;margin-top:14px;background:#fff;padding:12px 14px;border-radius:3px;font-size:15px;position:relative}
+#demo.vu{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.noel .note{font-size:14.5px;color:var(--gris);margin-top:14px}
+
+/* ---------- le fournil ---------- */
+.fournil{background:var(--nuit);color:#eee8e2;padding:100px 0}
+.fournil h2{color:#fff}
+.fournil .grille{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,80px);align-items:center}
+.fournil p{color:#cfc8c1;margin-top:16px;max-width:470px}
+.fournil .liste{list-style:none;margin-top:24px;columns:2;column-gap:30px;font-family:var(--sw);font-size:17px}
+.fournil .liste li{break-inside:avoid;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.avis{margin-top:34px;padding-left:18px;border-left:3px solid var(--moutarde);font-family:var(--sw);font-size:20px;line-height:1.4;color:#fff}
+.avis small{display:block;font-family:var(--sans);font-size:14px;color:#a9a19a;margin-top:6px}
+.etapes{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.etapes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.etapes img:first-child{opacity:1}
+.etapes .reg{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.etapes .reg span{height:4px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.etapes .reg span i{display:block;height:100%;width:0;background:#fff}
+.etapes .cap{position:absolute;left:16px;bottom:30px;font-family:var(--sw);font-size:22px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.etapes .aide{position:absolute;top:14px;left:16px;font-size:14px;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:20px}
+
+/* ---------- pâtisseries ---------- */
+.patis{padding:100px 0}
+.patis .grille{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:36px}
+.patis figure{position:relative;overflow:hidden;border-radius:3px;background:#ddd}
+.patis figure img{width:100%;height:100%;object-fit:cover}
+.patis figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-family:var(--sw);font-size:19px}
+.g1{grid-column:1/6;grid-row:span 2;aspect-ratio:auto}
+.g2{grid-column:6/9;aspect-ratio:3/4}.g3{grid-column:9/13;aspect-ratio:4/3.95}
+.g4{grid-column:6/10;aspect-ratio:4/3}.g5{grid-column:10/13;aspect-ratio:3/4}
+
+/* ---------- infos ---------- */
+.infos{background:#fff;padding:90px 0}
+.infos .grille{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,80px);align-items:center}
+.infos figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.infos figcaption{font-size:14.5px;color:var(--gris);margin-top:8px}
+.infos dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:17.5px}
+.infos dt{font-family:var(--sw);font-weight:700}
+.infos .fetes{margin-top:26px;background:var(--papier);border-left:3px solid var(--vin);padding:16px 18px;font-size:16.5px}
+.infos .fetes .gv{font-size:30px;display:block;line-height:1}
+footer{background:var(--nuit);color:#cfc8c1;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:980px){
+ .sous nav{display:none}
+ .noel .intro,.atelier-noel,.fournil .grille,.infos .grille{grid-template-columns:minmax(0,1fr)}
+ .sac{position:relative;top:0}
+ .patis .grille{grid-template-columns:1fr 1fr}
+ .g1,.g2,.g3,.g4,.g5{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+ .g1{grid-column:1/-1;aspect-ratio:4/3.4}
+}
+@media (max-width:640px){
+ body{font-size:17px}
+ .wrap{width:calc(100% - 32px)}
+ .enseigne .wrap{padding:22px 0 18px;gap:14px}
+ .enseigne .nom{margin-left:24px}
+ .boutique .tete{flex-direction:column;align-items:start}
+ .scene{aspect-ratio:4/3.3}
+ .etiq{font-size:11.5px;padding:5px 7px 4px}.etiq b{font-size:13px}
+ .pages{margin-left:0}
+ .pages:before,.couv .f.dos:after{display:none}
+ .page{min-height:0;padding:28px 22px 64px}
+ .couv{left:0;width:100%;height:560px;bottom:auto}
+ .plie{display:flex;flex-direction:column}
+ .couv.pose{position:relative;height:auto;transform:none!important;order:-1;margin-bottom:0}
+ .couv.pose .f.avant{display:none}
+ .couv.pose .f.dos{position:relative;transform:none;box-shadow:none;border-bottom:1px dashed #e3d9cf}
+ .noel{overflow:hidden}
+ .fournil .liste{columns:1}
+ .noel,.fournil,.patis,.infos{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.sac.scelle .collant{animation:none;transform:scale(1) rotate(-12deg);opacity:1}.etiq{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="sceau" viewBox="0 0 200 200">
+   <circle cx="100" cy="100" r="97" fill="#85766d"/>
+   <circle cx="100" cy="100" r="92" fill="none" stroke="#d9d2cc" stroke-width="1.2"/>
+   <circle cx="100" cy="100" r="64" fill="none" stroke="#d9d2cc" stroke-width=".8" opacity=".6"/>
+   <path id="arcH" d="M27 100a73 73 0 0 1 146 0" fill="none"/>
+   <path id="arcB" d="M22 100a78 78 0 0 0 156 0" fill="none"/>
+   <text font-family="Cherry Swash,Georgia,serif" font-weight="700" font-size="14.5" fill="#efeae5" letter-spacing="1.5"><textPath href="#arcH" startOffset="50%" text-anchor="middle">ARTISAN · BOULANGER · PÂTISSIER</textPath></text>
+   <text font-family="Cherry Swash,Georgia,serif" font-weight="700" font-size="13.5" fill="#efeae5" letter-spacing="1.5"><textPath href="#arcB" startOffset="50%" text-anchor="middle">AU FOURNIL DE CLARY</textPath></text>
+   <text x="100" y="128" text-anchor="middle" font-family="Great Vibes,cursive" font-size="82" fill="#fff">F</text>
+   <g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M86 74c8-6 18-9 30-8"/><path d="M96 70c-2-5 0-9 4-11M103 68c-1-5 2-9 6-10M110 67c0-5 3-8 7-9"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="enseigne" id="enseigne">
+ <div class="wrap">
+  <h1><span class="caps">Artisan Boulanger Pâtissier</span><span class="nom">Au Fournil de Clary</span></h1>
+  <svg class="sceau" viewBox="0 0 200 200" role="img" aria-label="Logo Au Fournil de Clary"><use href="#sceau"/></svg>
+ </div>
+</header>
+<div class="sous"><div class="wrap">
+ <nav aria-label="Menu"><a href="#noel">La carte de Noël</a><a href="#fournil">Le fournil</a><a href="#patisseries">Pâtisseries</a><a href="#infos">Horaires et accès</a></nav>
+ <span>12 place des Écossais, Clary · <a class="tel" href="tel:+33327763168">03 27 76 31 68</a></span>
+</div></div>
+
+<section class="boutique">
+ <div class="wrap">
+  <div class="tete">
+   <p><b>Boulangerie, pâtisserie, snacking</b> sur la place de Clary. Ici, tout est fait maison, des baguettes au levain jusqu'aux bûches de Noël.</p>
+   <span class="etat" id="etat">…</span>
+  </div>
+  <div class="scene" id="scene">
+   <img src="photos/interieur.webp" alt="L'intérieur de la boulangerie Au Fournil de Clary : baguettes, pains et viennoiseries" width="960" height="720">
+   <button class="etiq" style="left:16%;top:21%" type="button"><b>Baguette</b><span>1,00 € · au levain, champêtre 1,10 €</span></button>
+   <button class="etiq" style="left:54%;top:21%" type="button"><b>Champêtres</b><span>nature, graines, levain · 1,10 €</span></button>
+   <button class="etiq" style="left:33%;top:56%" type="button"><b>Pains spéciaux</b><span>complet, céréales, seigle, noix · 2,10 €</span></button>
+   <button class="etiq" style="left:80%;top:43%" type="button"><b>Viennoiseries</b><span>faites maison, chaque matin</span></button>
+   <button class="etiq" style="left:66%;top:83%" type="button"><b>Pâtisseries</b><span>feuilletés et gourmandises du jour</span></button>
+  </div>
+  <p class="legende">Touchez les étiquettes roses, comme en boutique. Prix de la carte de Noël 2026.</p>
+ </div>
+</section>
+
+<section class="noel" id="noel">
+ <div class="wrap">
+  <div class="intro">
+   <div><span class="gv">Pensez à passer commande !</span><h2>La carte de Noël est arrivée</h2></div>
+   <p>Ouvrez la carte, ajoutez ce qui vous fait envie dans le sac, choisissez le jour : vous n'avez plus qu'à passer le chercher à la boulangerie.</p>
+  </div>
+  <div class="atelier-noel">
+   <div class="livret" id="livret">
+    <div class="plie" id="plie">
+    <div class="pages">
+     <div class="page">
+      <h3>Nos Bûches</h3>
+      <div class="ligne"><span><b style="color:var(--vin)">Crème au beurre</b><select class="parfums" id="pCB"><option>Café</option><option>Chocolat</option><option>Grand Marnier</option></select></span><span class="p">4 p. 14,80 €<br>6 p. 22,20 €</span><span style="display:flex;flex-direction:column;gap:4px"><button class="plus" data-b="Bûche crème au beurre|pCB|4|14.8" aria-label="Ajouter bûche crème au beurre 4 personnes">4</button><button class="plus" data-b="Bûche crème au beurre|pCB|6|22.2" aria-label="Ajouter bûche crème au beurre 6 personnes">6</button></span></div>
+      <div class="ligne"><span><b style="color:var(--vin)">Bavaroises</b><select class="parfums" id="pBA"><option>Spéculoos</option><option>Croc framboise</option><option>Trio (3 chocolats)</option><option>Chocolat / poire</option><option>Caramel beurre salé / chocolat</option></select></span><span class="p">4 p. 16,00 €<br>6 p. 24,00 €</span><span style="display:flex;flex-direction:column;gap:4px"><button class="plus" data-b="Bûche bavaroise|pBA|4|16" aria-label="Ajouter bûche bavaroise 4 personnes">4</button><button class="plus" data-b="Bûche bavaroise|pBA|6|24" aria-label="Ajouter bûche bavaroise 6 personnes">6</button></span></div>
+      <div class="ligne"><span><b style="color:var(--vin)">Glacées</b><select class="parfums" id="pGL"><option>Chocolat / vanille</option><option>Vacherin framboise</option><option>Noisette praliné brownie</option></select></span><span class="p">4 p. 19,60 €<br>6 p. 29,40 €</span><span style="display:flex;flex-direction:column;gap:4px"><button class="plus" data-b="Bûche glacée|pGL|4|19.6" aria-label="Ajouter bûche glacée 4 personnes">4</button><button class="plus" data-b="Bûche glacée|pGL|6|29.4" aria-label="Ajouter bûche glacée 6 personnes">6</button></span></div>
+      <h3>Nos Bûchettes</h3>
+      <div class="ligne"><span>Crème au beurre<small>café, chocolat ou Grand Marnier</small></span><span class="p">3,70 €</span><button class="plus" data-n="Bûchette crème au beurre" data-p="3.7" aria-label="Ajouter bûchette crème au beurre">+</button></div>
+      <div class="ligne"><span>Bavaroises<small>spéculoos, croc framboise, trio, chocolat / poire, caramel</small></span><span class="p">4,00 €</span><button class="plus" data-n="Bûchette bavaroise" data-p="4" aria-label="Ajouter bûchette bavaroise">+</button></div>
+      <h3>Nos Galettes</h3>
+      <div class="ligne"><span>Pommes<small>6 personnes</small></span><span class="p">18,00 €</span><button class="plus" data-n="Galette pommes (6 pers.)" data-p="18" aria-label="Ajouter galette pommes">+</button></div>
+      <div class="ligne"><span>Frangipane<small>6 personnes</small></span><span class="p">18,00 €</span><button class="plus" data-n="Galette frangipane (6 pers.)" data-p="18" aria-label="Ajouter galette frangipane">+</button></div>
+      <h3>Nos Craquants Chocolat</h3>
+      <div class="ligne"><span>Ballotin de 250 g</span><span class="p">7,00 €</span><button class="plus" data-n="Ballotin craquants chocolat 250 g" data-p="7" aria-label="Ajouter ballotin">+</button></div>
+      <svg class="deco" viewBox="0 0 400 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#guirlande"/></svg>
+     </div>
+    </div>
+    <div class="couv" id="couv">
+     <div class="f avant">
+      <svg class="orn" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+       <defs>
+        <radialGradient id="bR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".45" stop-color="#c8102e"/><stop offset="1" stop-color="#6e0718"/></radialGradient>
+        <radialGradient id="bA" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9c9cc"/><stop offset="1" stop-color="#7d7d84"/></radialGradient>
+        <symbol id="sapin" viewBox="0 0 100 30"><path d="M2 15 L98 15" stroke="#2f5a34" stroke-width="2"/><g stroke="#3d7444" stroke-width="1.6" stroke-linecap="round"><path d="M10 15l-5-9M18 15l-5-9M26 15l-5-9M34 15l-5-9M42 15l-5-9M50 15l-5-9M58 15l-5-9M66 15l-5-9M74 15l-5-9M82 15l-5-9M90 15l-4-8M10 15l-5 9M18 15l-5 9M26 15l-5 9M34 15l-5 9M42 15l-5 9M50 15l-5 9M58 15l-5 9M66 15l-5 9M74 15l-5 9M82 15l-5 9M90 15l-4 8"/></g></symbol>
+        <symbol id="etoile" viewBox="0 0 20 20"><path d="M10 1l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 14.5 4.6 17.5l1.2-6L1.3 7.3l6.1-.7z"/></symbol>
+       </defs>
+       <use href="#sapin" x="10" y="40" width="130" height="40" transform="rotate(35 75 60)"/>
+       <use href="#sapin" x="250" y="30" width="140" height="40" transform="rotate(-30 320 50)"/>
+       <use href="#sapin" x="20" y="500" width="140" height="40" transform="rotate(-35 90 520)"/>
+       <use href="#sapin" x="250" y="510" width="140" height="40" transform="rotate(30 320 530)"/>
+       <use href="#sapin" x="-30" y="280" width="110" height="34" transform="rotate(80 25 297)"/>
+       <use href="#sapin" x="320" y="270" width="110" height="34" transform="rotate(-80 375 287)"/>
+       <circle cx="150" cy="70" r="16" fill="url(#bR)"/><circle cx="330" cy="140" r="13" fill="url(#bA)"/><circle cx="60" cy="170" r="11" fill="url(#bA)"/>
+       <circle cx="240" cy="560" r="17" fill="url(#bR)"/><circle cx="90" cy="430" r="12" fill="url(#bR)"/><circle cx="340" cy="420" r="15" fill="url(#bA)"/><circle cx="160" cy="545" r="10" fill="url(#bA)"/>
+       <g fill="#b8102a"><circle cx="40" cy="110" r="5"/><circle cx="48" cy="104" r="5"/><circle cx="46" cy="116" r="5"/><circle cx="360" cy="480" r="5"/><circle cx="368" cy="486" r="5"/><circle cx="358" cy="492" r="5"/><circle cx="210" cy="40" r="4"/><circle cx="217" cy="46" r="4"/></g>
+       <g fill="#d9764a"><use href="#etoile" x="250" y="90" width="22" height="22"/><use href="#etoile" x="40" y="360" width="18" height="18"/><use href="#etoile" x="300" y="590" width="0" height="0"/></g>
+       <g fill="#9aa3b5"><use href="#etoile" x="110" y="120" width="12" height="12"/><use href="#etoile" x="300" y="370" width="14" height="14"/><use href="#etoile" x="200" y="500" width="11" height="11"/><use href="#etoile" x="60" y="250" width="10" height="10"/></g>
+       <g fill="#bdbdc4"><circle cx="190" cy="120" r="2.2"/><circle cx="280" cy="200" r="2"/><circle cx="110" cy="480" r="2.2"/><circle cx="300" cy="470" r="2"/><circle cx="130" cy="230" r="1.8"/><circle cx="270" cy="410" r="1.8"/></g>
+      </svg>
+      <svg class="sceau-c" viewBox="0 0 200 200" aria-hidden="true"><use href="#sceau"/></svg>
+      <div class="ombre" id="ombre"></div>
+      <button class="ouvrir" id="ouvrir" type="button">Ouvrir la carte</button>
+     </div>
+     <div class="f dos page">
+      <h3>Nos Mises en Bouche</h3>
+      <div class="ligne"><span>Petits fours salés<small>plateau de 12</small></span><span class="p">7,00 €</span><button class="plus" data-n="Petits fours salés (plateau de 12)" data-p="7" aria-label="Ajouter petits fours salés">+</button></div>
+      <div class="ligne"><span>Navettes non garnies<small>la pièce</small></span><span class="p">0,60 €</span><button class="plus" data-n="Navette non garnie" data-p="0.6" aria-label="Ajouter navette non garnie">+</button></div>
+      <div class="ligne"><span>Navettes garnies<small>les 20 pièces</small></span><span class="p">20,00 €</span><button class="plus" data-n="Navettes garnies (20 pièces)" data-p="20" aria-label="Ajouter navettes garnies">+</button></div>
+      <div class="ligne"><span>Pains surprises<small>40 toasts</small></span><span class="p">38,00 €</span><button class="plus" data-n="Pain surprise (40 toasts)" data-p="38" aria-label="Ajouter pain surprise">+</button></div>
+      <h3>Nos Pains</h3>
+      <h4>Nos pains blancs</h4>
+      <div class="ligne"><span>Baguette ordinaire</span><span class="p">1,00 €</span><button class="plus" data-n="Baguette ordinaire" data-p="1" aria-label="Ajouter baguette">+</button></div>
+      <div class="ligne"><span>Champêtre levain</span><span class="p">1,10 €</span><button class="plus" data-n="Champêtre levain" data-p="1.1" aria-label="Ajouter champêtre levain">+</button></div>
+      <div class="ligne"><span>Pain de mie</span><span class="p">2,70 €</span><button class="plus" data-n="Pain de mie" data-p="2.7" aria-label="Ajouter pain de mie">+</button></div>
+      <div class="ligne"><span>Gros pain</span><span class="p">3,50 €</span><button class="plus" data-n="Gros pain" data-p="3.5" aria-label="Ajouter gros pain">+</button></div>
+      <h4>Nos pains spéciaux</h4>
+      <div class="ligne"><span>Châtaigne figues</span><span class="p">3,00 €</span><button class="plus" data-n="Pain châtaigne figues" data-p="3" aria-label="Ajouter pain châtaigne figues">+</button></div>
+      <div class="ligne"><span>Noix</span><span class="p">2,10 €</span><button class="plus" data-n="Pain aux noix" data-p="2.1" aria-label="Ajouter pain aux noix">+</button></div>
+      <div class="ligne"><span>Pain d'épices</span><span class="p">6,00 €</span><button class="plus" data-n="Pain d'épices" data-p="6" aria-label="Ajouter pain d'épices">+</button></div>
+      <h4>Nos coquilles</h4>
+      <div class="ligne"><span>Nature · sucre · chocolat<select class="parfums" id="coq"><option value="Nature|2|5.5">Nature</option><option value="Sucre|2.1|6">Sucre</option><option value="Chocolat|2.5|6.5">Chocolat</option></select></span><span class="p">120 g / 350 g</span><span style="display:flex;gap:4px"><button class="plus" data-coq="0" aria-label="Ajouter coquille 120 g">+</button><button class="plus" data-coq="1" aria-label="Ajouter coquille 350 g" style="width:30px;border-radius:12px;font-size:11px">350</button></span></div>
+      <svg class="deco" viewBox="0 0 400 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#guirlande"/></svg>
+          </div>
+    </div>
+    </div>
+    <p class="fetes"><b>Horaires des fêtes :</b> le 24 et le 31 décembre de 6 h 30 à 15 h sans interruption. Fermé le 25 décembre et le 1<sup>er</sup> janvier.</p>
+   </div>
+
+   <form class="sac" id="sac" novalidate>
+    <div class="papier">
+     <svg class="collant" viewBox="0 0 200 200" aria-hidden="true"><use href="#sceau"/></svg>
+     <h3>Mon sac de Noël</h3>
+     <p class="vide" id="vide">Il est vide pour l'instant : ouvrez la carte et touchez les « + ».</p>
+     <ul id="lignes"></ul>
+     <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+     <label for="jour">Je passe le chercher</label>
+     <select id="jour" name="jour"><option>Mardi 22 décembre</option><option>Mercredi 23 décembre</option><option selected>Jeudi 24 décembre (6 h 30 – 15 h)</option><option>Jeudi 31 décembre (6 h 30 – 15 h)</option></select>
+     <label for="nom">Mon nom</label><input id="nom" name="nom" autocomplete="name">
+     <label for="contact">Mon téléphone ou email</label><input id="contact" name="contact" autocomplete="email">
+     <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+     <button class="btn" id="valider" type="submit" disabled>Réserver ma commande</button>
+     <p id="demo" role="status">Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.</p>
+    </div>
+   </form>
+  </div>
+  <p class="note">Les prix sont ceux de la carte de Noël 2026 de la boulangerie.</p>
+ </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="guirlande" viewBox="0 0 400 56">
+ <use href="#sapin" x="0" y="18" width="90" height="26"/><use href="#sapin" x="310" y="16" width="90" height="26"/>
+ <circle cx="120" cy="30" r="11" fill="url(#bR)"/><circle cx="270" cy="28" r="10" fill="url(#bA)"/><g fill="#b8102a"><circle cx="190" cy="30" r="4"/><circle cx="197" cy="25" r="4"/><circle cx="198" cy="34" r="4"/></g>
+ <g fill="#d9764a"><use href="#etoile" x="150" y="20" width="14" height="14"/><use href="#etoile" x="225" y="22" width="12" height="12"/></g>
+</symbol></svg>
+
+<section class="fournil" id="fournil">
+ <div class="wrap grille">
+  <div>
+   <h2>Tout est fait maison, au fournil</h2>
+   <p>Maxence Prévot connaissait la boulangerie avant de la reprendre : il y a fait son apprentissage pendant ses études au centre CMA d'Arras. Depuis la reprise, le magasin a été refait, un nouveau four est arrivé au fournil et l'équipe compte trois salariés.</p>
+   <ul class="liste">
+    <li>Baguettes au levain</li><li>Pains spéciaux</li><li>Viennoiseries maison</li><li>Pâtisseries</li><li>Snacking</li><li>Navettes, pains surprises</li><li>Pizzas</li><li>Bouchées à la reine</li>
+   </ul>
+   <p class="avis">« 43 ans de boulangerie, j'ai rarement vu une baguette au levain aussi bonne. »<small>Un client, sur la page Facebook de la boulangerie</small></p>
+  </div>
+  <div class="etapes" id="etapes" role="img" aria-label="Le façonnage des viennoiseries au fournil, en trois photos">
+   <img src="photos/feuilletage-3.webp" alt="" draggable="false">
+   <img src="photos/feuilletage-1.webp" alt="" draggable="false">
+   <img src="photos/feuilletage-2.webp" alt="" draggable="false">
+   <span class="aide">Glissez le doigt sur la photo →</span>
+   <span class="cap" id="cap">La pâte feuilletée, abaissée</span>
+   <div class="reg"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="patis" id="patisseries">
+ <div class="wrap">
+  <h2>Pâtisseries et grandes occasions</h2>
+  <div class="grille">
+   <figure class="g1"><img src="photos/piece-montee.webp" alt="Pièce montée de choux et macarons" loading="lazy"><figcaption>Pièces montées</figcaption></figure>
+   <figure class="g2"><img src="photos/buche.webp" alt="Bûche de Noël rouge" loading="lazy"><figcaption>Bûches de Noël</figcaption></figure>
+   <figure class="g3"><img src="photos/macarons.webp" alt="Boîte de macarons" loading="lazy"><figcaption>Macarons</figcaption></figure>
+   <figure class="g4"><img src="photos/galette.webp" alt="Galette des rois" loading="lazy"><figcaption>Galettes</figcaption></figure>
+   <figure class="g5"><img src="photos/brioche-sachet.webp" alt="Brioche tressée en sachet au logo de la boulangerie" loading="lazy"><figcaption>Brioches</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div class="wrap grille">
+  <figure><img src="photos/facade-nuit.webp" alt="La façade et la nouvelle enseigne lumineuse de la boulangerie, la nuit" loading="lazy"><figcaption>La nouvelle enseigne, allumée dès l'ouverture.</figcaption></figure>
+  <div>
+   <h2>Venir à la boulangerie</h2>
+   <dl>
+    <dt>Adresse</dt><dd>12 place des Écossais, 59225 Clary</dd>
+    <dt>Téléphone</dt><dd><a href="tel:+33327763168">03 27 76 31 68</a></dd>
+    <dt>Mardi au vendredi</dt><dd>6 h 30 – 13 h et 16 h – 19 h</dd>
+    <dt>Week-end</dt><dd>horaires affichés en boutique</dd>
+    <dt>Lundi</dt><dd>fermé</dd>
+   </dl>
+   <div class="fetes"><span class="gv">Pendant les fêtes</span>Le 24 et le 31 décembre : de 6 h 30 à 15 h sans interruption. Fermé le 25 décembre et le 1<sup>er</sup> janvier.</div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>Au Fournil de Clary · Artisan boulanger pâtissier · 12 place des Écossais, Clary</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+
+<script>
+(function(){"use strict";
+var reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function euro(v){return v.toFixed(2).replace(".",",")+" €"}
+
+/* --- enseigne : reflet qui suit le pointeur, allumée la nuit --- */
+var ens=document.getElementById("enseigne");
+ens.addEventListener("pointermove",function(e){var b=ens.getBoundingClientRect();ens.style.setProperty("--lx",(e.clientX-b.left)+"px");ens.style.setProperty("--ly",(e.clientY-b.top)+"px")});
+
+/* --- heure de Paris + état --- */
+function paris(){var p=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{j:{"dim.":0,"lun.":1,"mar.":2,"mer.":3,"jeu.":4,"ven.":5,"sam.":6}[o.weekday],m:+o.hour*60+ +o.minute}}
+function etat(){var t=paris(),el=document.getElementById("etat"),txt,ouv=false;
+ ens.classList.toggle("jour",t.m>=480&&t.m<1020);
+ if(t.j>=2&&t.j<=5){if(t.m>=390&&t.m<780){ouv=true;txt="Ouvert jusqu'à 13 h"}else if(t.m>=960&&t.m<1140){ouv=true;txt="Ouvert jusqu'à 19 h"}else if(t.m<390)txt="Ouvre à 6 h 30";else if(t.m<960)txt="Réouvre à 16 h";else txt=t.j===5?"Fermé · week-end : horaires en boutique":"Fermé · ouvre demain à 6 h 30"}
+ else if(t.j===1)txt="Fermé le lundi · ouvre mardi à 6 h 30";else txt="Week-end : horaires affichés en boutique";
+ el.textContent=txt;el.classList.toggle("ouvert",ouv)}
+etat();setInterval(etat,60000);
+
+/* --- étiquettes roses --- */
+[].forEach.call(document.querySelectorAll(".etiq"),function(b){b.addEventListener("click",function(){var v=b.classList.contains("vu");[].forEach.call(document.querySelectorAll(".etiq.vu"),function(x){x.classList.remove("vu")});if(!v)b.classList.add("vu")})});
+
+/* --- la carte qui s'ouvre (ressort) --- */
+var couv=document.getElementById("couv"),livret=document.getElementById("livret"),ombre=document.getElementById("ombre");
+var A=0,V=0,cible=0,drag=false,sx=0,sA=0,larg=1;
+function mob(){return innerWidth<=640}
+function surCarte(t){return t.closest&&t.closest("button,select,.ligne")}
+couv.addEventListener("pointerdown",function(e){if(surCarte(e.target)&&A<-90)return;drag=true;couv.setPointerCapture(e.pointerId);sx=e.clientX;sA=A;larg=couv.getBoundingClientRect().width||1});
+couv.addEventListener("pointermove",function(e){if(!drag)return;var a=sA+(e.clientX-sx)/larg*(mob()?140:180);A=Math.max(-180,Math.min(0,a));V=0});
+function lacher(e){if(!drag)return;drag=false;var moved=Math.abs(e.clientX-sx);if(moved<6){if(cible===0)cible=-180}else cible=A<-70?-180:0}
+couv.addEventListener("pointerup",lacher);couv.addEventListener("pointercancel",lacher);
+document.getElementById("ouvrir").addEventListener("click",function(){cible=-180});
+var plie=document.getElementById("plie");
+(function boucle(){if(!drag){if(reduit){A=cible}else{V+=(cible-A)*.06;V*=.78;A+=V}}
+ if(Math.abs(A-cible)<.05&&Math.abs(V)<.05)A=cible;
+ var m=mob(),pose=m&&A<=-179.5&&!drag;
+ couv.classList.toggle("pose",pose);
+ if(!pose)couv.style.transform="rotateY("+A.toFixed(2)+"deg)";
+ ombre.style.opacity=Math.min(1,-A/90).toFixed(2);
+ plie.style.transform=m?"none":"translateX("+(-(1+A/180)*25).toFixed(2)+"%)";
+ livret.classList.toggle("ouvert",A<-120);
+ requestAnimationFrame(boucle)})();
+
+/* --- le sac --- */
+var sac=document.getElementById("sac"),items=[],lignes=document.getElementById("lignes");
+function ajouter(n,p,el){var it=items.find(function(x){return x.n===n});if(it)it.q++;else items.push({n:n,p:p,q:1});rendu();
+ if(el&&!reduit){var b=el.getBoundingClientRect(),s=sac.getBoundingClientRect(),d=document.createElement("span");d.textContent="+1";d.style.cssText="position:fixed;z-index:50;font:700 15px Alegreya Sans,sans-serif;color:#8b2343;background:#fff;border-radius:20px;padding:2px 8px;box-shadow:0 3px 8px rgba(0,0,0,.25);left:"+b.left+"px;top:"+b.top+"px;pointer-events:none";document.body.appendChild(d);
+  d.animate([{transform:"translate(0,0) scale(1)"},{transform:"translate("+(s.left+s.width/2-b.left)+"px,"+(s.top+60-b.top)+"px) scale(.6)",opacity:.2}],{duration:620,easing:"cubic-bezier(.5,0,.6,1)"}).onfinish=function(){d.remove()}}}
+function rendu(){lignes.innerHTML="";var t=0;items.forEach(function(it,i){t+=it.p*it.q;var li=document.createElement("li");
+  li.innerHTML='<span class="q">'+it.q+' ×</span><span></span><span>'+euro(it.p*it.q)+'</span><button type="button" aria-label="Retirer">−</button>';li.children[1].textContent=it.n;
+  li.querySelector("button").onclick=function(){it.q--;if(it.q<=0)items.splice(i,1);rendu()};lignes.appendChild(li)});
+ document.getElementById("total").textContent=euro(t);document.getElementById("vide").style.display=items.length?"none":"block";document.getElementById("valider").disabled=!items.length;sac.classList.remove("scelle")}
+[].forEach.call(document.querySelectorAll(".plus[data-n]"),function(b){b.addEventListener("click",function(){ajouter(b.dataset.n,+b.dataset.p,b)})});
+[].forEach.call(document.querySelectorAll(".plus[data-b]"),function(b){b.addEventListener("click",function(){var d=b.dataset.b.split("|"),parf=document.getElementById(d[1]).value;ajouter(d[0]+" "+parf.toLowerCase()+" ("+d[2]+" pers.)",+d[3],b)})});
+[].forEach.call(document.querySelectorAll(".plus[data-coq]"),function(b){b.addEventListener("click",function(){var v=document.getElementById("coq").value.split("|"),big=b.dataset.coq==="1";ajouter("Coquille "+v[0].toLowerCase()+" "+(big?"350 g":"120 g"),+(big?v[2]:v[1]),b)})});
+sac.addEventListener("submit",function(e){e.preventDefault();if(document.getElementById("site").value)return;sac.classList.add("scelle");document.getElementById("demo").classList.add("vu")});
+
+/* --- les étapes du façonnage (glisser) --- */
+var et=document.getElementById("etapes"),ims=et.querySelectorAll("img"),barres=et.querySelectorAll(".reg i"),cap=document.getElementById("cap");
+var caps=["La pâte feuilletée, abaissée","Détaillée et roulée à la main","Prête à lever avant la cuisson"];
+function regler(x){x=Math.max(0,Math.min(.9999,x));var f=x*3,i=Math.floor(f),r=f-i;
+ for(var k=0;k<3;k++){ims[k].style.opacity=k<i?0:(k===i?1:(k===i+1?Math.max(0,(r-.6)/.4):0));barres[k].style.width=(k<i?100:(k===i?r*100:0))+"%"}
+ if(i<2&&r>.6)ims[i].style.opacity=1;cap.textContent=caps[r>.8&&i<2?i+1:i]}
+var dragE=false;
+et.addEventListener("pointerdown",function(e){dragE=true;et.setPointerCapture(e.pointerId);var b=et.getBoundingClientRect();regler((e.clientX-b.left)/b.width)});
+et.addEventListener("pointermove",function(e){if(!dragE&&e.pointerType!=="mouse")return;var b=et.getBoundingClientRect();regler((e.clientX-b.left)/b.width)});
+et.addEventListener("pointerup",function(){dragE=false});et.addEventListener("pointercancel",function(){dragE=false});
+regler(0);
+})();
+</script>
+</body>
+</html>
