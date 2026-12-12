@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>L'Atelier Coiffure et Esthétique · Salon et institut à Busigny</title>
+<meta name="description" content="L'Atelier Coiffure et Esthétique, salon de coiffure femme et homme et institut de beauté, 12 rue des Frères Desjardin à Busigny.">
+<meta name="theme-color" content="#f4e9e4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500&family=Parisienne&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nude:#f4e9e4;--poudre:#ead6cf;--blush:#dcb7ab;--moka:#6b4a3e;--cacao:#3b2a24;--noir:#1d1715;--or:#b08a5e;--creme:#fbf6f3;--trait:#e2cec6;--crayon:#5d5a66;
+  --serif:"Bodoni Moda",Georgia,serif;--sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--blush) var(--nude)}
+body{font-family:var(--sans);font-weight:400;background:var(--nude);color:var(--cacao);font-size:17px;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--moka);color:var(--creme)}
+:focus-visible{outline:1.5px solid var(--moka);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--nude)}::-webkit-scrollbar-thumb{background:var(--blush);border-radius:9px;border:2px solid var(--nude)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--noir)}
+h2{font-size:clamp(32px,4vw,50px)}
+.script{font-family:"Parisienne",cursive;font-weight:400}
+.petit{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--moka)}
+
+/* en-tête */
+header{padding:22px 0;border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:30px;height:38px;flex:none}
+.logo span{font-family:"Parisienne",cursive;font-size:29px;line-height:1;color:var(--noir)}
+header nav{margin-left:auto;display:flex;gap:28px;font-size:15px}
+header nav a{text-decoration:none;color:var(--moka)}
+header nav a:hover{color:var(--noir);text-decoration:underline}
+header .tel{font-weight:500;text-decoration:none;border:1px solid var(--cacao);padding:7px 16px;border-radius:2px;font-size:15px}
+header .tel:hover{background:var(--cacao);color:var(--creme)}
+
+/* ouverture : le miroir */
+.ouv{padding:54px 0 90px}
+.ouv h1{text-align:center;font-size:clamp(34px,4.8vw,62px);max-width:880px;margin:0 auto}
+.ouv .sous{text-align:center;color:var(--moka);margin-top:14px;font-size:18px}
+.scene{display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:center;margin-top:46px}
+.scene aside{font-size:15.5px;color:var(--moka)}
+.scene aside.g{text-align:right}
+.scene aside p+p{margin-top:16px}
+.scene aside b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--noir);line-height:1.2}
+.miroir{position:relative;width:min(440px,74vw);aspect-ratio:443/590;border-radius:220px 220px 6px 6px;padding:12px;background:linear-gradient(145deg,#d8bf9a,#a17b4f 40%,#e7d3b2 60%,#8f6a42);box-shadow:0 40px 60px -34px rgba(59,42,36,.55),0 2px 0 rgba(255,255,255,.5) inset}
+.miroir .verre{position:relative;width:100%;height:100%;border-radius:208px 208px 2px 2px;overflow:hidden;background:#cbb7ad;touch-action:pan-y;cursor:none}
+.miroir canvas{position:absolute;inset:0;width:100%;height:100%}
+.miroir .reflet{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0 18%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 64%,rgba(255,255,255,.12) 72%,rgba(255,255,255,0) 82%);pointer-events:none}
+.peigne{position:absolute;left:0;top:0;width:110px;pointer-events:none;opacity:0;transition:opacity .2s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.verre:hover .peigne,.verre.actif .peigne{opacity:1}
+.etiq{position:absolute;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;background:rgba(251,246,243,.9);color:var(--cacao);padding:4px 10px;pointer-events:none}
+.etiq.a{left:16px}.etiq.b{right:16px;opacity:0;transition:opacity .4s}
+.verre.fini .etiq.b{opacity:1}
+.consigne{text-align:center;margin-top:18px;font-size:15px;color:var(--moka)}
+.jauge{display:block;width:180px;height:2px;background:var(--trait);margin:10px auto 0;position:relative}
+.jauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--moka)}
+
+/* nuancier */
+.nuances{background:var(--creme);padding:100px 0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);overflow:hidden}
+.nuances .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.nuances .txt p{margin-top:16px;max-width:460px}
+.fiche{margin-top:30px;border-top:1px solid var(--trait);padding-top:22px;min-height:230px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.fiche img{width:150px;height:190px;object-fit:cover}
+.fiche .pastille{width:150px;height:190px}
+.fiche h3{font-size:28px}
+.fiche p{font-size:15.5px;margin-top:8px;color:#5a4038}
+.fiche small{display:block;margin-top:10px;font-size:13px;color:var(--moka)}
+.eventail{position:relative;height:520px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.eventail:active{cursor:grabbing}
+.lame{position:absolute;left:50%;bottom:40px;width:86px;height:400px;margin-left:-43px;transform-origin:50% 370px;border-radius:44px 44px 8px 8px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 18px -12px rgba(0,0,0,.5);overflow:hidden;cursor:pointer}
+.lame .meche{position:absolute;left:12px;right:12px;top:14px;height:238px;border-radius:32px 32px 4px 4px;background-size:100% 100%}
+.lame .meche:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,rgba(0,0,0,.06) 1px 3px,rgba(255,255,255,0) 3px 5px);mix-blend-mode:overlay}
+.lame span{position:absolute;left:0;right:0;bottom:22px;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cacao);height:150px;line-height:86px;text-align:left;width:86px;font-size:12px;white-space:nowrap}
+.lame.sel{box-shadow:0 0 0 2px var(--noir),0 18px 26px -14px rgba(0,0,0,.6)}
+.pivot{position:absolute;left:50%;bottom:58px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2e3c8,#9a7646 60%,#6d512e);z-index:30;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.astuce{text-align:center;font-size:14px;color:var(--moka);margin-top:-8px}
+
+/* fête */
+.sec{padding:100px 0}
+.fete .tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.fete .tete p{color:#5a4038}
+.tresses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.tresses figure:nth-child(even){margin-top:46px}
+.tresses img{width:100%;aspect-ratio:443/590;object-fit:cover}
+.citation{margin-top:56px;display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:40px;border-top:1px solid var(--trait);padding-top:30px}
+.citation blockquote{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);line-height:1.4;color:var(--noir)}
+.citation cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--moka);margin-top:12px}
+
+/* ongles */
+.ongles{background:var(--cacao);color:#efe2dc}
+.ongles h2{color:#fff}
+.ongles .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.ongles ul{list-style:none;margin-top:26px;border-top:1px solid rgba(255,255,255,.15)}
+.ongles li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:10px;font-size:16px}
+.ongles li span{color:#bfa79c;font-size:14px}
+.ongles .txt p{margin-top:16px;color:#dbc9c1}
+.mains{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mains img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.95)}
+.mains img:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
+
+/* institut */
+.institut .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--trait)}
+.institut .col{padding:30px 30px 10px;border-left:1px solid var(--trait)}
+.institut .col:first-child{border-left:0;padding-left:0}
+.institut h3{font-size:25px}
+.institut p{font-size:15.5px;color:#5a4038;margin-top:10px}
+.institut .prix{font-family:var(--serif);font-size:20px;color:var(--noir);margin-top:14px}
+.institut .prix s{color:var(--moka);font-size:15px;margin-left:6px}
+.institut .intro{max-width:620px;margin-bottom:40px}
+.airtouch{margin-top:70px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.airtouch img{width:100%;aspect-ratio:1;object-fit:cover}
+.airtouch table{width:100%;border-collapse:collapse;margin-top:22px}
+.airtouch td{padding:12px 0;border-bottom:1px solid var(--trait);font-size:16px}
+.airtouch td:last-child{text-align:right;font-family:var(--serif);font-size:20px;color:var(--noir)}
+
+/* agenda */
+.agenda{background:var(--poudre);padding:100px 0}
+.agenda .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:48px;align-items:start}
+.agenda .txt p{margin-top:16px;color:#4e372f}
+.agenda form{margin-top:26px}
+.agenda label{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--moka);margin-top:16px}
+.agenda input,.agenda select{width:100%;margin-top:6px;background:var(--creme);border:1px solid var(--blush);border-radius:2px;padding:11px 12px;font-size:16px;outline:0;-webkit-appearance:none;appearance:none}
+.agenda input:focus,.agenda select:focus{border-color:var(--moka)}
+.agenda .choix{margin-top:16px;font-size:15px;color:#4e372f;min-height:24px}
+.btn{display:inline-block;margin-top:20px;border:0;cursor:pointer;background:var(--noir);color:var(--creme);padding:14px 24px;border-radius:2px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.btn:hover{background:var(--moka)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.demo{display:none;margin-top:16px;padding:14px 16px;background:var(--creme);border-left:2px solid var(--moka);font-size:15px}
+.demo.vu{display:block}
+.page{background:#fffdf9;box-shadow:0 30px 40px -28px rgba(59,42,36,.5);padding:22px 20px 26px;position:relative;background-image:linear-gradient(90deg,transparent 54px,#efc9c9 54px 55px,transparent 55px)}
+.page:before{content:"";position:absolute;left:-10px;top:24px;bottom:24px;width:10px;background:radial-gradient(circle at 5px 10px,#b9a59c 3px,transparent 3.5px) 0 0/10px 34px repeat-y}
+.page .mois{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 12px 64px}
+.page .mois b{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--noir)}
+.page .mois span{font-size:13px;color:var(--moka)}
+.grille{display:grid;grid-template-columns:46px repeat(6,minmax(0,1fr));font-size:13px}
+.grille .j{text-align:center;padding:6px 2px;border-bottom:1.5px solid var(--cacao);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cacao)}
+.grille .j small{display:block;font-size:15px;letter-spacing:0;font-family:var(--serif)}
+.grille .h{text-align:right;padding:6px 10px 0 0;color:#a3908a;font-size:12px;border-bottom:1px solid #f0e4df}
+.cel{position:relative;min-height:40px;border-bottom:1px solid #f0e4df;border-left:1px solid #f4ebe7;cursor:pointer;font-family:"Nanum Pen Script",cursive;font-size:19px;line-height:1;color:var(--crayon);padding:4px 5px;overflow:hidden;transition:background .15s}
+.cel:hover{background:rgba(220,183,171,.18)}
+.cel.pris{cursor:default;color:#8b8792}
+.cel.pris:hover{background:none}
+.cel.ferme{cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(107,74,62,.12) 6px 7px)}
+.cel.ferme:hover{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(107,74,62,.12) 6px 7px)}
+.cel.choisi{background:rgba(220,183,171,.35);box-shadow:inset 0 0 0 1.5px var(--moka)}
+.cel.moi{color:#26407a;cursor:default}
+.cel .ecrit{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cel.moi .ecrit{white-space:normal;line-height:.95}
+.cel.moi .ecrit{animation:none}
+.cel svg{position:absolute;left:4px;right:4px;top:50%;width:calc(100% - 8px);height:12px;margin-top:-6px;pointer-events:none}
+.ferme-mot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font-family:"Nanum Pen Script",cursive;font-size:24px;color:var(--moka);white-space:nowrap;pointer-events:none}
+
+/* infos */
+.infos{padding:80px 0;background:var(--noir);color:#e8dcd6}
+.infos .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.infos h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.infos h2 .script{display:block;font-size:.95em;color:var(--blush);margin-top:6px}
+.infos dt{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blush);margin-top:16px}
+.infos dt:first-child{margin-top:0}
+.infos dd{font-size:16.5px}
+.infos a.lien{display:inline-block;margin-top:20px;border-bottom:1px solid var(--blush);text-decoration:none;color:#fff}
+footer{background:#120e0d;color:#9b8d88;font-size:13.5px;padding:16px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  header nav{display:none}
+  .scene{grid-template-columns:1fr;gap:24px;justify-items:center}
+  .scene aside,.scene aside.g{text-align:center}
+  .scene aside.g{order:2}.scene .centre{order:1}.scene aside.d{order:3}
+  .nuances .wrap,.fete .tete,.ongles .wrap,.airtouch,.agenda .wrap,.infos .wrap,.citation{grid-template-columns:1fr;gap:30px}
+  .institut .wrap{grid-template-columns:1fr}
+  .institut .col{border-left:0;padding-left:0;border-bottom:1px solid var(--trait);padding:24px 0}
+  .tresses{grid-template-columns:repeat(2,1fr)}
+  .sec,.nuances,.agenda{padding:72px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  body{font-size:16.5px}
+  header .tel{padding:6px 10px;font-size:14px;margin-left:auto}
+  .logo span{font-size:17px;white-space:nowrap}
+  header .wrap{gap:10px}
+  .logo{gap:7px}
+  header .tel{white-space:nowrap;font-size:13px;padding:5px 8px}
+  .mains img:nth-child(1){grid-row:auto;aspect-ratio:4/3;height:auto}
+  .logo svg{width:24px;height:30px}
+  .ouv{padding:34px 0 64px}
+  .eventail{height:440px}
+  .lame{width:70px;height:340px;margin-left:-35px;transform-origin:50% 314px}
+  .lame span{width:70px;line-height:70px;height:128px;font-size:11px}
+  .lame .meche{height:196px;left:9px;right:9px}
+  .fiche{grid-template-columns:110px 1fr;gap:16px}
+  .fiche img,.fiche .pastille{width:110px;height:140px}
+  .mains{grid-template-columns:repeat(2,1fr)}
+  .page{padding:16px 8px 20px 10px;background-image:none}
+  .page .mois{padding-left:6px}
+  .grille{grid-template-columns:34px repeat(6,minmax(0,1fr));font-size:11px}
+  .grille .j{font-size:10px;letter-spacing:0}
+  .grille .h{padding-right:5px;font-size:11px}
+  .cel{font-size:15px;padding:3px 2px;min-height:36px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#" aria-label="L'Atelier Coiffure et Esthétique, accueil">
+   <svg viewBox="0 0 30 38" fill="none" stroke="#1d1715" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="30" r="5"/><circle cx="21" cy="30" r="5"/><path d="M12 26 22 2M18 26 8 2" stroke-linecap="round"/></svg>
+   <span>L'atelier Coiffure et Esthétique</span>
+  </a>
+  <nav aria-label="Navigation"><a href="#couleurs">Couleurs</a><a href="#ongles">Ongles</a><a href="#institut">Institut</a><a href="#rendez-vous">Rendez-vous</a></nav>
+  <a class="tel" href="tel:+33983060528">09 83 06 05 28</a>
+ </div>
+</header>
+
+<main>
+<section class="ouv">
+ <div class="wrap">
+  <h1>Salon de coiffure et institut de beauté à Busigny</h1>
+  <p class="sous">Coiffure femme et homme, couleurs, ongles et soins, au 12 rue des Frères Desjardin.</p>
+  <div class="scene">
+   <aside class="g">
+    <p><b>Depuis le 3 décembre 2020</b>Un salon à l'ambiance chaleureuse et cocooning, avec un café chaud en arrivant.</p>
+    <p><b>Une équipe</b>Amélie, Camille et Naomi.</p>
+   </aside>
+   <div class="centre">
+    <div class="miroir">
+     <div class="verre" id="verre">
+      <canvas id="toile" aria-label="Photo avant et après d'une cliente du salon" role="img"></canvas>
+      <div class="reflet"></div>
+      <span class="etiq a">Avant</span><span class="etiq b">Après</span>
+      <svg class="peigne" id="peigne" viewBox="0 0 120 40" aria-hidden="true"><rect x="2" y="2" width="116" height="12" rx="5" fill="#2b211d"/><g fill="#2b211d"><rect x="6" y="12" width="3" height="24" rx="1.5"/><rect x="13" y="12" width="3" height="24" rx="1.5"/><rect x="20" y="12" width="3" height="24" rx="1.5"/><rect x="27" y="12" width="3" height="24" rx="1.5"/><rect x="34" y="12" width="3" height="24" rx="1.5"/><rect x="41" y="12" width="3" height="24" rx="1.5"/><rect x="48" y="12" width="3" height="24" rx="1.5"/><rect x="55" y="12" width="3" height="24" rx="1.5"/><rect x="62" y="12" width="3" height="20" rx="1.5"/><rect x="69" y="12" width="3" height="20" rx="1.5"/><rect x="76" y="12" width="3" height="20" rx="1.5"/><rect x="83" y="12" width="3" height="20" rx="1.5"/><rect x="90" y="12" width="3" height="20" rx="1.5"/><rect x="97" y="12" width="3" height="20" rx="1.5"/><rect x="104" y="12" width="3" height="20" rx="1.5"/><rect x="111" y="12" width="3" height="20" rx="1.5"/></g><rect x="6" y="4" width="108" height="3" rx="1.5" fill="#fff" opacity=".18"/></svg>
+     </div>
+    </div>
+    <p class="consigne" id="consigne">Passez le peigne sur la photo pour voir l'après.<span class="jauge"><i id="jauge"></i></span></p>
+   </div>
+   <aside class="d">
+    <p><b>09 83 06 05 28</b>Sur rendez-vous, par téléphone ou en message.</p>
+    <p><b>Lundi après-midi au samedi</b>Fermé le mercredi.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="nuances" id="couleurs">
+ <div class="wrap">
+  <div class="txt">
+   <h2>Le nuancier du salon</h2>
+   <p>« Un cheveu n'est pas une toile blanche. » Avant chaque couleur, on regarde l'historique de vos cheveux, leur élasticité et leur porosité. Si la base n'est pas prête, on commence par la reconstruire.</p>
+   <div class="fiche" id="fiche" aria-live="polite"></div>
+  </div>
+  <div>
+   <div class="eventail" id="eventail" aria-label="Nuancier : faites tourner les mèches et choisissez une couleur"><div class="pivot"></div></div>
+   <p class="astuce">Faites tourner l'éventail, puis touchez une mèche.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec fete">
+ <div class="wrap">
+  <div class="tete">
+   <h2>Tresses, chignons et coiffures de fête</h2>
+   <p>Pour un mariage, une communion ou une soirée : chaque épingle est placée avec une logique d'ancrage, et le volume est créé de l'intérieur, pour que la coiffure tienne jusqu'au bout de la nuit.</p>
+  </div>
+  <div class="tresses">
+   <figure><img src="photos/tresse-1.webp" alt="Tresse et chignon bas réalisés au salon" loading="lazy" width="443" height="590"></figure>
+   <figure><img src="photos/tresse-2.webp" alt="Tresse bulle réalisée au salon" loading="lazy" width="443" height="590"></figure>
+   <figure><img src="photos/tresse-3.webp" alt="Double tresse collée" loading="lazy" width="443" height="590"></figure>
+   <figure><img src="photos/tresse-4.webp" alt="Tresse bohème" loading="lazy" width="443" height="590"></figure>
+  </div>
+  <div class="citation">
+   <p class="petit">Mariées</p>
+   <blockquote>« Vous n'avez plus à vous soucier de votre apparence. Vous êtes juste présente pour vivre votre moment. »<cite>Sur la page de L'Atelier, à propos de l'accompagnement mariée</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="sec ongles" id="ongles">
+ <div class="wrap">
+  <div class="txt">
+   <h2>L'onglerie</h2>
+   <p>Des mains soignées, du naturel le plus discret au nail art le plus fou.</p>
+   <ul>
+    <li>Rallongement chablon <span>gel</span></li>
+    <li>Capsule américaine <span>gel</span></li>
+    <li>Gainage <span>sur ongle naturel</span></li>
+    <li>Semi-permanent <span>mains et pieds</span></li>
+    <li>Nail art personnalisé <span>sur demande</span></li>
+   </ul>
+  </div>
+  <div class="mains">
+   <img src="photos/ongles-french.webp" alt="Gainage avec french" loading="lazy" width="443" height="590">
+   <img src="photos/ongles-leopard.webp" alt="Nail art léopard" loading="lazy" width="585" height="565">
+   <img src="photos/ongles-rose.webp" alt="Ongles rose et nail art" loading="lazy" width="516" height="590">
+   <img src="photos/ongles-blanc.webp" alt="Ongles blanc lait en amande" loading="lazy" width="502" height="590">
+   <img src="photos/ongles-dore.webp" alt="Ongles nude, doré et noir" loading="lazy" width="443" height="590">
+   <img src="photos/ongles-caramel.webp" alt="Ongles caramel et paillettes" loading="lazy" width="590" height="487">
+   <img src="photos/ongles-bijou.webp" alt="French et bague" loading="lazy" width="543" height="590">
+  </div>
+ </div>
+</section>
+
+<section class="sec institut" id="institut">
+ <div class="wrap" style="display:block">
+  <div class="intro"><h2>L'institut</h2><p style="margin-top:14px;color:#5a4038">« On pense toujours à tout le monde… et on oublie juste de s'accorder une pause. »</p></div>
+ </div>
+ <div class="wrap">
+  <div class="col"><h3>Soin Hydra Skin</h3><p>1 h 30 pour nettoyer la peau en profondeur, lui redonner de l'éclat et l'hydrater intensément.</p><p class="prix">65 €</p></div>
+  <div class="col"><h3>Lumière pulsée</h3><p>Une épilation durable : la lumière cible la mélanine du poil. Diagnostic de votre peau avant de commencer.</p><p class="prix">Sur diagnostic</p></div>
+  <div class="col"><h3>Spray tanning</h3><p>Un hâle naturel, sans démarcation, pour un mariage ou simplement l'envie d'avoir bonne mine.</p><p class="prix">Sur rendez-vous</p></div>
+ </div>
+ <div class="wrap airtouch">
+  <img src="photos/ombre-blond.webp" alt="Ombré blond lumineux réalisé au salon" loading="lazy" width="526" height="526">
+  <div>
+   <h2>L'Air Touch</h2>
+   <p style="margin-top:14px;color:#5a4038">Une technique d'éclaircissement tout en finesse, sans démarcation : un blond lumineux, de l'éclat, et un passage du foncé au clair en douceur. Chaque forfait comprend la technique, le soin et le coiffage.</p>
+   <table>
+    <tr><td>Cheveux courts, carré</td><td>130 €</td></tr>
+    <tr><td>Longueur jusqu'à la clavicule</td><td>140 €</td></tr>
+    <tr><td>Longueur sous la clavicule</td><td>150 €</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="agenda" id="rendez-vous">
+ <div class="wrap">
+  <div class="txt">
+   <h2>Le carnet de rendez-vous</h2>
+   <p>« Pensez à réserver vos créneaux un peu à l'avance, je vous promets que votre café et votre soin n'en seront que meilleurs. »</p>
+   <form id="rdv" novalidate>
+    <label for="prenom">Votre prénom</label>
+    <input id="prenom" name="prenom" autocomplete="given-name" maxlength="24" required>
+    <label for="presta">Prestation</label>
+    <select id="presta" name="presta">
+     <option>Coupe et brushing</option><option>Couleur</option><option>Air Touch</option><option>Balayage</option><option>Coiffure de fête</option><option>Ongles</option><option>Soin Hydra Skin</option><option>Lumière pulsée</option>
+    </select>
+    <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <p class="choix" id="choix">Choisissez un créneau libre dans le carnet.</p>
+    <button class="btn" type="submit" id="valider" disabled>Écrire dans le carnet</button>
+    <p class="demo" id="demo" role="status">Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.</p>
+   </form>
+  </div>
+  <div class="page" id="page">
+   <div class="mois"><b id="semaine">Semaine</b><span>L'atelier · Busigny</span></div>
+   <div class="grille" id="grille"></div>
+  </div>
+ </div>
+</section>
+
+<section class="infos">
+ <div class="wrap">
+  <h2>Venir au salon<span class="script">à très bientôt !</span></h2>
+  <dl>
+   <dt>Adresse</dt><dd>12 rue des Frères Desjardin<br>59137 Busigny</dd>
+   <dt>Téléphone</dt><dd><a href="tel:+33983060528">09 83 06 05 28</a></dd>
+  </dl>
+  <dl>
+   <dt>Ouverture</dt><dd>Lundi après-midi, mardi, jeudi, vendredi et samedi</dd>
+   <dt>Fermé</dt><dd>Le mercredi</dd>
+   <dd><a class="lien" href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+des+Fr%C3%A8res+Desjardin+59137+Busigny" target="_blank" rel="noopener">Itinéraire</a></dd>
+  </dl>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>L'Atelier Coiffure et Esthétique · Busigny</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduit=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= LE MIROIR : un coup de peigne révèle l'après ================= */
+var verre=document.getElementById("verre"),cv=document.getElementById("toile"),ctx=cv.getContext("2d");
+var peigne=document.getElementById("peigne"),jauge=document.getElementById("jauge"),consigne=document.getElementById("consigne");
+var avant=new Image(),apres=new Image(),charge=0;
+var masque=document.createElement("canvas"),mx=masque.getContext("2d");
+var W=0,H=0,dpr=1,fini=false,couvert=0,dernier=null,anglePeigne=0;
+avant.src="photos/avant.webp";apres.src="photos/apres.webp";
+avant.onload=apres.onload=function(){if(++charge===2){taille();dessine()}};
+function taille(){
+  dpr=Math.min(2,window.devicePixelRatio||1);var r=verre.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);
+  cv.width=W*dpr;cv.height=H*dpr;
+  var old=null;if(masque.width){old=document.createElement("canvas");old.width=masque.width;old.height=masque.height;old.getContext("2d").drawImage(masque,0,0)}
+  masque.width=W*dpr;masque.height=H*dpr;if(old)mx.drawImage(old,0,0,masque.width,masque.height);
+}
+addEventListener("resize",function(){if(charge===2){taille();dessine()}});
+function couvre(img){ // object-fit: cover
+  var s=Math.max(W*dpr/img.width,H*dpr/img.height),w=img.width*s,h=img.height*s;
+  return [(W*dpr-w)/2,(H*dpr-h)/2,w,h];
+}
+var tmp=document.createElement("canvas"),tx=tmp.getContext("2d");
+function dessine(){
+  var a=couvre(avant);ctx.globalCompositeOperation="source-over";ctx.drawImage(avant,a[0],a[1],a[2],a[3]);
+  tmp.width=cv.width;tmp.height=cv.height;tx.clearRect(0,0,tmp.width,tmp.height);
+  var b=couvre(apres);tx.drawImage(apres,b[0],b[1],b[2],b[3]);tx.globalCompositeOperation="destination-in";tx.drawImage(masque,0,0);tx.globalCompositeOperation="source-over";
+  ctx.drawImage(tmp,0,0);
+}
+// le peigne : 16 dents qui tracent des sillons, puis la mèche se lisse
+function coup(x0,y0,x1,y1){
+  var dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy);if(l<.5)return;
+  var nx=-dy/l,ny=dx/l,larg=Math.max(70,W*.26)*dpr,dents=16;
+  mx.lineCap="round";
+  for(var i=0;i<dents;i++){
+    var o=(i/(dents-1)-.5)*larg,j=(Math.sin(i*12.9898)*.5)*4*dpr;
+    mx.strokeStyle="rgba(0,0,0,.55)";mx.lineWidth=(larg/dents)*.62;
+    mx.beginPath();mx.moveTo(x0*dpr+nx*(o+j),y0*dpr+ny*(o+j));mx.lineTo(x1*dpr+nx*(o+j),y1*dpr+ny*(o+j));mx.stroke();
+  }
+  // entre les dents, la mèche finit par se lisser au 2e ou 3e passage
+  mx.strokeStyle="rgba(0,0,0,.16)";mx.lineWidth=larg;mx.beginPath();mx.moveTo(x0*dpr,y0*dpr);mx.lineTo(x1*dpr,y1*dpr);mx.stroke();
+}
+function mesure(){
+  var s=document.createElement("canvas");s.width=40;s.height=54;var c=s.getContext("2d");c.drawImage(masque,0,0,40,54);
+  var d=c.getImageData(0,0,40,54).data,t=0;for(var i=3;i<d.length;i+=4)t+=d[i];couvert=t/(40*54*255);
+  jauge.style.width=Math.min(100,couvert/.62*100)+"%";
+  if(couvert>.62&&!fini){fini=true;verre.classList.add("fini");consigne.firstChild.textContent="Voilà l'après : couleur, coupe nette et brillance. ";finir()}
+}
+function finir(){ // le reste se révèle en douceur
+  var t0=performance.now();(function f(t){var u=Math.min(1,(t-t0)/(reduit?1:900));mx.fillStyle="rgba(0,0,0,"+(.08)+")";mx.fillRect(0,0,masque.width,masque.height);dessine();if(u<1)requestAnimationFrame(f)})(t0);
+}
+var frame=false,cmpt=0;
+function bouge(x,y){
+  peigne.style.transform="translate("+(x-55)+"px,"+(y-20)+"px) rotate("+anglePeigne.toFixed(1)+"deg)";
+  if(dernier){var dx=x-dernier[0],dy=y-dernier[1];if(Math.hypot(dx,dy)>1){var cible=Math.atan2(dy,dx)*180/Math.PI;cible=((cible+90)%180+180)%180-90;anglePeigne+=(cible*.35-anglePeigne)*.2}
+    coup(dernier[0],dernier[1],x,y);if(!frame){frame=true;requestAnimationFrame(function(){frame=false;dessine();if(++cmpt%6===0)mesure()})}}
+  dernier=[x,y];
+}
+function local(e){var r=verre.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+verre.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var p=local(e);bouge(p[0],p[1])});
+verre.addEventListener("pointerleave",function(){dernier=null;mesure()});
+// au doigt : un glissé horizontal peigne, un glissé vertical fait défiler la page
+var t0x=null;
+verre.addEventListener("touchstart",function(e){var t=e.touches[0],r=verre.getBoundingClientRect();t0x=[t.clientX,t.clientY];dernier=[t.clientX-r.left,t.clientY-r.top];verre.classList.add("actif")},{passive:true});
+verre.addEventListener("touchmove",function(e){var t=e.touches[0],r=verre.getBoundingClientRect();bouge(t.clientX-r.left,t.clientY-r.top)},{passive:true});
+verre.addEventListener("touchend",function(){dernier=null;verre.classList.remove("actif");mesure()});
+
+/* ================= LE NUANCIER : un éventail de mèches qui tourne ================= */
+var nuances=[
+ {n:"Blond lumineux",c:["#e9d2a6","#c9a56c","#a98249"],t:"Éclaircissement tout en douceur, patine blond froid pour neutraliser les reflets chauds, et une coupe nette pour retrouver des pointes saines."},
+ {n:"Ombré blond",c:["#6a4b33","#a98157","#e2c899"],t:"Un blond fondu, naturel et lumineux, avec une transition tout en subtilité. Le petit rayon de soleil qu'on adore !",img:"photos/ombre-blond.webp"},
+ {n:"Air Touch",c:["#4b3427","#9b7a5a","#e8d6b6"],t:"Des éclaircissements naturels, lumineux et sans démarcation, pour passer du foncé au clair en douceur."},
+ {n:"Cuivré feu",c:["#c4652e","#a2421b","#e0904f"],t:"Blonde, puis cuivré feu : coupe dynamique, volume en plus, et un résultat juste incroyable."},
+ {n:"Rouge flamboyant",c:["#9c1f1d","#c3302a","#6c1212"],t:"On dit adieu au cuivré d'été et bonjour à un rouge flamboyant, intense et plein de caractère."},
+ {n:"Cherry Cola",c:["#4a1418","#7a2229","#2c0c0f"],t:"Profond, chaleureux et ultra lumineux : une teinte gourmande aux reflets cerise."},
+ {n:"Base foncée",c:["#2b1d17","#4a3226","#1a120e"],t:"Une base foncée qu'on vient sublimer avec un ombré naturel, et la boucle naturelle travaillée au coiffage."}
+];
+var ev=document.getElementById("eventail"),fiche=document.getElementById("fiche"),lames=[];
+nuances.forEach(function(v,i){
+  var l=document.createElement("div");l.className="lame";l.tabIndex=0;l.setAttribute("role","button");l.setAttribute("aria-label","Nuance "+v.n);
+  l.style.background="linear-gradient(#fbf6f3,#efe3dd)";
+  l.innerHTML='<div class="meche" style="background:linear-gradient(180deg,'+v.c[0]+','+v.c[1]+' 55%,'+v.c[2]+')"></div><span>'+v.n+'</span>';
+  l.addEventListener("click",function(){if(!glisse)choisir(i)});
+  l.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();choisir(i)}});
+  ev.appendChild(l);lames.push(l);
+});
+var sel=1,ouverture=0,ouvV=0,rot=0,rotV=0,rotCible=0,glisse=false;
+function choisir(i){
+  sel=i;var v=nuances[i];
+  lames.forEach(function(l,k){l.classList.toggle("sel",k===i)});
+  fiche.innerHTML=(v.img?'<img src="'+v.img+'" alt="'+v.n+', réalisé au salon">':'<div class="pastille" style="background:linear-gradient(180deg,'+v.c[0]+','+v.c[1]+' 55%,'+v.c[2]+')"></div>')+
+   '<div><h3>'+v.n+'</h3><p>'+v.t+'</p><small>Extrait des réalisations publiées par le salon</small></div>';
+  rotCible=-(i-(nuances.length-1)/2)*pas();
+}
+function pas(){return 15}
+// glisser pour faire tourner l'éventail (inertie + ressort vers la mèche choisie)
+var px=null,vit=0,tps=0,dep=0;
+ev.addEventListener("pointerdown",function(e){px=e.clientX;tps=performance.now();vit=0;dep=0;glisse=false;ev.setPointerCapture(e.pointerId)});
+ev.addEventListener("pointermove",function(e){if(px===null)return;var dx=e.clientX-px,now=performance.now();dep+=Math.abs(dx);if(dep>6)glisse=true;rot+=dx*.18;vit=dx*.18/Math.max(8,now-tps)*16;px=e.clientX;tps=now});
+function lache(){if(px===null)return;px=null;if(glisse){rotV=vit*3;var proche=Math.round(-(rot+rotV*6)/pas()+(nuances.length-1)/2);proche=Math.max(0,Math.min(nuances.length-1,proche));choisir(proche)}setTimeout(function(){glisse=false},0)}
+ev.addEventListener("pointerup",lache);ev.addEventListener("pointercancel",lache);
+var vu=false;
+if("IntersectionObserver" in window)new IntersectionObserver(function(en){vu=en[0].isIntersecting},{threshold:.25}).observe(ev);else vu=true;
+var dernierT=performance.now();
+function anime(t){
+  var dt=Math.min(.033,(t-dernierT)/1000);dernierT=t;
+  var cibleO=vu?1:0.08;ouvV+=((cibleO-ouverture)*(reduit?200:42)-ouvV*(reduit?28:9))*dt;ouverture+=ouvV*dt;
+  if(px===null){rotV+=((rotCible-rot)*60-rotV*11)*dt;rot+=rotV*dt}
+  var n=nuances.length,mid=(n-1)/2;
+  for(var k=0;k<n;k++){
+    var a=((k-mid)*pas()*ouverture+rot*ouverture);
+    lames[k].style.transform="rotate("+a.toFixed(2)+"deg)";
+    lames[k].style.zIndex=k===sel?20:10-Math.abs(k-sel);
+  }
+  requestAnimationFrame(anime);
+}
+choisir(1);rot=rotCible;requestAnimationFrame(anime);
+
+/* ================= LE CARNET DE RENDEZ-VOUS ================= */
+var grille=document.getElementById("grille"),choix=document.getElementById("choix"),valider=document.getElementById("valider"),prenom=document.getElementById("prenom"),presta=document.getElementById("presta");
+var jours=["Lun.","Mar.","Mer.","Jeu.","Ven.","Sam."],heures=["9 h","10 h","11 h","14 h","15 h","16 h","17 h"];
+// semaine prochaine
+var d=new Date();d.setHours(12,0,0,0);var lun=new Date(d);lun.setDate(d.getDate()+((8-d.getDay())%7||7));
+var mois=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var fin=new Date(lun);fin.setDate(lun.getDate()+5);
+document.getElementById("semaine").textContent="Du "+lun.getDate()+(lun.getMonth()!==fin.getMonth()?" "+mois[lun.getMonth()]:"")+" au "+fin.getDate()+" "+mois[fin.getMonth()];
+var prenoms=["Mme D.","Julie","Sandra","Mme L.","Océane","Léa","Nadia","Mme P.","Emma","Chloé","Sylvie","Manon"];
+grille.innerHTML='<div></div>'+jours.map(function(j,i){var x=new Date(lun);x.setDate(lun.getDate()+i);return '<div class="j">'+j+'<small>'+x.getDate()+'</small></div>'}).join("");
+var choisie=null;
+function hash(a,b){var h=Math.sin(a*91.7+b*37.3)*43758.5453;return h-Math.floor(h)}
+heures.forEach(function(h,r){
+  grille.insertAdjacentHTML("beforeend",'<div class="h">'+h+'</div>');
+  jours.forEach(function(j,c){
+    var cel=document.createElement("div");cel.className="cel";
+    var matinLundi=(c===0&&r<3);
+    if(c===2){cel.className+=" ferme";if(r===3)cel.innerHTML='<span class="ferme-mot">fermé</span>';cel.setAttribute("aria-hidden","true")}
+    else if(matinLundi){cel.className+=" ferme";cel.setAttribute("aria-hidden","true")}
+    else if(hash(r,c)<.46){cel.className+=" pris";cel.innerHTML='<span class="ecrit">'+prenoms[Math.floor(hash(c,r)*prenoms.length)]+'</span>'}
+    else{
+      cel.tabIndex=0;cel.setAttribute("role","button");cel.setAttribute("aria-label",j+" "+h+", libre");
+      cel.addEventListener("click",function(){prendre(cel,j,h)});
+      cel.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();prendre(cel,j,h)}});
+    }
+    grille.appendChild(cel);
+  });
+});
+function prendre(cel,j,h){
+  if(cel.classList.contains("moi"))return;
+  if(choisie)choisie.cel.classList.remove("choisi");
+  choisie={cel:cel,j:j,h:h};cel.classList.add("choisi");
+  choix.textContent="Créneau choisi : "+{"Lun.":"lundi","Mar.":"mardi","Jeu.":"jeudi","Ven.":"vendredi","Sam.":"samedi"}[j]+" à "+h+".";
+  valider.disabled=false;
+}
+document.getElementById("rdv").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(document.getElementById("site").value)return;
+  if(!choisie)return;
+  if(!prenom.value.trim()){prenom.focus();return}
+  var c=choisie.cel;c.classList.remove("choisi");c.classList.add("moi");c.removeAttribute("tabindex");c.setAttribute("aria-label",choisie.j+" "+choisie.h+", réservé");
+  var txt=prenom.value.trim()+" · "+presta.value.toLowerCase();
+  c.innerHTML='<span class="ecrit"></span>';var sp=c.firstChild,i=0;
+  (function ecrire(){sp.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(ecrire,reduit?0:45)})();
+  choisie=null;valider.disabled=true;choix.textContent="C'est noté dans le carnet.";
+  document.getElementById("demo").classList.add("vu");
+});
+})();
+</script>
+</body>
+</html>
