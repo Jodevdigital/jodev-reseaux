@@ -155,7 +155,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
  .wrap{padding:0 20px}
  .nav{padding:20px}
  .nav nav{display:none}
- .titre{padding:3vh 20px 0}
+ .fournil{min-height:max(100svh,740px)}
+ .titre{padding:2vh 20px 0}
+ .titre h1{font-size:40px}
+ .titre .tel{margin-top:18px}
  .titre p{font-size:16px;margin-top:16px}
  .consigne{right:20px;bottom:22px;font-size:25px}
  .jauge{left:20px;bottom:26px}
@@ -309,7 +312,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
  function aire(){var a=0;for(var i=0;i<N;i++){var p=P[i],q=P[(i+1)%N];a+=p.x*q.y-q.x*p.y}return a/2}
  function init(){
   dpr=Math.min(devicePixelRatio||1,1.75);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  var mob=W<700;R0=mob?Math.min(W*.3,120):Math.min(W*.14,H*.22,190);cx0=mob?W*.5:W*.7;sol=mob?H-110:H*.78;
+  var mob=W<700;R0=mob?Math.min(W*.24,92):Math.min(W*.14,H*.22,190);cx0=mob?W*.5:W*.7;sol=mob?H-110:H*.78;
   P=[];for(var i=0;i<N;i++){var a=i/N*Math.PI*2,x=cx0+Math.cos(a)*R0,y=sol-R0*.9+Math.sin(a)*R0*.85;P.push({x:x,y:y,px:x,py:y})}
   aire0=Math.abs(aire());
   // plan de travail fariné, dessiné une fois
@@ -348,12 +351,12 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
   for(var i=0;i<N;i++){var p=P[i],vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g*dt}
   for(var it=0;it<6;it++){
    // ressorts entre voisins (longueur au repos)
-   var L=2*Math.PI*R0*lev/N;
+   var L=2*Math.PI*.96*R0*lev/N;
    for(i=0;i<N;i++){var a=P[i],b=P[(i+1)%N],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,df=(d-L)/d*.5;a.x+=dx*df;a.y+=dy*df;b.x-=dx*df;b.y-=dy*df}
    // ressorts croisés pour garder la forme (élasticité de la pâte)
    // retour vers la forme de boule (shape matching) : la pâte reprend sa forme, lentement
    var km=(souris.down?.006:.022)+cuisson*.08,cm=centre();
-   for(i=0;i<N;i++){var an=i/N*Math.PI*2,ox=cm.x+Math.cos(an)*R0*1.1*lev,oy=cm.y+Math.sin(an)*R0*.8*lev;P[i].x+=(ox-P[i].x)*km;P[i].y+=(oy-P[i].y)*km}
+   for(i=0;i<N;i++){var an=i/N*Math.PI*2,ox=cm.x+Math.cos(an)*R0*1.04*lev,oy=cm.y+Math.sin(an)*R0*.9*lev;P[i].x+=(ox-P[i].x)*km;P[i].y+=(oy-P[i].y)*km}
    var raid=0;
    if(raid)for(i=0;i<N;i++){var a2=P[i],b2=P[(i+N/2)%N],dx2=b2.x-a2.x,dy2=b2.y-a2.y,d2=Math.hypot(dx2,dy2)||1,df2=(d2-2*R0*lev*.93)/d2*raid;a2.x+=dx2*df2;a2.y+=dy2*df2;b2.x-=dx2*df2;b2.y-=dy2*df2}
    // pression interne : garde le volume de la boule
@@ -410,7 +413,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
   // farine volante
   for(i=0;i<farine.length;i++){var fl=farine[i];ctx.fillStyle='rgba(252,247,236,'+(fl.vie*.8)+')';ctx.beginPath();ctx.arc(fl.x,fl.y,fl.r,0,7);ctx.fill()}
  }
- window.__pate=function(){return Math.abs(aire())/aire0};
+ 
  function boucle(){etape();dessin();if(visible)requestAnimationFrame(boucle)}
  init();for(var i=0;i<60;i++)etape();boucle();
  new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!visible){visible=true;requestAnimationFrame(boucle)}visible=v}).observe(hero);
