@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Casa Nueva Bistro Café · Intramuros, Manila (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f8eddb;--cream2:#f2e3c9;--paper:#fbf3e6;--ink:#2a221c;--mute:#6d5f52;--gold:#ab8443;--gold2:#c9a462;--green:#2e3b2b;--wine:#6b2430;--line:rgba(171,132,67,.35);
+--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,system-ui,sans-serif;--script:'Pinyon Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--cream2)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;border:2px solid var(--cream2)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.pad{padding-left:clamp(1.2rem,6vw,6rem);padding-right:clamp(1.2rem,6vw,6rem)}
+.demo{background:var(--green);color:#e9dcc4;font-size:.78rem;text-align:center;padding:.5rem 1rem;letter-spacing:.02em}
+.demo b{color:#fff;font-weight:600}
+/* swirl watermark like their posters */
+.swirl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23ab8443' stroke-width='9' stroke-linecap='round' opacity='.06'%3E%3Cpath d='M250 70c-60-40-160-20-180 60s50 150 120 120 60-110 0-110-60 70-10 70'/%3E%3Cpath d='M60 320c30-20 80-10 80 30'/%3E%3C/g%3E%3C/svg%3E");background-size:420px}
+header{display:flex;align-items:center;gap:2rem;padding-top:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line);background:var(--paper)}
+header img{height:76px;width:auto}
+header nav{margin-left:auto;display:flex;gap:1.8rem;font-size:.84rem;letter-spacing:.14em;text-transform:uppercase}
+header nav a{text-decoration:none;color:var(--ink)}
+header nav a:hover{color:var(--wine)}
+.orn{display:flex;align-items:center;gap:.7rem;color:var(--gold)}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn svg{width:22px;height:12px;flex:none}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+.script{font-family:var(--script);color:var(--gold);font-weight:400;line-height:1}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
+.hero h1{font-size:clamp(2.6rem,5.2vw,4.9rem)}
+.hero .script{font-size:clamp(2rem,3.4vw,3.1rem);margin:.6rem 0 1.2rem}
+.hero p.sub{max-width:31rem;color:var(--mute);font-size:1.05rem}
+.hero .orn{max-width:22rem;margin:1.6rem 0}
+.where{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.plate{position:relative}
+.stage{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,40,20,.45),0 0 0 1px rgba(171,132,67,.25);cursor:pointer;touch-action:manipulation;background:#eee}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:1rem;bottom:1rem;background:rgba(251,243,230,.92);border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;font-size:.8rem;color:var(--ink);pointer-events:none;transition:opacity .4s}
+.snd{position:absolute;right:1rem;top:1rem;background:rgba(251,243,230,.92);border:1px solid var(--line);border-radius:3px;padding:.4rem .7rem;font:500 .76rem var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.plates{display:flex;gap:0;margin-top:1rem;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.plates button{flex:1;background:none;border:0;border-right:1px solid var(--line);padding:.75rem .4rem;font:500 .92rem var(--serif);font-size:1.05rem;color:var(--mute);cursor:pointer}
+.plates button:last-child{border-right:0}
+.plates button[aria-pressed=true]{background:var(--green);color:#f3e6cd}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.plate{order:-1}}
+
+/* party trays poster */
+.trays{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5.5rem)}
+.poster{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);max-width:1240px;margin:0 auto}
+.poster .pic{position:relative;aspect-ratio:596/773;border-radius:3px;overflow:hidden;background:#fbeed8}
+.poster .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.poster .pic img.off{opacity:0;transform:translateY(14px) scale(.985)}
+.ptitle{text-align:center}
+.ptitle h2{font-size:clamp(3.2rem,6vw,5.4rem);font-weight:600}
+.ptitle .orn{max-width:26rem;margin:.2rem auto .6rem}
+.tabs{display:flex;justify-content:center;gap:.4rem;margin:1rem 0 1.4rem;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:.4rem 1rem;font:500 .85rem var(--sans);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.dishes{list-style:none;text-align:center}
+.dishes li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);text-align:left}
+.dishes li:last-child{border-bottom:0}
+.dishes b{display:block;font:600 1.45rem/1.1 var(--serif)}
+.dishes small{color:var(--mute);font-size:.86rem}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff8ec}
+.qty button{width:2.2rem;height:2.2rem;border:0;background:none;font:500 1.15rem var(--sans);cursor:pointer;color:var(--ink)}
+.qty button:hover{background:var(--cream2)}
+.qty span{min-width:1.6rem;text-align:center;font-weight:600}
+.order{max-width:1240px;margin:clamp(2rem,4vw,3.5rem) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.pass{position:relative;background:linear-gradient(#3a3631,#25221f);border-radius:4px;aspect-ratio:1000/680;overflow:hidden;box-shadow:inset 0 2px 0 rgba(255,255,255,.06)}
+.pass canvas{width:100%;height:100%;display:block}
+.pass .lbl{position:absolute;left:50%;transform:translateX(-50%);top:.9rem;white-space:nowrap;color:#d9cbb0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.del{border:1px solid var(--line);border-radius:3px;padding:1rem 1.1rem;background:#fff8ec}
+.road{position:relative;height:46px;margin:.4rem 0 .2rem}
+.road i{position:absolute;left:0;right:0;top:34px;border-top:2px dashed var(--line)}
+.road i.done{right:auto;border-color:var(--gold);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.road svg{position:absolute;top:4px;width:44px;height:32px;transition:left .8s cubic-bezier(.2,.8,.2,1);color:var(--green)}
+.del p{font-size:.9rem;color:var(--mute)}
+.del p b{color:var(--ink)}
+.del.ok{border-color:var(--gold)}
+.fld{margin-top:1.1rem}
+.fld label{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{flex:1;padding:.6rem;border:0;border-right:1px solid var(--line);background:#fff8ec;font:500 .92rem var(--sans);cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--green);color:#f3e6cd}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:3px;background:#fff8ec;font:inherit;color:var(--ink)}
+.send{margin-top:1.3rem;background:var(--wine);color:#fbf0dc;border:0;border-radius:3px;padding:.9rem 1.5rem;font:600 .95rem var(--sans);letter-spacing:.04em;cursor:pointer}
+.send:hover{background:#561b26}
+.note{margin-top:.9rem;font-size:.9rem;color:var(--wine);min-height:1.4em}
+@media(max-width:900px){.poster,.order{grid-template-columns:1fr}}
+
+/* events */
+.events{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,5vw,5rem);padding-top:clamp(3rem,6vw,5.5rem);padding-bottom:clamp(3rem,6vw,5.5rem);align-items:center}
+.events h2{font-size:clamp(2.3rem,4vw,3.6rem)}
+.events .script{font-size:2.2rem;margin:.3rem 0 1rem}
+.events p{color:var(--mute);max-width:34rem}
+.events ul{list-style:none;margin-top:1.2rem;columns:2;column-gap:2rem}
+.events li{padding:.45rem 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:.95rem}
+.evp{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px}.evp img{width:100%;height:100%;object-fit:cover;border-radius:3px}.evp .big{grid-row:span 2;aspect-ratio:616/742}
+.events .seal{justify-self:center;width:min(360px,80vw);aspect-ratio:1;border-radius:50%;background:var(--wine);color:#f4e4c4;display:grid;place-content:center;text-align:center;padding:2.5rem;box-shadow:0 0 0 10px var(--cream),0 0 0 11px var(--gold)}
+.seal .script{color:#e8c98c;font-size:2.6rem;margin:0}
+.seal b{display:block;font:600 1.5rem/1.1 var(--serif);margin:.6rem 0 .5rem}
+.seal small{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+@media(max-width:900px){.events{grid-template-columns:1fr}.events ul{columns:1}}
+
+/* visit */
+.visit{background:var(--green);color:#efe2c8;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem);align-items:center}
+.visit h2{font-size:clamp(2.3rem,4vw,3.6rem);color:#fbf0dc}
+.visit .addr{font:500 1.5rem/1.3 var(--serif);margin:1rem 0}
+.visit p{color:#cdbfa5}
+.visit a.btn{display:inline-block;margin-top:1.4rem;background:var(--gold2);color:var(--ink);text-decoration:none;padding:.8rem 1.3rem;border-radius:3px;font-weight:600}
+.map{width:100%;height:auto;background:#f3e6cd;border-radius:4px}
+.map text{font-family:var(--serif)}
+@media(max-width:900px){.visit{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center;padding-top:1.6rem;padding-bottom:1.6rem;background:var(--paper);font-size:.84rem;color:var(--mute);border-top:1px solid var(--line)}
+footer img{height:44px;width:auto}
+@media(max-width:760px){header nav{display:none}header img{height:48px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Casa Nueva Bistro Café. Not the official site: nothing is sent or ordered.</div>
+
+<header class="pad">
+  <img src="photos/logo.png" alt="Casa Nueva Bistro Café, Intramuros Manila" width="412" height="240">
+  <nav><a href="#sizzling">Sizzling plates</a><a href="#trays">Party trays</a><a href="#events">Events</a><a href="#visit">Visit</a></nav>
+</header>
+
+<section class="hero pad swirl" id="sizzling">
+  <div>
+    <h1>Filipino and Spanish comfort food, inside the walls of Intramuros.</h1>
+    <div class="script">Good food, great company</div>
+    <p class="sub">Breakfast, brunch and long lunches a few steps from the Manila Cathedral and San Agustin Church. Our sisig still comes to the table hissing on a hot iron plate.</p>
+    <div class="orn"><i></i><svg viewBox="0 0 22 12"><path d="M11 1l4 5-4 5-4-5z" fill="currentColor"/></svg><i></i></div>
+    <div class="where">Anda St. corner Arzobispo St. · Intramuros, Manila</div>
+  </div>
+  <div class="plate">
+    <div class="stage" id="stage" role="img" aria-label="Sizzling sisig on a hot iron plate">
+      <img id="pA" src="photos/sisig-casa-nueva.webp" alt="">
+      <img id="pB" src="photos/sisig-casa-nueva.webp" alt="" style="opacity:0">
+      <canvas id="steam"></canvas>
+      <button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button>
+      <div class="hint" id="hint">Tap the plate to squeeze a calamansi</div>
+    </div>
+    <div class="plates" id="plates">
+      <button type="button" aria-pressed="true" data-i="0">Sisig Casa Nueva</button>
+      <button type="button" aria-pressed="false" data-i="1">Sisig Kapampangan</button>
+      <button type="button" aria-pressed="false" data-i="2">Bangus Sisig</button>
+    </div>
+  </div>
+</section>
+
+<section class="trays pad swirl" id="trays">
+  <div class="poster">
+    <div class="pic" id="pic">
+      <img src="photos/trays-00.webp" alt="Casa Nueva party trays: oxtail estofado, truffle lengua, beef kaldereta">
+      <img class="off" src="photos/trays-01.webp" alt="Casa Nueva party trays: bangus steak, steamed pampano, sinigang">
+      <img class="off" src="photos/trays-02.webp" alt="Casa Nueva party trays: laing, Bicol express, adobo">
+    </div>
+    <div>
+      <div class="ptitle">
+        <div class="orn"><i></i><svg viewBox="0 0 22 12"><path d="M11 1l4 5-4 5-4-5z" fill="currentColor"/></svg><i></i></div>
+        <h2>Party Trays</h2>
+        <div class="tabs" id="tabs">
+          <button type="button" aria-pressed="true" data-t="0">Beef &amp; lengua</button>
+          <button type="button" aria-pressed="false" data-t="1">From the sea</button>
+          <button type="button" aria-pressed="false" data-t="2">Filipino classics</button>
+        </div>
+      </div>
+      <ul class="dishes" id="dishes"></ul>
+    </div>
+  </div>
+
+  <div class="order">
+    <div class="pass"><div class="lbl">At the pass</div><canvas id="pass" width="1000" height="680"></canvas></div>
+    <div>
+      <div class="del" id="del">
+        <div class="road"><i></i><i class="done" id="done" style="width:0"></i>
+          <svg id="moto" viewBox="0 0 44 32" style="left:0"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="24" r="5.5"/><circle cx="35" cy="24" r="5.5"/><path d="M9 24h12l5-10h6l3 10"/><path d="M26 14l-3-5h-5"/><rect x="4" y="6" width="11" height="9" rx="1.5" fill="currentColor" stroke="none" opacity=".85"/></g></svg>
+        </div>
+        <p id="delTxt"><b>FREE delivery within Intramuros</b> (at least 2 party trays, any size).</p>
+      </div>
+      <div class="fld"><label>Tray size</label><div class="seg" id="size"><button type="button" aria-pressed="false">Small</button><button type="button" aria-pressed="true">Medium</button><button type="button" aria-pressed="false">Large</button></div></div>
+      <div class="fld"><label>Pick up or delivery</label><div class="seg" id="mode"><button type="button" aria-pressed="true">Delivery in Intramuros</button><button type="button" aria-pressed="false">Pick up at the bistro</button></div></div>
+      <div class="fld"><label for="day">For the</label><input type="date" id="day"></div>
+      <button class="send" id="send" type="button">Request these trays</button>
+      <div class="note" id="note" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="events pad" id="events">
+  <div>
+    <h2>Christmas parties, meetings and private events.</h2>
+    <div class="script">Celebrate with us</div>
+    <p>Book the bistro for your Christmas or end-of-year party, a breakfast meeting or a family celebration after Sunday mass. We also cater offices and homes around Intramuros with the same food we serve at the table.</p>
+    <ul>
+      <li>Christmas &amp; year-end parties</li><li>Breakfast meetings</li><li>Birthdays &amp; family lunches</li><li>Office catering</li><li>Paella for big tables</li><li>Party trays, delivered</li>
+    </ul>
+  </div>
+  <figure class="evp"><img class="big" src="photos/event-room.webp" alt="Long table dressed in green for a private event at Casa Nueva" loading="lazy"><img src="photos/event-birthday.webp" alt="Birthday setup with balloons at Casa Nueva" loading="lazy"><img src="photos/event-buffet.webp" alt="Buffet line for an event at Casa Nueva" loading="lazy"></figure>
+</section>
+
+<section class="visit pad" id="visit">
+  <div>
+    <h2>Find us in Intramuros.</h2>
+    <div class="addr">Anda St. corner Arzobispo St.<br>Intramuros, Manila</div>
+    <p>A short walk from the Manila Cathedral and San Agustin Church. Follow us on Facebook and Instagram at @casanuevaph for the menu of the week.</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Nueva+Bistro+Cafe+Intramuros" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <svg class="map" viewBox="0 0 520 420" role="img" aria-label="Sketch of Intramuros with Casa Nueva near the Manila Cathedral">
+    <rect width="520" height="420" fill="#f3e6cd"/>
+    <path d="M0 60 C120 40 220 80 330 50 S480 30 520 44 L520 0 L0 0Z" fill="#cfd8cf"/>
+    <text x="40" y="38" font-size="17" font-style="italic" fill="#5c6f63">Pasig River</text>
+    <path d="M70 95 L210 78 L420 110 L470 300 L300 385 L120 360 L55 230 Z" fill="#fbf3e6" stroke="#ab8443" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M70 95 L210 78 L420 110 L470 300 L300 385 L120 360 L55 230 Z" fill="none" stroke="#2a221c" stroke-width="1" stroke-dasharray="2 5" transform="translate(0 0)"/>
+    <g stroke="#d9c7a4" stroke-width="2"><path d="M100 160 L440 190"/><path d="M90 250 L455 265"/><path d="M180 90 L170 360"/><path d="M300 95 L320 375"/></g>
+    <g fill="#2e3b2b"><path d="M92 102 l26 -4 4 28 -26 4z"/></g><text x="92" y="146" font-size="14" fill="#2e3b2b">Fort Santiago</text>
+    <g transform="translate(236 168)"><rect x="-14" y="-10" width="28" height="20" fill="#6b2430"/><path d="M-14 -10 L0 -24 L14 -10Z" fill="#6b2430"/><path d="M0 -34v12M-5 -29h10" stroke="#6b2430" stroke-width="2"/></g>
+    <text x="222" y="200" font-size="15" text-anchor="end" fill="#2a221c">Manila Cathedral</text>
+    <g transform="translate(300 305)"><rect x="-13" y="-9" width="26" height="18" fill="#6b2430"/><path d="M-13 -9 L0 -22 L13 -9Z" fill="#6b2430"/><path d="M0 -31v11M-4 -27h8" stroke="#6b2430" stroke-width="2"/></g>
+    <text x="268" y="335" font-size="15" fill="#2a221c">San Agustin Church</text>
+    <g transform="translate(276 222)"><circle r="20" fill="#ab8443" opacity=".25"><animate attributeName="r" values="12;26;12" dur="2.4s" repeatCount="indefinite"/></circle><path d="M0 8 C-12 -4 -12 -18 0 -18 S12 -4 0 8Z" fill="#ab8443" stroke="#2a221c" stroke-width="1.2"/><circle cy="-9" r="3.5" fill="#fbf3e6"/></g>
+    <text x="300" y="228" font-size="18" font-weight="700" fill="#6b2430">Casa Nueva</text>
+    <text x="510" y="408" font-size="12" font-style="italic" text-anchor="end" fill="#8a7a66">Sketch, not to scale</text>
+  </svg>
+</section>
+
+<footer class="pad">
+  <img src="photos/logo.png" alt="Casa Nueva" width="76" height="44">
+  <span>Anda St. cor. Arzobispo St., Intramuros, Manila</span>
+  <span>Demo website by JoDev Digital</span>
+</footer>
+
+<script>
+(function(){
+/* ---------- sizzling plate ---------- */
+const PL=[{src:'photos/sisig-casa-nueva.webp',cx:.52,cy:.47,rx:.38,ry:.25,rot:-.28},
+          {src:'photos/sisig-kapampangan.webp',cx:.53,cy:.47,rx:.38,ry:.27,rot:-.32},
+          {src:'photos/sisig-bangus.webp',cx:.52,cy:.5,rx:.36,ry:.21,rot:0}];
+let cur=0;const stage=document.getElementById('stage'),cv=document.getElementById('steam'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);const r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+/* soft puff sprite */
+const sp=document.createElement('canvas');sp.width=sp.height=128;{const g=sp.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.45,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
+const puffs=[],spits=[],drops=[];let heat=1,ptr=null,citrus=null;
+function onPlate(){const p=PL[cur],a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());let x=Math.cos(a)*r*p.rx,y=Math.sin(a)*r*p.ry;const c=Math.cos(p.rot),s=Math.sin(p.rot);return[(p.cx+x*c-y*s)*W,(p.cy+x*s+y*c)*H]}
+function puff(n,big){for(let i=0;i<n;i++){const[x,y]=onPlate();puffs.push({x,y,vx:(Math.random()-.5)*.25,vy:-(.35+Math.random()*.5)*(big?1.8:1),r:W*(.025+Math.random()*.03),g:big?1.018:1.012,a:0,am:(big?.4:.36)*(.6+Math.random()*.4),life:0,max:150+Math.random()*120,ph:Math.random()*6})}}
+function spit(n){for(let i=0;i<n;i++){const[x,y]=onPlate();spits.push({x,y,vx:(Math.random()-.5)*3,vy:-(2+Math.random()*4),life:0,max:22+Math.random()*20})}}
+function noise(x,y,t){return Math.sin(x*.012+t*.9)+Math.sin(y*.017-t*.7)*.8+Math.sin((x+y)*.006+t*.4)*.6}
+let t=0,last=performance.now();
+function frame(now){const dt=Math.min(2.5,(now-last)/16.7);last=now;t+=dt*.016;
+  heat+= (1-heat)*.004*dt;
+  if(Math.random()<.95*heat*dt)puff(1);
+  if(Math.random()<.05*heat*dt)spit(1);
+  cx.clearRect(0,0,W,H);
+  cx.globalCompositeOperation='source-over';
+  for(let i=puffs.length-1;i>=0;i--){const p=puffs[i];p.life+=dt;
+    const n=noise(p.x,p.y,t);p.vx+=n*.012*dt;p.vx*=.985;
+    if(ptr){const dx=p.x-ptr.x,dy=p.y-ptr.y,d2=dx*dx+dy*dy+400;const f=Math.min(1.5,900/d2)*dt;p.vx+=dx*f*.03+ptr.vx*f*.06;p.vy+=dy*f*.03+ptr.vy*f*.06}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=.995;p.r*=Math.pow(p.g,dt);
+    const k=p.life/p.max;p.a=k<.15?k/.15:1-(k-.15)/.85;
+    if(k>=1||p.y<-p.r){puffs.splice(i,1);continue}
+    cx.globalAlpha=Math.max(0,p.a*p.am);cx.drawImage(sp,p.x-p.r,p.y-p.r,p.r*2,p.r*2)}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  for(let i=spits.length-1;i>=0;i--){const s=spits[i];s.life+=dt;s.vy+=.35*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.life>s.max){spits.splice(i,1);continue}
+    cx.fillStyle=`rgba(255,236,190,${.9*(1-s.life/s.max)})`;cx.beginPath();cx.arc(s.x,s.y,1.4,0,7);cx.fill()}
+  /* calamansi squeeze */
+  if(citrus){citrus.life+=dt;const c=citrus,k=Math.min(1,c.life/14),sq=c.life>14?Math.min(1,(c.life-14)/10):0;
+    cx.save();cx.translate(c.x,c.y-30+ (1-k)*-30);cx.rotate(.5);const R=W*.065;
+    cx.globalAlpha=c.life>80?Math.max(0,1-(c.life-80)/20):1;cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=12;cx.shadowOffsetY=6;
+    cx.scale(1-sq*.18,1+sq*.06);
+    const g=cx.createRadialGradient(-R*.2,-R*.2,R*.1,0,0,R);g.addColorStop(0,'#c6d84a');g.addColorStop(1,'#5f8a1f');
+    cx.fillStyle=g;cx.beginPath();cx.arc(0,0,R,Math.PI,0);cx.closePath();cx.fill();
+    cx.shadowColor='transparent';cx.fillStyle='#f2c94c';cx.beginPath();cx.ellipse(0,0,R*.92,R*.22,0,0,7);cx.fill();
+    cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;for(let j=0;j<8;j++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(j/8*Math.PI*2)*R*.85,Math.sin(j/8*Math.PI*2)*R*.2);cx.stroke()}
+    cx.restore();
+    if(c.life>16&&c.life<44&&Math.random()<.6*dt)drops.push({x:c.x+(Math.random()-.5)*W*.03,y:c.y-24,vy:1+Math.random()})
+    if(c.life>100)citrus=null}
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.vy+=.4*dt;d.y+=d.vy*dt;cx.fillStyle='rgba(250,225,120,.9)';cx.beginPath();cx.ellipse(d.x,d.y,1.6,3,0,0,7);cx.fill();
+    if(d.y>d.ty){drops.splice(i,1);puff(2,true);spit(3);crackle(.5)}}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* pointer wind */
+let lp=null;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ptr={x,y,vx:lp?x-lp.x:0,vy:lp?y-lp.y:0};lp={x,y}});
+stage.addEventListener('pointerleave',()=>{ptr=null;lp=null});
+stage.addEventListener('click',e=>{if(e.target.id==='snd')return;const r=stage.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;citrus={x,y,life:0};drops.forEach(d=>d.ty=y);
+  setTimeout(()=>{heat=2.2;puff(14,true);spit(18);crackle(1.4)},420);document.getElementById('hint').style.opacity=0;
+  if(!actx&&!muted)startAudio()});
+/* drops land where the calamansi was squeezed */
+const _push=drops.push.bind(drops);drops.push=d=>{d.ty=citrus?citrus.y+H*.03:H*.5;return _push(d)};
+/* ---------- sizzle sound (WebAudio, procedural) ---------- */
+let actx=null,muted=true,bed=null,bedGain=null;
+function startAudio(){actx=new (window.AudioContext||window.webkitAudioContext)();
+  const len=actx.sampleRate*2,buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*(Math.random()<.02?1:.25)}
+  bed=actx.createBufferSource();bed.buffer=buf;bed.loop=true;
+  const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=5200;bp.Q.value=.7;
+  const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;
+  bedGain=actx.createGain();bedGain.gain.value=0;bed.connect(bp).connect(hp).connect(bedGain).connect(actx.destination);bed.start();
+  levelLoop()}
+function levelLoop(){if(!actx)return;bedGain.gain.setTargetAtTime(muted?0:.05*heat,actx.currentTime,.3);setTimeout(levelLoop,200)}
+function crackle(amt){if(!actx||muted)return;const n=Math.round(10*amt);for(let i=0;i<n;i++){const t0=actx.currentTime+Math.random()*.6*amt;
+  const b=actx.createBuffer(1,600,actx.sampleRate),d=b.getChannelData(0);for(let j=0;j<600;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/60);
+  const s=actx.createBufferSource();s.buffer=b;const f=actx.createBiquadFilter();f.type='highpass';f.frequency.value=2500+Math.random()*3000;const g=actx.createGain();g.gain.value=.25+Math.random()*.35;s.connect(f).connect(g).connect(actx.destination);s.start(t0)}}
+const snd=document.getElementById('snd');
+snd.onclick=e=>{e.stopPropagation();muted=!muted;snd.textContent=muted?'Sound off':'Sound on';snd.setAttribute('aria-pressed',!muted);if(!muted){if(!actx)startAudio();else actx.resume();crackle(1)}};
+/* plate switch: set the new hot plate down */
+const pA=document.getElementById('pA'),pB=document.getElementById('pB');let front=pA,back=pB;
+document.querySelectorAll('#plates button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur)return;cur=i;
+  document.querySelectorAll('#plates button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  back.src=PL[i].src;back.onload=()=>{back.style.opacity=1;front.style.opacity=0;[front,back]=[back,front];heat=2.4;puff(22,true);spit(24);crackle(1.6)}});
+PL.forEach(p=>{const im=new Image();im.src=p.src});
+
+/* ---------- party trays (their three posters) ---------- */
+const MENU=[
+ [['Oxtail Estofado','Tender oxtail in rich tomato based stew'],['Truffle Lengua','Ox tongue in truffle sauce'],['Beef Kaldereta','Tender beef brisket in tomato and liver based stew'],['Lengua Estofado','Ox tongue in rich tomato based stew'],['Beef Pares','Slow braised beef brisket in star anise soy broth']],
+ [['Bangus Filipino Steak',''],['Pampano','Steamed'],['Paksiw',''],['Inihaw',''],['Sinigang','']],
+ [['Gising-Gising','Sigarilyas in coconut milk'],['Laing with Bagnet or Shrimp','Taro leaves in coconut milk'],['Chicken Estofado','Chicken in rich tomato based stew'],['Inihaw na Liempo','Grilled pork belly'],['Bicol Express','Pork cubes in coconut milk with chili pepper'],['Chicken and Pork Adobo sa Gata','A coconut milk twist on adobo'],['Kare-Kare','Peanut based stew with bagnet or oxtail & tripe'],['Pork Kaldereta','Tender pork in tomato and liver based stew'],['Crispy Pata','']]];
+const qty={};let tab=0;const ul=document.getElementById('dishes'),pics=[...document.querySelectorAll('#pic img')];
+function renderList(){ul.innerHTML='';MENU[tab].forEach(([n,d])=>{const li=document.createElement('li');
+  li.innerHTML=`<div><b></b>${d?'<small></small>':''}</div><div class="qty"><button type="button" aria-label="One less">−</button><span>0</span><button type="button" aria-label="One more">+</button></div>`;
+  li.querySelector('b').textContent=n;if(d)li.querySelector('small').textContent=d;
+  const sp=li.querySelector('span');sp.textContent=qty[n]||0;
+  const[mi,pl]=li.querySelectorAll('button');
+  pl.onclick=()=>{if((qty[n]||0)>=9)return;qty[n]=(qty[n]||0)+1;sp.textContent=qty[n];addTray(n)};
+  mi.onclick=()=>{if(!qty[n])return;qty[n]--;sp.textContent=qty[n];removeTray(n)};
+  ul.appendChild(li)})}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));pics.forEach((p,i)=>p.classList.toggle('off',i!==tab));renderList()});
+renderList();
+
+/* ---------- the pass: foil trays with the dish name in marker ---------- */
+const pc=document.getElementById('pass'),px=pc.getContext('2d');const PW=1000,PH=680;
+const stack=[];// {name,y,vy,settled,rot,col}
+const TW=520,TH=150;
+function slot(i){const col=i%2,row=Math.floor(i/2);return{x:PW*(col?.73:.27)+(row%2?10:-10),y:PH-100-row*78}}
+function addTray(n){if(stack.length>=8){extra++;update();return}const i=stack.length;const s=slot(i);stack.push({name:n,x:s.x,y:-200,ty:s.y,vy:0,rot:(Math.random()-.5)*.06,bounce:0});clinkLater=true;update()}
+function removeTray(n){if(extra>0){extra--;update();return}for(let i=stack.length-1;i>=0;i--)if(stack[i].name===n){stack.splice(i,1);break}stack.forEach((s,i)=>{const p=slot(i);s.x=p.x;s.ty=p.y});update()}
+let clinkLater=false,extra=0;
+function clink(){if(!actx||muted)return;const t0=actx.currentTime;[2350,3720,5110].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f*(1+Math.random()*.03);g.gain.setValueAtTime(.06/(i+1),t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.35);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+.4)})}
+function tray(s){px.save();px.translate(s.x,s.y);px.rotate(s.rot);
+  const w=TW*.84,h=TH*.84;
+  if(s.ty>=PH-110){px.fillStyle='rgba(0,0,0,.35)';px.beginPath();px.ellipse(6,h*.55,w*.55,h*.25,0,0,7);px.fill()}else{px.fillStyle='rgba(0,0,0,.18)';px.fillRect(-w/2+4,h/2-4,w-8,8)}
+  /* foil rim with crimps */
+  const g=px.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'#f4f4f2');g.addColorStop(.35,'#a9abad');g.addColorStop(.55,'#e9eaeb');g.addColorStop(.8,'#8e9093');g.addColorStop(1,'#d7d8d9');
+  px.fillStyle=g;rr(-w/2,-h/2,w,h,10);px.fill();
+  px.strokeStyle='rgba(80,80,85,.35)';px.lineWidth=1;for(let x=-w/2+6;x<w/2-6;x+=6){px.beginPath();px.moveTo(x,-h/2+1);px.lineTo(x+2,-h/2+8);px.stroke();px.beginPath();px.moveTo(x,h/2-1);px.lineTo(x+2,h/2-8);px.stroke()}
+  /* cardboard lid */
+  const l=px.createLinearGradient(0,-h/2,0,h/2);l.addColorStop(0,'#fbfaf6');l.addColorStop(1,'#e9e5dc');px.fillStyle=l;rr(-w/2+12,-h/2+11,w-24,h-22,4);px.fill();
+  px.fillStyle='#1d1b1a';px.font=`${s.name.length>22?22:s.name.length>16?26:32}px 'Permanent Marker'`;px.textAlign='center';px.textBaseline='middle';
+  px.fillText(s.name,0,-4,w-40);
+  px.font="17px 'Permanent Marker'";px.fillStyle='#6b2430';px.fillText(sizeTxt.toUpperCase()+' · CASA NUEVA',0,h/2-22);
+  px.restore()}
+function rr(x,y,w,h,r){px.beginPath();px.moveTo(x+r,y);px.arcTo(x+w,y,x+w,y+h,r);px.arcTo(x+w,y+h,x,y+h,r);px.arcTo(x,y+h,x,y,r);px.arcTo(x,y,x+w,y,r);px.closePath()}
+function drawPass(){px.clearRect(0,0,PW,PH);
+  /* steel counter */
+  const g=px.createLinearGradient(0,PH*.42,0,PH);g.addColorStop(0,'#6d6a66');g.addColorStop(1,'#3a3733');px.fillStyle=g;px.fillRect(0,PH*.42,PW,PH*.58);
+  px.fillStyle='rgba(255,255,255,.08)';px.fillRect(0,PH*.42,PW,3);
+  /* heat lamps */
+  for(const lx of [PW*.27,PW*.73]){const r=px.createRadialGradient(lx,PH*.6,10,lx,PH*.62,PW*.32);r.addColorStop(0,'rgba(255,170,80,.28)');r.addColorStop(1,'rgba(255,170,80,0)');px.fillStyle=r;px.fillRect(0,0,PW,PH);
+    px.fillStyle='#1a1817';px.beginPath();px.moveTo(lx-60,0);px.lineTo(lx+60,0);px.lineTo(lx+40,40);px.lineTo(lx-40,40);px.fill();px.fillStyle='#ffcf8a';px.fillRect(lx-34,40,68,5)}
+  if(extra){px.fillStyle='#e9dcc4';px.font="30px 'Permanent Marker'";px.textAlign='right';px.fillText('+'+extra+' more',PW-40,PH*.5)}
+  if(!stack.length){px.fillStyle='#bfb29b';px.font="30px 'Cormorant Garamond'";px.textAlign='center';px.fillText('Add a tray from the menu above',PW/2,PH*.42)}
+  let moving=false;
+  stack.forEach(s=>{if(s.y<s.ty||Math.abs(s.vy)>.1){s.vy+=1.6;s.y+=s.vy;if(s.y>=s.ty){s.y=s.ty;if(s.vy>4&&clinkLater){clink();clinkLater=false}s.vy*=-.28;if(Math.abs(s.vy)<1.5)s.vy=0}moving=true}tray(s)});
+  requestAnimationFrame(drawPass)}
+document.fonts.load("25px 'Permanent Marker'").then(()=>requestAnimationFrame(drawPass),()=>requestAnimationFrame(drawPass));
+let sizeTxt='Medium';
+document.querySelectorAll('#size button').forEach(b=>b.onclick=()=>{sizeTxt=b.textContent;document.querySelectorAll('#size button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let mode=0;document.querySelectorAll('#mode button').forEach((b,i)=>b.onclick=()=>{mode=i;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+const moto=document.getElementById('moto'),done=document.getElementById('done'),del=document.getElementById('del'),delTxt=document.getElementById('delTxt');
+function update(){const n=stack.length+extra,k=Math.min(1,n/2);const road=del.querySelector('.road').clientWidth-44;
+  moto.style.left=(k*road)+'px';done.style.width=(k*road+22)+'px';
+  del.classList.toggle('ok',n>=2&&mode===0);
+  delTxt.innerHTML=mode===1?'<b>Pick up at the bistro</b>, Anda St. corner Arzobispo St.':n>=2?`<b>Free delivery unlocked.</b> ${n} trays, delivered anywhere inside Intramuros.`:`<b>FREE delivery within Intramuros</b> (at least 2 party trays, any size). ${n===1?'One more tray to go.':''}`}
+addEventListener('resize',update);update();
+/* date: from tomorrow, Manila time */
+const day=document.getElementById('day');{const m=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));m.setDate(m.getDate()+1);const iso=m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0');day.min=iso;day.value=iso}
+document.getElementById('send').onclick=()=>{const note=document.getElementById('note');
+  if(!stack.length){note.textContent='Add at least one party tray first.';return}
+  const list=Object.entries(qty).filter(([,q])=>q>0).map(([n,q])=>`${q} × ${n}`).join(', ');
+  const d=new Date(day.value+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  note.textContent=`This is a demo. On the real website, your request (${list}, ${sizeTxt.toLowerCase()} trays, ${mode?'pick up':'delivery'} on ${d}) would reach Casa Nueva and they would confirm by message.`};
+})();
+</script>
+</body>
+</html>
