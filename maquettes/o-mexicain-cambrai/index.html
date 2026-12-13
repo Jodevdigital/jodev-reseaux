@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>O Mexicain Cambrai · Restaurant tex-mex, terrasse et cocktails</title>
+<meta name="description" content="O Mexicain, restaurant tex-mex au cœur de Cambrai : fajitas, tacos, cocktails, une salle haute en couleur et une terrasse sous les papel picado. Réservation recommandée.">
+<meta name="theme-color" content="#5b1420">
+<link rel="preload" href="fonts/bigshouldersdisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="photos/terrasse.webp" as="image">
+<style>
+@font-face{font-family:Rye;src:url(fonts/rye.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Big Shoulders';src:url(fonts/bigshouldersdisplay.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrumentsans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrumentsans-i.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{--vin:#5b1420;--mur:#8e2438;--chaud:#e8622a;--souci:#f2b33d;--turq:#2bb3c0;--sable:#f6eee3;--encre:#1f1416;--doux:#7d6b66;--trait:#e5d8c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--sable);color:var(--encre);font:400 17px/1.6 Instrument,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.affiche{font-family:'Big Shoulders',Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+.rye{font-family:Rye,Georgia,serif;font-weight:400}
+.kick{font:600 13px/1.2 Instrument,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--chaud)}
+h2.affiche{font-size:clamp(52px,8vw,128px)}
+.kick+h2,.kick+h1{margin-top:16px}
+
+/* en-tête */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+.top.plein{background:rgba(91,20,32,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:72px;color:#fff}
+.marque{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.marque .rye{font-size:26px;letter-spacing:.02em}
+.marque small{font:600 11px Instrument;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.resa-btn{background:var(--souci);color:var(--encre);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:99px;font-size:15px;white-space:nowrap}
+.resa-btn:hover{background:#ffc552}
+
+/* hero */
+.hero{background:var(--vin);color:#fff;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hero-txt{padding:150px 56px 56px max(24px,calc((100vw - 1280px)/2));display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(64px,9.4vw,170px);margin:20px 0 28px}
+.hero h1 span{display:block}
+.hero h1 .o{color:var(--souci)}
+.hero h1 .t{color:var(--turq)}
+.hero p.lead{font-size:19px;max-width:30em;color:#f1d9d6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:99px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.jaune{background:var(--souci);color:var(--encre)}
+.btn.jaune:hover{background:#ffc552}
+.btn.ligne{border:1.5px solid rgba(255,255,255,.5)}
+.btn.ligne:hover{border-color:#fff}
+.preuves{display:flex;gap:36px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#e8c4c0}
+.preuves b{display:block;font:800 34px/1 'Big Shoulders';color:#fff;letter-spacing:.01em}
+.scene{position:relative;overflow:hidden;background:#3c0e16}
+.scene img,.scene canvas{position:absolute;left:0;width:100%}
+.scene .fond{top:0;height:100%;object-fit:cover}
+.scene .papel{pointer-events:none}
+.scene figcaption{position:absolute;right:16px;bottom:16px;font-size:13px;background:rgba(0,0,0,.45);color:#fff;padding:7px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+.vent{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:7px 12px;border-radius:99px;backdrop-filter:blur(4px)}
+.vent i{width:18px;height:2px;background:#fff;border-radius:2px;position:relative;overflow:hidden}
+.vent i::after{content:"";position:absolute;inset:0;background:var(--souci);transform:translateX(-100%);animation:souffle 2.4s ease-in-out infinite}
+@keyframes souffle{60%{transform:translateX(0)}100%{transform:translateX(100%)}}
+
+/* bandeau */
+.bandeau{background:var(--chaud);color:var(--encre);overflow:hidden;white-space:nowrap;border-block:2px solid var(--encre)}
+.bandeau div{display:inline-flex;gap:38px;padding:14px 0;font:800 22px/1 'Big Shoulders';text-transform:uppercase;letter-spacing:.04em;animation:defile 40s linear infinite}
+.bandeau span::after{content:"✶";margin-left:38px;color:var(--vin)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* réservation */
+.resa{padding:120px 0}
+.resa-tete{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.resa-tete p{max-width:28em;color:var(--doux);font-size:18px}
+.bascule{display:inline-flex;background:#fff;border:1px solid var(--trait);border-radius:99px;padding:5px;margin-bottom:18px}
+.bascule button{padding:10px 20px;border-radius:99px;font-weight:600;font-size:15px;color:var(--doux)}
+.bascule button[aria-pressed=true]{background:var(--vin);color:#fff}
+.resa-grille{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.lieu{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:1080/1351;width:min(100%,calc(80vh*1080/1351));background:#2a1013}
+.lieu .vue{position:absolute;inset:0;transition:opacity .6s}
+.lieu .vue[hidden]{display:block;opacity:0;pointer-events:none}
+.lieu .vue img{width:100%;height:100%;object-fit:cover;transition:filter .5s}
+.lieu.choisi .vue img{filter:brightness(.72) saturate(.9)}
+.lieu .lumiere{position:absolute;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.85),rgba(255,150,60,.35) 45%,rgba(255,120,40,0) 75%);mix-blend-mode:screen;opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.lieu .lumiere.on{opacity:1;transform:translate(-50%,-50%) scale(1);animation:flamme 3.2s ease-in-out infinite .6s}
+@keyframes flamme{50%{opacity:.86;transform:translate(-50%,-50%) scale(1.04)}}
+.pt{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.pt::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.4);transition:transform .2s}
+.pt:hover::before,.pt:focus-visible::before{transform:scale(1.25)}
+.pt[aria-pressed=true]::before{background:var(--souci);box-shadow:0 0 0 6px rgba(242,179,61,.35),0 4px 14px rgba(0,0,0,.4)}
+.pt span{position:absolute;left:50%;top:-10px;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:var(--encre);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.pt:hover span,.pt:focus-visible span,.pt[aria-pressed=true] span{opacity:1}
+.carnet{background:#fff;border:1px solid var(--trait);border-radius:10px;padding:28px;position:sticky;top:96px}
+.carnet h3{font:800 34px/1 'Big Shoulders';text-transform:uppercase}
+.carnet .choix-table{margin:10px 0 22px;color:var(--doux);font-size:15px;min-height:1.5em}
+.carnet .choix-table b{color:var(--encre)}
+.champ{display:grid;gap:6px;margin-bottom:16px;font-size:13px;font-weight:600;color:var(--doux)}
+.champ input,.champ select{font:inherit;font-size:16px;font-weight:400;color:var(--encre);padding:12px 14px;border:1px solid var(--trait);border-radius:8px;background:var(--sable);width:100%}
+.champ input:focus,.champ select:focus{outline:2px solid var(--turq);outline-offset:1px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.couverts{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--trait);border-radius:8px;background:var(--sable);padding:4px}
+.couverts button{width:40px;height:40px;border-radius:6px;font-size:20px}
+.couverts button:hover{background:#fff}
+.couverts output{font:800 24px 'Big Shoulders'}
+.heures{display:flex;flex-wrap:wrap;gap:8px}
+.heures button{border:1px solid var(--trait);border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;background:var(--sable)}
+.heures button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.pot{position:absolute;left:-9999px}
+.carnet .envoyer{width:100%;justify-content:center;margin-top:8px;background:var(--vin);color:#fff;border-radius:8px}
+.carnet .envoyer:hover{background:#7a1b2b}
+.ticket{display:none;margin-top:16px;border:2px dashed var(--chaud);border-radius:8px;padding:16px;background:#fff7ee;font-size:15px}
+.ticket.on{display:block;animation:monte .4s ease}
+@keyframes monte{from{opacity:0;transform:translateY(6px)}}
+.ticket strong{font:800 22px 'Big Shoulders';text-transform:uppercase;display:block;margin-bottom:4px}
+.ticket small{display:block;color:var(--doux);margin-top:8px}
+
+/* assiettes */
+.assiettes{background:var(--encre);color:#fff;padding:120px 0 100px;overflow:hidden}
+.assiettes .kick{color:var(--souci)}
+.assiettes-tete{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.assiettes-tete p{max-width:24em;color:#c9b7b2}
+.fleches{display:flex;gap:10px}
+.fleches button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);font-size:20px}
+.fleches button:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px max(24px,calc((100vw - 1280px)/2)) 10px;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail.tire{cursor:grabbing;scroll-snap-type:none}
+.rail figure{flex:none;width:min(380px,78vw);scroll-snap-align:start}
+.rail figure:nth-child(3n+2){margin-top:40px}
+.rail .cadre{border-radius:6px;overflow:hidden;aspect-ratio:4/5;background:#333}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1);user-select:none;-webkit-user-drag:none}
+.rail figure:hover img{transform:scale(1.04)}
+.rail figcaption{margin-top:12px;display:flex;justify-content:space-between;font-size:15px;color:#d6c6c1}
+.rail figcaption b{font:800 22px 'Big Shoulders';text-transform:uppercase;color:#fff;letter-spacing:.02em}
+
+/* bar */
+.bar{padding:120px 0}
+.bar .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:end}
+.bar-txt{grid-column:1/6;align-self:center}
+.bar-txt p{color:var(--doux);font-size:18px;margin-top:18px;max-width:26em}
+.bar .p1{grid-column:6/9}.bar .p2{grid-column:9/13;margin-bottom:60px}
+.bar figure img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.bar figcaption{font-size:14px;color:var(--doux);margin-top:8px}
+
+/* plancha + avis */
+.plancha{background:var(--mur);color:#fff;padding:110px 0}
+.plancha .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.plancha .kick{color:var(--souci)}
+.duo-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo-photos img{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%}
+.duo-photos img:last-child{margin-top:60px}
+.avis{margin-top:34px;display:grid;gap:18px}
+.avis blockquote{font:400 22px/1.35 Instrument;font-style:italic;border-left:3px solid var(--souci);padding-left:18px}
+.avis cite{display:block;font-style:normal;font-size:13px;color:#f0c7c2;margin-top:6px}
+.note{display:flex;align-items:center;gap:16px;margin-top:30px}
+.note b{font:800 64px/1 'Big Shoulders'}
+.note span{font-size:15px;color:#f3d3cf}
+
+/* soirées */
+.soirees{position:relative;color:#fff;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+.soirees img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;top:-10%;will-change:transform}
+.soirees::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,20,22,0) 30%,rgba(31,20,22,.85));z-index:1}
+.soirees .wrap{position:relative;z-index:2;padding:0 0 70px}
+.soirees p{max-width:30em;font-size:19px;margin-top:14px;color:#f1e3df}
+
+/* infos */
+.infos{padding:110px 0 80px}
+.infos .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.infos img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.lignes-info{display:grid;gap:26px;margin-top:30px}
+.lignes-info div{border-top:1px solid var(--trait);padding-top:16px}
+.lignes-info h3{font:800 24px 'Big Shoulders';text-transform:uppercase;margin-bottom:4px}
+.lignes-info p,.lignes-info a{color:var(--doux)}
+.lignes-info a:hover{color:var(--encre)}
+footer{background:var(--encre);color:#bfaea9;padding:28px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.barre{display:none}
+
+@media (max-width:1000px){
+ .top nav{display:none}.resa-btn{margin-left:auto}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-txt{padding:118px 24px 44px;order:1}
+ .scene{order:2;aspect-ratio:1080/1351}
+ .resa-tete,.assiettes-tete{display:block}.resa-tete p,.assiettes-tete p{margin-top:14px}
+ .resa-grille,.plancha .wrap,.infos .wrap{grid-template-columns:minmax(0,1fr)}
+ .carnet{position:relative;top:0}
+ .bar .wrap{grid-template-columns:1fr 1fr}
+ .bar-txt{grid-column:1/-1}.bar .p1{grid-column:1}.bar .p2{grid-column:2;margin-bottom:0}
+ .fleches{display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .marque small{display:none}
+ .resa-btn{padding:10px 14px;font-size:14px}
+ .hero-txt{padding:104px 18px 36px}
+ .preuves{gap:22px;margin-top:36px}.preuves b{font-size:28px}
+ .resa,.bar,.assiettes{padding:80px 0}
+ .plancha,.infos{padding:80px 0}
+ .duo{grid-template-columns:1fr}
+ .barre{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:var(--encre);border-radius:99px;padding:6px;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+ .barre a{flex:1;text-align:center;padding:12px;border-radius:99px;text-decoration:none;font-weight:600;color:#fff}
+ .barre a:first-child{background:var(--souci);color:var(--encre)}
+ footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="marque" href="#"><span class="rye">O Mexicain</span><small>Cambrai</small></a>
+  <nav aria-label="Navigation principale">
+   <a href="#reserver">Réserver</a>
+   <a href="#assiettes">Les assiettes</a>
+   <a href="#bar">Le bar</a>
+   <a href="#infos">Venir</a>
+  </nav>
+  <a class="resa-btn" href="#reserver">Réserver une table</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-txt">
+  <p class="kick">Restaurant tex-mex · Cambrai</p>
+  <h1 class="affiche"><span>Fajitas,</span><span class="o">tacos</span><span class="t">&amp; margaritas.</span></h1>
+  <p class="lead">Une salle haute en couleur, une terrasse sous les papel picado avec vue sur le clocher, des cocktails. Au 9 rue du 11 Novembre, en plein centre de Cambrai.</p>
+  <div class="cta">
+   <a class="btn jaune" href="#reserver">Réserver une table</a>
+   <a class="btn ligne" href="#assiettes">Voir les assiettes</a>
+  </div>
+  <div class="preuves">
+   <div><b>100 %</b>recommandent</div>
+   <div><b>227</b>avis Facebook</div>
+   <div><b>5 200</b>abonnés</div>
+  </div>
+ </div>
+ <figure class="scene" id="scene">
+  <img class="fond" id="fond" src="photos/terrasse.webp" width="1080" height="1351" alt="La terrasse du O Mexicain : fauteuils equipales, nappes sarape et guirlandes de papel picado, avec le clocher de Cambrai au fond">
+  <canvas class="papel" id="papel" aria-hidden="true"></canvas>
+  <span class="vent" id="vent" hidden><i></i>Le vent sur la terrasse</span>
+  <figcaption>Notre terrasse, Cambrai</figcaption>
+ </figure>
+</section>
+
+<div class="bandeau" aria-hidden="true"><div><span>Fajitas authentiques</span><span>Cocktails</span><span>Terrasse</span><span>Réservation recommandée</span><span>Tacos</span><span>9 rue du 11 Novembre</span><span>Fajitas authentiques</span><span>Cocktails</span><span>Terrasse</span><span>Réservation recommandée</span><span>Tacos</span><span>9 rue du 11 Novembre</span></div></div>
+
+<section class="resa" id="reserver">
+ <div class="wrap">
+  <div class="resa-tete">
+   <div><p class="kick">Réservation recommandée</p><h2 class="affiche">Choisissez<br>votre table.</h2></div>
+   <p>Salle ou terrasse : touchez la table qui vous plaît sur nos vraies photos, on allume la bougie et on vous la garde.</p>
+  </div>
+  <div class="resa-grille">
+   <div>
+    <div class="bascule" role="group" aria-label="Choisir le lieu">
+     <button type="button" aria-pressed="true" data-lieu="salle">La salle</button>
+     <button type="button" aria-pressed="false" data-lieu="terrasse">La terrasse</button>
+    </div>
+    <div class="lieu" id="lieu">
+     <div class="vue" data-vue="salle">
+      <img src="photos/salle.webp" width="1080" height="1351" alt="La salle du O Mexicain, chaises colorées et guirlandes" loading="lazy">
+     </div>
+     <div class="vue" data-vue="terrasse" hidden>
+      <img src="photos/terrasse-2.webp" width="1080" height="1351" alt="La terrasse, tables rondes et fauteuils en cuir" loading="lazy">
+     </div>
+     <span class="lumiere" id="lumiere"></span>
+    </div>
+   </div>
+   <form class="carnet" id="carnet" novalidate>
+    <h3>Votre table</h3>
+    <p class="choix-table" id="choix-table">Touchez une table sur la photo, ou laissez-nous choisir.</p>
+    <div class="champ">Couverts
+     <div class="couverts"><button type="button" id="moins" aria-label="Un couvert de moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Un couvert de plus">+</button></div>
+    </div>
+    <div class="duo">
+     <label class="champ">Date<input type="date" id="date" required></label>
+     <label class="champ">Service<select id="service"><option value="midi">Midi</option><option value="soir" selected>Soir</option></select></label>
+    </div>
+    <div class="champ">Heure<div class="heures" id="heures"></div></div>
+    <div class="duo">
+     <label class="champ">Nom<input id="nom" autocomplete="name" required></label>
+     <label class="champ">E-mail<input id="email" type="email" autocomplete="email" required></label>
+    </div>
+    <input class="pot" name="site" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn envoyer" type="submit">Demander la réservation</button>
+    <div class="ticket" id="ticket" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="assiettes" id="assiettes">
+ <div class="wrap assiettes-tete">
+  <div><p class="kick">Dans l'assiette</p><h2 class="affiche">Ça se partage<br>(ou pas).</h2></div>
+  <p>Tacos, planches, assiettes généreuses : nos propres photos, prises en salle et en terrasse.</p>
+  <div class="fleches"><button type="button" id="prec" aria-label="Photos précédentes">←</button><button type="button" id="suiv" aria-label="Photos suivantes">→</button></div>
+ </div>
+ <div class="rail" id="rail">
+  <figure><div class="cadre"><img src="photos/tacos-terrasse.webp" alt="Tacos servis en terrasse" loading="lazy"></div><figcaption><b>Tacos</b>en terrasse</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/planche-logo.webp" alt="Planche de tacos et sauces sous l'enseigne" loading="lazy"></div><figcaption><b>La planche</b>à partager</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/tacos-oignons.webp" alt="Tacos aux oignons rouges" loading="lazy"></div><figcaption><b>Tacos</b>oignons rouges</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/jarritos-m.webp" alt="Assiette et bouteille de Jarritos" loading="lazy"></div><figcaption><b>Assiette</b>&amp; Jarritos</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/tacos-nachos-m.webp" alt="Tacos et nachos" loading="lazy"></div><figcaption><b>Tacos</b>&amp; nachos</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/planche-m.webp" alt="Grande planche avec frites et avocat" loading="lazy"></div><figcaption><b>La grande planche</b>pour les affamés</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/burrito.webp" alt="Assiette avec sauces et salade" loading="lazy"></div><figcaption><b>L'assiette</b>et ses sauces</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/tacos-sauce.webp" alt="Tacos nappés de sauce" loading="lazy"></div><figcaption><b>Tacos</b>bien nappés</figcaption></figure>
+  <figure><div class="cadre"><img src="photos/dessert.webp" alt="Dessert glacé en terrasse" loading="lazy"></div><figcaption><b>Le dessert</b>pour finir</figcaption></figure>
+ </div>
+</section>
+
+<section class="bar" id="bar">
+ <div class="wrap">
+  <div class="bar-txt"><p class="kick">Le bar</p><h2 class="affiche">Margaritas,<br>mojitos<br>&amp; soirées.</h2><p>Les cocktails se préparent à la chaîne les soirs de fête. Un apéro en terrasse ou une soirée entre amigos : réservez, on s'occupe du reste.</p></div>
+  <figure class="p1"><img src="photos/mojitos-m.webp" alt="Une rangée de mojitos prêts à servir" loading="lazy"><figcaption>Mojitos, prêts à partir</figcaption></figure>
+  <figure class="p2"><img src="photos/cocktails.webp" alt="Trois cocktails colorés avec citron vert" loading="lazy" style="aspect-ratio:810/594"><figcaption>Margaritas et cocktails maison</figcaption></figure>
+ </div>
+</section>
+
+<section class="plancha">
+ <div class="wrap">
+  <div>
+   <p class="kick">À la plancha</p>
+   <h2 class="affiche">Ça grésille,<br>ça sent bon.</h2>
+   <div class="note"><b>100 %</b><span>des clients recommandent<br>O Mexicain sur Facebook (227 avis)</span></div>
+   <div class="avis">
+    <blockquote>« Tout était parfait ! Accueil chaleureux, service au top, plats délicieux. »<cite>Un client, avis Facebook</cite></blockquote>
+    <blockquote>« 4 plats différents et chacun de nous s'est régalé ! »<cite>Une cliente, avis Facebook</cite></blockquote>
+   </div>
+  </div>
+  <div class="duo-photos">
+   <img src="photos/plancha.webp" alt="Un cuisinier du O Mexicain à la plancha" loading="lazy">
+   <img src="photos/plancha-2.webp" alt="Viande et tortillas qui cuisent sur la plancha" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="soirees">
+ <img src="photos/soiree.webp" alt="Salle pleine un soir de fête au O Mexicain" loading="lazy" id="soiree">
+ <div class="wrap">
+  <p class="kick">Les soirs de fête</p>
+  <h2 class="affiche">Une salle pleine,<br>des amigos.</h2>
+  <p>Anniversaires, sorties entre collègues, grandes tablées : dites-nous combien vous êtes, on prépare la place.</p>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div class="wrap">
+  <img src="photos/facade.webp" alt="La façade du O Mexicain, rue du 11 Novembre à Cambrai" loading="lazy">
+  <div>
+   <p class="kick">Venir</p>
+   <h2 class="affiche">Au cœur<br>de Cambrai.</h2>
+   <div class="lignes-info">
+    <div><h3>Adresse</h3><p>9 rue du 11 Novembre, 59400 Cambrai<br><a href="https://www.google.com/maps/search/?api=1&amp;query=O+Mexicain+9+rue+du+11+Novembre+Cambrai" target="_blank" rel="noopener">Itinéraire</a></p></div>
+    <div><h3>Réservation</h3><p><a href="tel:+33327828083">03 27 82 80 83</a> · ou en ligne, plus haut</p></div>
+    <div><h3>Nous suivre</h3><p><a href="https://www.facebook.com/omexicaincambrai" target="_blank" rel="noopener">Facebook</a> · #omexicaincambrai</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>O Mexicain · restaurant tex-mex à Cambrai</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<nav class="barre" aria-label="Actions rapides"><a href="#reserver">Réserver</a><a href="tel:+33327828083">Appeler</a></nav>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
