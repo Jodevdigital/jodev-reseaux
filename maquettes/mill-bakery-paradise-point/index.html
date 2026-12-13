@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Mill Bakery @ Paradise Point · bread, cakes &amp; coffee since 1990 (demo)</title>
+<meta name="description" content="The Mill Bakery at 1 Grice Ave, Paradise Point. Sourdough, pies, slices, custom cakes and coffee, open every day from 5:45 am. Demo website.">
+<meta name="theme-color" content="#0b1b27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Sacramento&family=Quicksand:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#0b1b27;--sign2:#13283a;--gold:#c4ad84;--flour:#f3ede2;--paper:#fbf8f2;--ink:#0f1f2b;--soft:#5d6670;--line:#ddd3c2;--slate:#2b2e31}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold) var(--flour)}
+body{background:var(--flour);color:var(--ink);font:400 18px/1.6 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--sign)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#000;color:#9aa3ab;font:400 .74rem/1.4 Jost,sans-serif;text-align:center;padding:.45rem 1rem;letter-spacing:.03em;position:relative;z-index:5}
+.demo b{color:#fff;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.caps{font-family:Jost,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:500}
+h2{font:400 clamp(2rem,3.6vw,3.2rem)/1.08 Newsreader,serif;letter-spacing:-.012em}
+h2 i{color:#8a6f42}
+
+/* ---------- the A-frame sign ---------- */
+.sign{position:relative;background:var(--sign);color:#fff;min-height:min(94vh,900px);z-index:2;isolation:isolate}
+.sign:before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(120% 60% at 70% -10%,rgba(120,150,175,.22),transparent 60%),
+ radial-gradient(80% 50% at 20% 110%,rgba(0,0,0,.5),transparent 70%);}
+.sign:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.topnav{position:relative;z-index:3;display:flex;justify-content:flex-end;gap:clamp(16px,2.6vw,38px);padding:26px clamp(18px,4vw,48px) 0}
+.topnav a{font:500 .74rem Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#c9d0d6;padding-bottom:3px;border-bottom:1px solid transparent}
+.topnav a:hover{color:#fff;border-color:var(--gold)}
+.sash{position:absolute;left:0;top:0;width:clamp(210px,31vw,470px);z-index:2;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)) saturate(1.3) contrast(1.06)}
+.sash img{width:100%}
+.sash .glint{position:absolute;inset:0;-webkit-mask:url(photos/sash.webp) center/100% 100% no-repeat;mask:url(photos/sash.webp) center/100% 100% no-repeat;
+ background:linear-gradient(115deg,transparent calc(var(--g,40%) - 14%),rgba(255,246,220,.32) var(--g,40%),transparent calc(var(--g,40%) + 14%));mix-blend-mode:screen;transition:background .1s}
+.lettering{position:relative;z-index:1;text-align:center;padding:clamp(90px,13vh,150px) 20px 0;margin-right:clamp(0px,22vw,380px)}
+.lettering .est{font:500 .95rem Jost,sans-serif;letter-spacing:.5em;color:#7f8c97;margin-bottom:.4em}
+.lettering h1{font:500 clamp(3.6rem,10.4vw,9.6rem)/.92 Jost,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.lettering h1 small{display:block;font:400 clamp(1rem,2.3vw,2.1rem)/1 Jost,sans-serif;letter-spacing:.14em;margin-top:.9em}
+.lettering p.love{font:500 clamp(.9rem,1.7vw,1.45rem)/1.5 Jost,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-top:1.9em}
+.signfoot{position:absolute;left:clamp(18px,4vw,48px);bottom:34px;z-index:1;font:400 .95rem/1.55 Jost,sans-serif;color:#aeb7bf;max-width:300px}
+.signfoot b{color:#fff;font-weight:500}
+.loaf{position:absolute;right:clamp(-30px,2vw,40px);bottom:clamp(-120px,-6.5vw,-40px);width:clamp(300px,50vw,760px);z-index:4;transform:translate3d(0,var(--ly,0px),0)}
+.loaf img{width:100%;height:auto;filter:drop-shadow(0 28px 24px rgba(20,14,6,.38)) drop-shadow(0 6px 6px rgba(20,14,6,.3))}
+.loaf figcaption{position:absolute;right:8%;top:-6px;text-align:right;font:500 .7rem/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);max-width:260px}
+
+/* ---------- slates ---------- */
+.slates{padding:clamp(120px,15vw,200px) 0 90px;position:relative}
+.slates .head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.slates .head p{color:var(--soft);max-width:440px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(clamp(18px,4vw,48px),calc((100vw - 1240px)/2 + 48px)) 22px;scroll-padding-left:max(clamp(18px,4vw,48px),calc((100vw - 1240px)/2 + 48px));cursor:grab;scrollbar-width:thin}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail figure{flex:0 0 clamp(250px,27vw,370px);scroll-snap-align:start}
+.rail figure img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:2px;pointer-events:none;user-select:none}
+.rail figcaption{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:12px;padding-top:9px;font-size:1rem}
+.rail figcaption span{color:var(--soft);font-size:.92rem;text-align:right}
+
+/* ---------- awards ---------- */
+.awards{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.awards .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;padding-top:90px;padding-bottom:90px}
+.awards img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 100%}
+.results{margin-top:30px;border-top:2px solid var(--ink)}
+.results div{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.results .c{font:500 .78rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.results .p{font:500 .72rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#d8b45b;color:#2a2108;padding:4px 9px}
+.awards .note{color:var(--soft);font-size:.95rem;margin-top:18px}
+
+/* ---------- cakes / plaque ---------- */
+.cakes{padding:110px 0 40px}
+.cakes .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px);align-items:start}
+.bench{position:relative;background:#6d6b69 url(photos/plaque-blank.jpg) center/cover;aspect-ratio:1100/1076;border-radius:2px;overflow:hidden}
+.bench canvas{position:absolute;inset:0;width:100%;height:100%}
+.bench .hint i{display:none;font-style:normal}
+.bench .hint{position:absolute;left:14px;bottom:12px;font:500 .68rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8e4dc;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cakes .intro{color:var(--soft);margin:16px 0 26px;max-width:470px}
+.ticket{background:var(--paper);border:1px solid var(--line);padding:26px 26px 22px;position:relative}
+.ticket:before{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;background:radial-gradient(circle at 6px -2px,var(--flour) 5px,transparent 5.5px) 0 0/12px 6px repeat-x}
+.ticket h3{font:500 .78rem Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:16px}
+.ticket h3 span{color:var(--soft)}
+label{display:block;font:500 .7rem Jost,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
+input,select,textarea{width:100%;font:400 1.05rem Newsreader,serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #bfb39f;padding:6px 0;border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.icing{display:flex;gap:10px;margin-top:4px}
+.icing button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;background:var(--c);box-shadow:inset 0 -4px 6px rgba(0,0,0,.25),inset 0 3px 4px rgba(255,255,255,.35)}
+.icing button[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--paper);outline-offset:-4px}
+.btns{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.btn{font:500 .76rem Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:var(--sign);color:#fff;border:0;padding:15px 22px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:hover{background:#21394d}.btn.ghost:hover{background:var(--ink);color:#fff}
+.sent{display:none;margin-top:16px;font-size:.98rem;color:#5b4a22;background:#f3e6c4;padding:12px 14px}
+.cakewall{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:70px}
+.cakewall img{width:100%;aspect-ratio:1;object-fit:cover}
+.cakewall p{grid-column:1/-1;font-size:.95rem;color:var(--soft)}
+
+/* ---------- christmas ---------- */
+.xmas{background:var(--sign);color:#e9edf0;padding:100px 0;margin-top:80px}
+.xmas .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,5vw,80px);align-items:center}
+.xmas h2 i{color:var(--gold)}
+.xmas p{color:#aab4bd;margin-top:18px;max-width:440px}
+.xmas .pics{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(420px,46vw,620px)}
+.xmas .pics img{width:100%;height:100%;object-fit:cover}
+.xmas .pics img:first-child{grid-row:1/3}
+
+/* ---------- counter ---------- */
+.counter{padding:100px 0}
+.counter .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.counter figure{position:relative}
+.counter figure img{width:100%;height:auto;object-fit:cover}
+.counter figcaption{font-size:.95rem;margin-top:8px}
+.counter figcaption span{color:var(--soft)}
+.c1{grid-column:1/6;grid-row:1/3}.c2{grid-column:6/10}.c3{grid-column:10/13}.c4{grid-column:6/9}.c5{grid-column:9/13}
+.c1 img{aspect-ratio:4/5}.c2 img,.c3 img,.c4 img,.c5 img{aspect-ratio:4/3}
+
+/* ---------- find ---------- */
+.find{background:var(--paper);border-top:1px solid var(--line);padding:90px 0}
+.find .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:center}
+.find img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.find dl{display:grid;grid-template-columns:150px 1fr;margin-top:28px;border-top:1px solid var(--line)}
+.find dt,.find dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.find dt{font:500 .72rem Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding-top:18px}
+.find .btns{margin-top:28px}
+footer{background:var(--sign);color:#8794a0;font:400 .85rem/1.6 Jost,sans-serif;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-weight:500;letter-spacing:.12em}
+
+@media (max-width:900px){
+ .sash{width:150px}
+ .topnav{justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;padding-top:16px;padding-left:160px}
+ .bench .hint b{display:none}.bench .hint i{display:inline}
+ .topnav a{font-size:.66rem}
+ .lettering{margin-right:0;padding-top:70px}
+ .signfoot{position:static;padding:34px 20px 0;text-align:center;margin:0 auto}
+ .sign{min-height:auto;padding-bottom:clamp(170px,42vw,300px)}
+ .loaf{right:50%;transform:translate3d(50%,var(--ly,0px),0);width:min(86vw,520px);bottom:clamp(-110px,-16vw,-50px)}
+ .loaf figcaption{display:none}
+ .slates{padding-top:clamp(90px,22vw,150px)}
+ .slates .head,.awards .grid,.cakes .grid,.xmas .grid,.find .grid{grid-template-columns:1fr}
+ .cakewall{grid-template-columns:repeat(3,1fr)}
+ .counter .grid{grid-template-columns:1fr 1fr}
+ .c1,.c2,.c3,.c4,.c5{grid-column:auto;grid-row:auto}
+ .c1{grid-column:1/3}
+ .c1 img,.c2 img,.c3 img,.c4 img,.c5 img{aspect-ratio:4/3}
+ .find dl{grid-template-columns:110px 1fr}
+ .results div{grid-template-columns:80px 1fr;}
+ .results .p{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for The Mill Bakery. Not the official site: nothing is sent or ordered.</div>
+
+<header class="sign" id="top">
+ <div class="sash" aria-hidden="true"><img src="photos/sash.webp" alt=""><div class="glint"></div></div>
+ <nav class="topnav" aria-label="Main">
+  <a href="#today">Today</a><a href="#awards">Awards</a><a href="#cakes">Cakes</a><a href="#christmas">Christmas</a><a href="#find">Find us</a>
+ </nav>
+ <div class="lettering">
+  <p class="est">EST. 1990</p>
+  <h1>The Mill<br>Bakery<small>@ Paradise Point</small></h1>
+  <p class="love">For the love<br>of bread &amp; coffee</p>
+ </div>
+ <p class="signfoot"><b>Open every day, 5:45 am to 5 pm.</b><br>1 Grice Avenue, Paradise Point, Gold Coast.</p>
+ <figure class="loaf" id="loaf">
+  <img src="photos/rye-and-bagel.webp" alt="The Mill Bakery's floured sourdough rye loaf and a rye bagel" width="1100" height="688">
+  <figcaption>1st place, 680 g sourdough rye<br>2023 Queensland Baking Show</figcaption>
+ </figure>
+</header>
+
+<main>
+<section class="slates" id="today">
+ <div class="wrap head">
+  <h2>Baked out the back,<br><i>written on the slate.</i></h2>
+  <p>Pies, bagels, croissants and cheesecakes come out of our ovens every morning and go straight onto the slates, names chalked by hand. Here is what was on them this week.</p>
+ </div>
+ <div class="rail" id="rail">
+  <figure><img src="photos/slate-bacon-egg-pie.webp" alt="Two bacon and egg pies on a slate" loading="lazy"><figcaption>Bacon Egg Pie <span>a whole egg, baked in</span></figcaption></figure>
+  <figure><img src="photos/slate-french-breakfast-croissant.webp" alt="French breakfast croissant on a slate" loading="lazy"><figcaption>French Breakfast Croissant <span>add bacon</span></figcaption></figure>
+  <figure><img src="photos/slate-bagels.webp" alt="Onion parmesan, dark rye and basil pesto bagels on slates" loading="lazy"><figcaption>Bagels <span>onion parmesan, dark rye, basil pesto</span></figcaption></figure>
+  <figure><img src="photos/slate-rocky-road.webp" alt="Slice of rocky road cheesecake" loading="lazy"><figcaption>Rocky Road Cheesecake <span>by the slice</span></figcaption></figure>
+  <figure><img src="photos/slate-gf-cheesecake.webp" alt="Gluten free rocky road cheesecake with chocolate drip" loading="lazy"><figcaption>Gluten Free Cheesecake <span>rocky road</span></figcaption></figure>
+  <figure><img src="photos/quiches.webp" alt="Quiches fresh from the oven" loading="lazy"><figcaption>Quiches <span>whole or by the slice</span></figcaption></figure>
+  <figure><img src="photos/bread-basket.webp" alt="Basket of sourdough, poppy seed loaves and bagels" loading="lazy"><figcaption>The bread basket <span>sourdough, rolls, bagels</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="awards" id="awards">
+ <div class="wrap grid">
+  <img src="photos/awards-vanilla-slices.webp" alt="Award-winning vanilla slices on a slate beside two gold first place sashes" loading="lazy">
+  <div>
+   <p class="caps" style="color:var(--soft)">Baking Association of Australia</p>
+   <h2 style="margin-top:12px">Three first places<br><i>at one show.</i></h2>
+   <p class="note">At the 2023 Queensland Baking Show the judges tasted the same things you buy at our counter. We came home with three gold sashes.</p>
+   <div class="results">
+    <div><span class="c">Class 8</span><span>680 g sourdough rye</span><span class="p">First place</span></div>
+    <div><span class="c">Class 20</span><span>2 vanilla slices</span><span class="p">First place</span></div>
+    <div><span class="c">Class 22</span><span>2 caramel slices</span><span class="p">First place</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cakes" id="cakes">
+ <div class="wrap grid">
+  <div>
+   <div class="bench"><canvas id="plaque" width="1100" height="1076" aria-label="Cake plaque with your message piped in icing" role="img"></canvas><span class="hint"><b>Type on the right</b><i>Type below</i>, we pipe it here</span></div>
+  </div>
+  <div>
+   <p class="caps" style="color:var(--soft)">Custom cakes</p>
+   <h2 style="margin-top:12px">Tell us what to write.<br><i>We'll pipe it.</i></h2>
+   <p class="intro">Birthdays, christenings, weddings, a Pikachu on top: every cake is made here and written by hand. Try your message on one of our real plaques.</p>
+   <form class="ticket" id="order" novalidate>
+    <h3>Cake order <span>Nº 0412</span></h3>
+    <div class="row2">
+     <div><label for="occ">Occasion</label>
+      <select id="occ"><option>Happy Birthday</option><option>Congratulations</option><option>Happy Anniversary</option><option>Merry Christmas</option><option>Welcome Baby</option><option value="">Just the name</option></select></div>
+     <div><label for="nm">Name on the cake</label><input id="nm" maxlength="12" value="Saskia" autocomplete="off"></div>
+    </div>
+    <label>Icing colour</label>
+    <div class="icing" id="icing">
+     <button type="button" aria-label="Violet" aria-pressed="true" style="--c:#6a5a96" data-c="106,90,150"></button>
+     <button type="button" aria-label="Red" aria-pressed="false" style="--c:#d4574a" data-c="212,87,74"></button>
+     <button type="button" aria-label="Sky blue" aria-pressed="false" style="--c:#79aac0" data-c="121,170,192"></button>
+     <button type="button" aria-label="Leaf green" aria-pressed="false" style="--c:#7fae6a" data-c="127,174,106"></button>
+     <button type="button" aria-label="Chocolate" aria-pressed="false" style="--c:#5a3a28" data-c="90,58,40"></button>
+    </div>
+    <div class="row2">
+     <div><label for="dt">Needed on</label><input id="dt" type="date"></div>
+     <div><label for="sz">Size</label><select id="sz"><option>Serves 10 to 12</option><option>Serves 20</option><option>Serves 30+</option><option>Tiered, let's talk</option></select></div>
+    </div>
+    <label for="th">Flavour, theme, photo idea</label><input id="th" placeholder="e.g. chocolate, blue drip, pearls">
+    <label for="em">Your email</label><input id="em" type="email" placeholder="you@email.com" autocomplete="off">
+    <div class="btns"><button class="btn" type="submit">Send the order</button><button class="btn ghost" type="button" id="repipe">Pipe it again</button></div>
+    <p class="sent" id="sent">Demo only: nothing was sent. On the real site this order lands in the bakery's inbox and we reply to confirm.</p>
+   </form>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="cakewall">
+   <img src="photos/cake-19.webp" alt="Two tier Happy Birthday cake with Pikachu" loading="lazy">
+   <img src="photos/cake-21.webp" alt="Bambi cake with lollies" loading="lazy">
+   <img src="photos/cake-22.webp" alt="Blue drip cake with shells for Athena" loading="lazy">
+   <img src="photos/cake-34.webp" alt="Three tier wedding cake with white roses" loading="lazy">
+   <img src="photos/cake-24.webp" alt="Pink cake with piped roses" loading="lazy">
+   <img src="photos/cake-44.webp" alt="Avengers cake with a hammer" loading="lazy">
+   <p>All cakes above were made at The Mill. Wedding cakes too: ask us for a tasting.</p>
+  </div>
+ </div>
+</section>
+
+<section class="xmas" id="christmas">
+ <div class="wrap grid">
+  <div>
+   <p class="caps" style="color:var(--gold)">December at the Mill</p>
+   <h2 style="margin-top:12px;color:#fff">Christmas,<br><i>baked in Paradise Point.</i></h2>
+   <p>Yule logs dusted with snowflakes, shortbread trees, Christmas cakes in gift boxes. Tell us how many people you are feeding and when you are picking up.</p>
+   <div class="btns"><a class="btn" style="background:var(--gold);color:var(--sign)" href="#cakes">Ask for a Christmas order</a></div>
+  </div>
+  <div class="pics">
+   <img src="photos/yule-log.webp" alt="Chocolate yule log with snowflakes" loading="lazy">
+   <img src="photos/christmas-tree-cookies.webp" alt="Christmas tree cookies and fruit cake" loading="lazy">
+   <img src="photos/christmas-cake.webp" alt="Christmas cake with snowflakes and pine cones" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="counter">
+ <div class="wrap">
+  <h2>Also at <i>the counter.</i></h2>
+  <div class="grid">
+   <figure class="c1"><img src="photos/newbies-board.webp" alt="Chalkboard: Newbies at the Mill, ciabatta, pumpkin bread, Turkish bread" loading="lazy"><figcaption>Newbies on the board <span>ciabatta, pumpkin bread, Turkish bread, Saturdays only</span></figcaption></figure>
+   <figure class="c2"><img src="photos/flat-white.webp" alt="Flat white with latte art" loading="lazy"><figcaption>Coffee <span>from 5:45 every morning</span></figcaption></figure>
+   <figure class="c3"><img src="photos/table.webp" alt="Table with roses, coffee and cheesecake" loading="lazy"><figcaption>Stay a while</figcaption></figure>
+   <figure class="c4"><img src="photos/scones.webp" alt="Fresh scones" loading="lazy"><figcaption>Scones</figcaption></figure>
+   <figure class="c5"><img src="photos/sushi.webp" alt="Fresh sushi rolls" loading="lazy"><figcaption>Sushi rolls <span>made fresh</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="find" id="find">
+ <div class="wrap grid">
+  <img src="photos/bacon-egg-roll.webp" alt="Bacon and egg roll on a slate by the window" loading="lazy">
+  <div>
+   <h2>Come in <i>early.</i></h2>
+   <p style="color:var(--soft);margin-top:14px;max-width:460px">The first bread is out before the sun comes up over the Broadwater. Things sell out, so the earlier the better.</p>
+   <dl>
+    <dt>Address</dt><dd>1 Grice Avenue, Paradise Point QLD 4216</dd>
+    <dt>Open</dt><dd>Every day, 5:45 am to 5 pm</dd>
+    <dt>Phone</dt><dd><a href="tel:+61755775664">07 5577 5664</a></dd>
+    <dt>Since</dt><dd>1990</dd>
+   </dl>
+   <div class="btns">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Mill+Bakery+1+Grice+Ave+Paradise+Point" target="_blank" rel="noopener">Directions</a>
+    <a class="btn ghost" href="https://www.facebook.com/MillBakeryandCafeatParadisePoint/" target="_blank" rel="noopener">Facebook</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><b>THE MILL BAKERY</b> @ Paradise Point · for the love of bread &amp; coffee</span><span>Demo website by JoDev Digital</span></div></footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* satin glint on the real sash follows the pointer */
+const sash=document.querySelector('.sash');
+addEventListener('pointermove',e=>{const g=20+e.clientX/innerWidth*60;sash.style.setProperty('--g',g.toFixed(1)+'%')},{passive:true});
+/* loaf drifts a little with scroll */
+const loaf=document.getElementById('loaf');
+if(!reduce)addEventListener('scroll',()=>{const y=Math.min(scrollY,700);loaf.style.setProperty('--ly',(y*-.08).toFixed(1)+'px')},{passive:true});
+
+/* drag the slate rail */
+const rail=document.getElementById('rail');let down=false,sx=0,sl=0,moved=0;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;moved=Math.abs(e.clientX-sx);rail.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{if(!down)return;down=false;rail.classList.remove('drag')});
+
+/* ---------- icing piped onto the real plaque ---------- */
+const cv=document.getElementById('plaque'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+const base=new Image();base.src='photos/plaque-blank.jpg';
+const occ=document.getElementById('occ'),nm=document.getElementById('nm');
+let col=[106,90,150],layers=[],t0=0,raf=0;
+const CX=548,AREA=600;
+function blur(src,w,h,r){ // separable box blur x3
+ let a=src,b=new Float32Array(w*h);
+ for(let k=0;k<3;k++){
+  for(let y=0;y<h;y++){let s=0,o=y*w;for(let x=-r;x<=r;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];
+   for(let x=0;x<w;x++){b[o+x]=s/(2*r+1);s+=a[o+Math.min(w-1,x+r+1)]-a[o+Math.max(0,x-r)]}}
+  const c=new Float32Array(w*h);
+  for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=b[Math.min(h-1,Math.max(0,y))*w+x];
+   for(let y=0;y<h;y++){c[y*w+x]=s/(2*r+1);s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x]}}
+  a=c}
+ return a}
+function line(text,font,size,lw,cy,track){
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ g.font=size+'px '+font;let tw=g.measureText(text).width+(track||0)*text.length;
+ let s=size;if(tw>AREA){s=size*AREA/tw;g.font=s+'px '+font;tw=g.measureText(text).width+(track||0)*text.length*s/size}
+ lw=lw*Math.max(.75,s/size);
+ const pad=Math.ceil(lw*3),w=Math.ceil(tw+pad*2),h=Math.ceil(s*1.5+pad*2);
+ c.width=w;c.height=h;g.font=s+'px '+font;g.textBaseline='middle';g.lineJoin='round';g.lineCap='round';
+ g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=lw;
+ if(track){let x=pad;for(const ch of text){g.strokeText(ch,x,h/2);g.fillText(ch,x,h/2);x+=g.measureText(ch).width+track*s/size}}
+ else{g.strokeText(text,pad,h/2);g.fillText(text,pad,h/2)}
+ const d=g.getImageData(0,0,w,h).data,al=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++)al[i]=d[i*4+3]/255;
+ // height field: rounded tube + hand wobble
+ const hf=blur(al,w,h,Math.max(2,Math.round(lw*.32)));
+ const out=g.createImageData(w,h),o=out.data;
+ const L=[-.45,-.62,.64],Hh=[-.25,-.34,.9];const nL=Math.hypot(...Hh);Hh[0]/=nL;Hh[1]/=nL;Hh[2]/=nL;
+ const k=lw*.9;
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=y*w+x,a=al[i];if(a<.02)continue;
+  const wob=1+.12*Math.sin(x*.045+y*.02)*Math.sin(x*.013-y*.031);
+  let nx=-(hf[i+1]-hf[i-1])*k*wob,ny=-(hf[i+w]-hf[i-w])*k*wob,nz=1;const n=Math.hypot(nx,ny,nz);nx/=n;ny/=n;nz/=n;
+  const dif=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);
+  const sp=Math.pow(Math.max(0,nx*Hh[0]+ny*Hh[1]+nz*Hh[2]),28)*.55;
+  const sh=.38+.78*dif;
+  o[i*4]=Math.min(255,col[0]*sh+sp*255);o[i*4+1]=Math.min(255,col[1]*sh+sp*245);o[i*4+2]=Math.min(255,col[2]*sh+sp*235);
+  o[i*4+3]=Math.min(255,a*290)}
+ g.putImageData(out,0,0);
+ return {c,x:CX-w/2,y:cy-h/2,w,h,pad}}
+function build(){
+ const o=occ.value,n=nm.value.trim();
+ layers=[];
+ if(o&&n){layers.push(line(o,'Sacramento',190,10,400,0));layers.push(line(n.toUpperCase(),'Quicksand',128,15,610,14))}
+ else if(o){layers.push(line(o,'Sacramento',210,11,505,0))}
+ else if(n){layers.push(line(n.toUpperCase(),'Quicksand',150,17,505,16))}
+}
+function draw(p){
+ ctx.clearRect(0,0,W,H);
+ const tot=layers.reduce((s,l)=>s+l.w,0)||1;let acc=0;
+ for(const l of layers){
+  const f=Math.max(0,Math.min(1,(p*tot-acc)/l.w));acc+=l.w;if(f<=0)continue;
+  ctx.save();ctx.beginPath();ctx.rect(l.x,l.y,l.pad+(l.w-l.pad)*f,l.h);ctx.clip();
+  ctx.shadowColor='rgba(70,48,20,.42)';ctx.shadowBlur=9;ctx.shadowOffsetX=5;ctx.shadowOffsetY=8;
+  ctx.drawImage(l.c,l.x,l.y);ctx.restore()}
+}
+function pipe(){
+ build();cancelAnimationFrame(raf);
+ if(reduce){draw(1);return}
+ const dur=900+layers.reduce((s,l)=>s+l.w,0)*2.2;t0=performance.now();
+ const step=t=>{const p=Math.min(1,(t-t0)/dur);draw(p);if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+let tm=0;const soon=()=>{clearTimeout(tm);tm=setTimeout(pipe,380)};
+occ.addEventListener('change',pipe);nm.addEventListener('input',soon);
+document.getElementById('repipe').addEventListener('click',pipe);
+document.querySelectorAll('#icing button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#icing button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+ col=b.dataset.c.split(',').map(Number);pipe()}));
+document.getElementById('order').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block'});
+const dt=document.getElementById('dt');const d=new Date(Date.now()+5*864e5);dt.min=new Date().toISOString().slice(0,10);dt.value=d.toISOString().slice(0,10);
+Promise.all([document.fonts.load('190px Sacramento'),document.fonts.load('128px Quicksand')]).then(()=>{
+ let started=false;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;pipe()}},{threshold:.35});io.observe(cv)});
+})();
+</script>
+</body>
+</html>
