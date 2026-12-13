@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1110">
+<title>Olivia · Boire &amp; Manger, Grand-Place de Tournai (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Yellowtail&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1110;--ink2:#181b19;--mint:#8fe3d3;--mint-d:#5cc4b1;--orange:#f08a24;--cream:#f5efe4;--grey:#9aa29e;
+--serif:"Italiana",serif;--script:"Yellowtail",cursive;--sans:"Manrope",system-ui,sans-serif;--chalk:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--orange) var(--ink)}
+::selection{background:var(--orange);color:var(--ink)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.demo{background:var(--mint);color:var(--ink);font-size:12.5px;text-align:center;padding:7px 12px;font-weight:600}
+
+/* wordmark, d'après leur logo */
+.mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none;color:var(--cream)}
+.mark b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:.14em}
+.mark i{font-family:var(--script);font-style:normal;color:var(--orange);font-size:19px;margin-top:-6px}
+header{position:sticky;top:0;z-index:20;background:rgba(15,17,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+nav{display:flex;gap:28px;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+nav a{color:var(--cream);text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--mint)}
+.book{background:var(--orange);color:var(--ink);font-weight:800;font-size:14px;padding:11px 16px;border-radius:999px}
+@media(max-width:880px){nav{display:none}}
+
+/* héros : leur néon */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 96px)}
+.hero .ph{position:relative;background:#000}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .tx{display:flex;flex-direction:column;justify-content:flex-end;padding:56px 56px 60px}
+.hero .addr{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:700}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.2vw,96px);line-height:.98;margin:18px 0 22px;letter-spacing:.01em}
+h1 em{font-family:var(--script);font-style:normal;color:var(--orange);font-size:.82em;letter-spacing:0}
+.hero p{font-size:17px;line-height:1.6;max-width:470px;color:#d9d3c7}
+.hero .ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.ghost{border:1px solid rgba(245,239,228,.35);padding:11px 16px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:var(--cream)}
+@media(max-width:880px){.hero{grid-template-columns:1fr;min-height:0}.hero .ph{height:62vh}.hero .tx{padding:34px 20px 46px}}
+
+/* la journée sur la terrasse */
+.jour{background:var(--ink2);padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1}
+h2 em{font-family:var(--script);font-style:normal;color:var(--orange)}
+.head p{max-width:430px;color:#cfc9bd;line-height:1.6;font-size:15.5px}
+.terr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:50px;align-items:center}
+@media(max-width:880px){.terr{grid-template-columns:1fr;gap:26px}}
+.stage{position:relative;border-radius:4px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.stage canvas{display:block;width:100%;height:auto}
+.clock{position:absolute;left:16px;top:16px;font-family:var(--serif);font-size:44px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.clock small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mint);margin-top:6px}
+.scrub{margin-top:18px;position:relative}
+.scrub input{width:100%;-webkit-appearance:none;appearance:none;height:30px;background:transparent}
+.scrub input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#f5d58a,#f08a24 55%,#2a3e6a)}
+.scrub input::-moz-range-track{height:2px;background:linear-gradient(90deg,#f5d58a,#f08a24 55%,#2a3e6a)}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);margin-top:-10px;box-shadow:0 0 0 5px rgba(240,138,36,.35)}
+.scrub input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cream);border:0}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--grey);font-weight:600;margin-top:4px}
+.ticks button{color:var(--grey);font-weight:700}
+.ticks button.on{color:var(--orange)}
+.moment{min-height:330px}
+.moment .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:800}
+.moment h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,50px);line-height:1.02;margin:12px 0 16px}
+.moment p{color:#d6d0c4;line-height:1.65;font-size:16px;max-width:470px}
+.moment .price{display:inline-block;margin-top:18px;font-family:var(--script);color:var(--orange);font-size:32px}
+.moment .thumbs{display:flex;gap:10px;margin-top:22px}
+.moment .thumbs img{width:96px;height:120px;object-fit:cover;border-radius:3px}
+.fade{animation:fd .5s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ardoise du lunch */
+.lunch{padding:100px 0;background:var(--ink)}
+.lunch .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+@media(max-width:880px){.lunch .grid{grid-template-columns:1fr;gap:30px}}
+.slate{position:relative;border:14px solid #6b4a2b;border-radius:6px;box-shadow:inset 0 0 0 2px #4a321c,0 30px 60px -30px #000;background:#1d2420;aspect-ratio:4/4.6;overflow:hidden;touch-action:none;cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='30'><rect x='2' y='4' rx='5' width='40' height='22' fill='%23f2d48b' stroke='%23996b2e' stroke-width='2'/><rect x='2' y='4' width='40' height='8' rx='4' fill='%238fe3d3'/></svg>") 22 15,grab}
+.slate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slate canvas{position:absolute;inset:0;width:100%;height:100%}
+.slate .tag{position:absolute;right:10px;bottom:10px;background:rgba(15,17,16,.8);font-size:12px;font-weight:700;padding:6px 9px;border-radius:3px;z-index:3;transition:opacity .3s}
+.dishes{list-style:none;border-top:1px solid rgba(255,255,255,.12);margin-top:26px}
+.dishes li button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.dishes li span{font-family:var(--serif);font-size:24px}
+.dishes li small{color:var(--grey);font-size:13px;white-space:nowrap}
+.dishes li button[aria-pressed=true] span{color:var(--orange)}
+.lunch .formule{margin-top:24px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lunch .formule b{font-family:var(--script);font-size:46px;color:var(--orange);font-weight:400}
+.lunch .formule span{color:#d6d0c4}
+
+/* planches */
+.planches{background:var(--cream);color:var(--ink);padding:100px 0}
+.planches h2 em{color:#d06d0c}
+.pl{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:0;border-top:1px solid #cfc6b5;margin-top:36px}
+.pl figure{padding:24px 22px 0;border-right:1px solid #cfc6b5}
+.pl figure:first-child{padding-left:0}.pl figure:last-child{border:0;padding-right:0}
+.pl img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.pl figure:first-child img{aspect-ratio:4/3.3}
+.pl figcaption{padding:14px 0 6px}
+.pl figcaption b{font-family:var(--serif);font-weight:400;font-size:28px;display:block}
+.pl figcaption span{font-size:14px;color:#5b5a53;line-height:1.5;display:block;margin-top:4px}
+@media(max-width:880px){.pl{grid-template-columns:1fr}.pl figure{padding:22px 0;border-right:0;border-bottom:1px solid #cfc6b5}}
+
+/* soirées */
+.soirees{padding:100px 0 90px;background:var(--ink2);overflow:hidden}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px max(20px,calc((100% - 1200px)/2));scrollbar-width:thin}
+.rail figure{flex:0 0 auto;width:min(290px,70vw);scroll-snap-align:start}
+.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.rail figcaption{font-size:13.5px;color:#cfc9bd;margin-top:10px;line-height:1.45}
+.rail figcaption b{color:var(--cream);display:block;font-size:14.5px}
+.quote{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.quote blockquote{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);line-height:1.2}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--mint);margin-top:16px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.quote img{border-radius:3px}
+@media(max-width:880px){.quote{grid-template-columns:1fr}}
+
+/* infos */
+.infos{padding:90px 0 70px}
+.infos .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;border-top:1px solid rgba(255,255,255,.15);padding-top:34px}
+.infos h4{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.infos p,.infos li{font-size:16px;line-height:1.7;color:#ddd7cb;list-style:none}
+.infos .big{font-family:var(--serif);font-size:38px;line-height:1.05;color:var(--cream)}
+@media(max-width:880px){.infos .wrap{grid-template-columns:1fr;gap:26px}}
+footer{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;font-size:12.5px;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mint)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,240%);visibility:hidden;background:var(--cream);color:var(--ink);padding:13px 18px;border-radius:999px;font-size:14px;font-weight:600;z-index:90;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital. Aucune réservation ni message n'est réellement envoyé.</div>
+<header><div class="wrap bar">
+  <a class="mark" href="#top" aria-label="Olivia, Boire et Manger"><b>OLIVIA</b><i>Boire &amp; Manger</i></a>
+  <nav aria-label="Navigation"><a href="#journee">La terrasse</a><a href="#lunch">Lunch</a><a href="#planches">Planches</a><a href="#soirees">Soirées</a><a href="#infos">Infos</a></nav>
+  <button class="book" data-demo="La demande de réservation arriverait dans votre boîte mail.">Réserver</button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="ph"><img src="img/neon.webp" alt="Le néon Boire & Manger sur le mur végétal d'Olivia, avec boissons et dessert" width="1200" height="1200"></div>
+  <div class="tx">
+    <span class="addr">Grand-Place 9 · Tournai</span>
+    <h1>Un bar, un resto,<br><em>un état d'esprit.</em></h1>
+    <p>Bar convivial et cuisine de découverte, face au beffroi. Lunch le midi, planches à partager, bar à spritz, et des soirées live quand Tournai a envie de sortir.</p>
+    <div class="ctas"><button class="book" data-demo="La demande de réservation arriverait dans votre boîte mail.">Réserver une table</button><a class="ghost" href="#journee">Voir la terrasse</a></div>
+  </div>
+</section>
+
+<section class="jour" id="journee">
+  <div class="wrap">
+    <div class="head"><h2>La Grand-Place,<br><em>heure par heure</em></h2><p>Glissez le long de la journée : la lumière tourne sur la terrasse, les guirlandes s'allument, le néon prend le relais. À chaque heure, ce qui vous attend chez Olivia.</p></div>
+    <div class="terr">
+      <div>
+        <div class="stage" id="stage"><canvas id="sc" width="918" height="1000" aria-label="La terrasse d'Olivia sur la Grand-Place, lumière selon l'heure"></canvas><div class="clock" id="clock">12h00<small>Tournai</small></div></div>
+        <div class="scrub"><input type="range" id="hour" min="11" max="24" step="0.05" value="12.5" aria-label="Heure de la journée">
+          <div class="ticks"><button data-h="12.3">Midi</button><button data-h="16">Après-midi</button><button data-h="19.2">Apéro</button><button data-h="22.5">Soirée</button></div></div>
+      </div>
+      <div class="moment" id="moment" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="lunch" id="lunch">
+  <div class="wrap grid">
+    <div class="slate" id="slate"><img id="dishImg" src="img/espadon.webp" alt=""><canvas id="chalk"></canvas><span class="tag" id="slateTag">Effacez l'ardoise ↔</span></div>
+    <div>
+      <h2>Le lunch,<br><em>du lundi au vendredi</em></h2>
+      <p style="color:#d6d0c4;line-height:1.65;margin-top:18px;max-width:460px">Le chef écrit le plat du moment à la craie. Passez l'éponge pour le découvrir, comme en salle.</p>
+      <ul class="dishes" id="dishes">
+        <li><button aria-pressed="true" data-i="0"><span>Espadon grillé &amp; cannellonis aux aubergines</span><small>plat du moment</small></button></li>
+        <li><button aria-pressed="false" data-i="1"><span>Le lunch du moment</span><small>selon le marché</small></button></li>
+        <li><button aria-pressed="false" data-i="2"><span>Le plat du jour</span><small>du soleil dans l'assiette</small></button></li>
+      </ul>
+      <div class="formule"><b>19,50 €</b><span>le plat, son petit café et sa mini gourmandise.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="planches" id="planches">
+  <div class="wrap">
+    <h2>Les planches<br><em>à partager</em></h2>
+    <div class="pl">
+      <figure><img src="img/raclette.webp" alt="Grande planche d'hiver : raclette, charcuterie, pommes de terre" loading="lazy" width="1100" height="822"><figcaption><b>La saison du fromage</b><span>Fondue, raclette, charcuterie, pommes de terre, tartiflette. « I love cheese », dit le chef.</span></figcaption></figure>
+      <figure><img src="img/savoyarde.webp" alt="La planche savoyarde" loading="lazy" width="640" height="886"><figcaption><b>Savoyarde</b><span>Pour ceux qui ont un penchant, voire un très gros penchant, savoyard.</span></figcaption></figure>
+      <figure><img src="img/orientale.webp" alt="La planche orientale en terrasse sur la Grand-Place" loading="lazy" width="640" height="1136"><figcaption><b>Orientale</b><span>Une petite pause soleil, face à la Grand-Place.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="soirees" id="soirees">
+  <div class="wrap head"><h2>Les soirées<br><em>chez Olivia</em></h2><p>Live band, DJ set, menus de fête : les affiches de la maison, publiées automatiquement depuis Instagram.</p></div>
+  <div class="rail" tabindex="0" aria-label="Affiches des soirées">
+    <figure><img src="img/affiche-nouvel-an.webp" alt="Affiche Nouvel An 2027, menu et soirée" loading="lazy"><figcaption><b>Nouvel An 2027</b>Menu &amp; party sur la Grand-Place.</figcaption></figure>
+    <figure><img src="img/affiche-noel.webp" alt="Affiche Oli Therapy, soirée d'ouverture du marché de Noël" loading="lazy"><figcaption><b>Oli Therapy</b>Soirée d'ouverture du marché de Noël.</figcaption></figure>
+    <figure><img src="img/affiche-3ans.webp" alt="Affiche des 3 ans d'Olivia" loading="lazy"><figcaption><b>Olivia a 3 ans</b>Live band, DJ set, merci à vous.</figcaption></figure>
+    <figure><img src="img/affiche-live.webp" alt="Affiche Live is Life" loading="lazy"><figcaption><b>Live is Life</b>« Réserve-nous ta soirée et profite du set ! »</figcaption></figure>
+  </div>
+  <div class="wrap quote">
+    <blockquote>« On rit, on observe, on savoure, on y refait le monde. C'est pas juste un établissement, c'est presque un état d'esprit. »<cite>Olivia, sur Instagram</cite></blockquote>
+    <img src="img/soiree.webp" alt="Toute une tablée de clients d'Olivia qui lèvent les bras" loading="lazy" width="1300" height="865">
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div><h4>Adresse</h4><p class="big">Grand-Place 9<br>7500 Tournai</p></div>
+    <div><h4>Chez Olivia</h4><ul><li>Lunch du lundi au vendredi midi</li><li>Bar à spritz &amp; planches</li><li>Soirées live annoncées sur Instagram</li></ul></div>
+    <div><h4>Suivre</h4><ul><li>Instagram @olivia_boire.et.manger</li><li>Facebook « Olivia Boire &amp; Manger »</li></ul></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Olivia, Boire &amp; Manger · Tournai</span><span>Maquette réalisée par <a href="https://jodevdigital.com" rel="noopener">JoDev Digital</a>. Photos : Instagram d'Olivia.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m+' (démo)';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.demo)));
+
+/* ===== La terrasse heure par heure ===== */
+const MOMENTS=[
+ {from:11,to:14.5,k:'Midi',t:'Le lunch en terrasse',p:'Du lundi au vendredi, le plat du moment, un petit café et une mini gourmandise, face au beffroi.',price:'19,50 €',th:['espadon.webp','lunch-moment.webp','plat-du-jour.webp']},
+ {from:14.5,to:18,k:'Après-midi',t:'Une pause au soleil',p:'Un gin tonic, une crêpe poire et chantilly, la Grand-Place pour décor. On observe, on savoure.',th:['gin.webp','creme-poire.webp']},
+ {from:18,to:21,k:'Apéro',t:'Bar à spritz & planches',p:'Les guirlandes s\'allument : spritz, planche savoyarde ou orientale, à partager entre amis.',th:['savoyarde.webp','orientale.webp']},
+ {from:21,to:24.1,k:'Soirée',t:'Live band & DJ set',p:'Les soirs de fête, le néon « Boire & Manger » prend le relais. Programme et réservations sur Instagram.',th:['affiche-live.webp','affiche-3ans.webp']}
+];
+const cv=$('#sc'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;const ph=new Image();ph.src='img/terrasse.jpg';
+// guirlande : ampoules sur une chaînette, petit balancement (ressort)
+const bulbs=[];for(let i=0;i<15;i++){const u=i/14;bulbs.push({u,a:0,v:0})}
+let wind=0,hour=12.5,shown=-1,neonOn=false,flick=0;
+function chain(u){const x=-30+u*(W+60),sag=95;return [x,70+sag*4*u*(1-u)+ (u>.5?18:0)*0]}
+function lightAt(h){ // 0 jour plein, 1 nuit
+  if(h<16)return 0; if(h<20.5)return (h-16)/4.5; return 1}
+function warmAt(h){ // lumière dorée autour de 18-20h
+  return Math.max(0,1-Math.abs(h-18.6)/2.4)}
+function render(){
+  if(!ph.complete)return;
+  const n=lightAt(hour),g=warmAt(hour);
+  cx.save();cx.filter=`brightness(${1-n*.62}) saturate(${1+g*.35-n*.25}) contrast(${1+n*.08})`;
+  // le cadre suit le verre de Lillet et la place
+  cx.drawImage(ph,0,ph.height-H*ph.width/W,ph.width,H*ph.width/W,0,0,W,H);cx.restore();
+  // ciel : dorée puis bleu nuit (multiply sur le haut)
+  cx.save();cx.globalCompositeOperation='multiply';let sk=cx.createLinearGradient(0,0,0,H*.62);
+  sk.addColorStop(0,`rgba(${255-n*200|0},${230-n*170-g*60|0},${210-n*90-g*120|0},1)`);sk.addColorStop(1,'rgba(255,255,255,1)');cx.fillStyle=sk;cx.fillRect(0,0,W,H*.62);cx.restore();
+  if(g>0){cx.save();cx.globalCompositeOperation='soft-light';cx.fillStyle=`rgba(255,150,40,${g*.55})`;cx.fillRect(0,0,W,H);cx.restore()}
+  // halo de lumière chaude à la table (bougie / terrasse)
+  if(n>.2){cx.save();cx.globalCompositeOperation='screen';const tg=cx.createRadialGradient(W*.45,H*.78,10,W*.45,H*.78,W*.6);tg.addColorStop(0,`rgba(255,170,80,${.35*n})`);tg.addColorStop(1,'rgba(255,170,80,0)');cx.fillStyle=tg;cx.fillRect(0,0,W,H);cx.restore()}
+  // guirlande
+  const on=Math.max(0,Math.min(1,(hour-18.2)/.6));
+  cx.save();cx.strokeStyle=`rgba(20,20,20,${.55+.3*n})`;cx.lineWidth=2;cx.beginPath();
+  bulbs.forEach((b,i)=>{const [x,y]=chain(b.u);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();
+  bulbs.forEach((b,i)=>{const [x,y]=chain(b.u);cx.save();cx.translate(x,y);cx.rotate(b.a);
+    cx.strokeStyle='rgba(20,20,20,.8)';cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,14);cx.stroke();
+    const flickr=on*(.88+.12*Math.sin(perf/180+i*1.7));
+    if(on>0){const hg=cx.createRadialGradient(0,24,0,0,24,46);hg.addColorStop(0,`rgba(255,210,130,${.85*flickr})`);hg.addColorStop(1,'rgba(255,170,60,0)');cx.globalCompositeOperation='screen';cx.fillStyle=hg;cx.fillRect(-46,-22,92,92);cx.globalCompositeOperation='source-over'}
+    cx.fillStyle=on>0?`rgb(255,${220-40*(1-flickr)|0},${150})`:'rgba(235,235,225,.85)';cx.beginPath();cx.ellipse(0,24,7,10,0,0,7);cx.fill();cx.restore()});
+  cx.restore();
+  // néon « Boire & Manger », comme celui de la salle
+  const nOn=hour>=21;if(nOn!==neonOn){neonOn=nOn;flick=nOn?14:0}
+  let alpha=nOn?1:0;if(flick>0){alpha=(flick%3===0)?.15:1;flick--}
+  if(alpha>0){cx.save();cx.translate(W-40,H*.30);cx.rotate(-.12);cx.font='88px Yellowtail';cx.textAlign='right';
+    cx.shadowColor='rgba(255,120,20,.95)';cx.shadowBlur=36*alpha;cx.fillStyle=`rgba(255,190,110,${alpha})`;cx.fillText('Boire',0,0);cx.fillText('& Manger',-10,86);
+    cx.shadowBlur=12;cx.fillStyle=`rgba(255,236,200,${alpha})`;cx.fillText('Boire',0,0);cx.fillText('& Manger',-10,86);cx.restore()}
+  // vignette
+  const vg=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.25+.35*n})`);cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+}
+let perf=0;
+function loop(t){perf=t;
+  bulbs.forEach((b,i)=>{b.v+=(-b.a*.06)+wind*.004*(Math.sin(i*1.3)+1.2);b.v*=.94;b.a+=b.v});wind*=.9;
+  render();requestAnimationFrame(loop)}
+ph.onload=()=>requestAnimationFrame(loop);
+function setHour(h,fromUser){hour=Math.max(11,Math.min(24,h));$('#hour').value=hour;
+  const hh=Math.floor(hour)%24,mm=Math.round((hour%1)*60/5)*5;$('#clock').firstChild.textContent=`${hh}h${String(mm%60).padStart(2,'0')}`;
+  const i=MOMENTS.findIndex(m=>hour>=m.from&&hour<m.to);if(i!==shown){shown=i;const m=MOMENTS[i];
+    $('#moment').innerHTML=`<div class="fade"><span class="k">${m.k}</span><h3>${m.t}</h3><p>${m.p}</p>${m.price?`<span class="price">${m.price}</span>`:''}<div class="thumbs">${m.th.map(s=>`<img src="img/${s}" alt="" loading="lazy">`).join('')}</div></div>`;
+    document.querySelectorAll('.ticks button').forEach((b,k)=>b.classList.toggle('on',k===i))}}
+$('#hour').addEventListener('input',e=>{const nv=+e.target.value;wind+=(nv-hour)*40;setHour(nv,true)});
+document.querySelectorAll('.ticks button').forEach(b=>b.addEventListener('click',()=>{const target=+b.dataset.h,start=hour,t0=performance.now();
+  (function an(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);const nv=start+(target-start)*e;wind+=(nv-hour)*30;setHour(nv);if(k<1)requestAnimationFrame(an)})(t0)}));
+// glisser directement sur la photo
+let drag=null;const st=$('#stage');
+st.addEventListener('pointerdown',e=>{drag={x:e.clientX,h:hour};st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!drag)return;const r=st.getBoundingClientRect();const nv=drag.h+(e.clientX-drag.x)/r.width*9;wind+=(nv-hour)*40;setHour(nv,true)});
+st.addEventListener('pointerup',()=>drag=null);st.addEventListener('pointercancel',()=>drag=null);
+// heure réelle de Tournai à l'ouverture
+(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'}));let h=d.getHours()+d.getMinutes()/60;if(h<11)h=12.3;setHour(h)})();
+
+/* ===== Ardoise à effacer ===== */
+const DISHES=[{img:'espadon.webp',l:['Espadon grillé','& cannellonis','aux aubergines']},{img:'lunch-moment.webp',l:['Lunch','du moment']},{img:'plat-du-jour.webp',l:['Plat du jour','du soleil','dans l\'assiette']}];
+const sl=$('#slate'),ch=$('#chalk'),kx=ch.getContext('2d');let cur=0,wiped=0,last=null;
+function sizeSlate(){const r=sl.getBoundingClientRect();ch.width=r.width*devicePixelRatio;ch.height=r.height*devicePixelRatio;drawChalk()}
+function noise(){const id=kx.createImageData(ch.width,ch.height),d=id.data;for(let i=0;i<d.length;i+=4){const v=26+Math.random()*16;d[i]=v-2;d[i+1]=v+6;d[i+2]=v;d[i+3]=255}kx.putImageData(id,0,0)}
+function drawChalk(){const w=ch.width,h=ch.height,s=devicePixelRatio;kx.globalCompositeOperation='source-over';noise();
+  // traces d'anciens coups d'éponge
+  kx.fillStyle='rgba(255,255,255,.035)';for(let i=0;i<9;i++){kx.beginPath();kx.ellipse(Math.random()*w,Math.random()*h,120*s,40*s,Math.random()*3,0,7);kx.fill()}
+  kx.fillStyle='rgba(244,240,230,.92)';kx.textAlign='center';kx.shadowColor='rgba(255,255,255,.35)';kx.shadowBlur=2*s;
+  kx.font=`700 ${Math.round(w*.075)}px Caveat`;kx.fillText('Lunch du moment',w/2,h*.17);
+  kx.strokeStyle='rgba(244,240,230,.6)';kx.lineWidth=2*s;kx.beginPath();kx.moveTo(w*.28,h*.21);kx.quadraticCurveTo(w*.5,h*.235,w*.72,h*.205);kx.stroke();
+  kx.font=`500 ${Math.round(w*.095)}px Caveat`;DISHES[cur].l.forEach((t,i)=>kx.fillText(t,w/2,h*(.4+i*.12)));
+  kx.fillStyle='rgba(240,138,36,.95)';kx.font=`700 ${Math.round(w*.1)}px Caveat`;kx.fillText('19,50 €',w/2,h*.84);
+  kx.fillStyle='rgba(143,227,211,.9)';kx.font=`500 ${Math.round(w*.05)}px Caveat`;kx.fillText('plat · café · mignardise',w/2,h*.92);
+  kx.shadowBlur=0;wiped=0;$('#slateTag').style.opacity=1}
+function wipe(x,y){const s=devicePixelRatio;kx.globalCompositeOperation='destination-out';
+  const r=46*s;const g=kx.createRadialGradient(x,y,r*.2,x,y,r);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');kx.fillStyle=g;
+  if(last){const dx=x-last[0],dy=y-last[1],n=Math.max(1,Math.hypot(dx,dy)/(r*.3));for(let i=0;i<=n;i++){const px=last[0]+dx*i/n,py=last[1]+dy*i/n;kx.save();kx.translate(px,py);kx.fillStyle=g;kx.translate(-x,-y);kx.fillRect(x-r,y-r,r*2,r*2);kx.restore()}}
+  last=[x,y];wiped++;if(wiped>8)$('#slateTag').style.opacity=0;squeak()}
+let AC,sq=0;function squeak(){const now=performance.now();if(now-sq<70)return;sq=now;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.5*(1-i/d.length);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*500;f.Q.value=1.2;const g=AC.createGain();g.gain.value=.12;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
+const pos=e=>{const r=ch.getBoundingClientRect();return[(e.clientX-r.left)*devicePixelRatio,(e.clientY-r.top)*devicePixelRatio]};
+let down=false;ch.addEventListener('pointerdown',e=>{down=true;last=null;ch.setPointerCapture(e.pointerId);wipe(...pos(e))});
+ch.addEventListener('pointermove',e=>{if(down)wipe(...pos(e))});
+['pointerup','pointercancel'].forEach(t=>ch.addEventListener(t,()=>{down=false;last=null}));
+document.querySelectorAll('#dishes button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;document.querySelectorAll('#dishes button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#dishImg').src='img/'+DISHES[cur].img;drawChalk()}));
+Promise.all(['700 40px Caveat','500 40px Caveat','40px Yellowtail'].map(f=>document.fonts.load(f))).catch(()=>{}).then(sizeSlate);addEventListener('resize',()=>{clearTimeout(sl._t);sl._t=setTimeout(sizeSlate,150)});
+})();
+</script>
+</body>
+</html>
