@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pancho Cafe · Italian café open 24 hours (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Montserrat:wght@400;500;600;700;800&family=Courgette&display=swap" rel="stylesheet">
+<style>
+:root{--or:#f27a1f;--or2:#e8661a;--br:#3a1e12;--cream:#fbf1e4;--wall:#e7dccb;--wall2:#d8cab4;--ink:#2b1a12;--mute:#7a5f4c;--gold:#c99a3c;
+--serif:'Playfair Display',Georgia,serif;--sans:Montserrat,system-ui,sans-serif;--script:Courgette,cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--or);color:#fff}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--wall)}::-webkit-scrollbar-thumb{background:var(--or);border-radius:10px;border:2px solid var(--wall)}
+img{display:block;max-width:100%}
+.pad{padding-left:clamp(1.2rem,6vw,6rem);padding-right:clamp(1.2rem,6vw,6rem)}
+.demo{background:var(--br);color:#f2dcc6;font-size:.78rem;text-align:center;padding:.5rem 1rem}
+.demo b{color:#fff}
+header{display:flex;align-items:center;gap:2rem;padding-top:.9rem;padding-bottom:.9rem;background:var(--cream);border-bottom:1px solid rgba(58,30,18,.12)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--br)}
+.logo svg{height:66px;width:auto}
+header nav{margin-left:auto;display:flex;gap:1.7rem;font-weight:600;font-size:.86rem}
+header nav a{color:var(--ink);text-decoration:none}
+header nav a:hover{color:var(--or2)}
+.h24{background:var(--or);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.08em;padding:.4rem .8rem;border-radius:99px}
+
+/* hero: the salon wall */
+.hero{position:relative;background:linear-gradient(var(--wall),var(--wall2));overflow:hidden;transition:background .8s}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 179px,rgba(120,95,70,.12) 179px 180px),repeating-linear-gradient(0deg,transparent 0 89px,rgba(120,95,70,.1) 89px 90px);pointer-events:none}
+.hero .txt{position:relative;padding-top:clamp(1.6rem,3vw,2.6rem);display:flex;justify-content:space-between;gap:2rem;align-items:flex-end;flex-wrap:wrap}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.02;max-width:17ch;color:var(--br);transition:color .8s}
+.hero h1 em{font-style:italic;color:var(--or2);font-weight:600}
+.hero .sub{max-width:24rem;color:var(--mute);transition:color .8s}
+.wall{position:relative;height:640px;margin-top:0}
+@media(max-width:620px){.lamp{width:110px;right:1rem}}
+.fr{position:absolute;transform-origin:50% -46px;cursor:pointer;will-change:transform}
+.fr .wire{position:absolute;left:0;right:0;top:-46px;height:46px;pointer-events:none}
+.fr .wire:before{content:"";position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2a8,#8a6420)}
+.fr .gold{padding:var(--b,14px);background:
+ linear-gradient(135deg,#fff3c4 0%,#c9952f 18%,#7a531a 32%,#e8c369 50%,#8b5e1c 68%,#f5dd94 84%,#9b6c22 100%);
+ box-shadow:0 22px 30px -16px rgba(40,20,5,.55),0 4px 8px rgba(40,20,5,.25),inset 0 0 0 2px rgba(255,240,200,.6),inset 0 0 0 5px rgba(90,60,20,.45);border-radius:2px}
+.fr .gold>div{box-shadow:inset 0 0 0 3px #3b2610,inset 0 0 14px rgba(0,0,0,.5);position:relative;overflow:hidden;background:#2a1a10}
+.fr img{width:100%;height:100%;object-fit:cover}
+.fr .gold>div:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
+.fr .tag{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:#f6ecd9;color:var(--br);font:600 .68rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem;border:1px solid #c9b48f;white-space:nowrap;box-shadow:0 3px 5px rgba(0,0,0,.15)}
+.wrap{position:relative}.shelf{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#6b3f22,#3a1e12);box-shadow:0 -2px 0 rgba(255,255,255,.08)}
+.lamp{position:absolute;right:clamp(1.5rem,7vw,7rem);bottom:14px;width:150px;cursor:pointer;z-index:5;background:none;border:0}
+.lamp svg{width:100%;height:auto;display:block}
+.lamp span{position:absolute;left:50%;top:-1.8rem;transform:translateX(-50%);white-space:nowrap;font:600 .72rem var(--sans);color:var(--br);background:rgba(251,241,228,.9);padding:.2rem .5rem;border-radius:99px}
+.glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(circle at var(--lx,88%) 78%,rgba(255,190,90,.55),rgba(255,160,60,.18) 22%,transparent 50%)}
+.hero.night{background:linear-gradient(#2a1d15,#1c130d)}
+.hero.night h1{color:#f6e6d2}.hero.night .sub{color:#c9ad92}
+.hero.night .glow{opacity:1}
+.hero.night .lamp span{background:rgba(40,26,18,.9);color:#f6e6d2}
+.hero .shade{position:absolute;inset:0;background:rgba(10,5,2,.0);pointer-events:none;transition:background .8s}
+.hero.night .fr .gold{box-shadow:0 22px 30px -16px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,240,200,.4),inset 0 0 0 5px rgba(90,60,20,.45)}
+.hero.night .fr img{filter:brightness(.82) saturate(1.05)}
+.hint{position:relative;text-align:center;font-size:.8rem;color:var(--mute);padding:.6rem 0 1.4rem;transition:color .8s}
+.hero.night .hint{color:#a88d74}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(25,14,8,.82);display:none;place-items:center;z-index:50;padding:1.5rem}
+.lb.on{display:grid}
+.lb .card{display:grid;grid-template-columns:auto 260px;gap:2rem;align-items:center;max-width:980px}
+.lb .gold{padding:20px;background:linear-gradient(135deg,#fff3c4 0%,#c9952f 18%,#7a531a 32%,#e8c369 50%,#8b5e1c 68%,#f5dd94 84%,#9b6c22 100%);box-shadow:0 40px 60px -20px #000,inset 0 0 0 2px rgba(255,240,200,.6),inset 0 0 0 6px rgba(90,60,20,.45)}
+.lb img{max-height:70vh;max-width:min(560px,80vw);box-shadow:inset 0 0 0 3px #3b2610}
+.plac{background:#f6ecd9;padding:1.3rem 1.4rem;border:1px solid #c9b48f;color:var(--br)}
+.plac b{display:block;font:800 1.5rem/1.1 var(--serif)}
+.plac i{display:block;font-family:var(--script);color:var(--or2);margin:.4rem 0 .6rem;font-style:normal}
+.plac small{font-size:.78rem;color:var(--mute);display:block}
+.lb button{margin-top:1rem;background:var(--or);color:#fff;border:0;border-radius:99px;padding:.5rem 1rem;font:600 .85rem var(--sans);cursor:pointer}
+@media(max-width:760px){.lb .card{grid-template-columns:1fr}.lb img{max-height:50vh}header nav{display:none}.h24{margin-left:auto}}
+
+/* menu */
+.menu{padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.menu h2,.ws h2,.br h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.05;color:var(--br)}
+.menu .script,.ws .script{font-family:var(--script);color:var(--or2);font-size:1.4rem;margin:.3rem 0 1.8rem}
+.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.plates figure{background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 rgba(58,30,18,.08)}
+.plates img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.plates figcaption{padding:.8rem .9rem;font-weight:600}
+.plates figcaption span{display:block;font-weight:400;font-size:.85rem;color:var(--mute)}
+@media(max-width:900px){.plates{grid-template-columns:1fr 1fr}}
+
+/* workshops */
+.ws{background:var(--or);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.ws h2{color:#fff}.ws .script{color:#ffe3c4}
+.ws p{color:#ffe9d6;max-width:32rem}
+.ws .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1.4rem}
+.ws .pics img{aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.book{background:var(--cream);color:var(--ink);border-radius:4px;padding:clamp(1.2rem,3vw,2rem)}
+.book h3{font:800 1.4rem var(--serif);color:var(--br)}
+.lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:1rem 0 .4rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{background:#fff;border:1px solid #e3cdb5;border-radius:99px;padding:.45rem .9rem;font:600 .85rem var(--sans);cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#fff}
+.plan{width:100%;height:auto;display:block;background:#f3e4d0;border-radius:4px;touch-action:manipulation}
+.plan .seat{cursor:pointer}
+.ticket{margin-top:1rem;display:grid;grid-template-columns:1fr auto;border-radius:4px;overflow:hidden;background:#fff;border:1px dashed #e0b48a}
+.ticket .l{padding:1rem 1.1rem}
+.ticket .l b{font:800 1.15rem var(--serif);color:var(--br);display:block}
+.ticket .l small{color:var(--mute)}
+.ticket .r{background:var(--or);color:#fff;display:grid;place-items:center;padding:0 1.2rem;font:800 1.6rem var(--serif);border-left:2px dashed #fff}
+.send{margin-top:1rem;background:var(--br);color:#fff;border:0;border-radius:99px;padding:.85rem 1.4rem;font:700 .9rem var(--sans);cursor:pointer}
+.note{margin-top:.7rem;font-size:.88rem;color:var(--or2);min-height:1.3em}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+
+/* branches */
+.br{padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.br .list{display:grid;gap:1rem;margin-top:1.4rem}
+.br .b{border-top:2px solid var(--or);padding-top:.8rem}
+.br .b b{font:800 1.3rem var(--serif);color:var(--br)}
+.br .b p{color:var(--mute);font-size:.95rem}
+.br .b a{color:var(--or2);font-weight:600;font-size:.9rem}
+.br img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.clock{font:800 2.6rem var(--serif);color:var(--or2);margin-top:1.2rem}
+.clock small{display:block;font:600 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:900px){.br{grid-template-columns:1fr}}
+footer{background:var(--br);color:#e8cfb8;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center;padding-top:1.5rem;padding-bottom:1.5rem;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Pancho Cafe. Not the official site: nothing is sent or booked.</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="plogo" viewBox="0 0 120 150"><path d="M30 26h60l6 13H24z" fill="#f27a1f"/><rect x="22" y="37" width="76" height="6" rx="2" fill="#f27a1f"/><path d="M68 26 76 2" stroke="#f27a1f" stroke-width="5" stroke-linecap="round"/>
+<text x="60" y="112" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="80" fill="currentColor">P</text>
+<text x="60" y="136" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="20" letter-spacing="2" fill="currentColor">PANCHO</text>
+<text x="60" y="150" text-anchor="middle" font-family="Montserrat" font-weight="500" font-size="11" letter-spacing="4" fill="currentColor">CAFE</text></symbol></defs></svg>
+
+<header class="pad">
+  <a class="logo" href="#" aria-label="Pancho Cafe"><svg viewBox="0 0 120 152"><use href="#plogo"/></svg></a>
+  <nav><a href="#menu">Menu</a><a href="#workshops">Workshops</a><a href="#branches">Branches</a></nav>
+  <span class="h24">OPEN 24 HOURS</span>
+</header>
+
+<section class="hero" id="hero">
+  <div class="glow"></div>
+  <div class="txt pad">
+    <h1>Discover Italy in every cup, <em>at any hour.</em></h1>
+    <p class="sub">An Italian café with lasagna, gelato, pastries and good coffee, in Legazpi Village, Makati and at Vantage, Pasig. Our doors never close.</p>
+  </div>
+  <div class="wrap">
+  <div class="wall pad" id="wall"></div>
+  <button class="lamp" id="lamp" type="button" aria-pressed="false" aria-label="Switch the lamp: see Pancho at night">
+    <span id="lampTxt">Turn off the lights</span>
+    <svg viewBox="0 0 120 170"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#7a531a"/><stop offset=".35" stop-color="#f1d17c"/><stop offset=".6" stop-color="#c9952f"/><stop offset="1" stop-color="#6b4614"/></linearGradient></defs>
+      <path d="M12 62C12 26 34 8 60 8s48 18 48 54z" fill="url(#lg)"/><ellipse cx="60" cy="62" rx="48" ry="6" fill="#5a3a12"/><ellipse id="bulb" cx="60" cy="63" rx="30" ry="3.5" fill="#ffe2a8" opacity=".3"/>
+      <rect x="55" y="66" width="10" height="86" fill="url(#lg)"/><ellipse cx="60" cy="158" rx="34" ry="9" fill="url(#lg)"/></svg>
+  </button>
+  <div class="shelf"></div>
+  </div>
+  <div class="hint" id="hint">Brush the frames to make them swing, click one to look closer.</div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="card"><div class="gold"><img id="lbImg" alt=""></div>
+    <div class="plac"><b id="lbT"></b><i id="lbS"></i><small>Pancho Cafe · Open 24 hours</small><button type="button" id="lbX">Back to the wall</button></div></div>
+</div>
+
+<section class="menu pad" id="menu">
+  <h2>From the counter</h2>
+  <div class="script">A taste of Italy at all times</div>
+  <div class="plates">
+    <figure><img src="photos/lasagna.webp" alt="Lasagna" loading="lazy"><figcaption>Lasagna<span>Baked, with a breadstick</span></figcaption></figure>
+    <figure><img src="photos/cake-latte.webp" alt="Cake and lattes" loading="lazy"><figcaption>Cakes &amp; lattes<span>Hot or iced, day and night</span></figcaption></figure>
+    <figure><img src="photos/croissant.webp" alt="Croissant" loading="lazy"><figcaption>Croissants<span>For the 6 AM crowd</span></figcaption></figure>
+    <figure><img src="photos/gelato.webp" alt="Italian gelato cups" loading="lazy"><figcaption>Italian gelato<span>From our gelato counter</span></figcaption></figure>
+    <figure><img src="photos/peroni-limone.webp" alt="Peroni and limone" loading="lazy"><figcaption>Peroni limone<span>Our summer special</span></figcaption></figure>
+    <figure><img src="photos/chocolate-cake.webp" alt="Chocolate cake" loading="lazy"><figcaption>Chocolate cake<span>With an iced tea</span></figcaption></figure>
+    <figure><img src="photos/wine.webp" alt="Red wine" loading="lazy"><figcaption>Italian wine<span>By the glass</span></figcaption></figure>
+    <figure><img src="photos/pastries.webp" alt="Pastries and iced latte" loading="lazy"><figcaption>Pastries<span>With an iced latte</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="ws pad" id="workshops">
+  <div>
+    <h2>Paint, print and sip.</h2>
+    <div class="script">Workshops at Pancho</div>
+    <p>Some evenings the tables turn into an art class: watercolor pet portraits, tote bag and mug printing. Bring a friend, we bring the coffee and the colors.</p>
+    <div class="pics"><img src="photos/atelier-chat.webp" alt="Watercolor cat painted during a workshop at Pancho Cafe" loading="lazy"><img src="photos/atelier-chiens.webp" alt="Dog portraits sketchbook from a Pancho workshop" loading="lazy"></div>
+  </div>
+  <div class="book">
+    <h3>Save your seats</h3>
+    <div class="lbl">Workshop</div>
+    <div class="chips" id="wk"><button type="button" aria-pressed="true">Watercolor pets</button><button type="button" aria-pressed="false">Tote bag &amp; mug printing</button></div>
+    <div class="lbl">Pick your seats at the long tables</div>
+    <svg class="plan" id="plan" viewBox="0 0 600 300" aria-label="Seat plan"></svg>
+    <div class="ticket"><div class="l"><b id="tkT">Watercolor pets</b><small id="tkS">Choose at least one seat.</small></div><div class="r" id="tkN">0</div></div>
+    <button class="send" id="send" type="button">Reserve these seats</button>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="br pad" id="branches">
+  <div>
+    <h2>Two cafés, never closed.</h2>
+    <div class="clock" id="clock">--:--<small>right now in Manila, and we're open</small></div>
+    <div class="list">
+      <div class="b"><b>Makati</b><p>Benavidez Street, Legazpi Village, Makati City</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Pancho+Cafe+Benavidez+Street+Makati" target="_blank" rel="noopener">Open in Google Maps</a></div>
+      <div class="b"><b>Pasig</b><p>Vantage branch, Pasig City</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Pancho+Cafe+Vantage+Pasig" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+  </div>
+  <img src="photos/salon.webp" alt="The lounge at Pancho Cafe with gold frames and orange armchairs" loading="lazy">
+</section>
+
+<footer class="pad"><span>Pancho Cafe · Discover Italy in every cup</span><span>Open 24 hours · Makati &amp; Pasig</span><span>Demo website by JoDev Digital</span></footer>
+
+<script>
+(function(){
+/* ---------- salon wall: frames on wires with damped pendulum physics ---------- */
+const ART=[
+ {s:'salle-venise',t:'The Venice room',c:'Our red and green sofas, under the canal painting',x:.0,y:.02,w:.15,r:.75},
+ {s:'lasagna',t:'Lasagna',c:'Baked to order, any hour',x:.19,y:.0,w:.13,r:.75},
+ {s:'salle-fontaine',t:'The fountain',c:'David keeps an eye on the lounge',x:.36,y:.07,w:.095,r:.75},
+ {s:'croissant-2',t:'Croissant',c:'Under the gold lamp',x:.495,y:.0,w:.12,r:.75},
+ {s:'cake-latte',t:'Cake & latte',c:'Hot or iced, your call',x:.66,y:.06,w:.1,r:.75},
+ {s:'wine',t:'A glass of red',c:'Cannonau di Sardegna',x:.035,y:.6,w:.09,r:.75},
+ {s:'gelato-counter',t:'The gelato counter',c:'Italian gelato, scooped all night',x:.19,y:.53,w:.11,r:.75},
+ {s:'bar',t:'The bar',c:'Our orange machine never cools down',x:.36,y:.56,w:.1,r:.75},
+ {s:'chocolate-cake',t:'Chocolate cake',c:'With an iced tea',x:.52,y:.54,w:.09,r:.75}];
+const wall=document.getElementById('wall');const frames=[];
+function layout(){wall.innerHTML='';frames.length=0;const pl=parseFloat(getComputedStyle(wall).paddingLeft),W=wall.clientWidth-2*pl,H=wall.clientHeight,mob=W<620;
+  const list=mob?ART.slice(0,6):ART;
+  list.forEach((a,i)=>{let x,y,w;
+    if(mob){const col=i%2,row=Math.floor(i/2);w=W*.4;x=pl+W*(col?.56:.02)+(row%2?6:-2);y=50+row*(w/a.r+90)}
+    else{w=W*a.w;x=pl+W*a.x;y=H*a.y+46}
+    const h=w/a.r;const el=document.createElement('div');el.className='fr';el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';
+    el.style.setProperty('--b',Math.max(8,w*.07)+'px');
+    el.innerHTML=`<svg class="wire" viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M8 46 L50 2 L92 46" fill="none" stroke="#6b5a45" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><div class="gold"><div style="height:${h}px"><img src="photos/${a.s}.webp" alt="${a.t}" loading="${i<4?'eager':'lazy'}"></div></div><div class="tag">${a.t}</div>`;
+    el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label','Look closer: '+a.t);
+    wall.appendChild(el);const f={el,a,th:(Math.random()-.5)*.02,om:0,len:h+60};frames.push(f);
+    el.addEventListener('click',()=>open(a));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(a)}});
+    });
+  wall.style.height=mob?(50+3*(W*.4/.75+90)+230)+'px':''}
+let lx=null;
+wall.addEventListener('pointermove',e=>{const dx=lx==null?0:e.clientX-lx;lx=e.clientX;
+  frames.forEach(f=>{const r=f.el.getBoundingClientRect();if(e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top&&e.clientY<r.bottom){f.om+=dx*.00022}});tick()});
+wall.addEventListener('pointerleave',()=>lx=null);
+let running=false,last=0;
+function tick(){if(running)return;running=true;last=performance.now();requestAnimationFrame(step)}
+function step(now){const dt=Math.min(32,now-last)/16.7;last=now;let moving=false;
+  frames.forEach(f=>{f.om+=-(.55/f.len)*Math.sin(f.th)*dt;f.om*=Math.pow(.988,dt);f.om=Math.max(-.01,Math.min(.01,f.om));f.th=Math.max(-.22,Math.min(.22,f.th+f.om*dt));
+    f.el.style.transform=`rotate(${f.th}rad)`;if(Math.abs(f.om)>.00005||Math.abs(f.th)>.0008)moving=true});
+  if(moving)requestAnimationFrame(step);else running=false}
+layout();tick();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();tick()},200)});
+/* lightbox */
+const lb=document.getElementById('lb');
+function open(a){document.getElementById('lbImg').src='photos/'+a.s+'.webp';document.getElementById('lbImg').alt=a.t;document.getElementById('lbT').textContent=a.t;document.getElementById('lbS').textContent=a.c;lb.classList.add('on');document.getElementById('lbX').focus()}
+function close(){lb.classList.remove('on')}
+document.getElementById('lbX').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+/* the gold lamp: Pancho at night */
+const hero=document.getElementById('hero'),lamp=document.getElementById('lamp'),lampTxt=document.getElementById('lampTxt'),bulb=document.getElementById('bulb');
+lamp.onclick=()=>{const n=hero.classList.toggle('night');lamp.setAttribute('aria-pressed',n);lampTxt.textContent=n?'Back to daylight':'Turn off the lights';bulb.setAttribute('opacity',n?1:.3);
+  document.getElementById('hint').textContent=n?'3 AM in Makati. The lamp is on, the lasagna is warm.':'Brush the frames to make them swing, click one to look closer.';
+  frames.forEach(f=>f.om+=(Math.random()-.5)*.006);tick();
+  const r=lamp.getBoundingClientRect(),h=hero.getBoundingClientRect();hero.style.setProperty('--lx',((r.left+r.width/2-h.left)/h.width*100)+'%')};
+/* night by default between 7 PM and 6 AM Manila */
+const mh=+new Date().toLocaleString('en-US',{timeZone:'Asia/Manila',hour:'numeric',hour12:false});if(mh>=19||mh<6)lamp.click();
+
+/* ---------- workshop seats ---------- */
+const plan=document.getElementById('plan');const NS='http://www.w3.org/2000/svg';let wk='Watercolor pets';const taken=new Set([2,3,9,14,15,20]);const mine=new Set();
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function drawPlan(){plan.innerHTML='';
+  [[75],[205]].forEach(([y0],ti)=>{plan.appendChild(el('rect',{x:110,y:y0-22,width:380,height:44,rx:8,fill:'#b98455'}));
+    plan.appendChild(el('rect',{x:116,y:y0-16,width:368,height:32,rx:6,fill:'#c99566'}));
+    for(let k=0;k<6;k++){const cx=150+k*60;[y0-24,y0+24].forEach((cy,side)=>{});
+      const items=ti?['🖌','🎨']:['🎨','☕'];const t=el('text',{x:150+k*60,y:y0+5,'text-anchor':'middle','font-size':14});t.textContent=k%2?items[0]:items[1];plan.appendChild(t)}});
+  let id=0;[[75],[205]].forEach(([y0])=>{[y0-42,y0+42].forEach(cy=>{for(let k=0;k<6;k++){const cx=150+k*60,i=id++;const tk=taken.has(i),me=mine.has(i);
+    const g=el('g',{class:tk?'':'seat',tabindex:tk?-1:0,role:'button','aria-label':(tk?'Taken seat ':'Seat ')+(i+1)});
+    g.appendChild(el('circle',{cx,cy,r:15,fill:tk?'#d9c6b1':me?'#f27a1f':'#fff',stroke:tk?'#d9c6b1':'#3a1e12','stroke-width':me?0:1.5}));
+    if(me){const t=el('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff','font-family':'Montserrat'});t.textContent='✓';g.appendChild(t)}
+    if(!tk){const f=()=>{me?mine.delete(i):mine.add(i);drawPlan();ticket()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})}
+    plan.appendChild(g)}})});
+  const lg=el('text',{x:300,y:292,'text-anchor':'middle','font-size':11,fill:'#7a5f4c','font-family':'Montserrat'});lg.textContent='White = free · Grey = taken · Orange = yours';plan.appendChild(lg)}
+function ticket(){const n=mine.size;document.getElementById('tkT').textContent=wk;document.getElementById('tkN').textContent=n;
+  document.getElementById('tkS').textContent=n?`Seats ${[...mine].sort((a,b)=>a-b).map(x=>x+1).join(', ')} · materials and one drink included`:'Choose at least one seat.'}
+document.querySelectorAll('#wk button').forEach(b=>b.onclick=()=>{wk=b.textContent;document.querySelectorAll('#wk button').forEach(x=>x.setAttribute('aria-pressed',x===b));ticket()});
+drawPlan();ticket();
+document.getElementById('send').onclick=()=>{const n=document.getElementById('note');n.textContent=mine.size?`This is a demo. On the real website, your ${mine.size} seat${mine.size>1?'s':''} for "${wk}" would be held and Pancho would confirm by message.`:'Pick at least one free seat first.'};
+/* Manila clock */
+const ck=document.getElementById('clock');function clk(){ck.firstChild.nodeValue=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'})}clk();setInterval(clk,15000);
+})();
+</script>
+</body>
+</html>
