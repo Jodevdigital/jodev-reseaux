@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terre & Mer · Restaurant de viandes et poissons à Jumet</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Terre & Mer, restaurant de viandes maturées et de poissons, place du Ballon 13 à Jumet (Charleroi). Réservation au 071 43 62 34.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Spectral:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0d0d0e;--ch:#1b1b1d;--ch2:#2a2a2d;--or:#c9a45c;--or2:#e7cf8f;--sable:#b39a7f;--creme:#ece6dc;--gris:#9b958c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--creme);font:300 17px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.caps{font-family:Spectral,serif;text-transform:uppercase;letter-spacing:.22em}
+.etoile{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 0}
+.etoile i{display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,#e9e4da)}
+.etoile i:last-child{transform:scaleX(-1)}
+.etoile svg{width:14px;height:14px;fill:#f3efe6}
+
+/* en-tête */
+header{position:absolute;inset:0 0 auto 0;z-index:20;padding:22px 0}
+header .wrap{display:flex;align-items:center;gap:28px;max-width:none;padding:0 40px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque img{width:54px}
+.marque b{font:600 21px/1 Cinzel,serif;letter-spacing:.06em;color:var(--or2);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.marque small{display:block;font:italic 300 12.5px/1.2 Spectral,serif;color:#d9d2c4;letter-spacing:.02em;margin-top:4px}
+header nav{margin-left:auto;display:flex;gap:26px}
+header nav a{text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f1ece3;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+header nav a:hover{color:var(--or2)}
+.resa-btn{border:1px solid var(--or);color:var(--or2);padding:10px 18px;text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;background:rgba(13,13,14,.55);backdrop-filter:blur(4px)}
+.resa-btn:hover{background:var(--or);color:#111}
+@media(max-width:900px){header nav{display:none}.resa-btn{margin-left:auto}header .wrap{padding:0 18px}.marque b{font-size:17px}.marque img{width:42px}}
+
+/* héros fendu */
+.fente{position:relative;height:100vh;min-height:600px;max-height:980px;overflow:hidden;background:#111;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fente .cote{position:absolute;inset:0}
+.fente .cote img{width:100%;height:100%;object-fit:cover}
+.fente .terre img{object-position:30% 55%}
+.fente .mer img{object-position:60% 60%}
+.fente .terre{clip-path:polygon(0 0,calc(var(--x) + var(--d)) 0,calc(var(--x) - var(--d)) 100%,0 100%)}
+.fente::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.ligne{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ligne line{stroke:var(--or);stroke-width:2}
+.poignee{position:absolute;z-index:5;top:50%;left:var(--x);width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#222 0,#0b0b0c 70%);border:1px solid var(--or);display:grid;place-items:center;cursor:ew-resize;box-shadow:0 10px 40px rgba(0,0,0,.6);touch-action:none}
+.poignee img{width:58px;pointer-events:none;-webkit-user-drag:none}
+.poignee::before,.poignee::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-top:1.5px solid var(--or2);border-left:1.5px solid var(--or2);margin-top:-4px}
+.poignee::before{left:-18px;transform:rotate(-45deg)}
+.poignee::after{right:-18px;transform:rotate(135deg)}
+.mot{position:absolute;z-index:4;bottom:64px;font:400 clamp(64px,10vw,150px)/.9 Cinzel,serif;color:#f5efe3;letter-spacing:.02em;text-shadow:0 4px 30px rgba(0,0,0,.45);transition:opacity .25s}
+.mot small{display:block;font:italic 300 clamp(15px,1.5vw,19px)/1.45 Spectral,serif;letter-spacing:.01em;color:#ded6c8;margin-top:14px;max-width:340px}
+.mot.t{left:40px}.mot.m{right:40px;text-align:right}.mot.m small{margin-left:auto}
+.fente .bas{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#cfc7b8;white-space:nowrap}
+@media(max-width:760px){.fente{height:88vh;min-height:560px}.mot{bottom:78px}.mot.t{left:18px}.mot.m{right:18px}.mot small{max-width:190px;font-size:14px}.poignee{width:74px;height:74px;margin:-37px 0 0 -37px}.poignee img{width:46px}.fente .bas{font-size:10.5px;letter-spacing:.14em}}
+
+/* bandeau */
+.bandeau{background:var(--ch);border-bottom:1px solid #2c2a26}
+.bandeau .wrap{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:0}
+.bandeau p{padding:30px 26px;border-left:1px solid #2c2a26;font-size:15px;color:#c9c2b6}
+.bandeau p:first-child{border-left:0;padding-left:0;font:italic 300 21px/1.45 Spectral,serif;color:var(--creme)}
+.bandeau b{display:block;font:500 13px/1.3 Spectral,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sable);margin-bottom:6px}
+@media(max-width:900px){.bandeau .wrap{grid-template-columns:1fr 1fr}.bandeau p{border-left:0;padding:18px 0}.bandeau p:first-child{grid-column:1/-1}}
+
+/* carte */
+.carte{position:relative;padding:120px 0 110px;background:linear-gradient(170deg,#0c0c0d 0,#232325 55%,#3a3a3c 100%);overflow:hidden}
+.carte .fil{position:absolute;inset:0;pointer-events:none}
+.carte .fil line{stroke:#a8864a;stroke-width:1.4;opacity:.85}
+.titre{text-align:center;position:relative}
+.titre h2{font:500 clamp(30px,3.4vw,44px)/1.1 Spectral,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sable)}
+.titre p{font:italic 300 18px/1.5 Spectral,serif;color:#cfc8bc;margin-top:18px}
+.onglets{display:flex;justify-content:center;gap:0;margin:40px auto 0;width:max-content;border:1px solid #4a4237}
+.onglets button{background:none;border:0;color:#cfc7b8;font:500 13px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:14px 26px;cursor:pointer}
+.onglets button[aria-pressed=true]{background:var(--sable);color:#141414}
+.carte .grille{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;margin-top:56px;align-items:start}
+.plats h3{font:500 15px/1.2 Spectral,serif;letter-spacing:.26em;text-transform:uppercase;color:#e9e4da;margin:34px 0 8px;opacity:.85}
+.plats h3:first-child{margin-top:0}
+.plat{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:14px 0;border-bottom:1px solid rgba(179,154,127,.18);cursor:default}
+.plat.ph{cursor:pointer}
+.plat .n{font:500 17px/1.3 Spectral,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sable)}
+.plat .p{font:500 17px/1.3 Spectral,serif;color:var(--sable);letter-spacing:.06em;white-space:nowrap}
+.plat .d{grid-column:1/-1;font:italic 300 15.5px/1.45 Spectral,serif;color:#bdb6aa;letter-spacing:.03em}
+.plat.ph .n::after{content:"";display:inline-block;width:6px;height:6px;margin-left:10px;border-radius:50%;background:var(--or);vertical-align:middle;opacity:.7}
+.plat.on .n,.plat.ph:hover .n{color:var(--or2)}
+.plat[hidden]{display:none}
+.cadre{position:sticky;top:40px;aspect-ratio:4/5;border:1px solid #6b5a3c;padding:12px;background:#101011}
+.cadre .in{position:relative;width:100%;height:100%;overflow:hidden}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.cadre img.on{opacity:1}
+.cadre figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 16px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,0));font:italic 300 16px/1.3 Spectral,serif;color:#efe9de}
+.poids{margin-top:44px;border:1px solid #5d4f37;padding:24px 26px;background:rgba(0,0,0,.25)}
+.poids h4{font:500 14px/1.2 Spectral,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--sable)}
+.poids .rg{display:flex;gap:14px;margin:16px 0 8px;flex-wrap:wrap}
+.poids .rg button{background:none;border:1px solid #5d4f37;color:#d8d0c2;font:400 13.5px/1 Jost,sans-serif;padding:10px 14px;cursor:pointer;letter-spacing:.04em}
+.poids .rg button[aria-pressed=true]{border-color:var(--or);color:var(--or2)}
+.poids input[type=range]{width:100%;accent-color:var(--or);margin:14px 0 6px}
+.poids .res{display:flex;justify-content:space-between;align-items:baseline;font:italic 300 16px/1.3 Spectral,serif;color:#cfc8bc}
+.poids .res b{font:500 30px/1 Spectral,serif;font-style:normal;color:var(--or2);letter-spacing:.03em}
+@media(max-width:900px){.carte{padding:84px 0}.carte .grille{grid-template-columns:1fr;gap:30px}.cadre{position:relative;top:0;order:-1;aspect-ratio:4/3}.plat .n{font-size:15px;letter-spacing:.1em}}
+
+/* sauces */
+.sauces{background:#efe9df;color:#1c1a17;padding:110px 0}
+.sauces .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.sauces h2{font:500 clamp(34px,3.6vw,50px)/1.08 Spectral,serif;letter-spacing:.02em}
+.sauces h2 em{font-weight:300;color:#7a5f34}
+.sauces p{margin-top:18px;color:#4b463e;max-width:440px}
+.sces{list-style:none;margin-top:30px;max-width:440px}
+.sces li{display:flex;align-items:baseline;gap:10px;padding:9px 0;font:400 17px/1.3 Spectral,serif}
+.sces li i{flex:1;border-bottom:1px dotted #a79a85;transform:translateY(-4px)}
+.sces li b{font:500 15px/1 Jost,sans-serif;letter-spacing:.04em;color:#7a5f34}
+.sauces .note{font:italic 300 15px/1.5 Spectral,serif;color:#6a6156;margin-top:14px}
+.planche{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 30px 70px -30px rgba(40,25,10,.55)}
+.planche img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;pointer-events:none}
+.planche.verse{cursor:grabbing}
+.planche canvas{position:absolute;inset:0;width:100%;height:100%}
+.planche .aide{position:absolute;left:16px;bottom:16px;background:rgba(20,18,15,.78);color:#f1ebe0;font:400 13px/1.3 Jost,sans-serif;letter-spacing:.06em;padding:10px 14px;pointer-events:none;transition:opacity .4s}
+@media(max-width:900px){.sauces{padding:80px 0}.sauces .wrap{grid-template-columns:1fr;gap:34px}}
+
+/* salle */
+.salle{padding:120px 0;background:var(--noir)}
+.salle .grille{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:54px}
+.salle figure{position:relative;overflow:hidden}
+.salle figure img{width:100%;height:100%;object-fit:cover}
+.salle figcaption{position:absolute;left:0;bottom:0;padding:12px 14px;font:italic 300 15px/1.3 Spectral,serif;color:#efe9de;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0));width:100%}
+.s1{grid-column:1/6;grid-row:span 2;aspect-ratio:3/4}
+.s2{grid-column:6/10;aspect-ratio:4/3}
+.s3{grid-column:10/13;grid-row:span 2}
+.s4{grid-column:6/10;aspect-ratio:4/3}
+.salle .txt{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:70px;align-items:start}
+.salle .txt h3{font:500 30px/1.15 Spectral,serif;color:var(--creme)}
+.salle .txt p{color:#bdb6aa}
+.palace{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
+.palace img{aspect-ratio:3/4;object-fit:cover;width:100%}
+@media(max-width:900px){.salle{padding:84px 0}.salle .grille{grid-template-columns:1fr 1fr}.s1,.s2,.s3,.s4{grid-column:auto;grid-row:auto;aspect-ratio:3/4}.salle .txt{grid-template-columns:1fr;gap:30px}}
+
+/* réservation */
+.resa{padding:110px 0 120px;background:linear-gradient(170deg,#1a1a1c,#2e2e31)}
+.carton{max-width:760px;margin:50px auto 0;border:1px solid #8a7247;outline:1px solid #8a7247;outline-offset:6px;padding:46px 48px;background:#121213}
+.carton .rang{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.carton label{display:block;font:500 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sable);margin-bottom:10px}
+.carton input,.carton select,.carton textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #4d453a;color:var(--creme);font:400 17px/1.4 Jost,sans-serif;padding:8px 2px;border-radius:0;outline:none;color-scheme:dark}
+.carton input:focus,.carton select:focus,.carton textarea:focus{border-bottom-color:var(--or)}
+.carton select option{background:#121213}
+.couverts{display:flex;align-items:center;gap:16px}
+.couverts button{width:38px;height:38px;border:1px solid #6b5a3c;background:none;color:var(--or2);font-size:20px;cursor:pointer}
+.couverts output{font:500 26px/1 Spectral,serif;color:var(--creme);min-width:2ch;text-align:center}
+.pref{display:flex;gap:10px;flex-wrap:wrap}
+.pref label{margin:0;display:flex;align-items:center;gap:8px;border:1px solid #4d453a;padding:10px 14px;cursor:pointer;font-size:12px}
+.pref input{width:auto;accent-color:var(--or)}
+.plein{grid-column:1/-1}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.envoi{margin-top:34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.envoi button{background:var(--sable);color:#121212;border:0;padding:16px 30px;font:500 13px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.envoi button:hover{background:var(--or2)}
+.envoi small{color:#8f887c;font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:#efe9df;color:#1c1a17;padding:16px 22px;font-size:15px;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .35s ease;z-index:50;max-width:92vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:700px){.carton{padding:30px 22px}.carton .rang{grid-template-columns:1fr}.resa{padding:80px 0}}
+
+footer{background:#080809;border-top:1px solid #2a2824;padding:64px 0 40px;font-size:15px;color:#a8a196}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer .marque img{width:64px}
+footer h5{font:500 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sable);margin-bottom:14px}
+footer a{text-decoration:none}
+footer .bas{grid-column:1/-1;border-top:1px solid #1f1e1b;padding-top:22px;margin-top:10px;font-size:13px;color:#6f6a61;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cadre img{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marque" href="#"><img src="img/embleme.png" alt="" width="519" height="391"><span><b>Terre &amp; Mer</b><small>Partagez l'amour de la nourriture</small></span></a>
+    <nav><a href="#carte">La carte</a><a href="#sauces">Sauces</a><a href="#salle">La salle</a><a href="#infos">Infos</a></nav>
+    <a class="resa-btn" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<section class="fente" id="fente" style="--x:50%;--d:7%">
+  <div class="cote mer"><img src="img/t10.jpg" alt="Caldereta de homard, moules et citron, servie en cocotte" width="1054" height="1400"></div>
+  <div class="cote terre"><img src="img/t37.jpg" alt="Entrecôte grillée sur la planche gravée Terre &amp; Mer, béarnaise et salade" width="1400" height="1400"></div>
+  <svg class="ligne" aria-hidden="true"><line id="trait" x1="0" y1="0" x2="0" y2="0"/></svg>
+  <div class="mot t" id="motT">Terre<small>Black Angus maturé 60 jours, ribs, souris d'agneau.</small></div>
+  <div class="mot m" id="motM">Mer<small>Sole meunière, bar à l'ail, caldereta de homard.</small></div>
+  <div class="poignee" id="poignee" role="slider" tabindex="0" aria-label="Glisser entre Terre et Mer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img draggable="false" src="img/embleme.png" alt="" width="519" height="391"></div>
+  <div class="bas">Place du Ballon 13 · Jumet · 071 43 62 34</div>
+</section>
+
+<div class="bandeau">
+  <div class="wrap">
+    <p>Viandes maturées et poissons, sur la place du Ballon, depuis le 29 novembre 2024.</p>
+    <p><b>Maturé</b>Entrecôte Black Angus, 60 jours de maturation</p>
+    <p><b>Au poids</b>Côte à l'os et tomahawk Rubia Gallega</p>
+    <p><b>Réservation</b><a href="tel:+3271436234">071 43 62 34</a></p>
+  </div>
+</div>
+
+<section class="carte" id="carte">
+  <svg class="fil" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="90" x2="140" y2="0"/><line x1="860" y1="0" x2="1000" y2="150"/><line x1="1000" y1="70" x2="930" y2="0"/><line x1="0" y1="930" x2="70" y2="1000"/></svg>
+  <div class="wrap">
+    <div class="titre">
+      <h2>La carte</h2>
+      <div class="etoile"><i></i><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg><i></i></div>
+      <p>Les plats marqués d'un point doré ont leur photo : survolez-les, ou touchez-les sur téléphone.</p>
+    </div>
+    <div class="onglets" role="group" aria-label="Filtrer la carte">
+      <button type="button" data-f="terre" aria-pressed="true">Terre</button>
+      <button type="button" data-f="mer" aria-pressed="false">Mer</button>
+      <button type="button" data-f="tout" aria-pressed="false">Tout</button>
+    </div>
+    <div class="grille">
+      <div class="plats" id="plats">
+        <h3 data-g="terre">Viandes</h3>
+        <div class="plat ph" data-g="terre" data-img="t4" data-cap="Ribeye Angus grillé, sauces maison"><span class="n">Ribeye Angus · 300 g</span><span class="p">32</span></div>
+        <div class="plat ph" data-g="terre" data-img="t37" data-cap="Sur la planche gravée Terre &amp; Mer"><span class="n">Entrecôte Angus · 300 g</span><span class="p">28</span></div>
+        <div class="plat ph" data-g="terre" data-img="t13" data-cap="T-bone Black Angus, 500 g"><span class="n">T-bone Black Angus · 500 g</span><span class="p">35</span></div>
+        <div class="plat" data-g="terre"><span class="n">Filet pur · 300 g</span><span class="p">37</span></div>
+        <div class="plat" data-g="terre"><span class="n">Entrecôte Black Angus maturée</span><span class="p">39</span><span class="d">Une viande d'Angus maturée pendant 60 jours, offrant une tendreté extrême (350 g).</span></div>
+        <h3 data-g="terre">Ribs</h3>
+        <div class="plat ph" data-g="terre" data-img="t72" data-cap="Ribs sauce chimichurri, frites maison"><span class="n">Ribs sauce chimichurri</span><span class="p">29,5</span><span class="d">Nappés d'un mélange de persil, d'ail, d'origan, d'huile et de vinaigre.</span></div>
+        <div class="plat ph" data-g="terre" data-img="t79" data-cap="Ribs sauce barbecue"><span class="n">Ribs sauce barbecue</span><span class="p">29,5</span><span class="d">Des ribs grillés, nappés d'une sauce barbecue légèrement sucrée et fumée.</span></div>
+        <div class="plat" data-g="terre"><span class="n">Ribs moutarde et miel</span><span class="p">29,5</span></div>
+        <h3 data-g="terre">Souris d'agneau</h3>
+        <div class="plat ph" data-g="terre" data-img="t2" data-cap="Souris d'agneau, sauce dorée et purée"><span class="n">Souris d'agneau marocaine</span><span class="p">29</span><span class="d">Confite aux épices orientales, abricots secs et amandes grillées, coriandre fraîche.</span></div>
+        <div class="plat" data-g="terre"><span class="n">Souris d'agneau demi-glace et poire</span><span class="p">28</span></div>
+        <div class="plat ph" data-g="terre" data-img="t16" data-cap="Burger de bœuf Angus et frites maison"><span class="n">Burger de bœuf Angus</span><span class="p">16</span></div>
+        <div class="plat ph" data-g="terre" data-img="t6" data-cap="Carpaccio de bœuf, roquette et crème balsamique"><span class="n">Carpaccio de bœuf</span><span class="p">16</span></div>
+
+        <h3 data-g="mer">Entrées de la mer</h3>
+        <div class="plat ph" data-g="mer" data-img="t5" data-cap="Crevettes à l'ail, citron et jeunes pousses"><span class="n">Crevettes à l'ail</span><span class="p">14</span><span class="d">Sautées à l'ail, persil frais et une touche de piment doux.</span></div>
+        <div class="plat ph" data-g="mer" data-img="t14" data-cap="Crevettes à la crème de crustacés"><span class="n">Crevette à la crème</span><span class="p">15</span></div>
+        <div class="plat ph" data-g="mer" data-img="t73" data-cap="Croquettes de crevettes"><span class="n">Croquettes de crevettes</span><span class="p">12</span></div>
+        <div class="plat" data-g="mer"><span class="n">Poulpe grillé</span><span class="p">16</span><span class="d">Sur purée de pommes de terre, paprika fumé et huile d'olive extra vierge.</span></div>
+        <h3 data-g="mer">Poissons</h3>
+        <div class="plat ph" data-g="mer" data-img="t68" data-cap="Saumon au citron, sauce versée à table"><span class="n">Saumon au citron</span><span class="p">27</span></div>
+        <div class="plat" data-g="mer"><span class="n">Sole meunière</span><span class="p">28</span><span class="d">Sole entière poêlée, beurre noisette, persillade et citron frais.</span></div>
+        <div class="plat" data-g="mer"><span class="n">Filet de bar à la sauce romesco</span><span class="p">26</span></div>
+        <div class="plat ph" data-g="mer" data-img="t10" data-cap="Caldereta de homard"><span class="n">Caldereta de homard</span><span class="p">47</span><span class="d">Homard frais dans un bouillon aromatique et savoureux.</span></div>
+        <div class="plat" data-g="mer"><span class="n">Caldereta de langouste</span><span class="p">75</span></div>
+        <div class="plat ph" data-g="mer" data-img="t35" data-cap="Spaghetti aux fruits de mer"><span class="n">Spaghetti aux fruits de mer</span><span class="p">23</span></div>
+        <div class="plat" data-g="mer"><span class="n">Burger Terre et Mer</span><span class="p">18</span></div>
+
+        <div class="poids" data-g="terre">
+          <h4>Au poids, découpé pour vous</h4>
+          <div class="rg" role="group" aria-label="Pièce">
+            <button type="button" data-k="10" data-m="850" aria-pressed="true">Côte à l'os Black Angus maturée · 10 € / 100 g</button>
+            <button type="button" data-k="12" data-m="1200" aria-pressed="false">Tomahawk Rubia Gallega maturé · 12 € / 100 g</button>
+          </div>
+          <input type="range" id="poidsR" min="600" max="1500" step="50" value="850" aria-label="Poids de la pièce">
+          <div class="res"><span id="poidsT">850 g, pour 2 personnes</span><b id="poidsP">85 €</b></div>
+        </div>
+      </div>
+      <figure class="cadre" aria-live="polite">
+        <div class="in" id="cadreIn"></div>
+        <figcaption id="cadreCap"></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sauces" id="sauces">
+  <div class="wrap">
+    <div>
+      <h2>La sauce se verse à table. <em>À vous de verser.</em></h2>
+      <p>Saumon grillé au citron : la sauce arrive en saucière et se verse devant vous. Maintenez le doigt ou la souris sur la photo, la sauce coule tant que vous tenez.</p>
+      <ul class="sces">
+        <li><span>Sauce poivre</span><i></i><b>2,50</b></li>
+        <li><span>Sauce roquefort</span><i></i><b>2,50</b></li>
+        <li><span>Sauce champignon</span><i></i><b>2,50</b></li>
+      </ul>
+      <p class="note">Avec les viandes, au choix. Accompagnements en supplément : 4 €.</p>
+    </div>
+    <div class="planche" id="planche">
+      <img src="img/t68-sans.jpg" alt="Saumon grillé au citron, saucière au-dessus de l'assiette" width="1080" height="1440" draggable="false">
+      <canvas id="sauceC"></canvas>
+      <span class="aide" id="aide">Maintenez appuyé pour verser</span>
+    </div>
+  </div>
+</section>
+
+<section class="salle" id="salle">
+  <div class="wrap">
+    <div class="titre">
+      <h2>La salle</h2>
+      <div class="etoile"><i></i><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg><i></i></div>
+    </div>
+    <div class="grille">
+      <figure class="s1"><img src="img/t86.jpg" alt="La salle de Terre &amp; Mer, tables dressées" width="1050" height="1400" loading="lazy"><figcaption>Bois clair, suspensions noires, tables dressées</figcaption></figure>
+      <figure class="s2"><img src="img/t69.jpg" alt="Table partagée : ribs, croquettes, salades" width="1050" height="1400" loading="lazy"><figcaption>À partager</figcaption></figure>
+      <figure class="s3"><img src="img/t85.jpg" alt="La grande table du fond, le soir" width="788" height="1400" loading="lazy"><figcaption>Le soir</figcaption></figure>
+      <figure class="s4"><img src="img/t36.jpg" alt="Table d'anniversaire des 1 an du restaurant" width="1179" height="1176" loading="lazy"><figcaption>Le premier anniversaire</figcaption></figure>
+    </div>
+    <div class="txt">
+      <div><h3>Une table pour deux, ou pour toute la famille.</h3><p style="margin-top:14px">Les grandes tables du fond accueillent les anniversaires et les repas de groupe. Appelez-nous pour un menu sur mesure.</p></div>
+      <div>
+        <p>Pour les plus grandes fêtes, la salle The Palace :</p>
+        <div class="palace">
+          <img src="img/t57.jpg" alt="Salle de réception The Palace, tables rondes" width="1050" height="1400" loading="lazy">
+          <img src="img/t55.jpg" alt="Table de réception dressée, chandeliers" width="1050" height="1400" loading="lazy">
+          <img src="img/t58.jpg" alt="Espace The Palace, canapé blanc et arches" width="1050" height="1400" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="wrap">
+    <div class="titre">
+      <h2>Réserver une table</h2>
+      <div class="etoile"><i></i><svg viewBox="0 0 20 20"><path d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0z"/></svg><i></i></div>
+      <p>Ou par téléphone au <a href="tel:+3271436234">071 43 62 34</a>.</p>
+    </div>
+    <form class="carton" id="form" novalidate>
+      <div class="rang">
+        <div><label for="f-date">Date</label><input id="f-date" type="date" required></div>
+        <div><label for="f-h">Heure</label><select id="f-h"><option>12:00</option><option>12:30</option><option>13:00</option><option>18:30</option><option selected>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+        <div><label>Couverts</label><div class="couverts"><button type="button" id="moins" aria-label="Un couvert de moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Un couvert de plus">+</button></div></div>
+        <div><label>Plutôt</label><div class="pref"><label><input type="radio" name="pref" value="terre" checked> Terre</label><label><input type="radio" name="pref" value="mer"> Mer</label><label><input type="radio" name="pref" value="les-deux"> Les deux</label></div></div>
+        <div><label for="f-nom">Nom</label><input id="f-nom" autocomplete="name" required></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel" required></div>
+        <div class="plein"><label for="f-msg">Une occasion, une allergie ?</label><textarea id="f-msg" rows="2"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <div class="envoi"><button type="submit">Demander la table</button><small>Vos coordonnées servent uniquement à confirmer la réservation.</small></div>
+    </form>
+  </div>
+</section>
+
+<footer id="infos">
+  <div class="wrap">
+    <div><a class="marque" href="#"><img src="img/embleme.png" alt="" width="519" height="391"><span><b>Terre &amp; Mer</b><small>Partagez l'amour de la nourriture</small></span></a></div>
+    <div><h5>Adresse</h5><p>Place du Ballon 13<br>6040 Jumet (Charleroi)</p></div>
+    <div><h5>Contact</h5><p><a href="tel:+3271436234">071 43 62 34</a><br>thepalace6040@gmail.com<br>Instagram : terre.et.mer_jumet</p></div>
+    <div class="bas"><span>© Terre &amp; Mer · Jumet</span><span>Maquette réalisée par JoDev Digital</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+/* ---------- héros fendu Terre / Mer ---------- */
+const f=document.getElementById('fente'),pg=document.getElementById('poignee'),tr=document.getElementById('trait'),svg=tr.ownerSVGElement;
+const mT=document.getElementById('motT'),mM=document.getElementById('motM');
+let x=50,cible=50,v=0,drag=false;
+function dPct(){return f.clientWidth<760?9:7}
+function trace(){
+  const w=f.clientWidth,h=f.clientHeight,d=dPct();
+  f.style.setProperty('--x',x+'%');f.style.setProperty('--d',d+'%');
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('height',h);
+  tr.setAttribute('x1',(x+d)/100*w);tr.setAttribute('y1',0);tr.setAttribute('x2',(x-d)/100*w);tr.setAttribute('y2',h);
+  mT.style.opacity=Math.min(1,Math.max(0,(x-22)/18));mM.style.opacity=Math.min(1,Math.max(0,(78-x)/18));
+  pg.setAttribute('aria-valuenow',Math.round(x));
+}
+function boucle(){ // ressort amorti vers la cible
+  const k=drag?.35:.12; v=v*.72+(cible-x)*k; x+=v;
+  if(Math.abs(v)>.01||Math.abs(cible-x)>.01){trace();requestAnimationFrame(boucle)}else{x=cible;trace();anim=false}
+}
+let anim=false;function go(){if(!anim){anim=true;requestAnimationFrame(boucle)}}
+function pos(e){const r=f.getBoundingClientRect();return Math.min(94,Math.max(6,(e.clientX-r.left)/r.width*100))}
+pg.addEventListener('pointerdown',e=>{drag=true;pg.setPointerCapture(e.pointerId);cible=pos(e);go()});
+pg.addEventListener('pointermove',e=>{if(drag){cible=pos(e);go()}});
+pg.addEventListener('dragstart',e=>e.preventDefault());
+pg.addEventListener('pointercancel',()=>{drag=false});
+pg.addEventListener('pointerup',()=>{drag=false;if(cible<20)cible=8;else if(cible>80)cible=92;go()});
+pg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){cible=Math.max(6,cible-6);go()}if(e.key==='ArrowRight'){cible=Math.min(94,cible+6);go()}});
+mT.style.cursor=mM.style.cursor='pointer';
+mT.onclick=()=>{filtre('terre');document.getElementById('carte').scrollIntoView()};
+mM.onclick=()=>{filtre('mer');document.getElementById('carte').scrollIntoView()};
+addEventListener('resize',trace);trace();
+
+/* ---------- carte ---------- */
+const plats=[...document.querySelectorAll('#plats [data-g]')],btns=[...document.querySelectorAll('.onglets button')];
+const cin=document.getElementById('cadreIn'),cap=document.getElementById('cadreCap');const cache={};
+function montre(id,txt){
+  let im=cache[id];if(!im){im=new Image();im.src='img/'+id+'.jpg';im.alt=txt;cin.appendChild(im);cache[id]=im}
+  Object.values(cache).forEach(i=>i.classList.toggle('on',i===im));cap.innerHTML=txt;
+}
+function filtre(g){
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===g));
+  plats.forEach(p=>p.hidden=!(g==='tout'||p.dataset.g===g));
+  const first=plats.find(p=>!p.hidden&&p.dataset.img);if(first){choisir(first)}
+}
+function choisir(p){plats.forEach(q=>q.classList.toggle('on',q===p));montre(p.dataset.img,p.dataset.cap)}
+btns.forEach(b=>b.onclick=()=>filtre(b.dataset.f));
+plats.filter(p=>p.dataset.img).forEach(p=>{p.addEventListener('mouseenter',()=>choisir(p));p.addEventListener('click',()=>choisir(p))});
+filtre('terre');
+// au poids
+const pr=document.getElementById('poidsR'),pt=document.getElementById('poidsT'),pp=document.getElementById('poidsP'),pb=[...document.querySelectorAll('.poids .rg button')];
+let kilo=10;
+function calc(){const g=+pr.value,pers=Math.max(1,Math.round(g/400));pt.textContent=g.toLocaleString('fr-BE')+' g, pour '+pers+(pers>1?' personnes':' personne');pp.textContent=(g/100*kilo).toLocaleString('fr-BE',{maximumFractionDigits:2})+' €'}
+pb.forEach(b=>b.onclick=()=>{pb.forEach(c=>c.setAttribute('aria-pressed',c===b));kilo=+b.dataset.k;pr.value=b.dataset.m;calc()});
+pr.oninput=calc;calc();
+
+/* ---------- sauce versée : le vrai filet de leur photo, révélé avec la gravité ---------- */
+const pl=document.getElementById('planche'),cv=document.getElementById('sauceC'),cx=cv.getContext('2d'),aide=document.getElementById('aide');
+const IW=1080,IH=1440,FX=540,FY=419.4,G=2600; // repère image ; gravité en px image/s²
+const filet=new Image();filet.src='img/filet.png';
+let W=0,H=0,R=1,k=1,ox=0,oy=0,segs=[],tient=false,actif=false,last=0;
+function taille(){const r=pl.getBoundingClientRect();R=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*R);H=cv.height=Math.round(r.height*R);
+  k=Math.max(W/IW,H/IH);ox=(W-IW*k)*.5;oy=(H-IH*k)*.38;dessine()}
+function dessine(){
+  cx.clearRect(0,0,W,H);if(!filet.complete)return;const fh=filet.height,fw=filet.width,t=performance.now()/1000;
+  for(const g of segs){
+    const a=Math.max(0,g.haut),b=Math.min(fh,g.bas);if(b<=a)continue;
+    // le filet ondule à peine (vraies lignes de la photo, décalées d'une fraction de pixel)
+    for(let y=a;y<b;y+=4){const h=Math.min(4,b-y),dx=Math.sin(t*9+y*.045)*.7*Math.min(1,(y)/120);
+      let alpha=1;if(y>b-14)alpha=Math.max(.15,(b-y)/14); // pointe arrondie qui s'affine
+      if(y<a+10&&g.haut>0)alpha=Math.min(alpha,Math.max(.15,(y-a)/10));
+      cx.globalAlpha=alpha;cx.drawImage(filet,0,y,fw,h,ox+(FX+dx)*k,oy+(FY+y)*k,fw*k,h*k)}
+    cx.globalAlpha=1;
+  }
+}
+function tick(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  for(const g of segs){if(g.bas<filet.height){g.v+=G*dt;g.bas+=g.v*dt}if(!g.coule){g.vh+=G*dt;g.haut+=g.vh*dt}}
+  segs=segs.filter(g=>g.haut<filet.height);
+  dessine();
+  if(segs.length||tient)requestAnimationFrame(tick);else actif=false;
+}
+function lance(){if(!actif){actif=true;last=performance.now();requestAnimationFrame(tick)}}
+function verse(){tient=true;pl.classList.add('verse');aide.style.opacity=0;segs.push({haut:0,bas:0,v:180,vh:0,vb:0,coule:true});lance()}
+function stop(){if(!tient)return;tient=false;pl.classList.remove('verse');const g=segs[segs.length-1];if(g){g.coule=false;g.vh=60}lance()}
+pl.addEventListener('pointerdown',e=>{e.preventDefault();try{pl.setPointerCapture(e.pointerId)}catch(_){}verse()});
+addEventListener('pointerup',stop);pl.addEventListener('pointercancel',stop);
+pl.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();verse()}});
+pl.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+pl.tabIndex=0;pl.setAttribute('role','button');pl.setAttribute('aria-label','Maintenir pour verser la sauce');
+pl.addEventListener('contextmenu',e=>e.preventDefault());
+filet.onload=dessine;new ResizeObserver(taille).observe(pl);
+
+/* ---------- réservation (démo, rien n'est envoyé) ---------- */
+const nbO=document.getElementById('nb');let n=2;
+document.getElementById('moins').onclick=()=>{n=Math.max(1,n-1);nbO.textContent=n};
+document.getElementById('plus').onclick=()=>{n=Math.min(40,n+1);nbO.textContent=n};
+const dt=document.getElementById('f-date');const auj=new Date();dt.min=auj.toISOString().slice(0,10);
+const toast=document.getElementById('toast');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  if(document.getElementById('f-site').value)return;
+  const nom=document.getElementById('f-nom').value.trim();
+  toast.textContent='Démonstration : rien n\'a été envoyé. Sur le vrai site, Terre & Mer recevrait la demande'+(nom?' de '+nom:'')+' pour '+n+' couvert'+(n>1?'s':'')+'.';
+  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),4200)});
+})();
+</script>
+</body>
+</html>

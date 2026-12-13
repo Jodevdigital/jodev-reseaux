@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kefi · Lebanese Cafe &amp; Bistro · Assagao, Goa</title>
+<meta name="description" content="Kefi, a Lebanese cafe, bistro and bar on the Anjuna–Mapusa road in Assagao, Goa. Mezze, salads, soups, skewers and coffee in a garden under the bougainvillea.">
+<meta name="theme-color" content="#f5f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#f3eee6;--board:#fff;--ink:#262322;--muted:#6f6863;--bougain:#c2185b;--bougain2:#e0407e;--leaf:#2f4a36;--line:#d9d1c6;
+ --script:"Allura",cursive;--sans:"Rubik",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--bougain) var(--wall)}
+body{font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;color:var(--ink);background:var(--wall);overflow-x:hidden}
+::selection{background:var(--bougain2);color:#fff}
+:focus-visible{outline:3px solid var(--bougain);outline-offset:3px;border-radius:2px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{font-size:12.5px;text-align:center;padding:7px 14px;background:var(--ink);color:#eee}
+.demo b{color:#f7a6c6;font-weight:500}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+
+/* top line */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 18px}
+.top .name{font-family:var(--script);font-size:40px;line-height:1;text-decoration:none}
+.top nav{display:flex;gap:28px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:var(--bougain)}
+
+/* the sign */
+.signzone{position:relative}
+.board{position:relative;background:var(--board);aspect-ratio:1.62;min-height:520px;max-height:760px;width:100%;overflow:hidden;
+ box-shadow:0 1px 0 #e6dfd4,0 30px 60px -30px rgba(60,40,30,.35),0 6px 14px -8px rgba(60,40,30,.25)}
+.branch{position:absolute;right:0;top:0;width:60%;transform-origin:100% 0;will-change:transform;pointer-events:none}
+.branch img{width:100%;height:auto}
+.entry{position:absolute;left:5.5%;top:9%;width:44%;z-index:2}
+.entry h1{font-weight:400}
+.logo{display:block;width:clamp(220px,25vw,360px);height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pron{font-size:clamp(20px,1.7vw,26px);font-weight:400;margin:22px 0 16px;letter-spacing:.06em}
+.def{font-size:15px;line-height:1.7;color:#4a4542;max-width:440px}
+.def i{font-style:normal;color:var(--muted)}
+.dose{margin-top:18px;font-size:16px}
+.dose b{font-weight:600}
+.where{margin-top:26px;font-size:13px;color:var(--muted);display:grid;gap:3px}
+.where span::before{content:"";display:inline-block;width:14px;height:1px;background:var(--muted);vertical-align:middle;margin-right:8px}
+#petals{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.hint{position:absolute;right:3%;bottom:4%;z-index:4;font-size:12px;letter-spacing:.06em;color:#fff;background:rgba(30,27,26,.55);padding:6px 11px;border-radius:30px;backdrop-filter:blur(3px)}
+.under{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:28px 0 0}
+.btn{display:inline-block;font:500 15px var(--sans);letter-spacing:.03em;padding:14px 26px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--bougain);border-color:var(--bougain);color:#fff}
+.rating{font-size:14px;color:var(--muted)}
+.rating b{color:var(--ink);font-weight:600}
+
+/* facade */
+.facade{margin-top:90px;display:grid;grid-template-columns:1.6fr 1fr;gap:0;align-items:end}
+.facade figure{position:relative}
+.facade img{width:100%;height:min(62vh,600px);object-fit:cover}
+.facade figcaption{font-size:13px;color:var(--muted);padding-top:10px}
+.facade .txt{padding:0 0 40px 48px}
+.k{font-family:var(--script);font-size:clamp(48px,5vw,72px);line-height:1;font-weight:400;margin-bottom:12px}
+.facade p{color:#4a4542;max-width:380px}
+.facade p+p{margin-top:12px}
+
+/* mezze */
+.mezze{margin-top:120px;padding:90px 0 100px;background:#1f1d1c;color:#eee}
+.mezze .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.mezze .k{color:#fff}
+.mezze .head p{color:#bdb5ad;max-width:420px;justify-self:end}
+.table{position:relative;cursor:none;touch-action:pan-y}
+.table>img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.loupe{position:absolute;width:230px;height:230px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);
+ transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 18px 40px rgba(0,0,0,.55);background-repeat:no-repeat;z-index:2}
+.loupe.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.tag{position:absolute;z-index:3;pointer-events:none;opacity:0;transition:opacity .2s;transform:translate(-50%,0);text-align:center;white-space:nowrap}
+.tag.on{opacity:1}
+.tag b{display:block;font-family:var(--script);font-weight:400;font-size:44px;line-height:1;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.tag span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f3d2df;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.bowls{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#a49b93;list-style:none}
+.bowls li{cursor:pointer;border-bottom:1px solid transparent;padding-bottom:2px}
+.bowls li.on,.bowls li:hover{color:#fff;border-color:var(--bougain2)}
+
+/* menu page */
+.menu{margin-top:120px;display:grid;grid-template-columns:1fr minmax(320px,560px);gap:70px;align-items:start}
+.menu .side{position:sticky;top:40px}
+.menu .side p{color:#4a4542;max-width:420px;margin-bottom:26px}
+.pinned{position:relative;width:min(380px,100%);aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.pinned img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pinned figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.page{background:#fffdf9;padding:46px 40px 40px;box-shadow:0 2px 0 #eee6da,0 26px 50px -28px rgba(60,40,30,.4);text-align:center;transform:rotate(-.6deg)}
+.page h3{font-family:var(--script);font-weight:400;font-size:62px;line-height:1;margin:4px 0 18px}
+.page h3:not(:first-child){margin-top:34px}
+.dish{padding:9px 8px;cursor:default;border-radius:2px;transition:background .2s}
+.dish:hover{background:#fbeef3}
+.dish .n{font-weight:500;letter-spacing:.07em;font-size:15.5px}
+.dish .n::before{content:"";display:inline-block;width:9px;height:9px;border:1.5px solid var(--leaf);margin-right:8px;vertical-align:1px;background:radial-gradient(circle,var(--leaf) 2.4px,transparent 2.9px)}
+.dish .d{font-size:13.5px;color:#55504c;letter-spacing:.02em;line-height:1.5;max-width:470px;margin:2px auto 0}
+.page .foot{margin-top:26px;font-size:13.5px;font-style:italic;color:#55504c}
+.page .extras{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.page .last{margin-top:16px;font-weight:500;font-size:14px}
+
+/* plates */
+.plates{margin-top:130px}
+.plates .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
+.plates .head p{color:#4a4542;max-width:360px}
+.grid{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:10px}
+.grid figure{position:relative;overflow:hidden;background:#ddd}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{position:absolute;left:10px;bottom:8px;font-size:12px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.g1{grid-column:span 2;grid-row:span 3}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2;grid-row:span 2}
+.g4{grid-column:span 1;grid-row:span 2}.g5{grid-column:span 1;grid-row:span 2}.g6{grid-column:span 2;grid-row:span 2}
+.g7{grid-column:span 2;grid-row:span 3}.g8{grid-column:span 2;grid-row:span 2}.g9{grid-column:span 2;grid-row:span 2}
+
+/* garden */
+.garden{margin-top:130px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.garden figure{overflow:hidden}
+.garden img{width:100%;height:440px;object-fit:cover}
+.garden .t{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-bottom:24px;align-items:end}
+.garden .t p{color:#4a4542;max-width:460px}
+
+/* visit + booking */
+.visit{margin:130px 0 0;padding:90px 0 110px;background:#fff;border-top:1px solid var(--line)}
+.visit .in{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.facts{display:grid;gap:22px;margin-top:20px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts a{text-decoration:none;border-bottom:1px solid var(--bougain)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form label{display:grid;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.form .full{grid-column:1/-1}
+.form input,.form select{font:400 17px var(--sans);color:var(--ink);padding:12px 2px;border:0;border-bottom:1.5px solid #bfb6ab;background:transparent;border-radius:0;outline:none;width:100%}
+.form input:focus,.form select:focus{border-color:var(--bougain)}
+.form .hp{position:absolute;left:-9999px}
+.form .btn{justify-self:start}
+.card{grid-column:1/-1;margin-top:10px;background:var(--wall);padding:26px 28px;border-left:3px solid var(--bougain);min-height:150px}
+.card .w{font-family:var(--script);font-size:54px;line-height:1}
+.card .p{font-weight:300;font-size:20px;margin:2px 0 8px}
+.card .x{font-size:15px;color:#4a4542}
+.card .x em{font-style:normal;color:var(--ink);font-weight:500}
+.card .note{margin-top:10px;font-size:12px;color:var(--muted)}
+footer{padding:30px 0 50px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ body{font-size:16px}
+ .top nav{display:none}
+ .board{aspect-ratio:auto;min-height:0;height:auto;padding:0 0 30px}
+ .branch{position:relative;right:auto;top:auto;width:100%;margin:0}
+ .entry{position:relative;left:auto;top:auto;width:auto;padding:0 22px;margin-top:-6%}
+ .logo{width:210px}
+ .pron{margin:24px 0 12px}
+ .hint{display:none}
+ .facade{grid-template-columns:1fr}.facade .txt{padding:26px 0 0}
+ .facade img{height:46vh}
+ .mezze .head,.garden .t{grid-template-columns:1fr}.mezze .head p{justify-self:start}
+ .table{cursor:auto}
+ .loupe{width:170px;height:170px}
+ .tag b{font-size:36px}
+ .menu{grid-template-columns:1fr;gap:34px}.menu .side{position:relative;top:0}
+ .pinned{display:none}
+ .page{padding:36px 18px 30px;transform:none}
+ .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+ .grid figure{grid-column:span 1!important;grid-row:span 2!important}
+ .grid .g1{grid-column:span 2!important}
+ .garden{grid-template-columns:1fr}.garden img{height:300px}
+ .visit .in{grid-template-columns:1fr;gap:40px}
+ .form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.grid img,.loupe{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Kefi, with your own photos and your own menu. Not your official site (yet).</div>
+
+<div class="wrap">
+ <header class="top">
+  <a class="name" href="#"><img src="logo.svg" alt="Kefi" style="height:46px;width:auto"></a>
+  <nav><a href="#mezze">Mezze</a><a href="#menu">Menu</a><a href="#garden">The garden</a><a href="#visit">Book a table</a></nav>
+ </header>
+
+ <section class="signzone" aria-label="Kefi">
+  <div class="board" id="board">
+   <div class="branch" id="branch"><img src="photos/bougainvillea.webp" alt="" id="branchImg"></div>
+   <div class="entry">
+    <h1><img class="logo" src="logo.svg" alt="Kefi Cafe &amp; Bistro" width="540" height="400"><span class="sr">, a Lebanese cafe, bistro and bar in Assagao, Goa</span></h1>
+    <p class="pron">[ke-fi]</p>
+    <p class="def"><i>(n.)</i> the spirit of joy, enthusiasm, high spirits and frenzy, in which good times and passion for life are expressed with an abundance of excitement, happiness and fun.</p>
+    <p class="dose">Visit us for your <b>daily dose of happiness</b></p>
+    <p class="where"><span>Lebanese food &amp; coffee for the soul</span><span>Anjuna–Mapusa Road, Assagao, Goa</span><span>Get #Kefinated</span></p>
+   </div>
+   <canvas id="petals"></canvas>
+   <div class="hint" id="hint">Brush the bougainvillea</div>
+  </div>
+  <div class="under">
+   <a class="btn" href="#visit">Book a table</a>
+   <a class="btn ghost" href="#menu">See the menu</a>
+   <span class="rating"><b>4.4</b> on Google · 1,683 reviews · ₹400–1,000 per person</span>
+  </div>
+ </section>
+
+ <section class="facade">
+  <figure><img src="photos/facade.webp" alt="Kefi's entrance on the Anjuna–Mapusa road, covered in pink bougainvillea" loading="lazy"><figcaption>House No. 460, Tembar, Anjuna–Mapusa Road, Bouta Waddo, Assagao.</figcaption></figure>
+  <div class="txt">
+   <h2 class="k">Under the pink</h2>
+   <p>You can't miss us on the Anjuna–Mapusa road: look for the bougainvillea pouring over the gate.</p>
+   <p>Inside, it's Lebanese food and coffee for the soul, wholeheartedly served with passion, from the first cappuccino to the last skewer.</p>
+  </div>
+ </section>
+</div>
+
+<section class="mezze" id="mezze">
+ <div class="wrap">
+  <div class="head">
+   <h2 class="k">The mezze table</h2>
+   <p>Bring friends and order the big round platter. Move over the bowls to see what's in each one.</p>
+  </div>
+  <div class="table" id="table">
+   <img src="photos/mezze.webp" alt="Kefi's mezze platter seen from above: hummus, pickles, crudites, tabbouleh, labneh, baba ganoush, falafel and warm pita" id="mezzeImg">
+   <div class="loupe" id="loupe"></div>
+   <div class="tag" id="tag"><b></b><span></span></div>
+  </div>
+  <ul class="bowls" id="bowls"></ul>
+ </div>
+</section>
+
+<div class="wrap">
+ <section class="menu" id="menu">
+  <div class="side">
+   <h2 class="k">From our menu</h2>
+   <p>Every soup and salad comes with bread baked in-house. Ask your server for the vegan options.</p>
+   <figure class="pinned" id="pinned"><img src="photos/watermelon.webp" alt="Watermelon feta salad served in half a watermelon"><figcaption id="pincap">Watermelon Feta Salad</figcaption></figure>
+  </div>
+  <div class="page">
+   <h3>Salads</h3>
+   <div class="dish" data-ph="watermelon"><div class="n">Watermelon Feta Salad | INR 380</div><div class="d">Sweet and juicy watermelon, salty feta, and a refreshing minty citrusy dressing</div></div>
+   <div class="dish" data-ph="watermelon-2"><div class="n">Mix Melon Salad | INR 400</div><div class="d">Sweet and juicy mix of melons, salty feta, and a refreshing minty citrusy dressing</div></div>
+   <div class="dish"><div class="n">Jarjeer Salad | INR 350</div><div class="d">A fresh arugula salad mixed with various greens in a tangy &amp; sweet lemon, honey, garlic dressing. Topped with mixed nuts. Load it with feta for INR 100</div></div>
+   <div class="dish"><div class="n">Tabbouleh Salad | INR 320</div><div class="d">Deliciously tangy, finely chopped parsley, with tomatoes, mint, onion, bulgur, seasoned with olive oil and lemon juice</div></div>
+   <div class="dish"><div class="n">Fattoush Salad | INR 380</div><div class="d">A fresh Levantine salad made from toasted pieces of pita combined with mixed green veggies such as radish, cucumber &amp; tomatoes</div></div>
+   <div class="dish"><div class="n">Greek Salad | INR 420</div><div class="d">Sliced tomatoes, cucumbers, onion, feta cheese, olives, dressed with salt, pepper, Greek oregano and olive oil</div></div>
+   <div class="dish"><div class="n">Tuna Salad | INR 480</div><div class="d">A light and fresh comfort food classic, made with tuna, fresh greens, nuts, with a dollop of our in-house dressing</div></div>
+   <div class="dish"><div class="n">Chicken Salad | INR 480</div><div class="d">A light and fresh comfort food classic, made with chicken, fresh greens, nuts, with a dollop of our in-house dressing</div></div>
+   <h3>Soups</h3>
+   <div class="dish"><div class="n">Lebanese Carrot Soup | INR 220</div><div class="d">A humble carrot soup blended with Lebanese herbs, served with za'atar pita croutons</div></div>
+   <div class="dish"><div class="n">Shorba Adhas | INR 240</div><div class="d">Slow cooked red lentils infused with Lebanese spices, served with pita croutons &amp; a sprinkle of za'atar</div></div>
+   <div class="dish"><div class="n">Borscht | INR 280</div><div class="d">A distinctive beet red vegetable broth with a dollop of sour cream, served with our house baked bread</div></div>
+   <div class="dish"><div class="n">Roasted Bell Pepper Soup | INR 280</div><div class="d">A thick soup with oven roasted bell peppers &amp; tomatoes, served with our in-house baked bread</div></div>
+   <div class="dish"><div class="n">Za'atar Broccoli with Roasted Almond Soup | INR 320</div><div class="d">A healthy broccoli soup with oven roasted almonds &amp; a sprinkle of za'atar</div></div>
+   <p class="foot">All our soups &amp; salads are served with in-house baked bread.<br>Ask your servers for our vegan options.</p>
+   <p class="extras">Feta cheese INR 100 &nbsp;|&nbsp; Olives INR 100 &nbsp;|&nbsp; Bread INR 100</p>
+   <p class="last">All good things take time as does our food!</p>
+  </div>
+ </section>
+
+ <section class="plates">
+  <div class="head"><h2 class="k">On the tables</h2><p>Skewers, hummus, halloumi, manakish, pancakes and cappuccinos: a few of the plates our guests photograph before the first bite.</p></div>
+  <div class="grid">
+   <figure class="g1"><img src="photos/skewers.webp" alt="Hanging skewers with pita and yogurt" loading="lazy"><figcaption>Hanging skewers</figcaption></figure>
+   <figure class="g2"><img src="photos/hummus.webp" alt="Hummus with olives and paprika" loading="lazy"><figcaption>Hummus</figcaption></figure>
+   <figure class="g3"><img src="photos/halloumi.webp" alt="Grilled halloumi" loading="lazy"><figcaption>Halloumi</figcaption></figure>
+   <figure class="g4"><img src="photos/cappuccino.webp" alt="Two cappuccinos" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+   <figure class="g5"><img src="photos/juices.webp" alt="Fresh juice and a shake" loading="lazy"><figcaption>Juices &amp; shakes</figcaption></figure>
+   <figure class="g6"><img src="photos/manakish.webp" alt="Manakish and pita" loading="lazy"><figcaption>From the oven</figcaption></figure>
+   <figure class="g7"><img src="photos/kebab.webp" alt="Kebab plate with tabbouleh and yogurt" loading="lazy"><figcaption>Kebab plate</figcaption></figure>
+   <figure class="g8"><img src="photos/pancakes.webp" alt="Pancakes with pomegranate and honey" loading="lazy"><figcaption>Breakfast pancakes</figcaption></figure>
+   <figure class="g9"><img src="photos/cheesecake.webp" alt="A slice of cheesecake" loading="lazy"><figcaption>Something sweet</figcaption></figure>
+  </div>
+ </section>
+
+ <section class="garden" id="garden">
+  <div class="t"><h2 class="k">The garden</h2><p>Cushions, plants and a roof of greenery: tables for a slow breakfast, a long lunch or a night out with skewers and drinks.</p></div>
+  <figure><img src="photos/garden.webp" alt="Garden seating with orange cushions under a green roof" loading="lazy"></figure>
+  <figure><img src="photos/skewers-garden.webp" alt="Skewers on their stand at a garden table" loading="lazy"></figure>
+  <figure><img src="photos/garden-2.webp" alt="Tables between the plants" loading="lazy"></figure>
+ </section>
+</div>
+
+<section class="visit" id="visit">
+ <div class="wrap in">
+  <div>
+   <h2 class="k">Come and get Kefinated</h2>
+   <div class="facts">
+    <div><small>Address</small>House No. 460, Tembar, Anjuna–Mapusa Road, Bouta Waddo, Assagao, Goa 403507</div>
+    <div><small>Phone &amp; WhatsApp</small><a href="tel:+918208816748">+91 82088 16748</a></div>
+    <div><small>Follow</small><a href="https://www.facebook.com/keficafebistro/" rel="noopener" target="_blank">@KefiCafeBistro</a></div>
+    <div><small>On Google</small>4.4 out of 5 · 1,683 reviews</div>
+   </div>
+  </div>
+  <form class="form" id="book" novalidate>
+   <label class="full">Your name<input name="name" autocomplete="name" required maxlength="40" placeholder="Priya"></label>
+   <label>Day<input type="date" name="day" required></label>
+   <label>Time<select name="time"><option>9:00 am</option><option>11:00 am</option><option selected>1:00 pm</option><option>4:00 pm</option><option>7:00 pm</option><option>8:30 pm</option></select></label>
+   <label>Guests<select name="guests"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8+</option></select></label>
+   <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+91"></label>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn full" type="submit">Ask for this table</button>
+   <div class="card" id="card" aria-live="polite">
+    <div class="w">table</div>
+    <div class="p">[tey-buhl]</div>
+    <p class="x" id="cardx"><i>(n.)</i> a corner of the garden at Kefi, kept for <em>you</em>, <em>4</em> guests, on <em>the day you choose</em> at <em>1:00 pm</em>.</p>
+    <p class="note" id="cardnote">Fill in the form: this card writes itself.</p>
+   </div>
+  </form>
+ </div>
+</section>
+
+<div class="wrap"><footer><span>Kefi · Cafe &amp; Bistro · Assagao, Goa</span><span>Demo by JoDev Digital, not the official Kefi website</span></footer></div>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- bougainvillea: real cut-out, real petals ---------- */
+const board=document.getElementById('board'),branch=document.getElementById('branch'),bImg=document.getElementById('branchImg');
+const cv=document.getElementById('petals'),cx=cv.getContext('2d');
+const sprites=[];for(let i=0;i<10;i++){const im=new Image();im.src='photos/petal'+i+'.webp';sprites.push(im)}
+let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+// alpha probe of the branch to know where the flowers are
+const probe=document.createElement('canvas'),pc=probe.getContext('2d',{willReadFrequently:true});let probeOK=false;
+bImg.decode?bImg.decode().then(mk).catch(()=>{}):bImg.onload=mk;
+function mk(){probe.width=200;probe.height=Math.round(200*bImg.naturalHeight/bImg.naturalWidth);pc.drawImage(bImg,0,0,probe.width,probe.height);probeOK=true}
+function onFlower(x,y){if(!probeOK)return false;const r=bImg.getBoundingClientRect(),br=board.getBoundingClientRect();
+ const u=(x+br.left-r.left)/r.width,v=(y+br.top-r.top)/r.height;if(u<0||u>1||v<0||v>1)return false;
+ return pc.getImageData(Math.floor(u*probe.width),Math.floor(v*probe.height),1,1).data[3]>90}
+function size(){const r=board.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px'}
+size();addEventListener('resize',size);
+const P=[];const MAX=170;
+function spawn(x,y,vx=0,vy=0){if(P.length>=MAX){const i=P.findIndex(p=>p.rest);P.splice(i>=0?i:0,1)}
+ const s=sprites[(Math.random()*sprites.length)|0];const sc=(W<700?.42:.55)*(.7+Math.random()*.6);
+ P.push({x,y,vx:vx*.35+(Math.random()-.5)*.6,vy:vy*.25+Math.random()*.4,a:Math.random()*6.28,va:(Math.random()-.5)*.08,ph:Math.random()*6.28,fl:.04+Math.random()*.05,s,sc,rest:0,life:0})}
+// idle drift from inside the flowers
+function idleSpawn(){if(document.hidden)return;const r=bImg.getBoundingClientRect(),br=board.getBoundingClientRect();
+ for(let k=0;k<12;k++){const x=r.left-br.left+Math.random()*r.width,y=r.top-br.top+Math.random()*r.height*.9;if(x<W&&y<H&&onFlower(x,y)){spawn(x,y);break}}}
+let sway=0,swv=0,last=null;
+function shake(x,y,dx,dy){const v=Math.hypot(dx,dy);if(v<2)return;swv+=Math.max(-1.4,Math.min(1.4,dx*.012));
+ if(onFlower(x,y)){const n=Math.min(5,1+(v/14|0));for(let i=0;i<n;i++)spawn(x+(Math.random()-.5)*30,y+(Math.random()-.5)*30,dx,dy);document.getElementById('hint').style.opacity=0}}
+board.addEventListener('pointermove',e=>{const r=board.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;if(last)shake(x,y,x-last.x,y-last.y);last={x,y}});
+board.addEventListener('pointerleave',()=>last=null);
+let lt=null;board.addEventListener('touchmove',e=>{const t=e.touches[0],r=board.getBoundingClientRect();const x=t.clientX-r.left,y=t.clientY-r.top;if(lt)shake(x,y,x-lt.x,y-lt.y);lt={x,y}},{passive:true});board.addEventListener('touchend',()=>lt=null,{passive:true});
+function step(){const floor=H-6;
+ sway+=swv;swv*=.9;sway*=.94;swv+=-sway*.02;branch.style.transform=`rotate(${(sway*.6).toFixed(3)}deg) skewX(${(sway*.25).toFixed(3)}deg)`;
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.life++;
+  if(!p.rest){p.ph+=p.fl;p.vy+=.035;p.vy*=.985;p.vx*=.985;p.vx+=Math.sin(p.ph)*.05+sway*.004;p.x+=p.vx;p.y+=p.vy+Math.cos(p.ph)*.15;p.a+=p.va+Math.sin(p.ph)*.01;
+   if(p.y>floor){p.y=floor-Math.random()*4;p.rest=1;p.vx=0;p.vy=0}
+   if(p.x<-40||p.x>W+40){P.splice(i,1);continue}}
+  else{p.rest++;if(p.rest>900){p.alpha=(p.alpha??1)-.01;if(p.alpha<=0){P.splice(i,1);continue}}}
+  if(!p.s.complete||!p.s.naturalWidth)continue;
+  const w=p.s.naturalWidth*p.sc,h=p.s.naturalHeight*p.sc;cx.save();cx.globalAlpha=p.alpha??1;cx.translate(p.x,p.y);cx.rotate(p.a);
+  cx.scale(p.rest?1:.35+.65*Math.abs(Math.cos(p.ph*.7)),1);cx.drawImage(p.s,-w/2,-h/2,w,h);cx.restore()}
+ requestAnimationFrame(step)}
+if(!reduce){requestAnimationFrame(step);setInterval(idleSpawn,650)}else{document.getElementById('hint').style.display='none'}
+
+/* ---------- mezze table: loupe over the real platter ---------- */
+const bowls=[
+ {n:'Hummus',x:26.5,y:24.4},{n:'Pickles',d:'turnip, carrot & olive',x:16.5,y:37},{n:'Crudités',d:'cucumber & carrot',x:56,y:13.7},
+ {n:'Tabbouleh',d:'parsley, bulgur, lemon',x:79,y:40.6},{n:'Labneh',d:'with olive oil',x:80,y:63},{n:'Baba ganoush',d:'with pomegranate',x:47,y:85.7},
+ {n:'Falafel',x:25,y:80},{n:'Warm pita',d:'baked in-house',x:49,y:46}];
+const table=document.getElementById('table'),img=document.getElementById('mezzeImg'),loupe=document.getElementById('loupe'),tag=document.getElementById('tag'),ul=document.getElementById('bowls');
+bowls.forEach((b,i)=>{const li=document.createElement('li');li.textContent=b.n;li.addEventListener('mouseenter',()=>focus(b.x,b.y));li.addEventListener('click',()=>focus(b.x,b.y));ul.appendChild(li);b.li=li});
+const Z=2.3;
+function show(px,py){const r=img.getBoundingClientRect();const lw=loupe.offsetWidth;
+ loupe.style.left=px+'px';loupe.style.top=py+'px';loupe.style.backgroundImage='url(photos/mezze.webp)';
+ loupe.style.backgroundSize=(r.width*Z)+'px '+(r.height*Z)+'px';loupe.style.backgroundPosition=(-px*Z+lw/2)+'px '+(-py*Z+lw/2)+'px';loupe.classList.add('on');
+ const xp=px/r.width*100,yp=py/r.height*100;let best=null,bd=1e9;bowls.forEach(b=>{const d=Math.hypot((b.x-xp)*r.width/100,(b.y-yp)*r.height/100);if(d<bd){bd=d;best=b}});
+ bowls.forEach(b=>b.li.classList.toggle('on',b===best&&bd<r.width*.09));
+ if(best&&bd<r.width*.09){tag.querySelector('b').textContent=best.n;tag.querySelector('span').textContent=best.d||'';tag.style.left=px+'px';tag.style.top=(py+lw/2+8)+'px';
+  if(py+lw/2+70>r.height)tag.style.top=(py-lw/2-70)+'px';tag.classList.add('on')}else tag.classList.remove('on')}
+function hide(){loupe.classList.remove('on');tag.classList.remove('on');bowls.forEach(b=>b.li.classList.remove('on'))}
+function focus(x,y){const r=img.getBoundingClientRect();show(r.width*x/100,r.height*y/100)}
+table.addEventListener('pointermove',e=>{const r=img.getBoundingClientRect();show(e.clientX-r.left,e.clientY-r.top)});
+table.addEventListener('pointerdown',e=>{const r=img.getBoundingClientRect();show(e.clientX-r.left,e.clientY-r.top)});
+table.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+
+/* ---------- menu: real photo pinned beside the page ---------- */
+const pin=document.getElementById('pinned'),pimg=pin.querySelector('img'),pcap=document.getElementById('pincap');
+document.querySelectorAll('.dish[data-ph]').forEach(d=>d.addEventListener('mouseenter',()=>{const f='photos/'+d.dataset.ph+'.webp';if(!pimg.src.endsWith(f)){pimg.style.opacity=0;setTimeout(()=>{pimg.src=f;pcap.textContent=d.querySelector('.n').textContent.split('|')[0].trim();pimg.style.opacity=1},200)}}));
+
+/* ---------- booking: the dictionary card writes itself ---------- */
+const f=document.getElementById('book'),x=document.getElementById('cardx'),note=document.getElementById('cardnote');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();f.day.min=today.toISOString().slice(0,10);
+function render(){const n=f.name.value.trim()||'you';const g=f.guests.value;const t=f.time.value;let d='the day you choose';
+ if(f.day.value){const dt=new Date(f.day.value+'T12:00');d=dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}
+ x.innerHTML=`<i>(n.)</i> a corner of the garden at Kefi, kept for <em>${esc(n)}</em>, <em>${esc(g)}</em> ${g==='1'?'guest':'guests'}, on <em>${esc(d)}</em> at <em>${esc(t)}</em>.`}
+f.addEventListener('input',render);f.addEventListener('change',render);
+f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;if(!f.name.value.trim()||!f.day.value){note.textContent='Add your name and a day first.';return}
+ render();note.textContent='This is a demo: nothing has been sent. On the real site, Kefi would get your request and confirm it on WhatsApp.'});
+})();
+</script>
+</body>
+</html>
