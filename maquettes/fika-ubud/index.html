@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fika Ubud · Coffee Place, Penestanan</title>
+<meta name="theme-color" content="#bccf95" id="theme">
+<link rel="icon" href="img/logo-sticker.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--mauve:#8b6b86;--orange:#e9a254;--rouille:#cf5a2f;--encre:#1f1b1f;--papier:#f7f2ec;--bg:#bccf95;--mot:#a9bf7f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'League Spartan',system-ui,sans-serif;color:var(--encre);background:var(--papier);font-size:17px;line-height:1.45;overflow-x:hidden}
+::selection{background:var(--mauve);color:#fff}
+:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.demo{position:fixed;right:12px;bottom:12px;z-index:60;background:rgba(31,27,31,.86);color:#f3e9f0;font-size:12px;padding:7px 11px;border-radius:999px}
+header{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo img{width:64px;height:auto;border-radius:50%;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.logo span{font-weight:800;font-size:15px;letter-spacing:.14em}
+nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:inherit}
+.ouvert{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.55);padding:7px 12px;border-radius:999px}
+.ouvert i{width:8px;height:8px;border-radius:50%;background:#3f8f4a}
+.ouvert.ferme i{background:var(--rouille)}
+/* selector */
+.bar{position:relative;height:100svh;min-height:640px;background:var(--bg);transition:background-color .8s cubic-bezier(.3,.7,.2,1);overflow:hidden;touch-action:pan-y}
+.mot{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-weight:900;font-size:min(24vw,330px);line-height:.8;letter-spacing:-.02em;color:var(--mot);transition:color .8s;white-space:nowrap;pointer-events:none;user-select:none}
+.mot span{display:inline-block}
+.scene{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:min(64vh,600px);width:min(44vw,460px);display:flex;align-items:flex-end;justify-content:center}
+.boisson{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(40,30,20,.28))}
+.boisson.rond{height:auto;width:100%;bottom:12%}
+.ombre{position:absolute;bottom:-14px;left:50%;width:70%;height:36px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(30,20,10,.32),rgba(30,20,10,0));pointer-events:none}
+.grain{position:absolute;width:34px;pointer-events:none;opacity:0;transition:opacity .6s;filter:drop-shadow(0 8px 6px rgba(40,25,10,.3))}
+.bar.cafe .grain{opacity:1}
+.bar.cafe .ombre{opacity:0}
+.ombre{transition:opacity .5s}
+.fiche{position:absolute;left:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);width:min(320px,30vw);z-index:5}
+.cat{display:inline-block;font-weight:800;letter-spacing:.14em;font-size:15px;padding:2px 10px 0;background:linear-gradient(transparent 38%,var(--mauve) 38%,var(--mauve) 88%,transparent 88%);color:var(--encre)}
+.fiche h1{font-weight:700;font-size:clamp(34px,3.6vw,52px);line-height:1;margin-top:14px}
+.fiche .desc{color:var(--rouille);font-size:16px;margin-top:10px;min-height:3em}
+.prix{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.prix b{font-size:64px;font-weight:800;line-height:1}
+.prix small{font-size:15px;font-weight:600}
+.karen{margin-top:12px;font-family:Lora,serif;font-style:italic;font-size:16px;color:#5a3f56;min-height:1.4em}
+.karen::before{content:'★ ';color:var(--mauve);font-style:normal}
+.karen:empty::before{content:''}
+.avis-mini{position:absolute;right:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);width:min(280px,24vw);font-family:Lora,serif;font-style:italic;font-size:19px;line-height:1.35;z-index:5}
+.avis-mini cite{display:block;font-family:'League Spartan';font-style:normal;font-size:14px;font-weight:600;margin-top:10px}
+.choix{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;z-index:6;background:rgba(255,255,255,.42);padding:8px 12px;border-radius:999px;backdrop-filter:blur(8px)}
+.choix button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:background .3s,transform .2s;position:relative}
+.choix button img{max-height:46px;max-width:46px;width:auto}
+.choix button[aria-pressed=true]{background:#fff}
+.choix button:hover{transform:translateY(-2px)}
+.fleche{position:absolute;top:50%;z-index:6;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.5);display:grid;place-items:center;font-size:22px;font-weight:700}
+.fleche.g{left:calc(50% - min(26vw,290px))}
+.fleche.d{right:calc(50% - min(26vw,290px))}
+/* fika definition */
+.definition{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:86vh}
+.definition>img{width:100%;height:100%;object-fit:cover}
+.def-txt{padding:clamp(40px,7vw,110px);align-self:center}
+.mot-def{font-weight:800;font-size:clamp(56px,7vw,96px);color:var(--mauve);line-height:.9;letter-spacing:.02em}
+.phon{font-family:Lora,serif;font-style:italic;font-size:22px;margin-top:6px}
+.phon b{font-family:'League Spartan';font-style:normal;font-weight:700}
+.def-txt hr{border:0;border-top:1.5px solid var(--encre);width:220px;margin:18px 0}
+.def-txt .n{font-family:Lora,serif;font-style:italic;font-size:21px;max-width:24em}
+.def-txt .histoire{margin-top:34px;font-size:18px;max-width:30em}
+/* menus */
+.menus{padding:clamp(60px,8vw,110px) clamp(16px,4vw,60px);background:#ece5dc}
+.menus .grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);max-width:1240px;margin:0 auto}
+.carte{background:#fffdfa;padding:clamp(26px,3.4vw,50px);box-shadow:0 30px 50px -36px rgba(60,40,50,.45);position:relative}
+.carte .titre{position:relative;font-weight:800;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:.01em;padding-left:clamp(10px,1.2vw,18px)}
+.carte .titre::before{content:'';position:absolute;left:-4px;top:-8px;width:clamp(44px,4.6vw,64px);height:calc(100% + 18px);background:var(--mauve);z-index:0}
+.carte .titre span{position:relative}
+.carte .titre i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--orange);margin-left:.18em;vertical-align:.1em}
+.carte .allerg{font-family:Lora,serif;font-style:italic;font-size:17px;margin-top:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin-top:26px}
+.rub{margin-bottom:22px}
+.rub h3{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.5;font-weight:800;letter-spacing:.12em;font-size:20px;padding:0 8px;background:linear-gradient(transparent 40%,var(--mauve) 40%,var(--mauve) 90%,transparent 90%)}
+.rub .note{font-family:Lora,serif;font-style:italic;font-size:14px;margin:4px 0 6px}
+.it{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:19px;font-weight:500}
+.it b{font-weight:700}
+.it .k::before{content:'★';color:var(--mauve);margin-right:4px}
+.it+.d{color:var(--rouille);font-size:13.5px;line-height:1.25}
+.pied{text-align:center;margin-top:18px}
+.pied b{font-family:Lora,serif;font-style:normal;font-size:22px;color:var(--mauve);letter-spacing:.06em;font-weight:500}
+.pied p{font-family:Lora,serif;font-style:italic;font-size:14px}
+/* bimuli + photos */
+.bimuli{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(60px,8vw,110px) clamp(16px,5vw,80px);max-width:1300px;margin:0 auto}
+.bimuli img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
+h2{font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.02}
+.sous{font-size:18px;margin-top:12px;max-width:32em}
+.bande{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bande img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* avis */
+.avis{padding:clamp(60px,8vw,110px) clamp(16px,5vw,80px);max-width:1300px;margin:0 auto}
+.note-g{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.note-g b{font-size:80px;font-weight:800;line-height:.9}
+.avis .liste{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1.5px solid var(--encre)}
+.avis .liste div{padding:24px 24px 24px 0}
+.avis .liste div+div{padding-left:24px;border-left:1.5px solid var(--encre)}
+.avis p{font-family:Lora,serif;font-style:italic;font-size:21px;line-height:1.35}
+.avis cite{display:block;font-style:normal;font-weight:600;font-size:15px;margin-top:10px}
+/* visite */
+.visite{background:var(--encre);color:#f5eef3;display:grid;grid-template-columns:1fr 1fr}
+.visite .txt{padding:clamp(40px,6vw,90px)}
+.visite h2{color:#fff}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:18px}
+td{padding:9px 0;border-bottom:1px solid #4a3f48}
+td:last-child{text-align:right}
+tr.auj td{color:var(--orange);font-weight:700}
+form{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:13px;letter-spacing:.1em;font-weight:700;color:#cbb9c7;margin-bottom:4px}
+input,select{width:100%;background:transparent;border:0;border-bottom:1.5px solid #6d5c69;color:#fff;font:500 18px 'League Spartan';padding:8px 0;border-radius:0}
+select option{color:#222}
+.btn{background:var(--orange);color:var(--encre);font-weight:800;letter-spacing:.06em;padding:14px 22px;border-radius:2px}
+.btn:active{transform:translateY(1px)}
+.retour{color:var(--orange);min-height:1.4em;grid-column:1/-1}
+.visite iframe{width:100%;height:100%;min-height:520px;border:0;filter:grayscale(.2)}
+footer{padding:30px clamp(16px,5vw,80px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;background:var(--papier)}
+@media (max-width:980px){
+ nav{display:none}
+ .avis-mini{display:none}
+ .fiche{left:18px;right:18px;top:auto;bottom:112px;transform:none;width:auto}
+ .fiche h1{font-size:30px;margin-top:8px}
+ .fiche .desc{min-height:0;font-size:14.5px}
+ .prix{margin-top:10px}.prix b{font-size:40px}
+ .scene{top:33%;height:min(38vh,380px);width:70vw}
+ .mot{top:30%;font-size:30vw}
+ .fleche{display:none}
+ .definition,.bimuli,.visite{grid-template-columns:1fr}
+ .definition>img{aspect-ratio:4/3;height:auto}
+ .menus .grille{grid-template-columns:1fr}
+ .bande{grid-template-columns:repeat(3,1fr)}.bande img:nth-child(n+4){display:none}
+ .avis .liste{grid-template-columns:1fr}.avis .liste div+div{padding-left:0;border-left:0;border-top:1.5px solid var(--encre)}
+ form{grid-template-columns:1fr}
+ .visite iframe{min-height:320px}
+}
+@media (max-width:560px){
+ .cols{grid-template-columns:1fr}
+ .demo{display:none}
+ .logo img{width:52px}
+ .logo span{display:none}
+ .choix{gap:4px;padding:6px 8px}.choix button{width:50px;height:50px}.choix button img{max-height:40px}
+}
+@media (prefers-reduced-motion:reduce){.bar,.mot{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo by JoDev Digital · not the official site</div>
+
+<header>
+  <a class="logo" href="#bar"><img src="img/logo-sticker.png" alt="Fika Ubud Coffee Place sticker"><span>FIKA UBUD</span></a>
+  <nav><a href="#menus">Menu</a><a href="#fika">Fika</a><a href="#visite">Find us</a></nav>
+  <div class="ouvert" id="ouvert"><i></i><span id="ouvertTxt">Open today</span></div>
+</header>
+
+<section class="bar" id="bar" aria-roledescription="carousel" aria-label="Our drinks">
+  <div class="mot" id="mot" aria-hidden="true"></div>
+  <div class="scene" id="scene"><div class="ombre"></div></div>
+  <div class="fiche" aria-live="polite">
+    <span class="cat" id="cat"></span>
+    <h1 id="nom"></h1>
+    <p class="desc" id="desc"></p>
+    <div class="prix"><b id="prix"></b><small id="prixl"></small></div>
+    <p class="karen" id="karen"></p>
+  </div>
+  <blockquote class="avis-mini" id="avisMini"></blockquote>
+  <button class="fleche g" id="prev" aria-label="Previous drink">←</button>
+  <button class="fleche d" id="next" aria-label="Next drink">→</button>
+  <div class="choix" id="choix"></div>
+</section>
+
+<section class="definition" id="fika">
+  <img src="img/comptoir-rue.jpg" alt="The Fika Ubud bar facing the street in Penestanan, with two coffees">
+  <div class="def-txt">
+    <div class="mot-def">FIKA</div>
+    <p class="phon">[fee-ka] <b>Swedish</b></p>
+    <hr>
+    <p class="n">(n.) a moment to slow down and appreciate the good things in life. “Coffee with friends”</p>
+    <p class="histoire">Mats is Swedish, Karen is Indonesian. Fika Ubud is their coffee place on Jl. Penestanan, right next to House of Om. Coffee, smoothies and toasties from 7 in the morning, and Swedish meatballs when you order them ahead.</p>
+  </div>
+</section>
+
+<section class="menus" id="menus">
+  <div class="grille">
+    <article class="carte">
+      <div class="titre"><span>WHAT TO<br>EAT<i></i></span></div>
+      <p class="allerg">please let us know if you have food allergies</p>
+      <div class="cols">
+        <div>
+          <div class="rub"><h3>SANDWICH</h3><p class="note">Choose your extras</p>
+            <div class="it"><span>Summer in Danvik</span><b>85</b></div><p class="d">(salmon, cream cheese, onion, capers)</p>
+            <div class="it"><span class="k">Karen's Toastie</span><b>65</b></div><p class="d">(mozarella, tomato, basil)</p>
+            <div class="it"><span>Panino Italiano</span><b>85</b></div><p class="d">(salami, brie, red paprika, greens)</p>
+            <div class="it"><span>Fill Me Up</span><b>85</b></div><p class="d">(ham, dijon mustard, cheese, tomato)</p>
+          </div>
+          <div class="rub"><h3>ALL DAY BREAKFAST</h3>
+            <div class="it"><span>Avocado Toast</span><b>65</b></div><p class="d">(avocado, pickled onion, tomato, poached egg)</p>
+            <div class="it"><span>Big Breakfast</span><b>95</b></div><p class="d">(baked beans, eggs, bacon, sausage, mushrooms, tomato)</p>
+            <div class="it"><span>French Toast</span><b>60</b></div><p class="d">(classic french toast with jam, maple syrup, and seasonal fruit)</p>
+            <div class="it"><span class="k">Scrambled Egg Toast</span><b>60</b></div><p class="d">(eggs, sauteed mushrooms)</p>
+            <div class="it"><span class="k">Swedish-style Pancake</span><b>55</b></div><p class="d">(swedish style thin pancake with jam, maple syrup, and seasonal fruit. add a scoop of whey protein +30.000)</p>
+          </div>
+          <div class="rub"><h3>EXTRAS</h3>
+            <div class="it"><span>Chicken</span><b>+20</b></div><div class="it"><span>Salmon</span><b>+30</b></div><div class="it"><span>Mozarella</span><b>+20</b></div><div class="it"><span>Vegan/Whey Protein</span><b>+30</b></div><div class="it"><span>Bacon · Egg · Jasmine Rice</span><b>+10</b></div>
+          </div>
+        </div>
+        <div>
+          <div class="rub"><h3>SMOOTHIES</h3><p class="note">Add a scoop of whey or vegan protein for Rp 30.000. By Bowl with toppings + Rp 15.000</p>
+            <div class="it"><span>Pink Dragon</span><b>55</b></div><p class="d">(banana, mango, dragon fruit, granola)</p>
+            <div class="it"><span>Tropical Magical</span><b>55</b></div><p class="d">(banana, pineapple, mango, granola)</p>
+            <div class="it"><span>Chocolate Monkey</span><b>55</b></div><p class="d">(banana, peanut butter, cocoa powder)</p>
+            <div class="it"><span class="k">Karen's Go-To Smoothie</span><b>55</b></div><p class="d">(banana, strawberry, blueberry, splash of almond milk, greek yogurt)</p>
+            <div class="it"><span>Green Sea</span><b>55</b></div><p class="d">(spirulina, banana, pineapple, greek yoghurt, vanilla extract)</p>
+            <div class="it"><span class="k">Berrilicious</span><b>80</b></div><p class="d">(acai berry, blueberry, strawberry, banana, greek yogurt)</p>
+          </div>
+          <div class="rub"><h3>SPECIAL FOR THE DAY</h3><p class="note">Please see the board or ask our staff for availability and daily special</p>
+            <div class="it"><span class="k">Swedish Meatballs</span><b>85</b></div><p class="d">(meatballs, mashed potatoes, gravy, lingonberry, with a side of mixed vegetables)</p>
+            <div class="it"><span class="k">Komang's Nasi Goreng</span><b>60</b></div><p class="d">(classic Indonesian dish): cabbage, rice, shredded chicken, sunny side up)</p>
+          </div>
+        </div>
+      </div>
+      <div class="pied"><b>FIKA UBUD</b><p>All prices are subject to 10% goverment tax &amp; 2% service charge<br>★ Karen's Favorite</p></div>
+    </article>
+    <article class="carte">
+      <div class="titre"><span>WHAT TO<br>DRINK<i></i></span></div>
+      <div class="cols">
+        <div>
+          <div class="rub"><h3>COFFEE</h3>
+            <div class="it"><span>Long Black</span><b>40</b></div><div class="it"><span>Americano</span><b>35</b></div><div class="it"><span>Cappuccino</span><b>40</b></div><div class="it"><span>Espresso</span><b>30</b></div><div class="it"><span>Flat White</span><b>40</b></div><div class="it"><span>Latte</span><b>40</b></div><div class="it"><span>Piccolo</span><b>35</b></div><div class="it"><span>French Press</span><b>40</b></div><div class="it"><span>Mochaccino</span><b>40</b></div><div class="it"><span class="k">Ice Coffee Brown Sugar</span><b>40</b></div><div class="it"><span class="k">Turmeric Oatmilk Latte</span><b>50</b></div>
+          </div>
+          <div class="rub"><h3>NON COFFEE</h3>
+            <div class="it"><span>Matcha Latte</span><b>45</b></div><p class="d">(with your choice of fresh milk, oat milk, skim milk, almond milk)</p>
+            <div class="it"><span>Ice/Hot Chocolate</span><b>35</b></div><p class="d">(with your choice of fresh milk, oat milk, skim milk, almond milk)</p>
+            <div class="it"><span>Thai Ice Tea</span><b>50</b></div><p class="d">Non vegan</p>
+          </div>
+          <div class="rub"><h3>JAMU</h3>
+            <div class="it"><span class="k">Putu's Potion</span><b>25</b></div><p class="d">Indonesian traditional medicinal drink that's good for inflammation (ginger, turmeric, tamarind)</p>
+          </div>
+        </div>
+        <div>
+          <div class="rub"><h3>JUICE</h3>
+            <div class="it"><span>Single Fruit</span><b>50</b></div><p class="d">mango, pineapple, orange, apple</p>
+            <div class="it"><span>Yellow Not Mellow</span><b>50</b></div><p class="d">(orange, ginger, pineapple)</p>
+            <div class="it"><span class="k">Green Not Mean</span><b>50</b></div><p class="d">(spinach, kale, orange, ginger, apple)</p>
+            <div class="it"><span>Sunrise is Life</span><b>50</b></div><p class="d">(pineapple, mango, orange)</p>
+            <div class="it"><span>Red Dragon</span><b>50</b></div><p class="d">(dragon Fruit, orange, apple)</p>
+            <div class="it"><span>Hawkeye</span><b>50</b></div><p class="d">(carrots, orange, pineapple, ginger)</p>
+            <div class="it"><span>Lime Squash</span><b>30</b></div><p class="d">(with soda water)</p>
+            <div class="it"><span>Coconut Water</span><b>30</b></div>
+          </div>
+          <div class="rub"><h3>TEA</h3>
+            <div class="it"><span>HOT</span><b>30</b></div><p class="d">Black, Green, Peppermint</p>
+            <div class="it"><span>ICE</span><b>30</b></div><p class="d">House Ice Tea</p>
+          </div>
+          <div class="rub"><h3>EXTRAS</h3>
+            <div class="it"><span>Oat Milk</span><b>+12</b></div><div class="it"><span>Almond Milk</span><b>+15</b></div><div class="it"><span>Extra Shot Espresso</span><b>+10</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="pied"><b>FIKA UBUD</b><p>All prices are subject to 10% goverment tax &amp; 2% service charge<br>For optimal coffee experience, all our coffees are double-espresso based<br>★ Karen's Favorite</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="bimuli">
+  <img src="img/bimuli.jpg" alt="Bimuli, the Fika Ubud dog, asleep on the floor by the counter">
+  <div>
+    <h2>Bimuli is probably asleep</h2>
+    <p class="sous">Our dog spends the day stretched out by the counter. Guests come for the coffee and the toasties, and stay for the doggie cuddles.</p>
+  </div>
+</section>
+
+<div class="bande">
+  <img src="img/comptoir.jpg" alt="The Fika Ubud counter with cakes in the fridge">
+  <img src="img/barista.jpg" alt="Our barista at the red espresso machine">
+  <img src="img/mur.jpg" alt="Inside Fika Ubud, the wall with a colourful circle painting">
+  <img src="img/terrasse.jpg" alt="Wooden tables in the shade at Fika Ubud">
+  <img src="img/salle.jpg" alt="The counter with purple bean bags behind">
+</div>
+
+<section class="avis">
+  <div class="note-g"><b>4.9</b><h2>67 Google reviews</h2></div>
+  <div class="liste">
+    <div><p>“Literally the BEST coffee you will find in ubud.”</p><cite>Danni-Elle G.</cite></div>
+    <div><p>“The matcha the best I’ve had island wide.”</p><cite>Lydia J.</cite></div>
+    <div><p>“The banana cake is absolutely the best I’ve ever eaten.”</p><cite>Kris M.</cite></div>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="txt">
+    <h2>Jl. Penestanan No.39, Sayan, Ubud</h2>
+    <p class="sous" style="color:#d9cbd5">Next to House of Om. Dine in by the street, or take it to go between two yoga classes.</p>
+    <table id="horaires"></table>
+    <form id="resa" novalidate>
+      <div class="full"><h2 style="font-size:24px">Pre-order Swedish meatballs</h2><p class="sous" style="color:#d9cbd5;font-size:16px;margin-top:4px">Swedish meals are cooked on order: tell us 2 to 3 days ahead.</p></div>
+      <div><label for="rN">NAME</label><input id="rN" autocomplete="name"></div>
+      <div><label for="rD">DAY</label><input id="rD" type="date"></div>
+      <div><label for="rQ">PLATES</label><select id="rQ"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div><label for="rH">PICK UP AT</label><select id="rH"></select></div>
+      <div class="full"><button class="btn" type="submit">Send my pre-order</button></div>
+      <p class="retour" id="rRet"></p>
+    </form>
+  </div>
+  <iframe loading="lazy" title="Map" src="https://www.google.com/maps?q=Fika%20Ubud%20Coffee%20Place%20Jl.%20Penestanan%2039&output=embed"></iframe>
+</section>
+
+<footer><span>Fika Ubud · Coffee Place · Jl. Penestanan No.39, Sayan, Ubud</span><span>Website demo by JoDev Digital</span></footer>
+
+<script>
+(function(){
+  const D=[
+    {id:'matcha',img:'img/matcha.png',cat:'NON COFFEE',nom:'Matcha Latte',mot:'MATCHA',desc:'with your choice of fresh milk, oat milk, skim milk, almond milk',prix:'45',bg:'#bccf95',mc:'#a6bd7c',karen:'',avis:['“The matcha the best I’ve had island wide.”','Lydia J., Google']},
+    {id:'thai',img:'img/thai.png',cat:'NON COFFEE',nom:'Thai Ice Tea',mot:'THAI TEA',desc:'iced, in our purple flower cup. Non vegan',prix:'50',bg:'#e7a874',mc:'#d8915a',karen:'',avis:['“Got their Thai tea and loved it.”','Avril P., Google']},
+    {id:'jus',img:'img/jus.png',cat:'JUICE',nom:'Fresh Juice',mot:'JUICE',desc:'Yellow Not Mellow: orange, ginger, pineapple. Or Sunrise is Life, Red Dragon, Hawkeye…',prix:'50',bg:'#f2c650',mc:'#e5b33a',karen:'Green Not Mean is Karen’s favorite',avis:['“Love the juices and energy ball!”','Beatriz C., Google']},
+    {id:'smoothie',img:'img/smoothie.png',cat:'SMOOTHIES',nom:'Smoothies',mot:'SMOOTHIE',desc:'add a scoop of whey or vegan protein for Rp 30.000, or have it as a bowl with toppings',prix:'55',bg:'#a9c4bd',mc:'#93b2aa',karen:'Karen’s Go-To Smoothie',avis:['“Their smoothies are BOMB too. With really fresh ingredients.”','Julia H., Google']},
+    {id:'latte',img:'img/latte.png',cat:'COFFEE',nom:'Latte',mot:'LATTE',desc:'all our coffees are double-espresso based. Oat milk +12, almond milk +15',prix:'40',bg:'#cfa477',mc:'#bf9163',karen:'Turmeric Oatmilk Latte',avis:['“Literally the BEST coffee you will find in ubud.”','Danni-Elle G., Google'],rond:true}
+  ];
+  const bar=document.getElementById('bar'), scene=document.getElementById('scene'), mot=document.getElementById('mot'), choix=document.getElementById('choix');
+  const $=id=>document.getElementById(id);
+  // preload + build
+  const imgs=D.map(d=>{const i=new Image(); i.src=d.img; i.alt=d.nom+' at Fika Ubud'; i.className='boisson'+(d.rond?' rond':''); i.draggable=false; return i});
+  D.forEach((d,k)=>{const b=document.createElement('button'); b.setAttribute('aria-label',d.nom); b.innerHTML=`<img src="${d.img}" alt="">`; b.onclick=()=>aller(k); choix.appendChild(b)});
+  // real coffee beans for the latte scene
+  const pos=[[118,14],[-48,62],[112,70],[-28,92],[96,40]];
+  pos.forEach((p,k)=>{const g=document.createElement('img'); g.src='img/grain'+(k+1)+'.png'; g.alt=''; g.className='grain'; g.style.left=p[0]+'%'; g.style.top=p[1]+'%'; g.dataset.p=(k%3+1); scene.appendChild(g)});
+  let cur=-1, busy=false;
+  function texte(d){
+    $('cat').textContent=d.cat; $('nom').textContent=d.nom; $('desc').textContent='('+d.desc+')';
+    $('prix').textContent=d.prix; $('prixl').textContent=d.id==='smoothie'?'from Rp 55.000':'Rp '+d.prix+'.000';
+    $('karen').textContent=d.karen?d.karen:'';
+    $('avisMini').innerHTML=d.avis[0]+'<cite>'+d.avis[1]+'</cite>';
+    mot.innerHTML=[...d.mot].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+    mot.querySelectorAll('span').forEach((s,i)=>s.animate([{transform:'translateY(40%)',opacity:0},{transform:'none',opacity:1}],{duration:650,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  }
+  function aller(k,dir){
+    k=(k+D.length)%D.length; if(k===cur||busy) return; busy=true;
+    dir=dir||(k>cur?1:-1); const d=D[k], old=cur>=0?imgs[cur]:null, nw=imgs[k];
+    bar.style.setProperty('--bg',d.bg); bar.style.background=d.bg; mot.style.color=d.mc; document.getElementById('theme').content=d.bg;
+    bar.classList.toggle('cafe',d.id==='latte');
+    choix.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+    if(old){ old.animate([{transform:'translateX(-50%)',opacity:1},{transform:`translateX(calc(-50% - ${dir*60}vw)) rotate(${-dir*14}deg)`,opacity:0}],{duration:620,easing:'cubic-bezier(.55,0,.75,.3)'}).onfinish=()=>old.remove(); }
+    scene.appendChild(nw);
+    nw.animate([{transform:`translateX(calc(-50% + ${dir*60}vw)) rotate(${dir*12}deg)`,opacity:0},{transform:'translateX(-50%) rotate(-2deg)',opacity:1,offset:.78},{transform:'translateX(-50%)',opacity:1}],{duration:900,delay:old?160:0,easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'}).onfinish=()=>{busy=false};
+    texte(d); cur=k;
+  }
+  $('prev').onclick=()=>aller(cur-1,-1); $('next').onclick=()=>aller(cur+1,1);
+  addEventListener('keydown',e=>{ if(bar.getBoundingClientRect().bottom<100) return; if(e.key==='ArrowRight') aller(cur+1,1); if(e.key==='ArrowLeft') aller(cur-1,-1)});
+  let x0=null; bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return; x0=e.clientX});
+  bar.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>50) aller(cur+(dx<0?1:-1),dx<0?1:-1)});
+  bar.addEventListener('pointermove',e=>{ const r=bar.getBoundingClientRect(), px=(e.clientX/r.width-.5), py=(e.clientY/r.height-.5);
+    scene.querySelectorAll('.grain').forEach(g=>{const p=+g.dataset.p; g.style.transform=`translate(${px*p*18}px,${py*p*14}px) rotate(${px*p*20}deg)`}) });
+  aller(0,1);
+
+  // open now (Bali time)
+  function bali(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',weekday:'long',hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return o}
+  const b=bali(), h=+b.hour+(+b.minute)/60, fin=b.weekday==='Sunday'?17:18, ouvert=h>=7&&h<fin;
+  $('ouvert').classList.toggle('ferme',!ouvert); $('ouvertTxt').textContent=ouvert?('Open now · until '+(fin-12)+' pm'):'Closed now · opens 7 am';
+  const J=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  $('horaires').innerHTML=J.map(j=>`<tr class="${j===b.weekday?'auj':''}"><td>${j}</td><td>${j==='Sunday'?'7 am – 5 pm':'7 am – 6 pm'}</td></tr>`).join('');
+  // pre-order demo: at least 2 days ahead
+  const rD=$('rD'), min=new Date(Date.now()+2*864e5); rD.min=min.toISOString().slice(0,10);
+  const rH=$('rH'); ['11:30','12:00','12:30','13:00','17:00','17:30'].forEach(t=>{const o=document.createElement('option');o.textContent=t;rH.appendChild(o)});
+  $('resa').addEventListener('submit',e=>{e.preventDefault(); const r=$('rRet');
+    if(!$('rN').value.trim()||!rD.value){r.textContent='Please add your name and the day.';return}
+    if(rD.value<rD.min){r.textContent='Swedish meals need 2 to 3 days: please pick a later day.';return}
+    r.textContent='Thank you! '+$('rQ').value+' plate(s) of Swedish meatballs for '+new Date(rD.value).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'. Demo only: nothing was sent.'});
+})();
+</script>
+</body>
+</html>
