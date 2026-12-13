@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Solis RestroBar · By the field · Anjuna, Goa</title>
+<meta name="description" content="Solis RestroBar: a thatched restro bar in the middle of an Anjuna paddy field. Brunch bowls, shakshuka, pressed juices and sunsets, 11 am to 10 pm.">
+<meta name="theme-color" content="#e8dec8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#e8dec8;--paper:#ece3cf;--paper2:#e2d6bc;--ink:#3e3326;--muted:#776753;--graphite:#4a4033;--thatch:#b88a4e;--field:#5f7a3a;--sun:#e9a23b;--dusk:#c4613a;
+ --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--script:"Pinyon Script",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--thatch) var(--paper)}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+::selection{background:var(--sun);color:#2b2219}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5vw,68px);line-height:.98;letter-spacing:-.01em}
+h2 i{font-weight:500}
+.star{color:var(--thatch)}
+
+.demo{background:#2e261d;color:#e6dac3;font-size:13px;text-align:center;padding:7px 14px}
+.demo b{color:var(--sun)}
+
+/* ---------- hero: the sun crosses the field ---------- */
+.hero{position:relative;min-height:min(100vh,940px);padding:28px 0 60px;transition:background-color .6s;background-color:var(--sky);overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.brand{display:flex;align-items:baseline;gap:14px;font-family:var(--serif)}
+.brand .w{font-family:var(--script);font-size:54px;line-height:1;color:var(--ink)}
+.brand .b{font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--muted)}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.htop nav{display:flex;gap:22px;font-weight:700;font-size:14px}
+.htop nav a{text-decoration:none;border-bottom:1px solid transparent}.htop nav a:hover{border-color:currentColor}
+.arc{position:relative;height:150px;margin:20px 0 0}
+.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sunbtn{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;cursor:grab;touch-action:none;z-index:3}
+.sunbtn:active{cursor:grabbing}
+.sunbtn img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--glow,#e9a23b),0 0 34px 10px color-mix(in srgb,var(--glow,#e9a23b) 55%,transparent);transition:box-shadow .4s}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;margin-top:6px}
+.hgrid h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,5.6vw,82px);line-height:.95;letter-spacing:-.015em}
+.hgrid h1 i{font-weight:500;color:var(--thatch)}
+.hgrid .lead{max-width:44ch;color:var(--muted);margin-top:20px}
+.now{margin-top:30px;padding-top:18px;border-top:1px solid rgba(62,51,38,.25);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
+.now .t{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
+.now .w{font-weight:700}
+.now .o{grid-column:2;color:var(--muted);font-size:15px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:999px;background:var(--ink);color:#f3ead8;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* the arch, like the niches behind their bar */
+.archwin{position:relative;aspect-ratio:4/5;max-height:74vh;margin-left:auto;width:100%;max-width:470px;border-radius:999px 999px 6px 6px;overflow:hidden;background:#2e261d;
+ box-shadow:0 0 0 10px rgba(255,255,255,.35),0 40px 70px -40px rgba(40,25,10,.7)}
+.archwin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.archwin img.on{opacity:1}
+.archwin .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 18px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55));font-weight:700}
+.dragme{font-size:13px;color:var(--muted);text-align:center;margin-top:-4px}
+
+/* ---------- pencil to colour ---------- */
+.sketch{padding:120px 0 100px}
+.sketch .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.sketch blockquote{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:500;font-style:italic}
+.sketch cite{display:block;margin-top:14px;font-style:normal;font-size:14px;font-weight:700;color:var(--muted)}
+.sketch p.n{margin-top:26px;color:var(--muted);max-width:42ch}
+.canv{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(40,25,10,.6)}
+.canv canvas{position:absolute;inset:0;width:100%;height:100%}
+.canv .lbl{position:absolute;left:16px;bottom:14px;font-weight:800;font-size:12.5px;letter-spacing:.06em;color:#3e3326;background:rgba(236,227,207,.9);padding:4px 10px;border-radius:99px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair .canv:nth-child(2){margin-top:70px}
+
+/* ---------- clipboard menu (copied from their real one) ---------- */
+.menu{padding:110px 0;background:#8a5a34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='80'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.09'%3E%3Cpath d='M0 20 Q150 14 300 22 T600 18'/%3E%3Cpath d='M0 48 Q160 52 320 44 T600 50'/%3E%3Cpath d='M0 70 Q140 66 300 72 T600 68'/%3E%3C/g%3E%3C/svg%3E");color:#f3ead8;position:relative}
+.menu::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 92px)}
+.menu .wrap{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.menu h2{color:#fbf3e2}
+.menu .side p{color:#ead9bd;margin-top:16px;max-width:38ch}
+.board{position:relative;background:#6b4426;border-radius:10px;padding:46px 22px 22px;box-shadow:0 40px 70px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1.2deg)}
+.clip{position:absolute;left:50%;top:-16px;width:150px;height:56px;transform:translateX(-50%);z-index:3}
+.sheet{position:relative;background:#fbf8f1;color:#3b342c;padding:44px 40px 36px;min-height:560px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.sheet .hd{text-align:center;font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.02em}
+.sheet .hd small{display:block;font-size:18px;font-weight:600;margin-top:-4px}
+.sheet .sec{text-align:center;font-family:var(--serif);font-size:21px;font-weight:600;margin:18px 0 12px;color:#5b5045}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:10px 0;border-bottom:1px dotted #cfc5b5;cursor:pointer;position:relative}
+.dish b{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.1}
+.dish .pr{font-family:var(--serif);font-size:19px;font-weight:600}
+.dish small{grid-column:1/3;color:#7a6f62;font-size:13.5px;line-height:1.4}
+.dish.has b::after{content:" ✦";color:var(--thatch);font-size:14px}
+.dish:hover{background:rgba(233,162,59,.08)}
+/* the photo clipped onto the board */
+.pin{position:absolute;right:-70px;top:120px;width:230px;background:#fff;padding:9px 9px 34px;box-shadow:0 20px 34px -16px rgba(0,0,0,.6);transform:rotate(5deg) translateY(10px);opacity:0;transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1);pointer-events:none;z-index:4}
+.pin.on{opacity:1;transform:rotate(5deg) translateY(0)}
+.pin img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pin span{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-family:var(--script);font-size:22px;color:#3b342c}
+.juice{margin-top:34px;background:var(--paper2);color:var(--ink);padding:26px 28px;border-radius:4px;position:relative;overflow:hidden}
+.juice h3{font-family:Georgia,serif;font-weight:900;font-size:21px;margin-bottom:10px;letter-spacing:-.01em}
+.juice .r{display:grid;grid-template-columns:1fr 58px 58px;gap:8px;font-size:14.5px;padding:4px 0}
+.juice .r span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.juice .r.h{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.juice small{display:block;color:var(--muted);font-size:12.5px;margin-top:-2px}
+
+/* ---------- plates on the grass ---------- */
+.plates{padding:110px 0 90px}
+.plates .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.plates .top p{color:var(--muted);max-width:40ch}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:3px}
+.mosaic figure.t{grid-row:span 2}.mosaic figure.w{grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;background:rgba(251,248,241,.92);padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
+
+/* ---------- booking on a clipboard ---------- */
+.book{padding:100px 0 120px}
+.book .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.book dl{margin-top:26px;border-top:1px solid rgba(62,51,38,.25)}
+.book dl div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(62,51,38,.25);font-size:15.5px}
+.book dt{font-weight:800;color:var(--thatch)}
+.form .sheet{min-height:0}
+.form label{display:block;font-family:var(--serif);font-weight:700;font-size:18px;margin-top:14px}
+.form input,.form select{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px solid #b9ad9b;background:transparent;padding:6px 0;color:#3b342c;border-radius:0;font-family:var(--serif);font-size:20px}
+.form input:focus,.form select:focus{outline:0;border-bottom-color:var(--thatch)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.seg button{border:1px solid #b9ad9b;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.seg button[aria-pressed=true]{background:#3b342c;color:#fbf8f1;border-color:#3b342c}
+.form .hp{position:absolute;left:-9999px}
+.form .btn{margin-top:22px}
+.form .note{margin-top:12px;font-size:13.5px;color:#6e6355;min-height:1em}
+.form .sunline{margin-top:6px;font-size:14px;color:var(--muted)}
+
+footer{background:#2e261d;color:#cbbd a3;color:#cbbda3;padding:44px 0 60px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand .w{color:#f3ead8;font-size:44px}
+
+@media (max-width:900px){
+ .htop nav{display:none}
+ .arc{height:110px}
+ .hgrid{grid-template-columns:1fr;gap:30px}
+ .archwin{margin:0 auto;max-width:300px;max-height:none}
+ .hgrid>div:last-child{order:-1}
+ .hgrid h1{font-size:40px}
+ .sketch{padding:80px 0 60px}.sketch .wrap{grid-template-columns:1fr;gap:36px}
+ .pair .canv:nth-child(2){margin-top:40px}
+ .menu{padding:80px 0}.menu .wrap{grid-template-columns:1fr;gap:34px}
+ .sheet{padding:36px 20px 28px}
+ .pin{position:fixed;right:14px;top:auto;bottom:16px;width:150px}
+ .plates .top{flex-direction:column;align-items:flex-start}
+ .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .book .wrap{grid-template-columns:1fr;gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Solis, with your own photos and your own menu. Not your official site (yet).</div>
+
+<section class="hero grain" id="hero">
+ <div class="wrap">
+  <div class="htop">
+   <a class="brand" href="#" style="text-decoration:none"><span class="w">Solis</span><span class="b"><span class="star">✦</span> By The Field <span class="star">✦</span></span></a>
+   <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#plates">Plates</a><a href="#book">Book a table</a></nav>
+  </div>
+  <div class="arc" id="arc">
+   <svg id="arcsvg" aria-hidden="true"></svg>
+   <div class="sunbtn" id="sun" role="slider" tabindex="0" aria-label="Time of day at Solis" aria-valuemin="11" aria-valuemax="22" aria-valuenow="13"><img id="sunimg" src="photos/t13-noon.webp" alt=""></div>
+  </div>
+  <p class="dragme" id="dragme">Drag the photo along the day, 11 am to 10 pm</p>
+  <div class="hgrid">
+   <div>
+    <h1>A restro bar in the middle of an <i>Anjuna paddy field.</i></h1>
+    <p class="lead">Thatch overhead, stepping stones across the grass, and the fields running out to the palms. Brunch bowls at eleven, shakshuka at lunch, a tiramisu latte when the light turns gold.</p>
+    <div class="now">
+     <span class="t" id="nt">1 pm</span><span class="w" id="nw">Lunch under the thatch</span>
+     <span class="o" id="no">Order: shakshuka, Goan spice, a cold pressed juice</span>
+    </div>
+    <div class="cta"><a class="btn" href="#book" id="bookbtn">Book a table at 1 pm</a><a class="btn alt" href="#menu">See the menu</a></div>
+   </div>
+   <div>
+    <div class="archwin" id="archwin">
+     <img src="photos/t11-morning.webp" alt="Solis lawn in the morning, tables on the grass and palms beyond the paddy field">
+     <img src="photos/t13-noon.webp" alt="The thatched Solis building at midday with tables on the lawn">
+     <img src="photos/t16-afternoon.webp" alt="A bowl on a table on the lawn under the afternoon sky">
+     <img src="photos/t18-sunset.webp" alt="Sunset haze over the lawn and the stepping stones">
+     <img src="photos/t19-dusk.webp" alt="The sun going down behind the paddy field">
+     <img src="photos/t21-night.webp" alt="A dinner plate at night with lit tables on the lawn">
+     <div class="cap" id="cap">Your lawn, 1 pm</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sketch grain" style="background-color:var(--paper)">
+ <div class="wrap">
+  <div>
+   <blockquote>“A boho chic work of art in the middle of a lovely Anjuna field.”</blockquote>
+   <cite>Sumeet B., Google review</cite>
+   <p class="n">Your juice menu is printed in sepia over the arched shelves and the pod lamps of your bar. So here your photos start in sepia too, and the colour soaks in as you scroll.</p>
+  </div>
+  <div class="pair">
+   <div class="canv"><canvas data-a="photos/bar-sepia.webp" data-b="photos/bar.webp" aria-label="The Solis bar, from sepia to full colour"></canvas><span class="lbl">THE BAR</span></div>
+   <div class="canv"><canvas data-a="photos/building-sepia.webp" data-b="photos/building.webp" aria-label="The Solis hall, from sepia to full colour"></canvas><span class="lbl">THE HALL</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="side">
+   <h2>The clipboard, <i>as on your tables</i></h2>
+   <p>Every dish and price as printed. Hover the ones with a ✦ and the photo your guests took gets clipped to the board.</p>
+   <div class="juice grain">
+    <h3>Fresh pressed Juices <span style="font-weight:600;font-size:15px">(no added sugar)</span></h3>
+    <div class="r h"><span></span><span>300ml</span><span>500ml</span></div>
+    <div class="r"><span>Watermelon · Pineapple · Orange · Apple · Pomegranate · Muskmelon</span><span>295</span><span>425</span></div>
+    <h3 style="margin-top:14px">Signature Juice Blends</h3>
+    <div class="r"><span><b>Sunrise Glow</b><small>Carrot, cucumber, orange, ginger</small></span><span>325</span><span>445</span></div>
+    <div class="r"><span><b>Tropical Shield</b><small>Pineapple, apple, orange, turmeric</small></span><span>325</span><span>445</span></div>
+    <div class="r"><span><b>Green Vitality</b><small>Cucumber, spinach, celery, lemon</small></span><span>325</span><span>445</span></div>
+    <div class="r"><span><b>Citrus Zing</b><small>Sweet lime, orange, mint</small></span><span>325</span><span>445</span></div>
+    <div class="r"><span><b>Berry Boost</b><small>Strawberry, blueberry, apple</small></span><span>375</span><span>525</span></div>
+   </div>
+  </div>
+  <div class="board">
+   <svg class="clip" viewBox="0 0 150 56" aria-hidden="true"><defs><linearGradient id="mt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".5" stop-color="#b8b8b6"/><stop offset="1" stop-color="#8c8c8a"/></linearGradient></defs>
+    <rect x="8" y="20" width="134" height="30" rx="6" fill="url(#mt)" stroke="#6d6d6b"/><path d="M48 22 C48 4 102 4 102 22" fill="none" stroke="#9a9a98" stroke-width="5"/><rect x="20" y="28" width="110" height="5" rx="2.5" fill="#fff" opacity=".6"/></svg>
+   <div class="sheet">
+    <div class="hd"><span class="star">✦</span> Solis Restro Bar <span class="star">✦</span><small>By The Field</small></div>
+    <div class="sec">Brunch &amp; All-Day Bowls</div>
+    <div class="dish has" data-ph="brain-fuel" data-t="Brain Fuel"><b>Brain Fuel</b><span class="pr">₹475</span><small>Mixed berry base with banana, red globe grapes &amp; coconut water, topped with pomegranate pearls, chia seeds and toasted coconut.</small></div>
+    <div class="dish"><b>Tropical Glow Smoothie Bowl</b><span class="pr">₹495</span><small>Mango, pineapple &amp; passionfruit base, topped with kiwi and coconut flakes.</small></div>
+    <div class="dish"><b>Green Power Detox Bowl</b><span class="pr">₹495</span><small>Spinach, kale, green apple &amp; banana base, with mint.</small></div>
+    <div class="dish"><b>Peanut Butter Banana Protein Bowl</b><span class="pr">₹525</span><small>Peanut butter, banana &amp; almond milk base.</small></div>
+    <div class="dish has" data-ph="shakshuka" data-t="Shakshuka"><b>Vegan Shakshuka</b><span class="pr">₹495</span><small>A hearty North African-inspired tomato base and warm spices.</small></div>
+    <div class="dish has" data-ph="shakshuka-lawn" data-t="Chorizo Shakshuka"><b>Chorizo Shakshuka</b><span class="pr">₹595</span><small>With peppers, served with toasted bread.</small></div>
+    <div class="sec">From your page</div>
+    <div class="dish has" data-ph="rosemary-chicken-brie" data-t="Rosemary chicken &amp; brie"><b>Rosemary Chicken &amp; Brie</b><span class="pr"></span><small>On a buttery croissant.</small></div>
+    <div class="dish has" data-ph="harissa-falafel" data-t="Spicy harissa &amp; falafel"><b>Spicy Harissa &amp; Falafel</b><span class="pr"></span><small>With hummus and warm pita.</small></div>
+    <div class="dish has" data-ph="tiramisu-latte" data-t="Tiramisu latte"><b>Tiramisu Latte</b><span class="pr"></span><small>Espresso meets mascarpone cream and cocoa.</small></div>
+    <div class="pin" id="pin"><img alt="" src=""><span></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="plates grain" id="plates" style="background-color:var(--paper)">
+ <div class="wrap">
+  <div class="top"><h2>Plates that come out <i>onto the grass</i></h2><p>All photos taken by your guests at the tables. Mentioned again and again in the reviews: the tiramisu, the shakshuka and the Goan spice.</p></div>
+  <div class="mosaic">
+   <figure class="t"><img loading="lazy" src="photos/lawn-dish.webp" alt="A plate held up over the lawn"><figcaption>On the lawn</figcaption></figure>
+   <figure><img loading="lazy" src="photos/brain-fuel.webp" alt="Berry bowl with seeds, pomegranate and flowers"><figcaption>Brain Fuel</figcaption></figure>
+   <figure><img loading="lazy" src="photos/tiramisu.webp" alt="Tiramisu on a blue patterned plate"><figcaption>Tiramisu</figcaption></figure>
+   <figure class="t"><img loading="lazy" src="photos/tea-stand.webp" alt="A wooden stand of small bites next to a big leaf"><figcaption>High tea stand</figcaption></figure>
+   <figure class="w"><img loading="lazy" src="photos/field-coffee.webp" alt="Coffee on a table facing the paddy field"><figcaption>Coffee, facing the field</figcaption></figure>
+   <figure><img loading="lazy" src="photos/croissant.webp" alt="A croissant with salad"><figcaption>Croissant</figcaption></figure>
+   <figure class="t"><img loading="lazy" src="photos/steak.webp" alt="Grilled meat with potatoes and sauce"><figcaption>From the grill</figcaption></figure>
+   <figure><img loading="lazy" src="photos/small-plates.webp" alt="Three small plates on a wooden table"><figcaption>Small plates</figcaption></figure>
+   <figure><img loading="lazy" src="photos/salad.webp" alt="A colourful salad bowl"><figcaption>Salad bowl</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="book grain" id="book" style="background-color:var(--paper2)">
+ <div class="wrap">
+  <div>
+   <h2>Pick your hour, <i>we'll keep the table</i></h2>
+   <dl>
+    <div><dt>Where</dt><dd>Bouta Waddo, Anjuna, Goa 403507. The road is a little tricky, the view is worth it.</dd></div>
+    <div><dt>When</dt><dd>Usually 11 am to 10 pm</dd></div>
+    <div><dt>Call</dt><dd>+91 80767 20313</dd></div>
+    <div><dt>Google</dt><dd>4.8 from 148 reviews</dd></div>
+   </dl>
+  </div>
+  <div class="board form" style="transform:rotate(1deg)">
+   <svg class="clip" viewBox="0 0 150 56" aria-hidden="true"><rect x="8" y="20" width="134" height="30" rx="6" fill="url(#mt)" stroke="#6d6d6b"/><path d="M48 22 C48 4 102 4 102 22" fill="none" stroke="#9a9a98" stroke-width="5"/><rect x="20" y="28" width="110" height="5" rx="2.5" fill="#fff" opacity=".6"/></svg>
+   <form class="sheet" id="bform" novalidate>
+    <div class="hd" style="font-size:24px"><span class="star">✦</span> Table by the field <span class="star">✦</span></div>
+    <label for="bn">Name</label><input id="bn" name="name" autocomplete="name">
+    <label for="bd">Day</label><input id="bd" name="day" type="date">
+    <label>Time</label>
+    <div class="seg" id="tseg"></div>
+    <p class="sunline" id="sunline"></p>
+    <label>Guests</label>
+    <div class="seg" id="gseg"></div>
+    <label for="bp">Phone or WhatsApp</label><input id="bp" name="phone" inputmode="tel" autocomplete="tel">
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Hold my table</button>
+    <p class="note" id="bnote" role="status"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span class="brand"><span class="w">Solis</span><span class="b" style="color:#cbbda3"><span class="star">✦</span> By The Field <span class="star">✦</span></span></span>
+  <span>Demo by JoDev Digital, web studio (France). Photos: Solis guests on Google Maps.</span>
+ </div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- the day at Solis, 11 am to 10 pm ---------- */
+const SLOTS=[ // hour, label, what to order, sky colour, photo index
+ [11,'Brunch on the grass','Order: Brain Fuel bowl, a pressed juice, coffee facing the field','#efe6cf',0],
+ [13,'Lunch under the thatch','Order: shakshuka, Goan spice, a cold pressed juice','#f1ead8',1],
+ [16,'Slow afternoon','Order: tiramisu latte, Rosemary chicken & brie croissant','#efe2c4',2],
+ [18,'Golden hour on the lawn','Order: Citrus Zing, small plates to share','#ecd3ad',3],
+ [18.75,'The sun drops behind the field','Order: a cocktail at the bar, harissa & falafel','#e3b998',4],
+ [20.5,'Dinner under the lamps','Order: from the grill, tiramisu to finish','#c9bba7',5]
+];
+const fmt=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);const hh=H>12?H-12:H;return hh+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' am':' pm')};
+const arc=document.getElementById('arc'),svg=document.getElementById('arcsvg'),sun=document.getElementById('sun'),hero=document.getElementById('hero');
+const imgs=[...document.querySelectorAll('#archwin img')];
+let hour=13,slot=-1;
+function geo(){const w=arc.clientWidth,h=arc.clientHeight;return{w,h,cx:w/2,cy:h*1.9,r:Math.hypot(w*.47,h*1.9-h*.2)}}
+// simpler: an ellipse arc across the width
+function pt(t){const g=geo();const x=g.w*.03+g.w*.94*t;const y=g.h*.92-Math.sin(Math.PI*t)*g.h*.78;return[x,y]}
+function drawArc(){const g=geo();let d='';for(let i=0;i<=60;i++){const [x,y]=pt(i/60);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ let ticks='';for(let h=11;h<=22;h++){const [x,y]=pt((h-11)/11);ticks+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#3e3326" opacity=".5"/><text x="${x}" y="${y+20}" text-anchor="middle" font-size="11" font-weight="700" fill="#776753" font-family="Manrope">${h>12?h-12:h}${h<12?'am':h==12?'pm':''}</text>`}
+ let hz='';
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="#3e3326" stroke-opacity=".35" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="2"/>${hz}${ticks}`}
+const sunimg=document.getElementById('sunimg');
+function setHour(h,user){hour=Math.max(11,Math.min(22,h));const [x,y]=pt((hour-11)/11);sun.style.left=x+'px';sun.style.top=y+'px';sun.setAttribute('aria-valuenow',hour.toFixed(1));sun.setAttribute('aria-valuetext',fmt(hour));
+ let s=0;for(let i=0;i<SLOTS.length;i++)if(hour>=SLOTS[i][0]-.01)s=i;
+ // the sun sets: it turns orange, then red, lower
+ const c=hour<17?'#e9a23b':hour<19.5?'#e57d34':'#3d4f73';sun.style.setProperty('--glow',c);
+ document.getElementById('nt').textContent=fmt(Math.round(hour*4)/4);
+ if(s!==slot){slot=s;const S=SLOTS[s];document.getElementById('nw').textContent=S[1];document.getElementById('no').textContent=S[2];hero.style.backgroundColor=S[3];
+  imgs.forEach((im,i)=>im.classList.toggle('on',i===S[4]));sunimg.src=imgs[S[4]].getAttribute('src');document.getElementById('cap').textContent='Your lawn, '+fmt(S[0]);}
+ const bh=Math.round(hour*2)/2;document.getElementById('bookbtn').textContent='Book a table at '+fmt(Math.min(21.5,bh));pickTime(Math.min(21.5,bh),false);
+ if(user)document.getElementById('dragme').style.opacity=0}
+let drag=false;
+function fromX(cx){const r=arc.getBoundingClientRect();const t=(cx-r.left-r.width*.03)/(r.width*.94);return 11+Math.max(0,Math.min(1,t))*11}
+sun.addEventListener('pointerdown',e=>{drag=true;sun.setPointerCapture(e.pointerId)});
+sun.addEventListener('pointermove',e=>{if(drag)setHour(fromX(e.clientX),true)});
+sun.addEventListener('pointerup',()=>drag=false);sun.addEventListener('pointercancel',()=>drag=false);
+arc.addEventListener('click',e=>{if(e.target===sun||sun.contains(e.target))return;animateTo(fromX(e.clientX))});
+sun.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){setHour(hour+.5,true);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setHour(hour-.5,true);e.preventDefault()}});
+function animateTo(h){if(RM){setHour(h,true);return}const h0=hour,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);setHour(h0+(h-h0)*e,true);if(k<1)requestAnimationFrame(f)})(t0)}
+// start at the real time in Anjuna
+const ist=(()=>{const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return d.getHours()+d.getMinutes()/60})();
+/* ---------- booking clipboard ---------- */
+const tseg=document.getElementById('tseg'),gseg=document.getElementById('gseg');let tsel=13,gsel=2;
+const times=[11,12,13,14,16,17,18,18.5,19,20,21,21.5];
+times.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=fmt(t);b.dataset.t=t;b.onclick=()=>{pickTime(t,true);setHour(t,true)};tseg.appendChild(b)});
+[1,2,3,4,5,6,'7+'].forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.onclick=()=>{gsel=g;[...gseg.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};b.setAttribute('aria-pressed',g===2);gseg.appendChild(b)});
+function pickTime(t,user){let best=times[0];times.forEach(x=>{if(Math.abs(x-t)<Math.abs(best-t))best=x});tsel=best;[...tseg.children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.t===best));
+ document.getElementById('sunline').textContent=best>=17.5&&best<=19?'Good choice: that is sunset over the field.':best>=19.5?'After dark: the lamps come on over the lawn.':best<=12?'Morning light, the grass is still fresh.':'Full daylight under the thatch.'}
+const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const bd=document.getElementById('bd');bd.min=iso(d);bd.value=iso(d);
+drawArc();setHour(ist>=11&&ist<=22?ist:13,false);
+addEventListener('resize',()=>{drawArc();setHour(hour,false)});
+document.getElementById('bform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=document.getElementById('bnote');
+ if(f.website.value)return;
+ if(!f.name.value.trim()){n.textContent='Add a name for the table.';f.name.focus();return}
+ if(!/[0-9]{8,}/.test(f.phone.value.replace(/\D/g,''))){n.textContent='Add a phone or WhatsApp number so we can confirm.';f.phone.focus();return}
+ n.textContent=`Demo only: nothing was sent. On your real site, ${f.name.value.trim()}'s table for ${gsel} at ${fmt(tsel)} would reach you on WhatsApp.`});
+
+/* ---------- pencil drawing fills with colour as you scroll ---------- */
+const noise=(()=>{const s=128,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),id=x.createImageData(s,s);
+ // value noise, a few octaves, for watercolour-like blooms
+ const g=(n)=>{const a=new Float32Array((n+1)*(n+1));for(let i=0;i<a.length;i++)a[i]=Math.random();return a};
+ const oct=[[4,.55],[8,.28],[16,.17]].map(([n,w])=>[n,w,g(n)]);
+ for(let y=0;y<s;y++)for(let X=0;X<s;X++){let v=0;for(const [n,w,a] of oct){const fx=X/s*n,fy=y/s*n,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty);
+   const q=(i,j)=>a[j*(n+1)+i];v+=w*((q(ix,iy)*(1-sx)+q(ix+1,iy)*sx)*(1-sy)+(q(ix,iy+1)*(1-sx)+q(ix+1,iy+1)*sx)*sy)}
+  const p=(y*s+X)*4;id.data[p]=id.data[p+1]=id.data[p+2]=v*255;id.data[p+3]=255}
+ x.putImageData(id,0,0);return c})();
+document.querySelectorAll('.canv canvas').forEach((cv,ci)=>{
+ const A=new Image(),B=new Image();let ok=0;A.onload=B.onload=()=>{if(++ok===2){size();draw()}};A.src=cv.dataset.a;B.src=cv.dataset.b;
+ const ctx=cv.getContext('2d');const mask=document.createElement('canvas'),mx=mask.getContext('2d');const tmp=document.createElement('canvas'),tx=tmp.getContext('2d');
+ let W=0,H=0,p=0,shown=-1;
+ function size(){const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth*dpr;H=cv.clientHeight*dpr;if(!W)return;cv.width=tmp.width=mask.width=W;cv.height=tmp.height=mask.height=H}
+ function cover(img,c){const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;c.drawImage(img,(W-w)/2,(H-h)/2,w,h)}
+ function draw(){if(ok<2||!W)return;if(Math.abs(p-shown)<.004)return;shown=p;
+  ctx.globalCompositeOperation='source-over';cover(A,ctx);
+  // threshold the noise: blooms open from darker to lighter values
+  mx.globalCompositeOperation='source-over';mx.clearRect(0,0,W,H);mx.imageSmoothingEnabled=true;mx.drawImage(noise,0,0,W,H);
+  const id=mx.getImageData(0,0,W,H),dd=id.data,th=p*1.25-.12;
+  for(let i=0;i<dd.length;i+=4){const v=dd[i]/255+(i/4%W)/W*.0+((i/4/W)/H)*.12;const a=Math.max(0,Math.min(1,(th-v)*9));dd[i+3]=a*255}
+  mx.putImageData(id,0,0);
+  tx.globalCompositeOperation='source-over';tx.clearRect(0,0,W,H);cover(B,tx);tx.globalCompositeOperation='destination-in';tx.drawImage(mask,0,0);
+  ctx.globalCompositeOperation='multiply';ctx.drawImage(tmp,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.max(0,p-.75)*4;ctx.drawImage(tmp,0,0);ctx.globalAlpha=1}
+ function onScroll(){const r=cv.getBoundingClientRect();const v=1-(r.top+r.height*.5)/(innerHeight*1.05);p=Math.max(0,Math.min(1,v*1.5-.1+ci*-.08));if(RM)p=1;draw()}
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();shown=-1;onScroll()});setTimeout(onScroll,50);
+});
+
+/* ---------- clipboard: photo clipped on hover ---------- */
+const pin=document.getElementById('pin'),pimg=pin.querySelector('img'),pcap=pin.querySelector('span');let pcur=null,ptimer;
+document.querySelectorAll('.dish.has').forEach(d=>{
+ const show=()=>{clearTimeout(ptimer);if(pcur===d)return;pcur=d;pin.classList.remove('on');setTimeout(()=>{pimg.src='photos/'+d.dataset.ph+'.webp';pimg.alt=d.dataset.t;pcap.innerHTML=d.dataset.t;pin.classList.add('on')},pin.classList.contains('on')?120:0);
+  if(innerWidth>900)pin.style.top=(d.offsetTop-40)+'px'};
+ d.addEventListener('mouseenter',show);d.addEventListener('click',()=>{if(pcur===d&&pin.classList.contains('on')){pin.classList.remove('on');pcur=null}else show()});
+ d.tabIndex=0;d.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();show()}});
+ d.addEventListener('mouseleave',()=>{ptimer=setTimeout(()=>{pin.classList.remove('on');pcur=null},700)});
+});
+})();
+</script>
+</body>
+</html>
