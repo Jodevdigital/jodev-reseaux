@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Gigi Susu · Bakery & coffee by day, dinner & cocktails by night · Canggu, Bali</title>
+<meta name="description" content="Gigi Susu, Jl. Pantai Batu Bolong 80, Canggu. We begin baking at 6 AM, we begin dinner at 5 PM. Open daily 06:00 to 21:30.">
+<meta name="theme-color" content="#d9c7ab">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Homemade+Apple&family=Gochi+Hand&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --adobe:#d9c7ab;--adobe2:#c9b393;--adobe3:#a88f6f;--ink:#2a2018;--pink:#d23d78;--kraft:#a9845c;--wood:#7a4f2e;--navy:#0e1720;--cream:#f2e9da;
+ --bg:#efe5d6;--fg:#2a2018;--muted:#6d5d4d;--line:rgba(42,32,24,.18);
+ --serif:"Fraunces",Georgia,serif;--script:"Homemade Apple",cursive;--hand:"Gochi Hand",cursive;--menu:"Cormorant Garamond",Georgia,serif;--sans:"Karla",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--adobe3) var(--bg)}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);overflow-x:hidden;transition:background-color .25s linear,color .25s linear}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--adobe3);border:3px solid var(--bg);border-radius:9px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.demo-ribbon{position:fixed;right:10px;bottom:10px;z-index:50;font:500 12px/1 var(--sans);background:var(--ink);color:var(--cream);padding:8px 11px;border-radius:3px;opacity:.86}
+.demo-ribbon a{color:#f3b6cd}
+
+/* ---------- the wall (their sign) ---------- */
+.wall{position:relative;background:var(--adobe);overflow:hidden;isolation:isolate;border-bottom:6px solid #6b4a2f}
+.wall:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wall:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 260px at 18% 0%,rgba(255,250,240,.35),transparent 70%),linear-gradient(transparent 70%,rgba(80,55,30,.18))}
+.wall-in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:26px 0 18px}
+.sign{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.carved{font:700 clamp(54px,8.4vw,112px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:.01em;color:#b49a7a;
+ text-shadow:-1px -2px 0 rgba(70,48,26,.55),1px 2px 0 rgba(255,248,235,.75),0 0 18px rgba(255,248,235,.2)}
+.sign-script{font:400 clamp(14px,1.6vw,20px)/1 var(--script);color:var(--pink);transform:translateY(-10px) rotate(-2deg);white-space:nowrap}
+.status{font:500 14px/1.35 var(--sans);color:#3d2d1f;text-align:right;min-width:210px}
+.status b{display:block;font:700 15px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f8f4f;margin-right:7px;box-shadow:0 0 0 3px rgba(63,143,79,.2)}
+.dot.off{background:#a3452f;box-shadow:0 0 0 3px rgba(163,69,47,.2)}
+.wall-nav{display:flex;gap:26px;padding:0 0 14px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#4a3826}
+.wall-nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px}
+.wall-nav a:hover{border-color:currentColor}
+
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;padding:46px 0 26px;align-items:end}
+h1{font:600 clamp(30px,3.6vw,50px)/1.08 var(--serif);font-variation-settings:"SOFT" 60,"opsz" 96;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--pink)}
+.intro p{color:var(--muted);max-width:44ch}
+.intro .addr{font:500 15px/1.5 var(--sans);border-left:2px solid var(--pink);padding-left:14px}
+
+/* ---------- the day dial ---------- */
+.dial{position:relative;margin-top:8px}
+.stage{position:relative;height:min(74vh,720px);min-height:420px;overflow:hidden;border-radius:2px;background:#1a1410;touch-action:pan-y}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#day{object-position:50% 62%;will-change:filter}
+#night{object-position:50% 40%;-webkit-mask-image:linear-gradient(#000 calc(var(--dusk) * 100% - 14%),transparent calc(var(--dusk) * 100% + 14%));mask-image:linear-gradient(#000 calc(var(--dusk) * 100% - 14%),transparent calc(var(--dusk) * 100% + 14%))}
+.tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.caption{position:absolute;left:clamp(16px,3vw,38px);bottom:clamp(16px,3vw,34px);max-width:min(520px,82%);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.caption .clock{font:700 clamp(46px,6vw,84px)/1 var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-feature-settings:"tnum"}
+.caption .say{font:500 clamp(17px,1.5vw,21px)/1.4 var(--sans);margin-top:10px}
+.caption .say q{quotes:"“" "”"}
+.caption .src{display:block;font:400 13px/1.4 var(--sans);opacity:.85;margin-top:6px}
+.rail{position:relative;height:74px;margin-top:0;user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize}
+.rail .track{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--line)}
+.rail .fill{position:absolute;left:0;top:30px;height:2px;background:var(--pink)}
+.tick{position:absolute;top:22px;width:1px;height:18px;background:var(--line)}
+.tick.h{height:10px;top:26px}
+.tlabel{position:absolute;top:46px;transform:translateX(-50%);font:600 12px/1.25 var(--sans);letter-spacing:.06em;text-align:center;color:var(--muted);white-space:nowrap}
+.tlabel span{display:block;font:400 12px/1.2 var(--sans);letter-spacing:0;text-transform:none}
+.knob{position:absolute;top:31px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#f6c453;box-shadow:0 0 0 6px rgba(246,196,83,.25),0 4px 14px rgba(0,0,0,.25);cursor:grab;outline-offset:6px;transition:background .3s}
+.knob.moon{background:#e9e4d6;box-shadow:inset -8px -3px 0 0 #b9b2a0,0 0 0 6px rgba(233,228,214,.18),0 4px 14px rgba(0,0,0,.4)}
+.knob:active{cursor:grabbing}
+.dial-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;font:500 14px/1.4 var(--sans);color:var(--muted);padding-top:4px}
+.btn-now{white-space:nowrap;font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid currentColor;color:var(--fg);padding:10px 14px;border-radius:2px;cursor:pointer}
+.btn-now:hover{background:var(--fg);color:var(--bg)}
+
+/* ---------- on the counter now ---------- */
+.counter{padding:70px 0 20px}
+.row-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+h2{font:600 clamp(26px,2.8vw,38px)/1.1 var(--serif);font-variation-settings:"SOFT" 60,"opsz" 72}
+.row-head small{font:500 14px/1.4 var(--sans);color:var(--muted)}
+.strip{display:grid;grid-template-columns:1.35fr .85fr 1.1fr .9fr;gap:10px;height:clamp(260px,34vw,430px)}
+.strip figure{position:relative;overflow:hidden;background:#2b2118}
+.strip img{width:100%;height:100%;object-fit:cover;transition:opacity .22s linear}
+.strip figcaption{position:absolute;left:10px;bottom:8px;font:500 13px/1.3 var(--sans);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+
+/* ---------- words ---------- */
+.words{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;padding:70px 0}
+.oat{font:400 clamp(44px,6.2vw,92px)/.92 var(--hand);color:#4b3115;transform:rotate(-3deg);transform-origin:left}
+body.is-night .oat{color:#e9c79a}
+.oat small{display:block;font:700 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;transform:rotate(3deg);margin-top:16px;color:var(--pink)}
+.words .facts{display:grid;gap:22px;align-content:start}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:18px;border-top:1px solid var(--line);padding-top:14px}
+.fact b{font:700 clamp(26px,2.4vw,34px)/1 var(--serif);font-feature-settings:"tnum"}
+.fact p{color:var(--muted)}
+
+/* ---------- the evening menu ---------- */
+.evening{background:#16110d;color:var(--cream);padding:80px 0;position:relative;isolation:isolate}
+.evening:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e1720 0,#16110d 60%)}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.menu-card{background:#efe7d4;color:#2a2219;padding:44px 40px 36px;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;transform:rotate(-1.2deg)}
+.menu-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.06),transparent 8%,transparent 50%,rgba(0,0,0,.05) 50.2%,transparent 58%)}
+.mc-head{text-align:center;border-bottom:1px solid rgba(42,34,25,.25);padding-bottom:16px;margin-bottom:12px}
+.mc-head .nm{font:600 30px/1 var(--menu);letter-spacing:.28em}
+.mc-head .sub{font:500 13px/1.6 var(--menu);letter-spacing:.3em;margin-top:6px}
+.mc-item{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:14px 8px;border-bottom:1px dotted rgba(42,34,25,.3);font:inherit}
+.mc-item .t{font:600 22px/1.2 var(--menu);letter-spacing:.06em;display:flex;justify-content:space-between;gap:12px}
+.mc-item .t i{font:italic 500 16px/1.2 var(--menu);letter-spacing:0;color:#6d5a45}
+.mc-item .d{font:400 15px/1.45 var(--menu);color:#4a3d30;margin-top:3px}
+.mc-item[aria-pressed="true"]{background:rgba(210,61,120,.08)}
+.mc-item[aria-pressed="true"] .t:before{content:"→ ";color:var(--pink)}
+.mc-foot{font:italic 500 15px/1.5 var(--menu);text-align:center;margin-top:16px;color:#6d5a45}
+.glass{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s linear}
+.ev-title{font:600 clamp(28px,3vw,42px)/1.1 var(--serif);margin-bottom:14px}
+.ev-title + p{color:#cdbfa9;max-width:46ch;margin-bottom:26px}
+
+/* ---------- to-go sticker ---------- */
+.togo{padding:80px 0}
+.tg-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:start}
+.order{border-top:2px solid var(--fg);padding-top:18px}
+.order label{display:block;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:16px 0 7px;color:var(--muted)}
+.order input,.order select{width:100%;font:500 17px/1.2 var(--sans);color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 0;border-radius:0;outline:none}
+.order input:focus,.order select:focus{border-bottom-color:var(--pink)}
+.order select option{color:#2a2018}
+.order .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seg{display:flex;gap:0;border:1px solid var(--line);width:max-content}
+.seg button{font:600 14px/1 var(--sans);padding:10px 16px;background:none;border:0;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.print{margin-top:26px;font:700 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:#fff;border:0;padding:16px 22px;cursor:pointer;border-radius:2px}
+.print:disabled{opacity:.5;cursor:wait}
+.note{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:12px}
+.bench{position:relative;height:560px;overflow:hidden;border-radius:2px;background:#cdbda6;isolation:isolate}
+.bench:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23s)'/%3E%3C/svg%3E"),radial-gradient(120% 60% at 30% 100%,rgba(90,70,50,.25),transparent 60%),radial-gradient(80% 50% at 80% 20%,rgba(255,250,240,.35),transparent 70%)}
+.bench:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 140% 40% at 40% 120%,transparent 0 38px,rgba(90,70,50,.07) 40px 46px,transparent 48px 70px)}
+body.is-night .bench{background:#3a3128}
+body.is-night .bench:before{opacity:.6}
+.cup{position:absolute;left:60%;bottom:40px;width:250px;transform:translateX(-50%);z-index:2;transform-origin:50% 100%;transition:transform .12s linear;filter:drop-shadow(0 18px 14px rgba(0,0,0,.25))}
+.cup img{width:100%}
+.printer{position:absolute;left:24px;top:24px;width:230px;z-index:3}
+.printer .body{height:64px;background:#2b2b2b;border-radius:10px 10px 4px 4px;box-shadow:inset 0 -6px 0 #1c1c1c,0 8px 18px rgba(0,0,0,.25);position:relative}
+.printer .body:before{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:5px;background:#0f0f0f;border-radius:3px}
+.printer .led{position:absolute;right:14px;top:12px;width:7px;height:7px;border-radius:50%;background:#555}
+.printer .led.on{background:#7dd88a;box-shadow:0 0 8px #7dd88a}
+.slot{position:relative;height:250px;overflow:hidden;margin:-14px 22px 0}
+#sticker{position:absolute;left:0;top:0;width:186px;height:236px;transform:translateY(-100%);touch-action:none;cursor:grab;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#sticker.free{position:fixed;z-index:60}
+.hint{position:absolute;left:24px;bottom:132px;font:400 22px/1.2 var(--hand);color:#5a3d20;z-index:1;max-width:220px}
+body.is-night .hint{color:#e6c9a2}
+
+/* ---------- visit ---------- */
+.visit{border-top:1px solid var(--line);padding:50px 0 90px}
+.vgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px}
+.vgrid h3{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.vgrid p,.vgrid li{font:500 17px/1.55 var(--sans);list-style:none}
+.vgrid a{text-decoration-thickness:1px;text-underline-offset:3px}
+.foot{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:46px}
+
+@media (max-width:860px){
+ .wall-in{flex-direction:column;align-items:flex-start}
+ .status{text-align:left}
+ .wall-nav{gap:18px;flex-wrap:wrap}
+ .intro,.words,.ev-grid,.tg-grid,.vgrid{grid-template-columns:1fr;gap:28px}
+ .stage{height:68vh;min-height:380px}
+ .strip{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:520px}
+ .fact{grid-template-columns:90px 1fr}
+ .menu-card{padding:32px 22px 26px;transform:none}
+ .bench{height:520px}
+ .cup{width:200px;left:66%}
+ .printer{left:12px;width:200px}
+ #sticker{width:160px;height:203px}
+ .slot{margin:-14px 18px 0}
+ .tlabel span{display:none}
+ .hint{max-width:120px;font-size:19px;bottom:auto;top:120px}
+ .dial-tools{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo by <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a></div>
+
+<header class="wall">
+ <div class="wrap">
+  <div class="wall-in">
+   <div class="sign" aria-label="gigisusu, officially Canggu baked">
+    <span class="carved">gigisusu</span>
+    <span class="sign-script">Officially Canggu baked</span>
+   </div>
+   <div class="status" id="status" aria-live="polite"><b><span class="dot" id="dot"></span><span id="st1">Open</span></b><span id="st2">Bali time</span></div>
+  </div>
+  <nav class="wall-nav" aria-label="Sections">
+   <a href="#dial">The day</a><a href="#counter">On the counter</a><a href="#evening">Evening menu</a><a href="#togo">To-go</a><a href="#visit">Find us</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section class="wrap intro">
+  <h1>Bakery and coffee from 6 AM,<br><em>dinner and cocktails</em> from 5 PM.</h1>
+  <p class="addr">Jl. Pantai Batu Bolong No. 80, Canggu, Bali.<br>Open every day, 06:00 to 21:30.</p>
+ </section>
+
+ <section class="wrap dial" id="dial" aria-label="Gigi Susu through the day">
+  <div class="stage" id="stage">
+   <img id="day" src="photos/jour-facade.jpg" alt="The Gigi Susu kiosk on Batu Bolong, adobe wall and bougainvillea, in daylight">
+   <img id="night" src="photos/nuit-bar.jpg" alt="The Gigi Susu bar at night, seen from above" style="--dusk:0">
+   <div class="tint" id="tint"></div>
+   <div class="sky" aria-hidden="true"><svg id="sky" viewBox="0 0 1000 600" preserveAspectRatio="none"><path id="arc" d="M-20 430 Q500 -330 1020 430" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/></svg><div id="orb" style="position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:.92"></div></div>
+   <div class="caption">
+    <div class="clock" id="clock">06:00</div>
+    <p class="say" id="say"></p>
+   </div>
+  </div>
+  <div class="rail" id="rail">
+   <div class="track"></div><div class="fill" id="fill"></div>
+   <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Time of day at Gigi Susu" aria-valuemin="360" aria-valuemax="1290" aria-valuenow="360" aria-valuetext="6:00 AM"></div>
+  </div>
+  <div class="dial-tools">
+   <span>Drag the sun through a day at Batu Bolong. The page follows.</span>
+   <button class="btn-now" id="now" type="button">Right now in Bali</button>
+  </div>
+ </section>
+
+ <section class="wrap counter" id="counter">
+  <div class="row-head"><h2 id="counterTitle">On the counter now</h2><small id="counterSub"></small></div>
+  <div class="strip" id="strip">
+   <figure><img alt=""><figcaption></figcaption></figure>
+   <figure><img alt=""><figcaption></figcaption></figure>
+   <figure><img alt=""><figcaption></figcaption></figure>
+   <figure><img alt=""><figcaption></figcaption></figure>
+  </div>
+ </section>
+
+ <section class="wrap words">
+  <div class="oat">Oat of the ordinary<small>Our best selling oat based drinks</small></div>
+  <div class="facts">
+   <div class="fact"><b>06:00</b><p>We begin baking. Croissants and pain au chocolat come out of the oven while the street is still quiet.</p></div>
+   <div class="fact"><b>4.8</b><p>From 9,464 Google reviews. Crowded, but worth the wait.</p></div>
+   <div class="fact"><b>17:00</b><p>We begin dinner. The kiosk turns into a small bar, the cocktail menu comes out.</p></div>
+  </div>
+ </section>
+
+ <section class="evening" id="evening">
+  <div class="wrap ev-grid">
+   <div>
+    <h2 class="ev-title">After five, the evening menu</h2>
+    <p>Cocktails built from the bakery: tea, fruit, and yes, a croissant. Tap a line to see the glass.</p>
+    <div class="menu-card">
+     <div class="mc-head"><div class="nm">GIGI SUSU</div><div class="sub">COCKTAILS · SPIRITS · WINE</div></div>
+     <button class="mc-item" type="button" aria-pressed="true" data-img="photos/nuit-ume.jpg" data-alt="SADO cocktail with a green ume on a bamboo pick"><span class="t">SADO <i>the way of tea</i></span><span class="d">Hojicha infused vodka, umeshu, yuzu and peach. Roasted tea meets a touch of sweetness.</span></button>
+     <button class="mc-item" type="button" aria-pressed="false" data-img="photos/nuit-croissant-fizz.jpg" data-alt="Clear fizz with a mini croissant on the rim"><span class="t">Croissant fizz <i>clarified</i></span><span class="d">The comforting aroma of a buttery croissant, finished with delicate bubbles. A tribute to pandan, kaya and toast mornings.</span></button>
+     <button class="mc-item" type="button" aria-pressed="false" data-img="photos/nuit-shiso.jpg" data-alt="Green cocktail under a large shiso leaf"><span class="t">From the bar <i>tonight</i></span><span class="d">Ask what is on the board: the list changes with the season.</span></button>
+     <p class="mc-foot">Dinner from 17:00 · last call 21:30</p>
+    </div>
+   </div>
+   <div class="glass"><img id="glass" src="photos/nuit-ume.jpg" alt="SADO cocktail with a green ume on a bamboo pick"></div>
+  </div>
+ </section>
+
+ <section class="wrap togo" id="togo">
+  <div class="row-head"><h2>Coffee to-go, coastal days</h2><small>Order ahead, skip the line</small></div>
+  <div class="tg-grid">
+   <form class="order" id="order" autocomplete="off" novalidate>
+    <label for="nm">Name on the cup</label>
+    <input id="nm" maxlength="14" value="Ayu" required>
+    <label for="drink">Your order</label>
+    <select id="drink">
+     <option>Oat caramel latte</option>
+     <option>Iced oat latte</option>
+     <option>Long black</option>
+     <option>Pain au chocolat</option>
+     <option>Butter croissant</option>
+    </select>
+    <div class="two">
+     <div><label>Milk</label><div class="seg" id="milk"><button type="button" aria-pressed="true">Oat</button><button type="button" aria-pressed="false">Dairy</button></div></div>
+     <div><label for="pick">Pick up at</label><select id="pick"></select></div>
+    </div>
+    <button class="print" id="print" type="submit">Print my sticker</button>
+    <p class="note">Demo only: nothing is sent and no order is placed. On the real site, this would go straight to the counter screen.</p>
+   </form>
+   <div class="bench" id="bench">
+    <div class="printer"><div class="body"><span class="led" id="led"></span></div><div class="slot" id="slot"><canvas id="sticker" width="372" height="472" aria-label="Your printed order sticker"></canvas></div></div>
+    <p class="hint" id="hint">Print it, then stick it on the cup.</p>
+    <div class="cup" id="cup"><img src="photos/gobelet.webp" alt="A Gigi Susu kraft to-go cup on the sand"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap visit" id="visit">
+  <div class="vgrid">
+   <div><h3>Find us</h3><p>Jl. Pantai Batu Bolong No. 80<br>Canggu, Kuta Utara, Badung, Bali 80351</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Gigi+Susu+Jl.+Pantai+Batu+Bolong+80+Canggu" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+   <div><h3>Hours</h3><ul><li>Every day 06:00 to 21:30</li><li>Bakery from 06:00</li><li>Dinner from 17:00</li></ul></div>
+   <div><h3>Say hello</h3><ul><li><a href="https://www.instagram.com/gigisusubakery/" target="_blank" rel="noopener">Instagram @gigisusubakery</a></li><li><a href="https://www.tiktok.com/@gigisusubakery" target="_blank" rel="noopener">TikTok @gigisusubakery</a></li><li>WhatsApp +62 822 1121 2099</li></ul></div>
+  </div>
+  <p class="foot">Website concept made by JoDev Digital for Gigi Susu, with photos from the Gigi Susu Instagram. Not the official Gigi Susu website.</p>
+ </section>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const OPEN=360, CLOSE=1290; // 06:00 → 21:30
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>t*t*(3-2*t);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`};
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60),mi=m%60;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
+const fmt12=m=>{m=Math.round(m);let h=Math.floor(m/60);const mi=String(m%60).padStart(2,'0');const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${mi} ${ap}`};
+
+// real Bali time (WITA, UTC+8)
+function baliMinutes(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const h=+p.find(x=>x.type==='hour').value%24,m=+p.find(x=>x.type==='minute').value;return h*60+m}
+function setStatus(){const m=baliMinutes(),open=m>=OPEN&&m<CLOSE;$('#dot').className='dot'+(open?'':' off');
+ $('#st1').textContent=open?(m>=1020?'Open · dinner':'Open · bakery'):'Closed now';
+ $('#st2').textContent=open?`${fmt(m)} in Bali · until 21:30`:`${fmt(m)} in Bali · ovens on at 06:00`;}
+setStatus();setInterval(setStatus,30000);
+
+// colour grading of the real day photo, by time (minutes → css filter)
+const keys=[ // minute, brightness, saturate, sepia, hue, contrast
+ [360, .70,.78,.10,-14,1.02],
+ [450, .92,.95,.05,-6,1.0],
+ [720,1.05,1.06,0,0,1.02],
+ [930,1.02,1.18,.22,-4,1.04],
+ [1020,.86,1.22,.35,-10,1.08],
+ [1110,.55,.9,.25,-18,1.1],
+ [1290,.4,.8,.2,-20,1.1]];
+function grade(m){let i=0;while(i<keys.length-2&&m>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],t=clamp((m-a[0])/(b[0]-a[0]),0,1);return a.map((v,k)=>lerp(v,b[k],t))}
+
+const phases=[
+ {to:480,name:'first bake',say:'<q>We begin baking at 6 AM.</q> The first trays come out while Batu Bolong is still quiet.',src:'',
+  title:'Out of the oven',sub:'06:00 to 08:00',
+  strip:[['jour-comptoir','Pain au chocolat at the counter'],['jour-banc','First coffee on the bench'],['to-go-sable','To-go, straight to the beach'],['jour-banc-facade','The kiosk wakes up']]},
+ {to:720,name:'the line',say:'<q>Crowded, but worth the wait.</q>',src:'Our customers say it best.',
+  title:'On the counter now',sub:'Morning rush, 08:00 to 12:00',
+  strip:[['jour-banc-facade','Waiting on the bench'],['jour-comptoir','Breakfast in hand'],['jour-banc','Coffee break'],['to-go-sable','Blend & brew, to-go']]},
+ {to:1020,name:'to-go',say:'<q>Coffee to-go, coastal days.</q> Our best selling oat based drinks are worth coming back to.',src:'',
+  title:'On the counter now',sub:'Afternoon, 12:00 to 17:00',
+  strip:[['to-go-sable','Coffee to-go, coastal days'],['jour-banc','Afternoon on the bench'],['jour-banc-facade','Batu Bolong'],['jour-comptoir','Still baking']]},
+ {to:1291,name:'dinner',say:'<q>We begin dinner at 5 PM.</q> The kiosk turns into a small bar.',src:'',
+  title:'At the bar now',sub:'Dinner and cocktails, 17:00 to 21:30',
+  strip:[['nuit-sado','SADO'],['nuit-croissant-fizz','Croissant fizz'],['nuit-rouge','From the bar'],['nuit-banane','From the bar']]}];
+let curPhase=-1;
+
+const day=$('#day'),night=$('#night'),tint=$('#tint'),orb=$('#orb'),arc=$('#arc'),stage=$('#stage');
+const rail=$('#rail'),knob=$('#knob'),fill=$('#fill');
+let minutes=OPEN;
+
+// ticks
+for(let h=6;h<=21;h++){const p=((h*60)-OPEN)/(CLOSE-OPEN)*100;const t=document.createElement('div');t.className='tick'+(h%3?' h':'');t.style.left=p+'%';rail.appendChild(t)}
+[[360,'06:00','first bake'],[720,'12:00','to-go'],[1020,'17:00','dinner'],[1290,'21:30','last call']].forEach(([m,a,b])=>{const l=document.createElement('div');l.className='tlabel';l.style.left=((m-OPEN)/(CLOSE-OPEN)*100)+'%';if(m===360)l.style.transform='none';if(m===1290)l.style.transform='translateX(-100%)';l.innerHTML=`${a}<span>${b}</span>`;rail.appendChild(l)});
+
+function render(){
+ const m=minutes,u=(m-OPEN)/(CLOSE-OPEN);
+ const [br,sa,se,hu,co]=grade(m);
+ day.style.filter=`brightness(${br}) saturate(${sa}) sepia(${se}) hue-rotate(${hu}deg) contrast(${co})`;
+ const dusk=smooth(clamp((m-1005)/(1110-1005),0,1)); // 16:45 → 18:30
+ night.style.setProperty('--dusk',(dusk*1.3).toFixed(3));
+ night.style.opacity=dusk>0?1:0;
+ const dawn=1-clamp((m-OPEN)/90,0,1);
+ tint.style.background=`linear-gradient(180deg,rgba(232,120,160,${.45*dawn+.3*clamp((m-930)/120,0,1)*(1-dusk)}),rgba(246,180,90,${.25*clamp((m-900)/150,0,1)*(1-dusk)}) 70%,transparent)`;
+ // sun / moon along the arc
+ const L=arc.getTotalLength(),pt=arc.getPointAtLength(L*(.06+u*.88)),r=stage.getBoundingClientRect();
+ orb.style.left=(pt.x/1000*r.width)+'px';orb.style.top=(pt.y/600*r.height)+'px';
+ const isNight=m>=1080;
+ orb.style.background=isNight?'#efe9da':'#f8c851';
+ orb.style.boxShadow=isNight?'inset -11px -4px 0 0 #c6bfac,0 0 40px 10px rgba(240,235,220,.25)':`0 0 ${40+30*(1-Math.abs(u-.4))}px ${14}px rgba(248,200,81,.55)`;
+ // rail
+ fill.style.width=(u*100)+'%';knob.style.left=(u*100)+'%';knob.classList.toggle('moon',isNight);
+ knob.setAttribute('aria-valuenow',Math.round(m));knob.setAttribute('aria-valuetext',fmt12(m));
+ $('#clock').textContent=fmt(m);
+ // page theme follows the light
+ const n=smooth(clamp((m-990)/(1110-990),0,1));
+ const root=document.documentElement.style;
+ root.setProperty('--bg',mix('#efe5d6','#111920',n));
+ root.setProperty('--fg',mix('#2a2018','#efe5d6',n));
+ root.setProperty('--muted',mix('#6d5d4d','#b6a993',n));
+ root.setProperty('--line',n>.5?'rgba(239,229,214,.2)':'rgba(42,32,24,.18)');
+ document.body.classList.toggle('is-night',n>.5);
+ document.querySelector('meta[name=theme-color]').content=n>.5?'#111920':'#d9c7ab';
+ // phase
+ const pi=phases.findIndex(p=>m<p.to);
+ if(pi!==curPhase){curPhase=pi;const p=phases[pi];
+  $('#say').innerHTML=p.say+(p.src?`<span class="src">${p.src}</span>`:'');
+  $('#counterTitle').textContent=p.title;$('#counterSub').textContent=p.sub;
+  document.querySelectorAll('#strip figure').forEach((f,i)=>{const im=f.querySelector('img'),[s,c]=p.strip[i];
+   if(im.dataset.s===s)return;im.style.opacity=0;setTimeout(()=>{im.src='photos/'+s+'.jpg';im.alt=c;im.dataset.s=s;f.querySelector('figcaption').textContent=c;im.onload=()=>im.style.opacity=1;},im.dataset.s?180:0)});}
+}
+function setMinutes(m){minutes=clamp(m,OPEN,CLOSE);render()}
+function fromX(x){const r=rail.getBoundingClientRect();return OPEN+clamp((x-r.left)/r.width,0,1)*(CLOSE-OPEN)}
+let drag=false;
+rail.addEventListener('pointerdown',e=>{drag=true;rail.setPointerCapture(e.pointerId);setMinutes(fromX(e.clientX));knob.focus({preventScroll:true})});
+rail.addEventListener('pointermove',e=>{if(drag)setMinutes(fromX(e.clientX))});
+rail.addEventListener('pointerup',()=>drag=false);rail.addEventListener('pointercancel',()=>drag=false);
+// drag on the photo itself too (horizontal gesture)
+let sx=null,sm=0;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){sx=e.clientX;sm=minutes;stage.setPointerCapture(e.pointerId)}});
+stage.addEventListener('pointermove',e=>{if(sx!==null){setMinutes(sm+(e.clientX-sx)/stage.clientWidth*(CLOSE-OPEN))}});
+stage.addEventListener('pointerup',()=>sx=null);
+knob.addEventListener('keydown',e=>{const k={ArrowRight:15,ArrowUp:15,ArrowLeft:-15,ArrowDown:-15,PageUp:60,PageDown:-60}[e.key];
+ if(k){e.preventDefault();setMinutes(minutes+k)}else if(e.key==='Home'){e.preventDefault();setMinutes(OPEN)}else if(e.key==='End'){e.preventDefault();setMinutes(CLOSE)}});
+$('#now').addEventListener('click',()=>{const m=baliMinutes();setMinutes(m>=OPEN&&m<=CLOSE?m:(m<OPEN?OPEN:CLOSE))});
+addEventListener('resize',render);
+const q=new URLSearchParams(location.search).get('t');
+if(q&&/^\d{1,2}:\d{2}$/.test(q)){const [h,mi]=q.split(':').map(Number);setMinutes(h*60+mi)}else{const m=baliMinutes();setMinutes(m>=OPEN&&m<=CLOSE?m:(m<OPEN?OPEN:CLOSE))}
+
+// ---------- evening menu ----------
+const glass=$('#glass');
+document.querySelectorAll('.mc-item').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.mc-item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+ glass.style.opacity=0;setTimeout(()=>{glass.src=b.dataset.img;glass.alt=b.dataset.alt;glass.onload=()=>glass.style.opacity=1},160)}));
+
+// ---------- to-go: pickup slots ----------
+const pick=$('#pick');
+function slots(){pick.innerHTML='';const now=baliMinutes();let s=Math.max(OPEN,Math.ceil((now+15)/15)*15);if(s>CLOSE-30)s=OPEN+60;
+ for(let m=s,i=0;m<=CLOSE-30&&i<16;m+=15,i++){const o=document.createElement('option');o.textContent=fmt(m);pick.appendChild(o)}}
+slots();
+const milk=$('#milk');let milkV='Oat';
+milk.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{milk.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');milkV=b.textContent}));
+
+// ---------- sticker printing ----------
+const cv=$('#sticker'),ctx=cv.getContext('2d');
+let audio=null;
+function tick(f=1800,d=.018,v=.05){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function thud(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const b=audio.createBuffer(1,audio.sampleRate*.08,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(audio.destination);s.start()}catch(e){}}
+let orderNo=612+Math.floor(Math.random()*40);
+function drawSticker(){
+ const W=cv.width,H=cv.height,name=($('#nm').value||'Friend').trim().slice(0,14),drink=$('#drink').value,food=/croissant|chocolat/i.test(drink),time=pick.value||'07:30';
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#fbf8f1';ctx.beginPath();ctx.roundRect(6,6,W-12,H-12,18);ctx.fill();
+ // paper grain
+ for(let i=0;i<900;i++){ctx.fillStyle=`rgba(120,100,70,${Math.random()*.05})`;ctx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4)}
+ ctx.fillStyle='#2a2018';ctx.textAlign='center';
+ ctx.font='600 30px "Cormorant Garamond"';ctx.fillText('G I G I   S U S U',W/2,58);
+ ctx.font='500 15px Karla';ctx.fillText('BLEND & BREW · CANGGU',W/2,82);
+ ctx.strokeStyle='rgba(42,32,24,.45)';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(28,100);ctx.lineTo(W-28,100);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#d23d78';ctx.font='52px "Gochi Hand"';ctx.fillText(name,W/2,168);
+ ctx.fillStyle='#2a2018';ctx.font='700 21px Karla';
+ const words=drink.toUpperCase();ctx.fillText(words,W/2,214);
+ ctx.font='500 18px Karla';ctx.fillText(food?'warm, in a paper bag':(milkV+' milk · regular'),W/2,244);
+ ctx.beginPath();ctx.setLineDash([4,5]);ctx.moveTo(28,272);ctx.lineTo(W-28,272);ctx.stroke();ctx.setLineDash([]);
+ ctx.textAlign='left';ctx.font='500 16px Karla';ctx.fillText('PICK UP',34,306);ctx.fillText('ORDER',34,352);
+ ctx.textAlign='right';ctx.font='700 30px Karla';ctx.fillText(time,W-34,310);ctx.fillText('#0'+orderNo,W-34,356);
+ // barcode
+ let x=40;ctx.fillStyle='#2a2018';const seed=(name+drink+time).split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+ for(let i=0;x<W-40;i++){const w=1+((seed*(i+3))%4);if(i%2===0)ctx.fillRect(x,386,w,46);x+=w+1}
+ ctx.textAlign='center';ctx.font='400 13px Karla';ctx.fillStyle='#6d5d4d';ctx.fillText('demo · nothing was sent',W/2,452);
+}
+const slot=$('#slot'),led=$('#led'),printBtn=$('#print'),cup=$('#cup'),hint=$('#hint');
+let state='idle';
+function resetSticker(){cv.classList.remove('free');cv.style.cssText='';cv.style.transform='translateY(-100%)';slot.appendChild(cv);cup.style.transform='translateX(-50%)';state='idle'}
+$('#order').addEventListener('submit',e=>{e.preventDefault();if(state==='printing')return;
+ resetSticker();orderNo++;drawSticker();state='printing';{const br=$('#bench').getBoundingClientRect();if(br.top<0||br.bottom>innerHeight)$('#bench').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}printBtn.disabled=true;led.classList.add('on');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const steps=reduce?1:28;let i=0;
+ const iv=setInterval(()=>{i++;const p=i/steps;cv.style.transform=`translateY(${(-100+p*100).toFixed(1)}%)`;if(!reduce)tick(1500+Math.random()*500);
+  if(i>=steps){clearInterval(iv);state='ready';printBtn.disabled=false;led.classList.remove('on');hint.textContent='Now drag the sticker onto the cup.'}},55)});
+
+// drag with a spring, snap onto the cup label
+let dx=0,dy=0,px=0,py=0,vx=0,vy=0,tx=0,ty=0,raf=0,rot=0;
+function springLoop(){const k=.22,d=.68;vx=(vx+(tx-px)*k)*d;vy=(vy+(ty-py)*k)*d;px+=vx;py+=vy;rot=clamp(vx*1.2,-18,18);
+ cv.style.left=px+'px';cv.style.top=py+'px';cv.style.transform=`rotate(${rot.toFixed(2)}deg)`;
+ if(Math.abs(tx-px)+Math.abs(ty-py)+Math.abs(vx)+Math.abs(vy)>.3||state==='drag')raf=requestAnimationFrame(springLoop);else raf=0}
+cv.addEventListener('pointerdown',e=>{if(state!=='ready'&&state!=='stuck')return;e.preventDefault();
+ const r=cv.getBoundingClientRect();if(!cv.classList.contains('free')){cv.classList.add('free');document.body.appendChild(cv);cv.style.width=r.width+'px';cv.style.height=r.height+'px';px=r.left;py=r.top;tx=px;ty=py}
+ dx=e.clientX-px;dy=e.clientY-py;state='drag';cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';if(!raf)raf=requestAnimationFrame(springLoop)});
+cv.addEventListener('pointermove',e=>{if(state!=='drag')return;tx=e.clientX-dx;ty=e.clientY-dy;
+ const c=cup.getBoundingClientRect(),cx=e.clientX-(c.left+c.width/2);cup.style.transform=`translateX(-50%) rotate(${clamp(cx/40,-4,4)}deg)`});
+cv.addEventListener('pointerup',e=>{if(state!=='drag')return;cv.style.cursor='grab';
+ const c=cup.getBoundingClientRect(),r=cv.getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2;
+ const lx=c.left+c.width*.44,ly=c.top+c.height*.52;
+ if(Math.abs(mx-lx)<c.width*.45&&Math.abs(my-ly)<c.height*.4){ // stuck on the cup
+  const w=c.width*.42,h=w*472/372;cv.style.width=w+'px';cv.style.height=h+'px';tx=lx-w/2;ty=ly-h/2;state='stuck';thud();
+  cup.style.transform='translateX(-50%) rotate(-2.5deg)';setTimeout(()=>cup.style.transform='translateX(-50%) rotate(1deg)',120);setTimeout(()=>cup.style.transform='translateX(-50%)',260);
+  hint.textContent=`Ready for ${(($('#nm').value||'you').trim())} at ${pick.value}. (Demo: nothing was sent.)`}
+ else{const s=slot.getBoundingClientRect();tx=s.left;ty=s.top;state='ready'}
+ if(!raf)raf=requestAnimationFrame(springLoop)});
+// keep the free sticker glued to the page while scrolling
+let lastY=scrollY;addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;if(cv.classList.contains('free')){px-=d;py-=d;ty-=d;cv.style.top=py+'px'}},{passive:true});
+document.fonts&&document.fonts.ready.then(()=>{drawSticker()});drawSticker();
+// cup follows the pointer a little (it sits in the sand)
+$('#bench').addEventListener('pointermove',e=>{if(state==='drag')return;const r=cup.getBoundingClientRect(),cx=(e.clientX-(r.left+r.width/2))/r.width;cup.style.transform=`translateX(-50%) rotate(${clamp(cx*2.2,-3,3).toFixed(2)}deg)`});
+})();
+</script>
+</body>
+</html>
