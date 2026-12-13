@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Cathedral Café · Intramuros, Manila</title>
+<meta name="description" content="A rooftop café behind the Manila Cathedral. Good food, good view, beautiful moments.">
+<meta name="theme-color" content="#2a0f15">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/dusk.webp">
+<style>
+:root{
+  --paper:#f5eee4;--paper2:#ede3d4;--ink:#2a1a1c;--muted:#6f5f5a;--wine:#7a1626;--wine-d:#4e0d18;--line:#d9cbb8;
+  --serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--script:'Great Vibes',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--wine);color:#fff}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.caps{font-family:var(--caps);letter-spacing:.16em;text-transform:uppercase}
+.small{font-family:var(--sans);font-size:13px;letter-spacing:.02em}
+
+/* ---------- header ---------- */
+header{position:absolute;inset:0 0 auto;z-index:20;padding:22px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .logo img{height:62px;width:auto}
+header nav{display:flex;gap:30px;font-family:var(--caps);font-size:13px;letter-spacing:.18em;color:#fff}
+header nav a{text-decoration:none;opacity:.88}
+header nav a:hover{opacity:1}
+header nav .res{border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:3px}
+
+/* ---------- hero : the roof deck by the hour ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#1b1420;color:#fff;touch-action:pan-y}
+.hero .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;pointer-events:none;user-select:none}
+#lDusk,#lNight{opacity:0}
+#lBulbs{mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 var(--lit,0%),transparent calc(var(--lit,0%) + 9%));
+          mask-image:linear-gradient(90deg,#000 0,#000 var(--lit,0%),transparent calc(var(--lit,0%) + 9%));
+  filter:brightness(var(--bb,1))}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,14,.55) 0,rgba(20,10,14,0) 24%,rgba(20,10,14,0) 46%,rgba(20,10,14,.78) 100%);pointer-events:none}
+.hero .copy{position:absolute;left:0;right:0;bottom:200px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5.4vw,82px);line-height:1;letter-spacing:-.01em;max-width:15ch}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero .lede{margin-top:16px;max-width:44ch;font-size:clamp(18px,1.6vw,22px);font-style:italic;opacity:.92}
+
+/* the dial */
+.dial{position:absolute;left:0;right:0;bottom:34px}
+.dial .row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:14px}
+.dial .now{font-family:var(--caps);font-size:clamp(26px,2.6vw,36px);letter-spacing:.06em;line-height:1}
+.dial .now small{display:block;font-family:var(--serif);font-style:italic;letter-spacing:0;text-transform:none;font-size:18px;opacity:.85;margin-top:6px}
+.dial .act{display:flex;gap:18px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--caps);font-size:13px;letter-spacing:.18em;padding:14px 22px;border-radius:2px;background:var(--wine);color:#fff;transition:background .2s, transform .12s}
+.btn:hover{background:#8d1a2d}
+.btn:active{transform:translateY(1px)}
+.hint{font-family:var(--sans);font-size:13px;opacity:.75}
+.track{position:relative;height:46px;cursor:grab;touch-action:none}
+.track:active{cursor:grabbing}
+.track .base{position:absolute;left:0;right:0;top:22px;height:1px;background:rgba(255,255,255,.45)}
+.track .band{position:absolute;top:16px;height:13px;border-left:1px solid rgba(255,255,255,.6);border-right:1px solid rgba(255,255,255,.6)}
+.track .band span{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.08em;opacity:.75;white-space:nowrap}
+.track .tick{position:absolute;top:18px;width:1px;height:9px;background:rgba(255,255,255,.55)}
+.track .tick b{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:500 11px var(--sans);opacity:.7;white-space:nowrap}
+.track .knob{position:absolute;top:8px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .15s}
+.track .knob::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--wine)}
+.track:hover .knob{transform:scale(1.08)}
+.track.pulse .knob{animation:pulse 2.4s ease-in-out 3}
+@keyframes pulse{0%,100%{box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.5)}50%{box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 12px rgba(255,255,255,0)}}
+.angelus{position:absolute;left:50%;top:24%;transform:translate(-50%,8px);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.angelus.on{opacity:1;transform:translate(-50%,0)}
+.angelus p{font-family:var(--script);font-size:clamp(34px,4vw,56px);line-height:1}
+.angelus span{font-family:var(--caps);font-size:12px;letter-spacing:.24em}
+
+/* ---------- sections ---------- */
+section{padding:120px 0}
+.kick{font-family:var(--caps);font-size:13px;letter-spacing:.22em;color:var(--wine)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.4vw,64px);line-height:1.02;letter-spacing:-.005em}
+h2 em{font-style:italic;font-weight:400}
+.rule{height:1px;background:var(--line)}
+
+/* intro */
+.intro .grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:end}
+.intro p{font-size:23px;max-width:30ch}
+.intro .tag{margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;font-family:var(--caps);font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.intro .pics{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:end}
+.intro .pics img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro .pics img:last-child{aspect-ratio:3/4;margin-bottom:60px}
+
+/* events */
+.events{background:var(--paper2)}
+.ev{display:grid;grid-template-columns:5fr 7fr;gap:70px;margin-top:56px;align-items:start}
+.occ{list-style:none;border-top:1px solid var(--line)}
+.occ li{border-bottom:1px solid var(--line)}
+.occ button{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;text-align:left;font-family:var(--serif);font-size:30px;line-height:1.1;transition:color .2s,padding .25s}
+.occ button small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.occ button[aria-pressed=true]{color:var(--wine);padding-left:14px}
+.stage{position:relative;aspect-ratio:4/3.1;overflow:hidden;background:#cdbfae}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform 1.2s ease}
+.stage img.out{opacity:0;transform:scale(1.03)}
+.stage figcaption{position:absolute;left:0;bottom:0;right:0;padding:18px 22px;color:#fff;font-style:italic;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent)}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:90px;border-top:1px solid var(--wine)}
+.pkg>div{padding:40px 48px 10px 0}
+.pkg>div+div{padding-left:48px;border-left:1px solid var(--line)}
+.pkg h3{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.1;margin:10px 0 18px}
+.pkg ul{list-style:none}
+.pkg li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:19px}
+.pkg li span:last-child{color:var(--muted);font-style:italic;text-align:right}
+.pkg .price{font-family:var(--caps);font-size:22px;color:var(--wine);letter-spacing:.04em}
+.pkg .note{margin-top:16px;font-size:17px;color:var(--muted);font-style:italic}
+
+/* food */
+.food .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:50px}
+.food .strip figure{overflow:hidden}
+.food .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .8s ease}
+.food .strip figure:hover img{transform:scale(1.04)}
+.food .strip figure:nth-child(even){margin-top:46px}
+.food .head{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.food .head p{max-width:34ch;font-size:20px;color:var(--muted)}
+
+/* photoshoot card */
+.shoot{background:var(--wine-d);color:#f3e7dc}
+.shoot .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.shoot .kick{color:#d9b9a6}
+.card{background:var(--paper);color:var(--ink);padding:44px 44px 36px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid #c7ad8a;pointer-events:none}
+.card h3{font-family:var(--caps);font-weight:500;font-size:30px;letter-spacing:.06em;color:var(--wine);text-align:center}
+.card .sub{text-align:center;font-family:var(--caps);font-size:12px;letter-spacing:.28em;color:var(--muted);margin-top:4px}
+.card dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:19px}
+.card dt{font-family:var(--caps);font-size:12px;letter-spacing:.16em;color:var(--wine);padding-top:5px}
+.card .fine{margin-top:22px;font-size:16px;font-style:italic;color:var(--muted);text-align:center}
+.shoot img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* reserve */
+.reserve .grid{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:start}
+.slip{background:#fffaf3;border:1px solid var(--line);padding:40px 44px;box-shadow:0 18px 40px rgba(74,40,30,.10)}
+.slip .top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--wine);padding-bottom:14px}
+.slip .top img{height:46px}
+.slip label{display:grid;grid-template-columns:130px 1fr;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.slip label>span{font-family:var(--caps);font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.slip input,.slip select{font:inherit;font-size:21px;border:0;background:transparent;color:var(--ink);width:100%;padding:2px 0}
+.slip input:focus,.slip select:focus{outline:none;border-bottom:1px solid var(--wine)}
+.slip .hand{font-family:var(--script);font-size:34px;color:var(--wine);line-height:1;min-height:34px}
+.slip .send{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.slip .send p{font-size:15px;font-style:italic;color:var(--muted);max-width:26ch}
+.visit dl{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:14px 26px;font-size:20px}
+.visit dt{font-family:var(--caps);font-size:12px;letter-spacing:.18em;color:var(--wine);padding-top:6px}
+.visit .hrs{margin-top:34px;font-style:italic;color:var(--muted)}
+
+footer{background:#1c1012;color:#e9dcd2;padding:70px 0 40px;text-align:center}
+footer img{height:70px;margin:0 auto 22px}
+footer .t{font-family:var(--caps);letter-spacing:.3em;font-size:12px;opacity:.8}
+footer .demo{margin-top:30px;font-family:var(--sans);font-size:12px;opacity:.5}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1c1012;color:#fff;padding:14px 20px;font-family:var(--sans);font-size:14px;opacity:0;visibility:hidden;transition:.35s;z-index:60;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  body{font-size:18px}
+  header nav a:not(.res){display:none}
+  header .logo img{height:50px}
+  .hero{min-height:600px}
+  .hero .copy{bottom:236px}
+  .hero .layer{object-position:68% 50%}
+  .dial .row{flex-direction:column;align-items:flex-start;gap:14px}
+  .hint{display:none}
+  .track .tick b{font-size:10px}
+  .track .tick.odd b{display:none}
+  section{padding:80px 0}
+  .intro .grid,.ev,.shoot .grid,.reserve .grid{grid-template-columns:1fr;gap:40px}
+  .pkg{grid-template-columns:1fr}
+  .pkg>div,.pkg>div+div{padding:30px 0 10px;border-left:0}
+  .food .strip{grid-template-columns:repeat(3,1fr)}
+  .food .strip figure:nth-child(even){margin-top:0}
+  .food .head{flex-direction:column;align-items:flex-start;gap:16px}
+  .occ button{font-size:25px}
+  .slip{padding:28px 22px}
+  .slip label{grid-template-columns:96px 1fr}
+  .card{padding:34px 24px 28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="La Cathedral Café"><img src="photos/logo-white.png" alt="La Cathedral Café"></a>
+    <nav><a href="#events">Events</a><a href="#food">Food</a><a href="#shoot">Photoshoots</a><a class="res" href="#reserve">Reserve</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" style="padding:0" aria-label="The roof deck, from afternoon to night">
+  <img class="layer" id="lDay" src="photos/day.webp" alt="">
+  <img class="layer" id="lDusk" src="photos/dusk.webp" alt="The roof deck of La Cathedral Café facing the dome of the Manila Cathedral at sunset">
+  <img class="layer" id="lNight" src="photos/night.webp" alt="">
+  <img class="layer" id="lBulbs" src="photos/bulbs.webp" alt="">
+  <div class="shade"></div>
+  <div class="angelus" id="angelus"><p>The Angelus</p><span>6:00 PM · Intramuros</span></div>
+
+  <div class="copy"><div class="wrap">
+    <h1>Right behind the <em>Manila Cathedral.</em></h1>
+    <p class="lede">A homey rooftop café where the food is hearty, the coffee is strong and the blessings are for free.</p>
+  </div></div>
+
+  <div class="dial"><div class="wrap">
+    <div class="row">
+      <div class="now" id="now">6:15 PM<small id="mood">The string lights are on</small></div>
+      <div class="act"><span class="hint">Drag the hour to see the roof deck change</span><button class="btn" id="take">Reserve this hour</button></div>
+    </div>
+    <div class="track pulse" id="track" role="slider" tabindex="0" aria-label="Time of day on the roof deck" aria-valuemin="900" aria-valuemax="1260" aria-valuenow="1095" aria-valuetext="6:15 PM">
+      <div class="base"></div>
+      <div class="band" id="band"><span>Intimate events · 5 to 8 PM</span></div>
+      <div id="ticks"></div>
+      <div class="knob" id="knob"></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="intro">
+  <div class="wrap grid">
+    <div>
+      <div class="kick">Intramuros, Manila</div>
+      <h2 style="margin-top:18px">Good food, good view, <em>beautiful moments.</em></h2>
+      <p style="margin-top:26px">Our roof deck looks straight at the dome and the bell tower. Come for coffee in the afternoon, stay when the lights come on, or book the whole evening for the people you love.</p>
+      <div class="tag"><span>Alfresco roof deck</span><span>Indoor, air-conditioned</span><span>Events &amp; photoshoots</span></div>
+    </div>
+    <div class="pics">
+      <img src="photos/ev-wide.webp" alt="Tables set on the roof deck in front of the cathedral" loading="lazy">
+      <img src="photos/in-2.webp" alt="The indoor dining room with plants and pendant lights" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="kick">Book your events</div>
+    <h2 style="margin-top:18px;max-width:16ch">Celebrate life's special moments <em>under the dome.</em></h2>
+    <div class="ev">
+      <ul class="occ" id="occ">
+        <li><button aria-pressed="true" data-img="ev-arch" data-cap="A proposal set-up at golden hour">Proposals <small>Will you marry me?</small></button></li>
+        <li><button aria-pressed="false" data-img="ev-blue" data-cap="A long table dressed in blue, facing the dome">Birthdays <small>Long table, your colours</small></button></li>
+        <li><button aria-pressed="false" data-img="wed" data-cap="A couple on the roof deck, the bell tower behind them">Weddings &amp; receptions <small>Ceremony to dinner</small></button></li>
+        <li><button aria-pressed="false" data-img="ev-sage" data-cap="Sage linen and candles for a company dinner">Company gatherings <small>Up to 80 guests</small></button></li>
+        <li><button aria-pressed="false" data-img="ev-night" data-cap="The roof deck at night, under the string lights">Intimate evenings <small>5 to 8 PM</small></button></li>
+      </ul>
+      <figure class="stage" id="stage">
+        <img src="photos/ev-arch.webp" alt="A proposal set-up on the roof deck">
+        <figcaption id="cap">A proposal set-up at golden hour</figcaption>
+      </figure>
+    </div>
+
+    <div class="pkg">
+      <div>
+        <div class="kick">Roof deck package</div>
+        <h3>Intimate events, 5 to 8 PM</h3>
+        <ul>
+          <li><span>One area of the roof deck</span><span>3 hours</span></li>
+          <li><span>Managed buffet for 30 guests</span><span>soup to dessert, iced tea</span></li>
+          <li><span>Backdrop with LED signage</span><span>your names on it</span></li>
+          <li><span>Minimalist thematic table setting</span><span>buffet &amp; guest tables</span></li>
+          <li><span>Sound system</span><span>speaker &amp; wireless mic</span></li>
+          <li><span>Photographer</span><span>3 hours, edited photos</span></li>
+          <li><span>Additional guests</span><span>₱899 each, up to 40</span></li>
+        </ul>
+        <p class="note">One parking slot included. Groups of 50 and more can add the indoor venue.</p>
+      </div>
+      <div>
+        <div class="kick">This December</div>
+        <h3>Christmas event package</h3>
+        <ul>
+          <li><span>Per guest</span><span class="price">₱899</span></li>
+          <li><span>Group size</span><span>30 to 80 guests</span></li>
+          <li><span>Indoor</span><span>air-conditioned</span></li>
+          <li><span>Basic sound system</span><span>included</span></li>
+          <li><span>Exclusive use option</span><span>₱15,000 for 3 hours</span></li>
+        </ul>
+        <p class="note">Company parties and Christmas gatherings, with curated menu options.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="food" id="food">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kick">From our kitchen</div><h2 style="margin-top:18px">Hearty food, <em>strong coffee.</em></h2></div>
+      <p>Filipino favourites, pasta and desserts for the table, and generous buffet trays for your celebrations.</p>
+    </div>
+    <div class="strip">
+      <figure><img src="photos/f-canton.webp" alt="A platter of noodles" loading="lazy"></figure>
+      <figure><img src="photos/f-chicken.webp" alt="A buffet tray" loading="lazy"></figure>
+      <figure><img src="photos/f-pasta.webp" alt="A pasta tray" loading="lazy"></figure>
+      <figure><img src="photos/f-mango.webp" alt="Mango dessert cups" loading="lazy"></figure>
+      <figure><img src="photos/f-bars.webp" alt="Dessert bars" loading="lazy"></figure>
+      <figure><img src="photos/cake.webp" alt="A birthday cake" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="shoot" id="shoot">
+  <div class="wrap grid">
+    <div>
+      <div class="kick">Photoshoots</div>
+      <h2 style="margin-top:18px;color:#fff">Your photos, <em>with the dome behind you.</em></h2>
+      <div class="card" style="margin-top:40px">
+        <h3>Photoshoot</h3>
+        <div class="sub">Policy &amp; guidelines</div>
+        <dl>
+          <dt>Schedule</dt><dd>Monday to Thursday, 8:30 AM to 2:00 PM</dd>
+          <dt>Rate</dt><dd>₱5,000 minimum consumable, service charge included</dd>
+          <dt>Good for</dt><dd>Up to 6 people: the couple, 2 photographers, 2 companions</dd>
+          <dt>Venue</dt><dd>Non-exclusive: the café stays open for our guests</dd>
+        </dl>
+        <p class="fine">Thank you for your understanding and cooperation.</p>
+      </div>
+    </div>
+    <img src="photos/wed2.webp" alt="A couple photographed on the roof deck" loading="lazy">
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap grid">
+    <div class="visit">
+      <div class="kick">Visit &amp; reserve</div>
+      <h2 style="margin-top:18px">Look for the dome. <em>We're right behind it.</em></h2>
+      <dl>
+        <dt>Where</dt><dd>Behind the Manila Cathedral, Intramuros, Manila</dd>
+        <dt>Mobile</dt><dd>+63 977 420 4749</dd>
+        <dt>WhatsApp</dt><dd>+63 915 512 3317</dd>
+        <dt>Menu</dt><dd>Scan the QR code at your table</dd>
+      </dl>
+      <p class="hrs">Inquire and reserve via Facebook, Instagram, Viber or WhatsApp.</p>
+    </div>
+    <form class="slip" id="slip" novalidate>
+      <div class="top"><img src="photos/logo-ink.png" alt="La Cathedral Café"><span class="caps small" style="letter-spacing:.2em;color:var(--muted)">Reservation</span></div>
+      <label><span>Hour</span><div class="hand" id="hand">6:15 PM</div></label>
+      <label><span>Date</span><input type="date" id="date"></label>
+      <label><span>Guests</span><input type="number" id="guests" min="1" max="80" value="2" inputmode="numeric"></label>
+      <label><span>Occasion</span><select id="occasion"><option>Coffee &amp; dinner</option><option>Birthday</option><option>Proposal</option><option>Wedding / reception</option><option>Company gathering</option><option>Photoshoot</option></select></label>
+      <label><span>Name</span><input type="text" id="name" placeholder="Your name" autocomplete="off"></label>
+      <div class="send"><p>We'll confirm your table by message.</p><button class="btn" type="submit">Send request</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="photos/logo-white.png" alt="La Cathedral Café">
+  <div class="t">Good food · Good view · Beautiful moments</div>
+  <div class="demo">Demo website made by JoDev Digital for La Cathedral Café. Photos from the café's own page.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const MIN=900,MAX=1260; // 3:00 PM .. 9:00 PM in minutes
+let t=1095, dragged=false, rang=false;
+const track=$('#track'),knob=$('#knob'),lD=$('#lDusk'),lN=$('#lNight'),lB=$('#lBulbs'),hero=$('#hero');
+const ss=(a,b,x)=>{const k=Math.min(1,Math.max(0,(x-a)/(b-a)));return k*k*(3-2*k)};
+const fmt=m=>{let h=Math.floor(m/60),mm=Math.round(m%60);if(mm===60){h++;mm=0}const ap=h>=12?'PM':'AM';const h12=((h+11)%12)+1;return h12+':'+String(mm).padStart(2,'0')+' '+ap};
+const pct=m=>(m-MIN)/(MAX-MIN)*100;
+// ticks
+const tk=$('#ticks');for(let m=MIN;m<=MAX;m+=60){const d=document.createElement('div');d.className='tick'+(((m-MIN)/60)%2?' odd':'');d.style.left=pct(m)+'%';d.innerHTML='<b>'+fmt(m).replace(':00','')+'</b>';tk.appendChild(d)}
+const band=$('#band');band.style.left=pct(1020)+'%';band.style.width=(pct(1200)-pct(1020))+'%';
+function mood(m){
+  if(m<990)return'Afternoon coffee on the deck';
+  if(m<1050)return'Golden hour over the dome';
+  if(m<1075)return'The lights come on, one by one';
+  if(m<1140)return'The string lights are on';
+  if(m<1200)return'Dinner under the dome';
+  return'Night falls over Intramuros';
+}
+// audio: a church bell made of inharmonic partials
+let ac=null;
+function bell(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const now=ac.currentTime;
+  [[1,0.5],[2.0,0.3],[2.4,0.22],[3.0,0.16],[4.2,0.1],[5.4,0.07],[0.5,0.25]].forEach(([r,g],i)=>{
+    const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=196*r;
+    v.gain.setValueAtTime(0,now);v.gain.linearRampToValueAtTime(g*0.35,now+0.008);v.gain.exponentialRampToValueAtTime(0.0001,now+(i===6?6:4.2/(1+i*0.3)));
+    o.connect(v).connect(ac.destination);o.start(now);o.stop(now+6.2)})}catch(e){}}
+function render(){
+  const day2dusk=ss(990,1060,t), dusk2night=ss(1120,1215,t);
+  lD.style.opacity=day2dusk; lN.style.opacity=dusk2night;
+  const lit=ss(1035,1075,t)*112-10; // sweep of lights from left to right
+  lB.style.setProperty('--lit',lit+'%');
+  lB.style.setProperty('--bb',(1+dusk2night*0.35).toFixed(3));
+  knob.style.left=pct(t)+'%';
+  $('#now').firstChild.nodeValue=fmt(t);$('#mood').textContent=mood(t);
+  track.setAttribute('aria-valuenow',Math.round(t));track.setAttribute('aria-valuetext',fmt(t));
+  const near=Math.abs(t-1080)<9;
+  $('#angelus').classList.toggle('on',near&&dragged);
+  if(dragged&&near&&!rang){rang=true;bell();setTimeout(()=>bell(),1700);setTimeout(()=>bell(),3400)}
+  if(Math.abs(t-1080)>25)rang=false;
+}
+function setFromX(x){const r=track.getBoundingClientRect();const k=Math.min(1,Math.max(0,(x-r.left)/r.width));t=Math.round((MIN+k*(MAX-MIN))/5)*5;render()}
+track.addEventListener('pointerdown',e=>{dragged=true;track.classList.remove('pulse');track.setPointerCapture(e.pointerId);setFromX(e.clientX)});
+track.addEventListener('pointermove',e=>{if(track.hasPointerCapture(e.pointerId))setFromX(e.clientX)});
+track.addEventListener('keydown',e=>{const s=e.shiftKey?30:5;if(e.key==='ArrowRight'||e.key==='ArrowUp'){t=Math.min(MAX,t+s)}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){t=Math.max(MIN,t-s)}else if(e.key==='Home'){t=MIN}else if(e.key==='End'){t=MAX}else return;e.preventDefault();dragged=true;track.classList.remove('pulse');render()});
+render();
+
+// reserve this hour : the hour is written on the slip
+const hand=$('#hand');
+function write(s){hand.textContent='';let i=0;const go=()=>{hand.textContent=s.slice(0,++i);if(i<s.length)setTimeout(go,70)};go()}
+$('#take').addEventListener('click',()=>{
+  const s=fmt(t);
+  if(t<1020||t>1200){toast('Roof deck events run from 5 to 8 PM. For coffee, any hour works.')}
+  $('#reserve').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setTimeout(()=>write(s),650);
+  const occ=$('#occasion');if(t>=1020&&t<=1200&&occ.selectedIndex===0)occ.selectedIndex=0;
+});
+// date default : next Saturday
+const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));$('#date').value=d.toISOString().slice(0,10);
+$('#date').min=new Date().toISOString().slice(0,10);
+
+// events list swaps the real photo
+const stage=$('#stage'),cap=$('#cap');
+function show(b){
+  document.querySelectorAll('#occ button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const cur=stage.querySelector('img:not(.out)');const n=new Image();n.src='photos/'+b.dataset.img+'.webp';n.alt=b.dataset.cap;n.className='out';
+  stage.insertBefore(n,cap);const done=()=>{requestAnimationFrame(()=>{n.classList.remove('out');cur&&cur.classList.add('out');setTimeout(()=>cur&&cur.remove(),700)})};
+  n.decode?n.decode().then(done,done):(n.onload=done);cap.textContent=b.dataset.cap;
+}
+document.querySelectorAll('#occ button').forEach(b=>{b.addEventListener('click',()=>show(b));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(b)})});
+// preload
+['ev-blue','wed','ev-sage','ev-night'].forEach(n=>{const i=new Image();i.src='photos/'+n+'.webp'});
+
+// slip : demo only, nothing is sent
+$('#slip').addEventListener('submit',e=>{e.preventDefault();const n=$('#name').value.trim();
+  toast(n?('Thank you, '+n+'. This is a demo: no request was sent.'):'This is a demo: no request was sent.')});
+let tt;function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3800)}
+})();
+</script>
+</body>
+</html>
