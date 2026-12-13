@@ -135,23 +135,17 @@ body.is-night .oat{color:#e9c79a}
 .print{margin-top:26px;font:700 14px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--pink);color:#fff;border:0;padding:16px 22px;cursor:pointer;border-radius:2px}
 .print:disabled{opacity:.5;cursor:wait}
 .note{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:12px}
-.bench{position:relative;height:560px;overflow:hidden;border-radius:2px;background:#cdbda6;isolation:isolate}
-.bench:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23s)'/%3E%3C/svg%3E"),radial-gradient(120% 60% at 30% 100%,rgba(90,70,50,.25),transparent 60%),radial-gradient(80% 50% at 80% 20%,rgba(255,250,240,.35),transparent 70%)}
-.bench:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 140% 40% at 40% 120%,transparent 0 38px,rgba(90,70,50,.07) 40px 46px,transparent 48px 70px)}
-body.is-night .bench{background:#3a3128}
-body.is-night .bench:before{opacity:.6}
+.bench{position:relative;height:560px;overflow:hidden;border-radius:2px;background:#8a7e70 url(photos/sable.jpg) center/cover;isolation:isolate}
+.bench:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%);transition:background .3s}
+body.is-night .bench:after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(8,14,22,.55))}
 .cup{position:absolute;left:60%;bottom:40px;width:250px;transform:translateX(-50%);z-index:2;transform-origin:50% 100%;transition:transform .12s linear;filter:drop-shadow(0 18px 14px rgba(0,0,0,.25))}
 .cup img{width:100%}
-.printer{position:absolute;left:24px;top:24px;width:230px;z-index:3}
-.printer .body{height:64px;background:#2b2b2b;border-radius:10px 10px 4px 4px;box-shadow:inset 0 -6px 0 #1c1c1c,0 8px 18px rgba(0,0,0,.25);position:relative}
-.printer .body:before{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:5px;background:#0f0f0f;border-radius:3px}
-.printer .led{position:absolute;right:14px;top:12px;width:7px;height:7px;border-radius:50%;background:#555}
-.printer .led.on{background:#7dd88a;box-shadow:0 0 8px #7dd88a}
-.slot{position:relative;height:250px;overflow:hidden;margin:-14px 22px 0}
+.printer{position:absolute;left:24px;top:0;width:230px;z-index:3}
+.slot{position:relative;height:262px;overflow:hidden;margin:0 22px}
 #sticker{position:absolute;left:0;top:0;width:186px;height:236px;transform:translateY(-100%);touch-action:none;cursor:grab;z-index:4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 #sticker.free{position:fixed;z-index:60}
-.hint{position:absolute;left:24px;bottom:132px;font:400 22px/1.2 var(--hand);color:#5a3d20;z-index:1;max-width:220px}
-body.is-night .hint{color:#e6c9a2}
+.hint{position:absolute;left:24px;bottom:40px;font:400 22px/1.2 var(--hand);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);z-index:1;max-width:220px}
+
 
 /* ---------- visit ---------- */
 .visit{border-top:1px solid var(--line);padding:50px 0 90px}
@@ -211,7 +205,7 @@ body.is-night .hint{color:#e6c9a2}
    <img id="day" src="photos/jour-facade.jpg" alt="The Gigi Susu kiosk on Batu Bolong, adobe wall and bougainvillea, in daylight">
    <img id="night" src="photos/nuit-bar.jpg" alt="The Gigi Susu bar at night, seen from above" style="--dusk:0">
    <div class="tint" id="tint"></div>
-   <div class="sky" aria-hidden="true"><svg id="sky" viewBox="0 0 1000 600" preserveAspectRatio="none"><path id="arc" d="M-20 430 Q500 -330 1020 430" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/></svg><div id="orb" style="position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:.92"></div></div>
+   <div class="sky" aria-hidden="true"><svg id="sky" viewBox="0 0 1000 600" preserveAspectRatio="none"><path id="arc" d="M-20 430 Q500 -330 1020 430" fill="none" stroke="none" vector-effect="non-scaling-stroke"/></svg><div id="orb" style="position:absolute;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;pointer-events:none"></div></div>
    <div class="caption">
     <div class="clock" id="clock">06:00</div>
     <p class="say" id="say"></p>
@@ -285,7 +279,7 @@ body.is-night .hint{color:#e6c9a2}
     <p class="note">Demo only: nothing is sent and no order is placed. On the real site, this would go straight to the counter screen.</p>
    </form>
    <div class="bench" id="bench">
-    <div class="printer"><div class="body"><span class="led" id="led"></span></div><div class="slot" id="slot"><canvas id="sticker" width="372" height="472" aria-label="Your printed order sticker"></canvas></div></div>
+    <div class="printer"><div class="slot" id="slot"><canvas id="sticker" width="372" height="472" aria-label="Your printed order sticker"></canvas></div></div>
     <p class="hint" id="hint">Print it, then stick it on the cup.</p>
     <div class="cup" id="cup"><img src="photos/gobelet.webp" alt="A Gigi Susu kraft to-go cup on the sand"></div>
    </div>
@@ -366,10 +360,12 @@ function render(){
  tint.style.background=`linear-gradient(180deg,rgba(232,120,160,${.45*dawn+.3*clamp((m-930)/120,0,1)*(1-dusk)}),rgba(246,180,90,${.25*clamp((m-900)/150,0,1)*(1-dusk)}) 70%,transparent)`;
  // sun / moon along the arc
  const L=arc.getTotalLength(),pt=arc.getPointAtLength(L*(.06+u*.88)),r=stage.getBoundingClientRect();
- orb.style.left=(pt.x/1000*r.width)+'px';orb.style.top=(pt.y/600*r.height)+'px';
+ orb.style.left=(pt.x/1000*r.width)+'px';orb.style.top=Math.max(-.15*r.height,pt.y/600*r.height-.1*r.height)+'px';
  const isNight=m>=1080;
- orb.style.background=isNight?'#efe9da':'#f8c851';
- orb.style.boxShadow=isNight?'inset -11px -4px 0 0 #c6bfac,0 0 40px 10px rgba(240,235,220,.25)':`0 0 ${40+30*(1-Math.abs(u-.4))}px ${14}px rgba(248,200,81,.55)`;
+ const sunUp=1-smooth(clamp((m-1000)/120,0,1)), warm=clamp((m-840)/180,0,1), early=1-clamp((m-OPEN)/120,0,1);
+ const c=warm>0?`255,${Math.round(200-60*warm)},${Math.round(130-70*warm)}`:`255,${Math.round(214-20*early)},${Math.round(170-10*early)}`;
+ orb.style.background=`radial-gradient(closest-side,rgba(${c},${(.55*sunUp).toFixed(3)}),rgba(${c},${(.18*sunUp).toFixed(3)}) 35%,transparent 72%)`;
+ orb.style.boxShadow='none';
  // rail
  fill.style.width=(u*100)+'%';knob.style.left=(u*100)+'%';knob.classList.toggle('moon',isNight);
  knob.setAttribute('aria-valuenow',Math.round(m));knob.setAttribute('aria-valuetext',fmt12(m));
@@ -432,10 +428,12 @@ let orderNo=612+Math.floor(Math.random()*40);
 function drawSticker(){
  const W=cv.width,H=cv.height,name=($('#nm').value||'Friend').trim().slice(0,14),drink=$('#drink').value,food=/croissant|chocolat/i.test(drink),time=pick.value||'07:30';
  ctx.clearRect(0,0,W,H);
- ctx.fillStyle='#fbf8f1';ctx.beginPath();ctx.roundRect(6,6,W-12,H-12,18);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(W-6,0);ctx.lineTo(W-6,H-14);for(let x=W-6;x>6;x-=12){ctx.lineTo(x-6,H-4);ctx.lineTo(x-12,H-14)}ctx.closePath();
+ const pg=ctx.createLinearGradient(0,0,W,0);pg.addColorStop(0,'#ecebe6');pg.addColorStop(.08,'#fbfaf6');pg.addColorStop(.8,'#f7f6f1');pg.addColorStop(1,'#e4e2dc');ctx.fillStyle=pg;ctx.fill();ctx.clip();
+ const vg=ctx.createLinearGradient(0,0,0,H);vg.addColorStop(0,'rgba(0,0,0,.10)');vg.addColorStop(.12,'rgba(0,0,0,0)');vg.addColorStop(.85,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.06)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  // paper grain
  for(let i=0;i<900;i++){ctx.fillStyle=`rgba(120,100,70,${Math.random()*.05})`;ctx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4)}
- ctx.fillStyle='#2a2018';ctx.textAlign='center';
+ ctx.fillStyle='#2b2b2e';ctx.textAlign='center';
  ctx.font='600 30px "Cormorant Garamond"';ctx.fillText('G I G I   S U S U',W/2,58);
  ctx.font='500 15px Karla';ctx.fillText('BLEND & BREW · CANGGU',W/2,82);
  ctx.strokeStyle='rgba(42,32,24,.45)';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(28,100);ctx.lineTo(W-28,100);ctx.stroke();ctx.setLineDash([]);
@@ -449,9 +447,9 @@ function drawSticker(){
  // barcode
  let x=40;ctx.fillStyle='#2a2018';const seed=(name+drink+time).split('').reduce((a,c)=>a+c.charCodeAt(0),0);
  for(let i=0;x<W-40;i++){const w=1+((seed*(i+3))%4);if(i%2===0)ctx.fillRect(x,386,w,46);x+=w+1}
- ctx.textAlign='center';ctx.font='400 13px Karla';ctx.fillStyle='#6d5d4d';ctx.fillText('demo · nothing was sent',W/2,452);
+ ctx.textAlign='center';ctx.font='400 13px Karla';ctx.fillStyle='#6d5d4d';ctx.fillText('demo · nothing was sent',W/2,446);ctx.restore();
 }
-const slot=$('#slot'),led=$('#led'),printBtn=$('#print'),cup=$('#cup'),hint=$('#hint');
+const slot=$('#slot'),led={classList:{add(){},remove(){}}},printBtn=$('#print'),cup=$('#cup'),hint=$('#hint');
 let state='idle';
 function resetSticker(){cv.classList.remove('free');cv.style.cssText='';cv.style.transform='translateY(-100%)';slot.appendChild(cv);cup.style.transform='translateX(-50%)';state='idle'}
 $('#order').addEventListener('submit',e=>{e.preventDefault();if(state==='printing')return;
