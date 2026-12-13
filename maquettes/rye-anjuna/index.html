@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rye · Café, Bistro, Juices · Anjuna, Goa</title>
+<meta name="description" content="Rye, café, bistro and juice bar on the Anjuna police station road: breakfast bowls, croissants, eggs benedict and cold-pressed juices, 8 am to 7 pm.">
+<meta name="theme-color" content="#5a3d29">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=DM+Serif+Display:ital@0;1&family=Nunito:wght@700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#5a3d29;--wood2:#7a5639;--bark:#3b281b;--paper:#f4ece0;--paper2:#ebe0cf;--caramel:#b77a45;--olive:#556f3d;--wheat:#d9a050;--ink:#3a2a1e;--muted:#7a6957;--beet:#8e1a3f;
+ --script:"Yellowtail",cursive;--serif:"DM Serif Display",Georgia,serif;--label:"Nunito",system-ui,sans-serif;--sans:"Work Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--caramel) var(--paper2)}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+::selection{background:var(--olive);color:#fff}
+:focus-visible{outline:3px solid var(--wheat);outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+/* paper grain like their printed menu */
+.paper{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.01em;color:var(--bark)}
+h2 i{font-style:italic;color:var(--caramel)}
+/* brush-stroke labels copied from their menu */
+.brush{display:inline-block;font-family:var(--label);font-weight:800;font-size:16px;color:#fff;padding:3px 30px 4px 12px;line-height:1.3;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 32' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C40 2 90 4 150 3 C165 3 178 5 197 9 L186 11 L199 15 L183 17 L196 22 L170 25 C120 29 60 27 6 28 C2 22 1 13 3 6Z' fill='%23b77a45'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.brush.g{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 32' preserveAspectRatio='none'%3E%3Cpath d='M3 6 C40 2 90 4 150 3 C165 3 178 5 197 9 L186 11 L199 15 L183 17 L196 22 L170 25 C120 29 60 27 6 28 C2 22 1 13 3 6Z' fill='%23556f3d'/%3E%3C/svg%3E")}
+
+.demo{background:var(--bark);color:#eadcc6;font-size:13px;text-align:center;padding:7px 14px}
+.demo b{color:var(--wheat)}
+
+/* their wooden sign, recreated */
+.sign{text-decoration:none;display:inline-flex;align-items:center;gap:16px;padding:10px 20px 10px 22px;border-radius:4px;color:#fbf4ea;
+ background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)),repeating-linear-gradient(0deg,#6b4a32 0 13px,#62432d 13px 14px,#704e35 14px 29px,#5d3f2a 29px 30px);
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.08),0 10px 22px -12px rgba(0,0,0,.6)}
+.sign .rye{font-family:var(--script);font-size:46px;line-height:1;transform:translateY(-3px)}
+.sign svg{width:44px;height:44px;margin-left:-10px}
+.sign .tags{font-family:var(--label);font-weight:800;font-size:11px;letter-spacing:.12em;line-height:1.25;border-left:1px solid rgba(255,255,255,.35);padding-left:12px}
+header.top{position:absolute;z-index:5;left:0;right:0;top:34px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{font-family:var(--label);font-weight:800;font-size:14px;text-decoration:none;color:#fff;padding:7px 12px;border-radius:999px;background:rgba(40,26,16,.45);backdrop-filter:blur(6px)}
+header nav a:hover{background:rgba(40,26,16,.7)}
+
+/* hero: the real gate, a page of their menu laid over it */
+.hero{position:relative;height:min(94vh,880px);min-height:640px;background:#2b2118;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(25,16,9,.45),rgba(25,16,9,0) 26%,rgba(25,16,9,0) 60%,rgba(25,16,9,.35))}
+.page{position:absolute;z-index:3;left:max(20px,calc((100vw - 1160px)/2));bottom:46px;width:min(560px,calc(100% - 40px));padding:34px 36px 30px;
+ box-shadow:0 30px 60px -28px rgba(0,0,0,.7);clip-path:polygon(0 1.5%,4% 0,12% 1%,22% .2%,35% 1.2%,48% .3%,61% 1.1%,74% .2%,86% 1%,100% 0,100% 100%,0 100%)}
+.page h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.05;color:var(--bark);margin:10px 0 14px}
+.page h1 i{color:var(--olive)}
+.page p{color:var(--muted);font-size:16px;max-width:42ch}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--label);font-weight:800;font-size:13px;color:var(--olive)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)}
+.status.closed{color:var(--beet)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--label);font-weight:800;font-size:15px;text-decoration:none;padding:11px 18px;border-radius:6px;background:var(--wood);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--wood);box-shadow:inset 0 0 0 2px var(--wood)}
+canvas.wheat{position:absolute;pointer-events:none}
+.page canvas.wheat{right:-54px;top:-168px;width:170px;height:230px}
+
+/* words */
+.words{padding:110px 0 90px;position:relative}
+.words .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:70px;align-items:end}
+.words blockquote{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.12;color:var(--bark)}
+.words blockquote i{color:var(--caramel)}
+.words cite{display:block;margin-top:16px;font-style:normal;font-family:var(--label);font-weight:800;font-size:14px;color:var(--muted)}
+.facts{list-style:none;border-top:1px solid #cdbca3}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #cdbca3;font-size:15.5px;color:var(--muted)}
+.facts b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--wood)}
+
+/* the tri-fold menu */
+.menu{position:relative;height:250vh;background:var(--wood)}
+.menu .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+ background:radial-gradient(120% 80% at 50% 0%,#7a5639,#4a3121 70%)}
+.menu .head{text-align:center;color:#f4e7d3;margin-bottom:26px}
+.menu .head h2{color:#fbf2e4}.menu .head h2 i{color:var(--wheat)}
+.menu .head p{color:#d9c5a8;font-size:15px;margin-top:8px}
+.fold{position:relative;display:flex;justify-content:center;perspective:2200px;height:min(66vh,600px)}
+.panel{position:relative;width:min(350px,30vw);height:100%;transform-style:preserve-3d}
+.panel .face{position:absolute;inset:0;backface-visibility:hidden;padding:24px 24px 20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.panel .back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background-color:var(--paper2)}
+.panel.l{transform-origin:100% 50%}.panel.r{transform-origin:0 50%}
+.panel.m{z-index:1;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.panel .shade{position:absolute;inset:0;z-index:5;backface-visibility:hidden;pointer-events:none;background:#000;opacity:0;transition:none}
+.mgroup{margin-bottom:14px}
+.mgroup .brush{font-size:14px;margin-bottom:6px}
+.mi{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.35;padding:2px 0;border-radius:3px}
+.mi small{display:block;font-size:11.5px;color:var(--muted);font-style:italic}
+.mi .p{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.mi[data-ph]{cursor:pointer}
+.mi[data-ph] .p::before{content:"";display:inline-block;width:12px;height:9px;margin-right:7px;vertical-align:0;opacity:.55;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9'%3E%3Crect x='.5' y='1.5' width='11' height='7' rx='1.5' fill='none' stroke='%235a3d29'/%3E%3Ccircle cx='6' cy='5' r='2' fill='none' stroke='%235a3d29'/%3E%3Crect x='3' y='0' width='3' height='2' fill='%235a3d29'/%3E%3C/svg%3E") no-repeat}
+.mi[data-ph]:hover,.mi[data-ph].on{background:rgba(183,122,69,.13)}
+.panel .logo{font-family:var(--script);font-size:64px;color:var(--wood);line-height:1}
+.panel .logo-sub{font-family:var(--label);font-weight:800;font-size:12px;letter-spacing:.2em;color:var(--caramel)}
+/* the photo that slides out from behind the menu */
+.peek{backface-visibility:hidden;position:absolute;left:50%;bottom:calc(100% - 40px);width:78%;aspect-ratio:4/3;transform:translate(-50%,100%) rotate(var(--rot,0deg));
+ background:#fff;padding:8px 8px 26px;box-shadow:0 18px 30px -14px rgba(0,0,0,.6);pointer-events:none}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:var(--script);font-size:18px;color:var(--wood)}
+.foldhint{text-align:center;color:#d9c5a8;font-size:13px;margin-top:22px;font-family:var(--label);font-weight:700}
+
+/* juice press */
+.press{padding:120px 0 110px;position:relative}
+.press .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+.press h2{margin:10px 0 14px}
+.press .lead{color:var(--muted);max-width:44ch}
+.jlist{list-style:none;margin-top:26px;border-top:1px solid #cdbca3}
+.jlist button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;padding:12px 10px;border-bottom:1px solid #cdbca3;transition:background .2s}
+.jlist button:hover{background:rgba(85,111,61,.07)}
+.jlist button[aria-pressed=true]{background:rgba(85,111,61,.13)}
+.jlist b{font-family:var(--label);font-weight:800;font-size:16px;color:var(--bark)}
+.jlist small{grid-column:1;color:var(--muted);font-size:13.5px}
+.jlist .pr{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--serif);font-size:22px;color:var(--wood)}
+.station{position:relative;aspect-ratio:1/1.02;border-radius:4px;overflow:hidden;background:#2d2017}
+.station>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.62) saturate(1.1);transform:scale(1.05)}
+.station canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.station .tag{position:absolute;left:20px;top:18px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;color:#fbf2e4;pointer-events:none}
+.station .tag b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.station .tag span{font-family:var(--label);font-weight:800;font-size:13px;opacity:.85;text-align:right}
+.station .act{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.station .hint{color:#e8d8c0;font-size:13px}
+.station .btn{background:var(--olive)}
+.station .btn[disabled]{opacity:.45;pointer-events:none}
+
+/* plates */
+.plates{padding:30px 0 110px}
+.plates .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}
+.plates .top p{color:var(--muted);max-width:38ch;font-size:15.5px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc((100vw - 1160px)/2)) 18px;scrollbar-width:thin}
+.strip figure{flex:0 0 auto;width:clamp(230px,24vw,320px);scroll-snap-align:start}
+.strip figure:nth-child(3n+2){margin-top:46px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.strip figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:9px;font-size:14px;border-top:0}
+.strip figcaption b{font-family:var(--label);font-weight:800;color:var(--bark)}
+.strip figcaption span{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* place */
+.place{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--bark);color:#f1e5d2}
+.place .ph{position:relative;overflow:hidden}
+.place .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place .tx{padding:90px max(20px,calc((100vw - 1160px)/2)) 90px 70px;display:flex;flex-direction:column;justify-content:center}
+.place h2{color:#fbf2e4}.place h2 i{color:var(--wheat)}
+.place p{color:#d8c6ab;margin-top:16px;max-width:46ch}
+.revs{margin-top:30px;display:grid;gap:20px}
+.revs blockquote{border-left:2px solid var(--wheat);padding-left:16px;font-size:15.5px;color:#efe2cd}
+.revs cite{display:block;font-style:normal;font-size:12.5px;color:#bda98b;margin-top:4px;font-family:var(--label);font-weight:700}
+
+/* visit + pickup ticket */
+.visit{padding:110px 0}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.visit dl{margin-top:26px;border-top:1px solid #cdbca3}
+.visit dl div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #cdbca3;font-size:15.5px}
+.visit dt{font-family:var(--label);font-weight:800;color:var(--caramel)}
+.ticket{position:relative;background:#fffdf8;padding:30px 28px 26px;box-shadow:0 26px 50px -30px rgba(60,40,20,.55);font-family:"Courier New",monospace;font-size:14.5px;color:#2e2219;
+ -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 51% repeat-x;
+ mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 51% repeat-x}
+.ticket .tl{font-family:var(--script);font-size:44px;text-align:center;color:var(--wood);line-height:1}
+.ticket .ts{text-align:center;font-size:11.5px;letter-spacing:.2em;margin-bottom:16px}
+.ticket hr{border:0;border-top:1px dashed #b9a88f;margin:12px 0}
+.ticket .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.ticket .row button{color:var(--beet);font-family:inherit;font-size:13px;margin-left:8px}
+.ticket .empty{color:#8e7d68;font-size:13.5px;padding:6px 0}
+.ticket .tot{font-weight:700;font-size:16px}
+.ticket label{display:block;margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7b6a55}
+.ticket input,.ticket select{width:100%;font:inherit;font-size:16px;border:0;border-bottom:1px dashed #9f8d74;background:transparent;padding:6px 0;color:#2e2219;border-radius:0}
+.ticket input:focus,.ticket select:focus{outline:0;border-bottom-color:var(--olive)}
+.ticket .hp{position:absolute;left:-9999px}
+.ticket .send{margin-top:18px;width:100%;justify-content:center;background:var(--olive)}
+.ticket .note{margin-top:12px;font-size:12.5px;color:#6e5d48;min-height:1em}
+.ticket .stamp{position:absolute;right:22px;top:86px;transform:rotate(-12deg) scale(1.6);opacity:0;font-family:var(--label);font-weight:900;color:var(--olive);border:3px solid currentColor;padding:4px 10px;border-radius:4px;letter-spacing:.1em;transition:.35s cubic-bezier(.2,1.6,.4,1)}
+.ticket.done .stamp{opacity:.85;transform:rotate(-12deg) scale(1)}
+
+footer{background:var(--bark);color:#cdb99b;padding:46px 0 60px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer .sign{box-shadow:none}
+
+@media (max-width:900px){
+ header.top{top:18px}header nav{display:none}
+ .sign .rye{font-size:38px}.sign svg{width:36px;height:36px}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ .hero>img{position:relative;height:62vh;min-height:380px;object-position:80% 50%}
+ .hero::before{height:62vh;min-height:380px}
+ .page{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 14px 0;padding:28px 22px 24px}
+ .page canvas.wheat{width:130px;height:170px;right:-10px;top:-60px}
+ .words{padding:70px 0 60px}.words .wrap{grid-template-columns:1fr;gap:36px}
+ .menu{height:auto}.menu .stick{position:relative;height:auto;padding:70px 0 60px}
+ .fold{height:auto;perspective:none;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;gap:14px;padding:150px 20px 10px}
+ .panel{flex:0 0 86%;width:auto;height:auto;transform:none!important;scroll-snap-align:center}
+ .panel .face{position:relative}.panel .back,.panel .shade{display:none}
+ .press{padding:80px 0}.press .wrap{grid-template-columns:1fr;gap:34px}
+ .plates .top{flex-direction:column;align-items:flex-start}
+ .strip figure:nth-child(3n+2){margin-top:0}
+ .place{grid-template-columns:1fr}.place .ph{height:56vh}.place .tx{padding:60px 20px}
+ .visit{padding:80px 0}.visit .wrap{grid-template-columns:1fr;gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Rye, with your own photos and your own menu. Not your official site (yet).</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cup" viewBox="0 0 64 64"><circle cx="28" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="4"/><path d="M50 26 h4 a7 7 0 0 1 0 14 h-4" fill="none" stroke="currentColor" stroke-width="4"/>
+ <path d="M28 48 V20" stroke="currentColor" stroke-width="2.4"/>
+ <g fill="currentColor"><ellipse cx="28" cy="18" rx="3" ry="5"/><ellipse cx="23.5" cy="25" rx="3" ry="5" transform="rotate(-35 23.5 25)"/><ellipse cx="32.5" cy="25" rx="3" ry="5" transform="rotate(35 32.5 25)"/><ellipse cx="23.5" cy="33" rx="3" ry="5" transform="rotate(-35 23.5 33)"/><ellipse cx="32.5" cy="33" rx="3" ry="5" transform="rotate(35 32.5 33)"/><ellipse cx="23.5" cy="41" rx="3" ry="5" transform="rotate(-35 23.5 41)"/><ellipse cx="32.5" cy="41" rx="3" ry="5" transform="rotate(35 32.5 41)"/></g></symbol>
+</svg>
+
+<section class="hero" aria-label="Rye, Anjuna">
+ <img src="photos/gate-dog.webp" alt="The gate of Rye on the Anjuna police station road, with the wooden Rye sign and a dog walking in">
+ <header class="top"><div class="wrap">
+  <a class="sign" href="#" aria-label="Rye, café, bistro, juices, bar"><span class="rye">Rye</span><svg><use href="#cup"/></svg><span class="tags">CAFÉ<br>BISTRO<br>JUICES<br>BAR</span></a>
+  <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#press">Juices</a><a href="#place">The garden</a><a href="#visit">Visit</a></nav>
+ </div></header>
+ <div class="page paper">
+  <canvas class="wheat" data-seed="3" aria-hidden="true"></canvas>
+  <span class="status" id="status">Open 8 am to 7 pm</span>
+  <h1>Breakfast, bowls and <i>cold-pressed juices</i> in the heart of Anjuna.</h1>
+  <p>Next to Oxford Arcade on the police station road. Croissants baked fresh, eggs your way, and a garden under curtains where the street dogs come for a nap.</p>
+  <div class="btns"><a class="btn" href="#menu">Open the menu</a><a class="btn alt" href="#press">Press a juice</a></div>
+ </div>
+</section>
+
+<section class="words paper">
+ <div class="wrap">
+  <div>
+   <blockquote>“Healthfood and drinks <i>in the heart</i> of Anjuna.”</blockquote>
+   <cite>Rye, on Instagram</cite>
+  </div>
+  <ul class="facts">
+   <li><b>4.7</b><span>on Google, from 327 reviews</span></li>
+   <li><b>8 am</b><span>breakfast is served from opening to close</span></li>
+   <li><b>₹400</b><span>to ₹600 per person, guests say</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="menu" id="menu" aria-label="Menu">
+ <div class="stick">
+  <div class="head wrap"><h2>The menu, <i>unfolded</i></h2><p>The card from your tables, every price as printed. Tap a dish with the little camera to see it.</p></div>
+  <div class="fold" id="fold">
+   <div class="panel l" id="pl">
+    <div class="peek" style="--rot:-3deg"><img alt="" src=""><span></span></div>
+    <div class="face paper">
+     <div class="mgroup"><span class="brush">Coffee</span>
+      <div class="mi"><span class="n">Espresso</span><span class="p">160 / 260</span></div>
+      <div class="mi" data-ph="cappuccino" data-t="Cappuccino"><span class="n">Cappuccino</span><span class="p">180 / 300</span></div>
+      <div class="mi"><span class="n">Latte</span><span class="p">180 / 300</span></div>
+      <div class="mi"><span class="n">Americano</span><span class="p">160 / 260</span></div>
+      <div class="mi"><span class="n">Mocha</span><span class="p">180 / 300</span></div>
+     </div>
+     <div class="mgroup"><span class="brush">Cold Coffee</span>
+      <div class="mi"><span class="n">Classic Cold Coffee</span><span class="p">200</span></div>
+      <div class="mi"><span class="n">Iced Latte</span><span class="p">200</span></div>
+      <div class="mi"><span class="n">Iced Americano</span><span class="p">160</span></div>
+     </div>
+     <div class="mgroup"><span class="brush g">Smoothies</span>
+      <div class="mi"><span class="n">Tropical Brain Freeze<small>Passion fruit, mango, lemon, papaya, coconut milk</small></span><span class="p">280</span></div>
+      <div class="mi"><span class="n">Bango<small>Mango, banana, flax, lemon</small></span><span class="p">280</span></div>
+      <div class="mi"><span class="n">Hulk<small>Spinach, lemon, banana, parsley, flax</small></span><span class="p">280</span></div>
+      <div class="mi"><span class="n">Le Berry<small>Strawberry, blueberry, flax, banana</small></span><span class="p">280</span></div>
+     </div>
+    </div>
+    <div class="face back paper"><canvas class="wheat" data-seed="7" style="position:relative;width:120px;height:160px" aria-hidden="true"></canvas><span class="logo-sub">FOLLOW @RYEANJUNA</span></div>
+    <div class="shade"></div>
+   </div>
+   <div class="panel m" id="pm">
+    <div class="peek" style="--rot:2deg"><img alt="" src=""><span></span></div>
+    <div class="face paper">
+     <div class="mgroup"><span class="brush g">Bowls</span>
+      <div class="mi"><span class="n">Fruit Bowl<small>Seasonal fruit, raisins, nuts, lime</small></span><span class="p">260</span></div>
+      <div class="mi" data-ph="choco-bowl" data-t="Choco Bowl"><span class="n">Choco Bowl<small>Banana, peanut butter, cocoa, granola, nuts, dragon fruit</small></span><span class="p">280</span></div>
+      <div class="mi" data-ph="chia-bowl" data-t="Chia Bowl"><span class="n">Chia Bowl<small>Mango, banana, coconut milk, granola, nuts, chia, blueberry</small></span><span class="p">300</span></div>
+      <div class="mi" data-ph="buddha-bowl" data-t="Buddha Bowl"><span class="n">Buddha Bowl<small>Quinoa, ginger spinach, chickpeas, tofu stir fry</small></span><span class="p">300</span></div>
+      <div class="mi" data-ph="chicken-bowl" data-t="Chicken Bowl"><span class="n">Chicken Bowl<small>Grilled chicken, roasted cauliflower, quinoa, pickled veggies</small></span><span class="p">320</span></div>
+     </div>
+     <div class="mgroup"><span class="brush">Freshly Baked Croissants</span>
+      <div class="mi" data-ph="croissant" data-t="Plain Croissant"><span class="n">Plain Croissant</span><span class="p">160</span></div>
+      <div class="mi"><span class="n">Fig &amp; Brie</span><span class="p">280</span></div>
+      <div class="mi"><span class="n">Black Forest Ham &amp; Cheese</span><span class="p">280</span></div>
+      <div class="mi"><span class="n">Pain au Chocolat</span><span class="p">150</span></div>
+     </div>
+     <div class="mgroup"><span class="brush">Eggs with Croissant</span>
+      <div class="mi"><span class="n">Poached Eggs</span><span class="p">220</span></div>
+      <div class="mi"><span class="n">Mushroom Cheese Omelette</span><span class="p">350</span></div>
+     </div>
+    </div>
+    <div class="shade"></div>
+   </div>
+   <div class="panel r" id="pr">
+    <div class="peek" style="--rot:3deg"><img alt="" src=""><span></span></div>
+    <div class="face paper">
+     <div class="mgroup"><span class="brush">All Day Dining</span>
+      <div class="mi" data-ph="fat-english" data-t="The FAT English"><span class="n">The FAT English Breakfast<small>Eggs, sausages, bacon, ham, beans, pancake…</small></span><span class="p">990</span></div>
+      <div class="mi" data-ph="mezze" data-t="Mezze Platter"><span class="n">Mezze Platter<small>Hummus, baba ganoush, tahini, falafel, beetroot dip</small></span><span class="p">340</span></div>
+      <div class="mi" data-ph="shakshouka" data-t="Shakshouka"><span class="n">Shakshouka<small>2 eggs, Israeli tomato sauce, bread</small></span><span class="p">300</span></div>
+      <div class="mi" data-ph="eggs-benedict" data-t="Eggs Benedict"><span class="n">Eggs Benedict<small>Poached eggs, ham or smoked salmon, hollandaise</small></span><span class="p">430</span></div>
+      <div class="mi" data-ph="french-toast" data-t="French Toast"><span class="n">French Toast<small>Brioche loaf, maple syrup, Nutella, fresh fruit</small></span><span class="p">320</span></div>
+      <div class="mi" data-ph="waffles" data-t="Waffles"><span class="n">Pancakes / Waffles<small>Nutella &amp; banana, honey, strawberry coulis</small></span><span class="p">260</span></div>
+     </div>
+     <div class="mgroup"><span class="brush">Between The Buns</span>
+      <div class="mi"><span class="n">Veggie Burger</span><span class="p">290</span></div>
+      <div class="mi" data-ph="club-sandwich" data-t="Club Sandwich"><span class="n">Club Sandwich</span><span class="p">320</span></div>
+      <div class="mi" data-ph="beef-burger" data-t="Beef Burger"><span class="n">Beef Burger<small>Chimichurri, bourbon jam, crispy bacon</small></span><span class="p">430</span></div>
+     </div>
+    </div>
+    <div class="face back paper"><svg width="70" height="70" style="color:var(--wood)"><use href="#cup"/></svg><span class="logo">Rye</span><span class="logo-sub">CAFÉ | BISTRO | JUICES</span></div>
+    <div class="shade"></div>
+   </div>
+  </div>
+  <p class="foldhint" id="foldhint">Keep scrolling, the card opens</p>
+ </div>
+</section>
+
+<section class="press paper" id="press">
+ <div class="wrap">
+  <div>
+   <span class="brush g">Healthy Juices</span>
+   <h2>Press one, <i>watch it pour.</i></h2>
+   <p class="lead">Pick a juice from the card. Its real ingredients drop in and the glass fills in their colour. Drag the glass to swirl it, then add it to a pick-up order.</p>
+   <ul class="jlist" id="jlist"></ul>
+  </div>
+  <div class="station" id="station">
+   <img src="photos/coffee-table.webp" alt="">
+   <canvas id="glass" aria-label="A glass filling with the juice you picked"></canvas>
+   <div class="tag"><b id="jname">ABC</b><span id="jing">Apple, beetroot &amp; carrot</span></div>
+   <div class="act"><span class="hint" id="jhint">Drag to swirl</span><button class="btn" id="jadd" disabled>Add to pick-up · ₹<span id="jprice">260</span></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="plates paper">
+ <div class="wrap top"><h2>Plates people <i>come back for</i></h2><p>All photos from your guests and your page. Names and prices from your own card.</p></div>
+ <div class="strip" tabindex="0" aria-label="Dishes">
+  <figure><img loading="lazy" src="photos/chia-bowl.webp" alt="Chia bowl with mango, granola and dragon fruit"><figcaption><b>Chia Bowl</b><span>₹300</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/eggs-benedict.webp" alt="Eggs benedict with hollandaise"><figcaption><b>Eggs Benedict</b><span>₹430</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/fat-english.webp" alt="The FAT English Breakfast"><figcaption><b>The FAT English</b><span>₹990</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/croissant.webp" alt="Plain croissant on a grey plate"><figcaption><b>Plain Croissant</b><span>₹160</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/buddha-bowl.webp" alt="Buddha bowl with quinoa and chickpeas"><figcaption><b>Buddha Bowl</b><span>₹300</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/waffles.webp" alt="Waffles with blueberries"><figcaption><b>Waffles</b><span>₹260</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/mezze.webp" alt="Mezze platter with pita and dips"><figcaption><b>Mezze Platter</b><span>₹340</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/shakshouka.webp" alt="Shakshouka in an iron pan"><figcaption><b>Shakshouka</b><span>₹300</span></figcaption></figure>
+  <figure><img loading="lazy" src="photos/cappuccino.webp" alt="Cappuccino with latte art"><figcaption><b>Cappuccino</b><span>₹180</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="place" id="place">
+ <div class="ph"><img loading="lazy" src="photos/curtains.webp" alt="The garden dining hall of Rye under its tiled roof, with long cream curtains"></div>
+ <div class="tx">
+  <h2>A garden hall, <i>curtains</i> and a slow morning.</h2>
+  <p>Under the tiled roof the curtains move with the breeze. Wi-Fi if you need it, outdoor seats if you don't, parking out front.</p>
+  <div class="revs">
+   <blockquote>“The croissant was super soft and tasted freshly baked.”<cite>Kanika V., Google</cite></blockquote>
+   <blockquote>“Lots of strays chilling here, one slept on my foot while I enjoyed my cuppa.”<cite>Poonam M. P., Google</cite></blockquote>
+   <blockquote>“The vibe was calm and aesthetic, and the mocktails were actually very good.”<cite>Sushmitha H., Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="visit paper" id="visit">
+ <div class="wrap">
+  <div>
+   <h2>Come by, or <i>pick up</i></h2>
+   <dl>
+    <div><dt>Where</dt><dd>Anjuna Police Station Road, next to Oxford Arcade, Dmello Vaddo, Anjuna, Goa 403509</dd></div>
+    <div><dt>When</dt><dd>Usually 8 am to 7 pm</dd></div>
+    <div><dt>Call</dt><dd>+91 89753 81184</dd></div>
+    <div><dt>Instagram</dt><dd>@ryeanjuna</dd></div>
+   </dl>
+  </div>
+  <form class="ticket" id="ticket" novalidate>
+   <div class="tl">Rye</div><div class="ts">PICK-UP ORDER</div>
+   <div id="lines"><div class="empty">Add a juice above, or any drink you like below.</div></div>
+   <hr><div class="row tot"><span>TOTAL</span><span>₹<span id="tot">0</span></span></div>
+   <label for="tn">Name</label><input id="tn" name="name" autocomplete="name" required>
+   <label for="tt">Pick-up time</label><select id="tt" name="time"></select>
+   <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
+   <button class="btn send" type="submit">Send the order</button>
+   <p class="note" id="tnote" role="status"></p>
+   <span class="stamp">RECEIVED</span>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span class="sign"><span class="rye">Rye</span><svg><use href="#cup"/></svg><span class="tags">CAFÉ<br>BISTRO<br>JUICES<br>BAR</span></span>
+  <span>Demo by JoDev Digital, web studio (France). Photos: Rye guests on Google Maps.</span>
+ </div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- open / closed, India time ---------- */
+const st=document.getElementById('status');
+function ist(){const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return d.getHours()*60+d.getMinutes()}
+const m=ist();
+if(m>=480&&m<1140){const left=1140-m;st.textContent=left<=60?'Open now · closing in '+left+' min':'Open now in Anjuna · until 7 pm'}
+else{st.textContent='Closed now · opens 8 am';st.classList.add('closed')}
+
+/* ---------- watercolour wheat, like the sprigs on their menu ---------- */
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function sprig(seed,w,h){
+ const r=rnd(seed),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ const grains=[];const n=13;
+ for(let i=0;i<n;i++){const t=i/n;const side=i%2?1:-1;grains.push({t,side,len:h*.075*(1-t*.35),rot:side*(.55+r()*.2)})}
+ x.globalCompositeOperation='multiply';
+ // stalk
+ x.strokeStyle='rgba(176,118,52,.65)';x.lineWidth=w*.018;x.lineCap='round';x.beginPath();x.moveTo(w*.5,h);x.quadraticCurveTo(w*.46,h*.6,w*.5,h*.05);x.stroke();
+ for(const g of grains){
+  const y=h*.62-g.t*h*.55,cx=w*.5+(g.side*w*.035);
+  x.save();x.translate(cx,y);x.rotate(g.rot);
+  for(let k=0;k<3;k++){ // layered wash
+   const gr=x.createRadialGradient(0,-g.len*.3,1,0,0,g.len);
+   gr.addColorStop(0,'rgba(236,170,80,'+(.42-k*.1)+')');gr.addColorStop(.7,'rgba(214,138,52,'+(.38-k*.1)+')');gr.addColorStop(1,'rgba(214,138,52,0)');
+   x.fillStyle=gr;x.beginPath();x.ellipse(r()*1.5,-g.len*.55,g.len*.36+k*1.2,g.len*.72+k*1.5,0,0,Math.PI*2);x.fill();
+  }
+  x.strokeStyle='rgba(170,110,45,.45)';x.lineWidth=1;x.beginPath();x.moveTo(0,-g.len*1.1);x.lineTo(g.side*2,-g.len*2.3);x.stroke(); // awn
+  x.restore();
+ }
+ return c;
+}
+document.querySelectorAll('canvas.wheat').forEach(cv=>{
+ const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;
+ const ctx=cv.getContext('2d');const seed=+cv.dataset.seed||3;
+ const sp=[sprig(seed,W*.55*dpr,H*.95*dpr),sprig(seed+11,W*.45*dpr,H*.8*dpr)];
+ const st=[{a:-.35,v:0,base:-.32,x:.42},{a:.18,v:0,base:.2,x:.6}];
+ let wind=0,lastX=null;
+ addEventListener('pointermove',e=>{if(lastX!==null)wind+=Math.max(-14,Math.min(14,e.clientX-lastX))*.004;lastX=e.clientX},{passive:true});
+ let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
+ function draw(t){
+  if(vis){ctx.clearRect(0,0,cv.width,cv.height);
+  st.forEach((s,i)=>{const target=s.base+(RM?0:Math.sin(t/1700+i*2)*.03)+wind;s.v+=(target-s.a)*.05;s.v*=.9;s.a+=s.v;
+   ctx.save();ctx.translate(cv.width*s.x,cv.height);ctx.rotate(s.a);ctx.drawImage(sp[i],-sp[i].width/2,-sp[i].height);ctx.restore()});
+  wind*=.94}
+  requestAnimationFrame(draw)}
+ requestAnimationFrame(draw);
+});
+
+/* ---------- tri-fold menu ---------- */
+const menu=document.getElementById('menu'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),hint=document.getElementById('foldhint');
+const mq=matchMedia('(max-width:900px)');
+function fold(){
+ if(mq.matches)return;
+ const r=menu.getBoundingClientRect(),span=menu.offsetHeight-innerHeight;
+ let p=Math.min(1,Math.max(0,(-r.top+innerHeight*.15)/(span*.7)));
+ const e=1-Math.pow(1-p,3);
+ pl.style.transform=`rotateY(${(1-e)*178}deg)`;
+ pr.style.transform=`rotateY(${-(1-e)*178}deg)`;
+ // the right panel folds first in the paper, so it sits over the left one
+ pl.style.zIndex=e<.5?2:0;pr.style.zIndex=e<.5?3:0;
+ pl.querySelector('.shade').style.opacity=((1-e)*.35).toFixed(3);pr.querySelector('.shade').style.opacity=((1-e)*.25).toFixed(3);
+ hint.style.opacity=e>.95?0:1;
+}
+addEventListener('scroll',fold,{passive:true});addEventListener('resize',fold);fold();
+
+/* the photo slides up from behind the card, on a spring */
+document.querySelectorAll('.panel').forEach(panel=>{
+ const pk=panel.querySelector('.peek'),img=pk.querySelector('img'),cap=pk.querySelector('span');
+ let y=100,v=0,target=100,cur=null,raf=0;
+ function step(){v+=(target-y)*.12;v*=.72;y+=v;pk.style.transform=`translate3d(-50%,${y}%,-3px) rotate(var(--rot,0deg))`;
+  if(Math.abs(v)>.05||Math.abs(target-y)>.1)raf=requestAnimationFrame(step);else raf=0}
+ function show(mi){if(cur===mi)return;cur&&cur.classList.remove('on');cur=mi;mi.classList.add('on');
+  const go=()=>{img.src='photos/'+mi.dataset.ph+'.webp';img.alt=mi.dataset.t;cap.textContent=mi.dataset.t;target=0;if(!raf)raf=requestAnimationFrame(step)};
+  if(y<60){target=100;if(!raf)raf=requestAnimationFrame(step);setTimeout(go,180)}else go()}
+ function hide(){cur&&cur.classList.remove('on');cur=null;target=100;if(!raf)raf=requestAnimationFrame(step)}
+ panel.querySelectorAll('.mi[data-ph]').forEach(mi=>{
+  mi.addEventListener('mouseenter',()=>show(mi));
+  mi.addEventListener('click',()=>cur===mi?hide():show(mi));
+  mi.tabIndex=0;mi.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cur===mi?hide():show(mi)}});
+ });
+ panel.addEventListener('mouseleave',hide);
+});
+
+/* ---------- juice press ---------- */
+const ING={apple:['Apple','#e3d97a','apple'],beetroot:['Beetroot','#8e1a3f','cube'],carrot:['Carrot','#f08a24','cube'],spinach:['Spinach','#3f7d2a','leaf'],gourd:['Bottle gourd','#c1d98f','cube'],
+ mint:['Mint','#5fb35a','leaf'],lime:['Lime','#a8cf45','citrus'],gapple:['Green apple','#b9d65a','apple'],parsley:['Parsley','#4c8f2e','leaf'],cucumber:['Cucumber','#9ccf6a','citrus'],
+ lemon:['Lemon','#f2dc45','citrus'],ginger:['Ginger','#d9a95a','cube'],mango:['Mango','#f6b41f','cube'],celery:['Celery','#a9cf6d','cube'],orange:['Orange','#f59a1e','citrus'],
+ watermelon:['Watermelon','#ef4f66','cube'],pineapple:['Pineapple','#f4cf3e','cube'],coconut:['Tender coconut','#efeee2','citrus']};
+const J=[
+ ['ABC','Apple, beetroot & carrot',260,['apple','beetroot','carrot']],
+ ['Mean Green','Spinach, bottle gourd, mint, lime, green apple',260,['spinach','gourd','mint','lime','gapple']],
+ ['Frog Juice','Apple, parsley, spinach, cucumber, lemon, ginger',260,['apple','parsley','spinach','cucumber','lemon','ginger']],
+ ['Alkaline','Cucumber, mango, celery, spinach, orange',280,['cucumber','mango','celery','spinach','orange']],
+ ['Magic','Watermelon, pineapple, orange',260,['watermelon','pineapple','orange']],
+ ['Detox','Beetroot, carrot, apple, ginger',260,['beetroot','carrot','apple','ginger']],
+ ['Tender Coconut','Straight from the nut',100,['coconut']]
+];
+const jl=document.getElementById('jlist');
+J.forEach((j,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-pressed="false"><b>${j[0]}</b><small>${j[1]}</small><span class="pr">₹${j[2]}</span></button>`;jl.appendChild(li);
+ li.firstChild.addEventListener('click',()=>pick(i))});
+const cv=document.getElementById('glass'),ctx=cv.getContext('2d'),station=document.getElementById('station');
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=station.clientWidth;H=station.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+const N=48,hgt=new Float32Array(N),vel=new Float32Array(N);
+let level=0,levelT=0,col=[240,230,210],colT=[240,230,210],tilt=0,tiltV=0,tiltT=0,pieces=[],cur=-1,ready=false;
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function geom(){const gw=Math.min(W*.42,250),gh=Math.min(H*.58,360),cx=W/2,by=H*.84;return{cx,by,top:by-gh,bw:gw*.74,tw:gw,gh}}
+function pick(i){cur=i;const j=J[i];
+ jl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ document.getElementById('jname').textContent=j[0];document.getElementById('jing').textContent=j[1];document.getElementById('jprice').textContent=j[2];
+ const add=document.getElementById('jadd');add.disabled=true;ready=false;
+ levelT=0;pieces=[];
+ const g=geom();let delay=0;
+ const list=j[3].length<3?[...j[3],...j[3],...j[3]]:j[3];
+ list.forEach((k,n)=>{for(let c=0;c<(j[3].length<3?1:2);c++){pieces.push({k,x:g.cx+(Math.random()-.5)*g.tw*.6,y:-30-Math.random()*60,vx:(Math.random()-.5)*1.5,vy:0,r:12+Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*.2,t:delay,sink:0});delay+=7}});
+ // the juice colour = mix of its ingredients
+ const WT={beetroot:3.2,spinach:1.5,parsley:1.3,watermelon:1.6,coconut:.6};const cs=j[3].map(k=>[hex(ING[k][1]),WT[k]||1]);const tw=cs.reduce((s,v)=>s+v[1],0);colT=[0,1,2].map(c=>Math.round(cs.reduce((s,v)=>s+v[0][c]*v[1],0)/tw));
+}
+let frame=0;
+function piece(p){const [,c,shape]=ING[p.k];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=1-p.sink;
+ if(shape==='citrus'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,240,.55)';ctx.beginPath();ctx.arc(0,0,p.r*.78,0,7);ctx.fill();ctx.fillStyle=c;
+  for(let s=0;s<8;s++){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,p.r*.7,s*Math.PI/4+.08,(s+1)*Math.PI/4-.08);ctx.fill()}}
+ else if(shape==='leaf'){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,0,p.r*.55,p.r*1.15,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.lineTo(0,p.r);ctx.stroke()}
+ else if(shape==='apple'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,2,p.r,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(-p.r*.35,-p.r*.2,p.r*.25,p.r*.4,.4,0,7);ctx.fill();ctx.strokeStyle='#6b4a2a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-p.r+2);ctx.lineTo(2,-p.r-5);ctx.stroke()}
+ else{const s=p.r*1.5;ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(-s/2+3,-s/2+3,s*.35,s*.2)}
+ ctx.restore()}
+function loop(){
+ frame++;const g=geom();
+ // waves
+ for(let i=0;i<N;i++){const l=hgt[(i-1+N)%N],r=hgt[(i+1)%N];vel[i]+=(l+r-2*hgt[i])*.18-hgt[i]*.012;vel[i]*=.985}
+ for(let i=0;i<N;i++)hgt[i]+=vel[i];
+ tiltV+=(tiltT-tilt)*.08;tiltV*=.82;tilt+=tiltV;tiltT*=.9;
+ for(let i=0;i<N;i++)vel[i]+=tiltV*((i/(N-1))-.5)*1.4;
+ level+=(levelT-level)*.03;
+ col=col.map((c,i)=>c+(colT[i]-c)*.04);
+ ctx.clearRect(0,0,W,H);
+ // shadow
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(g.cx,g.by+6,g.bw*.62,10,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(g.cx,g.by);ctx.rotate(tilt*.05);ctx.translate(-g.cx,-g.by);
+ const L=x=>g.cx-(g.bw/2+(g.tw-g.bw)/2*x),R=x=>g.cx+(g.bw/2+(g.tw-g.bw)/2*x);
+ // liquid
+ const lh=g.gh*.9*level,surf=g.by-lh;
+ if(level>.005){ctx.save();ctx.beginPath();ctx.moveTo(L(0)+4,g.by-4);ctx.lineTo(L(.98)+4,g.top+4);ctx.lineTo(R(.98)-4,g.top+4);ctx.lineTo(R(0)-4,g.by-4);ctx.closePath();ctx.clip();
+  const f=lh/g.gh,x0=L(f),x1=R(f);
+  const gr=ctx.createLinearGradient(0,surf,0,g.by);const [a,b,c]=col.map(Math.round);
+  gr.addColorStop(0,`rgba(${Math.min(255,a+30)},${Math.min(255,b+30)},${Math.min(255,c+20)},.95)`);gr.addColorStop(1,`rgba(${a*.82|0},${b*.82|0},${c*.82|0},.96)`);
+  ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x0-10,g.by);
+  for(let i=0;i<N;i++){const x=x0-10+(x1-x0+20)*i/(N-1);ctx.lineTo(x,surf+hgt[i]*Math.min(1,level*3))}
+  ctx.lineTo(x1+10,g.by);ctx.closePath();ctx.fill();
+  // foam line
+  ctx.strokeStyle='rgba(255,255,245,.45)';ctx.lineWidth=3;ctx.beginPath();
+  for(let i=0;i<N;i++){const x=x0-10+(x1-x0+20)*i/(N-1),y=surf+hgt[i]*Math.min(1,level*3)+1.5;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  ctx.restore()}
+ // pieces
+ pieces.forEach(p=>{if(p.t>0){p.t--;return}
+  p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+  const yL=g.by-g.gh*.9*level;
+  if(p.y>yL&&!p.inL){p.inL=1;const i=Math.max(0,Math.min(N-1,Math.round((p.x-L(.5))/(R(.5)-L(.5))*(N-1))));vel[i]+=6;p.vy*=.25;levelT=Math.min(.92,levelT+(J[cur][3].length<3?.92/9:.92/(J[cur][3].length*2)))}
+  if(p.inL){p.vy=Math.min(p.vy,1.2);p.sink+=.025}
+  const lx=L((g.by-p.y)/g.gh)+p.r,rx=R((g.by-p.y)/g.gh)-p.r;if(p.y>g.top){if(p.x<lx){p.x=lx;p.vx*=-.5}if(p.x>rx){p.x=rx;p.vx*=-.5}}
+  piece(p)});
+ pieces=pieces.filter(p=>p.sink<1);
+ if(cur>=0&&!pieces.length&&!ready&&level>.85){ready=true;document.getElementById('jadd').disabled=false}
+ // glass
+ ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(L(1),g.top);ctx.lineTo(L(0),g.by);ctx.lineTo(R(0),g.by);ctx.lineTo(R(1),g.top);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.07)';ctx.beginPath();ctx.moveTo(L(1),g.top);ctx.lineTo(L(0),g.by);ctx.lineTo(R(0),g.by);ctx.lineTo(R(1),g.top);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(L(.92)+14,g.top+20);ctx.lineTo(L(.1)+14,g.by-30);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(L(0)+2,g.by-7,g.bw-4,7);
+ // their straw, once it's full
+ if(ready){ctx.strokeStyle='#e9e2cf';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(g.cx+g.tw*.05,g.by-20);ctx.lineTo(g.cx+g.tw*.32,g.top-48);ctx.stroke();
+  ctx.strokeStyle='#556f3d';ctx.lineWidth=7;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(g.cx+g.tw*.17,g.top-10);ctx.lineTo(g.cx+g.tw*.32,g.top-48);ctx.stroke();ctx.setLineDash([])}
+ ctx.restore();
+ requestAnimationFrame(loop)}
+// drag to swirl
+let dx=null;
+cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(dx===null)return;tiltT=Math.max(-3,Math.min(3,tiltT+(e.clientX-dx)*.05));dx=e.clientX});
+const up=()=>{dx=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;pick(0)}},{threshold:.35}).observe(station);
+requestAnimationFrame(loop);
+
+/* ---------- pick-up ticket ---------- */
+const order=[],lines=document.getElementById('lines'),tot=document.getElementById('tot');
+const EXTRA=[['Cappuccino',180],['Iced Latte',200],['Plain Croissant',160],['Pain au Chocolat',150],['Chia Bowl',300]];
+function render(){lines.innerHTML='';
+ if(!order.length)lines.innerHTML='<div class="empty">Add a juice above, or one of these:</div>';
+ order.forEach((o,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span>1 × ${o[0]}</span><span>₹${o[1]}<button type="button" aria-label="Remove ${o[0]}">×</button></span>`;d.querySelector('button').onclick=()=>{order.splice(i,1);render()};lines.appendChild(d)});
+ const ex=document.createElement('div');ex.className='row';ex.style.flexWrap='wrap';ex.style.justifyContent='flex-start';ex.style.gap='6px';
+ EXTRA.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent='+ '+e[0];b.style.cssText='font:inherit;font-size:12.5px;border:1px dashed #b9a88f;border-radius:999px;padding:2px 9px;color:#5a3d29';b.onclick=()=>{order.push(e);render()};ex.appendChild(b)});
+ lines.appendChild(ex);
+ tot.textContent=order.reduce((s,o)=>s+o[1],0)}
+render();
+document.getElementById('jadd').addEventListener('click',()=>{const j=J[cur];order.push([j[0],j[2]]);render();
+ const b=document.getElementById('jadd');b.textContent='Added ✓';setTimeout(()=>{b.innerHTML='Add to pick-up · ₹<span id="jprice">'+j[2]+'</span>'},1400)});
+const tt=document.getElementById('tt');
+for(let h=8;h<19;h++)for(const mm of [0,30]){const o=document.createElement('option');const hh=h>12?h-12:h;o.textContent=`${hh}:${mm?'30':'00'} ${h<12?'am':'pm'}`;tt.appendChild(o)}
+const tk=document.getElementById('ticket'),note=document.getElementById('tnote');
+tk.addEventListener('submit',e=>{e.preventDefault();
+ if(tk.website.value)return; // bots
+ if(!order.length){note.textContent='Add at least one item first.';return}
+ if(!tk.name.value.trim()){note.textContent='Add your name so we know whose glass it is.';tk.name.focus();return}
+ tk.classList.add('done');note.textContent='Demo only: nothing was sent. On your real site, this order would reach you on WhatsApp or by email.'});
+})();
+</script>
+</body>
+</html>
