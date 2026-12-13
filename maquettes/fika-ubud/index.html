@@ -36,6 +36,7 @@ nav a{text-decoration:none;color:inherit}
 .scene{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:min(64vh,600px);width:min(44vw,460px);display:flex;align-items:flex-end;justify-content:center}
 .boisson{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(40,30,20,.28))}
 .boisson.rond{height:auto;width:100%;bottom:12%}
+.boisson.large{height:auto;width:100%;bottom:8%}
 .ombre{position:absolute;bottom:-14px;left:50%;width:70%;height:36px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(30,20,10,.32),rgba(30,20,10,0));pointer-events:none}
 .grain{position:absolute;width:34px;pointer-events:none;opacity:0;transition:opacity .6s;filter:drop-shadow(0 8px 6px rgba(40,25,10,.3))}
 .bar.cafe .grain{opacity:1}
@@ -319,16 +320,15 @@ footer{padding:30px clamp(16px,5vw,80px);display:flex;justify-content:space-betw
 <script>
 (function(){
   const D=[
-    {id:'matcha',img:'img/matcha.png',cat:'NON COFFEE',nom:'Matcha Latte',mot:'MATCHA',desc:'with your choice of fresh milk, oat milk, skim milk, almond milk',prix:'45',bg:'#bccf95',mc:'#a6bd7c',karen:'',avis:['“The matcha the best I’ve had island wide.”','Lydia J., Google']},
-    {id:'thai',img:'img/thai.png',cat:'NON COFFEE',nom:'Thai Ice Tea',mot:'THAI TEA',desc:'iced, in our purple flower cup. Non vegan',prix:'50',bg:'#e7a874',mc:'#d8915a',karen:'',avis:['“Got their Thai tea and loved it.”','Avril P., Google']},
     {id:'jus',img:'img/jus.png',cat:'JUICE',nom:'Fresh Juice',mot:'JUICE',desc:'Yellow Not Mellow: orange, ginger, pineapple. Or Sunrise is Life, Red Dragon, Hawkeye…',prix:'50',bg:'#f2c650',mc:'#e5b33a',karen:'Green Not Mean is Karen’s favorite',avis:['“Love the juices and energy ball!”','Beatriz C., Google']},
     {id:'smoothie',img:'img/smoothie.png',cat:'SMOOTHIES',nom:'Smoothies',mot:'SMOOTHIE',desc:'add a scoop of whey or vegan protein for Rp 30.000, or have it as a bowl with toppings',prix:'55',bg:'#a9c4bd',mc:'#93b2aa',karen:'Karen’s Go-To Smoothie',avis:['“Their smoothies are BOMB too. With really fresh ingredients.”','Julia H., Google']},
+    {id:'cafe',img:'img/cappu.png',cat:'COFFEE',nom:'Hot Coffee',mot:'COFFEE',desc:'Cappuccino, Flat White, Long Black, Piccolo, Mochaccino… all double-espresso based',prix:'30',bg:'#b9a6c4',mc:'#a690b3',karen:'Ice Coffee Brown Sugar',avis:['“Coffee, toasties, and doggie cuddles all in one spot.”','Sara A., Google'],large:true},
     {id:'latte',img:'img/latte.png',cat:'COFFEE',nom:'Latte',mot:'LATTE',desc:'all our coffees are double-espresso based. Oat milk +12, almond milk +15',prix:'40',bg:'#cfa477',mc:'#bf9163',karen:'Turmeric Oatmilk Latte',avis:['“Literally the BEST coffee you will find in ubud.”','Danni-Elle G., Google'],rond:true}
   ];
   const bar=document.getElementById('bar'), scene=document.getElementById('scene'), mot=document.getElementById('mot'), choix=document.getElementById('choix');
   const $=id=>document.getElementById(id);
   // preload + build
-  const imgs=D.map(d=>{const i=new Image(); i.src=d.img; i.alt=d.nom+' at Fika Ubud'; i.className='boisson'+(d.rond?' rond':''); i.draggable=false; return i});
+  const imgs=D.map(d=>{const i=new Image(); i.src=d.img; i.alt=d.nom+' at Fika Ubud'; i.className='boisson'+(d.rond?' rond':'')+(d.large?' large':''); i.draggable=false; return i});
   D.forEach((d,k)=>{const b=document.createElement('button'); b.setAttribute('aria-label',d.nom); b.innerHTML=`<img src="${d.img}" alt="">`; b.onclick=()=>aller(k); choix.appendChild(b)});
   // real coffee beans for the latte scene
   const pos=[[118,14],[-48,62],[112,70],[-28,92],[96,40]];
@@ -336,7 +336,7 @@ footer{padding:30px clamp(16px,5vw,80px);display:flex;justify-content:space-betw
   let cur=-1, busy=false;
   function texte(d){
     $('cat').textContent=d.cat; $('nom').textContent=d.nom; $('desc').textContent='('+d.desc+')';
-    $('prix').textContent=d.prix; $('prixl').textContent=d.id==='smoothie'?'from Rp 55.000':'Rp '+d.prix+'.000';
+    $('prix').textContent=d.prix; $('prixl').textContent=d.id==='smoothie'?'from Rp 55.000':d.id==='cafe'?'from Rp 30.000':'Rp '+d.prix+'.000';
     $('karen').textContent=d.karen?d.karen:'';
     $('avisMini').innerHTML=d.avis[0]+'<cite>'+d.avis[1]+'</cite>';
     mot.innerHTML=[...d.mot].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
