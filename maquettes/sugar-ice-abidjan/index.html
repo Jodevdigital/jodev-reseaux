@@ -127,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="ctrl">
    <label for="guests">Combien d'invités ?</label>
    <div class="guests" id="gTxt">environ 60 invités</div>
-   <input type="range" id="guests" min="3" max="10" step="1" value="6" aria-describedby="gTxt">
+   <input type="range" id="guests" min="0" max="5" step="1" value="3" aria-describedby="gTxt">
    <div class="ticks"><span>20</span><span>120</span></div>
    <p>Comptez deux macarons par invité. La tour se monte étage par étage, comme chez nous.</p>
    <a class="btn" href="#commande" id="goBon">Réserver cette tour</a>
@@ -224,6 +224,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const B=[548,700,845,990,1128,1265,1405,1545,1650,1864];/* bas de chaque étage, en px de la photo (983 px de large) */
 const COUNT=[10,14,18,22,26,30,34,38,42,46];
 const TW=983,TH=1864,CX=544/983;
+const STEPS=[3,4,5,6,7,10];const K=()=>STEPS[+r.value];
 const tower=$('#tower'),tw=$('#tw'),r=$('#guests');
 let scale=1,h=0,v=0,target=0,raf=0;
 function size(){
@@ -234,8 +235,8 @@ function size(){
 function hw(k){return k>=10?TW:158+(k-1)*33}
 function paint(){
  tw.style.height=h.toFixed(1)+'px';
- const k=+r.value;
- if(k<10){const W=TW*scale,c=CX*W,w=hw(k)*scale,cut=70*scale;
+ const k=K();
+ if(k<10){const W=TW*scale,c=CX*W,w=hw(k)*scale,cut=(k>=7?130:70)*scale;
   tw.style.clipPath=`polygon(0 0,100% 0,100% ${h-cut}px,${c+w}px ${h}px,${c-w}px ${h}px,0 ${h-cut}px)`}
  else tw.style.clipPath='none';
 }
@@ -252,15 +253,15 @@ function set(k,anim){
  bump($('#nRings'),k);bump($('#nMac'),mac);
  $('#gTxt').textContent='environ '+g+' invités';
  $('#bonTour').textContent=k+' étages · '+mac+' macarons';
- r.style.setProperty('--p',((k-3)/7*100)+'%');
+ r.style.setProperty('--p',(+r.value/5*100)+'%');
  if(!anim||reduce){h=target;v=0;paint();return}
  v-=90;/* petit élan : l'étage se pose avec un léger rebond */
  if(!raf)raf=requestAnimationFrame(step);
 }
 function bump(el,val){if(el.textContent==String(val))return;el.textContent=val;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}
-size();set(+r.value,false);
-r.addEventListener('input',()=>set(+r.value,true));
-addEventListener('resize',()=>{size();set(+r.value,false)});
+size();set(K(),false);
+r.addEventListener('input',()=>set(K(),true));
+addEventListener('resize',()=>{size();set(K(),false)});
 /* ticks labels */
 const mx=COUNT.reduce((a,b)=>a+b,0),mn=COUNT.slice(0,3).reduce((a,b)=>a+b,0);
 document.querySelector('.ticks').innerHTML=`<span>${Math.round(mn/2/5)*5} invités</span><span>${Math.round(mx/2/5)*5} invités</span>`;
