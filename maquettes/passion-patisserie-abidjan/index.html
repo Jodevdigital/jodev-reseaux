@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Passion Pâtisserie Abidjan, gâteaux de mariage, de dot et d'anniversaire (démo)</title>
+<meta name="description" content="Démo de site pour Passion Pâtisserie, Yopougon et Cocody : gâteaux de mariage, de dot et d'anniversaire faits main.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,900,100&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ef;--ink:#2a2326;--grey:#857c80;--line:#dcd6d3;--pink:#b8235f;--paper:#fffdfb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(243,241,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none}
+.logo b{font:400 34px/1 Yellowtail,cursive;color:var(--pink)}
+.logo span{font:600 11px/1 Figtree;letter-spacing:.32em;color:var(--ink)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--grey)}
+nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.wa{font-weight:600;color:var(--pink)!important}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;gap:40px;align-items:center;padding:42px 0 30px}
+.hero h1{font:500 clamp(28px,2.6vw,38px)/1.15 Figtree;letter-spacing:-.02em}
+.hero h1 em{font:400 1.25em/1 Yellowtail;color:var(--pink);font-style:normal}
+.hero .sub{margin-top:16px;color:var(--grey);font-size:15px;max-width:30ch}
+.hero .stats{margin-top:28px;display:grid;gap:10px;font-size:14px}
+.hero .stats div{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:12px}
+.hero .stats b{font-weight:600}
+.cake{position:relative;border-radius:4px;overflow:hidden;background:#e9e6e3;touch-action:pan-y}
+.cake svg{display:block;width:100%;height:auto}
+.cake .tip{position:absolute;left:14px;top:14px;font-size:12px;color:#6d6468;background:rgba(255,255,255,.82);padding:5px 10px;border-radius:30px}
+.editor label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0 0 8px}
+.editor .occ{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:22px}
+.editor .occ button{background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;color:var(--grey);font-size:15px}
+.editor .occ button[aria-pressed=true]{color:var(--ink);border-color:var(--pink)}
+.editor input,.bon input,.bon select{width:100%;background:transparent;border:0;border-bottom:1px solid #bdb4b0;padding:8px 0;font:500 18px Figtree;color:var(--ink);border-radius:0}
+.editor input:focus,.bon input:focus,.bon select:focus{outline:none;border-color:var(--pink)}
+.editor .count{font-size:12px;color:var(--grey);text-align:right;margin-top:4px}
+.editor p.note{font-size:13px;color:var(--grey);margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;border:0;border-radius:40px;padding:13px 22px;font-weight:600;font-size:15px;margin-top:22px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--pink);border:1px solid var(--pink)}
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+h2{font:500 clamp(24px,2.3vw,32px)/1.2 Figtree;letter-spacing:-.015em;max-width:24ch}
+.head p{color:var(--grey);max-width:44ch;font-size:15px}
+/* plaques */
+.plaques{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:18px}
+.plaques figure img{border-radius:3px;width:100%;aspect-ratio:3/1.1;object-fit:cover}
+.plaques figcaption{font-size:13px;color:var(--grey);margin-top:8px}
+/* vitrine */
+.vitrine{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px;align-items:center}
+.stage{position:relative;height:560px;display:flex;align-items:flex-end;justify-content:center;background:var(--paper);border-radius:4px}
+.stage img{max-height:500px;max-width:86%;object-fit:contain;position:relative;z-index:2;margin-bottom:34px;filter:drop-shadow(0 18px 14px rgba(60,40,40,.13))}
+.stage:after{content:"";position:absolute;left:18%;right:18%;bottom:30px;height:20px;background:radial-gradient(closest-side,rgba(60,40,40,.22),transparent);z-index:1}
+.info .tabs{display:flex;gap:18px;margin-bottom:18px}
+.info .tabs button{background:none;border:0;padding:2px 0;color:var(--grey);font-size:15px;border-bottom:1px solid transparent}
+.info .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--pink)}
+.info h3{font:500 24px/1.25 Figtree;margin:22px 0 6px}
+.info .desc{color:var(--grey);font-size:15px;max-width:40ch}
+.shelf{display:flex;gap:6px;overflow-x:auto;padding:16px 4px 0;border-bottom:2px solid #d4cdc9;scrollbar-width:thin;scrollbar-color:var(--pink) transparent;margin-top:24px}
+.shelf button{flex:0 0 auto;width:108px;height:132px;background:none;border:0;display:flex;align-items:flex-end;justify-content:center;padding:0 2px;opacity:.86;transition:transform .2s,opacity .2s}
+.shelf button img{max-height:124px;max-width:102px;object-fit:contain}
+.shelf button:hover{transform:translateY(-4px);opacity:1}
+.shelf button[aria-current=true]{opacity:.25}
+.shelf button[hidden]{display:none}
+/* carte */
+.carte{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:56px;align-items:start}
+.card{position:relative;border-radius:4px;overflow:hidden}.card img{width:100%;height:auto}
+.card .spot{position:absolute;border-radius:6px;box-shadow:0 0 0 2000px rgba(28,22,26,.55);transition:all .45s cubic-bezier(.2,.8,.2,1);opacity:0;pointer-events:none}
+.card.on .spot{opacity:1}
+.items{list-style:none}
+.items li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);cursor:default}
+.items li:first-child{border-top:1px solid var(--line)}
+.items b{font-weight:600;display:block}
+.items small{color:var(--grey);font-size:13px}
+.items .p{font-weight:600;white-space:nowrap}
+.items button{background:none;border:1px solid var(--line);border-radius:30px;padding:6px 13px;font-size:13px;color:var(--pink)}
+.items li:hover{background:linear-gradient(90deg,transparent,rgba(184,35,95,.05),transparent)}
+/* boutique */
+.boutique{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.boutique .photos{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.boutique .photos img{border-radius:4px;height:100%;object-fit:cover}
+.adr{display:grid;gap:0;margin-top:26px}
+.adr div{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:20px;font-size:15px}
+.adr div span{color:var(--grey)}
+/* bon */
+.bon{background:var(--paper);max-width:760px;margin:0 auto;padding:40px 44px 44px;border-radius:4px;position:relative;box-shadow:0 1px 0 #e4dedb,0 30px 60px -40px rgba(60,30,40,.35)}
+.bon:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--pink);border-radius:4px 4px 0 0}
+.bon .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.bon .top b{font:400 30px/1 Yellowtail;color:var(--pink)}
+.bon .top span{font-size:12px;color:var(--grey);letter-spacing:.12em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.bon label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.slots{display:flex;gap:10px;min-height:104px;align-items:flex-end;border-bottom:1px dashed #cfc6c2;padding-bottom:10px;margin:8px 0 22px;flex-wrap:wrap}
+.slots .empty{color:#b3aaa6;font-size:14px;align-self:center}
+.slots figure{position:relative;width:86px;text-align:center}
+.slots figure img{height:78px;margin:0 auto;object-fit:contain}
+.slots figure figcaption{font-size:11px;color:var(--grey);line-height:1.25;margin-top:4px}
+.slots figure button{position:absolute;right:-4px;top:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#e9e3e0;color:var(--ink);font-size:12px;line-height:20px}
+.ins{font:900 17px/1.3 Fraunces;font-variation-settings:'SOFT' 100;color:#b88a12;letter-spacing:.04em;margin:8px 0 22px;min-height:24px}
+.msg{margin-top:24px;background:#f7f3f1;border-radius:4px;padding:18px 20px;font-size:14px;white-space:pre-line;display:none}
+.msg.on{display:block}
+.demo{margin-top:12px;font-size:13px;color:var(--grey)}
+.stamp{position:absolute;right:34px;top:96px;border:2px solid var(--pink);color:var(--pink);padding:6px 12px;font:600 12px/1.2 Figtree;letter-spacing:.14em;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1);text-align:center}
+.stamp.on{opacity:.85;transform:rotate(-8deg) scale(1)}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:13px;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (max-width:1000px){
+ nav a:not(.wa){display:none}
+ .hero{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px}
+ .hero .intro{order:1}.cake{order:2}.editor{order:3}
+ .hero .stats{display:none}
+ .plaques{grid-template-columns:1fr}
+ .vitrine,.carte,.boutique{grid-template-columns:minmax(0,1fr);gap:30px}
+ .stage{height:420px}.stage img{max-height:360px}
+ .grid2{grid-template-columns:1fr}
+ .bon{padding:34px 22px}
+ .stamp{top:20px;right:16px}
+ section{padding:60px 0}
+}
+@media (max-width:520px){.wrap{padding:0 18px}.logo b{font-size:28px}.items li{grid-template-columns:1fr auto}.items li .p{grid-column:2;grid-row:1}.items li button{grid-column:1/3;justify-self:start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top"><b>Passion</b><span>PÂTISSERIE</span></a>
+ <nav><a href="#vitrine">Nos gâteaux</a><a href="#noel">Carte de Noël</a><a href="#boutiques">Boutiques</a><a class="wa" href="#bon">Commander</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+ <div class="intro">
+  <h1>Gâteaux de mariage, de dot et d'anniversaire, <em>faits main</em> à Abidjan.</h1>
+  <p class="sub">Cake design pour toutes vos cérémonies, à Yopougon et à Cocody.</p>
+  <div class="stats">
+   <div><span>Sur Facebook</span><b>13 000 abonnés</b></div>
+   <div><span>Sur TikTok</span><b>139 000 abonnés</b></div>
+   <div><span>Boutiques</span><b>Yopougon · Cocody</b></div>
+  </div>
+ </div>
+
+ <div class="cake" id="cake">
+  <svg id="svg" viewBox="0 0 920 1224" role="img" aria-label="Gâteau de mariage avec la plaque dorée et votre inscription">
+   <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#f0c63c"/><stop offset=".5" stop-color="#ddaa1d"/><stop offset="1" stop-color="#c8960f"/>
+    </linearGradient>
+    <filter id="fondant" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+     <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+     <feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="62"/></feDiffuseLighting>
+     <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.04" k2="0" k3="0" k4="0" result="lit"/>
+     <feSpecularLighting in="b" surfaceScale="5" specularConstant=".8" specularExponent="16" lighting-color="#fff1bd" result="s"><fePointLight id="light" x="460" y="760" z="240"/></feSpecularLighting>
+     <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+     <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"/>
+     <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .7  .22 0 0 0 -.05" result="n2"/>
+     <feComposite in="n2" in2="SourceAlpha" operator="in" result="n3"/>
+     <feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+     <feMerge><feMergeNode in="lit2"/><feMergeNode in="n3"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <filter id="drop" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="2" dy="4" stdDeviation="2.6" flood-color="#6b5216" flood-opacity=".26"/></filter>
+   </defs>
+   <image href="img/mariage-oupo.webp" width="920" height="1224"/>
+   <g id="plaque" filter="url(#drop)" font-family="Fraunces" font-weight="900" style="font-variation-settings:'SOFT' 100,'opsz' 144" text-anchor="middle"></g>
+  </svg>
+  <span class="tip" id="tip">Bougez la souris : la lumière glisse sur l'or</span>
+ </div>
+
+ <div class="editor">
+  <label>L'occasion</label>
+  <div class="occ" id="occ">
+   <button type="button" aria-pressed="true" data-t="Heureux mariage">Mariage</button>
+   <button type="button" aria-pressed="false" data-t="Heureuse dot">Dot</button>
+   <button type="button" aria-pressed="false" data-t="Joyeux anniversaire">Anniversaire</button>
+   <button type="button" aria-pressed="false" data-t="Heureux baptême">Baptême</button>
+  </div>
+  <label for="l1">Ligne 1</label>
+  <input id="l1" maxlength="22" value="Heureux mariage" autocomplete="off">
+  <div class="count" id="c1"></div>
+  <label for="l2" style="margin-top:14px">Vos prénoms</label>
+  <input id="l2" maxlength="24" value="Awa &amp; Yannick" autocomplete="off">
+  <div class="count" id="c2"></div>
+  <p class="note">Sur nos plaques, chaque lettre est découpée dans la pâte à sucre puis dorée à la main, comme ici.</p>
+  <button class="btn" id="keep" type="button">Garder cette inscription</button>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="head"><h2>Déjà écrits pour nos mariés.</h2><p>Des plaques réalisées ces derniers mois, photographiées en boutique avant la livraison.</p></div>
+  <div class="plaques">
+   <figure><img src="img/plaque36.webp" alt="Plaque Heureuse dot Hugues et Lima" loading="lazy"><figcaption>Dot de Hugues &amp; Lima</figcaption></figure>
+   <figure><img src="img/plaque47.webp" alt="Plaque Heureux mariage Souleymane et Balkissa" loading="lazy"><figcaption>Mariage de Souleymane &amp; Balkissa</figcaption></figure>
+   <figure><img src="img/plaque57.webp" alt="Plaque Heureuse dot Jean Pierre et Stéphane" loading="lazy"><figcaption>Dot de Jean Pierre &amp; Stéphane</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="vitrine">
+ <div class="wrap">
+  <div class="head"><h2>La vitrine.</h2><p>Choisissez un gâteau sur l'étagère : il passe sur la table. Il vous plaît ? Il part dans votre bon de commande.</p></div>
+  <div class="vitrine">
+   <div class="stage" id="stage"><img id="stageImg" src="img/g10.webp" alt=""></div>
+   <div class="info">
+    <div class="tabs" id="tabs">
+     <button type="button" aria-pressed="true" data-f="all">Tous</button>
+     <button type="button" aria-pressed="false" data-f="m">Mariages et dots</button>
+     <button type="button" aria-pressed="false" data-f="a">Anniversaires</button>
+    </div>
+    <h3 id="gTitle"></h3>
+    <p class="desc" id="gDesc"></p>
+    <button class="btn" id="want" type="button">Je veux ce modèle</button>
+    <div class="shelf" id="shelf"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="noel">
+ <div class="wrap">
+  <div class="head"><h2>La carte de Noël.</h2><p>Nos bûches de fin d'année, aux prix de notre carte. Passez sur une bûche pour la voir.</p></div>
+  <div class="carte">
+   <div class="card" id="card"><img src="img/carte-noel.webp" alt="Carte de Noël Passion Pâtisserie" width="990" height="1400" loading="lazy"><div class="spot" id="spot"></div></div>
+   <ul class="items" id="items"></ul>
+  </div>
+ </div>
+</section>
+
+<section id="boutiques">
+ <div class="wrap boutique">
+  <div class="photos">
+   <img src="img/boutique.webp" alt="L'équipe devant la boutique Passion Pâtisserie" loading="lazy">
+   <img src="img/reception.webp" alt="Gâteau de dot sur la table d'honneur" loading="lazy">
+  </div>
+  <div>
+   <h2>Deux boutiques, une seule équipe.</h2>
+   <p style="color:var(--grey);margin-top:14px;max-width:46ch">Venez voir nos gâteaux, goûter et choisir votre modèle. Pour une cérémonie, réservez votre date le plus tôt possible.</p>
+   <div class="adr">
+    <div><b>Yopougon</b><span>Mosquée du Maroc · 07 67 47 47 17</span></div>
+    <div><b>Cocody</b><span>Abatta · 05 04 18 05 07</span></div>
+    <div><b>Autre numéro</b><span>07 59 17 97 78</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="bon">
+ <div class="wrap">
+  <form class="bon" id="bonForm" novalidate>
+   <div class="top"><b>Passion</b><span>Bon de commande</span></div>
+   <div class="stamp" id="stamp">COMMANDE<br>REÇUE</div>
+   <label>Votre sélection</label>
+   <div class="slots" id="slots"><span class="empty">Choisissez un gâteau dans la vitrine ou une bûche de Noël.</span></div>
+   <label>Inscription sur la plaque</label>
+   <div class="ins" id="insOut"></div>
+   <div class="grid2">
+    <div><label for="date">Date de la cérémonie</label><input id="date" type="date"></div>
+    <div><label for="parts">Nombre d'invités</label><select id="parts"><option>10 à 20</option><option>20 à 50</option><option>50 à 100</option><option>100 à 200</option><option>Plus de 200</option></select></div>
+    <div><label for="shop">Boutique</label><select id="shop"><option>Yopougon, Mosquée du Maroc</option><option>Cocody, Abatta</option></select></div>
+    <div><label for="nom">Votre nom</label><input id="nom" autocomplete="off" placeholder="Nom et prénom"></div>
+   </div>
+   <button class="btn" type="submit">Préparer ma commande WhatsApp</button>
+   <div class="msg" id="msg"></div>
+   <p class="demo" id="demo" hidden>Ceci est une démonstration : aucun message n'est envoyé.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Passion Pâtisserie Abidjan · Yopougon et Cocody</span><span>Démo réalisée par JoDev Digital, photos de Passion Pâtisserie</span></div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- plaque ---------- */
+const NS='http://www.w3.org/2000/svg',g=$('#plaque'),svg=$('#svg'),light=$('#light');
+const LINES=[{y:961,cx:488,fs:47,ls:5,max:660},{y:1014,cx:500,fs:58,ls:6,max:720}];
+const layers=[];
+LINES.forEach((L,i)=>{
+ const set=[];
+ for(let k=3;k>=1;k--){const t=document.createElementNS(NS,'text');t.setAttribute('x',L.cx+k*.4);t.setAttribute('y',L.y+k*.9);t.setAttribute('fill',k>2?'#a1750c':'#b88912');g.appendChild(t);set.push(t)}
+ const f=document.createElementNS(NS,'text');f.setAttribute('x',L.cx);f.setAttribute('y',L.y);f.setAttribute('fill','url(#gold)');f.setAttribute('filter','url(#fondant)');g.appendChild(f);set.push(f);
+ layers.push(set)});
+function draw(i,txt){
+ const L=LINES[i],set=layers[i];txt=txt.toUpperCase();
+ set.forEach(t=>{t.textContent=txt;t.setAttribute('font-size',L.fs);t.setAttribute('letter-spacing',L.ls);t.setAttribute('word-spacing',L.ls*1.6)});
+ let w=set[set.length-1].getComputedTextLength();
+ if(w>L.max){const fs=L.fs*L.max/w;set.forEach(t=>t.setAttribute('font-size',fs.toFixed(1)))}
+}
+const l1=$('#l1'),l2=$('#l2');
+function upd(){draw(0,l1.value);draw(1,l2.value);$('#c1').textContent=l1.value.length+' / 22';$('#c2').textContent=l2.value.length+' / 24';$('#insOut').textContent=(l1.value+' · '+l2.value).toUpperCase()}
+l1.addEventListener('input',()=>{document.querySelectorAll('#occ button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===l1.value));upd()});
+l2.addEventListener('input',upd);
+document.querySelectorAll('#occ button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#occ button').forEach(x=>x.setAttribute('aria-pressed',x===b));l1.value=b.dataset.t;upd();sweep()});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(upd);upd();
+if(matchMedia('(pointer:coarse)').matches)$('#tip').textContent="Inclinez le téléphone : la lumière glisse sur l'or";
+/* light */
+let lx=460,ly=760,tx=460,ty=760,last=0;
+function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+$('#cake').addEventListener('pointermove',e=>{const p=toSvg(e);tx=p.x;ty=Math.min(p.y,1000);last=performance.now()});
+let sw=0;function sweep(){sw=performance.now()}
+(function loop(t){
+ if(t-last>2500){const s=sw&&t-sw<1400?(t-sw)/1400:null;tx=s!==null?120+s*700:490+Math.sin(t/2600)*300;ty=800}
+ lx+=(tx-lx)*.08;ly+=(ty-ly)*.08;light.setAttribute('x',lx.toFixed(1));light.setAttribute('y',ly.toFixed(1));
+ if(!reduce)requestAnimationFrame(loop)})(0);
+if(window.DeviceOrientationEvent)addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=490+e.gamma*12;ty=760+(e.beta-45)*4;last=performance.now()});
+/* ---------- fly (FLIP) ---------- */
+function fly(src,target,done){
+ const a=src.getBoundingClientRect(),b=target.getBoundingClientRect();
+ if(reduce||!a.width){done&&done();return}
+ const c=src.cloneNode(true);c.removeAttribute('id');
+ Object.assign(c.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',margin:0,zIndex:90,pointerEvents:'none',objectFit:'contain',maxWidth:'none',maxHeight:'none'});
+ document.body.appendChild(c);
+ const s=Math.min(b.width/a.width,b.height/a.height),dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+ const an=c.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(${(1+s)/2}) rotate(-6deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(0)`}],{duration:850,easing:'cubic-bezier(.45,.05,.35,1)'});
+ an.onfinish=()=>{c.remove();target.classList.remove('bump');void target.offsetWidth;target.classList.add('bump');done&&done()};
+}
+/* ---------- vitrine ---------- */
+const G=[
+ ['10','m','Dot, étages pastel et feuilles d\'or','Deux étages, bandes pastel, fleurs en sucre et plaque « Heureuse dot ».'],
+ ['36','m','Dot terracotta','Deux étages, bandes terracotta et chocolat, bijoux dorés, plaque aux prénoms.'],
+ ['57','m','Dot pagne','Le pagne des mariés reproduit sur le gâteau, ceinture strass dorée.'],
+ ['47','m','Mariage, mosquée et zellige','Deux étages peints à la main, roses bleues et calligraphie.'],
+ ['15','m','Mariage aux roses','Trois étages crème, cascade de roses du blanc au bordeaux.'],
+ ['11','m','Trois étages émeraude','Étages blanc et vert émeraude, roses blanches, cercle doré.'],
+ ['35','m','Drapé bordeaux','Deux étages, drapé rouge et roses rouille, initiales des mariés.'],
+ ['01','m','Rubans noirs','Trois étages, rubans de satin noir et couronne argentée.'],
+ ['02','a','Le nœud rose de Malia','Pour ses 4 mois : pâte à sucre rose, nœud géant et prénom.'],
+ ['07','a','La couronne de Livia','Couronne dorée, perles et « Happy Birthday » en miroir.'],
+ ['25','a','Mary Shantelle','Rose poudré, couronne et cadre doré au prénom.'],
+ ['37','a','Le nœud de Sonia','Rouge intense et grand nœud blanc en pâte à sucre.'],
+ ['40','a','Ballerine','Nœud rose géant et ballerine peinte sur le gâteau.'],
+ ['18','a','Stitch, 1 an','Personnage en pâte à sucre, fleurs bleues et prénom.'],
+ ['19','a','Masha d\'Aida','Figurine, papillons et prénom dans un cadre rose.'],
+ ['44','a','Masha, 2 ans','Figurines Masha et Michka, chiffre 2 en pâte à sucre.'],
+ ['31','a','Licorne d\'Iris','Licorne dessinée, fleurs et perles, pour sa première année.'],
+ ['32','a','Barbie','Décor imprimé Barbie, fleurs et perles colorées.'],
+ ['52','a','Foot, 10 ans','Pelouse en crème, ballon, trophée et prénom.'],
+ ['59','a','Ourson et lion','Personnages peints, ballons et prénom doré.']];
+const shelf=$('#shelf'),stageImg=$('#stageImg');let cur=0;
+G.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.dataset.f=d[1];b.dataset.i=i;b.setAttribute('aria-label',d[2]);b.innerHTML=`<img src="img/g${d[0]}.webp" alt="" loading="lazy">`;b.onclick=()=>pick(i,b);shelf.appendChild(b)});
+function show(i){cur=i;const d=G[i];stageImg.src=`img/g${d[0]}.webp`;stageImg.alt=d[2];$('#gTitle').textContent=d[2];$('#gDesc').textContent=d[3];shelf.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i))}
+function pick(i,b){if(i===cur)return;const im=b.querySelector('img');
+ stageImg.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(-40px)'}],{duration:220,fill:'forwards'});
+ fly(im,stageImg,()=>{show(i);stageImg.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})})}
+show(0);
+document.querySelectorAll('#tabs button').forEach(t=>t.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===t));const f=t.dataset.f;let first=-1;shelf.querySelectorAll('button').forEach(b=>{const h=f!=='all'&&b.dataset.f!==f;b.hidden=h;if(!h&&first<0)first=+b.dataset.i});if(G[cur][1]!==f&&f!=='all')show(first);shelf.scrollLeft=0});
+/* ---------- carte de Noël ---------- */
+const N=[['Bûche crème mousseline','Vanille, chocolat, café ou caramel','8 000 F / 15 000 F',[95,160,600,560]],
+ ['Entremet Passion','Mousse passion, génoise vanille, coulis passion','28 000 F',[605,80,1115,530]],
+ ['Entremet 3 chocolats','Mousse noir, lait et blanc','25 000 F',[100,580,595,1040]],
+ ['Caramel','Croustillant spéculoos, crémeux caramel','28 000 F',[600,560,1115,1040]],
+ ['Passion / Chocolat','Coulis passion ou chocolat intense','20 000 F',[100,1070,595,1600]],
+ ['Cajou','Dacquoise cajou, mousse praliné','30 000 F',[600,1070,1115,1600]]];
+const card=$('#card'),spot=$('#spot'),items=$('#items');
+function spotOn(r){card.classList.add('on');Object.assign(spot.style,{left:r[0]/1131*100+'%',top:r[1]/1600*100+'%',width:(r[2]-r[0])/1131*100+'%',height:(r[3]-r[1])/1600*100+'%'})}
+N.forEach((n,i)=>{const li=document.createElement('li');li.innerHTML=`<div><b>${n[0]}</b><small>${n[1]}</small></div><span class="p">${n[2]}</span><button type="button">Ajouter</button>`;
+ li.onmouseenter=()=>spotOn(n[3]);li.onclick=()=>spotOn(n[3]);
+ li.querySelector('button').onclick=e=>{e.stopPropagation();spotOn(n[3]);addBuche(i)};items.appendChild(li)});
+items.onmouseleave=()=>card.classList.remove('on');
+/* ---------- bon ---------- */
+const slots=$('#slots');const sel=[];
+function render(){slots.innerHTML='';if(!sel.length){slots.innerHTML='<span class="empty">Choisissez un gâteau dans la vitrine ou une bûche de Noël.</span>';return}
+ sel.forEach((s,k)=>{const f=document.createElement('figure');f.innerHTML=(s.img?`<img src="${s.img}" alt="">`:`<div style="height:78px;display:flex;align-items:center;justify-content:center;font:400 26px Yellowtail;color:var(--pink)">Noël</div>`)+`<figcaption>${s.t}</figcaption><button type="button" aria-label="Retirer">×</button>`;f.querySelector('button').onclick=()=>{sel.splice(k,1);render()};slots.appendChild(f)})}
+function addItem(o,srcEl){
+ const ph=document.createElement('figure');ph.style.visibility='hidden';ph.innerHTML='<div style="height:78px"></div>';
+ if(!sel.length)slots.innerHTML='';slots.appendChild(ph);
+ const go=()=>{sel.push(o);render()};
+ if(srcEl&&slots.getBoundingClientRect().top<innerHeight&&slots.getBoundingClientRect().bottom>0)fly(srcEl,ph,go);
+ else if(srcEl){fly(srcEl,$('.wa'),go)}else go();
+}
+$('#want').onclick=()=>{const d=G[cur];addItem({t:d[2],img:`img/g${d[0]}.webp`},stageImg)};
+function addBuche(i){const n=N[i];
+ // crop the bûche from the real card for the slot
+ const im=card.querySelector('img'),r=n[3],c=document.createElement('canvas');c.width=(r[2]-r[0])*.5;c.height=(r[3]-r[1])*.5;
+ let url=null;try{c.getContext('2d').drawImage(im,r[0]*990/1131,r[1]*1400/1600,(r[2]-r[0])*990/1131,(r[3]-r[1])*1400/1600,0,0,c.width,c.height);url=c.toDataURL('image/webp',.8)}catch(e){}
+ const tmp=new Image();tmp.src=url||'';
+ const sp=spot.getBoundingClientRect();tmp.getBoundingClientRect=()=>sp;
+ addItem({t:n[0]+' · '+n[2],img:url},url?tmp:null)}
+$('#keep').onclick=()=>{upd();const t=$('#insOut');t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(()=>{t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump')},600)};
+$('#bonForm').addEventListener('submit',e=>{e.preventDefault();
+ const lines=['Bonjour Passion Pâtisserie,','Je souhaite commander :'];
+ if(sel.length)sel.forEach(s=>lines.push('· '+s.t));else lines.push('· un gâteau sur mesure');
+ lines.push('Inscription : '+$('#insOut').textContent);
+ const d=$('#date').value;if(d)lines.push('Date : '+new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+ lines.push('Invités : '+$('#parts').value,'Boutique : '+$('#shop').value);
+ const nm=$('#nom').value.trim();if(nm)lines.push('Nom : '+nm.slice(0,60));
+ const m=$('#msg');m.textContent=lines.join('\n');m.classList.add('on');$('#demo').hidden=false;$('#stamp').classList.add('on')});
+const dt=$('#date');const t0=new Date();t0.setDate(t0.getDate()+3);dt.min=t0.toISOString().slice(0,10);
+})();
+</script>
+</body>
+</html>
