@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Olive Coffee · specialty coffee on Surfers Paradise Boulevard (demo)</title>
+<meta name="description" content="Olive Coffee, a small boutique cafe at 3046 Surfers Paradise Boulevard pouring locally roasted specialty coffee, with grab and go breakfast and lunch. Demo website.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#f5f3ec;--white:#fdfcf8;--ink:#2b2d27;--soft:#6f7366;--sage:#aab88f;--sage-d:#5d6a4c;--wood:#d9bf9f;--line:#e3e0d5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sage);color:#fff}
+:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px}
+html{scrollbar-color:var(--sage) var(--wall)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:var(--ink);color:#b9bcae;font-size:.76rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+.demo b{color:#fff;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.badge{display:flex;align-items:center;gap:14px;text-decoration:none}
+.badge i{width:64px;height:64px;border-radius:50%;background:var(--sage);position:relative;flex:none}
+.badge i:after{content:"";position:absolute;inset:16px 7px;background:#fff;-webkit-mask:url(photos/logo-mark.png) center/contain no-repeat;mask:url(photos/logo-mark.png) center/contain no-repeat}
+.badge span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);line-height:1.35}
+nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:.9rem}
+nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,60px);align-items:center;min-height:calc(100vh - 140px);padding-bottom:40px}
+.hero h1{font:400 clamp(2.6rem,5.6vw,5.1rem)/1.02 "Cormorant Garamond",serif;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--sage-d)}
+.hero .lede{margin-top:26px;max-width:30em;font-size:1.06rem;color:#45483f}
+.hero .lede q{font-style:italic;quotes:"“" "”"}
+.facts{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:.92rem;max-width:28em;border-top:1px solid var(--line);padding-top:18px}
+.facts dt{color:var(--soft)}
+.links{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;font-size:.95rem}
+.links a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.links a.alt{color:var(--soft);border-color:var(--line)}
+.stage{position:relative;height:min(78vh,760px);border-radius:2px;overflow:hidden;background:#e9e6dc}
+.stage .bokeh{position:absolute;inset:-40px;background:url(photos/machine.webp) center 30%/cover;filter:blur(18px) saturate(.85) brightness(1.06);transform:scale(1.08)}
+.stage .counter{position:absolute;left:0;right:0;bottom:0;height:34%;background:url(photos/terrazzo.webp) center top/cover;filter:brightness(1.12) saturate(.75);-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.cupwrap{position:absolute;left:50%;bottom:9%;height:78%;aspect-ratio:530/660;transform:translateX(-50%);cursor:grab;touch-action:pan-y}
+.cupwrap:active{cursor:grabbing}
+.cupwrap canvas{width:100%;height:100%;position:relative;z-index:2}
+.cupwrap .shadow{position:absolute;left:12%;right:10%;bottom:-2.5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,20,.42),rgba(40,30,20,0));filter:blur(4px);z-index:1}
+.turn{position:absolute;left:18px;top:16px;z-index:3;font-size:.8rem;color:#3d3a33;letter-spacing:.04em;background:rgba(253,252,248,.82);padding:5px 10px;border-radius:2px}
+.turn b{font-weight:500}
+
+/* pour strip */
+.strip{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:end;padding:10px 0 0}
+.strip img{width:100%;object-fit:cover}
+.strip .a{aspect-ratio:4/5}.strip .b{aspect-ratio:4/5}.strip .c{aspect-ratio:1}
+.strip p{grid-column:1/-1;font:400 clamp(1.5rem,2.8vw,2.3rem)/1.15 "Cormorant Garamond",serif;max-width:24em;margin-top:6px}
+.strip p em{color:var(--sage-d)}
+section{padding:clamp(60px,9vw,120px) 0}
+h2{font:400 clamp(2rem,3.8vw,3.2rem)/1.05 "Cormorant Garamond",serif}
+h2 em{font-style:italic;color:var(--sage-d)}
+.sub{color:var(--soft);max-width:34em;margin-top:12px}
+
+/* wall menu */
+.wallgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);margin-top:44px;align-items:start}
+.wall{background:var(--white);padding:clamp(26px,4vw,48px) clamp(18px,3vw,40px) 30px;box-shadow:0 1px 0 var(--line)}
+.wall button{all:unset;display:block;width:100%;cursor:pointer;padding:16px 0 0}
+.wall button span{display:block;font:400 clamp(.82rem,1.35vw,1.02rem)/1 Jost,sans-serif;letter-spacing:.24em;color:#55574f;padding:0 4px 9px;transition:color .2s}
+.wall button i{display:block;height:7px;background:url(photos/ledge.webp) left center/100% 100% no-repeat;box-shadow:0 3px 4px -2px rgba(80,60,40,.25)}
+.wall button[aria-pressed=true] span,.wall button:hover span{color:var(--ink)}
+.wall button[aria-pressed=true] span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage-d);margin-right:12px;vertical-align:middle;transform:translateY(-1px)}
+.wall small{display:block;margin-top:22px;font-size:.8rem;color:var(--soft);letter-spacing:.02em}
+.plate{position:sticky;top:24px}
+.plate figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e7e3d8}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.plate img.on{opacity:1}
+.plate figcaption{margin-top:12px;font-size:.9rem;color:var(--soft)}
+
+/* cabinet */
+.cab{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:clamp(150px,19vw,250px);gap:14px;margin-top:44px}
+.cab figure{position:relative;overflow:hidden;background:#e6e2d7}
+.cab figure img{width:100%;height:100%;object-fit:cover}
+.cab figure figcaption{position:absolute;left:0;bottom:0;padding:10px 14px;font-size:.84rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45));width:100%}
+.cab .big{grid-row:span 2}
+.glass:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px 420px at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 56%);mix-blend-mode:screen}
+.cabnote{margin-top:18px;color:var(--soft);font-size:.92rem}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.rev blockquote.lead{font:400 clamp(1.8rem,3.4vw,2.9rem)/1.12 "Cormorant Garamond",serif}
+.rev blockquote.lead cite{display:block;margin-top:18px;font:300 .9rem Jost,sans-serif;color:var(--soft)}
+.rev ul{list-style:none;border-top:1px solid var(--line)}
+.rev li{padding:18px 0;border-bottom:1px solid var(--line)}
+.rev li p{font-size:1.02rem}
+.rev li span{display:block;margin-top:6px;font-size:.82rem;color:var(--soft)}
+
+/* app + dogs */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.duo img{width:100%;aspect-ratio:1;object-fit:cover}
+.duo p{margin-top:14px;max-width:30em}
+.steps{margin-top:22px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;padding:12px 0 12px 40px;border-top:1px solid var(--line);position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:10px;font:italic 500 1.3rem "Cormorant Garamond",serif;color:var(--sage-d)}
+
+/* take home */
+.home{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-top:40px}
+.home img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.home div{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 6px 10px}
+.home div p{margin-top:12px;color:#45483f}
+
+/* find */
+.find{background:var(--white)}
+.findgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.findgrid dl{display:grid;grid-template-columns:7.5em 1fr;gap:12px 20px;margin-top:26px}
+.findgrid dt{color:var(--soft)}
+.findgrid .ways a{display:block;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;font-size:1.02rem}
+.findgrid .ways a:last-child{border-bottom:1px solid var(--line)}
+.findgrid .ways a:hover{color:var(--sage-d)}
+footer{padding:34px 0 46px;font-size:.82rem;color:var(--soft);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+@media (max-width:880px){
+  .strip{grid-template-columns:1fr 1fr}.strip .b{grid-column:span 2;order:-1}
+  nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .stage{height:62vh;order:-1}
+  .cupwrap{height:70%;bottom:8%}
+  .wallgrid,.rev,.duo,.findgrid{grid-template-columns:1fr}
+  .plate{position:relative;top:0}
+  .cab{grid-template-columns:1fr 1fr;grid-auto-rows:42vw}
+  .cab .big{grid-column:span 2;grid-row:span 1}
+  .home{grid-template-columns:1fr 1fr}
+  .home div{grid-column:span 2;padding:6px 0}
+}
+@media (prefers-reduced-motion:reduce){.plate img{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Olive Coffee. Not the official site: nothing is sent or ordered.</div>
+
+<div class="wrap">
+<header>
+  <a class="badge" href="#top" aria-label="Olive Coffee"><i></i><span>Surfers Paradise<br>Boulevard</span></a>
+  <nav><a href="#menu">The wall</a><a href="#cabinet">Cabinet</a><a href="#app">Order ahead</a><a href="#find">Find us</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Olive Coffee,<br><em>a small coffee bar</em><br>on the Boulevard.</h1>
+    <p class="lede"><q>A small boutique cafe, pouring locally roasted specialty coffee and serving up grab and go type breakfast and lunch.</q> Social Espresso beans, a white La Marzocco, and a cabinet filled every morning.</p>
+    <dl class="facts">
+      <dt>Where</dt><dd>3046 Surfers Paradise Blvd, Surfers Paradise</dd>
+      <dt>When</dt><dd>7 days, from early morning until midday</dd>
+      <dt>Also</dt><dd>Dogs welcome · dairy-free, vegan &amp; gluten-free options</dd>
+    </dl>
+    <div class="links"><a href="#menu">See what's on the wall</a><a class="alt" href="#app">Order ahead in the app</a></div>
+  </div>
+  <div class="stage" aria-label="Olive Coffee takeaway cup, drag to turn it">
+    <div class="bokeh"></div><div class="counter"></div>
+    <div class="cupwrap" id="cupwrap"><div class="shadow"></div><canvas id="cup" width="530" height="660" role="img" aria-label="Olive Coffee takeaway cup with latte art"></canvas></div>
+    <div class="turn"><b>Drag the cup</b> to turn it</div>
+  </div>
+</div>
+</main>
+</div>
+
+<div class="wrap"><div class="strip">
+  <img class="a" src="photos/machine.webp" alt="Takeaway cups stacked on the white La Marzocco with an olive branch" loading="lazy">
+  <img class="b" src="photos/pour.webp" alt="Milk being poured into a sage green cup" loading="lazy">
+  <img class="c" src="photos/iced-pour.webp" alt="Cold milk poured over ice" loading="lazy">
+  <p>Poured to order on the white La Marzocco, <em>hot in the sage cups, cold over ice.</em></p>
+</div></div>
+
+<section id="menu">
+<div class="wrap">
+  <h2>What's <em>on the wall</em></h2>
+  <p class="sub">The menu lives on the timber ledges behind the counter. Tap a line to see it.</p>
+  <div class="wallgrid">
+    <div class="wall" id="wall">
+      <button data-img="flatwhite" data-cap="Flat white in the sage cup, Social Espresso beans" aria-pressed="true"><span>FLAT WHITE / LATTE / CAPPUCCINO</span><i></i></button>
+      <button data-img="latte-croissant" data-cap="Latte and a croissant from the cabinet" aria-pressed="false"><span>LONG BLACK / MACCHIATO / MOCHA</span><i></i></button>
+      <button data-img="iced-latte" data-cap="Iced latte, the one with the red straw" aria-pressed="false"><span>ICED LATTE / ICED LONG BLACK</span><i></i></button>
+      <button data-img="iced-choc" data-cap="Iced chocolate under a dome lid" aria-pressed="false"><span>FRAPPE COFFEE / CHAI / CHOC / NUTELLA</span><i></i></button>
+      <button data-img="iced-pour" data-cap="Cold milk going over the cold brew" aria-pressed="false"><span>COLD BREW</span><i></i></button>
+      <button data-img="nakedberry" data-cap="Nakedberry smoothie, in the big cup" aria-pressed="false"><span>SMOOTHIES</span><i></i></button>
+      <button data-img="acai" data-cap="Acai with granola, peanut butter on request" aria-pressed="false"><span>ACAI</span><i></i></button>
+      <button data-img="hot-choc" data-cap="Healthy hot chocolate, with a croissant on the side" aria-pressed="false"><span>HOT CHOC / CHAI LATTE</span><i></i></button>
+      <small>Oat, almond, soy, lactose free and skim milk. Extra shot, decaf and syrups on request.</small>
+    </div>
+    <div class="plate">
+      <figure id="plate">
+        <img class="on" src="photos/flatwhite.webp" alt="" data-k="flatwhite">
+        <img src="photos/latte-croissant.webp" alt="" data-k="latte-croissant" loading="lazy">
+        <img src="photos/iced-latte.webp" alt="" data-k="iced-latte" loading="lazy">
+        <img src="photos/iced-choc.webp" alt="" data-k="iced-choc" loading="lazy">
+        <img src="photos/iced-pour.webp" alt="" data-k="iced-pour" loading="lazy">
+        <img src="photos/nakedberry.webp" alt="" data-k="nakedberry" loading="lazy">
+        <img src="photos/acai.webp" alt="" data-k="acai" loading="lazy">
+        <img src="photos/hot-choc.webp" alt="" data-k="hot-choc" loading="lazy">
+      </figure>
+      <figcaption id="cap">Flat white in the sage cup, Social Espresso beans</figcaption>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="cabinet" style="padding-top:0">
+<div class="wrap">
+  <h2>Grab and go, <em>from the cabinet</em></h2>
+  <p class="sub">Breakfast and lunch made that morning, ready to take to the beach or eat at the window.</p>
+  <div class="cab" id="cab">
+    <figure class="big glass"><img src="photos/cabinet.webp" alt="Sandwiches in the Olive Coffee cabinet" loading="lazy"><figcaption>Sandwiches, toasties and wraps</figcaption></figure>
+    <figure><img src="photos/smashed-avo.webp" alt="Smashed avocado on sourdough with feta" loading="lazy"><figcaption>Smashed avo on sourdough</figcaption></figure>
+    <figure><img src="photos/croissant.webp" alt="Toasted croissant to go" loading="lazy"><figcaption>Ham &amp; cheese croissant</figcaption></figure>
+    <figure><img src="photos/burgers.webp" alt="Breakfast burgers with halloumi" loading="lazy"><figcaption>Brekky burgers</figcaption></figure>
+    <figure><img src="photos/cruffins.webp" alt="Cruffins on a board" loading="lazy"><figcaption>Cruffins</figcaption></figure>
+  </div>
+  <p class="cabnote">Fruit &amp; nut toast, granola cups and vegetarian toasties too. Ask at the counter what came out of the oven today.</p>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap rev">
+  <blockquote class="lead">“If you're from Sydney or Melbourne, this is the only place you can get coffee on the GC.”<cite>Andrew Julian, Google review</cite></blockquote>
+  <ul>
+    <li><p>“We ordered 11 coffees and they made them in 15 mins with a smile!!!! Sooo good.”</p><span>Tahu Rakuraku · Google review</span></li>
+    <li><p>“Amazing coffee, and as a cafe manager I'm very fussy with coffee. Great staff, such a good vibe.”</p><span>Shantenei Langdale · Google review</span></li>
+    <li><p>“Amazing food, the taste of the avocado smash was just perfect. Loved the vegetarian toast as well.”</p><span>Binalpreet Kaur · Google review</span></li>
+    <li><p>“Amazing coffee. Super busy, but worth the short wait.”</p><span>Caleb &amp; Stephannie Baker · Google review</span></li>
+  </ul>
+</div>
+</section>
+
+<section id="app" style="padding-top:0">
+<div class="wrap duo">
+  <img src="photos/latte-croissant.webp" alt="Latte and croissant at Olive Coffee" loading="lazy">
+  <div>
+    <h2>Your usual, <em>ready when you arrive</em></h2>
+    <p>Olive takes orders through the My Usual app. Save your coffee once, then order it on the walk over.</p>
+    <ol class="steps">
+      <li>Download My Usual and find Olive Coffee</li>
+      <li>Save your order: size, milk, strength, sugar</li>
+      <li>Tap order, pick it up at the bar</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap duo">
+  <div>
+    <h2>Dog <em>approved</em></h2>
+    <p>Bring the dog, there's room outside. “Lovely and lively atmosphere. Dog approved.” That One Girl, Google review.</p>
+  </div>
+  <img src="photos/dog.webp" alt="A dog waiting outside Olive Coffee" loading="lazy">
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="wrap">
+  <h2>Take one <em>home</em></h2>
+  <div class="home">
+    <img src="photos/luxey.webp" alt="Luxey glass keep cup with sage sleeve" loading="lazy">
+    <img src="photos/shelf.webp" alt="Luxey cups and Nakedberry on the shelf" loading="lazy">
+    <div><h3 style="font:400 1.6rem 'Cormorant Garamond',serif">Luxey cups &amp; Nakedberry</h3><p>Luxey glass keep cups and Nakedberry smoothie packs, on the shelf by the counter.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="find" id="find">
+<div class="wrap findgrid">
+  <div>
+    <h2>Find <em>Olive</em></h2>
+    <dl>
+      <dt>Address</dt><dd>3046 Surfers Paradise Boulevard<br>Surfers Paradise QLD 4217</dd>
+      <dt>Hours</dt><dd>Open 7 days from early morning to midday.<br>Public holiday hours go up on Facebook.</dd>
+      <dt>Seats</dt><dd>15 seats inside and out, takeaway anytime</dd>
+    </dl>
+  </div>
+  <div class="ways">
+    <a href="https://www.google.com/maps/search/?api=1&query=Olive+Coffee+3046+Surfers+Paradise+Blvd" target="_blank" rel="noopener">Directions in Google Maps</a>
+    <a href="https://www.ubereats.com/au/store/olive-coffee/6pR4sZcMTx-QqJit7GwY7g" target="_blank" rel="noopener">Delivery on Uber Eats</a>
+    <a href="https://www.facebook.com/olivecoffeegc/" target="_blank" rel="noopener">Olive Coffee on Facebook</a>
+  </div>
+</div>
+</section>
+
+<div class="wrap"><footer><span>Olive Coffee · 3046 Surfers Paradise Blvd · Gold Coast</span><span>Demo website by JoDev Digital</span></footer></div>
+
+<script>
+/* ---------- the cup: real photo, turned in 3D ---------- */
+(()=>{
+const cv=document.getElementById('cup'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const W=530,H=660,PL=[0.13804194,23.75910306],PR=[-0.167863334,510.725304];
+const CR={cx:263,cy:81,rx:228,ry:52};          // crema ellipse (latte art)
+const TW=2000;                                  // full turn texture width (2*pi)
+let base,clean,tex,rot=0,vel=0,drag=null,dirty=true;
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+Promise.all([load('photos/cup-clean.png'),load('photos/cup-stamp-flat.png'),document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('400 20px Jost')]).then(([c,s])=>{
+  ctx.drawImage(c,0,0);base=ctx.getImageData(0,0,W,H);clean=new Uint8ClampedArray(base.data);
+  // texture around the cup: front stamp (photo) + printed back text
+  const t=document.createElement('canvas');t.width=TW;t.height=H;const g=t.getContext('2d');
+  g.drawImage(s,500,0);                         // stamp covers -pi/2..pi/2
+  const back=(x)=>{g.save();g.translate(x,0);g.fillStyle='#000';g.textAlign='center';
+    g.font='italic 500 44px "Cormorant Garamond"';g.fillText('specialty coffee',0,330);
+    g.font='400 15px Jost';g.letterSpacing='6px';g.fillText('SURFERS PARADISE · GOLD COAST',0,372);
+    g.font='400 13px Jost';g.fillText('LOCALLY ROASTED · POURED TO ORDER',0,404);
+    g.fillRect(-60,430,120,1.4);g.restore()};
+  back(0);back(TW);
+  const id=g.getImageData(0,0,TW,H).data;tex=new Uint8Array(TW*H);
+  for(let i=0;i<TW*H;i++)tex[i]=id[i*4+3];
+  loop();
+});
+function render(){
+  const d=base.data;d.set(clean);
+  const phi=rot,K=TW/(2*Math.PI);
+  for(let y=150;y<600;y++){
+    const l=PL[0]*y+PL[1],r=PR[0]*y+PR[1],cx=(l+r)/2,rad=(r-l)/2;
+    const x0=Math.ceil(l)+2,x1=Math.floor(r)-2,row=y*TW;
+    for(let x=x0;x<=x1;x++){
+      const th=Math.asin((x-cx)/rad);
+      let u=(th-phi+Math.PI)*K;u=((u%TW)+TW)%TW;
+      const a=tex[row+(u|0)];if(!a)continue;
+      const k=1-a/255*.78,p=(y*W+x)*4;
+      d[p]=clean[p]*k+6*(1-k);d[p+1]=clean[p+1]*k+7*(1-k);d[p+2]=clean[p+2]*k+5*(1-k);
+    }
+  }
+  // the latte art turns with the cup
+  const c=Math.cos(phi),s=Math.sin(phi);
+  for(let y=CR.cy-CR.ry;y<=CR.cy+CR.ry;y++){
+    for(let x=CR.cx-CR.rx;x<=CR.cx+CR.rx;x++){
+      const nx=(x-CR.cx)/CR.rx,ny=(y-CR.cy)/CR.ry,rr=nx*nx+ny*ny;
+      if(rr>.86)continue;
+      const f=rr>.74?(.86-rr)/.12:1;             // feather near the rim
+      const sx=(nx*c-ny*s)*CR.rx+CR.cx,sy=(nx*s+ny*c)*CR.ry+CR.cy;
+      const q=((sy|0)*W+(sx|0))*4,p=(y*W+x)*4;
+      d[p]=clean[q]*f+clean[p]*(1-f);d[p+1]=clean[q+1]*f+clean[p+1]*(1-f);d[p+2]=clean[q+2]*f+clean[p+2]*(1-f);
+    }
+  }
+  ctx.putImageData(base,0,0);
+}
+function loop(){
+  if(!drag){vel*=.95;if(Math.abs(vel)>.0004){rot+=vel;dirty=true}}
+  if(dirty){render();dirty=false}
+  requestAnimationFrame(loop);
+}
+const wrap=document.getElementById('cupwrap');
+wrap.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};vel=0;wrap.setPointerCapture(e.pointerId)});
+wrap.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,w=wrap.clientWidth;
+  const dr=dx/(w*.45);rot+=dr;vel=dr*.9;drag.x=e.clientX;dirty=true});
+const end=()=>{drag=null};wrap.addEventListener('pointerup',end);wrap.addEventListener('pointercancel',end);
+// a slow quarter turn as the page scrolls, never on its own
+let lastY=scrollY;addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(scrollY<innerHeight*1.2){rot+=dy*.0022;dirty=true}},{passive:true});
+})();
+
+/* ---------- wall menu ---------- */
+(()=>{
+const btns=[...document.querySelectorAll('#wall button')],imgs=[...document.querySelectorAll('#plate img')],cap=document.getElementById('cap');
+btns.forEach(b=>{const go=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b));imgs.forEach(i=>i.classList.toggle('on',i.dataset.k===b.dataset.img));cap.textContent=b.dataset.cap};
+  b.addEventListener('click',go);b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)go()})});
+})();
+
+/* ---------- light on the cabinet glass follows you ---------- */
+document.querySelectorAll('.glass').forEach(f=>f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect();f.style.setProperty('--gx',(e.clientX-r.left)+'px');f.style.setProperty('--gy',(e.clientY-r.top)+'px')}));
+</script>
+</body>
+</html>
