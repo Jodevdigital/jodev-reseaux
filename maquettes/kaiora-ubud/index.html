@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kaiora Massage and Beauty · Nyuh Kuning, Ubud</title>
+<meta name="theme-color" content="#1d1915">
+<link rel="icon" href="img/logo-or.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{--or:#b98a3e;--or2:#d4a95c;--encre:#2a2420;--nuit:#1d1915;--creme:#f7f2ea;--papier:#fffdf9;--rose:#efd3d6;--gris:#6f665e;--trait:#e4dbcf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--encre);background:var(--creme);font-size:16px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--or);color:#fff}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{position:fixed;right:14px;bottom:14px;z-index:60;background:rgba(29,25,21,.88);color:#e9dcc6;font-size:11px;letter-spacing:.04em;padding:7px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,3vw,40px);color:#fff;transition:background .35s,color .35s}
+header.plein{background:rgba(247,242,234,.94);color:var(--encre);backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.marque{display:flex;align-items:center;gap:11px;text-decoration:none}
+.marque img{height:40px;width:auto}
+.marque b{display:block;font-weight:700;font-size:19px;letter-spacing:.16em;line-height:1}
+.marque small{display:block;font-size:8.5px;letter-spacing:.32em;font-weight:500;margin-top:5px;opacity:.85}
+nav{display:flex;gap:26px;font-size:13px;font-weight:500;letter-spacing:.04em}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1;color:var(--or2)}
+.ouvert{font-size:12px;font-weight:500;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ouvert i{width:7px;height:7px;border-radius:50%;background:#7bbf7a;display:inline-block}
+.ouvert.ferme i{background:#c98a6a}
+/* hero dimmer */
+.scene{height:230vh;position:relative;background:var(--nuit)}
+.cadre{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#0e0c0a}
+.panneau{position:relative;overflow:hidden}
+.panneau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panneau .soir{opacity:var(--d,0)}
+.panneau.g img{object-position:50% 60%}
+.panneau.d img{object-position:40% 55%}
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.texte-hero{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:clamp(26px,6vh,64px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.texte-hero h1{font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.1;letter-spacing:.01em;max-width:15em}
+.texte-hero p{font-size:15px;max-width:30em;margin-top:12px;color:#efe6d8}
+.heure{text-align:right;min-width:220px}
+.heure .h{font-size:clamp(30px,3.2vw,44px);font-weight:300;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+.heure .l{font-size:13px;color:#e9dcc6;margin-top:8px;min-height:2.6em}
+.interrupteur{margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font:500 12px Montserrat;letter-spacing:.06em;padding:9px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px)}
+.interrupteur:hover{background:rgba(255,255,255,.22)}
+.defile{position:absolute;left:50%;top:84px;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--d,0)*3)}
+/* sections */
+section{padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px)}
+.col{max-width:1180px;margin:0 auto}
+h2{font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:.01em}
+.sous{color:var(--gris);max-width:40em;margin-top:10px}
+.offre{background:var(--nuit);color:#f3e9da;padding:22px clamp(18px,5vw,72px)}
+.offre .col{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.offre b{color:var(--or2);font-weight:600}
+.offre a{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--or2);text-decoration:none;border-bottom:1px solid var(--or2)}
+/* treatments, styled like their flyer */
+.soins{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,80px);align-items:start}
+.flyer{background:var(--papier);border:1px solid var(--trait);padding:clamp(24px,3vw,44px);box-shadow:0 30px 60px -40px rgba(60,40,20,.35)}
+.flyer-tete{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--trait);margin-bottom:8px}
+.flyer-tete img{height:54px}
+.flyer-tete b{font-size:22px;letter-spacing:.16em;color:var(--or);display:block;line-height:1}
+.flyer-tete small{font-size:9px;letter-spacing:.3em;color:var(--or);font-weight:500}
+.soin{padding:18px 0;border-bottom:1px solid var(--trait);cursor:pointer}
+.soin:last-child{border-bottom:0}
+.soin .n{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.soin h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:23px;color:#4a3d32;line-height:1.2}
+.soin .t{font-size:12px;color:var(--or);font-weight:600;white-space:nowrap;letter-spacing:.04em}
+.soin p{font-size:14px;color:var(--gris);margin-top:5px}
+.soin.actif h3{color:var(--or)}
+.photo-soin{position:sticky;top:96px}
+.photo-soin figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.photo-soin img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .6s}
+.photo-soin figcaption{font-size:13px;color:var(--gris);margin-top:12px}
+.note-prix{font-size:13px;color:var(--gris);margin-top:16px}
+/* tea */
+.the{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;padding:0;background:#efe7dc}
+.the img{width:100%;height:100%;object-fit:cover}
+.the .txt{padding:clamp(40px,7vw,100px);align-self:center}
+blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.35;color:#4a3d32;margin-top:22px}
+cite{display:block;font-style:normal;font-size:13px;color:var(--gris);margin-top:12px;font-family:Montserrat}
+/* voucher */
+.bon{background:var(--nuit);color:#efe6d8;position:relative;overflow:hidden}
+.bon h2{color:#fff}
+.bon .sous{color:#cbbda8}
+.bon-grille{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,70px);margin-top:40px;align-items:center}
+.champs label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cbbda8;margin:18px 0 6px}
+.champs input,.champs select{width:100%;background:transparent;border:0;border-bottom:1px solid #5a5048;color:#fff;font:400 17px Montserrat;padding:8px 0;border-radius:0}
+.champs select option{color:#222}
+.champs input:focus,.champs select:focus{outline:none;border-color:var(--or2)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;border:0;font:600 14px Montserrat;letter-spacing:.05em;padding:14px 22px;border-radius:2px;cursor:pointer;margin-top:26px}
+.btn:hover{background:#a77a31}
+.btn:active{transform:translateY(1px)}
+.comptoir{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.comptoir>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:blur(4px) brightness(.7);transform:scale(1.04)}
+.support{position:absolute;left:50%;bottom:7%;width:min(74%,520px);transform:translateX(-50%);perspective:1400px}
+.carte{position:relative;background:#fff;aspect-ratio:2.05/1;padding:4.2%;border:solid var(--rose);border-width:clamp(7px,1.3vw,12px);display:grid;grid-template-columns:36% 1fr;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transform-origin:50% 100%;transform:rotateX(9deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.carte .g{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:0}
+.carte .g img{width:44%}
+.carte .g b{font-size:clamp(11px,1.5vw,16px);letter-spacing:.16em;color:var(--or);margin-top:6px;line-height:1}
+.carte .g small{font-size:clamp(5px,.6vw,7px);letter-spacing:.26em;color:var(--or)}
+.carte .g em{font-style:normal;font-size:clamp(5px,.62vw,7.5px);color:#555;margin-top:9%;line-height:1.5}
+.carte .dr{display:flex;flex-direction:column;justify-content:center;padding-left:6%;color:#333}
+.carte .titre{font-size:clamp(14px,2.2vw,25px);font-weight:400;letter-spacing:.01em}
+.carte .bx{border:1px solid #888;border-radius:4px;padding:3% 4%;margin-top:3%;font-size:clamp(7px,.9vw,10px);line-height:1.9}
+.carte .bx span{font-family:'Homemade Apple',cursive;color:#2c3e6e;font-size:1.25em;margin-left:6px;line-height:1}
+.carte .enjoy{font-size:clamp(9px,1.35vw,15px);margin-top:3%;padding-bottom:3%;border-bottom:1px solid #999;display:inline-block}
+.carte .soinc{font-family:'Homemade Apple',cursive;color:#2c3e6e;font-size:clamp(7px,.85vw,10px);margin-top:3%;min-height:1.4em}
+.carte .num{display:flex;gap:10%;font-size:clamp(6px,.75vw,8.5px);margin-top:3%;color:#555}
+.carte .num span{font-family:'Homemade Apple',cursive;color:#2c3e6e}
+.acrylique{position:absolute;inset:-6% -3% -4% -3%;border-radius:3px;background:linear-gradient(115deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 50%,rgba(255,255,255,.12) 70%,rgba(255,255,255,.02) 100%);border:1px solid rgba(255,255,255,.35);pointer-events:none;transform:rotateX(9deg);transform-origin:50% 100%}
+.carte.sort{transform:rotateX(9deg) translateY(-130%) rotate(-3deg);opacity:0}
+.imprime{font-size:13px;color:#cbbda8;margin-top:14px;min-height:1.5em}
+/* boutique */
+.boutique{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:center}
+.boutique img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.liste{margin-top:22px;border-top:1px solid var(--trait)}
+.liste li{list-style:none;padding:13px 0;border-bottom:1px solid var(--trait);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.liste li span{color:var(--gris);font-size:13px;text-align:right}
+/* avis */
+.avis-tete{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.note{font-size:56px;font-weight:300;line-height:1}
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--trait)}
+.avis div{padding:26px 26px 26px 0;border-bottom:1px solid var(--trait)}
+.avis div+div{padding-left:26px;border-left:1px solid var(--trait)}
+.avis p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.35;color:#4a3d32}
+.avis cite{margin-top:12px}
+/* visite */
+.visite{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;padding:0;background:var(--papier)}
+.visite>img{width:100%;height:100%;object-fit:cover;min-height:560px}
+.visite .txt{padding:clamp(40px,6vw,90px)}
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--trait)}
+td:last-child{text-align:right;color:var(--gris)}
+tr.auj td{color:var(--encre);font-weight:600}
+.carte-map{margin-top:24px;aspect-ratio:16/9;width:100%;border:0;filter:grayscale(.3)}
+form.resa{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+form.resa label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:4px}
+form.resa input,form.resa select{width:100%;border:0;border-bottom:1px solid #cdbfae;background:transparent;font:400 16px Montserrat;padding:8px 0;border-radius:0;color:var(--encre)}
+form.resa .plein{grid-column:1/-1}
+.retour{font-size:14px;color:var(--or);min-height:1.4em;grid-column:1/-1}
+footer{background:var(--nuit);color:#bfb2a0;font-size:13px;padding:40px clamp(18px,5vw,72px)}
+footer .col{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:34px}
+@media (max-width:900px){
+ nav{display:none}
+ .cadre{grid-template-columns:1fr}
+ .panneau.d{display:none}
+ .texte-hero{flex-direction:column;align-items:flex-start;gap:16px}
+ .heure{text-align:left;min-width:0}
+ .soins,.boutique,.bon-grille{grid-template-columns:1fr}
+ .comptoir{order:-1;aspect-ratio:5/4}
+ .texte-hero h1{font-size:27px}
+ .texte-hero p{font-size:14px}
+ .photo-soin{position:relative;top:0;order:-1}
+ .photo-soin figure{aspect-ratio:4/3}
+ .the,.visite{grid-template-columns:1fr}
+ .the img{aspect-ratio:4/3;height:auto}
+ .visite>img{min-height:0;aspect-ratio:4/3}
+ .avis{grid-template-columns:1fr}
+ .avis div+div{padding-left:0;border-left:0}
+ form.resa{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+ .ouvert span.l{display:none}
+ .marque img{height:34px}
+ .marque b{font-size:16px}
+ .demo{display:none}
+ .support{width:90%}
+}
+@media (prefers-reduced-motion:reduce){.carte,.photo-soin img{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo by JoDev Digital · not the official site</div>
+
+<header id="tete">
+  <a class="marque" href="#haut" aria-label="Kaiora Massage and Beauty">
+    <img src="img/logo-or.png" alt="">
+    <span><b>KAIORA</b><small>MASSAGE AND BEAUTY</small></span>
+  </a>
+  <nav>
+    <a href="#soins">Treatments</a>
+    <a href="#bon">Gift voucher</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#visite">Visit us</a>
+  </nav>
+  <div class="ouvert" id="ouvert"><i></i><span class="l" id="ouvertTxt">Open today 10 am to 9 pm</span></div>
+</header>
+
+<div class="scene" id="haut">
+  <div class="cadre" id="cadre">
+    <div class="panneau g">
+      <img src="img/salle-jour.jpg" alt="Kaiora treatment room with two massage beds, wood slats and LED light lines">
+      <img class="soir" src="img/salle-soir.jpg" alt="">
+    </div>
+    <div class="panneau d">
+      <img src="img/couloir-jour.jpg" alt="Wood-slat corridor between the treatment rooms">
+      <img class="soir" src="img/couloir-soir.jpg" alt="">
+    </div>
+    <div class="voile"></div>
+    <div class="texte-hero">
+      <div>
+        <h1>Kaiora Massage and Beauty, a day spa in Nyuh Kuning, Ubud</h1>
+        <p>Balinese massage, lava stone, facials, reflexology and body scrub. Walk in or book ahead, every day from 10 am to 9 pm.</p>
+        <button class="interrupteur" id="inter" type="button" aria-pressed="false">Dim the lights</button>
+      </div>
+      <div class="heure">
+        <div class="h" id="hBali">--:--</div>
+        <div class="l" id="hLeg">Bali time</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="offre">
+  <div class="col">
+    <p><b>December offer</b> · 15% off our 2.5-hour treatment, from 1 to 31 December.</p>
+    <a href="#visite">Book your session</a>
+  </div>
+</div>
+
+<section id="soins">
+  <div class="col soins">
+    <div class="photo-soin">
+      <figure><img id="phSoin" src="img/salle-jour.jpg" alt="Kaiora treatment room"><img id="phSoin2" src="img/the.jpg" alt="" style="opacity:0"></figure>
+      <figcaption id="capSoin">Our twin room: two beds for couples massage.</figcaption>
+    </div>
+    <div>
+      <h2>Our treatments</h2>
+      <p class="sous">Everything happens in our rooms on Jl. Raya Nyuh Kuning, between wood, stone and warm light.</p>
+      <div class="flyer" style="margin-top:28px">
+        <div class="flyer-tete"><img src="img/logo-or.png" alt=""><div><b>KAIORA</b><small>MASSAGE AND BEAUTY</small></div></div>
+        <div class="soin actif" data-img="img/salle-jour.jpg" data-cap="Our twin room: two beds for couples massage.">
+          <div class="n"><h3>Traditional Balinese Massage</h3><span class="t">60 min · 90 min</span></div>
+          <p>Long strokes, pressure and stretching in the Balinese way, with warm oil. Alone or as a couple in our twin room.</p>
+        </div>
+        <div class="soin" data-img="img/the.jpg" data-cap="Lava stone and tea, ready on the bench.">
+          <div class="n"><h3>Lava Stone Massage</h3><span class="t">hot stones</span></div>
+          <p>Warm volcanic stones glide with a fresh-smelling oil, the same oil you can take home from our boutique.</p>
+        </div>
+        <div class="soin" data-img="img/couloir-jour.jpg" data-cap="The corridor between our rooms.">
+          <div class="n"><h3>Facial Treatment</h3><span class="t">face · head · hands</span></div>
+          <p>Cleansing, exfoliation, facial massage and moisturising care, with a head, face and hand massage. Tea and fruit afterwards.</p>
+        </div>
+        <div class="soin" data-img="img/salle-jour.jpg" data-cap="Our treatment room.">
+          <div class="n"><h3>Wooden Tools Massage &amp; Facial</h3><span class="t">ritual</span></div>
+          <p>A restorative deep massage with wooden tools to relieve stress and support circulation, followed by a quick facial.</p>
+        </div>
+        <div class="soin" data-img="img/couloir-jour.jpg" data-cap="Wood slats and warm light all the way.">
+          <div class="n"><h3>Reflexology</h3><span class="t">feet</span></div>
+          <p>Pressure points on the feet, perfect after a day of walking or a trail ride around Ubud.</p>
+        </div>
+        <div class="soin" data-img="img/the.jpg" data-cap="Body scrub, then tea.">
+          <div class="n"><h3>Balinese Massage &amp; Body Scrub</h3><span class="t">2 hours</span></div>
+          <p>Full exfoliation followed by a Balinese massage. One guest wrote she felt like she was floating.</p>
+        </div>
+      </div>
+      <p class="note-prix">Prices on our printed list at the front desk. Ask us by email for today's prices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="the">
+  <img src="img/the.jpg" alt="Tea and a lava stone on a wooden tray in the Kaiora room">
+  <div class="txt">
+    <h2>Tea is ready when you come in</h2>
+    <p class="sous">A cup of tea to welcome you, and tea with fresh fruit after your facial.</p>
+    <blockquote>“Beautiful studio for massage, local prices, top quality.”<cite>Google review</cite></blockquote>
+  </div>
+</section>
+
+<section class="bon" id="bon">
+  <div class="col">
+    <h2>Gift voucher</h2>
+    <p class="sous">Our real voucher card from the front desk. Fill it in, and we prepare it for you or for someone you love.</p>
+    <div class="bon-grille">
+      <div class="champs">
+        <label for="vTo">To</label><input id="vTo" maxlength="22" placeholder="Name" autocomplete="off">
+        <label for="vFrom">From</label><input id="vFrom" maxlength="22" placeholder="Your name" autocomplete="off">
+        <label for="vSoin">Treatment</label>
+        <select id="vSoin">
+          <option>Balinese Massage 60 min</option>
+          <option>Balinese Massage 90 min</option>
+          <option>Lava Stone Massage</option>
+          <option>Facial Treatment</option>
+          <option>Reflexology</option>
+          <option>Balinese Massage &amp; Body Scrub</option>
+          <option>Couples Balinese Massage</option>
+        </select>
+        <button class="btn" id="vGo" type="button">Prepare the voucher</button>
+        <p class="imprime" id="vMsg"></p>
+      </div>
+      <div class="comptoir">
+        <img src="img/boutique.jpg" alt="">
+        <div class="support">
+          <div class="carte" id="carte">
+            <div class="g">
+              <img src="img/logo-or.png" alt="">
+              <b>KAIORA</b><small>MASSAGE AND BEAUTY</small>
+              <em>Jl. Raya Nyuh Kuning, Mas, Ubud - Bali</em>
+            </div>
+            <div class="dr">
+              <div class="titre">Gift Voucher</div>
+              <div class="bx">To :<span id="cTo"></span><br>From :<span id="cFrom"></span></div>
+              <div class="enjoy">Enjoy Your Treatment</div>
+              <div class="soinc" id="cSoin"></div>
+              <div class="num">Number <span id="cNum"></span>&nbsp; Expiry <span id="cExp"></span></div>
+            </div>
+          </div>
+          <div class="acrylique"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="boutique">
+  <div class="col boutique">
+    <img src="img/boutique.jpg" alt="Kaiora spa boutique shelves with oils, balms and jewellery under warm light">
+    <div>
+      <h2>Spa boutique</h2>
+      <p class="sous">Liked the oil from your massage? It is on our shelves, next to our balms and jewellery.</p>
+      <ul class="liste">
+        <li>Massage oils <span>the ones we use in the rooms</span></li>
+        <li>Face serums <span>dropper bottles</span></li>
+        <li>Body balms <span>black jars</span></li>
+        <li>Necklaces and bracelets <span>boutique corner</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="avis-tete"><span class="note">5.0</span><div><h2>On Google</h2><p class="sous" style="margin-top:2px">24 reviews, all five stars</p></div></div>
+    <div class="avis">
+      <div><p>“Beautiful studio for massage, local prices, top quality.”</p><cite>Mitchell H.</cite></div>
+      <div><p>Lava stone massage as a walk-in, with an oil that smells fresh and that you can buy.</p><cite>Naomi A., summarised</cite></div>
+      <div><p>Two hours of Balinese massage and exfoliation, and the feeling of floating afterwards.</p><cite>Carmen F., summarised</cite></div>
+    </div>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <img src="img/enseigne.jpg" alt="The gold Kaiora lotus logo on the red brick wall at the entrance">
+  <div class="txt">
+    <h2>Visit us in Nyuh Kuning</h2>
+    <p class="sous">Jl. Raya Nyuh Kuning, Mas, Ubud, Gianyar, Bali 80571. Look for the gold lotus.</p>
+    <table id="horaires"></table>
+    <iframe class="carte-map" loading="lazy" title="Map" src="https://www.google.com/maps?q=Kaiora%20Ubud%20Jl.%20Raya%20Nyuh%20Kuning%20Mas&output=embed"></iframe>
+    <form class="resa" id="resa" novalidate>
+      <div><label for="rN">Name</label><input id="rN" required autocomplete="name"></div>
+      <div><label for="rD">Day</label><input id="rD" type="date" required></div>
+      <div><label for="rS">Treatment</label><select id="rS"><option>Balinese Massage</option><option>Lava Stone Massage</option><option>Facial Treatment</option><option>Reflexology</option><option>Massage &amp; Body Scrub</option><option>Couples Massage</option></select></div>
+      <div><label for="rH">Time</label><select id="rH"></select></div>
+      <div class="plein"><button class="btn" type="submit" style="margin-top:6px">Request a booking</button></div>
+      <p class="retour" id="rRet"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <img src="img/logo-or.png" alt="Kaiora">
+    <span>Kaiora Massage and Beauty · Nyuh Kuning, Mas, Ubud · Daily 10 am to 9 pm</span>
+    <span>Website demo by JoDev Digital</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement, scene=document.getElementById('haut'), cadre=document.getElementById('cadre');
+  const tete=document.getElementById('tete'), inter=document.getElementById('inter'), leg=document.getElementById('hLeg');
+  let manuel=null, d=0, cible=0;
+  function bali(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',weekday:'long',hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return o}
+  function horloge(){
+    const b=bali(); document.getElementById('hBali').textContent=b.hour+':'+b.minute;
+    const h=+b.hour, ouvert=h>=10&&h<21;
+    const o=document.getElementById('ouvert'); o.classList.toggle('ferme',!ouvert);
+    document.getElementById('ouvertTxt').textContent=ouvert?'Open now · until 9 pm':'Closed now · opens 10 am';
+    return h;
+  }
+  const hNow=horloge(); setInterval(horloge,30000);
+  function legende(){
+    leg.textContent = d<.35 ? 'Bali time · the room is ready' : (d<.8 ? 'The lights go down…' : 'Your treatment begins.');
+    inter.textContent = d>.5 ? 'Lights up' : 'Dim the lights'; inter.setAttribute('aria-pressed', d>.5);
+  }
+  function scrollCible(){
+    const r=scene.getBoundingClientRect(), max=scene.offsetHeight-innerHeight;
+    return Math.min(1,Math.max(0,-r.top/(max*.8)));
+  }
+  function boucle(){
+    cible = manuel!==null ? manuel : scrollCible();
+    d += (cible-d)*0.09; if(Math.abs(cible-d)<.001) d=cible;
+    cadre.style.setProperty('--d',d.toFixed(3));
+    legende();
+    tete.classList.toggle('plein', scene.getBoundingClientRect().bottom < 80);
+    requestAnimationFrame(boucle);
+  }
+  addEventListener('scroll',()=>{ if(manuel!==null && Math.abs(scrollCible()-manuel)>.3) manuel=null },{passive:true});
+  inter.addEventListener('click',()=>{ manuel = d>.5 ? 0 : 1 });
+  boucle();
+
+  // treatments: photo follows the hovered line
+  const ph=document.getElementById('phSoin'), ph2=document.getElementById('phSoin2'), cap=document.getElementById('capSoin');
+  let haut=true;
+  document.querySelectorAll('.soin').forEach(s=>{
+    const go=()=>{ document.querySelectorAll('.soin').forEach(x=>x.classList.remove('actif')); s.classList.add('actif');
+      const a=haut?ph2:ph, b=haut?ph:ph2; if(b.getAttribute('src')===s.dataset.img){cap.textContent=s.dataset.cap;return}
+      a.src=s.dataset.img; a.style.opacity=1; b.style.opacity=0; haut=!haut; cap.textContent=s.dataset.cap; };
+    s.addEventListener('mouseenter',go); s.addEventListener('click',go);
+  });
+
+  // voucher
+  const vTo=document.getElementById('vTo'), vFrom=document.getElementById('vFrom'), vSoin=document.getElementById('vSoin');
+  const cTo=document.getElementById('cTo'), cFrom=document.getElementById('cFrom'), cSoin=document.getElementById('cSoin');
+  const carte=document.getElementById('carte'), msg=document.getElementById('vMsg');
+  function maj(){cTo.textContent=vTo.value; cFrom.textContent=vFrom.value; cSoin.textContent=vSoin.value}
+  [vTo,vFrom,vSoin].forEach(e=>e.addEventListener('input',maj)); maj();
+  let n=0;
+  document.getElementById('vGo').addEventListener('click',()=>{
+    if(!vTo.value.trim()||!vFrom.value.trim()){msg.textContent='Write both names on the card first.';(vTo.value.trim()?vFrom:vTo).focus();return}
+    n++; const num='KA-'+String(120+n).padStart(4,'0');
+    const e=new Date(); e.setMonth(e.getMonth()+3);
+    carte.classList.add('sort');
+    setTimeout(()=>{ document.getElementById('cNum').textContent=num; document.getElementById('cExp').textContent=e.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'}); carte.style.transition='none'; carte.classList.remove('sort'); carte.style.transform='rotateX(9deg) translateY(-130%)'; carte.offsetHeight; carte.style.transition=''; carte.style.transform=''; },700);
+    msg.textContent='Voucher '+num+' is in the stand. Demo only: nothing is sent.';
+  });
+
+  // hours + booking demo
+  const jours=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], auj=bali().weekday;
+  document.getElementById('horaires').innerHTML=jours.map(j=>`<tr class="${j===auj?'auj':''}"><td>${j}</td><td>10:00 – 21:00</td></tr>`).join('');
+  const rH=document.getElementById('rH'); for(let h=10;h<=19;h++){['00','30'].forEach(m=>{const o=document.createElement('option');o.textContent=h+':'+m;rH.appendChild(o)})}
+  document.getElementById('resa').addEventListener('submit',ev=>{ev.preventDefault();const r=document.getElementById('rRet');
+    if(!document.getElementById('rN').value.trim()||!document.getElementById('rD').value){r.textContent='Please add your name and the day.';return}
+    r.textContent='Thank you. This is a demo: no request was sent.'});
+})();
+</script>
+</body>
+</html>
