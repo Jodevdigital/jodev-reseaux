@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tuppa, The South Indian Delight · Siolim, Goa</title>
+<meta name="theme-color" content="#1e6b3a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1e6b3a;--green2:#16502b;--wall:#f3efe0;--gold:#c99a2e;--gold2:#e7b740;--brown:#6b2a1e;--red:#a81f24;--ink:#2b2219;--marble:#123b2a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16.5px/1.6 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--gold2);color:var(--brown)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--brown);margin:0}
+.demo{font-size:12.5px;text-align:center;padding:7px 14px;background:var(--brown);color:#f2e6d6;position:relative;z-index:30}
+.demo b{color:var(--gold2);font-weight:600}
+/* mural */
+.mural{position:relative;height:250vh;background:var(--green)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#wall{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:16px clamp(16px,4vw,44px);color:#f5efe0;z-index:2}
+.top img{width:58px;height:58px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.top .nm{font:700 20px/1.1 Fraunces;color:#fff}
+.top .nm small{display:block;font:400 13px Figtree;opacity:.85}
+.top nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+.top nav a{text-decoration:none;color:#f5efe0}
+.top nav a:hover{text-decoration:underline}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(16px,4vw,44px) clamp(20px,4vh,40px);background:linear-gradient(transparent,rgba(20,14,8,.78));color:#fff;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cap h1{color:#fff;font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:15ch}
+.cap p{margin:10px 0 0;max-width:46ch;font-size:16px;opacity:.95}
+.meter{font-size:13px;display:flex;align-items:center;gap:10px;opacity:.95}
+.meter i{display:block;width:120px;height:3px;background:rgba(255,255,255,.3);position:relative}
+.meter i b{position:absolute;left:0;top:0;bottom:0;background:var(--gold2);width:0}
+section{padding:clamp(56px,8vw,110px) clamp(16px,5vw,64px)}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;margin-bottom:12px}
+.lead{max-width:58ch;margin:0 0 30px}
+/* rice of the day */
+.rice{background:var(--wall)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--brown);border-bottom:2px solid var(--brown)}
+.day{padding:16px 12px 18px;border-right:1px solid rgba(107,42,30,.25);position:relative}
+.day:last-child{border-right:0}
+.day .d{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.day .r{font:600 18px/1.2 Fraunces;color:var(--brown);margin-top:8px}
+.day.today{background:var(--green);color:#f5efe0}
+.day.today .r{color:#fff}
+.day.today .d{opacity:1;color:var(--gold2)}
+.day.today::after{content:"today";position:absolute;right:10px;top:12px;font-size:11px;background:var(--gold2);color:var(--brown);padding:1px 7px;border-radius:9px;font-weight:600}
+.rice .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(20px,4vw,60px);align-items:end;margin-bottom:26px}
+.rice .row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.small{font-size:13.5px;opacity:.8}
+/* menu */
+.menu{background:var(--marble);color:#efe9da;background-image:url(photos/menu-card.webp);background-size:0 0}
+.menu h2{color:#f5efe0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:500 14.5px Figtree;padding:9px 16px;border:1px solid rgba(231,183,64,.5);background:transparent;color:#efe9da;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold2);color:var(--brown);border-color:var(--gold2)}
+.panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:start}
+.panel.on{display:grid}
+.panel figure{margin:0;position:sticky;top:20px}
+.panel figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid rgba(231,183,64,.4)}
+.panel figcaption{font-size:13px;margin-top:8px;opacity:.75}
+.grp{margin-bottom:22px}
+.grp h3{font:600 12px Figtree;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin:0 0 8px}
+.li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(239,233,218,.13)}
+.li .n{font-size:16px}
+.li .n small{display:block;font-size:12.5px;opacity:.7}
+.li .p{font-variant-numeric:tabular-nums}
+.li button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(231,183,64,.6);background:transparent;color:var(--gold2);font:600 16px/1 Figtree;cursor:pointer}
+.li button.got{background:var(--gold2);color:var(--brown)}
+.bag{position:sticky;bottom:12px;margin-top:28px;background:#f5efe0;color:var(--ink);padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);z-index:5}
+.bag b{color:var(--brown)}
+.bag button{background:var(--green);color:#fff;border:0;padding:10px 16px;font:600 14px Figtree;cursor:pointer}
+.bag .msg{flex-basis:100%;font-size:12.5px;display:none}
+/* coffee */
+.coffee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;background:#2a1a10;color:#f1e6d3}
+.coffee img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.coffee .tx{padding:clamp(40px,7vw,100px) clamp(20px,5vw,70px);align-self:center}
+.coffee h2{color:var(--gold2)}
+.prices{display:grid;grid-template-columns:1fr auto;gap:6px 24px;max-width:340px;margin-top:20px;font-size:15px}
+.prices span:nth-child(even){font-variant-numeric:tabular-nums}
+/* place */
+.place{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.place .t{grid-column:1/6;align-self:center;padding-right:clamp(0px,3vw,40px)}
+.place .a{grid-column:6/13}
+.place .b{grid-column:1/5}
+.place .c{grid-column:5/9}
+.place .d{grid-column:9/13}
+.place img{width:100%;height:100%;object-fit:cover}
+.place .a img{aspect-ratio:4/3}
+.place .b img,.place .c img,.place .d img{aspect-ratio:3/4}
+.place q{display:block;font:500 22px/1.35 Fraunces;color:var(--red);margin:18px 0 6px;quotes:none}
+/* visit */
+.visit{background:var(--green);color:#f5efe0;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(20px,4vw,60px)}
+.visit h2{color:#fff;grid-column:1/-1}
+.visit .btn{display:inline-block;margin-top:12px;background:var(--gold2);color:var(--brown);padding:11px 18px;text-decoration:none;font-weight:600}
+.visit img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.visit ul{list-style:none;padding:0;margin:0}
+.visit li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+footer{background:var(--brown);color:#f2e6d6;font-size:13px;padding:20px clamp(16px,5vw,64px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){
+ .top nav{display:none}
+ .mural{height:220vh}
+ .days{grid-template-columns:1fr;border-bottom:0}
+ .day{display:flex;justify-content:space-between;align-items:baseline;border-right:0;border-bottom:1px solid rgba(107,42,30,.25);padding:12px 10px}
+ .day .r{margin:0;font-size:17px;text-align:right}
+ .day.today::after{display:none}
+ .rice .row{grid-template-columns:1fr}
+ .panel.on{grid-template-columns:1fr}
+ .panel figure{position:static}
+ .panel figure img{aspect-ratio:16/10}
+ .coffee{grid-template-columns:1fr}
+ .coffee img{min-height:0;aspect-ratio:4/5}
+ .place{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .place .t,.place .a{grid-column:1/-1}
+ .place .b{grid-column:1/2}.place .c{grid-column:2/3}.place .d{grid-column:1/-1}
+ .place .d img{aspect-ratio:4/3}
+ .visit{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Tuppa, with your own photos and your own menu. Not your official site (yet).</div>
+
+<div class="mural" id="mural">
+ <div class="stage">
+  <canvas id="wall" aria-label="The gold mural on Tuppa's wall, painting itself as you scroll"></canvas>
+  <header class="top">
+   <img src="photos/logo.webp" alt="Tuppa logo">
+   <div class="nm">Tuppa<small>The South Indian Delight · Siolim</small></div>
+   <nav><a href="#rice">Rice of the day</a><a href="#menu">Menu</a><a href="#coffee">Filter coffee</a><a href="#visit">Visit</a></nav>
+  </header>
+  <div class="cap">
+   <div><h1>Idli, dosa &amp; filter coffee in Siolim</h1><p>Karnataka-style tiffin, ghee and benne dosas, button idlis and a proper filter coffee, under the green ceiling at Porta Vaddo. Open every day from 8 am.</p></div>
+   <div class="meter"><span id="mt">Scroll: your wall paints itself</span><i><b id="mb"></b></i></div>
+  </div>
+ </div>
+</div>
+
+<section class="rice" id="rice">
+ <div class="row">
+  <div><h2>Rice of the day</h2><p class="lead" style="margin:0">One rice for each day of the week, straight from your menu card. Served with 1 ambadi &amp; chutney, ₹150. The site highlights today's rice on its own, by Goa time.</p></div>
+  <img src="photos/lemon-rice.webp" alt="Rice of the day at Tuppa" loading="lazy">
+ </div>
+ <div class="days" id="days"></div>
+</section>
+
+<section class="menu" id="menu">
+ <h2>The menu</h2>
+ <p class="lead">Every price as printed on your menu card. Tap + to put a dish in the parcel bag: the ₹15 parcel charge is added the way you add it at the counter.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="panels"></div>
+ <div class="bag" id="bag" aria-live="polite"><span id="bagt">Your parcel bag is empty.</span><button type="button" id="bagb">Order for pick-up</button><span class="msg" id="bagm">Demo: nothing is sent. On your real site, the order would reach you on WhatsApp with the pick-up time.</span></div>
+</section>
+
+<section class="coffee" id="coffee">
+ <img src="photos/filter-coffee.webp" alt="Filter coffee at Tuppa" loading="lazy">
+ <div class="tx">
+  <h2>Filter coffee</h2>
+  <p>On Google, "filter coffee" is the dish your guests mention most in their reviews. It comes in the steel tumbler and dabarah, hot or iced.</p>
+  <div class="prices"><span>Filter Coffee</span><span>₹60</span><span>Special Masala Tea</span><span>₹60</span><span>Tea</span><span>₹50</span><span>Iced Filter Coffee</span><span>₹70</span></div>
+ </div>
+</section>
+
+<section class="place">
+ <div class="t">
+  <h2>The place</h2>
+  <p>A green ceiling, brass lamps, a gold mural of temple, church, palms and grinding stone, and the big window over the trees. Downstairs, the namaste wall.</p>
+  <q>namaste · we are one.</q><span class="small">painted on your wall</span>
+ </div>
+ <div class="a"><img src="photos/window-seats.webp" alt="Window tables overlooking the trees" loading="lazy"></div>
+ <div class="b"><img src="photos/hall-busy.webp" alt="A full dining hall" loading="lazy"></div>
+ <div class="c"><img src="photos/tray-dosa.webp" alt="Dosa, idli and vada on a steel tray" loading="lazy"></div>
+ <div class="d"><img src="photos/namaste.webp" alt="The namaste wall" loading="lazy"></div>
+</section>
+
+<section class="visit" id="visit">
+ <h2>Visit Tuppa</h2>
+ <div>
+  <p>Shop no. 655/5B, Porta Vaddo<br>Kudal, Siolim, Goa 403517</p>
+  <p>+91 90520 90817</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tuppa+cafe+Siolim" target="_blank" rel="noopener">Directions</a>
+ </div>
+ <ul>
+  <li>Every day, 8:00 to 21:30</li>
+  <li>Dine-in, drive-through, delivery</li>
+  <li>Parking right opposite</li>
+  <li>Open since 25 January 2026</li>
+ </ul>
+ <img src="photos/night.webp" alt="Tuppa at night: Idli, Dosa, Coffee" loading="lazy">
+</section>
+
+<footer><span>Tuppa, The South Indian Delight, Siolim</span><span>Demo by JoDev Digital, not the official site</span></footer>
+
+<script>
+/* ---------- the mural paints itself (WebGL, real photo + per-pixel paint order) ---------- */
+(function(){
+const cv=document.getElementById('wall'),gl=cv.getContext('webgl',{premultipliedAlpha:false});
+const mural=document.getElementById('mural'),mb=document.getElementById('mb'),mt=document.getElementById('mt');
+const srcs=['photos/wall.webp','photos/wall-clean.webp','photos/wall-time.png'];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let imgs=[],prog=reduce?1:0,target=prog,raf=0;
+if(!gl){cv.replaceWith(Object.assign(new Image(),{src:srcs[0],style:'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'}));return}
+const vs='attribute vec2 p;varying vec2 uv;uniform vec4 fit;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5)*fit.xy+fit.zw;gl_Position=vec4(p,0,1);}';
+const fs='precision mediump float;varying vec2 uv;uniform sampler2D A,B,T;uniform float k;void main(){vec4 a=texture2D(A,uv),b=texture2D(B,uv),t=texture2D(T,uv);float isL=step(.9,t.g),isW=step(.3,t.g)*(1.-isL);float isR=step(.5,t.b)*(1.-isL)*(1.-isW);float m=isL*smoothstep(t.r-.012,t.r,k*1.06-.02)+isW*smoothstep(.9,1.,k)+isR*smoothstep(.88,1.,k);float g=isL*(1.-smoothstep(0.,.05,k*1.06-.02-t.r))*m;vec3 c=mix(b.rgb,a.rgb,m)+vec3(.35,.25,.05)*g;gl_FragColor=vec4(c,1);}';
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+function tex(img,unit,nearest){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);const f=nearest?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+function size(){const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;gl.viewport(0,0,cv.width,cv.height);
+ const ia=4/3,va=w/h;let sx=1,sy=1,ox=0,oy=0;if(va>ia){sy=ia/va;oy=(1-sy)*.42}else{sx=va/ia;ox=Math.min(1-sx,Math.max(0,.585-sx/2))}
+ gl.uniform4f(gl.getUniformLocation(pr,'fit'),sx,sy,ox,oy);draw()}
+function draw(){gl.uniform1f(gl.getUniformLocation(pr,'k'),prog);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function onScroll(){const r=mural.getBoundingClientRect(),span=mural.offsetHeight-innerHeight;target=reduce?1:Math.min(1,Math.max(0,-r.top/(span*.85)));if(!raf)raf=requestAnimationFrame(step)}
+function step(){raf=0;prog+=(target-prog)*.12;if(Math.abs(target-prog)<.001)prog=target;draw();mb.style.width=(prog*100)+'%';mt.textContent=prog>=.999?'Your wall, painted':'Scroll: your wall paints itself';if(prog!==target)raf=requestAnimationFrame(step)}
+Promise.all(srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s}))).then(a=>{imgs=a;tex(a[0],0);tex(a[1],1);tex(a[2],2,true);
+ gl.uniform1i(gl.getUniformLocation(pr,'A'),0);gl.uniform1i(gl.getUniformLocation(pr,'B'),1);gl.uniform1i(gl.getUniformLocation(pr,'T'),2);size();onScroll()});
+addEventListener('resize',size);addEventListener('scroll',onScroll,{passive:true});
+})();
+
+/* ---------- rice of the day, by Goa time ---------- */
+const RICE=[['Sunday','Veggie Palav'],['Monday','Vangi / Brinjal Rice'],['Tuesday','Ghee Rice & Korma or Methi Rice'],['Wednesday','Puliogere Rice'],['Thursday','Lemon Rice'],['Friday','Pudina Rice'],['Saturday','Tomato Rice']];
+const ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000).getDay();
+const days=document.getElementById('days');
+[1,2,3,4,5,6,0].forEach(i=>{const d=document.createElement('div');d.className='day'+(i===ist?' today':'');d.innerHTML='<div class="d"></div><div class="r"></div>';d.querySelector('.d').textContent=RICE[i][0];d.querySelector('.r').textContent=RICE[i][1];days.appendChild(d)});
+
+/* ---------- menu (prices from the printed card) ---------- */
+const MENU=[
+ {t:'Dosa',img:'tray-dosa',cap:'Dosa, idli and vada on the steel tray',g:[
+  ['Classics',[['Plain Dosa',130],['Masala Dosa',150],['Mysore Masala',190],['Set Dosa',170],['Open Dosa Benne',190],['Rava Dosa',160],['Rava Masala Dosa',190]]],
+  ['Ghee specials',[['Ghee Dosa',190],['Ghee Masala Dosa',200],['Ghee Podi Dosa',200],['Ghee Podi Masala Dosa',220],['Ghee Set Dosa',180]]],
+  ['Benne specials',[['Benne Dosa',190],['Benne Masala Dosa',200],['Benne Podi Dosa',200],['Benne Podi Masala Dosa',220],['Benne Set Dosa',180]]],
+  ['Ragi specials',[['Ragi Dosa',180],['Ragi Masala Dosa',200],['Ragi Set Dosa',220],['Ragi Benne Podi Dosa',250],['Ragi Ghee Podi Dosa',250]]],
+  ['Fusion favourites',[['Garlic Ghee Roast',250],['Protein Dosa',250],['Multi-grain Dosa',250],['Neer Dosa',200],['Palak Dosa',250]]]]},
+ {t:'Idli & Vada',img:'idli-vada',cap:'Idli, vada, sambar and chutneys',g:[
+  ['Classics',[['Idli (2 pieces)',120],['Idli (1 piece)',80],['Vada (1 piece)',100],['Vada (2 pieces)',180],['2 Idli + 1 Vada',200],['1 Idli + 1 Vada',150]]],
+  ['Dip idli & vada',[['Dip Idli',140],['Dip Vada',190]]],
+  ['Thatte idli',[['Thatte Idli',120],['Ghee Podi Thatte Idli',180],['Benne Thatte Idli',160],['Dip Thatte Idli',150]]],
+  ['Button idli',[['Button Idli',120],['Ghee Podi Button Idli',180],['Benne Button Idli',150],['Dip Button Idli',150]]]]},
+ {t:'Tiffin',img:'mangalore-buns',cap:'Mangalore buns',g:[
+  ['Tiffin',[['Chow Chow Bath',160],['Sheera',90],['Upma',100],['Poori Bhajji',180],['Bisi Belle Bath',200],['Manglore Buns',140],['Akki Roti',150]]]]},
+ {t:'Combos',img:'tray-top',cap:'A combo on the banana leaf',g:[
+  ['Combos',[['Kids Combo',200,'4 button idli, 1 mini topi dosa, mini chow chow bath'],['Breakfast Combo',250,'1 idli + 1 vada, 1 mini masala dosa, mini chow chow bath'],['Baby Dosa Combo',300,'Garlic ghee roast, benne masala, ghee podi dosa'],['Mini Dosa',220,'2 baby masala dosa'],['Mini Uttapam Combo',250,'1 carrot, 1 onion, 1 tomato']]],
+  ['Evening snacks',[['Golli Bhajji',180],['Garlic Ghee Tawa Idli',200],['Mysore Masala Tawa Idli',150],['Vegetable / Onion / Potato Pakoda',150]]],
+  ['Desserts',[['Godi Payasum',100],['Gajar Halwa',100],['Gulab Jamun',150],['Shavige Payasam',100]]]]},
+ {t:'Drinks',img:'coffee-cups',cap:'Filter coffee, served in steel',g:[
+  ['Hot',[['Filter Coffee',60],['Tea',50],['Special Masala Tea',60],['Bournvita',60],['Horlicks',70],['Hot Chocolate',90]]],
+  ['Juices',[['Watermelon Juice',150],['Muskmelon Juice',150],['Pineapple Juice',150],['Mosambi Juice',170],['Strawberry Juice',180],['Mango Juice',200],['Orange Juice',200],['Mixed Fruit Juice',180]]],
+  ['Milkshakes',[['Banana Milkshake',150],['Muskmelon Milkshake',180],['Chickoo Milkshake',200],['Mango Milkshake',250],['Strawberry Milkshake',250]]]]}];
+const tabs=document.getElementById('tabs'),panels=document.getElementById('panels'),bag=new Map();
+MENU.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=m.t;b.setAttribute('aria-selected',i===0);tabs.appendChild(b);
+ const p=document.createElement('div');p.className='panel'+(i===0?' on':'');p.setAttribute('role','tabpanel');
+ const f=document.createElement('figure');f.innerHTML='<img loading="lazy"><figcaption></figcaption>';f.querySelector('img').src='photos/'+m.img+'.webp';f.querySelector('img').alt=m.cap;f.querySelector('figcaption').textContent=m.cap;p.appendChild(f);
+ const col=document.createElement('div');
+ m.g.forEach(([h,items])=>{const g=document.createElement('div');g.className='grp';const hh=document.createElement('h3');hh.textContent=h;g.appendChild(hh);
+  items.forEach(([n,pr,sub])=>{const r=document.createElement('div');r.className='li';r.innerHTML='<span class="n"></span><span class="p"></span><button type="button" aria-label="Add">+</button>';r.querySelector('.n').textContent=n;if(sub){const s=document.createElement('small');s.textContent=sub;r.querySelector('.n').appendChild(s)}r.querySelector('.p').textContent='₹'+pr;
+   const bt=r.querySelector('button');bt.onclick=()=>{const o=bag.get(n)||{q:0,pr,bt};o.q++;bag.set(n,o);bt.classList.add('got');bt.textContent=o.q;upd()};g.appendChild(r)});col.appendChild(g)});
+ p.appendChild(col);panels.appendChild(p);
+ b.onclick=()=>{[...tabs.children].forEach((x,j)=>x.setAttribute('aria-selected',j===i));[...panels.children].forEach((x,j)=>x.classList.toggle('on',j===i))}});
+function upd(){let q=0,t=0;bag.forEach(o=>{q+=o.q;t+=o.q*o.pr});document.getElementById('bagt').innerHTML=q?`<b>${q}</b> item${q>1?'s':''} · ₹${t} + ₹15 parcel = <b>₹${t+15}</b>`:'Your parcel bag is empty.'}
+document.getElementById('bagb').onclick=()=>{document.getElementById('bagm').style.display='block'};
+</script>
+</body>
+</html>
