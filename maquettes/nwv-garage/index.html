@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NWV Garage · Achat, vente et dépôt-vente de véhicules, canton de Fribourg (maquette)</title>
+<meta name="theme-color" content="#0b0b12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0b0b12;--marine:#2a2766;--marine2:#3b3790;--blanc:#f4f4f6;--gris:#8b8b96;--ligne:#25252f;--rouge:#d8202a;--or:#d7b46a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--marine2) var(--nuit)}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--nuit);color:var(--blanc);line-height:1.55;font-size:17px;overflow-x:hidden}
+::selection{background:var(--marine2);color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.marque{font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;line-height:1}
+.marque small{display:block;font-family:Manrope,sans-serif;font-weight:600;font-size:.32em;letter-spacing:.32em;margin-top:.5em;opacity:.8}
+
+/* --- barre --- */
+.barre{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.barre .marque{font-size:30px;text-decoration:none}
+.barre nav{display:flex;gap:26px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.barre nav a{text-decoration:none;opacity:.85}
+.barre nav a:hover{opacity:1}
+@media(max-width:760px){.barre nav{display:none}}
+
+/* --- le studio --- */
+.studio{position:relative;min-height:100svh;display:grid;grid-template-rows:30vh 1fr;background:#050508;overflow:hidden}
+.plafond{position:relative;width:100%;height:100%}
+.plafond canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.voiture{position:relative;overflow:hidden}
+.voiture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:brightness(var(--lum,.28)) saturate(calc(.6 + var(--lum,.28)*.4));transition:filter .15s linear}
+.voiture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050508 0,rgba(5,5,8,0) 16%,rgba(5,5,8,0) 38%,rgba(5,5,8,.55) 62%,rgba(5,5,8,.94) 100%);pointer-events:none}
+.studio .texte{position:absolute;left:28px;right:28px;bottom:34px;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.studio h1{text-shadow:0 2px 24px rgba(0,0,0,.55);font-size:clamp(34px,4.6vw,64px);font-weight:800;line-height:1.02;letter-spacing:-.02em;max-width:820px}
+.studio h1 span{color:#b9b6ff}
+.studio p{margin-top:14px;color:#c9c9d3;max-width:560px}
+@media(max-width:760px){.studio{grid-template-rows:20vh 44vh auto;min-height:0}.studio .texte{position:relative;left:auto;right:auto;bottom:auto;padding:22px 22px 34px;background:#050508}.voiture img{object-position:center 60%}}
+.interrupteur{display:flex;align-items:center;gap:14px;background:none;border:0;color:#fff;text-align:left}
+.interrupteur .plaque{width:62px;height:94px;border-radius:9px;background:linear-gradient(160deg,#f6f6f4,#d9d9d4);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.08);position:relative;flex:none}
+.interrupteur .bascule{position:absolute;left:14px;right:14px;top:18px;bottom:18px;border-radius:5px;background:linear-gradient(#fff,#e4e4df);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transform-origin:50% 50%;transition:transform .12s;transform:perspective(120px) rotateX(18deg)}
+.interrupteur .bascule::after{content:"";position:absolute;left:50%;top:9px;width:8px;height:3px;margin-left:-4px;border-radius:2px;background:#bbb}
+.interrupteur[aria-pressed="true"] .bascule{transform:perspective(120px) rotateX(-18deg)}
+.interrupteur[aria-pressed="true"] .bascule::after{background:#4caf50;top:auto;bottom:9px}
+.interrupteur b{display:block;font-size:15px}
+.interrupteur em{font-style:normal;font-size:13px;color:#a9a9b6}
+
+/* --- le tour du véhicule --- */
+.tour{padding:110px 28px 90px;background:#0e0e16}
+.tour .in{max-width:1280px;margin:0 auto}
+.entete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.entete p{color:#b8b8c4;max-width:470px}
+.choix{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.choix button{background:none;border:1px solid #34343f;color:#d9d9e2;padding:10px 16px;border-radius:40px;font-size:14px;font-weight:600}
+.choix button[aria-pressed="true"]{background:#fff;color:#0b0b12;border-color:#fff}
+.scene{position:relative;aspect-ratio:1400/1061;max-height:78vh;width:100%;border-radius:6px;overflow:hidden;background:#111;touch-action:pan-y;cursor:grab;user-select:none}
+.scene.prise{cursor:grabbing}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;will-change:opacity,transform}
+.scene .indice{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(10,10,16,.72);backdrop-filter:blur(6px);padding:9px 16px;border-radius:40px;font-size:13px;color:#e3e3ea;display:flex;gap:10px;align-items:center;transition:opacity .4s}
+.scene.vu .indice{opacity:0}
+.sous-scene{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:20px;flex-wrap:wrap}
+.cadran{display:flex;align-items:center;gap:14px;color:#b8b8c4;font-size:14px}
+.cadran svg{width:54px;height:54px}
+.sous-scene .demander{background:var(--marine2);color:#fff;border:0;padding:13px 20px;border-radius:4px;font-weight:700}
+.sous-scene .demander:hover{background:#4a45b0}
+.mention-stock{font-size:13px;color:#7d7d89;margin-top:10px}
+
+/* --- détails --- */
+.details{padding:0 0 100px;background:#0e0e16}
+.bande-details{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,23vw);gap:12px;overflow-x:auto;padding:0 28px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.bande-details figure{scroll-snap-align:start}
+.bande-details img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px}
+.bande-details figcaption{margin-top:8px;font-size:13.5px;color:#a9a9b6}
+
+/* --- services --- */
+.services{background:var(--blanc);color:#111;padding:110px 28px}
+.services .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.services h2{color:#111}
+.services .intro{margin-top:16px;color:#4a4a55;max-width:380px}
+.services ol{list-style:none;counter-reset:s}
+.services li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-top:1px solid #d6d6dc}
+.services li:last-child{border-bottom:1px solid #d6d6dc}
+.services li b{font-size:19px}
+.services li p{color:#4a4a55}
+@media(max-width:860px){.services .in{grid-template-columns:1fr;gap:30px}.services li{grid-template-columns:1fr;gap:4px}}
+
+/* --- reprise : la plaque suisse --- */
+.reprise{padding:110px 28px;background:#0b0b12}
+.reprise .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.reprise .intro{color:#b8b8c4;margin:14px 0 30px;max-width:460px}
+.plaque{--w:min(100%,520px);width:var(--w);aspect-ratio:500/110;background:linear-gradient(180deg,#fff,#f1f1ee);border-radius:10px;border:3px solid #111;box-shadow:0 0 0 5px #fff,0 0 0 6px #bdbdbd,0 20px 40px rgba(0,0,0,.5);display:flex;align-items:center;gap:3.5%;padding:0 4%;color:#111;position:relative;transform:perspective(900px) rotateX(var(--rx,8deg)) rotateY(var(--ry,-6deg));transition:transform .2s ease-out}
+.plaque .ch{width:10%;aspect-ratio:1;background:#d52b1e;position:relative;flex:none;border-radius:2px}
+.plaque .ch::before,.plaque .ch::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transform:translate(-50%,-50%)}
+.plaque .ch::before{width:20%;height:62%}.plaque .ch::after{width:62%;height:20%}
+.plaque .num{flex:1;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:clamp(34px,6.2vw,74px);letter-spacing:.03em;white-space:nowrap;text-align:center;line-height:1}
+.plaque .ct{width:9%;aspect-ratio:5/6;flex:none;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);border:0;background:var(--ecu,linear-gradient(#111 50%,#fff 50%));outline:2px solid #111;outline-offset:-2px}
+.plaque .vis{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9a9a9a)}
+.plaque .vis.g{left:1.3%}.plaque .vis.d{right:1.3%}
+form.fiche{background:#14141e;border:1px solid #262633;border-radius:6px;padding:26px}
+.fiche .rang{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fiche label{display:block;font-size:12.5px;font-weight:600;color:#a9a9b6;margin-bottom:6px;letter-spacing:.02em}
+.fiche input,.fiche select{width:100%;padding:12px 12px;background:#0b0b12;border:1px solid #2e2e3b;border-radius:4px;color:#fff;font:inherit;font-size:16px}
+.fiche input:focus,.fiche select:focus{outline:none;border-color:#7c78ff}
+.fiche .champ{margin-bottom:14px}
+.fiche button{width:100%;margin-top:6px;background:#fff;color:#0b0b12;border:0;padding:15px;border-radius:4px;font-weight:800}
+.fiche button:hover{background:#dcdcff}
+.fiche .petit{font-size:12.5px;color:#7d7d89;margin-top:10px}
+@media(max-width:900px){.reprise .in{grid-template-columns:1fr}}
+
+/* --- carte de visite --- */
+.carte{padding:90px 28px 40px;background:linear-gradient(180deg,#0b0b12,#14133a)}
+.carte .in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.carte .bristol{background:#17164a;border-radius:6px;padding:46px 40px;text-align:center;font-family:Cinzel,serif;color:#e9e8ff;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.carte .bristol .marque{font-size:52px}
+.carte .bristol p{margin-top:22px;font-size:15px;letter-spacing:.04em}
+.carte .bristol .tel{margin-top:16px;font-family:Manrope,sans-serif;font-weight:600}
+.carte .infos h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#b9b6ff;margin-bottom:8px}
+.carte .infos p{color:#d0d0da;margin-bottom:22px}
+.carte .infos .promo{display:flex;gap:14px;align-items:center}
+.carte .infos .promo img{width:84px;border-radius:4px}
+.carte .bas{max-width:1280px;margin:60px auto 0;padding-top:16px;border-top:1px solid #2a2950;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#8b8ab0}
+@media(max-width:860px){.carte .in{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,240%);visibility:hidden;background:#fff;color:#0b0b12;padding:14px 18px;border-radius:6px;font-size:15px;max-width:min(92vw,480px);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility .35s;z-index:50}
+.toast.vu{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.voiture img,.plaque{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="studio" aria-labelledby="t-studio">
+  <div class="barre">
+    <a class="marque" href="#">NWV<small>GARAGE</small></a>
+    <nav aria-label="Navigation principale"><a href="#tour">Véhicules</a><a href="#services">Services</a><a href="#reprise">Reprise</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="plafond"><canvas id="plafond" aria-hidden="true"></canvas></div>
+  <div class="voiture" id="voiture">
+    <img src="img/n7.jpg" alt="Maserati Levante blanche dans le showroom NWV Garage, sous le plafond lumineux en nid d'abeille" width="1400" height="1061">
+  </div>
+  <div class="texte">
+    <div>
+      <h1 id="t-studio">Achat, vente et dépôt-vente de véhicules, <span>dans le canton de Fribourg.</span></h1>
+      <p>NWV Garage, l'excellence automobile : des voitures choisies, préparées et photographiées dans notre showroom. Import et export, entretien et financement.</p>
+    </div>
+    <button class="interrupteur" id="interrupteur" aria-pressed="false" type="button">
+      <span class="plaque"><span class="bascule"></span></span>
+      <span><b>Allumer le showroom</b><em>Le plafond en nid d'abeille</em></span>
+    </button>
+  </div>
+</section>
+
+<section class="tour" id="tour" aria-labelledby="t-tour">
+  <div class="in">
+    <div class="entete">
+      <h2 id="t-tour">Faites le tour de la voiture.</h2>
+      <p>Glissez la photo vers la gauche ou la droite : on tourne autour du véhicule, comme si vous étiez au showroom.</p>
+    </div>
+    <div class="choix" id="choix">
+      <button aria-pressed="true" data-v="lev">Maserati Levante</button>
+      <button aria-pressed="false" data-v="s1">Audi S1 quattro</button>
+      <button aria-pressed="false" data-v="cla">Mercedes-AMG CLA 45</button>
+      <button aria-pressed="false" data-v="cup">SEAT Leon Cupra ST</button>
+    </div>
+    <div class="scene" id="scene" tabindex="0" role="img" aria-label="Photos du véhicule sous plusieurs angles. Glissez ou utilisez les flèches pour tourner.">
+      <img id="imA" alt="" src="img/n7.jpg"><img id="imB" alt="" src="img/n14.jpg" style="opacity:0">
+      <div class="indice">⟷ Glissez pour tourner autour</div>
+    </div>
+    <div class="sous-scene">
+      <div class="cadran"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="#34343f" stroke-width="2"/><g id="aiguille"><rect x="21" y="15" width="12" height="24" rx="5" fill="#fff"/><rect x="23" y="18" width="8" height="5" rx="1.5" fill="#0b0b12"/><circle cx="27" cy="3" r="3" fill="#7c78ff"/></g></svg><span id="vue">Vue de face</span></div>
+      <button class="demander" type="button" data-demo="Démo : sur le vrai site, ce bouton ouvre une demande d'informations pour ce véhicule.">Ce véhicule m'intéresse</button>
+    </div>
+    <p class="mention-stock">Exemples de véhicules passés par notre showroom. Le stock du moment est à jour sur notre Instagram.</p>
+  </div>
+</section>
+
+<section class="details" aria-label="Les détails qu'on photographie">
+  <div class="bande-details">
+    <figure><img src="img/n17.jpg" alt="Jante noire et étrier rouge de la Maserati Levante" loading="lazy" width="1400" height="1061"><figcaption>Levante : jante noire, étrier rouge.</figcaption></figure>
+    <figure><img src="img/n8.jpg" alt="Écran central de la Maserati Levante" loading="lazy" width="1400" height="1061"><figcaption>L'écran de bord de la Levante.</figcaption></figure>
+    <figure><img src="img/n102.jpg" alt="Feu arrière de l'Audi S1" loading="lazy" width="1400" height="1057"><figcaption>S1 quattro : le feu arrière allumé.</figcaption></figure>
+    <figure><img src="img/n173.jpg" alt="Étrier rouge AMG derrière une jante" loading="lazy" width="1400" height="1060"><figcaption>CLA 45 : étriers AMG.</figcaption></figure>
+    <figure><img src="img/n174.jpg" alt="Compteurs de la Mercedes-AMG CLA 45" loading="lazy" width="1400" height="1060"><figcaption>Les compteurs de la CLA 45.</figcaption></figure>
+    <figure><img src="img/n19.jpg" alt="Moteur de la Maserati Levante, capot ouvert" loading="lazy" width="1400" height="1061"><figcaption>Capot ouvert, moteur contrôlé.</figcaption></figure>
+    <figure><img src="img/n15.jpg" alt="Intérieur cuir de la Maserati Levante" loading="lazy" width="1400" height="1061"><figcaption>Intérieur cuir, préparé avant la vente.</figcaption></figure>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="t-services">
+  <div class="in">
+    <div>
+      <h2 id="t-services">Ce que nous faisons.</h2>
+      <p class="intro">Un seul interlocuteur, du premier essai jusqu'aux papiers.</p>
+    </div>
+    <ol>
+      <li><b>Achat et vente</b><p>Des véhicules sélectionnés, contrôlés et présentés dans notre showroom.</p></li>
+      <li><b>Dépôt-vente</b><p>Vous nous confiez votre voiture, nous la présentons et la vendons pour vous.</p></li>
+      <li><b>Import et export</b><p>Vous cherchez un modèle précis ? Nous le trouvons et nous l'importons pour vous.</p></li>
+      <li><b>Entretien</b><p>L'entretien courant de votre véhicule.</p></li>
+      <li><b>Financement</b><p>Nous vous aidons à monter le financement de votre prochaine voiture.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="reprise" id="reprise" aria-labelledby="t-reprise">
+  <div class="in">
+    <div>
+      <h2 id="t-reprise">Votre voiture actuelle, on la reprend ?</h2>
+      <p class="intro">Tapez votre plaque, décrivez le véhicule : nous vous faisons une proposition de reprise ou de dépôt-vente.</p>
+      <div class="plaque" id="plaque" aria-hidden="true"><span class="vis g"></span><span class="ch"></span><span class="num" id="plaque-num">FR·123456</span><span class="ct" id="ecusson"></span><span class="vis d"></span></div>
+    </div>
+    <form class="fiche" id="fiche" novalidate>
+      <div class="rang">
+        <div class="champ"><label for="canton">Canton</label>
+          <select id="canton"><option value="FR" selected>FR, Fribourg</option><option value="VD">VD, Vaud</option><option value="GE">GE, Genève</option><option value="NE">NE, Neuchâtel</option><option value="VS">VS, Valais</option><option value="BE">BE, Berne</option><option value="JU">JU, Jura</option></select></div>
+        <div class="champ"><label for="numero">Numéro de plaque</label><input id="numero" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="off"></div>
+      </div>
+      <div class="rang">
+        <div class="champ"><label for="modele">Marque et modèle</label><input id="modele" placeholder="Audi A3 Sportback"></div>
+        <div class="champ"><label for="annee">Année</label><input id="annee" inputmode="numeric" maxlength="4" placeholder="2019"></div>
+      </div>
+      <div class="rang">
+        <div class="champ"><label for="km">Kilométrage</label><input id="km" inputmode="numeric" placeholder="85 000"></div>
+        <div class="champ"><label for="souhait">Vous souhaitez</label><select id="souhait"><option>Une reprise</option><option>Un dépôt-vente</option><option>Je ne sais pas encore</option></select></div>
+      </div>
+      <div class="champ"><label for="email">Votre email</label><input id="email" type="email" autocomplete="email" placeholder="vous@exemple.ch"></div>
+      <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit">Demander une proposition</button>
+      <p class="petit">Vos données servent uniquement à répondre à votre demande.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="carte" id="contact">
+  <div class="in">
+    <div class="bristol">
+      <div class="marque">NWV<small>GARAGE · L'EXCELLENCE AUTOMOBILE</small></div>
+      <p>Achats / Ventes / Dépôt-vente<br>Importation &amp; Exportation</p>
+      <p class="tel">076 823 26 21 · nwvgarage@gmail.com</p>
+    </div>
+    <div class="infos">
+      <h3>Où nous trouver</h3>
+      <p>Showroom au Bry, canton de Fribourg.</p>
+      <h3>Nos offres</h3>
+      <div class="promo"><img src="img/n1.jpg" alt="Affiche des Black Weeks de NWV Garage" width="1200" height="1312" loading="lazy"><p>Les offres du moment, comme nos Black Weeks de novembre, sont publiées sur Instagram et Facebook.</p></div>
+    </div>
+  </div>
+  <div class="bas"><span>© NWV Garage Sàrl · Fribourg</span><span>Maquette réalisée par JoDev Digital</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toastEl=document.getElementById('toast'); let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('vu');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('vu'),3600);}
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.demo)));
+
+/* ---------- son ---------- */
+let ac=null;
+function audio(){ if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(ac&&ac.state==='suspended')ac.resume(); return ac; }
+function tic(v=.08){const a=audio(); if(!a)return; const t=a.currentTime; const b=a.createBuffer(1,a.sampleRate*.03,a.sampleRate); const c=b.getChannelData(0); for(let i=0;i<c.length;i++) c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,4);
+ const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='highpass'; f.frequency.value=1800; const g=a.createGain(); g.gain.value=v; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);}
+let bourdon=null;
+function bourdonner(on){const a=audio(); if(!a)return;
+ if(on&&!bourdon){const o=a.createOscillator(); o.type='sawtooth'; o.frequency.value=100; const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.value=420; const g=a.createGain(); g.gain.value=0; o.connect(f); f.connect(g); g.connect(a.destination); o.start(); g.gain.linearRampToValueAtTime(.012,a.currentTime+.4); bourdon={o,g};}
+ if(!on&&bourdon){const {o,g}=bourdon; g.gain.linearRampToValueAtTime(0,a.currentTime+.2); o.stop(a.currentTime+.25); bourdon=null;}}
+function clac(){const a=audio(); if(!a)return; const t=a.currentTime; const o=a.createOscillator(); o.type='square'; o.frequency.setValueAtTime(900,t); o.frequency.exponentialRampToValueAtTime(140,t+.04); const g=a.createGain(); g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.06); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+.07);}
+
+/* ---------- le plafond en nid d'abeille ---------- */
+const cv=document.getElementById('plafond'), cx=cv.getContext('2d');
+let W=0,H=0,dpr=1; const hexas=[];
+function construire(){
+  dpr=Math.min(2,devicePixelRatio||1); const r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr;
+  hexas.length=0;
+  const R=1, w=Math.sqrt(3)*R; // hexagones à sommet en haut
+  for(let row=0;row<15;row++){ for(let col=-11;col<=11;col++){
+    const x=col*w+(row%2?w/2:0), z=2.2+row*1.5*R;
+    const pts=[]; for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3; pts.push([x+Math.cos(a)*R*.86, z+Math.sin(a)*R*.86]);}
+    hexas.push({pts,x,z,on:0,cible:0,flick:0,delai:0,eclat:0});
+  }}
+  hexas.sort((a,b)=>b.z-a.z);
+}
+function proj(x,z){ const f=W*.42; return [W/2+x/z*f, H*1.06 - (1/z)*f*1.9]; }
+let mx=-9999,my=-9999;
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-9999;});
+let allume=false;
+function dessinerPlafond(t){
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  const g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#09090d'); g.addColorStop(1,'#050508'); cx.fillStyle=g; cx.fillRect(0,0,W,H);
+  let somme=0;
+  for(const h of hexas){
+    // allumage façon néon : quelques ratés avant de tenir
+    if(h.cible>h.on){ if(t>h.delai){ if(h.flick>0){ if(Math.random()<.22){ h.eclat=h.eclat?0:1; if(h.eclat) tic(.025); h.flick--; } } else { h.on=1; h.eclat=1; } } }
+    else if(h.cible<h.on){ h.on=0; h.eclat=0; }
+    const lum=h.eclat?1:0; somme+=lum;
+    const p=h.pts.map(([x,z])=>proj(x,z)); const c=proj(h.x,h.z);
+    if(c[1]<-40||c[1]>H+40||c[0]<-200||c[0]>W+200) continue;
+    const prof=Math.max(.15,Math.min(1,3.2/h.z));
+    let prox=0; if(mx>-999){const d=Math.hypot(c[0]-mx,c[1]-my); prox=Math.max(0,1-d/140);}
+    cx.beginPath(); cx.moveTo(p[0][0],p[0][1]); for(let k=1;k<6;k++) cx.lineTo(p[k][0],p[k][1]); cx.closePath();
+    if(lum){
+      cx.lineWidth=Math.max(1,7*prof); cx.strokeStyle=`rgba(190,200,255,${.10*prof+.05})`; cx.stroke();
+      cx.lineWidth=Math.max(.8,2.6*prof); cx.strokeStyle=`rgba(255,255,255,${.55+.45*prof})`; cx.stroke();
+    } else {
+      cx.lineWidth=Math.max(.6,2.4*prof); cx.strokeStyle=`rgba(${60+prox*120},${60+prox*120},${72+prox*140},${.5+prox*.4})`; cx.stroke();
+    }
+  }
+  const frac=somme/hexas.length;
+  document.getElementById('voiture').style.setProperty('--lum',(.28+frac*.74).toFixed(3));
+  if(frac>0) { cx.fillStyle=`rgba(180,190,255,${frac*.05})`; cx.fillRect(0,0,W,H); }
+}
+function boucle(t){ dessinerPlafond(t); requestAnimationFrame(boucle); }
+construire(); addEventListener('resize',construire); requestAnimationFrame(boucle);
+const inter=document.getElementById('interrupteur');
+inter.addEventListener('click',()=>{
+  audio(); clac(); allume=!allume; inter.setAttribute('aria-pressed',allume);
+  inter.querySelector('b').textContent=allume?'Éteindre le showroom':'Allumer le showroom';
+  const t0=performance.now();
+  hexas.forEach(h=>{ h.cible=allume?1:0; if(allume){ h.delai=t0+(reduit?0:Math.random()*900+ (h.z*25)); h.flick=reduit?0:1+Math.floor(Math.random()*4); } });
+  bourdonner(allume);
+});
+
+/* ---------- le tour du véhicule ---------- */
+const VEH={
+  lev:{n:[7,14,16,11,3,12,13,20,21], nom:'Maserati Levante'},
+  s1:{n:[110,105,101,116,114,109,113,100], nom:'Audi S1 quattro'},
+  cla:{n:[163,167,159,157,156,170,171], nom:'Mercedes-AMG CLA 45'},
+  cup:{n:[147,144,149,150,142,143,152,154], nom:'SEAT Leon Cupra ST'}
+};
+const scene=document.getElementById('scene'), imA=document.getElementById('imA'), imB=document.getElementById('imB');
+const aig=document.getElementById('aiguille'), vue=document.getElementById('vue');
+let v='lev', frames=[], pos=0, vit=0, glisse=null, cible=null;
+function charger(k){
+  v=k; frames=VEH[k].n.map(i=>{const im=new Image(); im.src='img/n'+i+'.jpg'; im.decoding='async'; return im;});
+  pos=0; vit=0; cible=0; rendre(true);
+  scene.setAttribute('aria-label',`${VEH[k].nom} : photos sous ${frames.length} angles. Glissez ou utilisez les flèches pour tourner.`);
+}
+function nomVue(p,n){const a=p/(n-1); if(a<.12) return 'Vue de face'; if(a<.45) return 'Trois-quarts avant'; if(a<.62) return 'Profil'; if(a<.88) return 'Trois-quarts arrière'; return 'Vue arrière';}
+let dernier=-1;
+function rendre(force){
+  const n=frames.length; pos=Math.max(0,Math.min(n-1,pos));
+  const i=Math.floor(pos), f=pos-i, j=Math.min(n-1,i+1);
+  if(force||imA.dataset.i!=i){ imA.src=frames[i].src; imA.dataset.i=i; }
+  if(force||imB.dataset.i!=j){ imB.src=frames[j].src; imB.dataset.i=j; }
+  const o=Math.max(0,Math.min(1,(f-.36)/.28)); imB.style.opacity=(o*o*(3-2*o)).toFixed(3);
+  const dec=reduit?0:f*-2.2; imA.style.transform=`translateX(${dec}%) scale(1.02)`; imB.style.transform=`translateX(${(1-f)*2.2}%) scale(1.02)`;
+  const angle=pos/(n-1)*180; aig.setAttribute('transform',`rotate(${angle} 27 27)`);
+  vue.textContent=nomVue(pos,n);
+  const r=Math.round(pos); if(r!==dernier){ if(dernier>=0) tic(.03); dernier=r; }
+}
+scene.addEventListener('pointerdown',e=>{ audio(); glisse={x:e.clientX,p:pos,t:performance.now(),vx:0}; scene.setPointerCapture(e.pointerId); scene.classList.add('prise','vu'); cible=null; });
+scene.addEventListener('pointermove',e=>{ if(!glisse) return; const w=scene.clientWidth; const now=performance.now();
+  const np=glisse.p-(e.clientX-glisse.x)/w*(frames.length-1)*1.15; glisse.vx=(np-pos)/Math.max(8,now-glisse.t)*16; glisse.t=now; pos=np; rendre(); });
+function lacher(){ if(!glisse) return; vit=glisse.vx; glisse=null; scene.classList.remove('prise'); }
+scene.addEventListener('pointerup',lacher); scene.addEventListener('pointercancel',lacher);
+scene.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){cible=Math.min(frames.length-1,Math.round(pos)+1); e.preventDefault();} if(e.key==='ArrowLeft'){cible=Math.max(0,Math.round(pos)-1); e.preventDefault();} scene.classList.add('vu'); });
+function inertie(){
+  if(!glisse){
+    if(Math.abs(vit)>.002){ pos+=vit; vit*=.9; if(pos<0||pos>frames.length-1){ vit*=-.3; } rendre(); }
+    else { const c=cible??Math.round(pos); const d=c-pos; if(Math.abs(d)>.002){ pos+=d*.16; rendre(); } else if(cible!==null){ pos=c; cible=null; rendre(); } }
+  }
+  requestAnimationFrame(inertie);
+}
+requestAnimationFrame(inertie);
+document.querySelectorAll('#choix button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#choix button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); charger(b.dataset.v);
+}));
+charger('lev');
+
+/* ---------- la plaque ---------- */
+const ECUS={FR:'linear-gradient(#111 50%,#fff 50%)',VD:'linear-gradient(#fff 50%,#2f8f3a 50%)',GE:'linear-gradient(90deg,#f6c500 50%,#c8102e 50%)',NE:'linear-gradient(90deg,#2f8f3a 33%,#fff 33% 66%,#c8102e 66%)',VS:'linear-gradient(90deg,#fff 50%,#c8102e 50%)',BE:'linear-gradient(135deg,#c8102e 50%,#f6c500 50%)',JU:'linear-gradient(90deg,#fff 30%,#c8102e 30% 40%,#fff 40% 50%,#c8102e 50%)'};
+const canton=document.getElementById('canton'), numero=document.getElementById('numero'), pn=document.getElementById('plaque-num'), ecu=document.getElementById('ecusson'), plaque=document.getElementById('plaque');
+function majPlaque(){ const n=(numero.value.replace(/\D/g,'')||'123456').slice(0,6); numero.value=numero.value.replace(/\D/g,'').slice(0,6);
+  pn.textContent=`${canton.value}·${n}`; ecu.style.setProperty('--ecu',ECUS[canton.value]); }
+canton.addEventListener('change',()=>{majPlaque(); clac();}); numero.addEventListener('input',majPlaque); majPlaque();
+document.getElementById('reprise').addEventListener('pointermove',e=>{ if(reduit) return; const r=plaque.getBoundingClientRect(); const dx=(e.clientX-(r.left+r.width/2))/innerWidth, dy=(e.clientY-(r.top+r.height/2))/innerHeight;
+  plaque.style.setProperty('--ry',(dx*22).toFixed(2)+'deg'); plaque.style.setProperty('--rx',(-dy*22).toFixed(2)+'deg'); });
+document.getElementById('fiche').addEventListener('submit',e=>{ e.preventDefault(); if(e.target.site_web.value) return;
+  toast('Démo : sur le vrai site, votre demande de reprise arrive au garage, qui vous répond par email. Ici, rien n\'est envoyé.'); });
+})();
+</script>
+</body>
+</html>
