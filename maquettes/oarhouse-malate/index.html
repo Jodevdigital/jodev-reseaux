@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Oarhouse Pub of Manila · Malate, since 1977</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The Oarhouse, Malate's bar and restaurant since 1977. Boondocks drafts on tap, good food, and reservations for birthdays, barkada nights and private events.">
+<meta name="theme-color" content="#0f0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d3141c;--ink:#0f0d0c;--ink2:#1a1614;--cream:#f3ece2;--mute:#a99f95;--line:rgba(243,236,226,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--cream);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+html{scrollbar-color:#3a322d var(--ink)}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+.demo{background:#000;color:#bbb;font-size:.75rem;text-align:center;padding:.5rem 1rem;border-bottom:1px solid #222}
+.demo b{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.lbl{font-family:Oswald,sans-serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:1.5rem;height:74px}
+.badge{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--red);display:grid;place-items:center;text-align:center;font-family:Oswald;color:var(--red);line-height:.86;text-decoration:none;flex:none}
+.badge span{display:block;font-weight:600}
+.badge .t{font-size:.42rem;letter-spacing:.12em}.badge .o{font-size:.98rem;letter-spacing:.02em}.badge .h{font-size:.62rem;letter-spacing:.04em}.badge .e{font-size:.32rem;color:#fff;letter-spacing:.14em;margin-top:.12rem}
+header nav{margin-left:auto;display:flex;gap:1.8rem;font-family:Oswald;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase}
+header nav a{color:var(--cream);text-decoration:none;opacity:.8}
+header nav a:hover{opacity:1}
+.cta{background:var(--red);color:#fff;text-decoration:none;font-family:Oswald;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;padding:.75rem 1.1rem;border-radius:2px;border:0;cursor:pointer;display:inline-block}
+
+/* hero / tap */
+.hero{padding:clamp(2rem,5vw,3.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero .grid{display:grid;grid-template-columns:1fr minmax(320px,470px);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+h1{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2.6rem,5.6vw,4.9rem);line-height:.98;letter-spacing:-.01em}
+.script{font-family:"Mr Dafoe",cursive;color:var(--cream);font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin-top:1rem;opacity:.92}
+.hero p.lead{color:#cfc5bb;max-width:33rem;margin-top:1.3rem;font-size:1.02rem}
+.pick{margin-top:2.2rem;border-top:1px solid var(--line)}
+.pick button{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem 0;cursor:pointer;text-align:left}
+.pick b{font-family:Oswald;font-weight:500;font-size:1.08rem;letter-spacing:.06em;text-transform:uppercase}
+.pick small{color:var(--mute);font-size:.82rem}
+.pick button[aria-pressed=true] b{color:var(--red)}
+.pick button[aria-pressed=true] small{color:var(--cream)}
+.pour{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+.pourbtn{user-select:none;-webkit-user-select:none;touch-action:none}
+.pourbtn[disabled]{opacity:.45;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--cream);font-family:Oswald;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;padding:.72rem 1rem;border-radius:2px;cursor:pointer}
+.ghost[hidden]{display:none}
+.meter{font-family:Oswald;font-size:.8rem;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+
+.stage{position:relative;aspect-ratio:1050/1400;width:100%;border-radius:2px;overflow:hidden;background:#2a1a12;box-shadow:0 30px 70px rgba(0,0,0,.55);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.handle{position:absolute;left:62.76%;top:24.57%;width:4%;height:9.86%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.stage.pull .handle{transform:perspective(260px) rotateX(-52deg) translateY(6%);transition-duration:.18s}
+.stream{position:absolute;left:66.95%;top:45.9%;width:1.25%;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);height:0;background:url(photos/stream.webp) 0 0/100% 120px repeat-y;border-radius:0 0 3px 3px;opacity:0;filter:saturate(1.1);pointer-events:none}
+.stage.pull .stream{opacity:.9}.stream{filter:var(--beer,none)}
+.glass{position:absolute;left:56.38%;top:50.71%;width:22.19%;height:40%;pointer-events:none}
+.glass:before{content:"";position:absolute;left:-12%;right:-12%;bottom:-2.5%;height:7%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);}
+.glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.glass .full{clip-path:inset(100% 0 0 0)}
+.glass .full,.flyer{filter:var(--beer,none)}
+.stage .hint{position:absolute;left:1rem;bottom:1rem;right:1rem;font-family:Oswald;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none}
+.round{margin-top:1rem;min-height:3.4rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.9rem}
+.round .lbl{margin-right:.4rem}
+.round .chip{display:flex;align-items:center;gap:.4rem;background:var(--ink2);border:1px solid var(--line);border-radius:30px;padding:.25rem .7rem .25rem .3rem;font-size:.8rem}
+.round .chip img{width:16px;height:38px;object-fit:contain}
+.flyer{position:fixed;z-index:60;pointer-events:none;object-fit:contain}
+
+/* story */
+.story{border-top:1px solid var(--line);padding:clamp(4rem,9vw,7rem) 0}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+h2{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(2rem,4vw,3.3rem);line-height:1.02}
+.story p{color:#cfc5bb;margin-top:1.2rem;max-width:32rem}
+.photos{display:grid;grid-template-columns:1.1fr .9fr;gap:.8rem}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.photos .a{grid-row:span 2;aspect-ratio:3/4}
+.photos .b,.photos .c{aspect-ratio:4/3}
+.dates{display:flex;gap:2.5rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.dates div b{display:block;font-family:"Playfair Display";font-weight:900;font-size:2.2rem;color:var(--red);line-height:1}
+.dates div span{font-size:.85rem;color:var(--mute)}
+
+/* reservations */
+.res{background:var(--ink2);border-top:1px solid var(--line);padding:clamp(4rem,9vw,7rem) 0}
+.res .head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem}
+.res .head p{color:#cfc5bb;max-width:28rem}
+.rgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start}
+.rates{border:1px solid rgba(211,20,28,.55);border-radius:6px;overflow:hidden;position:relative}
+.rates .th{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(#7a0a0e,#4b0508);font-family:Oswald;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+.rates .th div{padding:.8rem 1rem;text-align:center}
+.rates button{display:grid;grid-template-columns:1fr 1fr;width:100%;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;position:relative;z-index:1;font-family:Oswald;font-size:1.05rem;letter-spacing:.03em}
+.rates button div{padding:.72rem 1rem;text-align:center}
+.rates button[aria-pressed=true]{color:#fff}
+.bar{position:absolute;top:0;left:0;right:0;background:var(--red);z-index:0;transition:transform .45s cubic-bezier(.3,1.25,.45,1),height .3s;pointer-events:none}
+.ctl{margin-top:1.6rem}
+.step{display:flex;align-items:center;gap:1rem;margin-top:.6rem}
+.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;cursor:pointer}
+.step output{font-family:"Playfair Display";font-weight:900;font-size:2.6rem;min-width:3ch;text-align:center;line-height:1}
+.step span{color:var(--mute);font-size:.9rem}
+.occ{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.occ button{background:none;border:1px solid var(--line);border-radius:30px;padding:.5rem .9rem;font-size:.85rem;cursor:pointer}
+.occ button[aria-pressed=true]{border-color:var(--red);color:#fff;background:rgba(211,20,28,.18)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.4rem}
+.two label{display:block}
+.two input,.two select{width:100%;background:transparent;border:0;border-bottom:1px solid #6b615a;padding:.55rem 0;color:var(--cream);margin-top:.3rem}
+.two select option{color:#111}
+.two input::-webkit-calendar-picker-indicator{filter:invert(1)}
+.space{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.space img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.space img.on{opacity:1}
+.space figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.8));font-family:"Mr Dafoe";font-size:1.7rem;color:#fff;z-index:2}
+.slip{margin-top:1rem;border:1px solid var(--line);border-radius:2px;padding:1rem 1.1rem;font-size:.95rem}
+.slip b{display:block;font-family:"Playfair Display";font-size:1.9rem;color:var(--red);line-height:1.1;margin:.2rem 0 .3rem}
+.slip .cta{width:100%;margin-top:.9rem;text-align:center}
+.note{font-size:.74rem;color:var(--mute);margin-top:.6rem}
+
+/* food */
+.food{padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:.8rem;margin-top:2rem}
+.fgrid figure{position:relative;overflow:hidden;border-radius:2px}
+.fgrid img{width:100%;height:100%;object-fit:cover}
+.fgrid figcaption{position:absolute;left:.8rem;bottom:.8rem;font-family:Oswald;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:.35rem .6rem}
+.fgrid .a{aspect-ratio:1/1}.fgrid .b{aspect-ratio:3/4}
+
+/* visit */
+.visit{border-top:1px solid var(--line);padding:clamp(4rem,9vw,6.5rem) 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.visit dl{margin-top:1.8rem;border-top:1px solid var(--line)}
+.visit dl div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.visit dt{font-family:Oswald;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding-top:.15rem}
+.visit img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+footer{border-top:1px solid var(--line);color:#7d736b;font-size:.78rem;padding:1.4rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{color:var(--cream)}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,calc(100% + 2rem));opacity:0;visibility:hidden;background:var(--cream);color:var(--ink);padding:.8rem 1.1rem;border-radius:2px;font-size:.85rem;z-index:70;transition:transform .35s,opacity .35s;max-width:calc(100% - 2rem)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+@media(max-width:900px){header nav{display:none}.cta.h{margin-left:auto}.hero .grid,.story .grid,.rgrid,.visit .grid{grid-template-columns:1fr}.stage{max-width:470px;margin:0 auto}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.visit dl div{grid-template-columns:1fr;gap:.2rem}.dates{gap:1.5rem}.rates button{font-size:.95rem}.rates button div,.rates .th div{padding:.65rem .5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> made by JoDev Digital for The Oarhouse, with photos from your Facebook page. Nothing on this page is sent to anyone.</div>
+<header><div class="wrap">
+ <a class="badge" href="#top" aria-label="The Oarhouse, home"><span><span class="t">THE</span><span class="o">OAR</span><span class="h">HOUSE</span><span class="e">ESTD. 1977</span></span></a>
+ <nav aria-label="Main"><a href="#tap">On tap</a><a href="#story">Since 1977</a><a href="#reserve">Reservations</a><a href="#visit">Find us</a></nav>
+ <a class="cta h" href="#reserve">Reserve your date</a>
+</div></header>
+
+<main id="top">
+<section class="hero" id="tap">
+ <div class="wrap grid">
+  <div>
+   <h1>Malate's bar<br>since 1977.</h1>
+   <p class="script">Good people, good drinks, great times</p>
+   <p class="lead">The Oarhouse Pub of Manila, on Jorge Bocobo Street. Opened by a retired US Navy pilot and still pouring for the neighbourhood. Pick a Boondocks draft and pull it yourself.</p>
+   <div class="pick" id="pick" role="group" aria-label="Boondocks on tap"></div>
+   <div class="pour">
+    <button class="cta pourbtn" id="pourbtn" type="button">Hold to pour</button>
+    <button class="ghost" id="serve" type="button" hidden>Slide it down the bar</button>
+    <span class="meter" id="meter" aria-live="polite"></span>
+   </div>
+  </div>
+  <div>
+   <div class="stage" id="stage" aria-label="Our Boondocks tap. Press and hold to pour.">
+    <img class="bg" src="photos/tap.jpg" alt="The Boondocks tap tower at the Oarhouse bar, in front of the brick wall and the Metropolis poster" width="1050" height="1400">
+    <img class="handle" src="photos/handle.png" alt="">
+    <div class="stream" id="stream"></div>
+    <div class="glass" id="glass"><img class="empty" src="photos/glass-empty.webp" alt=""><img class="full" id="full" src="photos/glass.webp" alt=""></div>
+    <div class="hint" id="hint">Press and hold on the tap</div>
+   </div>
+   <div class="round" id="round" aria-live="polite"><span class="lbl">Your round</span><span class="meter" id="none">Nothing poured yet</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="story" id="story">
+ <div class="wrap grid">
+  <div>
+   <span class="lbl">The Oarhouse · Estd. 1977</span>
+   <h2 style="margin-top:.8rem">A landmark bar in Malate</h2>
+   <p>The Oarhouse was founded in 1977 by Charles "Chuck" Monroe, a retired US Navy pilot. Brick walls, framed jazz prints, the flag on the wall and the long wooden bar with its stools: regulars come back for the same seat.</p>
+   <p>Downstairs for the bar, the mezzanine for your group. Good drinks, great food, better company.</p>
+   <div class="dates"><div><b>1977</b><span>Opened in Malate</span></div><div><b>751</b><span>Facebook reviews</span></div><div><b>94%</b><span>Recommend us</span></div></div>
+  </div>
+  <div class="photos">
+   <img class="a" src="photos/bar-stools.webp" alt="The long wooden bar with its stools" loading="lazy">
+   <img class="b" src="photos/flag-table.webp" alt="Philippine flag above a round table" loading="lazy">
+   <img class="c" src="photos/coltrane.webp" alt="John Coltrane prints on the brick wall" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="res" id="reserve">
+ <div class="wrap">
+  <div class="head"><div><span class="lbl">Your special occasions, our special place</span><h2 style="margin-top:.8rem">Reservation rates</h2></div><p>Set the size of your group: the table shows your minimum consumable. Birthdays, corporate events, barkada gatherings, private parties.</p></div>
+  <div class="rgrid">
+   <div>
+    <div class="rates" id="rates"><div class="th"><div>Group size / event</div><div>Minimum consumable</div></div><div class="bar" id="bar"></div></div>
+    <div class="ctl">
+     <span class="lbl">Guests</span>
+     <div class="step"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="gn">10</output><button type="button" id="plus" aria-label="More guests">+</button><span id="gl"></span></div>
+    </div>
+    <div class="ctl"><span class="lbl">Occasion</span><div class="occ" id="occ" role="group" aria-label="Occasion"></div></div>
+    <div class="two"><label><span class="lbl">Date</span><input type="date" id="d"></label><label><span class="lbl">Time</span><select id="t"><option>5:00 PM</option><option>6:00 PM</option><option selected>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select></label></div>
+   </div>
+   <div>
+    <figure class="space" id="space"><figcaption id="scap"></figcaption></figure>
+    <div class="slip" aria-live="polite"><span class="lbl">Your reservation</span><b id="min"></b><span id="sum"></span>
+     <button class="cta" type="button" id="send">Reserve this date</button>
+     <p class="note">Demo only: on your real site this request reaches you by email or text.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="food">
+ <div class="wrap">
+  <h2>From the kitchen and the bar</h2>
+  <div class="fgrid">
+   <figure class="a"><img src="photos/burgers.webp" alt="Burgers and fries lined up on the bar" loading="lazy"><figcaption>Burgers &amp; fries</figcaption></figure>
+   <figure class="b"><img src="photos/bottles.webp" alt="Bottles lined up behind the bar" loading="lazy"><figcaption>Behind the bar</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap grid">
+  <div>
+   <h2>Find us on Jorge Bocobo</h2>
+   <dl>
+    <div><dt>Address</dt><dd>1688 Jorge Bocobo Street, Malate, Manila 1004</dd></div>
+    <div><dt>Call / text</dt><dd>0968 542 9580</dd></div>
+    <div><dt>Messenger</dt><dd>Oarhouse Pub of Manila</dd></div>
+   </dl>
+  </div>
+  <img src="photos/sign.webp" alt="The lit OARHOUSE sign over the roof tiles" loading="lazy">
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span><b>The Oarhouse Pub of Manila</b> · Estd. 1977 · Malate</span><span>Demo by JoDev Digital, not the official website.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3800)};
+
+/* ---------- the tap ---------- */
+const BEERS=[['Summer Ale','5.2% ABV','brightness(1.06) saturate(.95)'],['Strong Ale','8.5% ABV','brightness(.82) saturate(1.25) contrast(1.05)'],['Session Ale','5.4% ABV','none'],['Wheat Ale','5.4% ABV','brightness(1.12) saturate(.62) sepia(.12)']];
+let beer=0,level=0,pouring=false,full=false,raf=0,last=0,tick=0,rounds=[];
+const stage=$('#stage'),fullImg=$('#full'),stream=$('#stream'),glass=$('#glass'),btn=$('#pourbtn'),serve=$('#serve'),meter=$('#meter'),hint=$('#hint');
+BEERS.forEach(([n,a],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${n}</b><small>${a}</small>`;b.onclick=()=>{if(level>0&&!full)return;beer=i;paint();sync()};$('#pick').appendChild(b)});
+function sync(){[...$('#pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===beer));document.documentElement.style.setProperty('--beer',BEERS[beer][2])}
+// geometry in % of the stage image: glass top 50.71, height 40; spout tip at 45.86
+const GT=50.71,GH=40,SPOUT=45.9,BASE=.83; // beer surface starts near the glass base
+function paint(){const lv=Math.min(1,level);const top=(1-lv)*100; // clip from top
+ fullImg.style.clipPath=`inset(${top}% 0 0 0)`;
+ const surf=GT+GH*Math.min(top/100,BASE);stream.style.height=Math.max(0,surf-SPOUT)+'%';
+ meter.textContent=level<=0?'':full?BEERS[beer][0]+', poured':'Pouring '+Math.round(lv*100)+'%'}
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(pouring&&!full){level+=dt*(RM?1:.36);tick+=dt*220;stream.style.backgroundPosition=`0 ${tick}px`;
+  if(level>=1){level=1;full=true;stop();serve.hidden=false;btn.disabled=true;hint.textContent='Full. Slide it down the bar'}}
+ paint();if(pouring)raf=requestAnimationFrame(frame)}
+function start(e){if(full)return;e&&e.preventDefault();pouring=true;stage.classList.add('pull');hint.textContent='Keep holding…';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function stop(){if(!pouring)return;pouring=false;stage.classList.remove('pull');if(!full&&level>0)hint.textContent='Hold again to top it up'}
+[btn,stage].forEach(el=>{el.addEventListener('pointerdown',start);el.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});});
+addEventListener('pointerup',stop);addEventListener('pointercancel',stop);addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+serve.onclick=()=>{
+ const r=glass.getBoundingClientRect(),chip=document.createElement('span');chip.className='chip';chip.innerHTML=`<img src="photos/glass.webp" alt="" style="filter:${BEERS[beer][2]}">${BEERS[beer][0]}`;
+ const none=$('#none');if(none)none.remove();$('#round').appendChild(chip);
+ const ci=chip.querySelector('img').getBoundingClientRect();
+ const fl=document.createElement('img');fl.src='photos/glass.webp';fl.className='flyer';Object.assign(fl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',filter:BEERS[beer][2]});document.body.appendChild(fl);
+ chip.style.opacity=0;glass.style.visibility='hidden';
+ const dx=ci.left-r.left,dy=ci.top-r.top,s=ci.height/r.height;
+ const an=fl.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.45}px,${dy*.35}px) rotate(-6deg) scale(${(1+s)/2})`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${s})`}],{duration:RM?1:760,easing:'cubic-bezier(.5,0,.2,1)',transformOrigin:'0 0'});
+ fl.style.transformOrigin='0 0';
+ an.onfinish=()=>{fl.remove();chip.style.opacity=1;chip.animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
+  rounds.push(beer);level=0;full=false;btn.disabled=false;serve.hidden=true;paint();
+  glass.style.visibility='visible';glass.animate([{transform:'translateX(120%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:RM?1:520,easing:'cubic-bezier(.2,.9,.3,1)'});
+  hint.textContent=rounds.length+(rounds.length>1?' rounds':' round')+' on your tab. Pour another?'}};
+sync();paint();
+
+/* ---------- reservation rates (from the Oarhouse rate card) ---------- */
+const RATES=[[5,8,'5 – 8 Guests',3000],[9,12,'9 – 12 Guests',5000],[13,20,'13 – 20 Guests',8000],[21,30,'21 – 30 Guests',12000],[0,0,'Mezzanine – Exclusive Event',20000],[0,0,'Closed-Door – Exclusive Event',50000]];
+const SPACES={0:['seating','Spacious seating area'],1:['seating','Spacious seating area'],2:['mezzanine-2','Comfortable ambiance'],3:['mezzanine-3','Mezzanine area'],4:['mezzanine','Mezzanine area'],5:['bar-stools','The whole Oarhouse']};
+const OCC=['Birthday','Corporate event','Barkada gathering','Private party'];
+let g=10,row=1,occ=0;
+const rates=$('#rates'),bar=$('#bar'),space=$('#space'),im={};
+RATES.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<div>${r[2]}</div><div>₱${r[3].toLocaleString('en-US')}</div>`;
+ b.onclick=()=>{row=i;if(r[0])g=Math.min(r[1],Math.max(r[0],g));render()};rates.appendChild(b)});
+[...new Set(Object.values(SPACES).map(s=>s[0]))].forEach(s=>{const i=document.createElement('img');i.src='photos/'+s+'.webp';i.alt='';i.loading='lazy';space.prepend(i);im[s]=i});
+OCC.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{occ=i;render()};$('#occ').appendChild(b)});
+const d=new Date();d.setDate(d.getDate()+14);$('#d').value=d.toISOString().slice(0,10);
+const rowFor=n=>RATES.findIndex(r=>r[0]&&n>=r[0]&&n<=r[1]);
+$('#minus').onclick=()=>{g=Math.max(5,g-1);const k=rowFor(g);if(k>=0)row=k;render()};
+$('#plus').onclick=()=>{g=Math.min(120,g+1);const k=rowFor(g);if(k>=0)row=k;else if(row<4)row=4;render()};
+['#d','#t'].forEach(s=>$(s).addEventListener('input',render));
+function render(){const bs=[...rates.querySelectorAll('button')];bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===row));
+ const b=bs[row];bar.style.height=b.offsetHeight+'px';bar.style.transform=`translateY(${b.offsetTop}px)`;
+ $('#gn').textContent=g;$('#gl').textContent=row>=4?RATES[row][2].split(' – ')[0]+' for your group':'guests';
+ [...$('#occ').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===occ));
+ const sp=SPACES[row];Object.values(im).forEach(x=>x.classList.remove('on'));im[sp[0]].classList.add('on');$('#scap').textContent=sp[1];
+ $('#min').textContent='₱'+RATES[row][3].toLocaleString('en-US')+' minimum';
+ const dt=$('#d').value?new Date($('#d').value+'T12:00').toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'}):'date to confirm';
+ $('#sum').textContent=`${OCC[occ]} for ${g} guests${row>=4?', '+RATES[row][2].toLowerCase():''}, ${dt} at ${$('#t').value}.`}
+addEventListener('resize',render);
+$('#send').onclick=()=>toast('Demo: on your real site, this request would be sent to the Oarhouse.');
+render();
+})();
+</script>
+</body>
+</html>
