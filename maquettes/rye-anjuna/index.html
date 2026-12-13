@@ -62,8 +62,10 @@ header nav a:hover{background:rgba(40,26,16,.7)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--label);font-weight:800;font-size:15px;text-decoration:none;padding:11px 18px;border-radius:6px;background:var(--wood);color:#fff;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.alt{background:transparent;color:var(--wood);box-shadow:inset 0 0 0 2px var(--wood)}
-canvas.wheat{position:absolute;pointer-events:none}
-.page canvas.wheat{right:-54px;top:-168px;width:170px;height:230px}
+img.wheat{position:absolute;pointer-events:none;transform-origin:10% 100%;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-2deg}to{rotate:2.5deg}}
+.page img.wheat{right:-36px;bottom:-34px;width:250px;transform:rotate(-8deg);opacity:.9;z-index:0}
+.page>*:not(.wheat){position:relative;z-index:1}
 
 /* words */
 .words{padding:110px 0 90px;position:relative}
@@ -121,13 +123,13 @@ canvas.wheat{position:absolute;pointer-events:none}
 .jlist .pr{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--serif);font-size:22px;color:var(--wood)}
 .station{position:relative;aspect-ratio:1/1.02;border-radius:4px;overflow:hidden;background:#2d2017}
 .station>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.62) saturate(1.1);transform:scale(1.05)}
-.station canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.station .tag{position:absolute;left:20px;top:18px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;color:#fbf2e4;pointer-events:none}
+.station canvas{position:absolute;inset:0;width:100%;height:100%}
+.station .tag{position:absolute;left:0;top:0;right:0;padding:18px 20px 40px;background:linear-gradient(rgba(0,0,0,.5),transparent);display:flex;justify-content:space-between;align-items:flex-start;color:#fbf2e4;pointer-events:none}
 .station .tag b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
 .station .tag span{font-family:var(--label);font-weight:800;font-size:13px;opacity:.85;text-align:right}
-.station .act{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.station .act{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:space-between;align-items:center;gap:12px}
 .station .hint{color:#e8d8c0;font-size:13px}
-.station .btn{background:var(--olive)}
+.station .btn{background:var(--olive);white-space:nowrap}
 .station .btn[disabled]{opacity:.45;pointer-events:none}
 
 /* plates */
@@ -189,13 +191,14 @@ footer .sign{box-shadow:none}
  .hero>img{position:relative;height:62vh;min-height:380px;object-position:80% 50%}
  .hero::before{height:62vh;min-height:380px}
  .page{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 14px 0;padding:28px 22px 24px}
- .page canvas.wheat{width:130px;height:170px;right:-10px;top:-60px}
+ .page img.wheat{display:none}
  .words{padding:70px 0 60px}.words .wrap{grid-template-columns:1fr;gap:36px}
  .menu{height:auto}.menu .stick{position:relative;height:auto;padding:70px 0 60px}
  .fold{height:auto;perspective:none;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;gap:14px;padding:150px 20px 10px}
  .panel{flex:0 0 86%;width:auto;height:auto;transform:none!important;scroll-snap-align:center}
  .panel .face{position:relative}.panel .back,.panel .shade{display:none}
  .press{padding:80px 0}.press .wrap{grid-template-columns:1fr;gap:34px}
+ .station{aspect-ratio:4/5}.station .hint{display:none}
  .plates .top{flex-direction:column;align-items:flex-start}
  .strip figure:nth-child(3n+2){margin-top:0}
  .place{grid-template-columns:1fr}.place .ph{height:56vh}.place .tx{padding:60px 20px}
@@ -220,7 +223,7 @@ footer .sign{box-shadow:none}
   <nav aria-label="Sections"><a href="#menu">Menu</a><a href="#press">Juices</a><a href="#place">The garden</a><a href="#visit">Visit</a></nav>
  </div></header>
  <div class="page paper">
-  <canvas class="wheat" data-seed="3" aria-hidden="true"></canvas>
+  <img class="wheat" src="photos/wheat-from-menu.png" alt="" aria-hidden="true">
   <span class="status" id="status">Open 8 am to 7 pm</span>
   <h1>Breakfast, bowls and <i>cold-pressed juices</i> in the heart of Anjuna.</h1>
   <p>Next to Oxford Arcade on the police station road. Croissants baked fresh, eggs your way, and a garden under curtains where the street dogs come for a nap.</p>
@@ -268,7 +271,7 @@ footer .sign{box-shadow:none}
       <div class="mi"><span class="n">Le Berry<small>Strawberry, blueberry, flax, banana</small></span><span class="p">280</span></div>
      </div>
     </div>
-    <div class="face back paper"><canvas class="wheat" data-seed="7" style="position:relative;width:120px;height:160px" aria-hidden="true"></canvas><span class="logo-sub">FOLLOW @RYEANJUNA</span></div>
+    <div class="face back paper"><img class="wheat" src="photos/wheat-from-menu.png" alt="" aria-hidden="true" style="position:relative;width:170px;transform:rotate(-20deg)"><span class="logo-sub">FOLLOW @RYEANJUNA</span></div>
     <div class="shade"></div>
    </div>
    <div class="panel m" id="pm">
@@ -324,14 +327,13 @@ footer .sign{box-shadow:none}
   <div>
    <span class="brush g">Healthy Juices</span>
    <h2>Press one, <i>watch it pour.</i></h2>
-   <p class="lead">Pick a juice from the card. Its real ingredients drop in and the glass fills in their colour. Drag the glass to swirl it, then add it to a pick-up order.</p>
+   <p class="lead">Pick a juice from the card and watch it rise in one of your own glasses, photographed on your table. Then add it to a pick-up order.</p>
    <ul class="jlist" id="jlist"></ul>
   </div>
   <div class="station" id="station">
-   <img src="photos/coffee-table.webp" alt="">
-   <canvas id="glass" aria-label="A glass filling with the juice you picked"></canvas>
+   <canvas id="glass" role="img" aria-label="A real Rye glass on the table, refilled in the colour of the juice you picked"></canvas>
    <div class="tag"><b id="jname">ABC</b><span id="jing">Apple, beetroot &amp; carrot</span></div>
-   <div class="act"><span class="hint" id="jhint">Drag to swirl</span><button class="btn" id="jadd" disabled>Add to pick-up · ₹<span id="jprice">260</span></button></div>
+   <div class="act"><span class="hint" id="jhint">Your glass, your table</span><button class="btn" id="jadd" disabled>Add to pick-up · ₹<span id="jprice">260</span></button></div>
   </div>
  </div>
 </section>
@@ -406,45 +408,6 @@ const m=ist();
 if(m>=480&&m<1140){const left=1140-m;st.textContent=left<=60?'Open now · closing in '+left+' min':'Open now in Anjuna · until 7 pm'}
 else{st.textContent='Closed now · opens 8 am';st.classList.add('closed')}
 
-/* ---------- watercolour wheat, like the sprigs on their menu ---------- */
-function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
-function sprig(seed,w,h){
- const r=rnd(seed),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
- const grains=[];const n=13;
- for(let i=0;i<n;i++){const t=i/n;const side=i%2?1:-1;grains.push({t,side,len:h*.075*(1-t*.35),rot:side*(.55+r()*.2)})}
- x.globalCompositeOperation='multiply';
- // stalk
- x.strokeStyle='rgba(176,118,52,.65)';x.lineWidth=w*.018;x.lineCap='round';x.beginPath();x.moveTo(w*.5,h);x.quadraticCurveTo(w*.46,h*.6,w*.5,h*.05);x.stroke();
- for(const g of grains){
-  const y=h*.62-g.t*h*.55,cx=w*.5+(g.side*w*.035);
-  x.save();x.translate(cx,y);x.rotate(g.rot);
-  for(let k=0;k<3;k++){ // layered wash
-   const gr=x.createRadialGradient(0,-g.len*.3,1,0,0,g.len);
-   gr.addColorStop(0,'rgba(236,170,80,'+(.42-k*.1)+')');gr.addColorStop(.7,'rgba(214,138,52,'+(.38-k*.1)+')');gr.addColorStop(1,'rgba(214,138,52,0)');
-   x.fillStyle=gr;x.beginPath();x.ellipse(r()*1.5,-g.len*.55,g.len*.36+k*1.2,g.len*.72+k*1.5,0,0,Math.PI*2);x.fill();
-  }
-  x.strokeStyle='rgba(170,110,45,.45)';x.lineWidth=1;x.beginPath();x.moveTo(0,-g.len*1.1);x.lineTo(g.side*2,-g.len*2.3);x.stroke(); // awn
-  x.restore();
- }
- return c;
-}
-document.querySelectorAll('canvas.wheat').forEach(cv=>{
- const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;
- const ctx=cv.getContext('2d');const seed=+cv.dataset.seed||3;
- const sp=[sprig(seed,W*.55*dpr,H*.95*dpr),sprig(seed+11,W*.45*dpr,H*.8*dpr)];
- const st=[{a:-.35,v:0,base:-.32,x:.42},{a:.18,v:0,base:.2,x:.6}];
- let wind=0,lastX=null;
- addEventListener('pointermove',e=>{if(lastX!==null)wind+=Math.max(-14,Math.min(14,e.clientX-lastX))*.004;lastX=e.clientX},{passive:true});
- let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(cv);
- function draw(t){
-  if(vis){ctx.clearRect(0,0,cv.width,cv.height);
-  st.forEach((s,i)=>{const target=s.base+(RM?0:Math.sin(t/1700+i*2)*.03)+wind;s.v+=(target-s.a)*.05;s.v*=.9;s.a+=s.v;
-   ctx.save();ctx.translate(cv.width*s.x,cv.height);ctx.rotate(s.a);ctx.drawImage(sp[i],-sp[i].width/2,-sp[i].height);ctx.restore()});
-  wind*=.94}
-  requestAnimationFrame(draw)}
- requestAnimationFrame(draw);
-});
-
 /* ---------- tri-fold menu ---------- */
 const menu=document.getElementById('menu'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),hint=document.getElementById('foldhint');
 const mq=matchMedia('(max-width:900px)');
@@ -480,105 +443,62 @@ document.querySelectorAll('.panel').forEach(panel=>{
  panel.addEventListener('mouseleave',hide);
 });
 
-/* ---------- juice press ---------- */
-const ING={apple:['Apple','#e3d97a','apple'],beetroot:['Beetroot','#8e1a3f','cube'],carrot:['Carrot','#f08a24','cube'],spinach:['Spinach','#3f7d2a','leaf'],gourd:['Bottle gourd','#c1d98f','cube'],
- mint:['Mint','#5fb35a','leaf'],lime:['Lime','#a8cf45','citrus'],gapple:['Green apple','#b9d65a','apple'],parsley:['Parsley','#4c8f2e','leaf'],cucumber:['Cucumber','#9ccf6a','citrus'],
- lemon:['Lemon','#f2dc45','citrus'],ginger:['Ginger','#d9a95a','cube'],mango:['Mango','#f6b41f','cube'],celery:['Celery','#a9cf6d','cube'],orange:['Orange','#f59a1e','citrus'],
- watermelon:['Watermelon','#ef4f66','cube'],pineapple:['Pineapple','#f4cf3e','cube'],coconut:['Tender coconut','#efeee2','citrus']};
+/* ---------- juice press: their real glass, refilled with the juice you pick ---------- */
 const J=[
- ['ABC','Apple, beetroot & carrot',260,['apple','beetroot','carrot']],
- ['Mean Green','Spinach, bottle gourd, mint, lime, green apple',260,['spinach','gourd','mint','lime','gapple']],
- ['Frog Juice','Apple, parsley, spinach, cucumber, lemon, ginger',260,['apple','parsley','spinach','cucumber','lemon','ginger']],
- ['Alkaline','Cucumber, mango, celery, spinach, orange',280,['cucumber','mango','celery','spinach','orange']],
- ['Magic','Watermelon, pineapple, orange',260,['watermelon','pineapple','orange']],
- ['Detox','Beetroot, carrot, apple, ginger',260,['beetroot','carrot','apple','ginger']],
- ['Tender Coconut','Straight from the nut',100,['coconut']]
+ ['ABC','Apple, beetroot & carrot',260,'#7e1d2c'],
+ ['Mean Green','Spinach, bottle gourd, mint, lime, green apple',260,'#7d9a3e'],
+ ['Frog Juice','Apple, parsley, spinach, cucumber, lemon, ginger',260,'#6b8a34'],
+ ['Alkaline','Cucumber, mango, celery, spinach, orange',280,'#c2b13c'],
+ ['Magic','Watermelon, pineapple, orange',260,'#d9483f'],
+ ['Detox','Beetroot, carrot, apple, ginger',260,'#741a27'],
+ ['Tender Coconut','Straight from the nut',100,'#e6dfc6']
 ];
 const jl=document.getElementById('jlist');
 J.forEach((j,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-pressed="false"><b>${j[0]}</b><small>${j[1]}</small><span class="pr">₹${j[2]}</span></button>`;jl.appendChild(li);
  li.firstChild.addEventListener('click',()=>pick(i))});
 const cv=document.getElementById('glass'),ctx=cv.getContext('2d'),station=document.getElementById('station');
-let W=0,H=0,dpr=1;
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=station.clientWidth;H=station.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-size();addEventListener('resize',size);
-const N=48,hgt=new Float32Array(N),vel=new Float32Array(N);
-let level=0,levelT=0,col=[240,230,210],colT=[240,230,210],tilt=0,tiltV=0,tiltT=0,pieces=[],cur=-1,ready=false;
+const BOX=[280,500,580,405]; // where the bowl of the glass sits in the photo
+const photo=new Image(),mimg=new Image();let loaded=0,W=0,H=0,dpr=1;
+photo.src='photos/juice-glass.webp';mimg.src='photos/juice-mask.png';
+const off=document.createElement('canvas');off.width=BOX[2];off.height=BOX[3];const ox=off.getContext('2d');
+let src=null,alpha=null,lum=null,sat=null,out=null;
+function prep(){const c=document.createElement('canvas');c.width=BOX[2];c.height=BOX[3];const x=c.getContext('2d');
+ x.drawImage(photo,BOX[0],BOX[1],BOX[2],BOX[3],0,0,BOX[2],BOX[3]);src=x.getImageData(0,0,BOX[2],BOX[3]);
+ x.clearRect(0,0,BOX[2],BOX[3]);x.drawImage(mimg,0,0);const md=x.getImageData(0,0,BOX[2],BOX[3]).data;
+ const n=BOX[2]*BOX[3];alpha=new Float32Array(n);lum=new Float32Array(n);sat=new Float32Array(n);
+ for(let i=0;i<n;i++){const r=src.data[i*4],g=src.data[i*4+1],b=src.data[i*4+2];alpha[i]=md[i*4]/255;lum[i]=(.299*r+.587*g+.114*b)/124;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);sat[i]=mx?(mx-mn)/mx:0}
+ out=ox.createImageData(BOX[2],BOX[3])}
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-function geom(){const gw=Math.min(W*.42,250),gh=Math.min(H*.58,360),cx=W/2,by=H*.84;return{cx,by,top:by-gh,bw:gw*.74,tw:gw,gh}}
-function pick(i){cur=i;const j=J[i];
+let oldC=null,newC=null,t0=0,cur=-1,anim=false;
+function paint(t){ // t: 0..1, how far the new juice has risen
+ const w=BOX[2],h=BOX[3],d=out.data,s=src.data;const front=h+30-(h+70)*t;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,a=alpha[i];const k=i*4;
+  if(a<.01){d[k+3]=0;continue}
+  const f=front+Math.sin(x*.035+t*9)*5*(1-t)+Math.sin(x*.011-t*4)*4*(1-t);
+  const C=y>f?newC:(oldC||newC);
+  // keep the real light of the photo: shade by its brightness, leave the glints white
+  const l=Math.pow(lum[i],1.4)*.97,gl=Math.max(0,(1-sat[i]*2.2))*Math.max(0,lum[i]-1.05)*2.5;
+  let r=C[0]*l*.88+s[k]*.12*l,g=C[1]*l*.88+s[k+1]*.12*l,b=C[2]*l*.88+s[k+2]*.12*l;r+=(s[k]-r)*Math.min(1,gl);g+=(s[k+1]-g)*Math.min(1,gl);b+=(s[k+2]-b)*Math.min(1,gl);
+  // a bright foam line right on the rising surface
+  const fd=Math.abs(y-f);if(t<1&&fd<3){const q=(3-fd)/3*.35;r+=(255-r)*q;g+=(250-g)*q;b+=(235-b)*q}
+  d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=a*255}
+ ox.putImageData(out,0,0)}
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=station.clientWidth;H=station.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw()}
+function draw(){if(loaded<2)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const r=Math.max(W/photo.width,H/photo.height)*(W<600?1.3:1),pw=photo.width*r,ph=photo.height*r;const px=Math.min(0,Math.max(W-pw,W/2-565*r)),py=Math.min(0,Math.max(H-ph,H*.52-700*r));
+ ctx.drawImage(photo,px,py,pw,ph);ctx.drawImage(off,px+BOX[0]*r,py+BOX[1]*r,BOX[2]*r,BOX[3]*r)}
+function pick(i){if(!src)return;cur=i;const j=J[i];
  jl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  document.getElementById('jname').textContent=j[0];document.getElementById('jing').textContent=j[1];document.getElementById('jprice').textContent=j[2];
- const add=document.getElementById('jadd');add.disabled=true;ready=false;
- levelT=0;pieces=[];
- const g=geom();let delay=0;
- const list=j[3].length<3?[...j[3],...j[3],...j[3]]:j[3];
- list.forEach((k,n)=>{for(let c=0;c<(j[3].length<3?1:2);c++){pieces.push({k,x:g.cx+(Math.random()-.5)*g.tw*.6,y:-30-Math.random()*60,vx:(Math.random()-.5)*1.5,vy:0,r:12+Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*.2,t:delay,sink:0});delay+=7}});
- // the juice colour = mix of its ingredients
- const WT={beetroot:3.2,spinach:1.5,parsley:1.3,watermelon:1.6,coconut:.6};const cs=j[3].map(k=>[hex(ING[k][1]),WT[k]||1]);const tw=cs.reduce((s,v)=>s+v[1],0);colT=[0,1,2].map(c=>Math.round(cs.reduce((s,v)=>s+v[0][c]*v[1],0)/tw));
-}
-let frame=0;
-function piece(p){const [,c,shape]=ING[p.k];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=1-p.sink;
- if(shape==='citrus'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,240,.55)';ctx.beginPath();ctx.arc(0,0,p.r*.78,0,7);ctx.fill();ctx.fillStyle=c;
-  for(let s=0;s<8;s++){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,p.r*.7,s*Math.PI/4+.08,(s+1)*Math.PI/4-.08);ctx.fill()}}
- else if(shape==='leaf'){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(0,0,p.r*.55,p.r*1.15,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.lineTo(0,p.r);ctx.stroke()}
- else if(shape==='apple'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,2,p.r,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(-p.r*.35,-p.r*.2,p.r*.25,p.r*.4,.4,0,7);ctx.fill();ctx.strokeStyle='#6b4a2a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-p.r+2);ctx.lineTo(2,-p.r-5);ctx.stroke()}
- else{const s=p.r*1.5;ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(-s/2+3,-s/2+3,s*.35,s*.2)}
- ctx.restore()}
-function loop(){
- frame++;const g=geom();
- // waves
- for(let i=0;i<N;i++){const l=hgt[(i-1+N)%N],r=hgt[(i+1)%N];vel[i]+=(l+r-2*hgt[i])*.18-hgt[i]*.012;vel[i]*=.985}
- for(let i=0;i<N;i++)hgt[i]+=vel[i];
- tiltV+=(tiltT-tilt)*.08;tiltV*=.82;tilt+=tiltV;tiltT*=.9;
- for(let i=0;i<N;i++)vel[i]+=tiltV*((i/(N-1))-.5)*1.4;
- level+=(levelT-level)*.03;
- col=col.map((c,i)=>c+(colT[i]-c)*.04);
- ctx.clearRect(0,0,W,H);
- // shadow
- ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(g.cx,g.by+6,g.bw*.62,10,0,0,7);ctx.fill();
- ctx.save();ctx.translate(g.cx,g.by);ctx.rotate(tilt*.05);ctx.translate(-g.cx,-g.by);
- const L=x=>g.cx-(g.bw/2+(g.tw-g.bw)/2*x),R=x=>g.cx+(g.bw/2+(g.tw-g.bw)/2*x);
- // liquid
- const lh=g.gh*.9*level,surf=g.by-lh;
- if(level>.005){ctx.save();ctx.beginPath();ctx.moveTo(L(0)+4,g.by-4);ctx.lineTo(L(.98)+4,g.top+4);ctx.lineTo(R(.98)-4,g.top+4);ctx.lineTo(R(0)-4,g.by-4);ctx.closePath();ctx.clip();
-  const f=lh/g.gh,x0=L(f),x1=R(f);
-  const gr=ctx.createLinearGradient(0,surf,0,g.by);const [a,b,c]=col.map(Math.round);
-  gr.addColorStop(0,`rgba(${Math.min(255,a+30)},${Math.min(255,b+30)},${Math.min(255,c+20)},.95)`);gr.addColorStop(1,`rgba(${a*.82|0},${b*.82|0},${c*.82|0},.96)`);
-  ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(x0-10,g.by);
-  for(let i=0;i<N;i++){const x=x0-10+(x1-x0+20)*i/(N-1);ctx.lineTo(x,surf+hgt[i]*Math.min(1,level*3))}
-  ctx.lineTo(x1+10,g.by);ctx.closePath();ctx.fill();
-  // foam line
-  ctx.strokeStyle='rgba(255,255,245,.45)';ctx.lineWidth=3;ctx.beginPath();
-  for(let i=0;i<N;i++){const x=x0-10+(x1-x0+20)*i/(N-1),y=surf+hgt[i]*Math.min(1,level*3)+1.5;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
-  ctx.restore()}
- // pieces
- pieces.forEach(p=>{if(p.t>0){p.t--;return}
-  p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
-  const yL=g.by-g.gh*.9*level;
-  if(p.y>yL&&!p.inL){p.inL=1;const i=Math.max(0,Math.min(N-1,Math.round((p.x-L(.5))/(R(.5)-L(.5))*(N-1))));vel[i]+=6;p.vy*=.25;levelT=Math.min(.92,levelT+(J[cur][3].length<3?.92/9:.92/(J[cur][3].length*2)))}
-  if(p.inL){p.vy=Math.min(p.vy,1.2);p.sink+=.025}
-  const lx=L((g.by-p.y)/g.gh)+p.r,rx=R((g.by-p.y)/g.gh)-p.r;if(p.y>g.top){if(p.x<lx){p.x=lx;p.vx*=-.5}if(p.x>rx){p.x=rx;p.vx*=-.5}}
-  piece(p)});
- pieces=pieces.filter(p=>p.sink<1);
- if(cur>=0&&!pieces.length&&!ready&&level>.85){ready=true;document.getElementById('jadd').disabled=false}
- // glass
- ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.lineJoin='round';
- ctx.beginPath();ctx.moveTo(L(1),g.top);ctx.lineTo(L(0),g.by);ctx.lineTo(R(0),g.by);ctx.lineTo(R(1),g.top);ctx.stroke();
- ctx.fillStyle='rgba(255,255,255,.07)';ctx.beginPath();ctx.moveTo(L(1),g.top);ctx.lineTo(L(0),g.by);ctx.lineTo(R(0),g.by);ctx.lineTo(R(1),g.top);ctx.fill();
- ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(L(.92)+14,g.top+20);ctx.lineTo(L(.1)+14,g.by-30);ctx.stroke();
- ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(L(0)+2,g.by-7,g.bw-4,7);
- // their straw, once it's full
- if(ready){ctx.strokeStyle='#e9e2cf';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(g.cx+g.tw*.05,g.by-20);ctx.lineTo(g.cx+g.tw*.32,g.top-48);ctx.stroke();
-  ctx.strokeStyle='#556f3d';ctx.lineWidth=7;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(g.cx+g.tw*.17,g.top-10);ctx.lineTo(g.cx+g.tw*.32,g.top-48);ctx.stroke();ctx.setLineDash([])}
- ctx.restore();
- requestAnimationFrame(loop)}
-// drag to swirl
-let dx=null;
-cv.addEventListener('pointerdown',e=>{dx=e.clientX;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
-cv.addEventListener('pointermove',e=>{if(dx===null)return;tiltT=Math.max(-3,Math.min(3,tiltT+(e.clientX-dx)*.05));dx=e.clientX});
-const up=()=>{dx=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;pick(0)}},{threshold:.35}).observe(station);
-requestAnimationFrame(loop);
+ const add=document.getElementById('jadd');add.disabled=true;
+ oldC=newC;newC=hex(j[3]);t0=performance.now();
+ if(!anim){anim=true;requestAnimationFrame(step)}}
+function step(now){const t=RM?1:Math.min(1,(now-t0)/1500);const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;paint(e);draw();
+ if(t<1)requestAnimationFrame(step);else{anim=false;oldC=newC;document.getElementById('jadd').disabled=false}}
+photo.onload=mimg.onload=()=>{if(++loaded===2){prep();size();newC=hex('#e8a33a');paint(1);draw()}};
+addEventListener('resize',size);
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started&&src){started=true;pick(0)}},{threshold:.4}).observe(station);
+setTimeout(()=>{if(!started&&src&&station.getBoundingClientRect().top<innerHeight*.6){started=true;pick(0)}},1500);
 
 /* ---------- pick-up ticket ---------- */
 const order=[],lines=document.getElementById('lines'),tot=document.getElementById('tot');
