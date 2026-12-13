@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Bonne Graille · Tacos lyonnais, burgers et baguettes à Cambrai</title>
+<meta name="description" content="La Bonne Graille, 4 rue du 11 Novembre à Cambrai : tacos lyonnais gratinés, burgers, baguettes. Sur place, à emporter, livraison Uber Eats.">
+<meta name="theme-color" content="#4a2299">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Marker;src:url(fonts/marker.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{
+  --violet:#5328b0; --violet-2:#46209a; --violet-3:#2e1269; --nuit:#160a33;
+  --jaune:#e4ef1f; --blanc:#fff; --papier:#f6f3ea; --noir:#0d0a14; --kraft:#c9a477;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--jaune) var(--violet-3)}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--violet-3)}::-webkit-scrollbar-thumb{background:var(--jaune);border:3px solid var(--violet-3);border-radius:8px}
+::selection{background:var(--jaune);color:var(--violet-3)}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+body{margin:0;font-family:Barlow,system-ui,sans-serif;color:#fff;font-size:17px;line-height:1.5;
+  background-color:var(--violet);
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='170'%3E%3Cg font-family='Impact,Anton,sans-serif' font-size='44' fill='%23ffffff' fill-opacity='.045' transform='rotate(-8 260 85)'%3E%3Ctext x='-20' y='60'%3ELA BONNE GRAILLE%3C/text%3E%3Ctext x='-200' y='140'%3ELA BONNE GRAILLE LA BONNE%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size:9px 9px,520px 170px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* Titres façon flyer : plaque blanche cerclée de jaune + mot en script */
+.plaque{display:inline-block;position:relative;margin:0 0 .2em}
+.plaque b{display:inline-block;font:400 clamp(44px,7vw,92px)/.95 Anton,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;
+  padding:.08em .22em .1em;border:5px solid var(--jaune);border-radius:16px;background:var(--violet-2);
+  box-shadow:0 0 0 5px var(--violet-3),8px 10px 0 5px rgba(20,6,50,.55);color:#fff}
+.plaque i{position:absolute;right:-.3em;bottom:-.62em;font:400 clamp(30px,4.4vw,56px)/1 Marker,cursive;color:var(--jaune);transform:rotate(-6deg);font-style:normal;
+  text-shadow:3px 3px 0 var(--violet-3);white-space:nowrap}
+.plaque i::after{content:"";position:absolute;left:8%;right:-4%;bottom:-.14em;height:.12em;background:var(--jaune);border-radius:9px;transform:rotate(-2deg)}
+.graff{font-family:Marker,cursive;color:#fff;-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--violet-3),-1px -1px 0 var(--violet-3),1px -1px 0 var(--violet-3),-1px 1px 0 var(--violet-3)}
+.prix{font:400 1em/1 Anton,sans-serif;color:var(--violet-3);background:#fff;border-radius:10px;padding:.12em .3em .1em;display:inline-flex;align-items:flex-start;box-shadow:3px 3px 0 var(--violet-3)}
+.prix sup{font-size:.48em;margin-left:.04em;line-height:1.2}
+.scotch{display:inline-block;background:var(--papier);color:var(--violet-2);font:400 clamp(30px,5vw,60px)/1 Anton,sans-serif;text-transform:uppercase;padding:.12em .5em;transform:rotate(-2.5deg);
+  clip-path:polygon(0 8%,3% 0,30% 5%,55% 0,80% 6%,100% 0,98% 50%,100% 100%,70% 94%,40% 100%,12% 94%,0 100%,2% 52%);box-shadow:none}
+
+/* ---------- HÉRO : la vraie façade de nuit ---------- */
+.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden;background:var(--nuit)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,10,51,.55) 0,rgba(22,10,51,0) 22%,rgba(22,10,51,0) 42%,rgba(22,10,51,.82) 74%,var(--nuit) 100%)}
+.barre{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad)}
+.barre img{width:128px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.barre nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.barre nav a{text-decoration:none;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.barre nav a:hover{color:var(--jaune)}
+.barre .tel{font:400 18px Anton,sans-serif;letter-spacing:.02em;text-decoration:none;background:var(--jaune);color:var(--violet-3);padding:8px 14px;border-radius:10px}
+.hero-txt{position:relative;z-index:2;margin-top:auto;padding:0 var(--pad) clamp(28px,6vh,64px);max-width:1240px;width:100%;margin-left:auto;margin-right:auto}
+.hero h1{font:400 clamp(40px,5.6vw,78px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;max-width:15ch;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero .adr{margin:14px 0 0;font-size:clamp(16px,1.6vw,20px);font-weight:600;max-width:46ch}
+.etat{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.ouvert{display:inline-flex;align-items:center;gap:10px;font:400 20px Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.ouvert .led{width:12px;height:12px;border-radius:50%;background:#8a8a8a}
+.ouvert.on .led{background:var(--jaune);box-shadow:0 0 0 4px rgba(228,239,31,.25),0 0 18px var(--jaune)}
+.note{font-weight:600}
+.note b{font:400 22px Anton,sans-serif;color:var(--jaune)}
+.slogan{position:absolute;z-index:3;right:var(--pad);bottom:clamp(110px,24vh,230px);transform:rotate(5deg);background:#fff;color:var(--violet-2);
+  font:400 clamp(20px,2.4vw,30px)/1.05 Marker,cursive;padding:14px 20px 12px;box-shadow:6px 8px 0 var(--violet-3);border-radius:4px;text-align:center}
+.slogan span{display:block;font-family:Anton,sans-serif;font-size:1.3em;color:var(--violet);letter-spacing:.01em}
+
+/* ---------- LE BON TACOS ---------- */
+section{position:relative}
+.sec{padding:clamp(70px,10vw,130px) 0}
+.tacos-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,40px);margin-top:70px}
+.t3{position:relative}
+.t3 .nom{font:400 clamp(34px,4vw,54px)/1 Marker,cursive;color:var(--violet-3);-webkit-text-stroke:2px #fff;paint-order:stroke fill;transform:rotate(-7deg);display:inline-block;margin:0 0 -18px 6px;position:relative;z-index:2;
+  text-shadow:4px 4px 0 #fff}
+.t3 .ph{position:relative}
+
+.t3 .ph img{position:relative;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 4px var(--violet-3)}
+.t3 .prix{position:absolute;right:4%;bottom:8%;font-size:clamp(34px,3.6vw,52px)}
+.t3 p{margin:8px 0 0;background:var(--violet-3);border:2px solid rgba(255,255,255,.18);padding:10px 14px;font:400 16px/1.25 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.t3 small{display:block;margin-top:8px;font-family:Marker,cursive;font-size:15px;opacity:.85}
+
+/* ---------- COMPOSE TON TACOS ---------- */
+.compose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,60px);margin-top:46px;align-items:start}
+.etape{display:grid;grid-template-columns:84px 1fr;gap:6px 16px;padding:18px 0;border-top:2px dashed rgba(255,255,255,.22)}
+.etape:first-child{border-top:0}
+.etape .num{grid-row:span 2;font:400 104px/.8 Marker,cursive;color:var(--violet-2);-webkit-text-stroke:2px rgba(255,255,255,.55);text-align:center}
+.etape h3{margin:0;font:400 26px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.etape h3 small{font-family:Marker,cursive;color:var(--jaune);font-size:17px;margin-left:8px;text-transform:none;letter-spacing:0}
+.stick{display:flex;flex-wrap:wrap;gap:9px 8px;margin-top:6px}
+.stick button{appearance:none;border:0;cursor:pointer;font:400 16px/1 Marker,cursive;color:var(--violet-2);background:#fff;padding:9px 12px 8px;border-radius:3px;
+  transform:rotate(var(--r,0deg));box-shadow:2px 3px 0 var(--violet-3);transition:transform .15s,background .15s,color .15s}
+.stick button:nth-child(3n){--r:-2deg}.stick button:nth-child(3n+1){--r:1.5deg}.stick button:nth-child(4n+2){--r:-1deg}
+.stick button:hover{transform:rotate(0) translateY(-2px)}
+.stick button[aria-pressed=true]{background:var(--jaune);color:var(--violet-3);box-shadow:2px 3px 0 #000}
+.stick button.taille{font:400 26px/1 Anton,sans-serif;padding:10px 16px 8px}
+.stick button.taille sup{font-size:12px;margin-left:6px}
+.inclus{font-family:Marker,cursive;font-size:15px;color:var(--jaune);margin-top:8px}
+.plan{position:sticky;top:18px}
+.plateau{position:relative;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 6px var(--violet-3)}
+.plateau canvas{display:block;width:100%;height:460px;touch-action:pan-y;cursor:grab}
+.plateau canvas:active{cursor:grabbing}
+.aide{position:absolute;left:14px;top:12px;font:400 14px Marker,cursive;color:#fff;background:rgba(22,10,51,.7);padding:5px 10px;border-radius:6px;pointer-events:none}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{appearance:none;border:0;cursor:pointer;font:400 20px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:15px 22px 13px;border-radius:12px;background:var(--jaune);color:var(--violet-3);box-shadow:0 5px 0 #8c9410;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8c9410}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ticket{margin-top:18px;background:#fbfaf6;color:#1b1430;font:500 15px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:18px 18px 26px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/16px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 13px) no-repeat;
+          mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/16px 14px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 13px) no-repeat}
+.ticket h4{margin:0 0 2px;font:400 20px Anton,sans-serif;letter-spacing:.03em;text-align:center}
+.ticket .sous{text-align:center;font-size:12px;opacity:.7;margin-bottom:10px}
+.ticket .l{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #bbb;padding-top:4px;margin-top:4px}
+.ticket .l span:first-child{max-width:78%}
+.ticket .tot{font-weight:700;font-size:18px;border-top:2px solid #1b1430;margin-top:10px;padding-top:6px}
+.ticket .vide{opacity:.55;text-align:center;padding:6px 0}
+
+/* ---------- LA CARTE ---------- */
+.carte{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,3vw,40px);margin-top:70px}
+.burgers{grid-column:1/8}
+.burgers ul,.compagnie ul,.desserts ul{list-style:none;margin:0;padding:0}
+.burgers li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:2px dashed rgba(255,255,255,.2)}
+.burgers li .graff{font-size:28px;line-height:1}
+.burgers li .prix{font-size:30px;grid-row:span 2;align-self:center}
+.burgers li span.d{font:400 14px/1.3 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.82}
+.en-menu{display:inline-block;margin-top:16px;font:400 22px Marker,cursive;color:var(--jaune);transform:rotate(-3deg)}
+.photo-leg{position:relative;margin:0}
+.photo-leg img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:5px solid #fff;box-shadow:8px 10px 0 var(--violet-3)}
+.photo-leg figcaption{position:absolute;left:-8px;bottom:18px;background:var(--jaune);color:var(--violet-3);font:400 17px/1.1 Marker,cursive;padding:7px 12px;transform:rotate(-3deg);max-width:88%}
+.col-photos{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.col-photos .photo-leg:first-child{grid-column:span 2;aspect-ratio:4/3}
+.col-photos .photo-leg:not(:first-child){aspect-ratio:3/4}
+.frites{grid-column:1/13;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border:4px solid var(--jaune);border-radius:22px;padding:22px 26px;background:var(--violet-2)}
+.frites .graff{font-size:40px;line-height:1;transform:rotate(-4deg)}
+.frites p{margin:0;font:400 19px/1.35 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.frites p em{font-style:normal;color:var(--jaune)}
+/* baguette : la feuille de cahier du flyer */
+.baguette-zone{grid-column:1/13;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:50px;align-items:start}
+.cahier{position:relative;background:linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.08) 46px 48px) 0 0/100% 48px,rgba(36,13,90,.66);border-radius:6px;padding:28px 26px 24px 70px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.cahier::before{content:"";position:absolute;left:18px;top:16px;bottom:16px;width:22px;background:radial-gradient(circle 9px at 50% 50%,var(--violet) 8px,rgba(255,255,255,.75) 9px,transparent 10.5px) 0 0/22px 62px repeat-y}
+.cahier li{list-style:none;padding:8px 0 10px}
+.cahier ul{margin:0;padding:0}
+.cahier .graff{font-size:28px;margin-right:12px}
+.cahier .px{display:inline-block;font:400 19px Anton,sans-serif;border:2px solid #fff;border-radius:8px;padding:2px 8px 1px;vertical-align:4px;background:var(--violet-2)}
+.cahier p{margin:4px 0 0;font:400 14px/1.3 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.85}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo .photo-leg{aspect-ratio:9/15}
+/* bons plans */
+.bons{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,32px);margin-top:60px}
+.bon{background:var(--violet-2);border-radius:18px;padding:24px 24px 26px;position:relative;box-shadow:0 0 0 4px var(--violet-3)}
+.bon h3{margin:0;font:400 38px/.95 Anton,sans-serif;text-transform:uppercase}
+.bon h3 i{display:block;font:400 26px Marker,cursive;color:var(--jaune);transform:rotate(-4deg);font-style:normal;margin-top:2px}
+.bon .prix{position:absolute;right:18px;top:-18px;font-size:40px;transform:rotate(6deg)}
+.bon p{font:400 17px/1.3 Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:14px 0 0}
+.bon small{display:block;margin-top:10px;font:400 15px Marker,cursive;color:var(--jaune)}
+.desserts-zone{margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.compagnie li,.desserts li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.25);font:400 18px Anton,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.compagnie li small{font-family:Marker,cursive;color:var(--jaune);text-transform:none}
+.desserts li{flex-wrap:wrap}
+.desserts li em{flex-basis:100%;font:600 14px/1.3 Barlow,sans-serif;text-transform:none;letter-spacing:0;opacity:.85;font-style:normal}
+
+/* ---------- LA SALLE ---------- */
+.salle{background:var(--nuit);overflow:hidden}
+.salle-tete{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.boum{position:relative;width:clamp(220px,26vw,330px);aspect-ratio:1;display:grid;place-items:center;text-align:center;color:var(--violet-3);font:400 clamp(30px,3.6vw,46px)/.95 Anton,sans-serif;text-transform:uppercase}
+.boum svg{position:absolute;inset:0;width:100%;height:100%}
+.boum span{position:relative;transform:rotate(-8deg)}
+.salle-tete p{margin:0;font-size:clamp(17px,1.6vw,20px);max-width:52ch}
+.salle-tete p+p{margin-top:12px}
+.salle-tete .vdn{font-weight:600;color:var(--jaune)}
+.bande{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px var(--pad) 20px;cursor:grab;scrollbar-width:thin;user-select:none}
+.bande.drag{cursor:grabbing;scroll-snap-type:none}
+.bande figure{flex:0 0 clamp(240px,27vw,360px);margin:0;scroll-snap-align:start;aspect-ratio:3/4;position:relative}
+.bande img{width:100%;height:100%;object-fit:cover;border-radius:12px;pointer-events:none}
+.bande figcaption{position:absolute;left:10px;bottom:10px;font:400 15px Marker,cursive;background:rgba(22,10,51,.78);padding:4px 10px;border-radius:6px}
+
+/* ---------- HORAIRES (le flyer noir) ---------- */
+.infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.flyer-noir{background:var(--noir);border-radius:20px;padding:30px clamp(20px,3vw,40px);box-shadow:0 0 0 4px var(--violet-3)}
+.flyer-noir h2{margin:0 0 18px;font:400 clamp(46px,5.4vw,70px)/1 Anton,sans-serif;text-transform:uppercase;text-align:center}
+.jour{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;padding:7px 0}
+.jour b{display:inline-block;background:var(--jaune);color:var(--noir);font:400 18px/1 Anton,sans-serif;text-transform:uppercase;padding:6px 10px 5px;border-radius:4px;text-align:center}
+.jour span{font:400 20px Anton,sans-serif;letter-spacing:.03em}
+.jour.ferme span{opacity:.55}
+.jour.auj{background:linear-gradient(90deg,rgba(228,239,31,.14),transparent);border-radius:8px;margin:0 -10px;padding:7px 10px}
+.jour.auj span::after{content:" ← aujourd'hui";font-family:Marker,cursive;font-size:15px;color:var(--jaune);letter-spacing:0}
+.maintenant{margin-top:16px;text-align:center;font-family:Marker,cursive;font-size:18px;color:var(--jaune)}
+.ou{display:flex;flex-direction:column;gap:18px}
+.ou .photo-leg{aspect-ratio:2/1}
+.ou h3{margin:0;font:400 34px/1 Anton,sans-serif;text-transform:uppercase}
+.ou p{margin:6px 0 0}
+.liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.reseaux{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px;opacity:.9}
+
+/* ---------- COMMANDE (le sac kraft) ---------- */
+.sac{max-width:760px;margin:46px auto 0;background:
+  radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(180deg,#d3b083,#c49a69);color:#2a1a0c;border-radius:6px 6px 14px 14px;padding:64px clamp(20px,5vw,54px) 40px;position:relative;
+  box-shadow:0 30px 50px -18px rgba(0,0,0,.55)}
+.sac::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,#b88c5b,#c79d6d);clip-path:polygon(0 0,100% 0,100% 60%,96% 100%,92% 60%,88% 100%,84% 60%,80% 100%,76% 60%,72% 100%,68% 60%,64% 100%,60% 60%,56% 100%,52% 60%,48% 100%,44% 60%,40% 100%,36% 60%,32% 100%,28% 60%,24% 100%,20% 60%,16% 100%,12% 60%,8% 100%,4% 60%,0 100%)}
+.tampon{position:absolute;right:clamp(16px,4vw,40px);top:40px;width:clamp(92px,13vw,130px);opacity:.88;transform:rotate(10deg);mix-blend-mode:multiply}
+.sac h2{margin:0;font:400 clamp(36px,5vw,58px)/1 Anton,sans-serif;text-transform:uppercase;color:var(--violet-3);max-width:12ch}
+.sac>p{margin:8px 0 22px;font-weight:600;max-width:46ch}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.champs label{display:flex;flex-direction:column;gap:5px;font:400 15px Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--violet-3)}
+.champs .large{grid-column:span 2}
+.champs input,.champs select,.champs textarea{font:600 17px Barlow,sans-serif;color:#1d1208;background:rgba(255,255,255,.55);border:0;border-bottom:3px solid var(--violet-3);border-radius:6px 6px 0 0;padding:11px 12px}
+.champs textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sac .btn{margin-top:20px;background:var(--violet-2);color:#fff;box-shadow:0 5px 0 var(--violet-3)}
+.demo{display:none;margin-top:18px;background:var(--violet-3);color:#fff;padding:14px 16px;border-radius:10px;font-weight:600}
+.demo.vu{display:block}
+
+footer{padding:56px 0 34px;background:var(--nuit);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+footer img{width:150px}
+footer .bas{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;opacity:.75}
+
+@media (max-width:980px){
+  .barre nav{display:none}
+  .tacos-3{grid-template-columns:1fr;max-width:520px}
+  .compose{grid-template-columns:1fr}
+  .plan{position:relative;top:0}
+  .carte{grid-template-columns:1fr}
+  .burgers,.col-photos,.frites,.baguette-zone,.bons{grid-column:1/-1}
+  .baguette-zone{grid-template-columns:1fr}
+  .bons,.desserts-zone{grid-template-columns:1fr;gap:34px}
+  .infos{grid-template-columns:1fr}
+  .salle-tete{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .barre img{width:104px}
+  .barre .tel{font-size:15px;padding:7px 10px}
+  .slogan{right:auto;left:var(--pad);top:96px;bottom:auto;transform:rotate(-4deg);font-size:18px;padding:10px 14px 9px}
+  .hero{min-height:92svh}
+  .hero>img{object-position:50% 30%}
+  .plaque b{border-width:4px;box-shadow:0 0 0 4px var(--violet-3),5px 7px 0 4px rgba(20,6,50,.55)}
+  .plaque i{right:-.1em}
+  .etape{grid-template-columns:52px 1fr}
+  .etape .num{font-size:70px}
+  .etape h3{font-size:22px}
+  .plateau canvas{height:380px}
+  .frites{grid-template-columns:1fr;gap:10px}
+  .cahier{padding-left:54px}
+  .cahier::before{left:12px}
+  .champs{grid-template-columns:1fr}
+  .champs .large{grid-column:auto}
+  .jour{grid-template-columns:100px 1fr}
+  .jour span{font-size:17px}
+  .duo .photo-leg{aspect-ratio:3/5}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="haut">
+  <img src="photos/facade-nuit.webp" alt="La façade de La Bonne Graille de nuit, enseigne allumée, 4 rue du 11 Novembre à Cambrai" fetchpriority="high">
+  <div class="barre">
+    <img src="photos/logo.png" alt="La Bonne Graille LBG" width="640" height="368">
+    <nav aria-label="Menu">
+      <a href="#tacos">Le bon tacos</a><a href="#compose">Compose ton tacos</a><a href="#carte">La carte</a><a href="#horaires">Horaires</a><a href="#commande">Commander</a>
+    </nav>
+    <a class="tel" href="tel:+33327703147">03 27 70 31 47</a>
+  </div>
+  <p class="slogan" aria-hidden="true">Ici on ne mange pas,<span>on #graille</span></p>
+  <div class="hero-txt">
+    <h1>Tacos lyonnais, burgers et baguettes <em>à Cambrai</em></h1>
+    <p class="adr">4 rue du 11 Novembre. Sur place, à emporter ou livré par Uber Eats.</p>
+    <div class="etat">
+      <span class="ouvert" id="ouvert"><span class="led"></span><span id="ouvert-txt">Horaires</span></span>
+      <span class="note"><b>4,8/5</b> sur 217 avis Google</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="tacos">
+  <div class="wrap">
+    <h2 class="plaque"><b>Le bon tacos</b><i>lyonnais</i></h2>
+    <div class="tacos-3">
+      <article class="t3">
+        <div class="ph"><img src="photos/flyer-raclette.webp" alt="Tacos lyonnais gratiné à la raclette" loading="lazy" width="380" height="280"></div>
+        <p>Poulet, sauce biggy, frites, sauce gruyère, gratinage raclette</p>
+        <small>Disponible en M, L, XL</small>
+      </article>
+      <article class="t3">
+        <div class="ph"><img src="photos/flyer-chevre.webp" alt="Tacos lyonnais gratiné au chèvre" loading="lazy" width="400" height="280"></div>
+        <p>Tenders, sauce samouraï, frites, sauce gruyère, gratinage chèvre</p>
+        <small>Disponible en M, L, XL</small>
+      </article>
+      <article class="t3">
+        <div class="ph"><img src="photos/flyer-boursin.webp" alt="Tacos lyonnais gratiné au Boursin" loading="lazy" width="420" height="280"></div>
+        <p>Viande hachée, sauce andalouse, frites, sauce gruyère, gratinage Boursin</p>
+        <small>Disponible en M, L, XL</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="compose" style="padding-top:0">
+  <div class="wrap">
+    <span class="scotch">Compose ton tacos</span>
+    <div class="compose">
+      <div class="etapes">
+        <div class="etape"><span class="num" aria-hidden="true">1</span><h3>Choisis la taille</h3>
+          <div class="stick" data-groupe="taille">
+            <button class="taille" data-v="M" data-p="9.90" aria-pressed="true">M<sup>9,90 €</sup></button>
+            <button class="taille" data-v="L" data-p="10.90" aria-pressed="false">L<sup>10,90 €</sup></button>
+            <button class="taille" data-v="XL" data-p="12.90" aria-pressed="false">XL<sup>12,90 €</sup></button>
+          </div>
+          <div class="inclus">avec frites et boisson</div>
+        </div>
+        <div class="etape"><span class="num" aria-hidden="true">2</span><h3>Choisis tes viandes</h3>
+          <div class="stick" data-groupe="viande" data-max="3">
+            <button data-v="Viande hachée">Viande hachée</button><button data-v="Escalope">Escalope</button><button data-v="Cordon bleu">Cordon bleu</button><button data-v="Nuggets">Nuggets</button><button data-v="Tenders">Tenders</button><button data-v="Poulet rouge" data-img="poulet-rouge">Poulet rouge</button><button data-v="Merguez">Merguez</button>
+          </div>
+        </div>
+        <div class="etape"><span class="num" aria-hidden="true">3</span><h3>Choisis tes sauces</h3>
+          <div class="stick" data-groupe="sauce" data-max="3">
+            <button data-v="Andalouse" data-c="#e9772b">Andalouse</button><button data-v="Barbecue" data-c="#5c2412">Barbecue</button><button data-v="Blanche" data-c="#f4f0e6">Blanche</button><button data-v="Samouraï" data-c="#d6452a">Samouraï</button><button data-v="Algérienne" data-c="#e0a253">Algérienne</button><button data-v="Burger" data-c="#e7b14a">Burger</button><button data-v="Ketchup" data-c="#c11d1b">Ketchup</button><button data-v="Mayonnaise" data-c="#f6e6a6">Mayonnaise</button><button data-v="Curry" data-c="#e2b21a">Curry</button><button data-v="Gruyère" data-c="#f1d487">Gruyère</button>
+          </div>
+        </div>
+        <div class="etape"><span class="num" aria-hidden="true">4</span><h3>Choisis ton gratinage</h3>
+          <div class="stick" data-groupe="gratinage" data-max="1">
+            <button data-v="Boursin" data-img="boursin" data-c="#f3f0e2">Boursin</button><button data-v="Mozzarella" data-img="mozzarella" data-c="#fbf8ee">Mozzarella</button><button data-v="Raclette" data-img="raclette" data-c="#f6e3a2">Raclette</button><button data-v="Cheddar" data-img="cheddar" data-c="#f3a531">Cheddar</button><button data-v="Chèvre ou chèvre miel" data-img="chevre" data-c="#f7f3ea">Chèvre / chèvre miel</button>
+          </div>
+        </div>
+        <div class="etape"><span class="num" aria-hidden="true">5</span><h3>Choisis ton supplément <small>+1,50 €</small></h3>
+          <div class="stick" data-groupe="supp" data-max="9">
+            <button data-v="Chèvre">Chèvre</button><button data-v="Mozzarella">Mozzarella</button><button data-v="Cheddar">Cheddar</button><button data-v="Emmental">Emmental</button><button data-v="Bacon">Bacon</button><button data-v="Oignons frits">Oignons frits</button><button data-v="Lardons">Lardons</button><button data-v="Boursin">Boursin</button><button data-v="Galette de pomme de terre">Galette de pomme de terre</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="plateau">
+          <canvas id="plateau" aria-label="Ton tacos sur le plateau : les ingrédients choisis tombent sur la galette, on peut les pousser"></canvas>
+          <span class="aide" id="aide">Choisis tes ingrédients, ils tombent sur la galette</span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="four" disabled>Plier et gratiner</button>
+          <button class="btn ghost" id="refaire">Recommencer</button>
+        </div>
+        <div class="ticket" id="ticket" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="carte" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="plaque"><b>Le bon burger</b><i>américain</i></h2>
+    <div class="carte">
+      <div class="burgers">
+        <ul>
+          <li><span class="graff">Chicken beef</span><span class="prix">8<sup>€90</sup></span><span class="d">Steak boucher, poulet crispy, salade, sauce au choix</span></li>
+          <li><span class="graff">Bacon</span><span class="prix">8<sup>€90</sup></span><span class="d">2 steaks boucher, bacon, cheddar, oignons frits, salade, sauce au choix</span></li>
+          <li><span class="graff">Montagnard</span><span class="prix">9<sup>€90</sup></span><span class="d">Steak boucher, galette de pomme de terre, raclette, bacon, salade, sauce au choix</span></li>
+          <li><span class="graff">Beef</span><span class="prix">7<sup>€90</sup></span><span class="d">2 steaks boucher, cheddar, oignons confits, salade, sauce au choix</span></li>
+          <li><span class="graff">Chèvre miel</span><span class="prix">9<sup>€90</sup></span><span class="d">2 steaks boucher, chèvre, miel, oignons frits, salade, sauce au choix</span></li>
+        </ul>
+        <span class="en-menu">En menu +2 € (frites + boisson)</span>
+      </div>
+      <div class="col-photos">
+        <figure class="photo-leg"><img src="photos/frites-cheddar-bacon.webp" alt="Frites twisters cheddar bacon et burger sur le papier damier" loading="lazy"><figcaption>Les twisters cheddar bacon</figcaption></figure>
+        <figure class="photo-leg"><img src="photos/burger-bacon.webp" alt="Le burger bacon et ses frites devant le panneau Suivez-nous" loading="lazy"><figcaption>Le burger bacon</figcaption></figure>
+        <figure class="photo-leg"><img src="photos/burger-frites.webp" alt="Burger, frites et frites twisters sur plateau La Bonne Graille" loading="lazy"><figcaption>En menu</figcaption></figure>
+      </div>
+      <div class="frites">
+        <span class="graff">Choisis tes frites</span>
+        <p>Les classiques ou les twisters · <em>Les cheddar +1,50 €</em> · <em>Les cheddar bacon +2,50 €</em></p>
+      </div>
+
+      <div class="baguette-zone">
+        <div>
+          <h2 class="plaque" style="margin-bottom:46px"><b>La bonne baguette</b><i>française</i></h2>
+          <div class="cahier">
+            <ul>
+              <li><span class="graff">La bavette</span><span class="px">10,90 €</span><p>Pain baguette, bavette de bœuf, oignons confits, cheddar, salade, tomates, sauce au choix</p></li>
+              <li><span class="graff">Le tandoori</span><span class="px">7,90 €</span><p>Pain baguette, poulet tandoori, oignons, cheddar, salade, tomates, sauce au choix</p></li>
+              <li><span class="graff">Le paprika</span><span class="px">7,90 €</span><p>Pain baguette, poulet paprika (haut de cuisse), oignons, cheddar, salade, tomates, sauce au choix</p></li>
+              <li><span class="graff">Le suissard</span><span class="px">8,90 €</span><p>Pain baguette, poulet, crème fraîche, emmental, cheddar, lardons, oignons, salade, tomates, sauce au choix</p></li>
+              <li><span class="graff">Le spécial</span><span class="px">9,90 €</span><p>Pain baguette, 3 steaks, œuf, bacon, cheddar, oignons, salade, tomates, sauce au choix</p></li>
+            </ul>
+            <span class="en-menu">En menu +2 €</span>
+          </div>
+        </div>
+        <div class="duo">
+          <figure class="photo-leg"><img src="photos/baguette-paprika.webp" alt="Baguette haut de cuisse paprika avec frites cheddar bacon" loading="lazy"><figcaption>Haut de cuisse paprika, frites cheddar bacon</figcaption></figure>
+          <figure class="photo-leg" style="margin-top:60px"><img src="photos/envies-de-tous-les-jours.webp" alt="Baguette bavette sauce poivre devant la fresque Les envies de tous les jours" loading="lazy"><figcaption>Bavette sauce poivre</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="bons">
+        <div class="bon">
+          <span class="prix">7<sup>€90</sup></span>
+          <h3>Le bon plan<i>étudiant</i></h3>
+          <p>Tacos M gratiné ou double cheese, frites et boisson</p>
+        </div>
+        <div class="bon compagnie">
+          <span class="prix">3<sup>€90</sup></span>
+          <h3>La bonne<i>compagnie</i></h3>
+          <ul style="margin-top:12px">
+            <li>Nuggets <small>x4</small></li><li>Wings <small>x4</small></li><li>Tenders <small>x3</small></li><li>Le p'tit wrap <small>poulet, cheddar, salade</small></li>
+          </ul>
+          <small>En menu +3 €</small>
+        </div>
+        <div class="bon">
+          <span class="prix">5<sup>€50</sup></span>
+          <h3>Kids</h3>
+          <p>Cheese burger ou 4 nuggets, frites et Capri-Sun</p>
+          <small>Uniquement le midi</small>
+        </div>
+      </div>
+
+      <div class="bons desserts-zone">
+        <h2 class="plaque" style="align-self:start"><b>Le bon dessert</b><i>gourmand</i></h2>
+        <div class="bon desserts">
+          <ul>
+            <li>Mega cookie fourré <span>3,90 €</span><em>Pistache-framboise, crème de Bueno-Kinder Bueno, Nutella-Kinder Maxi</em></li>
+            <li>Le tiramisu <span>3,90 €</span><em>Spéculoos, Oreo ou Nutella</em></li>
+            <li>Le milkshake <span>4,90 €</span><em>Spéculoos, Kinder Bueno ou White, Oreo</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec salle" id="salle">
+  <div class="wrap salle-tete">
+    <div class="boum" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><polygon fill="#fff" stroke="#e4ef1f" stroke-width="6" stroke-linejoin="round" points="100,6 118,48 160,22 148,68 194,72 156,100 192,132 146,134 158,180 116,152 100,194 84,152 42,180 54,134 8,132 44,100 6,72 52,68 40,22 82,48"/></svg>
+      <span>Good<br>graille<br>time !!</span>
+    </div>
+    <div>
+      <h2 class="plaque"><b>Dans la salle</b></h2>
+      <p>Banquettes noires, murs violets, la fresque « Good graille time !! » et le beffroi de Cambrai au mur : la salle du 4 rue du 11 Novembre est ouverte depuis le 28 mai 2026.</p>
+      <p class="vdn">La Voix du Nord en a parlé dès juin 2026 pour ses tacos lyonnais gratinés au four.</p>
+    </div>
+  </div>
+  <div class="bande" id="bande" tabindex="0" aria-label="Photos de la salle, faites glisser">
+    <figure><img src="photos/salle-comptoir.webp" alt="Le comptoir, le néon LBG et la fresque Cambrai" loading="lazy"><figcaption>Le comptoir</figcaption></figure>
+    <figure><img src="photos/salle-mural.webp" alt="Banquette sous la fresque Good graille time avec trois menus servis" loading="lazy"><figcaption>Good graille time !!</figcaption></figure>
+    <figure><img src="photos/salle-banquettes.webp" alt="Les banquettes et le frigo à boissons" loading="lazy"><figcaption>Les banquettes</figcaption></figure>
+    <figure><img src="photos/salle-allee.webp" alt="L'allée de la salle côté vitrine" loading="lazy"><figcaption>Côté vitrine</figcaption></figure>
+    <figure><img src="photos/salle-vitrine.webp" alt="La vitrine Ici on ne mange pas on graille vue de l'intérieur" loading="lazy"><figcaption>#graille</figcaption></figure>
+    <figure><img src="photos/baguettes-plateau.webp" alt="Baguette et frites sur papier damier" loading="lazy"><figcaption>Sur le damier</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="horaires">
+  <div class="wrap infos">
+    <div class="flyer-noir">
+      <h2>Horaires</h2>
+      <div id="jours"></div>
+      <div class="maintenant" id="maintenant"></div>
+    </div>
+    <div class="ou">
+      <figure class="photo-leg"><img src="photos/facade-jour.webp" alt="La façade de jour : Ici on ne mange pas, on #graille" loading="lazy"></figure>
+      <div>
+        <h3>4 rue du 11 Novembre, 59400 Cambrai</h3>
+        <p>Sur place, à emporter, ou livré par Uber Eats.</p>
+      </div>
+      <div class="liens">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=La+Bonne+Graille+4+rue+du+11+Novembre+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn ghost" href="tel:+33327703147">03 27 70 31 47</a>
+      </div>
+      <div class="reseaux"><span>Instagram et TikTok : @labonnegraille59</span><span>Snapchat : lbgraille59</span><span>Facebook : La Bonne Graille</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="commande" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="plaque"><b>À emporter</b><i>prêt à l'heure</i></h2>
+    <form class="sac" id="form" novalidate>
+      <img class="tampon" src="photos/logo.png" alt="" aria-hidden="true">
+      <h2>Ta commande à emporter</h2>
+      <p>Tu choisis l'heure, on te prépare tout, tu passes récupérer ton sac.</p>
+      <div class="champs">
+        <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="large">Heure de retrait<select name="heure" id="heure"></select></label>
+        <label class="large">Ta commande<textarea name="commande" id="commande-txt" placeholder="Ex. : 1 tacos L viande hachée, sauce samouraï, gratiné raclette + 1 milkshake Oreo"></textarea></label>
+      </div>
+      <div class="pot" aria-hidden="true"><label for="site">Ne pas remplir</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Envoyer ma commande</button>
+      <div class="demo" id="demo" role="status">Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="photos/logo.png" alt="La Bonne Graille" loading="lazy">
+    <div>La Bonne Graille · Burger, tacos lyonnais, baguette<br>4 rue du 11 Novembre, 59400 Cambrai · 03 27 70 31 47</div>
+    <a class="btn" href="#compose">Compose ton tacos</a>
+    <div class="bas"><span>© La Bonne Graille</span><span>Maquette réalisée par JoDev Digital</span></div>
+  </div>
+</footer>
+
+<script src="js/matter.min.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- Horaires réels (flyer) + état en direct, heure de Paris ---------- */
+var H={0:[[1110,1380]],1:[],2:[[690,840],[1110,1380]],3:[[690,840],[1110,1380]],4:[[690,840],[1110,1380]],5:[[690,840],[1110,1440]],6:[[690,840],[1110,1440]]};
+var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+function hm(m){var h=Math.floor(m/60)%24,mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
+function hFr(m){var h=Math.floor(m/60)%24,mm=m%60;return (h===0?'minuit':h+' h'+(mm?(mm<10?'0':'')+mm:''))}
+function paris(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});
+  var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);return {d:d,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)}}
+function etat(){
+  var n=paris(),s=H[n.d],i,txt,on=false;
+  for(i=0;i<s.length;i++){if(n.m>=s[i][0]&&n.m<s[i][1]){on=true;txt='Ouvert, jusqu\'à '+hFr(s[i][1]);break}}
+  if(!on){var t=null;for(i=0;i<s.length;i++){if(n.m<s[i][0]){t='Fermé, réouverture à '+hFr(s[i][0]);break}}
+    if(!t){for(var k=1;k<8;k++){var dd=(n.d+k)%7;if(H[dd].length){t='Fermé, réouverture '+(k===1?'demain':NOMS[dd].toLowerCase())+' à '+hFr(H[dd][0][0]);break}}}
+    txt=t}
+  var o=document.getElementById('ouvert');o.classList.toggle('on',on);document.getElementById('ouvert-txt').textContent=txt;
+  document.getElementById('maintenant').textContent=txt;
+  var j=document.getElementById('jours'),html='',ordre=[1,2,3,4,5,6,0];
+  ordre.forEach(function(d){var s2=H[d];html+='<div class="jour'+(s2.length?'':' ferme')+(d===n.d?' auj':'')+'"><b>'+NOMS[d]+'</b><span>'+(s2.length?s2.map(function(x){return hm(x[0])+' - '+(x[1]===1440?'00:00':hm(x[1]))}).join('   '):'Fermé')+'</span></div>'});
+  j.innerHTML=html;
+  var sel=document.getElementById('heure');if(!sel.options.length){var opts=['<option value="">Dès que possible</option>'];
+    var cur=n.m,dj=n.d,crea=0;for(var dk=0;dk<2&&crea<14;dk++){var day=(dj+dk)%7;(H[day]||[]).forEach(function(r){for(var m=r[0]+15;m<=r[1]-15&&crea<14;m+=15){if(dk===0&&m<cur+20)continue;opts.push('<option>'+(dk?'Demain ':'')+hm(m)+'</option>');crea++}})}
+    sel.innerHTML=opts.join('')}
+}
+etat();setInterval(etat,30000);
+
+/* ---------- Bande photos de la salle : glisser à la souris ---------- */
+var b=document.getElementById('bande'),dx=null,sl=0,moved=0;
+b.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dx=e.clientX;sl=b.scrollLeft;moved=0;b.classList.add('drag')});
+window.addEventListener('pointermove',function(e){if(dx===null)return;moved=Math.abs(e.clientX-dx);b.scrollLeft=sl-(e.clientX-dx)});
+window.addEventListener('pointerup',function(){if(dx===null)return;dx=null;b.classList.remove('drag')});
+
+/* ---------- Formulaire : démo uniquement, rien n'est envoyé ---------- */
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();if(this.site.value)return;document.getElementById('demo').classList.add('vu')});
+
+/* ---------- COMPOSE TON TACOS : plateau physique ---------- */
+var M=window.Matter,cv=document.getElementById('plateau'),ctx=cv.getContext('2d');
+var engine=M.Engine.create();engine.gravity.y=0;engine.gravity.x=0;
+var W=0,Hh=0,DPR=1,cx=0,cy=0,R=150,Rcible=150,forme=0,formeCible=0;
+var sel={taille:'M',prixTaille:9.9,viande:[],sauce:[],gratinage:[],supp:[]};
+var corps=[],filets=[],murs=[],etapeFour=0,tFour=0,gratin=[],bulles=[],pret=false;
+var IMGS={};['boursin','mozzarella','raclette','cheddar','chevre','poulet-rouge','sauces'].forEach(function(k){var i=new Image();i.src='photos/ing-'+k+'.png';IMGS[k]=i});
+var galette=null,oc=document.createElement('canvas'),octx=oc.getContext('2d'),GRA={a:new Image(),b:new Image()};GRA.a.src='photos/gratin-a.webp';GRA.b.src='photos/gratin-b.webp';
+function fabriqueGalette(){ /* galette de blé dorée, taches de cuisson : dessinée une fois */
+  var c=document.createElement('canvas'),s=512;c.width=c.height=s;var g=c.getContext('2d');
+  var rg=g.createRadialGradient(s/2,s/2,s*.1,s/2,s/2,s/2);rg.addColorStop(0,'#f1dcae');rg.addColorStop(.82,'#e8cb92');rg.addColorStop(1,'#cfa766');
+  g.fillStyle=rg;g.beginPath();for(var a=0;a<=Math.PI*2+.01;a+=.05){var rr=s/2-6+Math.sin(a*7)*2.2+Math.sin(a*13+1)*1.6;g.lineTo(s/2+Math.cos(a)*rr,s/2+Math.sin(a)*rr)}g.fill();
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var i=0;i<170;i++){var a2=rnd()*6.283,d=Math.sqrt(rnd())*(s/2-18),x=s/2+Math.cos(a2)*d,y=s/2+Math.sin(a2)*d,r=2+rnd()*9;
+    var sg=g.createRadialGradient(x,y,0,x,y,r);sg.addColorStop(0,'rgba(140,82,30,'+(.25+rnd()*.45)+')');sg.addColorStop(1,'rgba(140,82,30,0)');g.fillStyle=sg;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  for(i=0;i<900;i++){g.fillStyle='rgba(255,255,255,'+rnd()*.12+')';g.fillRect(rnd()*s,rnd()*s,1.5,1.5)}
+  return c}
+var damier=null;
+function fabriqueDamier(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');g.fillStyle='#f4f2ee';g.fillRect(0,0,64,64);g.fillStyle='#1a1a1e';g.fillRect(0,0,32,32);g.fillRect(32,32,32,32);return ctx.createPattern(c,'repeat')}
+function taille(){
+  var r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;Hh=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(Hh*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  cx=W/2;cy=Hh/2+6;var base=Math.min(W,Hh)*.43;Rcible=base*(sel.taille==='M'?.82:sel.taille==='L'?.92:1);if(!R||R===150)R=Rcible;
+  damier=fabriqueDamier();
+  murs.forEach(function(m){M.Composite.remove(engine.world,m)});
+  var o={isStatic:true,restitution:.6};murs=[M.Bodies.rectangle(W/2,-30,W*2,60,o),M.Bodies.rectangle(W/2,Hh+30,W*2,60,o),M.Bodies.rectangle(-30,Hh/2,60,Hh*2,o),M.Bodies.rectangle(W+30,Hh/2,60,Hh*2,o)];
+  M.Composite.add(engine.world,murs);
+}
+function mesure(txt,px){ctx.font=px+'px Marker, cursive';return ctx.measureText(txt).width}
+function ajoute(groupe,v,btn){
+  var ang=Math.random()*6.283,d=Math.random()*R*.55,x=cx+Math.cos(ang)*d,y=cy+Math.sin(ang)*d,b;
+  var img=btn.getAttribute('data-img');
+  if(groupe==='sauce'){filets.push({v:v,c:btn.getAttribute('data-c'),pts:filet(),t:0});return}
+  if(img&&IMGS[img]){var rr=W<500?30:38;b=M.Bodies.circle(x,y,rr,{frictionAir:.12,restitution:.5,density:.002});b.rendu={img:IMGS[img],r:rr}}
+  else{var px=W<500?15:18,txt=(groupe==='supp'?'+ ':'')+v.toUpperCase(),w=mesure(txt,px)+22,h=px+16;
+    b=M.Bodies.rectangle(x,y,w,h,{frictionAir:.12,restitution:.4,chamfer:{radius:3}});b.rendu={txt:txt,w:w,h:h,px:px,supp:groupe==='supp'};
+    M.Body.setAngle(b,(Math.random()-.5)*.7)}
+  b.cle=groupe+'|'+v;b.chute=1;M.Body.setAngularVelocity(b,(Math.random()-.5)*.08);
+  M.Composite.add(engine.world,b);corps.push(b);
+}
+function retire(groupe,v){
+  if(groupe==='sauce'){filets=filets.filter(function(f){return f.v!==v});return}
+  corps=corps.filter(function(b){if(b.cle===groupe+'|'+v){M.Composite.remove(engine.world,b);return false}return true});
+}
+function filet(){ /* un zigzag de sauce sur la galette, comme au pistolet */
+  var pts=[],n=26,a0=Math.random()*Math.PI,len=1.5,ox=(Math.random()-.5)*.3,oy=(Math.random()-.5)*.3;
+  for(var i=0;i<=n;i++){var t=i/n-.5,zig=Math.sin(i/n*Math.PI*7)*.2;pts.push([ox+Math.cos(a0)*t*len-Math.sin(a0)*zig,oy+Math.sin(a0)*t*len+Math.cos(a0)*zig])}return pts}
+/* boutons-étiquettes */
+document.querySelectorAll('.stick').forEach(function(grp){
+  var g=grp.getAttribute('data-groupe'),max=+grp.getAttribute('data-max')||1;
+  grp.addEventListener('click',function(e){var bt=e.target.closest('button');if(!bt)return;if(etapeFour)reset(false);var v=bt.getAttribute('data-v');
+    if(g==='taille'){grp.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===bt)});sel.taille=v;sel.prixTaille=+bt.getAttribute('data-p');Rcible=Math.min(W,Hh)*.43*(v==='M'?.82:v==='L'?.92:1);secoue();ticket();return}
+    var on=bt.getAttribute('aria-pressed')==='true';
+    if(on){bt.setAttribute('aria-pressed','false');sel[g]=sel[g].filter(function(x){return x!==v});retire(g,v)}
+    else{if(sel[g].length>=max){var old=sel[g].shift();grp.querySelectorAll('button').forEach(function(x){if(x.getAttribute('data-v')===old)x.setAttribute('aria-pressed','false')});retire(g,old)}
+      bt.setAttribute('aria-pressed','true');sel[g].push(v);ajoute(g,v,bt);bruit('pose')}
+    ticket()})});
+function secoue(){corps.forEach(function(b){M.Body.setVelocity(b,{x:(Math.random()-.5)*6,y:(Math.random()-.5)*6})})}
+function eur(n){return n.toFixed(2).replace('.',',')+' €'}
+function total(){return sel.prixTaille+sel.supp.length*1.5}
+function ticket(){
+  var t=document.getElementById('ticket'),pr=sel.viande.length&&sel.gratinage.length;
+  var h='<h4>LA BONNE GRAILLE</h4><div class="sous">4 rue du 11 Novembre · Cambrai</div>';
+  h+='<div class="l"><span>Tacos lyonnais '+sel.taille+'</span><span>'+eur(sel.prixTaille)+'</span></div>';
+  h+='<div class="l"><span>Viandes : '+(sel.viande.join(', ')||'à choisir')+'</span><span></span></div>';
+  h+='<div class="l"><span>Sauces : '+(sel.sauce.join(', ')||'à choisir')+'</span><span></span></div>';
+  h+='<div class="l"><span>Gratinage : '+(sel.gratinage.join('')||'à choisir')+'</span><span></span></div>';
+  sel.supp.forEach(function(s){h+='<div class="l"><span>+ '+s+'</span><span>1,50 €</span></div>'});
+  h+='<div class="l"><span>Frites et boisson</span><span>incluses</span></div>';
+  h+='<div class="l tot"><span>TOTAL</span><span>'+eur(total())+'</span></div>';
+  if(pret)h+='<div style="text-align:center;margin-top:12px"><button class="btn" id="ajout" type="button" style="font-size:17px">Mettre dans ma commande</button></div>';
+  t.innerHTML=h;document.getElementById('four').disabled=!pr||etapeFour>0;
+  document.getElementById('aide').textContent=etapeFour?(pret?'Tacos prêt !':'Au four…'):(pr?'Pousse les ingrédients, puis plie et gratine':'Choisis tes ingrédients, ils tombent sur la galette');
+  var a=document.getElementById('ajout');if(a)a.onclick=function(){var txt='1 tacos lyonnais '+sel.taille+' : '+sel.viande.join(', ')+(sel.sauce.length?', sauce '+sel.sauce.join(' + '):'')+', gratiné '+sel.gratinage.join('')+(sel.supp.length?', + '+sel.supp.join(', '):'')+' ('+eur(total())+')';
+    var ta=document.getElementById('commande-txt');ta.value=(ta.value?ta.value+'\n':'')+txt;document.getElementById('commande').scrollIntoView({behavior:'smooth'})};
+}
+/* ---------- Le four : pliage puis gratinage ---------- */
+document.getElementById('four').addEventListener('click',function(){if(etapeFour)return;etapeFour=1;tFour=0;pret=false;bruit('four');ticket()});
+document.getElementById('refaire').addEventListener('click',function(){reset(true)});
+function reset(tout){etapeFour=0;formeCible=0;gratin=[];bulles=[];pret=false;
+  corps.forEach(function(b){b.isSensor=false;b.fondu=0});
+  if(tout){corps.forEach(function(b){M.Composite.remove(engine.world,b)});corps=[];filets=[];['viande','sauce','gratinage','supp'].forEach(function(g){sel[g]=[]});
+    document.querySelectorAll('.stick:not([data-groupe=taille]) button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
+  ticket()}
+function couleurGratin(){var g=sel.gratinage[0]||'';var bt=document.querySelector('[data-groupe=gratinage] [aria-pressed=true]');return bt?bt.getAttribute('data-c'):'#f6e3a2'}
+function rectTacos(){var w=R*1.55,h=R*1.02;return {x:cx-w/2,y:cy-h/2,w:w,h:h}}
+/* ---------- Son : petit « poc » et grésillement (WebAudio, après un clic) ---------- */
+var AC=null;
+function bruit(type){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
+  if(type==='pose'){var o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(90,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.13);return}
+  var len=AC.sampleRate*3.2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++){var crep=Math.random()<.0009?(Math.random()*2-1)*3:0;d[i]=(Math.random()*2-1)*.35+crep}
+  var s=AC.createBufferSource();s.buffer=buf;var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=4200;f.Q.value=.7;var g2=AC.createGain();
+  g2.gain.setValueAtTime(0,t+.9);g2.gain.linearRampToValueAtTime(.09,t+1.3);g2.gain.linearRampToValueAtTime(.06,t+2.8);g2.gain.linearRampToValueAtTime(0,t+3.6);
+  s.connect(f).connect(g2).connect(AC.destination);s.start(t)}catch(e){}}
+/* ---------- Souris (bureau) / pichenette (tactile) ---------- */
+var tactile=window.matchMedia('(pointer:coarse)').matches;
+if(!tactile){var mouse=M.Mouse.create(cv);mouse.element.removeEventListener('mousewheel',mouse.mousewheel);mouse.element.removeEventListener('DOMMouseScroll',mouse.mousewheel);mouse.element.removeEventListener('wheel',mouse.mousewheel);
+  var mc=M.MouseConstraint.create(engine,{mouse:mouse,constraint:{stiffness:.18,damping:.1,render:{visible:false}}});M.Composite.add(engine.world,mc);
+  window.addEventListener('resize',function(){M.Mouse.setScale(mouse,{x:1,y:1})})}
+cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;var r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  corps.forEach(function(b){var dx=b.position.x-px,dy=b.position.y-py,d=Math.hypot(dx,dy)||1;if(d<140){var k=(140-d)/140*14;M.Body.setVelocity(b,{x:dx/d*k,y:dy/d*k});M.Body.setAngularVelocity(b,(Math.random()-.5)*.3)}})});
+
+/* ---------- Boucle de rendu ---------- */
+function etiquette(b){var r=b.rendu;ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(-r.w/2+3,-r.h/2+4,r.w,r.h);
+  ctx.fillStyle=r.supp?'#e4ef1f':'#fff';ctx.beginPath();var w=r.w/2,h=r.h/2;ctx.moveTo(-w,-h+2);ctx.lineTo(-w*.4,-h);ctx.lineTo(w*.3,-h+1.5);ctx.lineTo(w,-h);ctx.lineTo(w-1.5,h*.2);ctx.lineTo(w,h);ctx.lineTo(-w*.2,h-1.5);ctx.lineTo(-w,h);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#46209a';ctx.font=r.px+'px Marker, cursive';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r.txt,0,1);ctx.restore()}
+function image(b){var r=b.rendu;ctx.save();ctx.translate(b.position.x,b.position.y);ctx.rotate(b.angle);var im=r.img;if(im.complete&&im.naturalWidth){var s=r.r*2.3/Math.max(im.naturalWidth,im.naturalHeight);
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=10;ctx.shadowOffsetY=5;ctx.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s)}ctx.restore()}
+function chemin(f){ /* galette ronde -> tacos rectangulaire plié */
+  var rt=rectTacos(),rr=R;ctx.beginPath();
+  if(f<=0){ctx.arc(cx,cy,rr,0,Math.PI*2);return}
+  var w=rr*2+(rt.w-rr*2)*f,h=rr*2+(rt.h-rr*2)*f,rad=rr+(16-rr)*f;ctx.roundRect?ctx.roundRect(cx-w/2,cy-h/2,w,h,Math.max(6,rad)):ctx.rect(cx-w/2,cy-h/2,w,h)}
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(40,now-last);last=now;
+  if(W){
+  R+=(Rcible-R)*.12;forme+=(formeCible-forme)*.07;
+  /* les ingrédients restent sur la galette */
+  corps.forEach(function(b){var dx=b.position.x-cx,dy=b.position.y-cy,d=Math.hypot(dx,dy),lim=R*.8;
+    if(d>lim){var k=(d-lim)*.000045*b.mass;M.Body.applyForce(b,b.position,{x:-dx/d*k,y:-dy/d*k})}
+    if(b.chute>0)b.chute=Math.max(0,b.chute-dt/380);
+    if(etapeFour===1){M.Body.applyForce(b,b.position,{x:-dx*.0000025*b.mass*60,y:-dy*.0000025*b.mass*60})}});
+  M.Engine.update(engine,dt);
+  if(etapeFour){tFour+=dt;
+    if(tFour>700)formeCible=1;
+    if(tFour>1100&&etapeFour===1){etapeFour=2;var rt=rectTacos();for(var i=0;i<70;i++)gratin.push({x:rt.x+Math.random()*rt.w,y:rt.y+Math.random()*rt.h,r:rt.h*(.14+Math.random()*.2),t:-Math.random()*1500})}
+    if(etapeFour===2){gratin.forEach(function(g){g.t+=dt});if(Math.random()<.35&&bulles.length<40){var rt2=rectTacos();bulles.push({x:rt2.x+16+Math.random()*(rt2.w-32),y:rt2.y+14+Math.random()*(rt2.h-28),r:0,m:3+Math.random()*7})}
+      if(tFour>4200&&!pret){pret=true;ticket()}}
+    bulles.forEach(function(p){p.r+=dt*.006});bulles=bulles.filter(function(p){return p.r<p.m})}
+  /* dessin */
+  ctx.clearRect(0,0,W,Hh);ctx.fillStyle=damier;ctx.fillRect(0,0,W,Hh);
+  ctx.fillStyle='rgba(83,40,176,.0)';
+  var vg=ctx.createRadialGradient(cx,cy,R*.4,cx,cy,Math.max(W,Hh)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,6,50,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,Hh);
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=24;ctx.shadowOffsetY=10;chemin(forme);ctx.fillStyle='#d9b77a';ctx.fill();ctx.restore();
+  ctx.save();chemin(forme);ctx.clip();if(!galette)galette=fabriqueGalette();var gs=Math.max(R*2,rectTacos().w)*1.05;ctx.drawImage(galette,cx-gs/2,cy-gs/2,gs,gs);
+  /* sauces */
+  filets.forEach(function(f){f.t=Math.min(1,f.t+dt/520);ctx.strokeStyle=f.c;ctx.lineWidth=Math.max(5,R*.065);ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=3;
+    ctx.beginPath();var n=f.pts.length,lim=(n-1)*f.t;for(var i=0;i<n;i++){if(i>lim+1)break;var p=f.pts[i],x=cx+p[0]*R,y=cy+p[1]*R;if(i>lim){var q=f.pts[i-1],u=lim-(i-1);x=cx+(q[0]+(p[0]-q[0])*u)*R;y=cy+(q[1]+(p[1]-q[1])*u)*R}i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.shadowBlur=0});
+  ctx.restore();
+  /* ingrédients */
+  var fade=etapeFour?Math.max(0,1-tFour/900):1;
+  ctx.globalAlpha=fade;
+  if(fade>0)corps.forEach(function(b){var s=1+b.chute*b.chute*.9;ctx.save();ctx.translate(b.position.x,b.position.y);ctx.scale(s,s);ctx.translate(-b.position.x,-b.position.y);ctx.globalAlpha=fade*(1-b.chute*.6);b.rendu.img?image(b):etiquette(b);ctx.restore()});
+  ctx.globalAlpha=1;
+  /* pliure + gratin */
+  if(forme>.02){var rt3=rectTacos();ctx.save();chemin(forme);ctx.clip();ctx.globalAlpha=Math.min(1,forme*1.4);
+    var lg=ctx.createLinearGradient(0,rt3.y,0,rt3.y+rt3.h);lg.addColorStop(0,'rgba(120,70,20,.25)');lg.addColorStop(.5,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(120,70,20,.3)');ctx.fillStyle=lg;ctx.fillRect(rt3.x,rt3.y,rt3.w,rt3.h);
+    ctx.strokeStyle='rgba(150,95,40,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rt3.x+10,cy);ctx.bezierCurveTo(cx-40,cy+5,cx+40,cy-5,rt3.x+rt3.w-10,cy);ctx.stroke();
+    var cuit=Math.min(1,Math.max(0,(tFour-1100)/2600)),tex=(sel.gratinage[0]==='Mozzarella'||sel.supp.indexOf('Lardons')>=0)?GRA.b:GRA.a;
+    if(tex.complete&&tex.naturalWidth){if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height}
+      octx.setTransform(DPR,0,0,DPR,0,0);octx.globalCompositeOperation='source-over';octx.clearRect(0,0,W,Hh);
+      var sc=Math.max(rt3.w/tex.naturalWidth,rt3.h/tex.naturalHeight)*1.04;octx.drawImage(tex,cx-tex.naturalWidth*sc/2,cy-tex.naturalHeight*sc/2,tex.naturalWidth*sc,tex.naturalHeight*sc);
+      octx.globalCompositeOperation='destination-in';octx.fillStyle='#000';octx.beginPath();
+      gratin.forEach(function(g){var a=Math.min(1,Math.max(0,g.t/650));if(a>0){octx.moveTo(g.x+g.r*a,g.y);octx.arc(g.x,g.y,g.r*a,0,7)}});
+      if(cuit>.55){octx.rect(rt3.x,rt3.y,rt3.w,rt3.h)}octx.globalAlpha=1;octx.fill();
+      ctx.globalAlpha=1;ctx.drawImage(oc,0,0,W,Hh);
+      if(sel.gratinage[0]==='Cheddar'){ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.5*Math.min(1,cuit*2);ctx.fillStyle='#f39a1e';ctx.fillRect(rt3.x,rt3.y,rt3.w,rt3.h);ctx.globalCompositeOperation='source-over'}}
+    if(sel.gratinage[0]==='Boursin'&&cuit>0){ctx.globalAlpha=cuit;ctx.fillStyle='#4f6b2a';for(var k=0;k<60;k++){var hx=rt3.x+((k*97)%rt3.w),hy=rt3.y+((k*53)%rt3.h);ctx.fillRect(hx,hy,3,1.5)}}
+    if(/chèvre/i.test(sel.gratinage[0]||'')&&cuit>.3){ctx.globalAlpha=cuit;[[-.25,0],[.2,-.05]].forEach(function(o){var x=cx+o[0]*rt3.w,y=cy+o[1]*rt3.h,r=rt3.h*.2;ctx.fillStyle='#f8f4ea';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle='rgba(196,120,40,.6)';ctx.beginPath();ctx.arc(x,y,r*.55,0,7);ctx.fill()})}
+    ctx.globalAlpha=1;bulles.forEach(function(p){ctx.strokeStyle='rgba(255,255,255,'+(1-p.r/p.m)*.8+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke()});
+    ctx.restore();
+    if(etapeFour===2&&!pret){var vap=(tFour%1600)/1600;ctx.globalAlpha=.25*(1-vap);ctx.fillStyle='#fff';for(var v=0;v<3;v++){ctx.beginPath();ctx.ellipse(cx-rt3.w*.25+v*rt3.w*.25,rt3.y-vap*50,18+vap*20,10+vap*12,0,0,7);ctx.fill()}ctx.globalAlpha=1}
+    if(pret){ctx.save();ctx.translate(rt3.x+rt3.w-10,rt3.y+6);ctx.rotate(.12);ctx.fillStyle='#e4ef1f';var tw=W<500?118:150;ctx.fillRect(-tw,-20,tw,40);ctx.fillStyle='#2e1269';ctx.font=(W<500?22:28)+'px Anton, Impact, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('C\'EST PRÊT',-tw/2,2);ctx.restore()}
+  }
+  /* taille sur le bord */
+  ctx.fillStyle='rgba(22,10,51,.78)';ctx.fillRect(W-74,Hh-44,62,32);ctx.fillStyle='#e4ef1f';ctx.font='22px Anton, Impact, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(sel.taille,W-43,Hh-27);
+  }
+  requestAnimationFrame(frame)}
+function demarre(){taille();ticket();requestAnimationFrame(frame)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(demarre);else demarre();
+var rto;window.addEventListener('resize',function(){clearTimeout(rto);rto=setTimeout(taille,120)});
+})();
+</script>
+</body>
+</html>
