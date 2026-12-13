@@ -2,413 +2,163 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>L'Institut Ya.Ta.Sha · Institut de beauté à Cambrai</title>
-<meta name="description" content="L'Institut Ya.Ta.Sha, institut de beauté au 21 rue du Maréchal Juin à Cambrai : soins visage et corps, LPG, regard, ongles, épilations, head spa.">
-<meta name="theme-color" content="#f6ece8">
-<link rel="preload" href="fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/bodoni-moda-italic.woff2) format('woff2')}
-@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/bodoni-moda-normal.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/jost-normal.woff2) format('woff2')}
-:root{--noir:#141213;--poudre:#f6ece8;--rose:#e9c9c9;--rose2:#c98e93;--or:#b8975a;--perle:#fbf8f6;--gris:#7d7476;
-  --d:'Bodoni Moda',Didot,serif;--s:'Jost',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--s);font-weight:300;background:var(--perle);color:var(--noir);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wrap{width:min(1260px,100% - 48px);margin-inline:auto}
-.sur{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--rose2)}
-h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;letter-spacing:-.01em}
-h2{font-size:clamp(40px,5.4vw,76px)}
-h2 em,h1 em{font-style:italic}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border:0;border-radius:999px;font-family:var(--s);font-size:13px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,transform .2s}
-.btn-n{background:var(--noir);color:#fff}.btn-n:hover{background:#2b2628}
-.btn-c{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn:active{transform:translateY(1px)}
-
-/* entête */
-.top{position:sticky;top:0;z-index:30;background:rgba(251,248,246,.97);border-bottom:1px solid rgba(20,18,19,.06)}
-.top .wrap{display:flex;align-items:center;height:76px;gap:30px}
-.logo{text-decoration:none;line-height:1}
-.logo i{font-family:var(--d);font-style:italic;font-size:15px;color:var(--gris);display:block}
-.logo b{font-family:var(--d);font-weight:500;font-size:25px;letter-spacing:.04em}
-.nav{display:flex;gap:30px;margin-left:auto;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
-.nav a{text-decoration:none;opacity:.75}.nav a:hover{opacity:1}
-.top .btn{padding:12px 20px;font-size:12px}
-
-/* hero */
-.hero{background:var(--poudre);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center;padding:70px 0 90px}
-.hero h1{font-size:clamp(58px,8.2vw,128px)}
-.hero h1>span{display:block}
-.hero h1 .pt{color:var(--rose2)}
-.hero .acc{font-size:19px;max-width:28em;margin:30px 0 36px;color:#4a4244}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .meta{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap}
-.hero .meta div{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-.hero .meta b{display:block;font-family:var(--d);font-weight:400;font-size:38px;letter-spacing:0;text-transform:none;color:var(--noir);line-height:1;margin-bottom:6px}
-.arche{position:relative;justify-self:end;width:min(100%,470px)}
-.arche .cadre{aspect-ratio:470/600;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(80,40,45,.45)}
-.arche .cadre img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.arche .vignette{position:absolute;left:-70px;bottom:-34px;width:42%;aspect-ratio:3/4;border-radius:4px;overflow:hidden;border:6px solid var(--perle);box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
-.arche .vignette img{width:100%;height:100%;object-fit:cover}
-.arche .sceau{position:absolute;right:-22px;top:40px;width:112px;height:112px}
-.sceau text{font-family:var(--s);font-size:10.4px;letter-spacing:.3em;text-transform:uppercase;fill:var(--noir)}
-.sceau{animation:tourne 26s linear infinite}
-@keyframes tourne{to{transform:rotate(360deg)}}
-
-/* loupe */
-.regard{background:var(--noir);color:#f1e9e6;padding:120px 0 110px}
-.regard .tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:50px}
-.regard .tete p{color:#bdb2b4;max-width:30em}
-.regard .sur{color:var(--rose)}
-.loupe-zone{position:relative;border-radius:6px;overflow:hidden;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none;aspect-ratio:1250/450;background:#2a2224}
-.loupe-zone canvas{position:absolute;inset:0;width:100%;height:100%}
-.loupe-zone img.secours{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.loupe-zone .eti{position:absolute;top:18px;left:20px;z-index:2;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;background:rgba(20,18,19,.55);padding:7px 12px;border-radius:999px;color:#fff;pointer-events:none}
-.loupe-zone .ind{position:absolute;right:20px;bottom:18px;z-index:2;font-size:12px;letter-spacing:.12em;color:#fff;background:rgba(20,18,19,.55);padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .5s}
-.loupe-pied{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:#a99ea0}
-.loupe-pied b{font-family:var(--d);font-style:italic;font-weight:400;font-size:20px;color:#f1e9e6}
-
-/* carte des soins */
-.carte{padding:130px 0;background:var(--perle)}
-.carte .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
-.carte .tete p{max-width:26em;color:#5d5457}
-.soins{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
-.onglets{list-style:none;border-top:1px solid #e4d7d4}
-.onglets button{width:100%;background:none;border:0;border-bottom:1px solid #e4d7d4;padding:22px 0;display:flex;justify-content:space-between;align-items:baseline;text-align:left;color:var(--noir)}
-.onglets .n{font-family:var(--d);font-size:clamp(26px,2.6vw,36px);transition:color .3s,padding .3s}
-.onglets .k{font-size:12px;letter-spacing:.2em;color:var(--gris)}
-.onglets button[aria-selected=true] .n{font-style:italic;color:var(--rose2);padding-left:14px}
-.fiche{position:sticky;top:110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:end}
-.fiche figure{aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#eee}
-.fiche figure img{width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.fiche figure.ch img{opacity:0;transform:scale(1.04)}
-.fiche h3{font-size:40px;margin-bottom:14px}
-.fiche p{color:#5d5457;font-size:16px}
-.fiche ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px}
-.fiche li{display:flex;gap:12px;align-items:baseline}
-.fiche li::before{content:"";width:14px;height:1px;background:var(--or);flex:0 0 14px;transform:translateY(-4px)}
-
-/* ongles */
-.ongles{padding:110px 0;background:var(--poudre);overflow:hidden}
-.ongles .tete{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.fils{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100% - 1260px)/2)) 20px;scrollbar-width:none;cursor:grab}
-.fils::-webkit-scrollbar{display:none}
-.fils figure{flex:0 0 clamp(220px,24vw,330px);scroll-snap-align:start;aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative}
-.fils img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.fleches{display:flex;gap:10px}
-.fleches button{width:48px;height:48px;border-radius:50%;border:1px solid var(--noir);background:none;font-size:18px}
-.fleches button:hover{background:var(--noir);color:#fff}
-
-/* résultats */
-.res{padding:130px 0;background:var(--perle)}
-.res .tete{margin-bottom:50px}
-.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.grille figure{position:relative;border-radius:4px;overflow:hidden;background:#eee}
-.grille figure:nth-child(1){grid-column:span 2;grid-row:span 2}
-.grille img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.grille figure:hover img{transform:scale(1.03)}
-.grille figcaption{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(251,248,246,.92);padding:6px 10px;border-radius:999px}
-
-/* institut */
-.lieu{background:var(--noir);color:#f1e9e6;padding:130px 0}
-.lieu .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
-.lieu .sur{color:var(--rose)}
-.lieu h2{margin:16px 0 26px}
-.lieu p{color:#bdb2b4;max-width:30em}
-.lieu blockquote{margin-top:36px;padding-top:26px;border-top:1px solid #3a3335;font-family:var(--d);font-style:italic;font-size:24px;line-height:1.35;color:#f1e9e6}
-.lieu blockquote cite{display:block;margin-top:12px;font-family:var(--s);font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9a8f91}
-.mosa{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mosa figure{border-radius:4px;overflow:hidden}
-.mosa figure:first-child{grid-row:span 2}
-.mosa img{width:100%;height:100%;object-fit:cover}
-
-/* rdv */
-.rdv{padding:130px 0;background:var(--poudre)}
-.rdv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
-.infos{display:grid;gap:20px;margin-top:34px}
-.infos div{border-top:1px solid #dcc9c6;padding-top:14px}
-.infos small{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gris)}
-.infos p{font-size:18px;margin-top:4px}
-.infos a{text-decoration:none;border-bottom:1px solid #cdb5b2}
-form.f{background:var(--perle);border-radius:6px;padding:36px;display:grid;gap:16px;align-content:start;box-shadow:0 30px 60px -40px rgba(80,40,45,.35)}
-form.f h3{font-size:32px;margin-bottom:4px}
-form.f label{display:grid;gap:6px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-form.f input,form.f select,form.f textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--noir);background:#fff;border:1px solid #e3d5d2;border-radius:3px;padding:13px 14px}
-form.f input:focus,form.f select:focus,form.f textarea:focus{outline:none;border-color:var(--rose2)}
-form.f textarea{min-height:90px;resize:vertical}
-form.f .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form.f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-form.f .mention{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--gris)}
-.recu{display:none;border:1px solid #e3d5d2;border-radius:4px;padding:18px 20px;font-size:14px;line-height:1.7;background:#fff}
-.recu.vu{display:block}
-.recu b{font-family:var(--d);font-style:italic;font-weight:400;font-size:18px}
-footer{background:var(--noir);color:#9a8f91;font-size:13px;padding:28px 0 100px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.mob{display:none}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .nav,.top .btn{display:none}
-  .top .wrap{height:64px}
-  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:56px;padding:40px 0 80px}
-  .arche{justify-self:center;width:min(86%,400px)}
-  .arche .vignette{left:-18px;bottom:-26px}
-  .arche .sceau{right:-10px;top:20px;width:88px;height:88px}
-  .regard,.carte,.ongles,.res,.lieu,.rdv{padding:84px 0}
-  .regard .tete,.soins,.lieu .wrap,.rdv .wrap{grid-template-columns:minmax(0,1fr)}
-  .loupe-zone{aspect-ratio:1250/600}
-  .loupe-zone .ind{bottom:auto;top:18px;right:14px}
-  .fiche{position:static;grid-template-columns:minmax(0,1fr)}
-  .fiche figure{aspect-ratio:4/3}
-  .grille{grid-template-columns:repeat(2,minmax(0,1fr))}
-  form.f{padding:24px}
-  form.f .duo{grid-template-columns:1fr}
-  .mob{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--perle);border-top:1px solid #e4d7d4;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-  .mob .btn{justify-content:center;padding:14px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Institut Ya.Ta.Sha — Institut de beauté à Cambrai</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="L'Institut Ya.Ta.Sha, 21 rue du Maréchal Juin à Cambrai : soins visage, corps et LPG, regard, ongles, massages et head spa.">
+<meta name="theme-color" content="#151314">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="demo-flag">Maquette de démonstration réalisée par JoDev Digital</div>
 
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="#"><i>l'Institut</i><b>Ya.Ta.Sha</b></a>
-    <nav class="nav" aria-label="Menu"><a href="#regard">Le regard</a><a href="#soins">Les soins</a><a href="#ongles">Ongles</a><a href="#institut">L'institut</a></nav>
-    <a class="btn btn-n" href="#rdv">Prendre rendez-vous</a>
-  </div>
+  <a href="#accueil" class="logo" aria-label="L'Institut Ya.Ta.Sha, accueil"><img src="photos/enseigne-encre.png" alt="L'Institut Ya.Ta.Sha" width="1270" height="700"></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#carte">La carte</a>
+    <a href="#resultats">Avant / après</a>
+    <a href="#institut">L'institut</a>
+    <a href="#cadeau">Carte cadeau</a>
+  </nav>
+  <a href="#rdv" class="btn-ink sm">Prendre rendez-vous</a>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <p class="sur">Institut de beauté · Cambrai</p>
-      <h1><span>Votre institut</span><span><em>chic</em><span class="pt">,</span></span><span>dès 3 ans.</span></h1>
-      <p class="acc">Soins visage et corps, LPG, regard, onglerie, épilations, head spa. Expertise, douceur et résultats, au 21 rue du Maréchal Juin.</p>
-      <div class="cta"><a class="btn btn-n" href="#rdv">Prendre rendez-vous</a><a class="btn btn-c" href="#soins">Voir les soins</a></div>
-      <div class="meta"><div><b>100 %</b>recommandé · 23 avis</div><div><b>6 ans</b>à Cambrai</div><div><b>LPG</b>centre équipé</div></div>
+<main>
+<section class="hero" id="accueil">
+  <div class="shopfront">
+    <img src="photos/enseigne.png" alt="Enseigne de L'Institut Ya.Ta.Sha" class="sign" width="1270" height="700">
+    <p class="addr">Institut de beauté · 21 rue du Maréchal Juin · Cambrai</p>
+    <ul class="univers">
+      <li>Visage</li><li>Corps &amp; LPG</li><li>Regard</li><li>Ongles</li><li>Head spa</li>
+    </ul>
+    <div class="cta">
+      <a href="#rdv" class="btn-blush">Prendre rendez-vous</a>
+      <a href="#carte" class="btn-line">Voir la carte</a>
     </div>
-    <div class="arche">
-      <div class="cadre"><img src="photos/facade.webp" alt="La façade de l'Institut Ya.Ta.Sha, rue du Maréchal Juin à Cambrai" width="1100" height="1371"></div>
-      <div class="vignette"><img src="photos/accueil.webp" alt="L'accueil de l'institut" loading="lazy"></div>
-      <svg class="sceau" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cercle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#fbf8f6"/><text><textPath href="#cercle">Ya.Ta.Sha · Cambrai · Beauté · </textPath></text><circle cx="60" cy="60" r="4" fill="#c98e93"/></svg>
-    </div>
+    <p class="note-avis"><b>100 %</b> de recommandations · 23 avis Facebook</p>
   </div>
-</section>
 
-<section class="regard" id="regard">
-  <div class="wrap">
-    <div class="tete">
-      <div><p class="sur">Le regard, à la loupe</p><h2>Regardez de <em>plus près.</em></h2></div>
-      <p>Une cliente avant son rehaussement de cils à la kératine. Promenez la loupe sur la photo : à l'intérieur, le même regard après la séance, coloration comprise.</p>
-    </div>
-    <div class="loupe-zone rv" id="lz">
-      <img class="secours" src="photos/regard-avant.webp" alt="Regard avant rehaussement de cils" width="1250" height="450">
-      <canvas id="lc" aria-hidden="true"></canvas>
-      <span class="eti">Avant</span>
-      <span class="ind" id="ind">Déplacez la loupe</span>
-    </div>
-    <div class="loupe-pied"><span><b>Rehaussement kératine &amp; coloration</b></span><span>Photos de l'institut · cliente réelle</span></div>
-  </div>
-</section>
-
-<section class="carte" id="soins">
-  <div class="wrap">
-    <div class="tete"><div><p class="sur">La carte</p><h2>Les <em>soins.</em></h2></div><p>Chaque soin commence par un diagnostic. Pour toutes les femmes, dès l'âge de 3 ans, et pour les messieurs aussi.</p></div>
-    <div class="soins">
-      <ul class="onglets" role="tablist" id="ong">
-        <li><button role="tab" aria-selected="true" data-i="0"><span class="n">Visage</span><span class="k">01</span></button></li>
-        <li><button role="tab" aria-selected="false" data-i="1"><span class="n">Corps &amp; LPG</span><span class="k">02</span></button></li>
-        <li><button role="tab" aria-selected="false" data-i="2"><span class="n">Le regard</span><span class="k">03</span></button></li>
-        <li><button role="tab" aria-selected="false" data-i="3"><span class="n">Ongles</span><span class="k">04</span></button></li>
-        <li><button role="tab" aria-selected="false" data-i="4"><span class="n">Massages &amp; head spa</span><span class="k">05</span></button></li>
-        <li><button role="tab" aria-selected="false" data-i="5"><span class="n">Regen X</span><span class="k">06</span></button></li>
-      </ul>
-      <div class="fiche" id="fiche" role="tabpanel">
-        <figure id="ff"><img id="fimg" src="photos/soin-visage.webp" alt=""></figure>
-        <div><h3 id="ft">Visage</h3><p id="fp"></p><ul id="fl"></ul></div>
+  <div class="nuancier">
+    <canvas id="ongles" aria-label="Photo d'une pose d'ongles de l'institut, la couleur change selon la teinte choisie"></canvas>
+    <img src="photos/ongles-pose.webp" alt="Pose d'ongles réalisée à l'institut" class="fallback" width="1080" height="700">
+    <div class="palette" role="group" aria-label="Choisir une teinte">
+      <p class="pal-t">Essayez votre couleur <span id="pal-n">Vert sauge</span></p>
+      <div class="sw" id="sw">
+        <button style="--c:#83b98a" data-n="Vert sauge" class="on" aria-label="Vert sauge"></button>
+        <button style="--c:#d6a096" data-n="Nude rosé" aria-label="Nude rosé"></button>
+        <button style="--c:#96141f" data-n="Rouge cerise" aria-label="Rouge cerise"></button>
+        <button style="--c:#5a1424" data-n="Bordeaux" aria-label="Bordeaux"></button>
+        <button style="--c:#beaad7" data-n="Lilas" aria-label="Lilas"></button>
+        <button style="--c:#2a4a37" data-n="Vert sapin" aria-label="Vert sapin"></button>
+        <button style="--c:#eee4dc" data-n="Blanc lacté" aria-label="Blanc lacté"></button>
+        <button style="--c:#19161a" data-n="Noir" aria-label="Noir"></button>
       </div>
     </div>
+    <p class="nu-cap">Vraie pose de l'institut<span class="lg"> : la teinte se pose ongle par ongle sur la photo</span></p>
   </div>
 </section>
 
-<section class="ongles" id="ongles">
-  <div class="wrap tete"><div><p class="sur">Onglerie</p><h2>Des ongles <em>parfaits.</em></h2></div><div class="fleches"><button type="button" id="g" aria-label="Précédent">←</button><button type="button" id="d" aria-label="Suivant">→</button></div></div>
-  <div class="fils" id="fils">
-    <figure><img src="photos/ongles-183.webp" alt="Ongles amande nude dégradé" loading="lazy"></figure>
-    <figure><img src="photos/ongles-182.webp" alt="Ongles vert sauge et nail art" loading="lazy"></figure>
-    <figure><img src="photos/ongles-196.webp" alt="Ongles nude et bijoux" loading="lazy"></figure>
-    <figure><img src="photos/ongles-185.webp" alt="Ongles nacrés" loading="lazy"></figure>
-    <figure><img src="photos/ongles-188.webp" alt="Ongles vert foncé" loading="lazy"></figure>
-    <figure><img src="photos/ongles-197.webp" alt="Ongles french et nœud" loading="lazy"></figure>
-    <figure><img src="photos/ongles-187.webp" alt="Ongles nail art doré" loading="lazy"></figure>
-    <figure><img src="photos/ongles-181.webp" alt="Ongles nude décorés" loading="lazy"></figure>
-    <figure><img src="photos/ongles-186.webp" alt="Ongles babyboomer" loading="lazy"></figure>
-    <figure><img src="photos/ongles-195.webp" alt="Ongles french nœud rose" loading="lazy"></figure>
-  </div>
-</section>
-
-<section class="res" id="resultats">
+<section class="carte" id="carte">
   <div class="wrap">
-    <div class="tete"><p class="sur">Résultats</p><h2>Avant, <em>après.</em></h2></div>
-    <div class="grille">
-      <figure class="rv"><img src="photos/res-208.webp" alt="Lèvres avant et après Hydragloss" loading="lazy"><figcaption>Hydragloss</figcaption></figure>
-      <figure class="rv"><img src="photos/res-224.webp" alt="Extensions cil à cil" loading="lazy"><figcaption>Extensions cil à cil</figcaption></figure>
-      <figure class="rv"><img src="photos/res-228.webp" alt="Microblading" loading="lazy"><figcaption>Microblading</figcaption></figure>
-      <figure class="rv"><img src="photos/res-209.webp" alt="Taches pigmentaires" loading="lazy"><figcaption>Taches pigmentaires</figcaption></figure>
-      <figure class="rv"><img src="photos/res-104.webp" alt="Cheveux avant et après Regen X" loading="lazy"><figcaption>Regen X</figcaption></figure>
-      <figure class="rv"><img src="photos/res-230.webp" alt="Peau avant et après LPG" loading="lazy"><figcaption>LPG visage</figcaption></figure>
-      <figure class="rv"><img src="photos/res-231.webp" alt="Ventre après 10 séances CellU M6" loading="lazy"><figcaption>CellU M6</figcaption></figure>
+    <div class="carte-head">
+      <h2>La carte <em>des soins</em></h2>
+      <p>Chaque soin commence par un diagnostic. Pour les femmes, les jeunes filles et les messieurs.</p>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section class="resultats" id="resultats">
+  <div class="wrap res-grid">
+    <div class="res-txt">
+      <p class="kick">Avant / après</p>
+      <h2>Rehaussement de cils <em>à la kératine</em></h2>
+      <p>Faites glisser la ligne sur le regard : à gauche avant le soin, à droite après. Ce sont les vraies photos d'une cliente de l'institut, sans retouche.</p>
+    </div>
+    <div class="compare" id="compare" tabindex="0" role="slider" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="photos/regard-avant.webp" alt="Regard avant le rehaussement" class="c-av" width="1250" height="450">
+      <div class="c-ap"><img src="photos/regard-apres.webp" alt="Regard après le rehaussement" width="1250" height="450"></div>
+      <div class="c-bar"><span></span></div>
+      <b class="tag t1">Avant</b><b class="tag t2">Après</b>
     </div>
   </div>
+  <div class="strip">
+    <figure><img src="photos/res-224.webp" alt="Extensions de cils cil à cil" loading="lazy"><figcaption>Extensions cil à cil</figcaption></figure>
+    <figure><img src="photos/res-228.webp" alt="Microblading des sourcils" loading="lazy"><figcaption>Microblading</figcaption></figure>
+    <figure><img src="photos/res-208.webp" alt="Hydragloss des lèvres avant et après" loading="lazy"><figcaption>Hydragloss lèvres</figcaption></figure>
+    <figure><img src="photos/res-209.webp" alt="Taches pigmentaires avant et après" loading="lazy"><figcaption>Taches pigmentaires</figcaption></figure>
+    <figure><img src="photos/res-231.webp" alt="Résultat CellU M6 zone ventre" loading="lazy"><figcaption>CellU M6 LPG</figcaption></figure>
+    <figure><img src="photos/res-104.webp" alt="Résultat Regen X cheveux" loading="lazy"><figcaption>Regen X cheveux</figcaption></figure>
+    <figure><img src="photos/res-118.webp" alt="Résultat Regen X barbe" loading="lazy"><figcaption>Regen X barbe</figcaption></figure>
+  </div>
 </section>
 
-<section class="lieu" id="institut">
-  <div class="wrap">
-    <div class="rv">
-      <p class="sur">L'institut</p>
-      <h2>Un lieu <em>blanc, doré,</em> et une équipe qui vous connaît.</h2>
-      <p>Ouvert depuis six ans au cœur de Cambrai, l'institut accueille les femmes dès 3 ans, avec des soins visage et corps, l'appareil LPG et une onglerie, dans un salon lumineux.</p>
-      <blockquote>« Très satisfaite des prestations et de l'accueil fait dans cet institut. »<cite>Cliente · avis Facebook</cite></blockquote>
-    </div>
-    <div class="mosa rv">
-      <figure><img src="photos/institut.webp" alt="Intérieur de l'institut, blanc et doré" loading="lazy"></figure>
-      <figure><img src="photos/equipe.webp" alt="L'équipe de l'institut" loading="lazy"></figure>
-      <figure><img src="photos/soin-visage.webp" alt="Soin du visage en cabine" loading="lazy"></figure>
+<section class="institut" id="institut">
+  <div class="wrap inst-grid">
+    <figure class="i1"><img src="photos/institut.webp" alt="L'accueil de l'institut, console dorée et horloge" loading="lazy"></figure>
+    <figure class="i2"><img src="photos/equipe.webp" alt="L'équipe de l'institut en tenue rose" loading="lazy"></figure>
+    <figure class="i3"><img src="photos/facade.webp" alt="La façade de l'institut rue du Maréchal Juin" loading="lazy"></figure>
+    <div class="i-txt">
+      <h2>Un institut <em>à taille humaine</em></h2>
+      <p>Une cabine pour les soins, un coin onglerie, une équipe qui prend le temps de vous écouter. On vous accueille au 21 rue du Maréchal Juin, à Cambrai.</p>
+      <dl>
+        <dt>Adresse</dt><dd>21 rue du Maréchal Juin, 59400 Cambrai</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33327372510">03 27 37 25 10</a></dd>
+        <dt>Suivez-nous</dt><dd><a href="https://www.facebook.com/linstitutyatasha" target="_blank" rel="noopener">Facebook</a></dd>
+      </dl>
     </div>
   </div>
 </section>
 
 <section class="rdv" id="rdv">
-  <div class="wrap">
-    <div>
-      <p class="sur">Rendez-vous</p>
-      <h2>On vous <em>attend.</em></h2>
-      <div class="infos">
-        <div><small>Adresse</small><p>21 rue du Maréchal Juin<br>59400 Cambrai</p></div>
-        <div><small>Téléphone</small><p><a href="tel:+33327372510">03 27 37 25 10</a></p></div>
-        <div><small>Suivre l'institut</small><p><a href="https://www.facebook.com/linstitutyatasha/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/linstitutyatasha/" target="_blank" rel="noopener">Instagram</a></p></div>
+  <div class="wrap rdv-grid">
+    <div class="rdv-txt">
+      <h2>Réserver <em>un moment pour vous</em></h2>
+      <p>Choisissez votre soin et vos disponibilités, l'institut vous confirme le créneau.</p>
+      <div class="cadeau" id="cadeau">
+        <img src="photos/enseigne.png" alt="" class="cad-sign">
+        <p class="cad-l">Carte cadeau</p>
+        <p class="cad-for" id="cadFor">Pour <span>…</span></p>
+        <p class="cad-s" id="cadS">Un soin au choix</p>
       </div>
     </div>
-    <form class="f" id="f" novalidate>
-      <h3>Demande de rendez-vous <em>ou</em> carte cadeau</h3>
-      <div class="duo"><label>Prénom<input name="prenom" autocomplete="given-name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-      <label>Je souhaite<select name="soin" id="soin"><option>Un soin visage</option><option>Un soin corps / LPG</option><option>Le regard (cils, sourcils)</option><option>Les ongles</option><option>Un massage / head spa</option><option>Regen X</option><option>Une carte cadeau</option></select></label>
-      <label>Disponibilités<input name="dispo" placeholder="ex. mardi après-midi, samedi matin"></label>
-      <label>Message<textarea name="msg"></textarea></label>
-      <div class="hp" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off"></label></div>
-      <p class="mention">Vos informations servent uniquement à répondre à votre demande.</p>
-      <button class="btn btn-n" type="submit">Envoyer la demande</button>
-      <div class="recu" id="recu" role="status"></div>
+    <form class="form" id="form" novalidate>
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-k="rdv">Rendez-vous</button>
+        <button type="button" data-k="cadeau">Carte cadeau</button>
+      </div>
+      <label>Soin<select name="soin" id="soin"></select></label>
+      <div class="row k-rdv">
+        <label>Jour souhaité<input type="date" name="jour"></label>
+        <label>Moment<select name="moment"><option>Matin</option><option>Midi</option><option>Après-midi</option><option>Fin de journée</option></select></label>
+      </div>
+      <div class="row k-cadeau" hidden>
+        <label>Pour qui ?<input name="pour" id="pour" maxlength="28" placeholder="Maman, Julie…"></label>
+        <label>De la part de<input name="de" maxlength="28"></label>
+      </div>
+      <div class="row">
+        <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <input type="text" name="site_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn-ink big" type="submit">Envoyer ma demande</button>
+      <p class="demo">Démonstration : ce formulaire n'envoie rien.</p>
+      <p class="ok" id="ok" hidden></p>
     </form>
   </div>
 </section>
+</main>
 
-<footer><div class="wrap"><span>© 2026 L'Institut Ya.Ta.Sha · Cambrai</span><span>Maquette proposée par JoDev Digital</span></div></footer>
-<div class="mob"><a class="btn btn-c" href="tel:+33327372510">Appeler</a><a class="btn btn-n" href="#rdv">Rendez-vous</a></div>
+<footer class="foot">
+  <img src="photos/enseigne.png" alt="L'Institut Ya.Ta.Sha" class="f-sign" loading="lazy">
+  <p>21 rue du Maréchal Juin, 59400 Cambrai · 03 27 37 25 10</p>
+  <p class="small">Maquette réalisée par JoDev Digital à partir des photos publiques de l'institut. Site non officiel, non référencé.</p>
+</footer>
 
-<script>
-(function(){
-'use strict';
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- la loupe : vraie photo « après » dans une lentille ---------- */
-var zone=document.getElementById('lz'),cv=document.getElementById('lc'),ctx=cv.getContext('2d'),ind=document.getElementById('ind');
-var A=new Image(),B=new Image(),ok=0;
-A.onload=B.onload=function(){if(++ok===2){taille();cv.dataset.pret='1';}};
-A.src='photos/regard-avant.webp';B.src='photos/regard-apres.webp';
-var W=0,H=0,dp=1,px=.29,py=.54,tx=.29,ty=.54,auto=true,t0=performance.now(),vis=true;
-function taille(){var r=zone.getBoundingClientRect();dp=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);}
-addEventListener('resize',taille);
-function cover(img){var s=Math.max(W/img.width,H/img.height);return {s:s,x:(W-img.width*s)/2,y:(H-img.height*s)/2};}
-function dessine(){
-  if(ok<2||!W)return;
-  ctx.setTransform(dp,0,0,dp,0,0);
-  var c=cover(A);ctx.drawImage(A,c.x,c.y,A.width*c.s,A.height*c.s);
-  var R=Math.max(80,Math.min(W*.19,235)),Z=1.08,cx=px*W,cy=py*H;
-  // ombre portée de la lentille
-  ctx.save();ctx.beginPath();ctx.arc(cx+6,cy+14,R+6,0,7);ctx.fillStyle='rgba(0,0,0,.28)';ctx.filter='blur(14px)';ctx.fill();ctx.restore();
-  // image « après » grossie, avec une légère distorsion en anneaux (effet verre bombé)
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
-  var cb=cover(B);
-  var rings=[[1,Z],[.62,Z*1.025]];
-  for(var i=0;i<rings.length;i++){
-    var rr=R*rings[i][0],z=rings[i][1];
-    ctx.save();ctx.beginPath();ctx.arc(cx,cy,rr,0,7);ctx.clip();
-    ctx.translate(cx,cy);ctx.scale(z,z);ctx.translate(-cx,-cy);
-    ctx.drawImage(B,cb.x,cb.y,B.width*cb.s,B.height*cb.s);ctx.restore();
-  }
-  // vignettage du bord de lentille + reflet
-  var g=ctx.createRadialGradient(cx,cy,R*.62,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,10,12,.38)');ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,R*2,R*2);
-  var h=ctx.createRadialGradient(cx-R*.38,cy-R*.46,0,cx-R*.38,cy-R*.46,R*.9);h.addColorStop(0,'rgba(255,255,255,.22)');h.addColorStop(.35,'rgba(255,255,255,.06)');h.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=h;ctx.fillRect(cx-R,cy-R,R*2,R*2);
-  ctx.restore();
-  // monture argentée
-  ctx.lineWidth=5;var m=ctx.createLinearGradient(cx-R,cy-R,cx+R,cy+R);m.addColorStop(0,'#f4efe9');m.addColorStop(.45,'#9d958f');m.addColorStop(.55,'#d9d2cb');m.addColorStop(1,'#77706b');
-  ctx.strokeStyle=m;ctx.beginPath();ctx.arc(cx,cy,R+2.5,0,7);ctx.stroke();
-  ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(cx,cy,R-1,0,7);ctx.stroke();
-  // étiquette « Après »
-  ctx.font='400 11px Jost, sans-serif';var lab='APRÈS',lw=ctx.measureText(lab).width+26;
-  ctx.fillStyle='rgba(251,248,246,.92)';var lx=cx-lw/2,ly=cy+R-34;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(lx,ly,lw,22,11);else ctx.rect(lx,ly,lw,22);ctx.fill();
-  ctx.fillStyle='#141213';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText(lab.split('').join(String.fromCharCode(8202)),cx,ly+11.5);
-}
-function pos(e){var r=zone.getBoundingClientRect();tx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));ty=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));}
-zone.addEventListener('pointermove',function(e){auto=false;ind.style.opacity=0;pos(e);});
-zone.addEventListener('pointerdown',function(e){auto=false;ind.style.opacity=0;zone.setPointerCapture(e.pointerId);pos(e);});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{threshold:0}).observe(zone);
-function boucle(n){
-  requestAnimationFrame(boucle);
-  if(!vis||ok<2)return;
-  if(auto&&!RM){var t=(n-t0)/1000;tx=.29+Math.sin(t*.45)*.07+Math.sin(t*.9)*.02;ty=.54+Math.sin(t*.7+1)*.06;}
-  var k=RM?1:.16;px+=(tx-px)*k;py+=(ty-py)*k;
-  dessine();
-}
-requestAnimationFrame(boucle);
-
-/* ---------- carte des soins ---------- */
-var SOINS=[
- {t:'Visage',img:'photos/soin-visage.webp',p:'Des soins adaptés à chaque peau, pour hydrater, éclairer et lisser.',l:['Soins visage sur diagnostic','LPG visage (Endermologie)','Hydragloss lèvres','Taches pigmentaires']},
- {t:'Corps & LPG',img:'photos/res-231.webp',p:'Le centre est équipé de la technologie LPG pour affiner, raffermir et lisser la peau.',l:['CellU M6 Intégral','Cures minceur et fermeté','Soins du corps','Épilations, dont lumière pulsée']},
- {t:'Le regard',img:'photos/res-180.webp',p:'Des cils et des sourcils travaillés avec précision, pour un regard qui reste naturel.',l:['Rehaussement de cils à la kératine','Extensions cil à cil et volume russe','Browlift et microblading','Coloration']},
- {t:'Ongles',img:'photos/ongles-soin.webp',p:'Pose en gel, semi-permanent, french, babyboomer et nail art, avec des conseils pour protéger l\'ongle naturel.',l:['Pose gel et semi-permanent','Nail art et bijoux','Entretien et dépose douce']},
- {t:'Massages & head spa',img:'photos/massage.webp',p:'Un vrai moment pour soi : massages et head spa, massage crânien inspiré du shiatsu.',l:['Massages relaxants','Head spa','Offres bien-être']},
- {t:'Regen X',img:'photos/res-118.webp',p:'Un protocole en plusieurs séances pour stimuler la pousse : cheveux, barbe et sourcils.',l:['Diagnostic au microscope','Stimulation et sérum','Suivi en séances']}
-];
-var ob=[].slice.call(document.querySelectorAll('#ong button')),ff=document.getElementById('ff'),fimg=document.getElementById('fimg'),ft=document.getElementById('ft'),fp=document.getElementById('fp'),fl=document.getElementById('fl');
-function montre(i){var s=SOINS[i];ob.forEach(function(b,k){b.setAttribute('aria-selected',k===i);});
-  ft.textContent=s.t;fp.textContent=s.p;fl.innerHTML=s.l.map(function(x){return '<li>'+x+'</li>';}).join('');
-  ff.classList.add('ch');var im=new Image();im.onload=function(){fimg.src=s.img;fimg.alt=s.t;requestAnimationFrame(function(){ff.classList.remove('ch');});};im.src=s.img;}
-ob.forEach(function(b,i){b.addEventListener('click',function(){montre(i);});});
-montre(0);
-
-/* ---------- ongles : défilement ---------- */
-var fils=document.getElementById('fils');
-function pas(){var f=fils.querySelector('figure');return f.getBoundingClientRect().width+18;}
-document.getElementById('d').onclick=function(){fils.scrollBy({left:pas(),behavior:'smooth'});};
-document.getElementById('g').onclick=function(){fils.scrollBy({left:-pas(),behavior:'smooth'});};
-var dx=null,sl=0;fils.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dx=e.clientX;sl=fils.scrollLeft;fils.style.scrollSnapType='none';});
-addEventListener('pointermove',function(e){if(dx!==null)fils.scrollLeft=sl-(e.clientX-dx);});
-addEventListener('pointerup',function(){if(dx!==null){dx=null;fils.style.scrollSnapType='';}});
-
-/* ---------- formulaire (démo) ---------- */
-var f=document.getElementById('f'),recu=document.getElementById('recu');
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-f.addEventListener('submit',function(e){e.preventDefault();if(f.site.value)return;
-  var bad=false;['prenom','email'].forEach(function(n){var v=f[n].value.trim(),x=!v||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));f[n].style.borderColor=x?'#c0392b':'';if(x)bad=true;});
-  if(bad)return;
-  recu.innerHTML='<b>Merci '+esc(f.prenom.value.trim())+'.</b><br>Demande : '+esc(f.soin.value)+(f.dispo.value.trim()?' · '+esc(f.dispo.value.trim()):'')+'<br>Ceci est une démo : rien n\'a été envoyé. Sur le vrai site, l\'institut reçoit votre demande par email et vous répond.';
-  recu.classList.add('vu');});
-
-/* ---------- apparitions ---------- */
-if('IntersectionObserver' in window&&!RM){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x);});}
-else document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in');});
-})();
-</script>
+<nav class="mbar" aria-label="Actions rapides"><a href="tel:+33327372510">Appeler</a><a href="#rdv" class="b">Rendez-vous</a></nav>
+<script src="app.js"></script>
 </body>
 </html>
