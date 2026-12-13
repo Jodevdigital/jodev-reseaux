@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rare Burgers · Smash hard, eat rare · Charleroi & Namur</title>
+<meta name="description" content="Rare Burgers, smash burgers à Charleroi (place de la Digue) et à Namur. Burgers bœuf, poulet ou veggie, frites fraîches, wings, tenders. Maquette de démonstration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Text:ital@0;1&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#e3252f;--rose:#f4b9d3;--rose2:#ee9fc3;--noir:#121011;--papier:#fbf8f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Archivo,system-ui,sans-serif;color:var(--noir);background:var(--papier);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;transition:background .3s}
+header.plein{background:rgba(18,16,17,.92)}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;gap:28px}
+header nav a{color:#f6efe9;text-decoration:none;font:500 13px/1 Archivo;letter-spacing:.14em;text-transform:uppercase}
+header .cta{background:var(--rouge);color:#fff;text-decoration:none;font:700 13px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;padding:13px 18px;border-radius:40px}
+@media(max-width:820px){header nav{display:none}}
+/* hero : la salle dans le noir, la lumière vient de l'ampoule */
+.hero{position:relative;height:100svh;min-height:620px;background:#050404;overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hero img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero img{filter:brightness(.2) saturate(.75)}
+.hero .txt{text-shadow:0 2px 18px rgba(0,0,0,.55);position:absolute;left:4vw;bottom:9vh;z-index:3;color:#fff;max-width:640px;pointer-events:none}
+.hero .sur{font:600 13px/1 Archivo;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.hero h1{font:400 clamp(58px,9.4vw,148px)/.9 Anton,sans-serif;text-transform:uppercase;margin-top:16px;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--rouge)}
+.hero p{margin-top:20px;max-width:430px;color:#e9e1dc;font-size:18px}
+.hero .flash{position:absolute;right:4vw;bottom:9vh;z-index:3;color:#cfc4bd;font:500 12px/1.4 Archivo;letter-spacing:.16em;text-transform:uppercase;text-align:right;pointer-events:none;transition:opacity .5s}
+.hero .flash b{display:block;color:#fff;font-size:13px}
+@media(max-width:700px){.hero .flash{left:4vw;right:auto;bottom:auto;top:84px;text-align:left}}
+/* dictionnaire */
+.dico{padding:120px 0 110px;background:var(--papier)}
+.dico .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
+.entree{font:400 clamp(70px,9vw,128px)/.9 'DM Serif Text',serif;color:var(--rouge)}
+.phon{font:400 26px/1 'DM Serif Text',serif;margin-top:14px;color:#2a2526}
+.phon i{font-size:18px;color:#8a7f7a;margin-left:12px}
+.trait{height:1px;background:var(--rouge);margin:26px 0;width:70%}
+.dico .note{font:italic 400 18px/1.5 'DM Serif Text',serif;color:#6b605c;max-width:360px}
+.sens{list-style:none;counter-reset:s}
+.sens li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:22px 0;border-bottom:1px solid #e6dcd5;font:italic 400 clamp(21px,2vw,27px)/1.35 'DM Serif Text',serif}
+.sens li::before{content:counter(s) ".";font:700 15px/2.2 Archivo;color:var(--rouge);font-style:normal}
+.sens li small{display:block;margin-top:8px;font:500 12px/1.4 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#9b8f89;font-style:normal}
+@media(max-width:900px){.dico{padding:80px 0}.dico .wrap{grid-template-columns:1fr;gap:30px}}
+/* carte */
+.carte{background:#f5c6d3;padding:110px 0 120px}
+.carte .tete{display:flex;align-items:end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.carte h2{font:400 clamp(60px,8vw,120px)/.88 Anton,sans-serif;text-transform:uppercase}
+.carte .tete p{max-width:360px;color:#4a2a37}
+.photo-carte{margin:30px auto -10px;width:min(900px,100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 30%);mask-composite:intersect}
+.feuille{background:#fff;border:14px solid var(--rose2);padding:42px clamp(20px,4vw,56px) 46px;position:relative}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.onglets button{font:400 20px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;border:2px solid var(--noir);background:#fff;padding:10px 16px 9px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--noir);color:#fff}
+.panneau[hidden]{display:none}
+.ligne{display:grid;grid-template-columns:76px 1fr;gap:6px 14px;padding:14px 0;border-bottom:1px dashed #f0c9da}
+.ligne .px{font:800 24px/1.1 Archivo;color:#ee6f9c}
+.ligne .nm{font:800 24px/1.1 Archivo;letter-spacing:-.01em}
+.ligne .ds{grid-column:2;color:#3b3335;font-size:16px}
+.burger{cursor:pointer;border-radius:6px;transition:background .2s}
+.burger:hover{background:#fff4f8}
+.burger[aria-pressed=true]{background:#ffe6f0;outline:2px solid var(--rouge);outline-offset:-2px}
+.burger[aria-pressed=true] .nm::after{content:"  ← choisi";font:600 12px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;color:var(--rouge)}
+.rarifier{margin-top:34px;border-top:3px solid var(--noir);padding-top:24px}
+.rarifier h3{font:800 clamp(22px,2.4vw,30px)/1.1 Archivo;color:var(--rouge)}
+.supps{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.supps label{position:relative;cursor:pointer}
+.supps input{position:absolute;opacity:0}
+.supps span{display:inline-block;border:2px solid var(--noir);padding:9px 14px;font:700 15px/1 Archivo;background:#fff;transition:transform .15s}
+.supps input:checked+span{background:var(--rouge);border-color:var(--rouge);color:#fff;transform:rotate(-2deg)}
+.supps input:focus-visible+span{outline:3px solid #000;outline-offset:2px}
+.ticket{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:22px;font:700 17px/1.4 Archivo;flex-wrap:wrap}
+.ticket strong{font:400 44px/1 Anton,sans-serif;color:var(--rouge)}
+.mini{font-size:14px;color:#7a6c70;margin-top:10px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 46px}
+@media(max-width:800px){.deux{grid-template-columns:1fr}}
+.sous{font:400 34px/1 Anton,sans-serif;text-transform:uppercase;margin:6px 0 6px}
+/* studntz */
+.studntz{background:var(--rouge);color:#fff;padding:90px 0;overflow:hidden}
+.studntz .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.studntz h2{font:400 clamp(64px,9vw,140px)/.86 Anton,sans-serif;text-transform:uppercase}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;color:var(--noir);padding:10px 16px;border-radius:40px;font:700 14px/1.2 Archivo}
+.etat i{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.2)}
+.etat.ferme i{background:#a19a97;box-shadow:none}
+.studntz ul{list-style:none;margin-top:22px;font:600 19px/1.7 Archivo}
+.avis{background:#fff;color:var(--noir);border-radius:22px;padding:34px 32px;transform:rotate(1.5deg)}
+.avis .t{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase}
+.avis p{margin-top:14px;font-size:17px}
+.avis .qui{margin-top:16px;display:flex;justify-content:space-between;font:700 14px/1 Archivo;letter-spacing:.1em;text-transform:uppercase}
+.avis .qui span{color:#f0b400;letter-spacing:2px}
+@media(max-width:900px){.studntz .wrap{grid-template-columns:1fr;gap:40px}}
+/* tirages */
+.tirages{background:#141112;color:#f4ede8;padding:110px 0 120px;overflow:hidden}
+.tirages .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.tirages h2{font:400 clamp(46px,6vw,88px)/.92 Anton,sans-serif;text-transform:uppercase;max-width:760px}
+.tirages h2 em{font-style:normal;color:var(--rose)}
+.tirages .tete p{max-width:330px;color:#bdb2ac}
+.table{position:relative;height:620px;margin-top:46px;touch-action:none}
+.tirage{position:absolute;width:280px;background:#f7f3ee;padding:12px 12px 44px;box-shadow:0 18px 30px -10px rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.4);cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
+.tirage img{width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;filter:contrast(1.03)}
+.tirage span{position:absolute;left:14px;bottom:13px;font:italic 400 17px/1 'DM Serif Text',serif;color:#3a3230}
+.tirage.tenu{cursor:grabbing;box-shadow:0 34px 50px -12px rgba(0,0,0,.7),0 4px 8px rgba(0,0,0,.4)}
+@media(max-width:700px){.table{height:520px}.tirage{width:190px;padding:8px 8px 34px}.tirage span{font-size:14px;bottom:10px}}
+/* adresses */
+.adresses{padding:110px 0}
+.adresses h2{font:400 clamp(54px,7vw,104px)/.9 Anton,sans-serif;text-transform:uppercase}
+.lieux{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.lieu{border:3px solid var(--noir);padding:30px;position:relative;background:#fff}
+.lieu h3{font:400 46px/1 Anton,sans-serif;text-transform:uppercase}
+.lieu p{margin-top:12px}
+.lieu .tag{position:absolute;top:-16px;right:20px;background:var(--rose);border:3px solid var(--noir);padding:6px 12px;font:800 13px/1 Archivo;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:800px){.lieux{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--rose);padding:100px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.contact h2{font:400 clamp(48px,6vw,88px)/.9 Anton,sans-serif;text-transform:uppercase}
+.contact p{margin-top:18px;max-width:380px;color:#4a2a37}
+form{background:#fff;border:14px solid var(--rose2);padding:32px;display:grid;gap:16px}
+form .rang{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label{font:700 12px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;display:grid;gap:8px}
+form input,form select,form textarea{font:500 17px/1.3 Archivo;border:2px solid var(--noir);padding:12px;background:#fff;border-radius:0;width:100%}
+form textarea{min-height:90px;resize:vertical}
+form button{background:var(--rouge);color:#fff;border:0;padding:17px;font:400 24px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.pot{position:absolute;left:-9999px}
+@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}form .rang{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--noir);color:#fff;padding:16px 22px;max-width:min(520px,92vw);font-size:15px;z-index:40;transition:transform .35s,visibility 0s .35s}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s}
+footer{background:var(--noir);color:#bdb2ac;padding:46px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:30px;width:auto}
+footer a{color:#fff}
+@media(max-width:700px){.photo-carte{width:118%;max-width:none;margin-left:-9%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%);mask-image:linear-gradient(180deg,transparent,#000 25%)}}
+.carte{overflow:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="haut">
+  <a class="logo" href="#"><img src="img/logo-rare.png" alt="Rare" width="478" height="171"></a>
+  <nav><a href="#carte">La carte</a><a href="#studntz">Studntz</a><a href="#adresses">Adresses</a><a href="#contact">Groupes</a></nav>
+  <a class="cta" href="#contact">Réserver</a>
+</header>
+
+<section class="hero" id="hero" aria-label="La salle de Rare, éclairée au flash">
+  <img src="img/r0.jpg" alt="Soirée chez Rare : comptoir, pétales rouges au plafond, la salle pleine" width="1068" height="1600" draggable="false">
+  <canvas id="lumiere"></canvas>
+  <div class="txt">
+    <div class="sur">Smash burgers · Charleroi & Namur</div>
+    <h1>Smash hard,<br><em>eat rare.</em></h1>
+    <p>Bœuf, poulet ou veggie, frites fraîches, wings et tenders maison. Et la sauce Rare.</p>
+  </div>
+  <div class="flash" id="aideFlash"><b>Il fait noir ?</b>Cliquez pour le flash</div>
+</section>
+
+<section class="dico">
+  <div class="wrap">
+    <div>
+      <div class="entree">rare</div>
+      <div class="phon">[ʁaʁ] <i>adj. et n.</i></div>
+      <div class="trait"></div>
+      <p class="note">Définitions tirées de nos propres affiches. Aucun dictionnaire n'a été consulté.</p>
+    </div>
+    <ol class="sens">
+      <li><div>Trouble du comportement caractérisé par une incapacité totale à commander raisonnablement.<small>Voir aussi : double cheese</small></div></li>
+      <li><div>État provoqué par l'envie soudaine d'un smash burger, généralement impossible à contrôler.<small>Fréquent vers 11 h 30</small></div></li>
+      <li><div>Faim pathologique entraînant une perte progressive de toute dignité face au double cheese.<small>Aucun traitement connu</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="tete">
+      <h2>La carte</h2>
+      <p>Tous les burgers existent en bœuf, poulet ou veggie. Choisissez un burger, puis rendez-le plus rare.</p>
+    </div>
+    <img class="photo-carte" src="img/r43.jpg" alt="Cinq burgers Rare empilés : cheddar fondu, bacon, poulet croustillant, chou rouge" width="1200" height="630">
+    <div class="feuille">
+      <div class="onglets" role="tablist">
+        <button role="tab" aria-selected="true" data-p="p-burgers">Burgers</button>
+        <button role="tab" aria-selected="false" data-p="p-fries">Fries</button>
+        <button role="tab" aria-selected="false" data-p="p-wings">Wings & tenders</button>
+        <button role="tab" aria-selected="false" data-p="p-formules">Kiddz & Studntz</button>
+        <button role="tab" aria-selected="false" data-p="p-drinks">Drinks & cookies</button>
+      </div>
+
+      <div class="panneau" id="p-burgers" role="tabpanel">
+        <div class="ligne burger" tabindex="0" role="button" aria-pressed="false" data-prix="7"><span class="px">€ 7</span><span class="nm">double cheese</span><span class="ds">Double pattys & cheddar, oignons, pickles, ketchup, moutarde.</span></div>
+        <div class="ligne burger" tabindex="0" role="button" aria-pressed="true" data-prix="13"><span class="px">€ 13</span><span class="nm">rare</span><span class="ds">Big patty, double cheddar, oignons rouges, laitue, tomate, bacon de bœuf fumé, sauce Rare.</span></div>
+        <div class="ligne burger" tabindex="0" role="button" aria-pressed="false" data-prix="12"><span class="px">€ 12</span><span class="nm">truffle</span><span class="ds">Double pattys & cheddar, oignons frits, roquette, sauce truffle maison.</span></div>
+        <div class="ligne burger" tabindex="0" role="button" aria-pressed="false" data-prix="10"><span class="px">€ 10</span><span class="nm">bb-choux</span><span class="ds">Double pattys & cheddar, tomate, chou rouge, barbecue, mayonnaise.</span></div>
+        <div class="ligne burger" tabindex="0" role="button" aria-pressed="false" data-prix="8"><span class="px">€ 8</span><span class="nm">little rare</span><span class="ds">Double pattys & cheddar, oignons frits, sauce Rare.</span></div>
+        <div class="rarifier">
+          <h3>Envie d'un burger plus rare ?</h3>
+          <div class="supps" id="supps">
+            <label><input type="checkbox" value="2.5" data-n="patty"><span>supp patty +2,5 €</span></label>
+            <label><input type="checkbox" value="1" data-n="salade & tomate"><span>salade & tomate +1 €</span></label>
+            <label><input type="checkbox" value="1" data-n="jalapeño"><span>jalapeño +1 €</span></label>
+            <label><input type="checkbox" value="2" data-n="œuf"><span>œuf +2 €</span></label>
+            <label><input type="checkbox" value="2" data-n="aubergines"><span>aubergines +2 €</span></label>
+            <label><input type="checkbox" value="2" data-n="bacon"><span>bacon +2 €</span></label>
+            <label><input type="checkbox" value="2" data-n="cheddar max"><span>cheddar max +2 €</span></label>
+            <label><input type="checkbox" value="1" data-n="pickles"><span>pickles +1 €</span></label>
+            <label><input type="checkbox" value="1" data-n="oignons frits"><span>oignons frits +1 €</span></label>
+          </div>
+          <div class="ticket"><span id="recap">rare, tel quel</span><strong id="total">13 €</strong></div>
+        </div>
+      </div>
+
+      <div class="panneau" id="p-fries" role="tabpanel" hidden>
+        <div class="ligne"><span class="px">€ 3</span><span class="nm">classique</span><span class="ds">Des frites fraîches et classiques, une sauce au choix.</span></div>
+        <div class="ligne"><span class="px">€ 5</span><span class="nm">cheddar</span><span class="ds">Sauce cheddar chaude (oignons frits, bacon ou aubergine +1,5 €).</span></div>
+        <div class="ligne"><span class="px">€ 8</span><span class="nm">funky london</span><span class="ds">Cheesy, saucy and sweet spicy (jalapeño +1 €).</span></div>
+        <div class="ligne"><span class="px">€ 10</span><span class="nm">fries burger</span><span class="ds">Patty & cheddar, secret sauce, oignons caramélisés, oignons frits, pickles.</span></div>
+        <p class="mini">Sauce supp +1 € : mayonnaise, ketchup, bbq, rare, cheddar chaud, truffle, curry mangue.</p>
+      </div>
+
+      <div class="panneau" id="p-wings" role="tabpanel" hidden>
+        <div class="deux">
+          <div>
+            <div class="sous">Wings · € 8</div>
+            <p class="mini" style="margin:0 0 6px">Portion de 6 pièces + compote de pomme</p>
+            <div class="ligne"><span class="px">6 pc</span><span class="nm">wings du chef</span></div>
+            <div class="ligne"><span class="px">6 pc</span><span class="nm">wings bbq miel</span></div>
+            <div class="ligne"><span class="px">6 pc</span><span class="nm">wings hot</span><span class="ds">Ça pique. Deux fois.</span></div>
+          </div>
+          <div>
+            <div class="sous">Tenders · € 8</div>
+            <div class="ligne"><span class="px">€ 8</span><span class="nm">classique</span><span class="ds">Homemade crousty chicken breast, une sauce au choix.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panneau" id="p-formules" role="tabpanel" hidden>
+        <div class="ligne"><span class="px">€ 7</span><span class="nm">kiddz</span><span class="ds">Kiddz cheese ou 3 tenders, fries + sauces au choix, Capri-Sun.</span></div>
+        <div class="ligne"><span class="px">€ 8</span><span class="nm">studntz</span><span class="ds">Du lundi au vendredi de 11 h 30 à 16 h. Stdz 2 cheeses ou 5 wings, fries + sauces au choix, 1 canette ou 2 Capri-Sun. Maxx double burger +2 €.</span></div>
+      </div>
+
+      <div class="panneau" id="p-drinks" role="tabpanel" hidden>
+        <div class="deux">
+          <div>
+            <div class="ligne"><span class="px">€ 2</span><span class="nm">canette</span></div>
+            <div class="ligne"><span class="px">€ 3</span><span class="nm">bouteille</span></div>
+            <div class="ligne"><span class="px">€ 4</span><span class="nm">ice tea pêche</span><span class="ds">Homemade.</span></div>
+            <div class="ligne"><span class="px">€ 5</span><span class="nm">hibiscus punch</span><span class="ds">Homemade.</span></div>
+            <div class="ligne"><span class="px">0</span><span class="nm">eau de source</span><span class="ds">Gratuite.</span></div>
+          </div>
+          <div>
+            <div class="sous">Cookies by Marco@home</div>
+            <div class="ligne"><span class="px">€ 3,5</span><span class="nm">cookies</span></div>
+            <div class="ligne"><span class="px">€ 6</span><span class="nm">latte gourmand</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="studntz" id="studntz">
+  <div class="wrap">
+    <div>
+      <h2>Studntz<br>8 €</h2>
+      <div class="etat" id="etat"><i></i><span>…</span></div>
+      <ul>
+        <li>Stdz 2 cheeses ou 5 wings</li>
+        <li>Fries + sauces au choix</li>
+        <li>1 canette ou 2 Capri-Sun</li>
+      </ul>
+    </div>
+    <div class="avis">
+      <div class="t">« Rare Namur rouvre le midi »</div>
+      <p>« Enfin un endroit où manger un vrai smash le midi sans exploser son budget étudiant. Menus étudiants à prix imbattables, qualité toujours au rendez-vous. Bref, je venais juste manger un burger, je reviendrai sûrement pour le service. »</p>
+      <div class="qui">G-L Bouchez <span>★★★★★</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tirages">
+  <div class="wrap">
+    <div class="tete">
+      <h2>Le Père Noël est passé <em>chez Rare.</em></h2>
+      <p>Les tirages de la séance photo sont sur la table. Attrapez-les, lancez-les, faites le tri.</p>
+    </div>
+    <div class="table" id="table">
+      <div class="tirage" data-x=".03" data-y=".06" data-r="-7"><img src="img/r2.jpg" alt="Le Père Noël tient un burger Rare" draggable="false"><span>Le vrai cadeau.</span></div>
+      <div class="tirage" data-x=".22" data-y=".2" data-r="5"><img src="img/r1.jpg" alt="Le Père Noël mord dans son burger dehors, la nuit" draggable="false"><span>Pas de régime en décembre.</span></div>
+      <div class="tirage" data-x=".42" data-y=".02" data-r="-3"><img src="img/r3.jpg" alt="Le Père Noël sous l'enseigne Rare" draggable="false"><span>Sous l'enseigne.</span></div>
+      <div class="tirage" data-x=".6" data-y=".22" data-r="8"><img src="img/r4.jpg" alt="Le Père Noël avec un burger" draggable="false"><span>Livraison spéciale.</span></div>
+      <div class="tirage" data-x=".75" data-y=".04" data-r="-6"><img src="img/r6.jpg" alt="Panneau de Noël et burger sur assiette" draggable="false"><span>Commande pour le traîneau.</span></div>
+      <div class="tirage" data-x=".36" data-y=".36" data-r="2"><img src="img/r5.jpg" alt="Le Père Noël fait un signe" draggable="false"><span>À l'année prochaine.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="adresses" id="adresses">
+  <div class="wrap">
+    <h2>Deux adresses,<br>même recette.</h2>
+    <div class="lieux">
+      <div class="lieu"><span class="tag">Charleroi</span><h3>Place de la Digue</h3><p>Place de la Digue 19, 6000 Charleroi.<br>Sur place ou à emporter.</p></div>
+      <div class="lieu"><span class="tag">Namur</span><h3>Rare Namur</h3><p>Ouvert le midi, menus Studntz disponibles.<br>Sur place ou à emporter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Anniversaire, groupe, soirée&nbsp;?</h2>
+      <p>Une table pour dix ou toute la salle pour une soirée : dites-nous quand et combien, on vous répond.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="rang">
+        <label>Nom<input id="f-nom" autocomplete="name" required></label>
+        <label>Adresse<select id="f-lieu"><option>Charleroi</option><option>Namur</option></select></label>
+      </div>
+      <div class="rang">
+        <label>Date<input type="date" id="f-date"></label>
+        <label>Personnes<input type="number" id="f-nb" min="1" max="120" value="8"></label>
+      </div>
+      <label>Message<textarea id="f-msg" placeholder="Anniversaire, menu Studntz pour la classe, privatisation…"></textarea></label>
+      <input class="pot" id="f-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Envoyer la demande</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-rare.png" alt="Rare" width="478" height="171">
+    <div>Rare Burgers · Smash hard, eat rare · Charleroi & Namur · +32 470 18 42 42</div>
+    <div>Maquette réalisée par <a href="https://jodevdigital.com">JoDev Digital</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* header */
+const hd=document.getElementById('haut');addEventListener('scroll',()=>hd.classList.toggle('plein',scrollY>innerHeight*.6),{passive:true});
+
+/* ---------- hero : vraie photo, seulement éclairée par l'ampoule (ou votre flash) ---------- */
+const hero=document.getElementById('hero'),cv=document.getElementById('lumiere'),cx=cv.getContext('2d'),photo=hero.querySelector('img'),aide=document.getElementById('aideFlash');
+const IW=1068,IH=1600,AMP={x:.385,y:.165}; // ampoule de la photo, en fraction de l'image
+let W=0,H=0,R=1,k=1,ox=0,oy=0,mx=null,my=null,flash=0,expo=0,t0=performance.now(),vu=true;
+function taille(){const r=hero.getBoundingClientRect();R=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*R);H=cv.height=Math.round(r.height*R);k=Math.max(W/IW,H/IH);ox=(W-IW*k)/2;oy=(H-IH*k)*.3}
+function rendu(now){
+  if(!vu){requestAnimationFrame(rendu);return}
+  const t=(now-t0)/1000;cx.clearRect(0,0,W,H);if(!photo.complete){requestAnimationFrame(rendu);return}
+  // l'ampoule se balance doucement au bout de son fil
+  const sw=reduit?0:Math.sin(t*1.1)*.006,ax=ox+(AMP.x+sw)*IW*k,ay=oy+AMP.y*IH*k;
+  cx.save();
+  cx.drawImage(photo,ox,oy,IW*k,IH*k);
+  cx.globalCompositeOperation='destination-in';
+  const m=cx.createRadialGradient(ax,ay,0,ax,ay,Math.max(W,H)*.62);
+  const f=.9+.1*Math.sin(t*7.3)*Math.sin(t*3.1); // petit scintillement du filament
+  m.addColorStop(0,'rgba(0,0,0,'+(.95*f)+')');m.addColorStop(.25,'rgba(0,0,0,'+(.55*f)+')');m.addColorStop(.6,'rgba(0,0,0,.12)');m.addColorStop(1,'rgba(0,0,0,0)');
+  cx.fillStyle=m;cx.fillRect(0,0,W,H);
+  cx.restore();
+  if(mx!==null)cx.drawImage(lampe(),0,0); // le halo du visiteur : la même photo, éclairée autour du pointeur
+  if(expo>0){cx.save();cx.globalAlpha=Math.min(1,expo);cx.drawImage(photo,ox,oy,IW*k,IH*k);cx.restore()}
+  if(flash>0){cx.fillStyle='rgba(255,252,246,'+Math.min(.85,flash)+')';cx.fillRect(0,0,W,H)}
+  flash=Math.max(0,flash-.09);expo=Math.max(0,expo*.965-.003);
+  requestAnimationFrame(rendu);
+}
+// halo du pointeur rendu hors écran (photo masquée par un dégradé doux)
+const lp=document.createElement('canvas'),lx=lp.getContext('2d');
+function lampe(){lp.width=W;lp.height=H;lx.clearRect(0,0,W,H);lx.drawImage(photo,ox,oy,IW*k,IH*k);lx.globalCompositeOperation='destination-in';
+  const g=lx.createRadialGradient(mx,my,0,mx,my,190*R);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(.55,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');lx.fillStyle=g;lx.fillRect(0,0,W,H);lx.globalCompositeOperation='source-over';return lp}
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)*R;my=(e.clientY-r.top)*R});
+hero.addEventListener('pointerleave',()=>{mx=my=null});
+if(matchMedia('(hover: none)').matches)aide.innerHTML='<b>Il fait noir ?</b>Touchez pour le flash';
+hero.addEventListener('click',()=>{flash=reduit?0:1;expo=1.6;aide.style.opacity=0});
+new ResizeObserver(taille).observe(hero);
+new IntersectionObserver(es=>{vu=es[0].isIntersecting}).observe(hero);
+requestAnimationFrame(rendu);
+
+/* ---------- carte ---------- */
+const tabs=[...document.querySelectorAll('.onglets button')];
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.p).hidden=x!==b})});
+const bs=[...document.querySelectorAll('.burger')],sp=[...document.querySelectorAll('#supps input')];
+function calc(){const b=bs.find(x=>x.getAttribute('aria-pressed')==='true');let p=+b.dataset.prix;const s=sp.filter(i=>i.checked);s.forEach(i=>p+=+i.value);
+  document.getElementById('total').textContent=p.toLocaleString('fr-BE',{minimumFractionDigits:p%1?2:0,maximumFractionDigits:2})+' €';
+  document.getElementById('recap').textContent=b.querySelector('.nm').textContent+(s.length?' + '+s.map(i=>i.dataset.n).join(', '):', tel quel')}
+bs.forEach(b=>{const ch=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));calc()};b.onclick=ch;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ch()}}});
+sp.forEach(i=>i.onchange=calc);calc();
+
+/* ---------- Studntz : ouvert maintenant ? (heure de Belgique) ---------- */
+function etat(){const p=new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=n=>p.find(x=>x.type===n).value,j=g('weekday').replace('.',''),m=+g('hour')*60+ +g('minute');
+  const sem=['lun','mar','mer','jeu','ven'].includes(j),ouv=sem&&m>=690&&m<960,el=document.getElementById('etat');
+  let txt;if(ouv){const r=960-m;txt='Formule disponible maintenant, encore '+(r>=60?Math.floor(r/60)+' h '+String(r%60).padStart(2,'0'):r+' min')}
+  else if(sem&&m<690){txt='Dès 11 h 30 aujourd\'hui'}else{txt=(j==='ven'||j==='sam'||j==='dim')?'De retour lundi à 11 h 30':'Demain dès 11 h 30'}
+  el.classList.toggle('ferme',!ouv);el.querySelector('span').textContent=txt}
+etat();setInterval(etat,30000);
+
+/* ---------- tirages : vrais papiers photo, lancés avec de l'élan ---------- */
+const table=document.getElementById('table'),ts=[...table.querySelectorAll('.tirage')];let z=10;
+const S=ts.map(el=>({el,x:0,y:0,r:+el.dataset.r,vx:0,vy:0,vr:0,tenu:false}));
+function place(){const w=table.clientWidth,h=table.clientHeight;S.forEach((s,i)=>{const e=ts[i];s.x=+e.dataset.x*(w-e.offsetWidth*.6);s.y=+e.dataset.y*(h-e.offsetHeight*.5);pose(s)})}
+function pose(s){s.el.style.transform='translate('+s.x+'px,'+s.y+'px) rotate('+s.r+'deg)'}
+let anim=false;
+function boucle(){let bouge=false;const w=table.clientWidth,h=table.clientHeight;
+  S.forEach(s=>{if(s.tenu)return;if(Math.abs(s.vx)+Math.abs(s.vy)+Math.abs(s.vr)<.05){s.vx=s.vy=s.vr=0;return}bouge=true;
+    s.x+=s.vx;s.y+=s.vy;s.r+=s.vr;s.vx*=.9;s.vy*=.9;s.vr*=.88; // frottement du papier sur la table
+    const ew=s.el.offsetWidth,eh=s.el.offsetHeight;
+    if(s.x<-ew*.3){s.x=-ew*.3;s.vx=-s.vx*.4}if(s.x>w-ew*.7){s.x=w-ew*.7;s.vx=-s.vx*.4}
+    if(s.y<-eh*.2){s.y=-eh*.2;s.vy=-s.vy*.4}if(s.y>h-eh*.6){s.y=h-eh*.6;s.vy=-s.vy*.4}pose(s)});
+  if(bouge)requestAnimationFrame(boucle);else anim=false}
+S.forEach(s=>{let px,py,lx,ly,lt,gx,gy;
+  s.el.addEventListener('pointerdown',e=>{e.preventDefault();s.el.setPointerCapture(e.pointerId);s.tenu=true;s.el.classList.add('tenu');s.el.style.zIndex=++z;
+    const r=s.el.getBoundingClientRect();gx=(e.clientX-(r.left+r.width/2))/r.width;gy=(e.clientY-(r.top+r.height/2))/r.height;
+    px=e.clientX;py=e.clientY;lx=e.clientX;ly=e.clientY;lt=performance.now();s.vx=s.vy=s.vr=0});
+  s.el.addEventListener('pointermove',e=>{if(!s.tenu)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;s.x+=dx;s.y+=dy;
+    s.r+=(dx*gy-dy*gx)*.12; // tenu par un coin, le tirage pivote
+    const now=performance.now(),dt=Math.max(8,now-lt);s.vx=(e.clientX-lx)/dt*16;s.vy=(e.clientY-ly)/dt*16;s.vr=(dx*gy-dy*gx)*.08;lx=e.clientX;ly=e.clientY;lt=now;pose(s)});
+  const lache=()=>{if(!s.tenu)return;s.tenu=false;s.el.classList.remove('tenu');if(reduit){s.vx=s.vy=s.vr=0}if(!anim){anim=true;requestAnimationFrame(boucle)}};
+  s.el.addEventListener('pointerup',lache);s.el.addEventListener('pointercancel',lache)});
+addEventListener('load',place);new ResizeObserver(place).observe(table);
+
+/* ---------- formulaire (démo : rien n'est envoyé) ---------- */
+const d=document.getElementById('f-date');d.min=new Date().toISOString().slice(0,10);
+const toast=document.getElementById('toast');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('f-site').value)return;
+  const n=document.getElementById('f-nom').value.trim(),nb=document.getElementById('f-nb').value,l=document.getElementById('f-lieu').value;
+  toast.textContent='Démonstration : rien n\'a été envoyé. Sur le vrai site, Rare '+l+' recevrait la demande'+(n?' de '+n:'')+' pour '+nb+' personnes.';
+  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),4200)});
+})();
+</script>
+</body>
+</html>
