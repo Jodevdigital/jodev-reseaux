@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Blend Cafe &amp; Bistro · Sanur, Bali</title>
+<meta name="theme-color" content="#1e5d66">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/table.jpg">
+<link rel="preload" as="image" href="photos/bol1.webp">
+<style>
+:root{--creme:#fcebcf;--creme2:#fff4e2;--encre:#1b1b1b;--mur:#1e5d66;--mur2:#174a52;--resine:#18b6c4;--teck:#7a4a24;--gris:#5c574f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Comfortaa,system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--mur);color:#fff}
+:focus-visible{outline:2px solid var(--resine);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.maj{text-transform:uppercase;letter-spacing:.03em}
+
+/* cadre façon carte Blend : bord arrondi, titre qui coupe la ligne */
+.boite{position:relative;border:1.5px solid var(--encre);border-radius:18px;padding:30px 24px 22px}
+.boite>.t{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:var(--creme);padding:0 14px;font-size:clamp(19px,2vw,24px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- haut ---------- */
+.haut{position:absolute;inset:0 0 auto;z-index:20}
+.haut .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.haut .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.haut .logo img{width:58px;height:58px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.haut nav{display:flex;gap:24px;font-size:13px;font-weight:700}
+.haut nav a{color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* ---------- la table (hero) ---------- */
+#table{position:relative;min-height:100svh;overflow:hidden;background:#0c7f8c url(photos/table.jpg) center 62%/cover}
+#table::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.2));pointer-events:none}
+.t-grille{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-columns:minmax(330px,420px) 1fr;align-items:center;gap:40px;padding:110px 0 50px}
+.carton{background:var(--creme);padding:34px 26px 24px;border-radius:6px;box-shadow:0 30px 50px -18px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.06);transform:rotate(-1.2deg)}
+.carton .boite{padding:34px 20px 20px}
+.carton h1{font-size:clamp(25px,2.4vw,31px);font-weight:700;line-height:1.15;letter-spacing:-.005em}
+.carton .info{margin-top:10px;font-size:13.5px;color:var(--gris)}
+.ouvert{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ouvert i{width:7px;height:7px;border-radius:50%;background:#2f9e5a}
+.ouvert.ferme i{background:#c4573f}
+.pass-t{margin-top:22px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pass{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.pass button{aspect-ratio:1;border-radius:50%;padding:0;position:relative;transition:transform .2s}
+.pass button img{width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+.pass button:hover{transform:translateY(-3px)}
+.pass button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--encre);border-radius:50%}
+.pass .vide{display:grid;place-items:center;font-size:11px;text-align:center;line-height:1.25;color:var(--gris);border:1.5px dashed #b9a98f;border-radius:50%;aspect-ratio:1}
+.astuce{margin-top:16px;font-size:12.5px;color:var(--gris)}
+.scene{position:relative;justify-self:center;width:min(62vh,560px,100%);aspect-ratio:1;touch-action:none;cursor:grab}
+.scene.prise{cursor:grabbing}
+.ombre{position:absolute;inset:4% 2% -2% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,8,0,.55),rgba(20,8,0,.25) 70%,rgba(20,8,0,0));filter:blur(14px);transform:translate(3%,5%)}
+.bol{position:absolute;inset:0;will-change:transform}
+.bol img{width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.citation{position:absolute;right:max(20px,calc((100vw - 1200px)/2));bottom:28px;z-index:3;max-width:330px;color:#fff;font-size:14px;line-height:1.45;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.citation small{display:block;margin-top:4px;opacity:.85;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- la carte ---------- */
+#carte{padding:110px 0 100px;background:var(--creme)}
+.carte-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.carte-tete h2{font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1;letter-spacing:-.01em}
+.carte-tete h2 .script{font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-size:1.5em;letter-spacing:0;line-height:.6;vertical-align:-.12em}
+.carte-tete p{max-width:420px;color:var(--gris)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.onglets button{border:1.5px solid var(--encre);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.onglets button[aria-selected=true]{background:var(--encre);color:var(--creme)}
+.cartes{display:grid;gap:44px}
+.lignes{display:grid;gap:2px}
+.li{display:grid;grid-template-columns:200px 1fr 50px;gap:18px;padding:9px 0;align-items:baseline;font-size:14px}
+.li b{font-weight:700;text-transform:uppercase;font-size:13.5px;letter-spacing:.02em}
+.li span{color:#2d2a26}
+.li i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px;align-items:start}
+.top .li{grid-template-columns:1fr 50px}
+.mention{margin-top:26px;text-align:center;font-size:12.5px;color:var(--gris)}
+
+/* ---------- le jardin ---------- */
+#jardin{background:var(--mur);color:#fff;padding:100px 0}
+.j-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.j-tete h2{font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1}
+.j-tete p{max-width:430px;color:#d7e6e6}
+.photos{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:12px}
+.photos figure{position:relative;overflow:hidden;border-radius:14px;background:#174a52}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:12.5px;line-height:1.4;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.p1{grid-column:span 7;grid-row:span 4}.p2{grid-column:span 5;grid-row:span 2}.p3{grid-column:span 5;grid-row:span 2}
+.p4{grid-column:span 4;grid-row:span 3}.p5{grid-column:span 4;grid-row:span 3}.p6{grid-column:span 4;grid-row:span 3}
+
+/* ---------- avis ---------- */
+#avis{padding:100px 0;background:var(--creme2)}
+.a-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.a-tete h2{font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1}
+.note{display:flex;align-items:baseline;gap:10px}
+.note b{font-size:60px;font-weight:700;line-height:1}
+.note span{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+.avis{columns:3 280px;column-gap:28px}
+.avis figure{break-inside:avoid;margin-bottom:28px;padding-top:16px;border-top:1.5px solid var(--encre)}
+.avis blockquote{font-size:16px;line-height:1.55}
+.avis figcaption{margin-top:10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris)}
+
+/* ---------- venir ---------- */
+#venir{padding:100px 0 110px;background:var(--creme)}
+.venir{display:grid;grid-template-columns:1fr 1fr;gap:40px 34px;align-items:start}
+.venir h2{font-size:clamp(34px,4.6vw,58px);font-weight:700;line-height:1;margin-bottom:26px}
+.horaires{width:100%;border-collapse:collapse;font-size:14.5px}
+.horaires td{padding:9px 0;border-bottom:1px solid rgba(0,0,0,.15)}
+.horaires td:last-child{text-align:right}
+.horaires tr.auj td{font-weight:700}
+.adr{margin-top:20px;line-height:1.6}
+.adr a{color:var(--encre)}
+.ubud{margin-top:18px;font-size:13.5px;color:var(--gris)}
+.resa .boite{padding:36px 24px 26px}
+.champs{display:grid;gap:16px}
+.champ>span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.champ input{width:100%;font:inherit;font-size:16px;padding:11px 14px;background:var(--creme2);border:1.5px solid var(--encre);border-radius:12px;color:var(--encre)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:8px 13px;border:1.5px solid var(--encre);border-radius:999px;font-size:13px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--encre);color:var(--creme)}
+.envoyer{justify-self:start;background:var(--mur);color:#fff;border-radius:999px;padding:13px 22px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.ticket{display:none;border-radius:14px;background:var(--creme2);border:1.5px dashed var(--encre);padding:14px 16px;font-size:14px}
+.ticket.vu{display:block}
+
+footer{background:var(--mur2);color:#d7e6e6;padding:34px 0 80px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{width:52px;height:52px}
+.demo{position:fixed;left:14px;bottom:14px;z-index:40;background:rgba(27,27,27,.8);color:#fff;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+
+@media (max-width:900px){
+  .t-grille{grid-template-columns:1fr;gap:26px;padding:96px 0 40px}
+  .scene{order:-1;width:min(84vw,440px)}
+  .carton{transform:none}
+  .citation{display:none}
+  .pass.mob{order:-1;display:flex;gap:10px;overflow-x:auto;margin:-8px -16px 0;padding:6px 16px 10px;scrollbar-width:none}
+  .pass.mob button{flex:0 0 58px}
+  .pass.mob::-webkit-scrollbar{display:none}
+  .deux,.venir{grid-template-columns:1fr}
+  .photos{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .photos figure{grid-column:span 1!important;grid-row:span 2!important}
+  .photos .p1{grid-column:1/-1!important}
+}
+@media (max-width:620px){
+  .haut nav{display:none}
+  .wrap{width:calc(100% - 32px)}
+  .li{grid-template-columns:1fr 46px;gap:4px 12px}
+  .li span{grid-column:1/2;grid-row:2;font-size:13px;color:var(--gris)}
+  .li i{grid-row:1/3;grid-column:2}
+  .boite{padding:30px 16px 18px}
+  .demo{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="haut"><div class="wrap">
+  <a class="logo" href="#table"><img src="photos/logo-blanc.png" alt="Blend Cafe &amp; Bistro logo">Sanur</a>
+  <nav aria-label="Main"><a href="#carte">Menu</a><a href="#jardin">The garden</a><a href="#venir">Visit</a></nav>
+</div></header>
+
+<section id="table" aria-label="A smoothie bowl on a Blend resin table">
+  <div class="wrap t-grille">
+    <div class="carton">
+      <div class="boite">
+        <span class="t">Smoothie bowls</span>
+        <h1>Blend Cafe &amp; Bistro, in a quiet street of Sanur</h1>
+        <p class="info">Jl. Pungutan No. 48 · every day, 7:30 am to 10 pm · breakfast, lunch and dinner</p>
+        <span class="ouvert" id="ouvert"><i></i><span id="ouvertTxt">Open daily</span></span>
+        <p class="pass-t">Pick a bowl, it comes to your table</p>
+        <div class="pass" id="pass"></div>
+        <p class="astuce">Drag the bowl to turn it. Every bowl is drawn by hand. These are real ones, photographed by our guests.</p>
+      </div>
+    </div>
+    <div class="scene" id="scene" aria-label="Smoothie bowl. Drag to turn it." role="img">
+      <div class="ombre" id="ombre"></div>
+      <div class="bol" id="bol"><img id="bolImg" src="photos/bol1.webp" alt=""></div>
+    </div>
+  </div>
+  <p class="citation">“At the beginning we hesitated to touch it because it was literally a piece of art.”<small>Nihal Helvaci, Google review</small></p>
+</section>
+
+<section id="carte" aria-labelledby="t-carte">
+  <div class="wrap">
+    <div class="carte-tete"><h2 id="t-carte">Our <span class="script">Menu</span></h2><p>The same menu you find on the table, with our prices in thousand rupiah. Prices do not include 16% government tax and service.</p></div>
+    <div class="onglets" role="tablist" aria-label="Menu pages">
+      <button role="tab" aria-selected="true" data-p="bols">Smoothie bowls</button>
+      <button role="tab" aria-selected="false" data-p="starters">Starters</button>
+      <button role="tab" aria-selected="false" data-p="main">Main &amp; pizza</button>
+    </div>
+    <div class="cartes" id="cartes" role="tabpanel"></div>
+    <p class="mention">prices not include 16% government tax and service</p>
+  </div>
+</section>
+
+<section id="jardin" aria-labelledby="t-jardin">
+  <div class="wrap">
+    <div class="j-tete"><h2 id="t-jardin">The garden</h2><p>Off the main road, a garden with stepping stones, open-air seats, a Balinese gazebo and our wall of mirrors. Frangipani flowers on the floor.</p></div>
+    <div class="photos">
+      <figure class="p1"><img src="photos/jardin.jpg" alt="The garden with stepping stones and wooden pavilions" loading="lazy"><figcaption>“A relaxed garden-style setting that feels like a little oasis.” Tree</figcaption></figure>
+      <figure class="p2"><img src="photos/gazebo.jpg" alt="The Balinese gazebo in the garden" loading="lazy"></figure>
+      <figure class="p3"><img src="photos/nuit.jpg" alt="The garden at night under the lights" loading="lazy"><figcaption>Dinner, until 10 pm</figcaption></figure>
+      <figure class="p4"><img src="photos/miroirs.jpg" alt="The teal wall covered with round mirrors" loading="lazy"><figcaption>The wall of mirrors</figcaption></figure>
+      <figure class="p5"><img src="photos/latte.jpg" alt="Iced latte and cappuccino with a frangipani flower" loading="lazy"><figcaption>“The divine pistachio cream iced latte.” Richard Mizzi</figcaption></figure>
+      <figure class="p6"><img src="photos/pancakes.jpg" alt="Chocolate pancakes stacked with berries" loading="lazy"><figcaption>“Our kids adored the chocolate pancakes.” Danielle Denney</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="avis" aria-labelledby="t-avis">
+  <div class="wrap">
+    <div class="a-tete"><h2 id="t-avis">What guests say</h2><div class="note"><b>4.7</b><span>on Google, 320 reviews</span></div></div>
+    <div class="avis">
+      <figure><blockquote>“The smoothie bowls are complete artworks, beautiful to see and delicious to eat!”</blockquote><figcaption>Marian</figcaption></figure>
+      <figure><blockquote>“We had a very lovely and comfortable seat in their courtyard with frangipani flowers scattered over the floor.”</blockquote><figcaption>Maxime Hesterman</figcaption></figure>
+      <figure><blockquote>“The place is famous for its smoothie bowls but actually the menu offers so much more. We could eat there breakfast lunch and dinner!”</blockquote><figcaption>Livia Sybal</figcaption></figure>
+      <figure><blockquote>“I ate here every day over 2 weeks. I love the vibe, especially Momo the cat.”</blockquote><figcaption>D. James C.</figcaption></figure>
+      <figure><blockquote>“My Passion Bowl was certainly the most beautiful smoothie bowl and one of the tastiest.”</blockquote><figcaption>Reed Merrill</figcaption></figure>
+      <figure><blockquote>“Family friendly. Plenty of garden space. Good food and coffee.”</blockquote><figcaption>Google review</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="venir" aria-labelledby="t-venir">
+  <div class="wrap venir">
+    <div>
+      <h2 id="t-venir">Visit us</h2>
+      <table class="horaires" id="horaires"><tbody></tbody></table>
+      <p class="adr">Jl. Pungutan No. 48, Sanur,<br>Denpasar Selatan, Bali 80228<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Blend+Cafe+Sanur" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      <p class="ubud">Blend also has a café in Ubud, in Nyuh Kuning.</p>
+    </div>
+    <form class="resa" id="resa" novalidate>
+      <div class="boite"><span class="t">Save a table</span>
+        <div class="champs">
+          <label class="champ"><span>Name</span><input id="f-nom" maxlength="30" autocomplete="given-name" placeholder="Alex"></label>
+          <div class="champ"><span>Guests</span><div class="seg" id="g-pers"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="false">5+</button></div></div>
+          <div class="champ"><span>Where</span><div class="seg" id="g-ou"><button type="button" aria-pressed="true">Garden</button><button type="button" aria-pressed="false">Gazebo</button><button type="button" aria-pressed="false">By the mirrors</button></div></div>
+          <div class="champ"><span>When</span><div class="seg" id="g-quand"><button type="button" aria-pressed="true">Breakfast</button><button type="button" aria-pressed="false">Lunch</button><button type="button" aria-pressed="false">Dinner</button></div></div>
+          <button class="envoyer" type="submit">Keep my table</button>
+          <div class="ticket" id="ticket" aria-live="polite"></div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="photos/logo-blanc.png" alt=""><span>Blend Cafe &amp; Bistro · Sanur &amp; Ubud, Bali</span><span>Demo website by JoDev Digital</span></div></footer>
+<div class="demo">Demo website · nothing is sent</div>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ===== heure de Bali ===== */
+const P=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'numeric',minute:'2-digit',weekday:'long',hourCycle:'h23'}).formatToParts(new Date());
+const g=t=>P.find(x=>x.type===t).value,h=+g('hour'),m=+g('minute'),jour=g('weekday'),mn=h*60+m,ouv=mn>=450&&mn<1320;
+$('ouvert').classList.toggle('ferme',!ouv);$('ouvertTxt').textContent=ouv?'Open now':'Opens at 7:30 am';
+$('horaires').tBodies[0].innerHTML=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(j=>`<tr class="${j===jour?'auj':''}"><td>${j}${j===jour?' · today':''}</td><td>7:30 am – 10 pm</td></tr>`).join('');
+
+/* ===== le bol : servir et tourner ===== */
+const N=7,scene=$('scene'),bol=$('bol'),img=$('bolImg'),pass=$('pass');
+let angle=0,vit=0,actuel=0,occupe=false;
+for(let i=1;i<=N;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Bowl '+i);b.setAttribute('aria-pressed',i===1);b.innerHTML=`<img src="photos/bol${i}-v.webp" alt="">`;b.onclick=()=>servir(i-1);pass.appendChild(b);(new Image).src=`photos/bol${i}.webp`}
+const pose=()=>{bol.style.transform=`rotate(${angle}deg)`};
+const mq=matchMedia('(max-width:900px)'),pT=document.querySelector('.pass-t');
+function placerPass(){if(mq.matches){pass.classList.add('mob');scene.after(pass);pT.textContent='Pick a bowl above, it comes to your table'}else{pass.classList.remove('mob');pT.after(pass);pT.textContent='Pick a bowl, it comes to your table'}}
+placerPass();mq.addEventListener('change',placerPass);
+// inertie
+let dernier=performance.now();
+function boucle(t){const dt=Math.min(t-dernier,40);dernier=t;
+ if(!prise&&Math.abs(vit)>.002){angle+=vit*dt;vit*=Math.pow(.9955,dt);pose()}
+ requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+// glisser pour tourner
+let prise=false,a0=0,ang0=0,tPrec=0,angPrec=0;
+const cAngle=e=>{const r=scene.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+scene.addEventListener('pointerdown',e=>{if(occupe)return;prise=true;scene.classList.add('prise');scene.setPointerCapture(e.pointerId);a0=cAngle(e);ang0=angle;vit=0;tPrec=performance.now();angPrec=angle});
+scene.addEventListener('pointermove',e=>{if(!prise)return;let d=cAngle(e)-a0;if(d>180)d-=360;if(d<-180)d+=360;angle=ang0+d;pose();
+ const t=performance.now();if(t-tPrec>16){let dv=angle-angPrec;vit=dv/(t-tPrec);tPrec=t;angPrec=angle}});
+const lacher=()=>{if(!prise)return;prise=false;scene.classList.remove('prise');if(performance.now()-tPrec>90)vit=0;vit=Math.max(-1.2,Math.min(1.2,vit))};
+scene.addEventListener('pointerup',lacher);scene.addEventListener('pointercancel',lacher);
+// servir : l'ancien bol glisse hors de la table, le nouveau arrive en tournant et se pose
+function servir(i){
+ if(i===actuel||occupe)return;occupe=true;vit=0;
+ pass.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const L=Math.max(innerWidth,900);
+ if(reduit){img.src=`photos/bol${i+1}.webp`;actuel=i;occupe=false;return}
+ const sort=scene.animate([{transform:'translate(0,0)'},{transform:`translate(${L*.9}px,${-L*.08}px)`}],{duration:520,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+ bol.animate([{transform:`rotate(${angle}deg)`},{transform:`rotate(${angle+60}deg)`}],{duration:520,easing:'ease-in',fill:'forwards'});
+ sort.onfinish=()=>{
+  img.src=`photos/bol${i+1}.webp`;actuel=i;
+  const arr=-70+Math.random()*20;angle=0;
+  sort.cancel();bol.getAnimations().forEach(a=>a.cancel());
+  const entre=scene.animate([
+   {transform:`translate(${-L*.95}px,${L*.06}px)`},
+   {transform:'translate(14px,-4px)',offset:.82},
+   {transform:'translate(0,0)'}],{duration:900,easing:'cubic-bezier(.16,.84,.3,1)'});
+  bol.animate([{transform:`rotate(${arr}deg)`},{transform:'rotate(4deg)',offset:.82},{transform:'rotate(0deg)'}],{duration:900,easing:'cubic-bezier(.16,.84,.3,1)'});
+  $('ombre').animate([{opacity:.2},{opacity:1}],{duration:900,easing:'ease-out'});
+  entre.onfinish=()=>{pose();occupe=false};
+ };
+}
+pose();
+
+/* ===== la carte : leurs vraies pages ===== */
+const pages={
+ bols:[
+  {t:'Smoothie bowls',note:'All our smoothie bowls are topped with granola, cashew, grated coconut and fresh fruits',l:[
+   ['Blu','Blue spirulina, banana, coconut cream, milk. Top: dark chocolate, goji berry, chia pudding',114],
+   ['Peanut butter','Peanut butter, banana, kale, date, oat, almond milk, cocoa. Top: flax seed, dark chocolate',84],
+   ['Almond butter','Avocado, almond butter, banana, cocoa, almond milk, espresso. Top: chia seeds, cacao nibs',90],
+   ['Matcha','Matcha, banana, avocado, kale, coconut cream, almond milk. Top: pistachio, goji berry, chia seed',88],
+   ['Tropical','Mango, dragon fruit, banana, date. Top: almond, flax seed',78],
+   ['Açai','Açai, blueberry, mango, banana. Top: almond, goji berry, chia pudding',100],
+   ['Passion','Passion fruit, mango, banana, honey. Top: almond, goji berry, chia seed',80],
+   ['Choco','Dark chocolate, banana, coconut cream, cocoa. Top: peanut butter, cacao nibs',84],
+   ['Mint-spirulina','Spirulina, dark chocolate, banana, avocado, kale, coconut cream. Top: goji berry, almond, flax seed',86],
+   ['Blueberry delight','Blueberry, oat, cashew, banana. Top: dark chocolate, peanut butter',84],
+   ['Beetberry','Beetroot, mix berry, banana, kale, almond milk. Top: chia seed, goji berry, almond',84]]},
+  {deux:[
+   {t:'Smoothie jars',l:[['Tropical jar','Yogurt, mix fruit, almond, goji berry, chia pudding, grated coconut, granola',60],['Chocolate avocado jar','Avocado, kale, coconut cream, chia pudding, chocolate granola, dark chocolate, peanut butter',62],['Coffee blueberry jar','Espresso, blueberry, dark chocolate, banana, peanut butter, oat milk, pistachio, granola',62]]},
+   {t:'Extra toppings',top:1,l:[['Peanut butter','',14],['Almond butter','',20],['Granola','',12],['Chia pudding','',14],['Goji berry','',16],['Cacao nibs','',10],['Almond brittle','',16],['Nutella','',25],['Salted caramel','',14],['Dark chocolate','',10]]}]}],
+ starters:[
+  {t:'Starters',l:[
+   ['Dumplings','Veggie / shrimp-zucchini / chicken / pork / kimchi & pork, with ginger soy dipping sauce',52],
+   ['Crispy dumplings','(Chicken) with spicy dipping sauce',52],
+   ['Pork belly sliders','Spicy marinated pork belly, bao bun, pickles',58],
+   ['Nori tacos','Prawn tempura, onion, avocado, rice, nori, spicy mayo, cabbage',52],
+   ['Shrimps delight','Flavourful shrimps cooked in a creamy sauce, sourdough bread',78],
+   ['Hummus','Creamy edamame blend with citrus, herbs and tahini. Served with feta, tomato cherry and pita bread',56],
+   ['Samosa','Crispy pastry filled with spiced potatoes and green peas. Served with mint chutney',60],
+   ['Blend’s signature fried rings','Crispy golden rings made of savory blend of chicken and shrimps. Served with spicy mayo',62],
+   ['Calamari platter','Deep fried calamari, mayo',55],
+   ['Spring rolls','Vietnamese spring roll, rice noodles, shrimps, beansprout, cucumber, carrot, basil, mint, peanut sauce',58],
+   ['Bruschetta','Toasted sourdough bread, tomato, garlic, basil',48],
+   ['Satai lilit','3 pcs chicken satai served with sambal matah',35]]}],
+ main:[
+  {t:'Main',l:[
+   ['Pad thai','Thai stir-fried noodles, vegetables, peanuts. Tofu / tofu & chicken / shrimps',62],
+   ['Barramundi','Italian style barramundi, olives, onion, cherry tomato, capers, asparagus, potatoes',115],
+   ['Tuna steak','Marinated tuna, baby spinach, watermelon, feta cheese, pistachio',120],
+   ['King prawn','Grilled with balinese or garlic sauce. Sambal matah, sweet potatoes',115],
+   ['Fish & chips','Deep fried barramundi, homemade sauce, fries',85],
+   ['Beef steak','Beef tenderloin 200g, chimichurri, rucola, parmesan, cherry tomato',135],
+   ['Peppercorn pork','Pork medallions, simmered in silky cream sauce, infused with pink peppercorn. Served with potatoes and salad',115],
+   ['Quinoa bowl','Quinoa, grilled halloumi, kalamata olives, cherry tomato, avocado, shallot, paprika',74],
+   ['Quesadilla','Beef, mozzarella, cheddar, salsa',85]]},
+  {deux:[
+   {t:'Pizza',l:[['Margherita','Tomato sauce, mozzarella, basil',86],['Capricciosa','Tomato sauce, mozzarella, ham, olives, artichokes, mushroom',100],['Diavola','Tomato sauce, mozzarella, spicy salame',110],['Vegetariana','Tomato sauce, mozzarella, zucchini, paprika, eggplant, mushroom, olive',98],['Funghi','Tomato sauce, mozzarella, mushroom',92]]},
+   {t:'Burger & wraps',l:[['Beef burger','Brioche bun, beef patty, caramelized onion, bacon, pickles, tomato, lettuce, cheese, homemade bbq sauce, fries',120],['Crispy chicken burger','Brioche bun, fried chicken, spicy sauce, coleslaw, lettuce, fries',85],['Tzatziki wrap','Grilled chicken, lettuce, rucola, olives, avocado, cucumber, carrot, tzatziki, fries',75],['Mediterranean wrap','Grilled vegetables, rucola, feta, pesto, fries',75]]}]}]
+};
+const boite=(b)=>`<div class="boite ${b.top?'top':''}"><span class="t">${b.t}</span>${b.note?`<p style="text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin:-6px 0 14px">${b.note}</p>`:''}<div class="lignes">${b.l.map(([n,d,p])=>`<div class="li"><b>${n}</b>${b.top?'':`<span>${d}</span>`}<i>${p}</i></div>`).join('')}</div></div>`;
+function ouvrir(cle,anime){
+ document.querySelectorAll('.onglets button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===cle));
+ $('cartes').innerHTML=pages[cle].map(x=>x.deux?`<div class="deux">${x.deux.map(boite).join('')}</div>`:boite(x)).join('');
+ if(anime&&!reduit)$('cartes').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+}
+document.querySelectorAll('.onglets button').forEach(b=>b.onclick=()=>ouvrir(b.dataset.p,true));
+ouvrir('bols');
+
+/* ===== réservation (démo) ===== */
+document.querySelectorAll('.seg').forEach(gr=>gr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const val=id=>document.querySelector(`#${id} [aria-pressed=true]`).textContent;
+$('resa').addEventListener('submit',e=>{e.preventDefault();
+ const nom=($('f-nom').value.trim()||'Guest').replace(/[<>&"']/g,'');
+ const t=$('ticket');t.classList.add('vu');
+ t.innerHTML=`<b>Table kept for ${nom}</b><br>${val('g-pers')} ${val('g-pers')==='1'?'guest':'guests'} · ${val('g-ou').toLowerCase()} · ${val('g-quand').toLowerCase()}<br><span style="color:#5c574f;font-size:13px">Demo only: this is not sent to Blend.</span>`;
+ if(!reduit)t.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+});
+})();
+</script>
+</body>
+</html>
