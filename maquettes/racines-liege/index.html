@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Racines · Traiteur, cuisine multiculturelle · Beaufays & Sart-Tilman</title>
+<meta name="description" content="Racines, le comptoir traiteur de cuisine multiculturelle chez Uhoda Beaufays et Sart-Tilman. Box des fêtes à commander. Maquette de démonstration.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blanc:#fff;--fond:#f6f4f1;--encre:#151413;--gris:#7c7772;--trait:#e6e2dd;--tuile:#6e1f27;--noir:#0e0e0d;--or:#c9a66b;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--blanc);color:var(--encre);font:15px/1.65 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.sur{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin-bottom:16px}
+.cg{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+:focus-visible{outline:2px solid var(--tuile);outline-offset:3px}
+/* logo texte : RAC|NES, comme sur le mur du comptoir */
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1}
+.logo b{font-weight:700;font-size:21px;letter-spacing:.06em}
+.logo b i{font-style:normal;display:inline-block;width:.22em;height:.86em;background:currentColor;vertical-align:-.04em;margin:0 .05em}
+.logo span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;margin:3px 0 0 1.9em;color:var(--gris)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:40px;height:70px}
+header nav{display:flex;gap:28px;font-size:12.5px;font-weight:500;margin-left:auto}
+header nav a{text-decoration:none;opacity:.7;transition:opacity .2s}
+header nav a:hover{opacity:1}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--encre);color:#fff;border-radius:2px;padding:13px 20px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .2s,transform .12s}
+.cta:hover{background:var(--tuile)}
+.cta:active{transform:scale(.97)}
+/* accueil */
+.hero{padding:70px 0 0}
+.hero .haut{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:60px;align-items:end;margin-bottom:46px}
+.hero h1{font-size:clamp(46px,6vw,96px);line-height:.95;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--tuile)}
+.hero .droite p{color:var(--gris);font-size:14.5px;max-width:360px}
+.hero .droite .ctas{display:flex;gap:22px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.lien{font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(0,0,0,.25)}
+.hero figure{position:relative;height:min(78vh,760px);overflow:hidden;margin:0 40px}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.hero figcaption{position:absolute;left:24px;bottom:20px;font-size:11.5px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.bandeau{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--trait);margin:0 40px}
+.bandeau div{padding:26px 28px 26px 0;font-size:12.5px;color:var(--gris)}
+.bandeau div+div{padding-left:28px;border-left:1px solid var(--trait)}
+.bandeau strong{display:block;color:var(--encre);font-weight:600;font-size:13px;margin-bottom:2px}
+/* le comptoir */
+.bloc{padding:130px 0}
+.entete{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px}
+.entete h2,.fetes h2,.emporter h2,.ou h2{font-size:clamp(38px,4vw,62px);line-height:1}
+.entete h2 em,.emporter h2 em,.ou h2 em{font-style:italic;color:var(--tuile)}
+.entete p{max-width:390px;color:var(--gris);font-size:14px}
+.mosaique{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:min(82vh,820px)}
+.mosaique figure{position:relative;overflow:hidden;background:#ddd}
+.mosaique figure:first-child{grid-row:1/3}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.mosaique figure:hover img{transform:scale(1.04)}
+.mosaique figcaption{position:absolute;left:16px;bottom:14px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+/* la box des fêtes : leurs cartes, à faire glisser */
+.fetes{background:var(--noir);color:#e9dcc4;padding:130px 0;overflow:hidden}
+.fetes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center}
+.fetes .sur{color:#9b8a6c}
+.fetes h2{color:var(--or)}
+.fetes h2 em{font-style:italic}
+.fetes .intro{color:#b9ad97;font-size:14px;max-width:420px;margin-top:18px}
+.choixbox{display:flex;gap:8px;margin:30px 0 26px}
+.choixbox button{border:1px solid rgba(201,166,107,.35);color:#d9c7a5;padding:10px 16px;font-size:12px;font-weight:500;letter-spacing:.06em;border-radius:2px;transition:background .2s,color .2s}
+.choixbox button[aria-pressed=true]{background:var(--or);color:var(--noir);border-color:var(--or)}
+.pile{position:relative;aspect-ratio:4/5;width:min(100%,470px);margin:0 auto;touch-action:pan-y;user-select:none}
+.carte{position:absolute;inset:0;background:#0d0d0c;border:1px solid rgba(201,166,107,.55);padding:9px;cursor:grab;will-change:transform;box-shadow:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px #000;transition:box-shadow .3s}
+.carte::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.carte.tenue{cursor:grabbing}
+.carte .in{height:100%;border:1px solid rgba(201,166,107,.35);padding:9% 10% 7%;display:flex;flex-direction:column}
+.carte .t{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid rgba(201,166,107,.35)}
+.carte .t .m{font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--or)}
+.carte .t .m small{display:block;font-weight:500;font-size:8.5px;letter-spacing:.3em;color:#a8946e;margin-top:6px}
+.carte .t .p{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--or)}
+.carte h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(26px,2.6vw,36px);color:var(--or);margin:12% 0 4%}
+.carte .l{margin-bottom:3.4%}
+.carte .l b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(16px,1.45vw,20px);color:#e2cfa6;line-height:1.15}
+.carte .l span{font-size:11px;color:#a8946e}
+.carte .k{font-size:9.5px;font-weight:700;letter-spacing:.3em;color:var(--or);margin:4% 0 2%}
+.carte .sw{margin-top:auto;text-align:center;font-size:9px;letter-spacing:.4em;color:#a8946e}
+.carte.cover .in{align-items:center;justify-content:center;text-align:center}
+.carte.cover .gros{font-weight:700;font-size:clamp(30px,3.2vw,44px);letter-spacing:.05em;color:var(--or)}
+.carte.cover .gros i{font-style:normal;display:inline-block;width:.2em;height:.86em;background:currentColor;vertical-align:-.04em;margin:0 .05em}
+.carte.cover .sub{font-size:9px;letter-spacing:.34em;color:#a8946e;margin-bottom:22px}
+.carte.cover h3{margin:24px 0 8px;font-size:clamp(30px,3vw,42px)}
+.carte.cover .px{display:flex;gap:46px;margin-top:30px;font-size:9px;letter-spacing:.24em;color:#a8946e}
+.carte.cover .px b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;letter-spacing:0;color:var(--or);margin-top:4px}
+.navp{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px;font-size:11px;letter-spacing:.2em;color:#a8946e}
+.navp button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,166,107,.4);color:var(--or);display:grid;place-items:center;transition:background .2s}
+.navp button:hover{background:rgba(201,166,107,.14)}
+/* commande */
+.cmd{margin-top:8px;border-top:1px solid rgba(201,166,107,.3)}
+.cmd .r{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(201,166,107,.2)}
+.cmd .r .nom{font-family:'Cormorant Garamond',serif;font-size:21px;color:#ecdcbc}
+.cmd .r .nom small{display:block;font-family:Montserrat,sans-serif;font-size:11px;color:#9b8a6c}
+.pas{display:flex;align-items:center;border:1px solid rgba(201,166,107,.35);border-radius:2px}
+.pas button{width:38px;height:38px;color:var(--or);font-size:18px;transition:background .15s}
+.pas button:hover{background:rgba(201,166,107,.14)}
+.pas button:active{transform:scale(.9)}
+.pas output{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 10px}
+.seg label,.lieux label{position:relative;border:1px solid rgba(201,166,107,.3);padding:12px 14px;cursor:pointer;font-size:12px;color:#b9ad97;transition:border-color .2s,background .2s}
+.seg label strong,.lieux label strong{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;color:#ecdcbc}
+.seg input,.lieux input{position:absolute;opacity:0}
+.seg label:has(input:checked),.lieux label:has(input:checked){border-color:var(--or);background:rgba(201,166,107,.1)}
+.seg label:has(input:focus-visible),.lieux label:has(input:focus-visible){outline:2px solid var(--or);outline-offset:2px}
+.lieux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.lieux label strong{font-size:17px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.champs input{width:100%;background:transparent;border:1px solid rgba(201,166,107,.3);padding:13px 14px;color:#ecdcbc;font:13px Montserrat,sans-serif;border-radius:0}
+.champs input::placeholder{color:#7d705a}
+.totl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.totl span{font-size:12px;letter-spacing:.2em;color:#9b8a6c}
+.totl b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;color:var(--or)}
+.envoi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.envoi .cta{background:var(--or);color:var(--noir)}
+.envoi .cta:hover{background:#dcbd86}
+.envoi .cta[disabled]{opacity:.4;pointer-events:none}
+.envoi small{font-size:11px;color:#8d806a}
+.pot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* à emporter */
+.emporter .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center}
+.emporter .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.emporter .duo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.emporter .duo img+img{margin-top:70px}
+.emporter p.l{color:var(--gris);max-width:440px;margin-top:20px}
+.horaires{margin-top:30px;border-top:1px solid var(--trait)}
+.horaires div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--trait);font-size:13.5px}
+.horaires div span:last-child{color:var(--gris);text-align:right}
+.etat{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--gris);margin-top:18px}
+.etat i{width:7px;height:7px;border-radius:50%;background:#3f8a5a}
+.etat.ferme i{background:#b8b2ab}
+/* où nous trouver */
+.ou{background:var(--fond)}
+.lieuxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lieu{background:#fff;padding:30px 28px 28px;display:flex;flex-direction:column}
+.lieu .n{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--tuile)}
+.lieu h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1.05;margin:12px 0 10px}
+.lieu p{font-size:13.5px;color:var(--gris)}
+.lieu a{margin-top:auto;padding-top:22px;font-size:12.5px;font-weight:600;text-decoration:none}
+.lieu a::after{content:" →"}
+.salle{margin-top:14px;height:420px;overflow:hidden}
+.salle img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+footer{background:var(--noir);color:#9c958d;padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:12px}
+footer .h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #2a2826;margin-bottom:22px;color:#fff}
+footer .logo span{color:#8b847c}
+footer .b{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(580px,calc(100vw - 32px));background:#fff;color:var(--encre);padding:15px 18px;font-size:13px;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s;z-index:70;border-left:3px solid var(--or)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+@media (max-width:980px){header nav{display:none}header .cta{margin-left:auto}.fetes .wrap,.emporter .wrap{grid-template-columns:minmax(0,1fr);gap:56px}}
+@media (max-width:760px){
+ .wrap{padding:0 20px}
+ header .wrap{height:62px}
+ .hero{padding-top:40px}
+ .hero .haut{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:30px}
+ .hero figure{margin:0;height:56vh}
+ .bandeau{grid-template-columns:minmax(0,1fr);margin:0 20px}
+ .bandeau div,.bandeau div+div{padding:16px 0;border-left:0;border-top:1px solid var(--trait)}
+ .bandeau div:first-child{border-top:0}
+ .bloc,.fetes{padding:80px 0}
+ .entete{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:30px}
+ .mosaique{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+ .mosaique figure{aspect-ratio:4/5}
+ .mosaique figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+ .lieux{grid-template-columns:minmax(0,1fr)}
+ .lieuxg{grid-template-columns:minmax(0,1fr)}
+ .salle{height:260px}
+ .champs{grid-template-columns:minmax(0,1fr)}
+ .emporter .duo img+img{margin-top:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Racines, le comptoir"><b>RAC<i></i>NES</b><span>Le Comptoir</span></a>
+    <nav aria-label="Navigation principale"><a href="#comptoir">Le comptoir</a><a href="#fetes">Box des fêtes</a><a href="#emporter">À emporter</a><a href="#ou">Où nous trouver</a></nav>
+    <a class="cta" href="#fetes">Commander la box</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap haut">
+    <div><div class="sur">Traiteur · Liège</div><h1 class="cg">Une cuisine<br><em>multiculturelle,</em><br>au comptoir.</h1></div>
+    <div class="droite">
+      <p>Nems, gyozas, burgers, croquettes, salades et plats du jour, préparés chaque matin à l'atelier et servis au comptoir, chez Uhoda Beaufays et Sart-Tilman.</p>
+      <div class="ctas"><a class="cta" href="#fetes">La box des fêtes</a><a class="lien" href="#ou">Où nous trouver</a></div>
+    </div>
+  </div>
+  <figure><img src="img/hero.jpg" alt="Le comptoir Racines : un long comptoir en carrelage bordeaux, la vitrine pleine de plats, le nom Racines au mur" width="1165" height="1456" fetchpriority="high"><figcaption>Le comptoir de Beaufays.</figcaption></figure>
+  <div class="bandeau">
+    <div><strong>Comptoir Beaufays et Sart-Tilman</strong>Du mardi au samedi, 10 h – 18 h</div>
+    <div><strong>Sandwicherie</strong>Du lundi au vendredi, 11 h – 14 h 30</div>
+    <div><strong>Et dans les épiceries Uhoda</strong>Nos plats, prêts à emporter</div>
+  </div>
+</section>
+<section class="bloc" id="comptoir">
+  <div class="wrap">
+    <div class="entete"><div><div class="sur">Le comptoir</div><h2 class="cg">Tout est fait <em>maison.</em></h2></div><p>On choisit au comptoir, on repart avec un plat chaud, une salade ou de quoi partager. Recommandé par 96 % des clients sur Facebook.</p></div>
+    <div class="mosaique">
+      <figure><img src="img/comptoir.jpg" alt="La vitrine du comptoir : burgers, bao, salades et beignets" width="1365" height="1706" loading="lazy"><figcaption>La vitrine</figcaption></figure>
+      <figure><img src="img/gyozas.jpg" alt="Des gyozas faits main, alignés avant cuisson" width="900" height="1125" loading="lazy"><figcaption>Gyozas</figcaption></figure>
+      <figure><img src="img/nems.jpg" alt="Des nems dorés sur une grille" width="900" height="1124" loading="lazy"><figcaption>Nems</figcaption></figure>
+      <figure><img src="img/burgers.jpg" alt="Des burgers au cheddar et salade dans un plateau" width="900" height="1124" loading="lazy"><figcaption>Burgers</figcaption></figure>
+      <figure><img src="img/brioches.jpg" alt="Des brioches dorées tout juste sorties du four" width="900" height="1125" loading="lazy"><figcaption>Brioches</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="fetes" id="fetes">
+  <div class="wrap">
+    <div>
+      <div class="pile" id="pile" aria-roledescription="carrousel" aria-label="Le menu de la box des fêtes"></div>
+      <div class="navp"><button type="button" id="cPrec" aria-label="Carte précédente"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 3 5 8l5 5"/></svg></button><span id="cPos">1 / 5</span><button type="button" id="cSuiv" aria-label="Carte suivante"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div>
+      <div class="sur">Noël & Nouvel An 2026</div>
+      <h2 class="cg">Le menu <em>des fêtes</em></h2>
+      <p class="intro">La box adulte et la box enfant, à emporter. Faites glisser les cartes pour voir le menu, puis réservez ici, sans envoyer de SMS.</p>
+      <form id="fCmd" novalidate>
+        <div class="seg" role="radiogroup" aria-label="Pour quelle fête">
+          <label><input type="radio" name="fete" value="Noël" checked><strong>Noël</strong>Commande avant le 19/12 · retrait le 24/12</label>
+          <label><input type="radio" name="fete" value="Nouvel An"><strong>Nouvel An</strong>Commande avant le 26/12 · retrait le 31/12</label>
+        </div>
+        <div class="cmd">
+          <div class="r"><div class="nom">La box des fêtes<small>60 € · 4 mini plats, 4 mises en bouche, 2 desserts, mignardise</small></div><div class="pas"><button type="button" data-q="a" data-d="-1" aria-label="Une box adulte de moins">−</button><output id="qa">2</output><button type="button" data-q="a" data-d="1" aria-label="Une box adulte de plus">+</button></div></div>
+          <div class="r"><div class="nom">La box enfant<small>25 € · 4 plats, 3 desserts</small></div><div class="pas"><button type="button" data-q="e" data-d="-1" aria-label="Une box enfant de moins">−</button><output id="qe">0</output><button type="button" data-q="e" data-d="1" aria-label="Une box enfant de plus">+</button></div></div>
+        </div>
+        <div class="sur" style="margin:22px 0 10px">Retrait de 14 h à 16 h</div>
+        <div class="lieux" role="radiogroup" aria-label="Lieu de retrait">
+          <label><input type="radio" name="lieu" value="Beaufays" checked><strong>Beaufays</strong>Comptoir Uhoda</label>
+          <label><input type="radio" name="lieu" value="Sart-Tilman"><strong>Sart-Tilman</strong>Comptoir Uhoda</label>
+          <label><input type="radio" name="lieu" value="Oreye"><strong>Oreye</strong>L'Atelier</label>
+        </div>
+        <div class="champs"><input id="c-nom" placeholder="Nom" autocomplete="name" aria-label="Nom"><input id="c-tel" placeholder="Téléphone" autocomplete="tel" inputmode="tel" aria-label="Téléphone"></div>
+        <input class="pot" id="c-site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="totl"><span>TOTAL</span><b id="tot">120 €</b></div>
+        <div class="envoi"><button class="cta" type="submit" id="cOk">Réserver mes box</button><small>Démonstration : rien n'est envoyé.</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="bloc emporter" id="emporter">
+  <div class="wrap">
+    <div class="duo">
+      <img src="img/bol.jpg" alt="Un bol à emporter Racines tenu en main : riz, légumes et poulet" width="1100" height="1374" loading="lazy">
+      <img src="img/sac.jpg" alt="Un plat glissé dans un sac kraft fermé par l'autocollant rond Racines" width="1100" height="1374" loading="lazy">
+    </div>
+    <div>
+      <div class="sur">À emporter</div>
+      <h2 class="cg">Le midi, <em>le soir,</em> pour la semaine.</h2>
+      <p class="l">Le sac kraft se ferme avec notre autocollant, et c'est parti. On retrouve aussi nos plats dans les épiceries Uhoda, prêts à réchauffer.</p>
+      <span class="etat" id="etat"><i></i><span>…</span></span>
+      <div class="horaires">
+        <div><span>Comptoir Beaufays et Sart-Tilman</span><span>mar – sam, 10 h – 18 h</span></div>
+        <div><span>Sandwicherie</span><span>lun – ven, 11 h – 14 h 30</span></div>
+        <div><span>Dimanche</span><span>Fermé</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bloc ou" id="ou">
+  <div class="wrap">
+    <div class="entete"><div><div class="sur">Où nous trouver</div><h2 class="cg">Trois adresses, <em>un atelier.</em></h2></div><p>Retrait des box des fêtes de 14 h à 16 h, dans le lieu choisi à la commande.</p></div>
+    <div class="lieuxg">
+      <div class="lieu"><span class="n">Comptoir</span><h3>Uhoda Beaufays</h3><p>Voie de l'Air Pur 162<br>4052 Beaufays</p><a href="https://www.google.com/maps/search/?api=1&query=Uhoda+l%27%C3%89picerie+Beaufays+Voie+de+l%27Air+Pur+162" target="_blank" rel="noopener">Itinéraire</a></div>
+      <div class="lieu"><span class="n">Comptoir</span><h3>Uhoda Sart-Tilman</h3><p>Dans l'épicerie Uhoda<br>du Sart-Tilman, Liège</p><a href="https://www.google.com/maps/search/?api=1&query=Uhoda+Sart-Tilman" target="_blank" rel="noopener">Itinéraire</a></div>
+      <div class="lieu"><span class="n">L'Atelier</span><h3>Oreye</h3><p>Rue de la Centenaire 20<br>4360 Oreye · retrait des box</p><a href="https://www.google.com/maps/search/?api=1&query=Rue+de+la+Centenaire+20+4360+Oreye" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
+    <div class="salle"><img src="img/salle.jpg" alt="Le coin repas du comptoir : banquette, tables hautes en bois et le mur Racines" width="1100" height="1375" loading="lazy"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="h"><a class="logo" href="#"><b>RAC<i></i>NES</b><span>Le Comptoir</span></a><span>Traiteur · cuisine multiculturelle · Beaufays, Sart-Tilman, Oreye</span></div>
+    <div class="b"><span>BEEN SRL · BCE 0820.423.228</span><span>Maquette de démonstration réalisée par <a href="https://jodevdigital.com" style="color:#fff">JoDev Digital</a></span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- ouvert maintenant (heure de Belgique) ---------- */
+function etat(){const p=new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=n=>p.find(x=>x.type===n).value;
+  const j=g('weekday').replace('.','').slice(0,3),m=(+g('hour')%24)*60+ +g('minute');const ouv=['mar','mer','jeu','ven','sam'].includes(j);
+  if(ouv&&m>=600&&m<1080)return{o:1,t:'Comptoir ouvert · jusqu\'à 18 h'};
+  if(ouv&&m<600)return{o:0,t:'Comptoir fermé · ouvre à 10 h'};
+  return{o:0,t:'Comptoir fermé · ouvre '+((j==='lun'&&m<1440)||(j==='dim')?(j==='lun'?'demain':'mardi'):'demain')+' à 10 h'}}
+function majE(){const e=etat(),el=document.getElementById('etat');el.classList.toggle('ferme',!e.o);el.lastElementChild.textContent=e.t}
+majE();setInterval(majE,60000);
+/* ---------- la box des fêtes : leurs cartes, en vrai paquet qu'on fait glisser ---------- */
+const AD=[
+ {cover:1},
+ {t:'4 mini plats / entrées',l:[['Nems bœuf confit, foie gras, shiitaké','Poire pochée · caramel miso'],['Bisque de homard thaï','Moule · scampis · coquillage · chili oil'],['Croquette de poulet effiloché','Vin jaune · morille · comté · noix'],['Katsu de saumon','Beurre blanc yuzu · œuf de truite · pickles de daikon']]},
+ {t:'4 mises en bouche',l:[['Brioche grillée, tartare de bœuf','Aïoli à la truffe · parmesan'],['Mini crevette roll','Mayonnaise chorizo · pickles fenouil'],['Croquette de Beaufort','Cèpes · crème de noisette'],['Gyoza de homard','Sésame · ponzu au kumquat']]},
+ {t:'2 desserts',l:[['Mousse au chocolat','Crumble cacao-sarrasin · crème anglaise'],['Pavlova framboise-grenade','Lemon curd · pistache']],k:'MIGNARDISE',l2:[['Madeleine','']]},
+ {enfant:1,t:'La box enfant',k:'LES PLATS',l:[['Tender de poulet',''],['Mini burger',''],['Mini hot-dog',''],['Mini croque-monsieur','']],k2:'3 DESSERTS',l2:[['Mousse au chocolat','Chantilly · fraises'],['Mini madeleine',''],['Mini cookie','']]}];
+const pile=document.getElementById('pile'),pos=document.getElementById('cPos');
+const ligne=x=>'<div class="l"><b>'+x[0]+'</b>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>';
+function html(c){
+  if(c.cover)return '<div class="in"><div class="sub">NOËL & NOUVEL AN 2026</div><div class="gros">RAC<i></i>NES</div><h3>Le menu<br>des fêtes</h3><div class="sub" style="margin:0">BOX À EMPORTER · À COMMANDER PAR SMS</div><div class="px"><div>BOX DES FÊTES<b>60€</b></div><div>BOX ENFANT<b>25€</b></div></div></div>';
+  return '<div class="in"><div class="t"><div class="m">RAC<i style="display:inline-block;width:.2em;height:.86em;background:currentColor;vertical-align:-.04em;margin:0 .05em"></i>NES<small>'+(c.enfant?'POUR LES PLUS PETITS':'LA BOX DES FÊTES')+'</small></div><div class="p">'+(c.enfant?'25€':'60€')+'</div></div>'
+   +'<h3>'+c.t+'</h3>'+(c.k&&c.enfant?'<div class="k">'+c.k+'</div>':'')+c.l.map(ligne).join('')+(c.k&&!c.enfant?'<div class="k">'+c.k+'</div>':'')+(c.k2?'<div class="k">'+c.k2+'</div>':'')+(c.l2?c.l2.map(ligne).join(''):'')+'<div class="sw">SWIPE →</div></div>'}
+let ordre=AD.map((c,i)=>i),cartes=AD.map((c,i)=>{const d=document.createElement('div');d.className='carte'+(c.cover?' cover':'');d.innerHTML=html(c);d.setAttribute('role','group');d.setAttribute('aria-label','Carte '+(i+1)+' sur '+AD.length);pile.appendChild(d);return d});
+let haut=0;
+function poser(anim){ordre.forEach((idx,r)=>{const c=cartes[idx],o=r;c.style.zIndex=AD.length-r;
+  const rot=[0,-2.2,1.8,-1.2,2.4][o]||0,ty=o*6;c.style.transition=anim&&!reduit?'transform .55s var(--ease)':'none';c.style.transform='translateY('+ty+'px) rotate('+rot+'deg) scale('+(1-o*.025)+')';c.setAttribute('aria-hidden',o?'true':'false')});
+  pos.textContent=(ordre[0]+1)+' / '+AD.length}
+poser(false);
+function jeter(dir){const idx=ordre[0],c=cartes[idx];if(reduit){ordre.push(ordre.shift());poser(false);return}
+  c.style.transition='transform .42s cubic-bezier(.3,.1,.3,1)';c.style.transform='translate('+(dir*120)+'%,'+(-6)+'%) rotate('+(dir*16)+'deg)';
+  setTimeout(()=>{ordre.push(ordre.shift());c.style.transition='none';c.style.zIndex=0;poser(true)},300)}
+function rappeler(){const idx=ordre.pop();ordre.unshift(idx);const c=cartes[idx];c.style.transition='none';c.style.zIndex=AD.length+1;c.style.transform='translate(-120%,-6%) rotate(-16deg)';void c.offsetWidth;poser(true)}
+document.getElementById('cSuiv').onclick=()=>jeter(1);document.getElementById('cPrec').onclick=rappeler;
+pile.tabIndex=0;pile.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();jeter(1)}if(e.key==='ArrowLeft'){e.preventDefault();rappeler()}});
+/* glisser la carte du dessus avec la main : elle suit, pivote, et part si on la lance */
+let g=null;
+pile.addEventListener('pointerdown',e=>{const c=cartes[ordre[0]];if(!c.contains(e.target))return;g={x:e.clientX,y:e.clientY,c,t:performance.now(),vx:0,lx:e.clientX,lt:performance.now()};c.classList.add('tenue');c.style.transition='none';c.setPointerCapture(e.pointerId)});
+pile.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,n=performance.now();g.vx=(e.clientX-g.lx)/Math.max(1,n-g.lt);g.lx=e.clientX;g.lt=n;
+  g.c.style.transform='translate('+dx+'px,'+dy*.25+'px) rotate('+dx*.06+'deg)'});
+const lacher=e=>{if(!g)return;const dx=e.clientX-g.x,c=g.c,v=g.vx;c.classList.remove('tenue');g=null;
+  if(Math.abs(dx)>110||Math.abs(v)>.6){jeter(Math.sign(dx||v))}else{c.style.transition='transform .5s cubic-bezier(.2,1.4,.4,1)';poser(true)}};
+pile.addEventListener('pointerup',lacher);pile.addEventListener('pointercancel',lacher);
+/* ---------- commande (démonstration : rien n'est envoyé) ---------- */
+const q={a:2,e:0},tot=document.getElementById('tot');
+function majT(){document.getElementById('qa').textContent=q.a;document.getElementById('qe').textContent=q.e;const t=q.a*60+q.e*25;tot.textContent=t+' €';document.getElementById('cOk').disabled=!t;
+  if(!reduit)tot.animate([{transform:'translateY(-4px)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const k=b.dataset.q;q[k]=Math.max(0,Math.min(20,q[k]+ +b.dataset.d));majT()});majT();
+const toast=document.getElementById('toast');let tt;
+document.getElementById('fCmd').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('c-site').value)return;
+  const f=document.querySelector('input[name=fete]:checked').value,l=document.querySelector('input[name=lieu]:checked').value,n=document.getElementById('c-nom').value.trim();
+  const parts=[];if(q.a)parts.push(q.a+' box des fêtes');if(q.e)parts.push(q.e+' box enfant');
+  toast.textContent='Démonstration : rien n\'a été envoyé. Sur le vrai site, Racines recevrait la commande'+(n?' de '+n:'')+' : '+parts.join(' et ')+' pour '+f+', à retirer à '+l+' ('+tot.textContent+').';
+  toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5500)});
+})();
+</script>
+</body>
+</html>
