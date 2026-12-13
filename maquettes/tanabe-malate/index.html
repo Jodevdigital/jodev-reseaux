@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tanabe Japanese Restaurant · Malate, Manila (demo)</title>
+<meta name="description" content="Tanabe Japanese Restaurant, 553 Remedios Street, Malate, Manila. Authentic Japanese cuisine since 2002. Demo website.">
+<meta name="theme-color" content="#14265c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E3%81%9F%E3%81%AA%E3%81%B9%E7%94%B0%E8%BE%BA%E5%BC%81%E5%BD%93%E5%AF%BF%E5%8F%B8%E5%88%BA%E8%BA%AB%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%E3%81%BE%E3%81%9B" rel="stylesheet">
+<style>
+:root{--washi:#f4ecdf;--washi2:#ebe0cf;--ai:#14265c;--ai2:#0d1a44;--shu:#c4342b;--ink:#1d1b18;--hinoki:#d9b98c;
+  --mincho:"Shippori Mincho",Georgia,serif;--goth:"Zen Kaku Gothic New",system-ui,sans-serif;--brush:"Yuji Syuku","Shippori Mincho",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scrollbar-color:var(--ai) var(--washi);-webkit-text-size-adjust:100%}
+body{font-family:var(--goth);color:var(--ink);background:var(--washi);line-height:1.65;
+  background-image:radial-gradient(#0000000a 1px,#0000 1.2px);background-size:7px 7px}
+::selection{background:var(--ai);color:var(--washi)}
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:var(--ai2);color:#d9d3c4;font-size:.78rem;text-align:center;padding:.45rem 1rem}
+.demo b{color:#fff}
+.wrap{padding-inline:clamp(1.1rem,6vw,6rem)}
+.kicker{font:500 .8rem var(--goth);letter-spacing:.2em;color:var(--shu)}
+h1,h2,h3{font-family:var(--mincho);font-weight:800;color:var(--ai);line-height:1.12}
+h2{font-size:clamp(1.8rem,3.6vw,2.9rem)}
+
+/* header */
+header.top{display:flex;align-items:center;gap:1.5rem;padding:.9rem clamp(1.1rem,6vw,6rem);border-bottom:1px solid #14265c30}
+header.top img{height:44px;width:auto}
+header.top nav{margin-left:auto;display:flex;gap:1.6rem;font-size:.92rem}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--shu)}
+.state{font-size:.82rem;display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+.state i{width:.5rem;height:.5rem;border-radius:50%;background:#2e8b57}
+.state.off i{background:var(--shu)}
+@media(max-width:760px){header.top nav{display:none}.state{margin-left:auto}header.top img{height:36px}}
+
+/* hero: noren */
+.hero{display:grid;grid-template-columns:minmax(320px,.9fr) 1.3fr;min-height:min(86vh,780px)}
+.hero .copy{padding:clamp(2rem,5vw,4.5rem) clamp(1.1rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.2rem}
+.hero .copy img{width:min(300px,70%)}
+.hero h1{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.hero p{max-width:30rem;font-size:1.05rem}
+.acts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.4rem}
+.btn{display:inline-block;font:700 .95rem var(--goth);letter-spacing:.04em;text-decoration:none;padding:.85rem 1.4rem;border:1.5px solid var(--ai);background:var(--ai);color:var(--washi);cursor:pointer}
+.btn:hover{background:var(--ai2)}
+.btn.line{background:transparent;color:var(--ai)}
+.btn.line:hover{background:#14265c10}
+.entrance{position:relative;overflow:hidden;background:#20160e}
+.entrance img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.entrance canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.entrance .say{position:absolute;right:1rem;bottom:1rem;background:#f4ecdfee;color:var(--ai);font:500 .85rem var(--goth);padding:.45rem .8rem;pointer-events:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.entrance{min-height:62vh;order:-1}}
+
+/* proof */
+.proof{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3.5rem,8vw,7rem)}
+.mag{position:relative;cursor:none;box-shadow:0 30px 60px #0003;background:#fff}
+.mag img{width:100%}
+.loupe{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;border:3px solid #fff;box-shadow:0 10px 30px #0006,inset 0 0 0 1px #0002;background-repeat:no-repeat;display:none}
+.proof .rank{font-family:var(--mincho);font-size:clamp(4rem,9vw,7.5rem);color:var(--shu);line-height:.9}
+.proof p{max-width:32rem;margin-top:1rem}
+.proof .src{margin-top:1.2rem;font-size:.85rem;color:#555}
+@media(max-width:860px){.proof{grid-template-columns:1fr}.mag{cursor:auto}}
+
+/* dishes: editorial */
+.dishes{padding-block:clamp(3rem,7vw,6rem);border-top:1px solid #14265c25}
+.dishes .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.dishes .head p{max-width:30rem}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:1.1rem}
+.grid figure{position:relative;overflow:hidden;background:#ddd}
+.grid figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figure:first-child{grid-row:span 2}
+.grid figcaption{position:absolute;left:0;bottom:0;background:var(--washi);padding:.55rem .8rem;font-size:.9rem;display:flex;gap:.6rem;align-items:baseline}
+.grid figcaption b{font-family:var(--brush);font-weight:400;font-size:1.2rem;color:var(--ai)}
+.grid figure:nth-child(2),.grid figure:nth-child(3){aspect-ratio:4/5}
+.grid figure:nth-child(4),.grid figure:nth-child(5){aspect-ratio:4/3}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.grid figure:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}}
+
+/* bento planner */
+.bento{background:var(--ai);color:var(--washi);padding-block:clamp(3.5rem,8vw,7rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bento h2{color:var(--washi)}
+.bento .kicker{color:#f08a7f}
+.bento .lead{max-width:32rem;margin:.8rem 0 1.6rem;color:#d8d2c3}
+.f{margin-top:1.3rem}
+.f label{display:block;font-size:.8rem;letter-spacing:.14em;color:#bfb8a8;margin-bottom:.5rem}
+.f input[type=range]{width:100%;accent-color:#f08a7f}
+.count{font-family:var(--mincho);font-size:2.6rem;color:#fff;line-height:1}
+.types{display:grid;grid-template-columns:1fr auto;gap:.45rem 1rem;align-items:center}
+.types .sw{display:inline-block;width:.8rem;height:.8rem;margin-right:.5rem;vertical-align:-1px}
+.types .q{display:flex;align-items:center;gap:.4rem}
+.types button{width:30px;height:30px;border:1px solid #f4ecdf66;background:transparent;color:#fff;font-size:1rem;cursor:pointer}
+.types output{min-width:2.4ch;text-align:center}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}
+.bento select,.bento input[type=date],.bento input[type=text]{font:500 1rem var(--goth);padding:.6rem .7rem;background:#0d1a44;border:1px solid #f4ecdf55;color:#fff;color-scheme:dark}
+.boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:5px;margin:1.2rem 0;max-height:220px;overflow:hidden;position:relative}
+.boxes .b{aspect-ratio:1.2;background:#111;border-radius:3px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;padding:2px}
+.boxes .b span{border-radius:2px}
+.boxes .b span:first-child{grid-row:span 2;background:#f6f3ea}
+.boxes .more{position:absolute;right:0;bottom:0;background:var(--ai);padding:.2rem .5rem;font-size:.8rem}
+.slip{background:var(--washi);color:var(--ink);padding:2rem 1.8rem;position:relative;box-shadow:0 30px 60px #0006;
+  background-image:radial-gradient(#0000000b 1px,#0000 1.2px);background-size:6px 6px}
+.slip h3{font-size:1.4rem}
+.slip .jp{font-family:var(--brush);color:var(--ai);font-size:1rem;letter-spacing:.3em}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin-top:1.1rem;font-size:.95rem}
+.slip dt{color:#6b6458}
+.slip dd{text-align:right;font-weight:500}
+.slip .line{border-top:1px solid #14265c33;margin:1rem 0}
+.slip .note{font-size:.85rem;color:#555}
+.hanko{position:absolute;right:1.4rem;bottom:1.3rem;width:84px;height:84px;border:3px solid var(--shu);border-radius:10px;color:var(--shu);font-family:var(--brush);font-size:2.1rem;line-height:1;display:grid;place-items:center;writing-mode:vertical-rl;opacity:0;transform:scale(1.6) rotate(-4deg);background:radial-gradient(#c4342b10,#0000)}
+.hanko.on{animation:stamp .32s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes stamp{to{opacity:.92;transform:scale(1) rotate(-4deg)}}
+.slip .send{margin-top:1.3rem}
+.slip .ok{display:none;margin-top:.9rem;font-size:.9rem;color:var(--ai);max-width:75%}
+@media(max-width:900px){.bento{grid-template-columns:1fr}}
+
+/* hours */
+.hours{padding-block:clamp(3.5rem,8vw,6rem);display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-size:1rem}
+.table td{padding:.7rem 0;border-bottom:1px solid #14265c22}
+.table td:last-child{text-align:right;font-family:var(--mincho);font-weight:700;color:var(--ai)}
+.table tr.now td{color:var(--shu)}
+.hol{background:#fff8;border:1px solid #14265c22;padding:1.5rem 1.6rem}
+.hol h3{font-size:1.3rem}
+.hol li{list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed #14265c33;font-size:.95rem}
+@media(max-width:860px){.hours{grid-template-columns:1fr}}
+
+.find{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid #14265c25}
+.find .ph{min-height:440px;background:url(photos/facade.webp) 45% 18%/cover}
+.find .t{padding:clamp(2.2rem,6vw,5rem)}
+.find address{font-style:normal;font-size:1.2rem;font-family:var(--mincho);font-weight:700;margin:1rem 0}
+.find .stars{font-size:1rem;margin-bottom:1.3rem}
+.find .stars b{font-family:var(--mincho);font-size:2.2rem;color:var(--shu);margin-right:.4rem}
+@media(max-width:860px){.find{grid-template-columns:1fr}.find .ph{min-height:280px}}
+footer{background:var(--ai2);color:#cfc8b8;padding:2.2rem clamp(1.1rem,6vw,6rem);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.88rem;align-items:center}
+footer .jp{font-family:var(--brush);font-size:1.4rem;color:#fff;letter-spacing:.3em}
+@media(max-width:520px){h2{font-size:1.65rem}.hero h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hanko.on{opacity:.92;transform:rotate(-4deg)}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Tanabe Japanese Restaurant. Not the official site: nothing is sent or booked.</div>
+
+<header class="top">
+  <img src="photos/logo.png" alt="Tanabe Japanese Restaurant" width="87" height="44">
+  <span class="state" id="state"><i></i><span>…</span></span>
+  <nav><a href="#press">Press</a><a href="#menu">Menu</a><a href="#bento">Bento &amp; catering</a><a href="#hours">Hours</a><a href="#find">Find us</a></nav>
+</header>
+
+<section class="hero">
+  <div class="copy">
+    <img src="photos/logo.png" alt="Tanabe Japanese Restaurant" width="383" height="194">
+    <h1>Authentic Japanese food on Remedios Street, Malate, since 2002.</h1>
+    <p>Sushi, sashimi and Japanese home cooking, prepared the traditional way for more than twenty years. Lunch and dinner, every day.</p>
+    <div class="acts"><a class="btn" href="#bento">Order bento for a group</a><a class="btn line" href="#find">Visit us</a></div>
+  </div>
+  <div class="entrance" aria-label="Tanabe's dining room behind its blue noren curtain">
+    <img src="photos/salle.webp" alt="Tanabe's long dining room, set for guests">
+    <canvas id="noren" aria-hidden="true"></canvas>
+    <div class="say" id="say">Move through the noren to step inside</div>
+  </div>
+</section>
+
+<section class="proof wrap" id="press">
+  <div class="mag" id="mag"><img src="photos/inflight-article.webp" alt="InFlight Traveller magazine: Top 10 Japanese restaurants, number 01 Tanabe Japanese Restaurant" id="magImg"><div class="loupe" id="loupe"></div></div>
+  <div>
+    <span class="kicker">AS FEATURED IN INFLIGHT TRAVELLER</span>
+    <div class="rank">No. 01</div>
+    <h2>First in the magazine's Top 10 Japanese restaurants of Metro Manila.</h2>
+    <p>Long before Japanese food was everywhere in Manila, Tanabe was already serving it the way it is served in Japan. The magazine put us at the top of its list. Hover the page to read it.</p>
+    <p class="src">Original article shown as published.</p>
+  </div>
+</section>
+
+<section class="dishes wrap" id="menu">
+  <div class="head">
+    <div><h2>What our regulars come back for.</h2></div>
+    <p>Fresh fish cut to order, rolls made at the counter and generous platters made for sharing. Full menu on request.</p>
+  </div>
+  <div class="grid">
+    <figure><img src="photos/sushi-moriawase.webp" alt="Tanabe sushi platter on a blue and white plate" loading="lazy"><figcaption><b>寿司</b>Sushi platter</figcaption></figure>
+    <figure><img src="photos/nigiri.webp" alt="Nigiri selection" loading="lazy"><figcaption><b>寿司</b>Nigiri</figcaption></figure>
+    <figure><img src="photos/sashimi-uni.webp" alt="Sashimi with uni" loading="lazy"><figcaption><b>刺身</b>Sashimi &amp; uni</figcaption></figure>
+    <figure><img src="photos/maki.webp" alt="Futomaki rolls" loading="lazy"><figcaption><b>寿司</b>Futomaki</figcaption></figure>
+    <figure><img src="photos/sashimi.webp" alt="Sashimi selection" loading="lazy"><figcaption><b>刺身</b>Sashimi</figcaption></figure>
+  </div>
+</section>
+
+<section class="bento wrap" id="bento">
+  <div>
+    <h2>Plan your bento order.</h2>
+    <p class="lead">Tell us how many guests and which boxes. Your request card fills itself, and our team replies with a quote by email.</p>
+    <div class="f"><label for="g">GUESTS</label><div class="count" id="gc">30</div><input type="range" id="g" min="5" max="200" step="5" value="30"></div>
+    <div class="boxes" id="boxes" aria-hidden="true"></div>
+    <div class="f"><label>BOXES (WE SPLIT THEM FOR YOU, ADJUST IF YOU LIKE)</label><div class="types" id="types"></div></div>
+    <div class="f"><label for="dt">DATE (AT LEAST 2 DAYS AHEAD)</label>
+      <div class="row"><input type="date" id="dt"><select id="slot"><option>Lunch, 11:30 AM</option><option>Lunch, 12:30 PM</option><option>Dinner, 6:00 PM</option><option>Dinner, 7:00 PM</option></select><select id="how"><option>Pick up at Tanabe</option><option>Delivery in Metro Manila</option></select></div>
+    </div>
+    <div class="f"><label for="co">COMPANY OR EVENT NAME</label><input type="text" id="co" maxlength="40" placeholder="e.g. Team lunch" autocomplete="off"></div>
+  </div>
+  <aside class="slip" aria-live="polite">
+    <div class="jp">弁当 ・ ご注文</div>
+    <h3>Bento request</h3>
+    <dl id="sl"></dl>
+    <div class="line"></div>
+    <p class="note">Prices and final menu are confirmed by Tanabe in the reply. No payment is taken online.</p>
+    <button class="btn send" id="send" type="button">Send my request</button>
+    <p class="ok" id="ok"></p>
+    <div class="hanko" id="hanko" aria-hidden="true">田辺</div>
+  </aside>
+</section>
+
+<section class="hours wrap" id="hours">
+  <div>
+    <h2>Lunch and dinner, every day.</h2>
+    <table class="table" id="tbl"><tr data-k="l"><td>Lunch</td><td>11:00 AM – 2:30 PM</td></tr><tr data-k="d"><td>Dinner</td><td>5:30 PM – 10:00 PM</td></tr></table>
+    <p style="margin-top:1rem" id="nowTxt"></p>
+  </div>
+  <div class="hol">
+    <h3>Holiday schedule</h3>
+    <ul style="margin-top:.8rem">
+      <li><span>December 24</span><span>11 AM – 2:30 PM · 5:30 – 8:30 PM</span></li>
+      <li><span>December 30</span><span>11 AM – 2:30 PM · 5:30 – 10 PM</span></li>
+      <li><span>December 31</span><span>Closed</span></li>
+      <li><span>January 1</span><span>Back to normal hours</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="ph" role="img" aria-label="Tanabe's white facade with its blue sign on Remedios Street"></div>
+  <div class="t">
+    <h2>The white house with the blue sign.</h2>
+    <address>553 Remedios Street, Malate, Manila 1004</address>
+    <div class="stars"><b>4.3</b>★ on Google · 491 reviews</div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tanabe+Japanese+Restaurant+553+Remedios+St+Malate+Manila" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<footer>
+  <span class="jp">たなべ</span>
+  <span>Tanabe Japanese Restaurant · 553 Remedios St, Malate · since 2002</span>
+  <span>Demo website by JoDev Digital</span>
+</footer>
+
+<script>
+(()=>{
+const TZ='Asia/Manila';
+const mnl=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return{y:g('year'),m:g('month'),d:g('day'),h:g('hour'),mi:g('minute')}};
+const sess=(m,d)=>{if(m===12&&d===31)return[];if(m===12&&d===24)return[[11,14.5,'l'],[17.5,20.5,'d']];return[[11,14.5,'l'],[17.5,22,'d']]};
+const fmt=t=>{const h=Math.floor(t),m=t%1?'30':'00';return `${h>12?h-12:h}:${m} ${h>=12?'PM':'AM'}`};
+function status(){const n=mnl(),t=n.h+n.mi/60,s=sess(n.m,n.d),cur=s.find(x=>t>=x[0]&&t<x[1]),nxt=s.find(x=>t<x[0]);
+  const el=document.getElementById('state');el.classList.toggle('off',!cur);
+  el.lastElementChild.textContent=cur?`Open now · ${cur[2]==='l'?'lunch':'dinner'} until ${fmt(cur[1])}`:nxt?`Opens at ${fmt(nxt[0])}`:(s.length?'Closed · opens 11:00 AM':'Closed today');
+  document.querySelectorAll('#tbl tr').forEach(r=>r.classList.toggle('now',!!cur&&r.dataset.k===cur[2]));
+  document.getElementById('nowTxt').textContent=`It is ${String(n.h).padStart(2,'0')}:${String(n.mi).padStart(2,'0')} in Manila right now: ${cur?'we are serving '+(cur[2]==='l'?'lunch':'dinner')+'.':'the kitchen is resting.'}`}
+status();setInterval(status,30000);
+
+/* ---------- noren: cloth simulation (Verlet), texture-mapped ---------- */
+const cv=document.getElementById('noren'),cx=cv.getContext('2d'),box=cv.parentElement;
+let W,H,dpr,panels=[],mouse={x:-999,y:-999,px:-999,py:-999,on:false},tex=[],audio,greeted=false,t0=performance.now();
+const KANA=['た','な','べ'];
+function makeTex(i,w,h){const c=document.createElement('canvas');c.width=Math.ceil(w*dpr);c.height=Math.ceil(h*dpr);const g=c.getContext('2d');g.scale(dpr,dpr);
+  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a2f6e');gr.addColorStop(1,'#14265c');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  /* faint weave */
+  g.globalAlpha=.06;g.fillStyle='#fff';for(let y=0;y<h;y+=3)g.fillRect(0,y,w,1);g.globalAlpha=1;
+  g.fillStyle='#f4ecdf';g.textAlign='center';g.textBaseline='middle';g.font=`${Math.min(w*.78,h*.42)}px "Yuji Syuku", serif`;g.fillText(KANA[i],w/2,h*.56);
+  /* sewn top band */
+  g.fillStyle='#0d1a44';g.fillRect(0,0,w,h*.06);return c}
+function build(){dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  const n=3,gap=4,mob=W<600,cols=mob?7:10,rows=mob?10:14,pw=(W-gap*(n-1))/n,ph=H*(mob?.55:.58);panels=[];tex=[];
+  for(let k=0;k<n;k++){const x0=k*(pw+gap),pts=[];
+    for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){const x=x0+c*pw/cols,y=r*ph/rows;pts.push({x,y,px:x,py:y,pin:r===0,u:c/cols,v:r/rows})}
+    const cons=[];const id=(r,c)=>r*(cols+1)+c;
+    for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){if(c<cols)cons.push([id(r,c),id(r,c+1),pw/cols]);if(r<rows)cons.push([id(r,c),id(r+1,c),ph/rows])}
+    panels.push({pts,cons,cols,rows,w:pw,h:ph});tex.push(makeTex(k,pw,ph))}}
+function step(){const t=(performance.now()-t0)/1000;
+  panels.forEach(P=>{P.pts.forEach(p=>{if(p.pin)return;const vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;
+      const wind=Math.sin(t*1.1+p.y*.012)*.06+Math.sin(t*2.7+p.x*.02)*.03;p.x+=vx+wind*p.v;p.y+=vy+.35;
+      if(mouse.on){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy),R=Math.max(70,W*.09);if(d<R){const f=(1-d/R);p.x+=(mouse.x-mouse.px)*f*.6+dx/d*f*2.2;p.y+=(mouse.y-mouse.py)*f*.25}}});
+    for(let it=0;it<4;it++)P.cons.forEach(([a,b,L])=>{const A=P.pts[a],B=P.pts[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,df=(d-L)/d*.5;
+      if(!A.pin){A.x+=dx*df;A.y+=dy*df}if(!B.pin){B.x-=dx*df;B.y-=dy*df}})});
+  mouse.px=mouse.x;mouse.py=mouse.y}
+function tri(img,s0,s1,s2,d0,d1,d2){/* affine map texture triangle s -> screen triangle d */
+  const gx=(d0.x+d1.x+d2.x)/3,gy=(d0.y+d1.y+d2.y)/3,inf=q=>{const dx=q.x-gx,dy=q.y-gy,l=Math.hypot(dx,dy)||1;return{x:q.x+dx/l*1.1,y:q.y+dy/l*1.1}};
+  const e0=inf(d0),e1=inf(d1),e2=inf(d2);
+  cx.save();cx.beginPath();cx.moveTo(e0.x,e0.y);cx.lineTo(e1.x,e1.y);cx.lineTo(e2.x,e2.y);cx.closePath();cx.clip();
+  const x0=s0[0],y0=s0[1],x1=s1[0],y1=s1[1],x2=s2[0],y2=s2[1],den=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);
+  const a=((d1.x-d0.x)*(y2-y0)-(d2.x-d0.x)*(y1-y0))/den,b=((d1.y-d0.y)*(y2-y0)-(d2.y-d0.y)*(y1-y0))/den,
+        c=((d2.x-d0.x)*(x1-x0)-(d1.x-d0.x)*(x2-x0))/den,d=((d2.y-d0.y)*(x1-x0)-(d1.y-d0.y)*(x2-x0))/den;
+  cx.transform(a,b,c,d,d0.x-a*x0-c*y0,d0.y-b*x0-d*y0);cx.drawImage(img,0,0,img.width/dpr,img.height/dpr);cx.restore()}
+function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  /* wooden rod */
+  cx.fillStyle='#6b4a2b';cx.fillRect(0,0,W,7);
+  panels.forEach((P,k)=>{const C=P.cols,img=tex[k],pw=P.w,ph=P.h,id=(r,c)=>r*(C+1)+c;
+    for(let r=0;r<P.rows;r++)for(let c=0;c<C;c++){const a=P.pts[id(r,c)],b=P.pts[id(r,c+1)],d=P.pts[id(r+1,c)],e=P.pts[id(r+1,c+1)];
+      const sa=[a.u*pw,a.v*ph],sb=[b.u*pw,b.v*ph],sd=[d.u*pw,d.v*ph],se=[e.u*pw,e.v*ph];
+      /* overlap by a hair to hide seams */
+      tri(img,sa,sb,sd,a,b,d);tri(img,sb,se,sd,b,e,d);
+      /* folds: shade by horizontal compression */
+      const comp=(b.x-a.x)/(pw/C);if(comp<.97||comp>1.03){cx.fillStyle=comp<1?`rgba(0,0,0,${Math.min(.35,(1-comp)*.9)})`:`rgba(255,255,255,${Math.min(.12,(comp-1)*.5)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(e.x,e.y);cx.lineTo(d.x,d.y);cx.fill()}}})}
+function loop(){step();step();draw();requestAnimationFrame(loop)}
+const P=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointermove',e=>{const[x,y]=P(e);if(!mouse.on){mouse.px=x;mouse.py=y}mouse.x=x;mouse.y=y;mouse.on=true;if(!greeted&&Math.abs(x-mouse.px)>6){greeted=true;hello()}});
+cv.addEventListener('pointerleave',()=>{mouse.on=false});
+cv.addEventListener('pointerdown',e=>{const[x,y]=P(e);/* a tap is a gust that parts the curtain around the finger */panels.forEach(Pn=>Pn.pts.forEach(p=>{if(p.pin)return;const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy);if(d<160){const f=(1-d/160)*14;p.px-=dx/(d||1)*f;p.py-=dy/(d||1)*f*.4}}));if(!greeted){greeted=true;hello()}});
+function hello(){document.getElementById('say').textContent='Irasshaimase! Welcome to Tanabe.';
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();/* small wind chime (furin) */[2093,2637,3136].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;const t=audio.currentTime+i*.09;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+1.7)})}catch(_){}}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(box.clientWidth-W)>30)build()},150)});
+document.fonts.load('100px "Yuji Syuku"','たなべ').then(()=>document.fonts.ready).then(()=>{build();loop()});
+
+/* ---------- magazine loupe ---------- */
+const mag=document.getElementById('mag'),lp=document.getElementById('loupe'),mi=document.getElementById('magImg');
+mag.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=mag.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=2.4;
+  lp.style.display='block';lp.style.left=(x-95)+'px';lp.style.top=(y-95)+'px';lp.style.backgroundImage=`url(${mi.src})`;lp.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;lp.style.backgroundPosition=`${-(x*z-95)}px ${-(y*z-95)}px`});
+mag.addEventListener('pointerleave',()=>lp.style.display='none');
+
+/* ---------- bento planner ---------- */
+const TYPES=[['Tempura bento','#e8b04a'],['Chicken karaage bento','#c9773a'],['Salmon teriyaki bento','#e9805d'],['Tonkatsu bento','#a8693a'],['Vegetable bento','#7aa05a']];
+const q=TYPES.map(()=>0);let guests=30,manual=false;
+const types=document.getElementById('types');
+TYPES.forEach(([n,c],i)=>{types.insertAdjacentHTML('beforeend',`<span><i class="sw" style="background:${c}"></i>${n}</span><span class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="Less ${n}">−</button><output id="o${i}">0</output><button type="button" data-i="${i}" data-d="1" aria-label="More ${n}">+</button></span>`)});
+types.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d;
+  /* keep the total equal to the number of guests: take from / give to the largest other box */
+  if(d>0){const j=q.map((v,k)=>k===i?-1:v).reduce((m,v,k,a)=>v>a[m]?k:m,0);if(q[j]>0){q[j]--;q[i]++}}else if(q[i]>0){q[i]--;const j=q.map((v,k)=>k===i?-1:v).reduce((m,v,k,a)=>v>a[m]?k:m,0);q[j]++}
+  manual=true;render()});
+function split(){const w=[.3,.25,.2,.15,.1];let left=guests;w.forEach((x,i)=>{q[i]=Math.floor(guests*x);left-=q[i]});let i=0;while(left-->0){q[i++%5]++}}
+const g=document.getElementById('g');g.oninput=()=>{guests=+g.value;split();render()};
+/* date: Manila today + 2, skip Dec 31 */
+const n=mnl(),base=Date.UTC(n.y,n.m-1,n.d),dmin=new Date(base+2*864e5);const iso=d=>d.toISOString().slice(0,10);const dt=document.getElementById('dt');dt.min=iso(dmin);dt.value=iso(dmin).endsWith('12-31')?iso(new Date(base+3*864e5)):iso(dmin);
+dt.onchange=()=>{if(dt.value<dt.min)dt.value=dt.min;if(dt.value.endsWith('-12-31')){dt.setCustomValidity('Tanabe is closed on December 31');dt.reportValidity()}else dt.setCustomValidity('');render()};
+['slot','how','co'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){document.getElementById('gc').textContent=guests;q.forEach((v,i)=>document.getElementById('o'+i).textContent=v);
+  const bx=document.getElementById('boxes');let h='';const show=Math.min(guests,120);let k=0;
+  TYPES.forEach(([,c],i)=>{for(let j=0;j<q[i]&&k<show;j++,k++)h+=`<div class="b"><span></span><span style="background:${c}"></span><span style="background:#9cbf6b"></span></div>`});
+  if(guests>show)h+=`<span class="more">+${guests-show} more</span>`;bx.innerHTML=h;
+  const d=new Date(dt.value+'T00:00:00Z');const ds=isNaN(d)?'—':d.toLocaleDateString('en-PH',{weekday:'short',month:'long',day:'numeric',timeZone:'UTC'});
+  document.getElementById('sl').innerHTML=`<dt>For</dt><dd>${esc(document.getElementById('co').value.trim()||'—')}</dd><dt>Guests</dt><dd>${guests}</dd>`+
+    TYPES.map(([n],i)=>q[i]?`<dt>${n}</dt><dd>× ${q[i]}</dd>`:'').join('')+`<dt>Date</dt><dd>${ds}</dd><dt>Time</dt><dd>${esc(document.getElementById('slot').value)}</dd><dt>Service</dt><dd>${esc(document.getElementById('how').value)}</dd>`;
+  document.getElementById('hanko').classList.remove('on');document.getElementById('ok').style.display='none'}
+document.getElementById('send').onclick=()=>{const hk=document.getElementById('hanko');hk.classList.remove('on');void hk.offsetWidth;hk.classList.add('on');
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),gn=audio.createGain();o.type='sine';o.frequency.setValueAtTime(140,audio.currentTime);o.frequency.exponentialRampToValueAtTime(50,audio.currentTime+.12);gn.gain.setValueAtTime(.35,audio.currentTime);gn.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);o.connect(gn).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}catch(_){}
+  const ok=document.getElementById('ok');ok.style.display='block';ok.textContent='Stamped! This is a demo: on the real website, the request reaches Tanabe and you get a quote by email.'};
+split();render();
+})();
+</script>
+</body>
+</html>
