@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173f31">
+<title>Malice Café · French matcha bar, Canggu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#173f31;--vert2:#1c4a3a;--creme:#f3ecd9;--creme2:#e9e0c8;--rouge:#e2452c;--encre:#1b1c19;--joint:#efe7d4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--creme);color:var(--encre);font-size:17px;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--rouge);color:#fff}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.ab{font-family:'Archivo Black',Archivo,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.r{color:var(--rouge)}
+.demo{position:fixed;right:12px;bottom:12px;z-index:50;background:var(--encre);color:var(--creme);font-size:12px;padding:6px 10px;border-radius:6px}
+/* checker strip from their sign */
+.damier{height:22px;background:conic-gradient(var(--vert) 25%,var(--creme) 0 50%,var(--vert) 0 75%,var(--creme) 0) 0 0/44px 44px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--creme);border-bottom:2px solid var(--vert)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(14px,3vw,36px)}
+.logo img{height:58px;width:auto;margin:-4px 0}
+nav{display:flex;gap:clamp(12px,2.4vw,30px);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none}
+nav a:hover{color:var(--rouge)}
+.ouvert{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vert)}
+.ouvert i{width:9px;height:9px;border-radius:50%;background:#3c9a5a}
+.ouvert.ferme i{background:var(--rouge)}
+/* THE COUNTER */
+.comptoir{display:grid;grid-template-columns:minmax(330px,5fr) 7fr;height:calc(100svh - 70px);min-height:600px;background:var(--vert)}
+.fiche{min-width:0;background:var(--creme);display:flex;flex-direction:column;padding:clamp(18px,2.6vw,40px);position:relative}
+.cadre{min-width:0;border:1.5px solid var(--vert);flex:1;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,34px)}
+.fiche h1{font-size:clamp(30px,3.3vw,52px);min-height:2em}
+.fiche h1 span{display:inline-block}
+.sous{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1.5px solid var(--encre);padding-bottom:6px;margin-top:14px;display:inline-block;align-self:flex-start}
+.mini{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:18px}
+.mini li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-bottom:1px solid rgba(23,63,49,.22);color:#4d4d45}
+.mini li b{font-weight:700;color:var(--encre)}
+.mini li.ici{color:var(--rouge);font-weight:700}.mini li.ici b{color:var(--rouge)}
+.item{margin-top:auto}
+@media (max-height:760px){.mini{display:none}}
+.item .nom{font-family:'Archivo Black';font-size:clamp(26px,2.5vw,38px);line-height:1.05;text-transform:none}
+.item .desc{margin-top:8px;color:#4a4a42;max-width:26em;min-height:3em}
+.prix{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.prix b{font-family:'Archivo Black';font-size:clamp(46px,4.6vw,70px);color:var(--vert);line-height:1}
+.prix small{font-weight:700;font-size:14px;letter-spacing:.04em}
+.avisc{margin-top:16px;font-size:15px;color:#3c3c35;min-height:2.8em;border-left:3px solid var(--rouge);padding-left:12px}
+.avisc cite{font-style:normal;font-weight:700;font-size:13px;display:block;margin-top:2px}
+.avisc:empty{border:0}
+.rail{display:flex;gap:8px;margin-top:22px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:0 0 auto;width:54px;height:54px;border-radius:4px;overflow:hidden;border:2px solid transparent;transition:transform .2s,border-color .2s;position:relative}
+.rail button img{width:100%;height:100%;object-fit:cover}
+.rail button[aria-pressed=true]{border-color:var(--rouge);transform:translateY(-3px)}
+.scene{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;background:#0f2a21}
+.scene.drag{cursor:grabbing}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;opacity:0;will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
+.scene img.on{opacity:1}
+.aide{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:3}
+.aide button{width:50px;height:50px;border-radius:50%;background:var(--creme);color:var(--vert);font-family:'Archivo Black';font-size:20px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.aide button:active{transform:scale(.94)}
+.aide span{color:var(--creme);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.compte{position:absolute;top:18px;right:20px;z-index:3;color:var(--creme);font-family:'Archivo Black';font-size:15px;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+/* LIFE IS SHORT */
+.vitrine{position:relative;min-height:92vh;display:grid;grid-template-columns:1fr 1fr;background:var(--creme)}
+.vitrine>img{width:100%;height:100%;object-fit:cover}
+.vt{padding:clamp(36px,6vw,96px);align-self:center}
+.vt h2{font-size:clamp(40px,4.6vw,74px);color:var(--vert)}
+.vt p{margin-top:26px;max-width:30em;font-size:18px}
+.vt p+p{margin-top:14px}
+.puces{margin-top:30px;display:grid;grid-template-columns:repeat(3,auto);gap:0;justify-content:start;border-top:1.5px solid var(--vert)}
+.puces div{padding:14px 22px 0 0;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--vert)}
+.puces div b{display:block;font-family:'Archivo Black';font-size:30px;font-weight:400;color:var(--encre);letter-spacing:0}
+/* MENU CARDS */
+.menus{background:var(--vert);padding:clamp(56px,7vw,100px) clamp(14px,4vw,56px);
+ background-image:linear-gradient(var(--vert2) 2px,transparent 2px),linear-gradient(90deg,var(--vert2) 2px,transparent 2px);background-size:64px 64px}
+.menus>h2{color:var(--creme);font-size:clamp(34px,4.4vw,64px);text-align:center}
+.menus>p{color:var(--creme2);text-align:center;margin-top:8px}
+.carte{background:var(--creme);max-width:1180px;margin:36px auto 0;padding:clamp(14px,2vw,26px);box-shadow:0 30px 60px rgba(0,0,0,.35);display:grid;gap:clamp(10px,1.4vw,18px)}
+.carte.c1{grid-template-columns:5fr 8fr;transform:rotate(-.6deg)}
+.carte.c2{grid-template-columns:5fr 8fr;transform:rotate(.5deg)}
+.case{border:1.5px solid var(--vert);padding:clamp(16px,2vw,26px)}
+.case.large{grid-column:1/-1}
+.case h3{font-size:clamp(22px,2.3vw,32px)}
+.case .s{font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+.case .s2{font-size:13px;color:#555;margin-top:2px}
+.lignes{margin-top:14px}
+.l{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(23,63,49,.25);font-size:15.5px}
+.l b{font-weight:700;white-space:nowrap}
+.l em{display:block;font-style:normal;font-size:12.5px;color:#6a6a60}
+.l .x{font-size:11.5px;font-weight:700;color:var(--rouge);letter-spacing:.03em;text-transform:uppercase}
+.grille2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 20px;margin-top:14px}
+.grille2 .g{text-align:center;font-size:14px;padding:6px 0;border-bottom:1px solid rgba(23,63,49,.25)}
+.grille2 .g b{display:block;font-size:13px}
+.extras{margin-top:16px;border:1.2px solid var(--encre);border-radius:4px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13.5px}
+.extras b{color:var(--rouge);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:12.5px;display:block}
+.chien{width:70px;opacity:.9}
+.taxe{color:var(--creme2);text-align:center;margin-top:30px;font-size:14px}
+/* inside */
+.dedans{padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,70px)}
+.dedans h2{font-size:clamp(32px,4vw,58px);color:var(--vert);padding:0 clamp(14px,4vw,56px)}
+.bande{display:flex;gap:12px;overflow-x:auto;padding:28px clamp(14px,4vw,56px) 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.bande figure{flex:0 0 auto;scroll-snap-align:start}
+.bande img{height:min(62vh,520px);width:auto;border-radius:2px}
+.bande figcaption{font-size:13px;font-weight:600;margin-top:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--vert)}
+/* reviews */
+.avis{background:var(--creme2);padding:clamp(56px,7vw,96px) clamp(14px,4vw,56px)}
+.note{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.note b{font-family:'Archivo Black';font-size:clamp(64px,8vw,120px);color:var(--vert);line-height:.9}
+.note span{font-weight:700;font-size:16px}
+.liste{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:2px solid var(--vert)}
+.liste div{padding:22px 24px 0 0}
+.liste div+div{padding-left:24px;border-left:1.5px solid rgba(23,63,49,.35)}
+.liste p{font-size:18px}
+.liste cite{display:block;font-style:normal;font-weight:700;font-size:14px;margin-top:10px;color:var(--vert)}
+/* visit */
+.visite{display:grid;grid-template-columns:1fr 1fr;background:var(--creme)}
+.vis-txt{padding:clamp(40px,6vw,90px) clamp(16px,4vw,60px)}
+.vis-txt h2{font-size:clamp(34px,4.4vw,64px);color:var(--vert)}
+.adr{margin-top:18px;font-size:18px}
+table{border-collapse:collapse;margin-top:22px;width:100%;max-width:420px}
+td{padding:7px 0;border-bottom:1px solid rgba(23,63,49,.25);font-size:15.5px}
+td:last-child{text-align:right;font-weight:600}
+tr.auj td{color:var(--rouge);font-weight:700}
+.visite iframe{width:100%;height:100%;min-height:420px;border:0;filter:saturate(.7)}
+/* order ahead demo: styled like their small cream cards */
+.commande{margin-top:34px;border:1.5px solid var(--vert);padding:20px;max-width:520px;background:#fbf7ec}
+.commande h3{font-size:22px}
+.commande .s{font-size:13px;color:#555;margin-top:4px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+label{font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;display:grid;gap:4px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--vert);border-radius:3px;background:#fff;color:var(--encre);width:100%}
+form .plein{grid-column:1/-1}
+form button{grid-column:1/-1;background:var(--vert);color:var(--creme);font-family:'Archivo Black';text-transform:uppercase;letter-spacing:.04em;padding:14px;border-radius:3px;font-size:16px}
+form button:active{transform:translateY(1px)}
+.ret{grid-column:1/-1;font-size:14px;color:var(--vert);font-weight:600;min-height:1.4em}
+footer{background:var(--vert);color:var(--creme);padding:26px clamp(14px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
+footer img{height:84px;width:auto}
+@media (max-width:900px){
+ .comptoir{grid-template-columns:1fr;grid-template-rows:52svh auto;height:auto;min-height:0}
+ .scene{order:-1}
+ .aide span{display:none}
+ .mini{display:none}
+ .fiche h1{min-height:0;font-size:clamp(26px,7vw,40px)}
+ .item{margin-top:18px}
+ .vitrine{grid-template-columns:1fr}.vitrine>img{height:70vh}
+ .carte.c1,.carte.c2{grid-template-columns:1fr;transform:none}
+ .grille2{grid-template-columns:repeat(2,1fr)}
+ .liste{grid-template-columns:1fr}.liste div+div{padding-left:0;border-left:0;border-top:1.5px solid rgba(23,63,49,.35)}
+ .visite{grid-template-columns:1fr}
+ nav{display:none}
+}
+@media (max-width:560px){
+ form{grid-template-columns:1fr}
+ .puces{grid-template-columns:repeat(3,1fr)}
+ .demo{font-size:11px}
+ .logo img{height:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo by JoDev Digital · not the official site</div>
+
+<header>
+  <div class="hd">
+    <a class="logo" href="#comptoir" aria-label="Malice Café"><img src="img/logo-vert.png" alt="Malice café"></a>
+    <nav><a href="#comptoir">The counter</a><a href="#menus">Menu</a><a href="#vitrine">Our story</a><a href="#visite">Find us</a></nav>
+    <div class="ouvert" id="ouvert"><i></i><span id="ouvertTxt">Open today</span></div>
+  </div>
+</header>
+
+<section class="comptoir" id="comptoir" aria-roledescription="carousel" aria-label="On the counter today">
+  <div class="fiche">
+    <div class="cadre">
+      <h1 class="ab" id="titre"></h1>
+      <span class="sous" id="sous"></span>
+      <ul class="mini" id="mini" aria-label="On the same card"></ul>
+      <div class="item" aria-live="polite">
+        <p class="nom" id="nom"></p>
+        <p class="desc" id="desc"></p>
+        <div class="prix"><b id="prix"></b><small>IDR</small></div>
+        <blockquote class="avisc" id="avis"></blockquote>
+      </div>
+      <div class="rail" id="rail" role="tablist" aria-label="Choose what goes on the counter"></div>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="compte" id="compte"></div>
+    <div class="aide"><button id="prev" aria-label="Previous">←</button><span>Slide it along the counter</span><button id="next" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<div class="damier" aria-hidden="true"></div>
+
+<section class="vitrine" id="vitrine">
+  <img src="img/vitrine.jpg" alt="The window of Malice Café with the green lettering Life is short, quit your job, open a café" loading="lazy">
+  <div class="vt">
+    <h2 class="ab">Life is short.<br>Quit your job.<br><span class="r">Open a café.</span></h2>
+    <p>That is what it says on our window, and that is what we did. Malice is a little French café on Jl. Raya Babakan Canggu: green tiles, croissants and pains au chocolat like at home, crêpes and croque monsieur, and a matcha bar.</p>
+    <p>Our matcha comes straight from Uji, Japan: a premium blend from four tea farms in Shirakawa, Kyoto, with rich umami, a creamy texture and delicate nutty notes. Whisked in front of you, then layered with mango, blueberry, peach, coconut…</p>
+    <div class="puces"><div><b>8</b>matchas</div><div><b>Uji</b>Kyoto, Japan</div><div><b>4.9</b>on Google</div></div>
+  </div>
+</section>
+
+<section class="menus" id="menus">
+  <h2 class="ab">The cards on your table</h2>
+  <p>Copied from our printed menus. Ask at the counter for today’s pastries.</p>
+
+  <div class="carte c1">
+    <div class="case">
+      <h3 class="ab">Bad intentions&nbsp;?<br><span class="r">Good food&nbsp;!</span></h3>
+      <div class="lignes">
+        <div class="l"><span>Croque Monsieur<span class="x"> · extra minced mushrooms +10K</span></span><b>119K</b></div>
+        <div class="l"><span>Blueberry Brie Brioche</span><b>89K</b></div>
+        <div class="l"><span>Avo Egg Toast<span class="x"> · extra egg +10K</span></span><b>89K</b></div>
+        <div class="l"><span>Tunavocado</span><b>99K</b></div>
+      </div>
+    </div>
+    <div class="case">
+      <h3 class="ab">What’s your <span class="r">matcha</span> today&nbsp;?</h3>
+      <p class="s">Our matcha, straight from Uji, Japan.</p>
+      <p class="s2">Sourced from four tea farms in Shirakawa, Kyoto. A premium blend with rich umami, creamy texture and delicate nutty notes.</p>
+      <div class="grille2">
+        <div class="g">Latte<b>72K</b></div><div class="g">Peach<b>76K</b></div><div class="g">Coconut<b>72K</b></div><div class="g">Banana Salted<b>74K</b></div>
+        <div class="g">Strawberry<b>74K</b></div><div class="g">Blueberry<b>76K</b></div><div class="g">Mango<b>74K</b></div><div class="g">Dirty<b>72K</b></div>
+      </div>
+      <div class="extras"><div><b>Extra matcha powder</b>1 gram +10K · 2 grams +18K</div><div><b>Extra flavour +10K</b>Vanilla · Hazelnut · Caramel</div><div><b>Alternative milk +10K</b>Oat · Almond · Coconut</div></div>
+    </div>
+    <div class="case large">
+      <h3 class="ab">We won’t tell if you don’t…</h3>
+      <div class="grille2">
+        <div class="g">Croissant<b>40K</b></div><div class="g">Pain au Chocolat<b>45K</b></div><div class="g">Almond Croissant<b>50K</b></div><div class="g">Protein Banana Bread<b>55K</b></div>
+        <div class="g">Protein Carrot Cake<b>59K</b></div><div class="g">Classic Malicious<b>45K</b></div><div class="g">Chocolate Pistachio<b>55K</b></div><div class="g">White Chocolate Pistachio<b>55K</b></div>
+        <div class="g">Double Chocolate<b>45K</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carte c2">
+    <div class="case">
+      <h3 class="ab">Feeling <span class="r">salty</span>&nbsp;?</h3>
+      <p class="s">French comfort, Bali mood.</p>
+      <div class="lignes">
+        <div class="l"><span>French Complète<em>Ham, emmental cheese and egg (sunny side up or scrambled)</em><span class="x">extra mushroom mornay sauce +10K</span></span><b>109K</b></div>
+        <div class="l"><span>Oh my Goat&nbsp;!<em>Goat cheese, honey &amp; walnuts</em><span class="x">extra egg +10K</span></span><b>149K</b></div>
+      </div>
+      <h3 class="ab" style="margin-top:26px"><span class="r">Protein</span> smoothies&nbsp;?<br><span class="r">No excuses</span>&nbsp;!</h3>
+      <p class="s2">All our protein smoothies include 10g of whey protein.</p>
+      <div class="lignes">
+        <div class="l"><span>Peanut Banana</span><b>75K</b></div>
+        <div class="l"><span>Matcha</span><b>105K</b></div>
+        <div class="l"><span>Blue Spirulina</span><b>115K</b></div>
+        <div class="l"><span>Berry</span><b>85K</b></div>
+        <div class="l"><span>Tropical Recovery</span><b>75K</b></div>
+        <div class="l"><span class="x">Extra protein +10g powder</span><b>+20K</b></div>
+        <div class="l"><span class="x">Double extra +20g powder</span><b>+35K</b></div>
+      </div>
+    </div>
+    <div class="case">
+      <h3 class="ab"><span class="r">Crêpe</span> or <span class="r">waffle</span>&nbsp;? Your call</h3>
+      <div class="grille2">
+        <div class="g">Nutella &amp; Strawberry<b>72K</b></div><div class="g">Nutella or Chocolate<b>54K</b></div><div class="g">Blueberry Jam<b>72K</b></div><div class="g">Strawberry Jam<b>74K</b></div>
+        <div class="g">Nutella, Peanut butter &amp; Banana<b>72K</b></div><div class="g">Peanut butter<b>76K</b></div><div class="g">Brown sugar &amp; Fresh lemon<b>72K</b></div><div class="g" style="color:var(--rouge);font-weight:700">Your crêpe, your rules<b>from 39K</b></div>
+      </div>
+      <h3 class="ab" style="margin-top:28px">Stay <span class="r">cool</span>, act innocent…</h3>
+      <div class="grille2">
+        <div class="g">Homemade Peach Iced Tea<b>49K</b></div><div class="g">Homemade Lemon Iced Tea<b>38K</b></div><div class="g">Fresh Coconut Water<b>45K</b></div>
+      </div>
+      <h3 class="ab" style="margin-top:28px">Coffee</h3>
+      <div class="lignes">
+        <div class="l"><span>Espresso · Double Espresso</span><b>30K</b></div>
+        <div class="l"><span>Americano / Long Black<em>hot / iced</em></span><b>35K / 40K</b></div>
+        <div class="l"><span>Cappuccino · Flat White · Latte<em>hot / iced</em></span><b>45K / 55K</b></div>
+        <div class="l"><span>Piccolo · Macchiato</span><b>35K · 40K</b></div>
+        <div class="l"><span>Mocha<em>hot / iced</em></span><b>50K / 60K</b></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px"><img class="chien" src="img/logo-vert.png" alt="" style="width:84px"></div>
+    </div>
+  </div>
+  <p class="taxe">Prices in IDR (K) · subject to 10% PBJT + 3% service charge.</p>
+</section>
+
+<section class="dedans" aria-label="Inside Malice">
+  <h2 class="ab">Green tiles, <span class="r">French</span> breakfast</h2>
+  <div class="bande">
+    <figure><img src="img/salle.jpg" alt="The dining room with arched windows" loading="lazy"><figcaption>The arches</figcaption></figure>
+    <figure><img src="img/versage.jpg" alt="Matcha poured over milk at the table" loading="lazy"><figcaption>Poured in front of you</figcaption></figure>
+    <figure><img src="img/comptoir.jpg" alt="The green tiled counter" loading="lazy"><figcaption>The counter</figcaption></figure>
+    <figure><img src="img/tshirts.jpg" alt="Croissant, banana bread and matcha on a wooden table, Malice t-shirts on the wall" loading="lazy"><figcaption>Brunch &amp; merch</figcaption></figure>
+    <figure><img src="img/avotoast.jpg" alt="Avo egg toast" loading="lazy"><figcaption>Avo Egg Toast</figcaption></figure>
+    <figure><img src="img/caisse.jpg" alt="The pastry cabinet on the counter" loading="lazy"><figcaption>The pastry cabinet</figcaption></figure>
+    <figure><img src="img/salle2.jpg" alt="A busy morning at Malice" loading="lazy"><figcaption>Saturday morning</figcaption></figure>
+    <figure><img src="img/enseigne-soir.jpg" alt="The Malice Café sign at sunset" loading="lazy"><figcaption>The sign at sunset</figcaption></figure>
+  </div>
+</section>
+
+<section class="avis" aria-label="Reviews">
+  <div class="note"><b>4.9</b><span>on Google · 48 reviews</span></div>
+  <div class="liste">
+    <div><p>“If you’re looking for a little taste of France in Bali, I highly recommend visiting Malice. Their pain au chocolat and croissants are so authentically French.”</p><cite>Ella Joan</cite></div>
+    <div><p>“My only regret is not coming here sooner. The Iced Matcha Latte is 10/10. The barista making it right in front of us? A whole experience.”</p><cite>Cleo Sol</cite></div>
+    <div><p>“A lovely place to spend time, with an amazing team, high-quality matcha and delicious French crêpes.”</p><cite>Mathilde Nicolas</cite></div>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="vis-txt">
+    <h2 class="ab">Come say <span class="r">bonjour</span></h2>
+    <p class="adr">Jl. Raya Babakan Canggu No.23, Canggu, Kuta Utara, Bali</p>
+    <table id="horaires" aria-label="Opening hours"></table>
+    <div class="commande">
+      <h3 class="ab">Order ahead, skip the line</h3>
+      <p class="s">Pick it up at the counter. This is a demo: nothing is sent.</p>
+      <form id="cmd" novalidate>
+        <label class="plein">Your matcha<select id="cM"></select></label>
+        <label>Milk<select id="cL"><option>Fresh milk</option><option>Oat +10K</option><option>Almond +10K</option><option>Coconut +10K</option></select></label>
+        <label>Pick-up time<select id="cH"></select></label>
+        <label class="plein">Your name<input id="cN" autocomplete="off" maxlength="40"></label>
+        <button type="submit">Order</button>
+        <p class="ret" id="cRet" role="status"></p>
+      </form>
+    </div>
+  </div>
+  <iframe title="Map to Malice Café" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=-8.6312279,115.1499&z=17&output=embed"></iframe>
+</section>
+
+<div class="damier" aria-hidden="true"></div>
+<footer><img src="img/logo-creme.png" alt="Malice café"><span>Jl. Raya Babakan Canggu No.23 · Canggu, Bali</span><span>Website demo by JoDev Digital</span></footer>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const S={
+    matcha:['What’s your <span class="r">matcha</span> today&nbsp;?','Straight from Uji, Japan'],
+    prot:['<span class="r">Protein</span> smoothies&nbsp;? <span class="r">No excuses</span>&nbsp;!','10g of whey in every one'],
+    cool:['Stay <span class="r">cool</span>, act innocent…','Homemade, poured over ice'],
+    food:['Bad intentions&nbsp;? <span class="r">Good food&nbsp;!</span>','French comfort, Bali mood'],
+    tell:['We won’t tell if you don’t…','Croissants, cookies &amp; banana bread'],
+    crepe:['<span class="r">Crêpe</span> or <span class="r">waffle</span>&nbsp;? Your call','Your crêpe, your rules']
+  };
+  const L={
+    matcha:[['Latte','72K'],['Peach','76K'],['Coconut','72K'],['Banana Salted','74K'],['Strawberry','74K'],['Blueberry','76K'],['Mango','74K'],['Dirty','72K']],
+    prot:[['Peanut Banana','75K'],['Matcha','105K'],['Blue Spirulina','115K'],['Berry','85K'],['Tropical Recovery','75K']],
+    cool:[['Homemade Peach Iced Tea','49K'],['Homemade Lemon Iced Tea','38K'],['Fresh Coconut Water','45K'],['Fresh Orange Juice','60K']],
+    food:[['Croque Monsieur','119K'],['Blueberry Brie Brioche','89K'],['Avo Egg Toast','89K'],['Tunavocado','99K']],
+    tell:[['Croissant','40K'],['Pain au Chocolat','45K'],['Almond Croissant','50K'],['Classic Malicious','45K'],['Chocolate Pistachio','55K'],['Double Chocolate','45K']],
+    crepe:[['Nutella & Strawberry','72K'],['Nutella or Chocolate','54K'],['Blueberry Jam','72K'],['Strawberry Jam','74K'],['Peanut butter','76K'],['Brown sugar & lemon','72K']]
+  };
+  const D=[
+    {s:'matcha',img:'mango',nom:'Mango Matcha',desc:'Uji matcha poured over milk and mango.',prix:'74K',avis:['“The Mango Matcha is sooo good! Definitely the best!”','Nella Agustini']},
+    {s:'matcha',img:'myrtille',nom:'Blueberry Matcha',desc:'Matcha, milk and a blueberry layer at the bottom.',prix:'76K',avis:['“I tried the coconut and blueberry matcha and absolutely loved both.”','Anaïs Jacob']},
+    {s:'prot',img:'matcha-prot',nom:'Matcha Protein Smoothie',desc:'Our Uji matcha, blended with 10g of whey.',prix:'105K',avis:['“The protein smoothies and cookies are exceptional too.”','Pauline Lewandowski']},
+    {s:'prot',img:'tropical',nom:'Tropical Recovery',desc:'Protein smoothie, 10g of whey. Extra 10g +20K.',prix:'75K',avis:['',''] },
+    {s:'prot',img:'peanut',nom:'Peanut Banana',desc:'Protein smoothie, 10g of whey. Extra 10g +20K.',prix:'75K',avis:['',''] },
+    {s:'cool',img:'peche',nom:'Homemade Peach Iced Tea',desc:'Brewed here, with fresh orange and mint.',prix:'49K',avis:['',''] },
+    {s:'cool',img:'orange',nom:'Fresh Orange Juice',desc:'Fresh orange juice, over ice, with a slice of orange.',prix:'60K',avis:['',''] },
+    {s:'food',img:'brioche',nom:'Blueberry Brie Brioche',desc:'Toasted brioche, melted brie, blueberry.',prix:'89K',avis:['“I was surprised by how big the sandwich was!”','Keisuke Matsuoka']},
+    {s:'tell',img:'croissant',nom:'Croissant',desc:'Flaky and golden, the French way.',prix:'40K',avis:['“A matcha and a croissant, it was delicious.”','Clo clo']},
+    {s:'tell',img:'cookie',nom:'Chocolate Pistachio',desc:'Our cookie, with pistachio cream and crushed pistachios.',prix:'55K',avis:['“Tasty chocolate cookie!!”','livjunkie']},
+    {s:'crepe',img:'gaufre',nom:'Nutella or Chocolate',desc:'On a crêpe or on a waffle, your call.',prix:'54K',avis:['',''] }
+  ];
+  const scene=$('scene'), rail=$('rail');
+  const imgs=D.map(d=>{const i=new Image(); i.src='img/'+d.img+'.jpg'; i.alt=d.nom+' on the Malice counter'; i.draggable=false; i.decoding='async'; scene.insertBefore(i,scene.firstChild); return i});
+  D.forEach((d,k)=>{const b=document.createElement('button'); b.setAttribute('role','tab'); b.setAttribute('aria-label',d.nom); b.innerHTML='<img src="img/t-'+d.img+'.jpg" alt="">'; b.onclick=()=>aller(k); rail.appendChild(b)});
+  let cur=-1, sec='';
+  function texte(d){
+    if(d.s!==sec){ sec=d.s; $('titre').innerHTML=S[d.s][0]; $('sous').textContent=S[d.s][1];
+      $('titre').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+    const cle=d.nom.replace(/ Matcha$/,'').replace(/ Protein Smoothie$/,'');
+    $('mini').innerHTML=L[d.s].map(([n,p])=>`<li class="${n===cle||n===d.nom?'ici':''}"><span>${n.replace('&','&amp;')}</span><b>${p}</b></li>`).join('');
+    $('nom').textContent=d.nom; $('desc').textContent=d.desc; $('prix').textContent=d.prix;
+    $('avis').innerHTML=d.avis[0]?d.avis[0]+'<cite>'+d.avis[1]+', Google</cite>':'';
+    [$('nom'),$('prix')].forEach(e=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'}));
+    $('compte').textContent=String(cur+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0');
+  }
+  // all photos share the same counter and tile wall: a slide + crossfade reads as the item being swapped on the counter
+  function aller(k,dir){
+    k=(k+D.length)%D.length; if(k===cur) return;
+    dir=dir||(k>cur?1:-1);
+    const old=cur>=0?imgs[cur]:null, nw=imgs[k];
+    imgs.forEach((im,i)=>{ if(im!==old&&im!==nw){im.getAnimations().forEach(a=>a.cancel()); im.classList.remove('on'); im.style.transform=''; im.style.opacity=''} });
+    if(old){ old.classList.remove('on'); old.animate([{opacity:1,transform:old.style.transform||'none'},{opacity:0,transform:`translateX(${-dir*8}%)`}],{duration:620,easing:'cubic-bezier(.4,0,.2,1)'}); old.style.transform=''; old.style.opacity=''; }
+    nw.classList.add('on'); nw.style.zIndex=2; if(old) old.style.zIndex=1;
+    nw.animate([{opacity:old?0:1,transform:`translateX(${dir*8}%)`},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.7,.2,1)'});
+    cur=k; texte(D[k]);
+    rail.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===k); b.setAttribute('aria-selected',i===k)});
+    const ab=rail.children[k]; if(ab) rail.scrollTo({left:ab.offsetLeft-rail.clientWidth/2+27,behavior:'smooth'});
+  }
+  $('prev').onclick=()=>aller(cur-1,-1); $('next').onclick=()=>aller(cur+1,1);
+  // drag the item along the counter
+  let x0=null, dx=0, w=1;
+  scene.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; x0=e.clientX; dx=0; w=scene.clientWidth; scene.classList.add('drag'); scene.setPointerCapture(e.pointerId)});
+  scene.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0; const p=Math.max(-1,Math.min(1,dx/w));
+    const im=imgs[cur]; im.style.transform=`translateX(${p*30}%)`; im.style.opacity=1-Math.abs(p)*.7;
+    const n=imgs[(cur+(p<0?1:-1)+D.length)%D.length]; imgs.forEach(i=>{if(i!==im&&i!==n){i.style.opacity='';i.style.transform=''}});
+    n.style.zIndex=1; im.style.zIndex=2; n.style.opacity=Math.abs(p); n.style.transform=`translateX(${(p<0?1:-1)*(30-Math.abs(p)*30)}%)`; });
+  const fin=()=>{ if(x0===null) return; x0=null; scene.classList.remove('drag'); const p=dx/w;
+    if(Math.abs(p)>.12){ aller(cur+(p<0?1:-1),p<0?1:-1) } else { const im=imgs[cur]; im.animate([{transform:im.style.transform,opacity:im.style.opacity||1},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'}); im.style.transform=''; im.style.opacity='';
+      imgs.forEach(i=>{if(i!==im){i.style.opacity='';i.style.transform=''}}) } };
+  scene.addEventListener('pointerup',fin); scene.addEventListener('pointercancel',fin);
+  addEventListener('keydown',e=>{ const r=$('comptoir').getBoundingClientRect(); if(r.bottom<120||r.top>innerHeight/2) return; if(e.key==='ArrowRight') aller(cur+1,1); if(e.key==='ArrowLeft') aller(cur-1,-1)});
+  aller(0,1);
+
+  // Bali time: open now
+  function bali(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit',weekday:'long',hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return o}
+  const b=bali(), h=(+b.hour%24)+(+b.minute)/60, ferme=b.weekday==='Saturday'?22:20, ouvert=h>=8&&h<ferme;
+  $('ouvert').classList.toggle('ferme',!ouvert); $('ouvertTxt').textContent=ouvert?('Open now · until '+(ferme-12)+' pm'):'Closed now · opens 8 am';
+  const J=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  $('horaires').innerHTML=J.map(j=>`<tr class="${j===b.weekday?'auj':''}"><td>${j}</td><td>${j==='Saturday'?'8 am – 10 pm':'8 am – 8 pm'}</td></tr>`).join('');
+  // order ahead demo (not wired to anything)
+  const M=[['Latte',72],['Peach',76],['Coconut',72],['Banana Salted',74],['Strawberry',74],['Blueberry',76],['Mango',74],['Dirty',72]];
+  M.forEach(([n,p])=>{const o=document.createElement('option'); o.value=n; o.dataset.p=p; o.textContent=n+' Matcha · '+p+'K'; $('cM').appendChild(o)});
+  const hs=[]; const now=Math.ceil((h+0.25)*4)/4; for(let t=Math.max(8,now);t<ferme;t+=.25){hs.push(t)} if(!hs.length) for(let t=8;t<8.75;t+=.25) hs.push(t);
+  hs.slice(0,16).forEach(t=>{const o=document.createElement('option'); const hh=Math.floor(t), mm=Math.round((t-hh)*60); o.textContent=(hh>12?hh-12:hh)+':'+String(mm).padStart(2,'0')+(hh>=12?' pm':' am'); $('cH').appendChild(o)});
+  $('cmd').addEventListener('submit',e=>{e.preventDefault(); const n=$('cN').value.trim(); const r=$('cRet');
+    if(!n){r.textContent='Add your name so we can call you at the counter.'; $('cN').focus(); return}
+    const o=$('cM').selectedOptions[0], lait=$('cL').value, p=+o.dataset.p+(lait.includes('+10K')?10:0);
+    r.textContent='Merci '+n.replace(/[<>]/g,'')+'\u00a0! '+o.value+' Matcha ('+lait.replace(' +10K','')+'), '+p+'K, ready at '+$('cH').value+'. Demo only: nothing was sent.'});
+})();
+</script>
+</body>
+</html>
