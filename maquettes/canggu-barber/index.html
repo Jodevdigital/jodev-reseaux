@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Canggu Barber · Barber shop on Jalan Pantai Batu Mejan, Canggu</title>
+<meta name="theme-color" content="#0e0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Zilla+Slab:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0e0c0a;--ebene:#17130f;--bois:#8a4f22;--miel:#c98a46;--os:#f3ede4;--gris:#a59a8c;--trait:rgba(243,237,228,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nuit);color:var(--os);font:300 17px/1.6 "Lexend",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--miel);color:var(--nuit)}
+:focus-visible{outline:2px solid var(--miel);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--nuit)}::-webkit-scrollbar-thumb{background:#3a2f25;border-radius:6px;border:2px solid var(--nuit)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:.02em}
+
+/* barre du haut */
+.barre{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,36px);pointer-events:none}
+.barre>*{pointer-events:auto}
+.barre::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,12,10,.92),rgba(14,12,10,.6));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .35s;z-index:-1;border-bottom:1px solid var(--trait)}
+.barre.pleine::before{opacity:1}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marque img{width:40px;height:auto;filter:invert(1);opacity:.92}
+.marque span{font:700 15px/1 "Zilla Slab",serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.statut{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;background:rgba(14,12,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--trait);padding:7px 12px;border-radius:40px}
+.statut i{width:8px;height:8px;border-radius:50%;background:#7bd17b;box-shadow:0 0 0 3px rgba(123,209,123,.18)}
+.statut.ferme i{background:#d9774f;box-shadow:0 0 0 3px rgba(217,119,79,.2)}
+
+/* entrée : la porte */
+#entree{position:relative;height:340vh}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.stage{position:absolute;left:0;top:0;width:1600px;height:1200px;transform-origin:0 0}
+.stage>img.facade{position:absolute;inset:0;width:1600px;height:1200px}
+.trou{position:absolute;left:806px;top:512px;width:167px;height:381px;overflow:hidden;background:#050403}
+.trou img{position:absolute;left:50%;top:50%;width:560px;height:420px;max-width:none;transform:translate(-50%,-47%);object-fit:cover}
+.porte{position:absolute;left:806px;top:512px;width:167px;height:381px;transform-origin:100% 50%;background:url(photos/facade.jpg) -806px -512px/1600px 1200px no-repeat;will-change:transform}
+.porte::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,var(--ombre,0)),rgba(0,0,0,calc(var(--ombre,0)*.4)))}
+.porte::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent calc(var(--gx,40%) - 16%),rgba(255,255,255,.13) var(--gx,40%),transparent calc(var(--gx,40%) + 10%));mix-blend-mode:screen}
+.panneau{position:absolute;left:686px;top:452px;width:80px;height:56px;transform-origin:50% 0;background:url(photos/facade.jpg) -686px -452px/1600px 1200px no-repeat;will-change:transform}
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 55%,rgba(0,0,0,.78));pointer-events:none}
+.dedans{position:absolute;inset:0;opacity:0;pointer-events:none}
+.dedans img{position:absolute;left:0;top:0;max-width:none;object-fit:cover}
+.dedans::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.7))}
+.texte-entree{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:clamp(26px,6vh,64px);max-width:640px}
+.texte-entree h1{font:800 clamp(40px,6.4vw,84px)/.95 "Lexend",sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.texte-entree p{margin-top:14px;font-size:clamp(15px,1.4vw,18px);color:#e9e1d6;max-width:470px}
+.pousser{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pousser b{display:inline-block;width:1px;height:28px;background:linear-gradient(var(--os),transparent);animation:goutte 2.2s ease-in-out infinite}
+@keyframes goutte{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.devise{position:absolute;left:0;right:0;bottom:clamp(30px,8vh,80px);text-align:center;opacity:0;padding:0 18px}
+.devise p{font:800 clamp(34px,6vw,86px)/.98 "Lexend",sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.devise p span{display:block;color:var(--miel)}
+.devise small{display:block;margin-top:14px;font-size:14px;color:#e9e1d6;letter-spacing:.06em}
+
+/* tarifs */
+#tarifs{position:relative;padding:clamp(80px,12vw,150px) 0;overflow:hidden;background:var(--ebene)}
+#tarifs .fond{position:absolute;inset:-40px;background:url(photos/mur.jpg) center/cover;filter:blur(18px) brightness(.32) saturate(1.1)}
+.tarifs-grille{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(30px,6vw,90px);align-items:start}
+.tarifs-intro h2{font:800 clamp(30px,4vw,52px)/1 "Lexend",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.tarifs-intro p{margin-top:18px;color:#d9cfc2;max-width:430px}
+.tarifs-intro .note{margin-top:26px;font-size:14px;color:var(--gris);border-top:1px solid var(--trait);padding-top:16px;max-width:430px}
+.socle{perspective:1100px}
+.acrylique{position:relative;aspect-ratio:3/4;border-radius:6px;background:#0b0b0b;box-shadow:0 40px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06) inset,0 0 0 7px rgba(255,255,255,.04),0 0 0 8px rgba(255,255,255,.09);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:20% 1fr;grid-template-rows:1fr auto;padding:7% 6% 5% 3%;color:#f4f4f2;overflow:hidden;container-type:inline-size}
+.acrylique::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--lx,70%) var(--ly,20%),rgba(255,255,255,.16),transparent 32%),linear-gradient(118deg,transparent 38%,rgba(255,255,255,.07) 44%,transparent 52%);mix-blend-mode:screen}
+.vertical{position:relative;grid-row:1/3}
+.vertical .pl{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:600 12.4cqw/1 "Lexend",sans-serif;letter-spacing:.01em}
+.vertical .cb{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:700 6.4cqw/.98 "Zilla Slab",serif;letter-spacing:.02em;white-space:nowrap}
+.lignes{list-style:none;display:flex;flex-direction:column;justify-content:space-between;padding-left:4%}
+.lignes li button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;padding:3px 6px;margin:0 -6px;border-radius:4px;position:relative}
+.lignes li button:focus-visible{outline:1px solid var(--miel)}
+.lignes .n{font:800 3.05cqw/1.1 "Lexend",sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.lignes .s{display:block;font:300 2.6cqw/1.2 "Lexend",sans-serif;opacity:.86;text-transform:none}
+.lignes .p{font:300 3.05cqw/1.1 "Lexend",sans-serif;white-space:nowrap}
+.lignes button[aria-pressed=true]{background:rgba(201,138,70,.2)}
+.lignes button[aria-pressed=true] .n::before{content:"";position:absolute;left:-12px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--miel)}
+.bas-carte{text-align:center;font:800 2.9cqw/1.25 "Lexend",sans-serif;margin-top:5%;grid-column:2}
+.bas-carte button{all:unset;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:1px}
+.bas-carte button:hover{border-color:var(--miel);color:var(--miel)}
+
+/* note de caisse */
+.ticket-zone{position:relative;height:0;overflow:hidden;padding-top:0;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.ticket{position:relative;margin:0 auto;width:min(300px,82%);background:#f6f3ec;color:#222;font:400 13px/1.45 "IBM Plex Mono",monospace;padding:22px 20px 104px;transform:translateY(-100%);transition:transform .9s cubic-bezier(.2,.7,.2,1);box-shadow:0 18px 30px -16px rgba(0,0,0,.8);background-image:linear-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:100% 3px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 9px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 9px repeat-x}
+.ticket.sorti{transform:translateY(0)}
+.ticket h3{font:600 14px/1.2 "IBM Plex Mono",monospace;text-align:center;letter-spacing:.08em}
+.ticket .c{text-align:center;font-size:11.5px;color:#555}
+.ticket hr{border:0;border-top:1px dashed #999;margin:10px 0}
+.ticket .l{display:flex;justify-content:space-between;gap:10px}
+.ticket .t{font-weight:600;font-size:15px}
+.ticket .tampon{position:absolute;left:50%;margin-left:-44px;bottom:18px;width:88px;opacity:.78;transform:rotate(-10deg) scale(1.7);mix-blend-mode:multiply;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s;opacity:0}
+.ticket .tampon.pose{transform:rotate(-10deg) scale(1);opacity:.8}
+.ticket .tampon img{filter:sepia(1) saturate(4) hue-rotate(-30deg) brightness(.75)}
+
+/* coupes */
+#coupes{padding:clamp(80px,11vw,140px) 0 clamp(50px,7vw,90px)}
+.titre-ligne{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--trait);padding-bottom:18px}
+.titre-ligne h2{font:800 clamp(30px,4vw,52px)/1 "Lexend",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.titre-ligne p{color:var(--gris);font-size:14px;max-width:340px}
+.bande{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(26px,4vw,44px)}
+.bande figure{position:relative;overflow:hidden;border-radius:3px;background:#1c1712}
+.bande img{width:100%;height:100%;object-fit:cover}
+.b1{grid-column:1/5;aspect-ratio:3/4}.b2{grid-column:5/9;aspect-ratio:3/4}.b3{grid-column:9/13;aspect-ratio:3/4}
+.b4{grid-column:1/4;aspect-ratio:3/4}.b5{grid-column:4/7;aspect-ratio:3/4}.b6{grid-column:7/10;aspect-ratio:3/4}.b7{grid-column:10/13;aspect-ratio:3/4}
+.avis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,70px)}
+.avis blockquote{border-top:1px solid var(--trait);padding-top:16px}
+.avis blockquote p{font-size:16px;color:#e7dfd3}
+.avis cite{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--gris)}
+
+/* le chien */
+#chien{position:relative;min-height:90vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;background:#e9e1d4;color:#1a1410}
+#chien .photo{position:relative;overflow:hidden}
+#chien .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+#chien .txt{padding:clamp(40px,7vw,110px) clamp(22px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+#chien h2{font:800 clamp(30px,4vw,54px)/1 "Lexend",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+#chien p{margin-top:18px;max-width:440px;color:#3b3028}
+#chien blockquote{margin-top:30px;padding-left:16px;border-left:2px solid var(--bois);font-size:18px;max-width:440px}
+#chien cite{display:block;margin-top:8px;font-size:13px;font-style:normal;color:#6c5d50}
+
+/* visite */
+#visite{padding:clamp(80px,11vw,140px) 0}
+.visite-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+.infos dl{display:grid;grid-template-columns:110px 1fr;gap:14px 18px;margin-top:28px;font-size:16px}
+.infos dt{color:var(--gris);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.infos h2{font:800 clamp(30px,4vw,52px)/1 "Lexend",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.infos .facade-mini{margin-top:34px;border-radius:3px;overflow:hidden;aspect-ratio:16/10}
+.infos .facade-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+form.chaise{border:1px solid var(--trait);padding:clamp(20px,3vw,34px);border-radius:4px;background:rgba(255,255,255,.02)}
+form.chaise h3{font:600 20px/1.2 "Lexend",sans-serif}
+form.chaise .aide{font-size:13.5px;color:var(--gris);margin-top:6px}
+.champ{display:block;margin-top:18px}
+.champ span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+.champ input,.champ select{width:100%;font:400 16px/1.3 "Lexend",sans-serif;color:var(--os);background:transparent;border:0;border-bottom:1px solid rgba(243,237,228,.3);padding:8px 0;border-radius:0;-webkit-appearance:none;appearance:none}
+.champ select option{background:#17130f}
+.champ input:focus,.champ select:focus{outline:none;border-color:var(--miel)}
+.heures{display:flex;flex-wrap:wrap;gap:8px}
+.heures button{all:unset;cursor:pointer;font-size:14px;padding:7px 12px;border:1px solid rgba(243,237,228,.25);border-radius:30px}
+.heures button[aria-pressed=true]{background:var(--os);color:var(--nuit);border-color:var(--os)}
+.heures button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.go{margin-top:26px;font:600 15px/1 "Lexend",sans-serif;background:var(--miel);color:#120d08;border:0;padding:15px 22px;border-radius:3px;cursor:pointer;width:100%}
+.go:hover{background:#d79a58}
+.carte-zone{perspective:900px;margin-top:26px;min-height:0}
+.carte-visite{position:relative;width:min(400px,100%);aspect-ratio:1.75;margin:0 auto;background:#fbfaf7;color:#161616;border-radius:3px;box-shadow:0 26px 40px -20px rgba(0,0,0,.85);padding:6% 7%;display:grid;grid-template-columns:auto 1fr;gap:6%;align-items:center;transform:rotateX(70deg) translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.carte-visite.vue{transform:rotateX(0) rotate(-1.5deg);opacity:1}
+.carte-visite img{width:clamp(66px,20vw,100px)}
+.carte-visite .cv-nom{font:700 clamp(15px,2vw,19px)/1.1 "Zilla Slab",serif;letter-spacing:.03em;text-transform:uppercase}
+.carte-visite .cv-l{margin-top:8px;font:400 13px/1.45 "Lexend",sans-serif;color:#333}
+.carte-visite .cv-l b{font-weight:600;color:#000}
+.carte-visite .cv-d{position:absolute;left:7%;right:7%;bottom:7%;font:600 10.5px/1.2 "Zilla Slab",serif;text-align:center;color:#444;letter-spacing:.02em}
+
+footer{border-top:1px solid var(--trait);padding:34px 0 90px;font-size:13px;color:var(--gris)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;font-size:12.5px;background:rgba(14,12,10,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--trait);color:#e5dccf;padding:8px 14px;border-radius:30px;white-space:nowrap}
+
+@media (max-width:860px){
+ .tarifs-grille,.visite-grille{grid-template-columns:1fr}
+ .socle{max-width:440px;width:100%;margin:0 auto}
+ #chien{grid-template-columns:1fr}
+ #chien .photo{min-height:62vh}
+ .b1{grid-column:1/7}.b2{grid-column:7/13}.b3{grid-column:1/7}.b4{grid-column:7/13}.b5{grid-column:1/7}.b6{grid-column:7/13}.b7{display:none}
+ .avis{grid-template-columns:1fr}
+ .titre-ligne{flex-direction:column;align-items:start}
+ .marque span{display:none}
+ .acrylique{padding:7% 6% 6% 3%}
+}
+@media (prefers-reduced-motion:reduce){.pousser b{animation:none}.ticket,.carte-visite,.acrylique{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <a class="marque" href="#entree" aria-label="Canggu Barber, back to the top"><img src="photos/logo.png" alt=""><span>Canggu Barber</span></a>
+  <div class="statut" id="statut" aria-live="polite"><i></i><span>Open daily, 9 am to 9 pm</span></div>
+</header>
+
+<main>
+<section id="entree" aria-label="Canggu Barber shop front">
+  <div class="scene" id="scene">
+    <div class="stage" id="stage">
+      <img class="facade" src="photos/facade.jpg" alt="The Canggu Barber shop front on Jalan Pantai Batu Mejan, with its rope sign and glass door" width="1600" height="1200">
+      <div class="trou"><img src="photos/interieur.jpg" alt=""></div>
+      <div class="porte" id="porte"></div>
+      <div class="panneau" id="panneau"></div>
+    </div>
+    <div class="dedans" id="dedans"><img src="photos/interieur.jpg" alt="Inside Canggu Barber: barber chairs, wood stations and the brick wall"></div>
+    <div class="voile"></div>
+    <div class="texte-entree" id="texteEntree">
+      <h1>Canggu<br>Barber</h1>
+      <p>Haircuts, fades, beards and hot-towel shaves on Jalan Pantai Batu Mejan, since 2018. Walk right in, every day from 9 am to 9 pm.</p>
+      <div class="pousser"><b></b>Scroll to push the door</div>
+    </div>
+    <div class="devise" id="devise">
+      <p>Faster. Harder.<span>Head done.</span></p>
+      <small>What it says on our door since 2018</small>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs" aria-labelledby="t-tarifs">
+  <div class="fond" aria-hidden="true"></div>
+  <div class="wrap tarifs-grille">
+    <div class="tarifs-intro">
+      <h2 id="t-tarifs">The price list,<br>same as on the desk</h2>
+      <p>This is the card you see on the counter when you walk in. Tap what you want, then ask for the bill at the bottom of the card.</p>
+      <p class="note">Card or cash. The All in comes with a small Bintang.</p>
+    </div>
+    <div>
+      <div class="socle">
+        <div class="acrylique" id="acrylique">
+          <div class="vertical" aria-hidden="true"><span class="pl">PRICELIST</span><span class="cb">CANGGU<br>BARBER</span></div>
+          <ul class="lignes" id="lignes"></ul>
+          <div class="bas-carte"><button type="button" id="addition">Didn't get a bill?<br>Have it for FREE</button></div>
+        </div>
+      </div>
+      <div class="ticket-zone" id="ticketZone">
+        <div class="ticket" id="ticket" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coupes" aria-labelledby="t-coupes">
+  <div class="wrap">
+    <div class="titre-ligne">
+      <h2 id="t-coupes">Out of the chair</h2>
+      <p>Real clients, photographed in the shop.</p>
+    </div>
+    <div class="bande">
+      <figure class="b1"><img src="photos/coupe-profil.jpg" alt="Short fade seen from the side" loading="lazy"></figure>
+      <figure class="b2"><img src="photos/barbe.jpg" alt="Client with a shaped beard and a skin fade" loading="lazy"></figure>
+      <figure class="b3"><img src="photos/coupe-face.jpg" alt="Happy client after his cut" loading="lazy"></figure>
+      <figure class="b4"><img src="photos/client-2.jpg" alt="Clean neckline seen from the back" loading="lazy"></figure>
+      <figure class="b5"><img src="photos/client-3.jpg" alt="Client in the chair under the black cape" loading="lazy"></figure>
+      <figure class="b6"><img src="photos/client-1.jpg" alt="Client giving a thumbs up at the station" loading="lazy"></figure>
+      <figure class="b7"><img src="photos/client-4.jpg" alt="Client in the barber chair" loading="lazy"></figure>
+    </div>
+    <div class="avis">
+      <blockquote><p>“One of the best haircuts I’ve ever had! Fendi is very professional, friendly, and pays attention to every little detail.”</p><cite>Mourad N., Google review</cite></blockquote>
+      <blockquote><p>“I get haircuts in Dubai for 100 AED. I got this haircut for a 1/4 of that and I can safely say, this is the best haircut I have ever had.”</p><cite>Freddie J., Google review</cite></blockquote>
+      <blockquote><p>“Best haircuts at Canggu, dudes here have good eyes.”</p><cite>Dima B., Google review</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="chien" aria-labelledby="t-chien">
+  <div class="photo"><img src="photos/chien.jpg" alt="The shop dog lying on the cool tiles" loading="lazy"></div>
+  <div class="txt">
+    <h2 id="t-chien">Say hi to the dog on the way in</h2>
+    <p>Most days there is a dog chilling on the cool tiles between the chairs.</p>
+    <blockquote>“Popped in for a quick cut and it was exactly what I was looking for. Good fair price. Also a brilliant dog chilling in the shop.”<cite>Matthew A., Google review</cite></blockquote>
+  </div>
+</section>
+
+<section id="visite" aria-labelledby="t-visite">
+  <div class="wrap visite-grille">
+    <div class="infos">
+      <h2 id="t-visite">Come by</h2>
+      <dl>
+        <dt>Address</dt><dd>Jl. Pantai Batu Mejan No.88a, Canggu, Kuta Utara, Bali 80351</dd>
+        <dt>Hours</dt><dd>Every day, 9 am to 9 pm</dd>
+        <dt>Phone</dt><dd>+62 823-3937-2168</dd>
+        <dt>Google</dt><dd>4.4 from 133 reviews</dd>
+      </dl>
+      <div class="facade-mini"><img src="photos/postes.jpg" alt="The row of barber stations" loading="lazy"></div>
+    </div>
+    <form class="chaise" id="chaise" novalidate>
+      <h3>Save me a chair</h3>
+      <p class="aide">Pick a time today and we keep a chair for you.</p>
+      <label class="champ"><span>Your name</span><input id="f-nom" name="nom" autocomplete="given-name" maxlength="30" placeholder="Alex"></label>
+      <label class="champ"><span>What for</span><select id="f-quoi" name="quoi"></select></label>
+      <div class="champ"><span>Time today (Bali time)</span><div class="heures" id="heures" role="group" aria-label="Time"></div></div>
+      <button class="go" type="submit">Keep my chair</button>
+      <div class="carte-zone"><div class="carte-visite" id="carteVisite" aria-live="polite"></div></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Canggu Barber · Jl. Pantai Batu Mejan No.88a, Canggu</span><span>Demo website by JoDev Digital</span></div></footer>
+<div class="demo">Demo website · nothing is sent</div>
+
+<script>
+(()=>{
+const TZ='Asia/Makassar';
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heureBali(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const h=+p.find(x=>x.type==='hour').value,m=+p.find(x=>x.type==='minute').value;return h*60+m}
+function fmt(min){let h=Math.floor(min/60),m=min%60;const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
+
+/* statut ouvert/fermé */
+const st=document.getElementById('statut');
+function majStatut(){const t=heureBali();const ouvert=t>=540&&t<1260;st.classList.toggle('ferme',!ouvert);st.querySelector('span').textContent=ouvert?'Open now · until 9 pm':'Closed now · opens 9 am'}
+majStatut();setInterval(majStatut,60000);
+
+/* ===== la porte ===== */
+const scene=document.getElementById('scene'),stage=document.getElementById('stage'),porte=document.getElementById('porte'),panneau=document.getElementById('panneau'),dedans=document.getElementById('dedans'),texte=document.getElementById('texteEntree'),devise=document.getElementById('devise'),entree=document.getElementById('entree');
+const W=1600,H=1200,PX=889,PY=702,imgD=dedans.querySelector('img');
+let vw=0,vh=0,cible=0,prog=0;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),lis=t=>t*t*(3-2*t),seg=(p,a,b)=>cl((p-a)/(b-a),0,1);
+function mesure(){vw=scene.clientWidth;vh=scene.clientHeight}
+function rendu(p){
+  const s0=Math.max(vw/W,vh/H);const sEnd=Math.max(vh*1.06/381,s0*1.6);
+  const z=lis(seg(p,.12,.68));const s=s0*Math.pow(sEnd/s0,z);
+  const fx0=vw/vh<1?PX:W/2, fy0=H/2;
+  const fx=fx0+(PX-fx0)*Math.min(1,z*1.6), fy=fy0+(PY-fy0)*Math.min(1,z*1.6);
+  let tx=vw/2-fx*s, ty=vh/2-fy*s;
+  tx=cl(tx,vw-W*s,0);ty=cl(ty,vh-H*s,0);
+  stage.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+  const a=lis(seg(p,.08,.45));
+  porte.style.transform=`perspective(700px) rotateY(${a*80}deg)`;
+  porte.style.setProperty('--ombre',(a*.6).toFixed(3));
+  /* passer la porte : l'intérieur s'agrandit depuis l'encadrement */
+  const e=lis(seg(p,.68,.9));
+  const dl=tx+806*s,dt=ty+512*s,dw=167*s,dh=381*s;
+  if(e>0){
+    dedans.style.opacity=1;
+    const L=dl*(1-e),T=Math.max(0,dt)*(1-e),R=(vw-dl-dw)*(1-e),B=Math.max(0,vh-dt-dh)*(1-e);
+    dedans.style.clipPath=`inset(${T}px ${R}px ${B}px ${L}px)`;
+    const iw0=560*s,ih0=420*s,cx0=dl+dw/2,cy0=dt+dh/2+dh*.03;
+    const sc=Math.max(vw/1600,vh/1200),iw1=1600*sc,ih1=1200*sc;
+    const iw=iw0+(iw1-iw0)*e,ih=ih0+(ih1-ih0)*e,cx=cx0+(vw/2-cx0)*e,cy=cy0+(vh/2-cy0)*e;
+    imgD.style.width=iw+'px';imgD.style.height=ih+'px';imgD.style.transform=`translate(${cx-iw/2}px,${cy-ih/2}px)`;
+    stage.style.filter=`brightness(${1-e*.5})`;
+  }else{dedans.style.opacity=0;stage.style.filter=''}
+  texte.style.opacity=1-seg(p,.04,.16);texte.style.transform=`translateY(${-seg(p,.04,.16)*30}px)`;
+  devise.style.opacity=seg(p,.88,.97);
+  if(a>.02&&!rendu.coup){rendu.coup=1;secoue(5)}
+  if(a<.01)rendu.coup=0;
+}
+function lireScroll(){document.querySelector('.barre').classList.toggle('pleine',entree.getBoundingClientRect().bottom<80);const r=entree.getBoundingClientRect();const tot=entree.offsetHeight-vh;cible=cl(-r.top/tot,0,1)}
+function boucle(){prog+=(cible-prog)*(reduit?1:.14);if(Math.abs(cible-prog)<.0005)prog=cible;rendu(prog);requestAnimationFrame(boucle)}
+addEventListener('resize',()=>{mesure();lireScroll()});addEventListener('scroll',lireScroll,{passive:true});
+mesure();lireScroll();prog=cible;boucle();
+
+/* reflet sur la vitre */
+scene.addEventListener('pointermove',e=>{porte.style.setProperty('--gx',(e.clientX/vw*100).toFixed(1)+'%')});
+
+/* panneau "open" : pendule amorti */
+let ang=0,vit=0;
+function secoue(f){vit+=f*(Math.random()>.5?1:-1)}
+(function pend(){const k=.06,amort=.955;vit=(vit-ang*k)*amort;ang+=vit;if(Math.abs(ang)<.01&&Math.abs(vit)<.01){ang=0;vit=0}panneau.style.transform=`rotate(${ang.toFixed(2)}deg)`;requestAnimationFrame(pend)})();
+let dernierX=null;
+scene.addEventListener('pointermove',e=>{const r=panneau.getBoundingClientRect();if(e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20&&e.clientY<r.bottom+20){if(dernierX!==null)vit+=cl((e.clientX-dernierX)*.08,-2,2)}dernierX=e.clientX});
+scene.addEventListener('click',()=>secoue(3));
+setTimeout(()=>secoue(4),900);
+
+/* ===== la carte des prix ===== */
+const tarifs=[
+ ['Head done cut','add hair wash + 30k',180],
+ ['Buzz cut','zero only',100],
+ ['Head shaving','with razor',200],
+ ['Kids cut','under 10 years old',100],
+ ['Beard trim & line up','',100],
+ ['Clean shave','',150],
+ ['Beard trim only','',80],
+ ['Hair wash + style','',80],
+ ['Men basic hair color','start from',150],
+ ['Hair tattoo','start from',100],
+ ['All in','hair cut, wash, beard trim + small Bintang',330]
+];
+const ul=document.getElementById('lignes');
+tarifs.forEach((t,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-pressed="false" data-i="${i}"><span class="n">${t[0]}${t[1]?`<span class="s">${t[1]}</span>`:''}</span><span class="p">Rp. ${t[2]}k</span></button>`;ul.appendChild(li)});
+const choix=new Set();
+ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(choix.has(i))choix.delete(i);else choix.add(i);b.setAttribute('aria-pressed',choix.has(i));if(ticket.classList.contains('sorti'))imprime(false)});
+const acr=document.getElementById('acrylique');
+acr.addEventListener('pointermove',e=>{const r=acr.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;acr.style.setProperty('--lx',x*100+'%');acr.style.setProperty('--ly',y*100+'%');if(!reduit&&e.pointerType==='mouse'){acr.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg');acr.style.setProperty('--rx',((.5-y)*6).toFixed(2)+'deg')}});
+acr.addEventListener('pointerleave',()=>{acr.style.setProperty('--ry','0deg');acr.style.setProperty('--rx','0deg')});
+const ticket=document.getElementById('ticket'),zone=document.getElementById('ticketZone');
+function imprime(anim){
+  const l=[...choix].sort((a,b)=>a-b).map(i=>tarifs[i]);
+  const tot=l.reduce((s,t)=>s+t[2],0);
+  const h=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date());
+  ticket.innerHTML=`<h3>CANGGU BARBER</h3><p class="c">Jl. Pantai Batu Mejan No.88a<br>${h} · Bali</p><hr>`+
+   (l.length?l.map(t=>`<div class="l"><span>${t[0]}</span><span>${t[2]}k</span></div>`).join(''):'<p class="c">Tap a line on the card first.</p>')+
+   `<hr><div class="l t"><span>TOTAL</span><span>Rp. ${tot.toLocaleString('en-US')}.000</span></div><p class="c" style="margin-top:10px">Estimate only · card or cash</p><div class="tampon" id="tampon"><img src="photos/logo.png" alt="Canggu Barber stamp"></div>`;
+  zone.style.height=(ticket.offsetHeight+30)+'px';
+  if(anim){ticket.classList.remove('sorti');void ticket.offsetWidth;requestAnimationFrame(()=>ticket.classList.add('sorti'))}
+  const tp=document.getElementById('tampon');if(l.length)setTimeout(()=>tp.classList.add('pose'),anim?900:0);
+}
+document.getElementById('addition').addEventListener('click',()=>{if(!choix.size){choix.add(0);ul.querySelector('[data-i="0"]').setAttribute('aria-pressed','true')}imprime(true)});
+
+/* ===== garder une chaise ===== */
+const sel=document.getElementById('f-quoi');
+tarifs.forEach(t=>{const o=document.createElement('option');o.textContent=t[0];sel.appendChild(o)});
+const hz=document.getElementById('heures');let heure=null;
+function creneaux(){hz.innerHTML='';const now=heureBali();let premier=null;for(let m=540;m<=1200;m+=30){const b=document.createElement('button');b.type='button';b.textContent=fmt(m);b.dataset.m=m;b.setAttribute('aria-pressed','false');if(m<now+20)b.disabled=true;else if(premier===null)premier=b;hz.appendChild(b)}
+ if(!premier){hz.innerHTML='<p style="font-size:14px;color:#a59a8c">We are closed for today. Come by tomorrow from 9 am.</p>'}
+ const vis=[...hz.querySelectorAll('button:not(:disabled)')];hz.querySelectorAll('button:disabled').forEach((b,i,a)=>{if(i<a.length-2)b.remove()});
+}
+creneaux();
+hz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;hz.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');heure=+b.dataset.m});
+const cv=document.getElementById('carteVisite');
+document.getElementById('chaise').addEventListener('submit',e=>{e.preventDefault();
+  const nom=(document.getElementById('f-nom').value.trim()||'Guest').replace(/[<>&"]/g,'').slice(0,30);
+  if(heure===null){const b=hz.querySelector('button:not(:disabled)');if(b){b.click()}}
+  const h=heure===null?'tomorrow, 9 am':'today, '+fmt(heure);
+  cv.classList.remove('vue');
+  cv.innerHTML=`<img src="photos/logo.png" alt=""><div><div class="cv-nom">Chair kept</div><div class="cv-l">for <b>${nom}</b><br>${h}<br>${sel.value}</div></div><div class="cv-d">Jl. Pantai Batu Mejan No.88a · Canggu · Kuta Utara</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('vue')));
+});
+})();
+</script>
+</body>
+</html>
