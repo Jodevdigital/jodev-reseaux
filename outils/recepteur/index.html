@@ -1,13 +1,12 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Réception</title>
-<p id="s">En attente…</p>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Récepteur</title></head>
+<body style="font:16px system-ui;padding:2rem">Récepteur prêt.
 <script>
-const OK=['https://www.facebook.com','https://www.instagram.com','https://www.zomato.com','https://www.google.com'];
-addEventListener('message',e=>{
-  if(!OK.includes(e.origin)||!e.data||typeof e.data.name!=='string')return;
-  const name=e.data.name.replace(/[^\w.-]/g,'_').slice(0,80);
-  const blob=new Blob([JSON.stringify(e.data.payload)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  document.getElementById('s').textContent='Reçu : '+name+' ('+Math.round(blob.size/1024)+' Ko)';
-  e.source&&e.source.postMessage({ok:name},e.origin);
+window.addEventListener('message',function(e){
+  var d=e.data||{}; var name=(d.name||'photos')+'.json';
+  var blob=new Blob([JSON.stringify(d.items||d)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  document.body.append(' Reçu : '+name);
+  if(e.source) e.source.postMessage({ok:name},'*');
 });
-</script>
+if(window.opener) window.opener.postMessage({ready:1},'*');
+</script></body></html>
