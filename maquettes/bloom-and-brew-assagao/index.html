@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bloom &amp; Brew · Cafe, healthy food &amp; cocktails · Assagao, Goa</title>
+<meta name="description" content="Bloom & Brew, Assagao: an all-day cafe in the jungle. Specialty coffee from Chikmagalur, bowls and brunch by day, NOFC cocktails by night.">
+<meta name="theme-color" content="#3a2a20">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400&family=Fira+Sans+Condensed:wght@400;500;600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#3a2a20;--wood2:#5a3f2c;--paper:#efe6d8;--paper2:#e6dac7;--ink:#2a221c;--muted:#76685b;--teal:#1f5c5a;--teal2:#2f7a76;--ochre:#b8863b;--neon:#ffd98a;
+ --brand:"Josefin Sans",system-ui,sans-serif;--sans:"Fira Sans",system-ui,sans-serif;--cond:"Fira Sans Condensed",system-ui,sans-serif;--hand:"Homemade Apple",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--teal) var(--paper)}
+body{font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;color:var(--ink);background:var(--paper);overflow-x:hidden}
+::selection{background:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{font-size:12.5px;text-align:center;padding:7px 14px;background:#17120e;color:#ddd;font-weight:400}
+.demo b{color:var(--neon);font-weight:500}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+.brand{font-family:var(--brand);font-weight:300;letter-spacing:.28em;text-transform:uppercase}
+h2{font-family:var(--brand);font-weight:200;font-size:clamp(34px,4.2vw,58px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase}
+.lead{font-size:18px;max-width:520px;color:#4a3f35}
+
+/* hero: their wall */
+.hero{position:relative;height:min(92vh,900px);min-height:560px;color:#fff;overflow:hidden;background:#2a1d15}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(16,10,6,.82) 100%)}
+.hero nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw}
+.hero nav .brand{font-size:15px}
+.hero nav .links{display:flex;gap:26px;font-family:var(--brand);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.hero nav a{text-decoration:none}
+.hero .cap{position:absolute;z-index:2;left:4vw;right:4vw;bottom:5vh;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hero h1{font-family:var(--brand);font-weight:300;font-size:clamp(26px,2.6vw,38px);letter-spacing:.04em;line-height:1.2;max-width:680px}
+.hero h1 small{display:block;font-family:var(--sans);font-weight:300;font-size:17px;letter-spacing:0;margin-top:10px;color:#e9dccb}
+.hero .meta{font-size:14px;color:#e9dccb;text-align:right}
+.hero .meta b{color:#fff;font-weight:500}
+
+/* pour */
+.pour{padding:110px 0 120px;background:linear-gradient(180deg,#7a4d30 0,#6b4329 100%);color:#f6ede2;position:relative}
+.pour .in{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,560px);gap:70px;align-items:center}
+.pour h2{color:#fff}
+.pour .lead{color:#ead9c6;margin:18px 0 28px}
+.cupwrap{position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.cupwrap>img.base{width:100%;height:auto;-webkit-user-drag:none}
+#latte{position:absolute;left:23.096%;top:10.309%;width:56.886%;height:46.735%;pointer-events:none}
+.chip{position:absolute;left:4%;bottom:3.5%;z-index:3;font:500 13px var(--sans);letter-spacing:.04em;color:#fff;background:rgba(20,14,10,.6);backdrop-filter:blur(4px);padding:8px 14px;border-radius:30px;transition:opacity .4s;pointer-events:none}
+.cupwrap.poured .chip{opacity:0}
+.stamp{position:absolute;width:7.4%;aspect-ratio:1;margin:-3.7% 0 0 -3.7%;opacity:0;transform:scale(1.6) rotate(-9deg);pointer-events:none;filter:saturate(.95)}
+.stamp.on{opacity:.96;transform:scale(1) rotate(var(--r,-9deg));transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .12s}
+.hold{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--sans);letter-spacing:.04em;padding:14px 24px;border:0;border-radius:40px;background:#f6ede2;color:var(--wood);text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.teal{background:var(--teal);color:#fff}.btn.teal:hover{background:var(--teal2)}
+.ring{width:26px;height:26px}
+.ring circle{fill:none;stroke-width:3}
+.status{font-size:15px;color:#ead9c6;min-height:26px}
+.status b{color:#fff;font-weight:500}
+.coffee{margin-top:36px;columns:2;column-gap:34px;font-family:var(--cond);font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:#f0e2d0}
+.coffee div{break-inside:avoid;display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.14);padding:6px 0}
+.coffee div span:last-child{color:var(--neon)}
+.origin{margin-top:22px;font-size:14px;color:#d8c4ad;max-width:520px;font-style:italic}
+
+/* day / night */
+.dn{padding:120px 0;transition:background .9s,color .9s;background:var(--paper)}
+.dn.night{background:#120d0a;color:#efe4d6}
+.dn .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.switch{display:flex;align-items:center;gap:14px;font-family:var(--brand);letter-spacing:.18em;text-transform:uppercase;font-size:14px}
+.switch button{width:74px;height:38px;border-radius:40px;border:1.5px solid currentColor;background:transparent;position:relative;cursor:pointer;color:inherit}
+.switch button::after{content:"";position:absolute;top:4px;left:5px;width:27px;height:27px;border-radius:50%;background:var(--ochre);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .45s,box-shadow .45s}
+.dn.night .switch button::after{transform:translateX(34px);background:var(--neon);box-shadow:0 0 18px 4px rgba(255,217,138,.6)}
+.dn .lead{transition:color .9s}.dn.night .lead{color:#cbbba8}
+.mood{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:10px}
+.mood figure{position:relative;overflow:hidden;background:#2a1d15}
+.mood figure:first-child{grid-row:span 2}
+.mood img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s,transform 1.4s}
+.mood img.n{opacity:0}
+.dn.night .mood img.d{opacity:0}.dn.night .mood img.n{opacity:1}
+.mood figcaption{position:absolute;left:12px;bottom:10px;z-index:2;font-family:var(--brand);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.mood figcaption .n{display:none}.dn.night .mood figcaption .n{display:inline}.dn.night .mood figcaption .d{display:none}
+
+/* jungle */
+.jungle{padding:120px 0 40px}
+.jg{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:34px}
+.jg figure{overflow:hidden}
+.jg img{width:100%;height:100%;object-fit:cover}
+.j1{grid-column:1/6;height:560px}.j2{grid-column:6/10;height:560px}.j3{grid-column:10/13;height:560px}
+.j4{grid-column:1/5;height:340px}.j5{grid-column:5/9;height:340px}.j6{grid-column:9/13;height:340px}
+.jtext{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+
+/* menu */
+.menu{padding:110px 0 120px}
+.sheet{margin-top:40px;background:#f3ebde url("photos/menu-table.webp") 0 0/0 0 no-repeat;padding:56px 56px 46px;box-shadow:0 30px 60px -36px rgba(60,40,20,.55);display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 50px;position:relative}
+.sheet h3{font-family:var(--cond);font-weight:500;color:var(--ochre);letter-spacing:.06em;text-transform:uppercase;font-size:20px;margin:0 0 4px}
+.sheet .tag{font-size:11px;color:var(--teal);letter-spacing:.08em;margin-bottom:10px;display:block}
+.sheet .it{margin:10px 0}
+.sheet .it b{display:block;font-family:var(--cond);font-weight:500;color:var(--teal);letter-spacing:.05em;text-transform:uppercase;font-size:15px}
+.sheet .it i{font-size:13px;color:#6a6056}
+.sheet .col+.col{border-left:1px solid #ddd0bc;padding-left:44px}
+.sheet .fine{grid-column:1/-1;font-size:12.5px;color:#7a6e61;border-top:1px solid #ddd0bc;padding-top:14px;text-align:center}
+
+/* visit */
+.visit{background:var(--wood);color:#f3e8da;padding:110px 0 120px}
+.visit .in{display:grid;grid-template-columns:1fr 1.1fr;gap:70px}
+.visit h2{color:#fff}
+.facts{display:grid;gap:18px;margin-top:30px}
+.facts div{border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.facts small{display:block;font-family:var(--brand);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#cdb79c}
+.facts a{text-decoration:none;border-bottom:1px solid var(--ochre)}
+.card{background:#f6f3ee;color:var(--ink);padding:34px 34px 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);transform:rotate(-1.2deg)}
+.card .title{font-family:var(--hand);font-size:26px;line-height:1.4;margin-bottom:6px}
+.card .sub{font-family:var(--cond);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#555;margin-bottom:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.form label{display:grid;gap:4px;font-family:var(--cond);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6d645b}
+.form .full{grid-column:1/-1}
+.form input,.form select{font:400 17px var(--sans);color:var(--ink);padding:10px 0;border:0;border-bottom:1.5px solid #c9c0b4;background:transparent;border-radius:0;outline:none;width:100%}
+.form input:focus,.form select:focus{border-color:var(--teal)}
+.form .hp{position:absolute;left:-9999px}
+.dots{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:6px}
+.dots span{width:38px;height:38px;border-radius:50%;border:1.5px solid #2a2a2a;display:grid;place-items:center;font-family:var(--brand);font-size:13px;transition:background .3s,color .3s}
+.dots span.f{background:var(--teal);border-color:var(--teal);color:#fff}
+.out{grid-column:1/-1;font-size:14px;color:#4a4038;min-height:44px}
+footer{background:#17120e;color:#a99784;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 40px}
+
+@media (max-width:900px){
+ body{font-size:16px}
+ .hero{height:auto;min-height:0}
+ .hero picture img{position:relative;height:64vh;object-position:50% 45%}
+ .hero::after{display:none}
+ .hero .cap{position:relative;left:auto;right:auto;bottom:auto;padding:26px 22px 34px;background:#2a1d15}
+ .hero nav .links{display:none}
+ .hero .meta{text-align:left}
+ .pour{padding:80px 0}
+ .pour .in{grid-template-columns:1fr;gap:30px}
+ .pour .cupcol{order:-1}
+ .coffee{columns:1}
+ .mood{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+ .mood figure:first-child{grid-column:span 2;grid-row:auto}
+ .jtext{grid-template-columns:1fr;gap:16px}
+ .j1,.j2,.j3,.j4,.j5,.j6{grid-column:span 12;height:300px}
+ .sheet{grid-template-columns:1fr;padding:36px 22px}
+ .sheet .col+.col{border-left:0;padding-left:0;border-top:1px solid #ddd0bc;padding-top:16px}
+ .visit .in{grid-template-columns:1fr;gap:40px}
+ .card{transform:none;padding:26px 20px}
+ .form{grid-template-columns:1fr}
+ .dots span{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Bloom &amp; Brew, with your own photos and your own menu. Not your official site (yet).</div>
+
+<header class="hero">
+ <picture>
+  <source media="(max-width:700px)" srcset="photos/sign.webp">
+  <img src="photos/wall.webp" alt="The Bloom &amp; Brew wooden wall with its line-drawn flowers and the words: wherever life plants you, bloom with grace">
+ </picture>
+ <nav><span class="brand">Bloom &amp; Brew</span><span class="links"><a href="#pour">Coffee</a><a href="#daynight">Day &amp; night</a><a href="#menu">Menu</a><a href="#visit">Visit</a></span></nav>
+ <div class="cap">
+  <h1>Bloom &amp; Brew, an all-day cafe in Assagao, Goa<small>Cafe, healthy food and cocktails. Wholesome in the day, naughty at night.</small></h1>
+  <p class="meta"><b>4.8</b> on Google · 1,341 reviews<br>Every day, 9.30 am to 9 pm</p>
+ </div>
+</header>
+
+<section class="pour" id="pour">
+ <div class="wrap in">
+  <div>
+   <h2>Pour yourself one</h2>
+   <p class="lead">Press and hold your cup. Each coffee you pour gets a stamp on the loyalty card, just like at the counter.</p>
+   <div class="hold">
+    <button class="btn" id="pourBtn" type="button"><svg class="ring" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10.5" stroke="rgba(58,42,32,.2)"/><circle id="ringP" cx="13" cy="13" r="10.5" stroke="#1f5c5a" stroke-dasharray="66" stroke-dashoffset="66" transform="rotate(-90 13 13)"/></svg><span id="pourLbl">Hold to pour</span></button>
+    <p class="status" id="status">Loyalty card: 0 of 5</p>
+   </div>
+   <div class="coffee">
+    <div><span>Espresso</span><span>135</span></div><div><span>Americano</span><span>160</span></div>
+    <div><span>Cappuccino</span><span>230</span></div><div><span>Latte</span><span>240</span></div>
+    <div><span>Mocha</span><span>260</span></div><div><span>Cortado</span><span>180</span></div>
+    <div><span>Flat white</span><span>240</span></div><div><span>Macchiato</span><span>160</span></div>
+    <div><span>Turmeric latte</span><span>240</span></div><div><span>Monsoon Malabar</span><span>320</span></div>
+   </div>
+   <p class="origin">Southern estate, medium-dark roasted beans from shade-grown estates in Chikmagalur: 85 Arabica, 15 Robusta, with notes of dark chocolate and roasted almond.</p>
+  </div>
+  <div class="cupcol">
+   <div class="cupwrap" id="cup" role="button" aria-label="Press and hold to pour milk into the coffee" tabindex="0">
+    <img class="base" src="photos/table.webp" alt="A teal Bloom &amp; Brew cup of black coffee on a wooden table, with a cookie, a leaf and the Bloom &amp; Brew loyalty card" width="1169" height="1455">
+    <canvas id="latte" width="665" height="680"></canvas>
+    <span class="chip">Press &amp; hold the cup</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="dn" id="daynight">
+ <div class="wrap">
+  <div class="top">
+   <div><h2 id="dnTitle">Wholesome in the day</h2><p class="lead" id="dnLead">Smoothie bowls, avocado toast, pancakes and croissants, with coffee in the teal cups.</p></div>
+   <div class="switch"><span>Day</span><button type="button" id="dnSwitch" aria-label="Switch between day and night" aria-pressed="false"></button><span>Night</span></div>
+  </div>
+  <div class="mood">
+   <figure><img class="d" src="photos/neon-wall.webp" alt="Neon sign: wholesome in the day, naughty at night" loading="lazy"><img class="n" src="photos/nofc-night.webp" alt="The NOFC bar lit up at night" loading="lazy"><figcaption><span class="d">The neon says it</span><span class="n">NOFC after dark</span></figcaption></figure>
+   <figure><img class="d" src="photos/bowl.webp" alt="Smoothie bowl and latte" loading="lazy"><img class="n" src="photos/espresso-martini.webp" alt="Espresso martini and a cold coffee cocktail at the NOFC bar" loading="lazy"><figcaption><span class="d">Smoothie bowls</span><span class="n">Espresso martini</span></figcaption></figure>
+   <figure><img class="d" src="photos/avo-toast.webp" alt="Avocado toast on a teal plate" loading="lazy"><img class="n" src="photos/sangria.webp" alt="A glass of sangria" loading="lazy"><figcaption><span class="d">Avocado toast</span><span class="n">Sangria</span></figcaption></figure>
+   <figure><img class="d" src="photos/pancakes.webp" alt="Stack of pancakes with berry sauce" loading="lazy"><img class="n" src="photos/pool.webp" alt="The pool table under the lamps" loading="lazy"><figcaption><span class="d">Pancakes</span><span class="n">Pool</span></figcaption></figure>
+   <figure><img class="d" src="photos/croissant.webp" alt="Croissant sandwich" loading="lazy"><img class="n" src="photos/nofc.webp" alt="Friends at the NOFC bar" loading="lazy"><figcaption><span class="d">Croissants</span><span class="n">The bar</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="jungle" id="jungle">
+ <div class="wrap">
+  <div class="jtext"><h2>Wherever life plants you</h2><p class="lead">Ours is a jungle in Boura Vaddo: rattan lamps, teal cushions, board games, a pool table and the neon sign hanging between the palms.</p></div>
+  <div class="jg">
+   <figure class="j1"><img src="photos/neon-jungle.webp" alt="Bloom &amp; Brew neon sign between the palm trees" loading="lazy"></figure>
+   <figure class="j2"><img src="photos/garden-2.webp" alt="Tables under the thatched roof" loading="lazy"></figure>
+   <figure class="j3"><img src="photos/rattan.webp" alt="Rattan chair facing the trees" loading="lazy"></figure>
+   <figure class="j4"><img src="photos/garden.webp" alt="Outdoor tables in the greenery" loading="lazy"></figure>
+   <figure class="j5"><img src="photos/games.webp" alt="Shelf of board games and books" loading="lazy"></figure>
+   <figure class="j6"><img src="photos/pool-2.webp" alt="The pool table" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <h2>Shots, juices &amp; sweets</h2>
+  <div class="sheet">
+   <div class="col">
+    <h3>Cold-pressed juices</h3><span class="tag">VE / GF / LF</span>
+    <div class="it"><b>Green Elixir · 270</b><i>Apple, celery, pineapple &amp; spinach</i></div>
+    <div class="it"><b>Forever Young · 295</b><i>Carrot, orange, apple, ginger &amp; cinnamon</i></div>
+    <div class="it"><b>Hydrate-Me · 280</b><i>Pineapple, cardamom, cinnamon, turmeric &amp; lime</i></div>
+    <div class="it"><b>Magic Melon · 290</b><i>Watermelon, coconut water, lime juice, mint &amp; salt</i></div>
+    <h3 style="margin-top:22px">Healthy shots</h3><span class="tag">VE / GF / LF</span>
+    <div class="it"><b>Alkaline · 95</b><i>Apple cider vinegar, lime juice &amp; honey</i></div>
+    <div class="it"><b>Anti-inflammatory · 85</b><i>Carrot, turmeric, ginger, black pepper, lime &amp; honey</i></div>
+   </div>
+   <div class="col">
+    <h3>Smoothies</h3><span class="tag">VE / GF / LF</span>
+    <div class="it"><b>Tropical Dreams · 370</b><i>Pineapple, mango, orange juice, coconut water &amp; turmeric</i></div>
+    <div class="it"><b>Strawberry Fields · 390</b><i>Banana, strawberries &amp; almond milk</i></div>
+    <div class="it"><b>Choco Power · 400</b><i>Banana, almond butter, almond milk, cashews &amp; dates</i></div>
+    <h3 style="margin-top:22px">Cold brews &amp; lemonade</h3>
+    <div class="it"><b>Cold Brew · 230</b></div>
+    <div class="it"><b>Cold Brew Latte · 255</b></div>
+    <div class="it"><b>Zestay · 220</b><i>Double espresso, orange juice, soda</i></div>
+    <div class="it"><b>Bloom's Lemonade · 210</b><i>Sweet lime, ginger, mint &amp; jaggery syrup</i></div>
+   </div>
+   <div class="col">
+    <h3>Desserts</h3>
+    <div class="it"><b>Protein Brownie (GF) · 315</b><i>Black beans, cocoa, flax seeds, jaggery &amp; coconut oil</i></div>
+    <div class="it"><b>Spiced Apple Pie (GF) · 370</b><i>Caramelised apple &amp; apple custard cream on a gluten-free crumble, with coconut whipped cream</i></div>
+    <div class="it"><b>Grandma's Guilt-free Banana Bread (GF) · 310</b><i>Almond flour, banana, dates, cinnamon, walnuts, coconut oil &amp; chocolate chips</i></div>
+    <div class="it"><b>PB Byte Cookie (GF / VE) · 70</b><i>Rolled oats, sweet potato, peanut butter, flax seeds, date syrup &amp; coconut oil</i></div>
+    <div class="it"><b>Ragi Chocolina Cookie (GF) · 60</b><i>Ragi flour, cocoa, date syrup, butter &amp; chocolate chips</i></div>
+   </div>
+   <p class="fine">VE vegan · GF gluten-free · LF lactose-free. Prices in ₹, from our printed menu.</p>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap in">
+  <div>
+   <h2>Bloom with us</h2>
+   <div class="facts">
+    <div><small>Address</small>Survey no. 199/1, Boura Vaddo, Assagao, Goa 403507</div>
+    <div><small>Hours</small>Every day, 9.30 am to 9 pm</div>
+    <div><small>Call or WhatsApp</small><a href="tel:+919511603598">+91 95116 03598</a></div>
+    <div><small>Instagram</small><a href="https://www.instagram.com/bloomandbrewgoa/" target="_blank" rel="noopener">@bloomandbrewgoa</a></div>
+   </div>
+  </div>
+  <div class="card">
+   <p class="title">Table Card</p>
+   <p class="sub">Bloom loves how much you love our coffee!</p>
+   <form class="form" id="book" novalidate>
+    <label class="full">Name<input name="name" maxlength="40" autocomplete="name" placeholder="Your name"></label>
+    <label>Day<input type="date" name="day"></label>
+    <label>Time<select name="time"><option>9.30 am</option><option>11 am</option><option selected>1 pm</option><option>5 pm</option><option>7 pm</option><option>8.30 pm</option></select></label>
+    <label>Guests<select name="guests" id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>Phone<input type="tel" name="phone" maxlength="20" autocomplete="tel" placeholder="+91"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span>BB</span></div>
+    <button class="btn teal full" type="submit" style="justify-self:start">Ask for a table</button>
+    <p class="out" id="out">One circle per guest fills up as you choose.</p>
+   </form>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span class="brand" style="font-size:12px">Bloom &amp; Brew · Assagao</span><span>Demo by JoDev Digital, not the official Bloom &amp; Brew website</span></div></footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- pour: real latte art blooming in their real cup ---------- */
+const cv=document.getElementById('latte'),cx=cv.getContext('2d'),W=665,H=680;
+const latte=new Image();latte.src='photos/latte-layer.webp';
+const stampSrc='photos/bb-stamp.webp';
+const spots=[[356,1164],[448,1148],[542,1132],[634,1116],[728,1102]];
+const cup=document.getElementById('cup');
+const stamps=spots.map((s,i)=>{const im=new Image();im.src=stampSrc;im.alt='';im.className='stamp';im.style.left=(s[0]/1169*100)+'%';im.style.top=(s[1]/1455*100)+'%';im.style.setProperty('--r',(-9+(Math.random()*8-4)).toFixed(1)+'deg');cup.appendChild(im);return im});
+// organic mask: value noise
+const MW=166,MH=170;const mc=document.createElement('canvas');mc.width=MW;mc.height=MH;const mx=mc.getContext('2d');const md=mx.createImageData(MW,MH);
+const G=12,grid=[];for(let i=0;i<(G+1)*(G+1);i++)grid.push(Math.random());
+const noise=new Float32Array(MW*MH);
+for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const gx=x/MW*G,gy=y/MH*G,ix=gx|0,iy=gy|0,fx=gx-ix,fy=gy-iy;const s=t=>t*t*(3-2*t);
+ const a=grid[iy*(G+1)+ix],b=grid[iy*(G+1)+ix+1],c=grid[(iy+1)*(G+1)+ix],d=grid[(iy+1)*(G+1)+ix+1];
+ noise[y*MW+x]=(a*(1-s(fx))+b*s(fx))*(1-s(fy))+(c*(1-s(fx))+d*s(fx))*s(fy)}
+const PX=331/W,PY=372/H;
+const field=new Float32Array(MW*MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const dx=(x/MW-PX)*1.0,dy=(y/MH-PY)*1.05;field[y*MW+x]=Math.hypot(dx,dy)/0.55+noise[y*MW+x]*.32}
+function mask(p){const th=p*1.32;const D=md.data;for(let i=0;i<MW*MH;i++){const v=(th-field[i])/.07;D[i*4+3]=v<=0?0:v>=1?255:v*255}mx.putImageData(md,0,0)}
+let p=0,holding=false,done=false,count=0,raf=0,last=0;
+const ringP=document.getElementById('ringP'),lbl=document.getElementById('pourLbl'),status=document.getElementById('status');
+function draw(){cx.clearRect(0,0,W,H);if(p<=0)return;const e=1-Math.pow(1-Math.min(1,p),2.2);const s=.5+.5*e;
+ cx.save();cx.translate(PX*W,PY*H);cx.scale(s,s);cx.rotate((1-e)*-.25);cx.translate(-PX*W,-PY*H);cx.globalAlpha=Math.min(1,p*2.2);cx.drawImage(latte,0,0,W,H);cx.restore();
+ mask(Math.min(1,p));cx.globalCompositeOperation='destination-in';cx.imageSmoothingEnabled=true;cx.drawImage(mc,0,0,W,H);cx.globalCompositeOperation='source-over'}
+let ac=null;function thud(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.08,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);n.buffer=b;const ng=ac.createGain();ng.gain.value=.25;n.connect(ng).connect(ac.destination);o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(60,t+.12);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17);n.start(t)}catch(e){}}
+function tick(t){const dt=Math.min(50,t-(last||t));last=t;
+ if(holding&&!done)p+=dt/2300;else if(!done&&p>0){if(p>.42){p+=dt/1600}else p-=dt/900}
+ p=Math.max(0,p);if(!done&&p>=1){p=1;done=true;finish()}
+ ringP.style.strokeDashoffset=(66*(1-Math.min(1,p))).toFixed(1);draw();
+ if(holding||(p>0&&!done))raf=requestAnimationFrame(tick);else raf=0}
+function start(e){if(e)e.preventDefault();if(done)return;holding=true;lbl.textContent='Pouring…';if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+function stop(){if(!holding)return;holding=false;if(!done)lbl.textContent=p>.42?'Almost…':'Hold to pour'}
+function finish(){cup.classList.add('poured');if(count<5){const s=stamps[count];count++;setTimeout(()=>{s.classList.add('on');thud()},250)}
+ status.innerHTML=count>=5?'<b>Card full.</b> Bloom loves how much you love our coffee!':'Loyalty card: <b>'+count+' of 5</b>';
+ lbl.textContent=count>=5?'Start a new card':'Pour another';done=true}
+function again(){if(!done)return false;if(count>=5){count=0;stamps.forEach(s=>s.classList.remove('on'));status.textContent='Loyalty card: 0 of 5'}
+ const f0=performance.now();const fade=t=>{const k=Math.min(1,(t-f0)/500);cv.style.opacity=1-k;if(k<1)requestAnimationFrame(fade);else{p=0;done=false;draw();cv.style.opacity=1;lbl.textContent='Hold to pour';ringP.style.strokeDashoffset=66}};requestAnimationFrame(fade);return true}
+const btn=document.getElementById('pourBtn');
+[cup,btn].forEach(el=>{el.addEventListener('pointerdown',e=>{if(done){again();return}start(e)});el.addEventListener('contextmenu',e=>e.preventDefault())});
+addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+cup.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(done)again();else start(e)}});cup.addEventListener('keyup',stop);
+if(reduce){latte.onload=()=>{}}
+
+/* ---------- day / night ---------- */
+const dn=document.getElementById('daynight'),sw=document.getElementById('dnSwitch'),title=document.getElementById('dnTitle'),lead=document.getElementById('dnLead');
+sw.addEventListener('click',()=>{const n=!dn.classList.contains('night');dn.classList.toggle('night',n);sw.setAttribute('aria-pressed',n);
+ title.textContent=n?'Naughty at night':'Wholesome in the day';
+ lead.textContent=n?'The NOFC bar lights up: espresso martinis, sangria, cocktails and a game of pool under the lamps.':'Smoothie bowls, avocado toast, pancakes and croissants, with coffee in the teal cups.'});
+const h=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).getHours();if(h>=18||h<6)sw.click();
+
+/* ---------- table card ---------- */
+const f=document.getElementById('book'),dots=[...document.querySelectorAll('#dots span')],out=document.getElementById('out');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.day.min=new Date().toISOString().slice(0,10);
+function fill(){const g=+f.guests.value;dots.forEach((d,i)=>d.classList.toggle('f',i<g))}
+f.guests.addEventListener('change',fill);fill();
+f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;const n=f.name.value.trim();if(!n||!f.day.value){out.textContent='Add your name and a day first.';return}
+ const d=new Date(f.day.value+'T12:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ out.innerHTML=`Table for <b>${esc(f.guests.value)}</b> at <b>${esc(f.time.value)}</b> on <b>${esc(d)}</b>, ${esc(n)}. This is a demo: nothing has been sent. On the real site, Bloom &amp; Brew would confirm on WhatsApp.`});
+})();
+</script>
+</body>
+</html>
