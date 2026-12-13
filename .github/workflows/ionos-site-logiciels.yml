@@ -1,0 +1,27 @@
+name: IONOS - site, carte large des logiciels
+on:
+  push:
+    branches: [claude/project-thread-78vayx]
+    paths: ['site/**', 'outils/site-logiciels.py', '.github/workflows/ionos-site-logiciels.yml']
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer les nouveaux fichiers (ajout seulement, rien n'est effacé)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp sshpass >/dev/null
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/assets/logiciels; put -O public/assets site/assets/logiciels.css; put -O public/assets/logiciels site/assets/logiciels/pack-fidelite.webp; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Mettre à jour la page Réalisations
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sshpass -e scp -o StrictHostKeyChecking=no outils/site-logiciels.py su2107526@access-5019180324.webspace-host.com:site-logiciels.py
+          sshpass -e ssh -o StrictHostKeyChecking=no su2107526@access-5019180324.webspace-host.com 'python3 site-logiciels.py; rm -f site-logiciels.py'
+      - name: Contrôle
+        run: |
+          for u in /realisations /assets/logiciels.css /assets/logiciels/pack-fidelite.webp /fidelite/demo/ /fidelite/demo/en/; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
