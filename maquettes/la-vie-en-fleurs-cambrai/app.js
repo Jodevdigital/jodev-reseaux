@@ -23,7 +23,7 @@ status();setInterval(status,60000);
 
 /* ---------- façade: the real flowers move in the breeze ---------- */
 const hero=$('.hero'),cv=$('#facade');
-const IW=1600,IH=1200,FOC=[0.6,0.14];
+const IW=1600,IH=1200,FOC=[0.6,0.4];
 const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
 if(gl){
   const vs=`attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
