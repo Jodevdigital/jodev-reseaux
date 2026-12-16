@@ -57,8 +57,19 @@ h1,h2,h3{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-heig
 
 /* haut de page : la vraie photo */
 .hero{position:relative;background:var(--fond);color:var(--encre)}
-.hero picture{display:block;position:relative;aspect-ratio:840/900;max-height:76svh;width:100%;overflow:hidden;background:#3b2f24}
-.hero picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.5),rgba(20,14,8,0) 22%)}
+.plage{display:block;position:relative;aspect-ratio:840/900;max-height:78svh;width:100%;overflow:hidden;background:#c9b18a}
+.plage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,28,14,.42),rgba(40,28,14,0) 20%);pointer-events:none;z-index:3}
+.plage picture{position:absolute;inset:0}
+#plageGL{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:grab;opacity:0;transition:opacity .4s}
+#plageGL.pret{opacity:1}
+#plageGL.fini{pointer-events:none;cursor:auto}
+.indice{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:30px;background:rgba(38,29,20,.72);color:#fbf6ee;font-size:15px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .5s,transform .5s;pointer-events:none}
+.indice svg{width:22px;height:22px;animation:frotte 2.4s ease-in-out infinite}
+@keyframes frotte{0%,100%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(5px) rotate(5deg)}}
+.indice.parti{opacity:0;transform:translate(-50%,8px)}
+.recouvrir{position:absolute;z-index:4;right:14px;bottom:14px;min-height:40px;padding:0 16px;border-radius:30px;background:rgba(251,246,238,.88);color:var(--encre);font-size:13.5px;letter-spacing:.02em}
+.recouvrir[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.indice svg{animation:none}}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero .w{padding-top:34px;padding-bottom:58px}
 .hero h1{font-size:clamp(31px,8.2vw,58px);max-width:16ch;text-wrap:balance}
@@ -66,7 +77,7 @@ h1,h2,h3{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-heig
 .hero .pil{background:var(--encre);border-color:var(--encre);color:var(--fond)}
 @media(min-width:980px){.entete{background:rgba(247,244,239,.97);color:var(--encre);box-shadow:0 1px 0 var(--ligne)}
 .hero{height:100vh;min-height:640px}
-.hero picture{position:absolute;left:44%;right:0;top:74px;bottom:0;width:auto;max-height:none;aspect-ratio:auto}.hero picture::after{display:none}
+.plage{position:absolute;left:44%;right:0;top:74px;bottom:0;width:auto;max-height:none;aspect-ratio:auto}.plage::after{display:none}
 .hero img{object-position:68% 50%}
 .hero .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;margin:0;max-width:44%;padding:74px 56px 0 max(56px,calc((100vw - 1160px)/2 + 22px))}
 .hero h1{font-size:clamp(40px,3.9vw,58px);max-width:11ch}}
@@ -246,7 +257,12 @@ footer .bas{font-size:12.5px;opacity:.7;display:flex;flex-direction:column;gap:4
 
 <main>
 <section class="hero">
-  <picture><source media="(min-width:760px)" srcset="img/hero-l.webp"><img src="img/hero-p.webp" alt="Coquille Saint-Jacques peinte d'une main de Fatma bleue et or, posée sur son chevalet doré"></picture>
+  <div class="plage" id="plage">
+    <picture><source media="(min-width:980px)" srcset="img/hero-l.webp"><img id="plageImg" src="img/hero-p.webp" alt="Coquille Saint-Jacques peinte d'une main de Fatma bleue et or, posée sur son chevalet doré"></picture>
+    <canvas id="plageGL" aria-hidden="true"></canvas>
+    <div class="indice" id="indice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5-2.3 0-3.7-1-5-2.8l-2.6-3.7a1.5 1.5 0 0 1 2.4-1.8L9 14"/></svg><span>Passez le doigt sur le sable</span></div>
+    <button class="recouvrir" id="recouvrir" hidden>Recouvrir de sable</button>
+  </div>
   <div class="w">
     <h1>Coquillages peints à la main</h1>
     <p>Saint-Jacques et huîtres de notre région, décorées une à une par Magalie.</p>
@@ -365,6 +381,126 @@ footer .bas{font-size:12.5px;opacity:.7;display:flex;flex-direction:column;gap:4
 <div class="toast" id="toast"><img id="toastImg" alt="" src="img/logo.webp"><div id="toastTxt"></div><button id="toastVoir">Voir</button></div>
 <script>
 (()=>{const e=document.getElementById('entete'),h=document.querySelector('.hero');const f=()=>e.classList.toggle('plein',scrollY>h.offsetHeight-80);addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+/* Signature : la coquille de Magalie cachée sous le sable. On la dégage du doigt, puis une vague vient laver le reste. */
+(()=>{
+const box=document.getElementById('plage'),cv=document.getElementById('plageGL'),img=document.getElementById('plageImg'),indice=document.getElementById('indice'),btn=document.getElementById('recouvrir');
+const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
+if(!gl||matchMedia('(prefers-reduced-motion: reduce)').matches){indice.remove();cv.remove();return}
+
+/* hauteur du sable : petite toile en niveaux de gris */
+const hc=document.createElement('canvas'),hx=hc.getContext('2d',{willReadFrequently:true});
+function dunes(){hc.width=256;hc.height=Math.round(256*box.clientHeight/box.clientWidth)||274;
+  hx.globalCompositeOperation='source-over';hx.fillStyle='#fff';hx.fillRect(0,0,hc.width,hc.height);
+  for(let i=0;i<26;i++){const x=Math.random()*hc.width,y=Math.random()*hc.height,r=20+Math.random()*60,g=hx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,.13)');g.addColorStop(1,'rgba(0,0,0,0)');hx.globalCompositeOperation='destination-out';hx.fillStyle=g;hx.fillRect(x-r,y-r,2*r,2*r)}hx.globalCompositeOperation='source-over'}
+
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+const FS=`precision highp float;varying vec2 v;
+uniform sampler2D uP,uH;uniform vec2 uS,uO,uR,uTx;uniform float uT,uF,uW,uSh;
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p*=2.03;a*=.5;}return s;}
+vec3 photo(vec2 q){return texture2D(uP,q*uS+uO).rgb;}
+float H(vec2 q){return texture2D(uH,q).a;}
+void main(){
+  vec2 q=v; float asp=uR.x/uR.y;
+  /* eau : la vague monte depuis le bas (uF = position du front, 1 = bas) */
+  float d=q.y-uF+(fbm(vec2(q.x*5.,uT*.6))-.5)*.05+sin(q.x*9.+uT*1.3)*.008; float sous=step(0.,d);
+  float t=uT;
+  vec2 dq=q;
+  if(sous>0.){float prof=clamp(d*3.,0.,1.);
+    dq+=vec2(sin(q.y*46.+t*5.+fbm(q*6.+t*.4)*5.),cos(q.x*38.-t*4.))*.0045*(.4+prof);}
+  vec3 col=photo(dq);
+  /* sable */
+  float h=H(q),hl=H(q-vec2(uTx.x*2.,0)),hu=H(q-vec2(0,uTx.y*2.));
+  vec2 gp=gl_FragCoord.xy;
+  float grain=h1(floor(gp/1.6)),big=fbm(q*vec2(9.*asp,9.)),rid=sin((q.y*70.+fbm(q*3.)*9.+q.x*8.)) *.5+.5;
+  float ht=h+rid*.05*h;
+  vec3 n=normalize(vec3((hl-h)*6.+ (rid-.5)*.06*h,(hu-h)*6.,1.));
+  vec3 L=normalize(vec3(-.5,-.6,.65));
+  float sh=.72+.42*dot(n,L);
+  vec3 sc=mix(vec3(.80,.69,.52),vec3(.90,.81,.66),big);
+  sc=mix(sc,vec3(.55,.46,.36),step(.93,grain)*.75);
+  sc=mix(sc,vec3(.99,.95,.87),step(.975,h1(floor(gp/1.6)+7.))*.8);
+  sc*=.93+.12*grain;
+  sc*=sh;
+  float a=smoothstep(.10,.42,ht+(grain-.5)*.22);
+  /* ombre portée du sable sur la coquille */
+  float ombre=smoothstep(.0,.6,H(q+vec2(uTx.x*5.,uTx.y*6.)))*(1.-a);
+  col*=1.-ombre*.22;
+  /* sable mouillé là où l'eau est passée */
+  float mouille=uW*(1.-smoothstep(0.,.6,abs(q.y-.5)));
+  sc=mix(sc,sc*.72,sous*.8);
+  col=mix(col,sc,a);
+  if(sous>0.){
+    float prof=clamp(d*5.,0.,1.);
+    col=mix(col,col*vec3(.86,.95,.97)+vec3(.015,.035,.04),.35+.3*prof);
+    float c=pow(abs(sin(q.x*42.+fbm(q*5.+t*.5)*7.)*sin(q.y*36.+fbm(q*6.-t*.45)*7.)),9.);
+    col+=c*.10*prof;
+    float bord=.012+.018*fbm(vec2(q.x*9.,t*.7));
+    float ecume=smoothstep(.0,bord*.4,d)*(1.-smoothstep(bord,bord+.05,d));
+    float bulles=smoothstep(.5,.75,fbm(vec2(q.x*16.,d*22.-t*.9)+fbm(q*4.)))*smoothstep(.22,.03,d);
+    float m=clamp(ecume*(.65+.45*fbm(q*vec2(26.,8.)+t*.8))+bulles*.45,0.,.92);
+    col=mix(col,vec3(.96,.97,.96),m);
+    col+=smoothstep(.0,.01,d)*(1.-smoothstep(.01,.03,d))*.08;
+  }
+  gl_FragColor=vec4(col,1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+let pr;try{pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr)}catch(e){console.warn(e);cv.remove();indice.remove();return}
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);
+function tex(u){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+const tP=tex(0),tH=tex(1);gl.uniform1i(U('uP'),0);gl.uniform1i(U('uH'),1);
+let photoOK=false,W=0,Hh=0;
+function cover(){const iw=photo.naturalWidth,ih=photo.naturalHeight;if(!iw)return;const ca=W/Hh,ia=iw/ih;let sx=1,sy=1;if(ia>ca)sx=ca/ia;else sy=ia/ca;
+  const px=innerWidth>=980?.68:.5;gl.uniform2f(U('uS'),sx,sy);gl.uniform2f(U('uO'),(1-sx)*px,(1-sy)*.5)}
+const photo=new Image();
+function chargePhoto(){photo.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tP);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,photo);photoOK=true;cover();cv.classList.add('pret')};photo.src=img.currentSrc||img.src}
+if(img.complete)chargePhoto();else img.addEventListener('load',chargePhoto,{once:true});
+function taille(){const r=box.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*d);Hh=cv.height=Math.round(r.height*d);gl.viewport(0,0,W,Hh);gl.uniform2f(U('uR'),W,Hh);cover()}
+taille();dunes();gl.uniform2f(U('uTx'),1/hc.width,1/hc.height);
+let resizeT;addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{taille();if(photoOK&&(img.currentSrc||img.src)!==photo.src)chargePhoto()},150)});
+
+/* le doigt pousse le sable : creuse au centre, forme un petit bourrelet autour */
+function creuse(x,y,r,force){
+  hx.globalCompositeOperation='lighter';
+  let g=hx.createRadialGradient(x,y,r*.9,x,y,r*1.45);g.addColorStop(0,'rgba(60,60,60,0)');g.addColorStop(.4,'rgba(60,60,60,'+(.025*force)+')');g.addColorStop(1,'rgba(60,60,60,0)');hx.fillStyle=g;hx.fillRect(x-r*1.5,y-r*1.5,r*3,r*3);
+  hx.globalCompositeOperation='destination-out';
+  g=hx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,'+(.55*force)+')');g.addColorStop(.6,'rgba(0,0,0,'+(.3*force)+')');g.addColorStop(1,'rgba(0,0,0,0)');hx.fillStyle=g;hx.fillRect(x-r,y-r,2*r,2*r);
+  hx.globalCompositeOperation='source-over';sale=true}
+let aJoue=false,finTouche=0,sale=true,dernier=null,touche=false,vague=-1,front=1.2,mouille=0,fini=false,t0=performance.now(),demo=null;
+function pos(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*hc.width,(e.clientY-r.top)/r.height*hc.height]}
+function trait(a,bb,force){const dx=bb[0]-a[0],dy=bb[1]-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));for(let i=1;i<=n;i++)creuse(a[0]+dx*i/n,a[1]+dy*i/n,hc.width*.085,force)}
+cv.addEventListener('pointerdown',e=>{if(fini)return;aJoue=true;demo=null;touche=true;dernier=pos(e);cv.setPointerCapture(e.pointerId);creuse(...dernier,hc.width*.085,1);indice.classList.add('parti')});
+cv.addEventListener('pointermove',e=>{if(fini)return;const p=pos(e);if(touche||e.pointerType==='mouse'){if(dernier)trait(dernier,p,e.pointerType==='mouse'&&!touche?.45:1);dernier=p;if(e.pointerType==='mouse')indice.classList.add('parti')}});
+['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>{touche=false;dernier=null;finTouche=performance.now()}));
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!fini){aJoue=true;finTouche=performance.now()}});
+cv.addEventListener('pointerleave',()=>{if(!touche)dernier=null});
+
+/* petit geste d'exemple : un coup de doigt dégage l'œil */
+setTimeout(()=>{if(dernier||fini)return;demo={k:0,pts:[]};const cx=hc.width*.5,cy=hc.height*.56;for(let i=0;i<=26;i++){const a=i/26;demo.pts.push([cx-hc.width*.22+a*hc.width*.44,cy+Math.sin(a*Math.PI*2)*hc.height*.03])}},900);
+
+function couverture(){const d=hx.getImageData(0,0,hc.width,hc.height).data;let s=0,c=0;for(let i=0;i<d.length;i+=64){s+=d[i];c++}return s/c/255}
+let chk=0;
+function lancerVague(){if(vague>=0)return;vague=performance.now();indice.classList.add('parti')}
+btn.onclick=()=>{dunes();vague=-1;front=1.2;fini=false;mouille=0;cv.classList.remove('fini');btn.hidden=true;sale=true};
+
+let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(box);
+function rendu(now){requestAnimationFrame(rendu);if(!visible||!photoOK)return;
+  if(demo){const p=demo.pts[demo.k];if(demo.k>0)trait(demo.pts[demo.k-1],p,.8);demo.k++;if(demo.k>=demo.pts.length)demo=null}
+  if(vague<0&&now-chk>350){chk=now;const c=couverture();if(c<.55||(aJoue&&!touche&&now-finTouche>1400&&c<.9))lancerVague()}
+  if(vague>=0){const e=(now-vague)/1000;
+    if(e<1.7){const k=e/1.7;front=1.15-(1.3)*(1-Math.pow(1-k,3))}else if(e<3.4){const k=(e-1.7)/1.7;front=-.15+1.3*k*k}else{front=1.2;if(!fini){fini=true;cv.classList.add('fini');btn.hidden=false}}
+    if(e<1.7){const y=Math.max(0,front)*hc.height;hx.globalCompositeOperation='destination-out';const g=hx.createLinearGradient(0,y,0,y+18);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');hx.fillStyle=g;hx.fillRect(0,y,hc.width,hc.height-y);hx.globalCompositeOperation='source-over';sale=true}
+    mouille=e<1.7?0:Math.max(0,1-(e-3.4)/2.5)}
+  if(sale){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tH);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,hc);sale=false}
+  gl.uniform1f(U('uT'),(now-t0)/1000);gl.uniform1f(U('uF'),front);gl.uniform1f(U('uW'),mouille);gl.uniform1f(U('uSh'),mouille);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+requestAnimationFrame(rendu);
+})();
 </script>
 <script>
 (()=>{
