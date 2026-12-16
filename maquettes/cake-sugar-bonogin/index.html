@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cake Sugar · Custom cakes &amp; cookies, Gold Coast (demo)</title>
+<meta name="description" content="Cake Sugar, custom made cakes and personalised cookies for birthdays, weddings and special occasions, Bonogin, Gold Coast. Demo website.">
+<meta name="theme-color" content="#fbeee6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Sacramento&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2624;--grey:#8a7f79;--line:#e6dcd6;--accent:#c97c86;--paper:#fffaf7;--bg:#fbeee6;--fg:#2d2624}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.demo{background:var(--ink);color:#b9aea8;font-size:.74rem;text-align:center;padding:.45rem 1rem}
+.demo b{color:#fff;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* header */
+header{position:absolute;left:0;right:0;z-index:20;color:var(--fg);transition:color .6s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.32em;font-size:1.05rem;text-decoration:none;color:inherit}
+.brand small{display:block;font-family:Jost;font-weight:400;letter-spacing:.12em;font-size:.64rem;opacity:.65;margin-top:-2px}
+nav{display:flex;gap:28px;font-size:.84rem}
+nav a{color:inherit;text-decoration:none;opacity:.75}
+nav a:hover{opacity:1}
+nav a.cta{opacity:1;border-bottom:1px solid currentColor}
+
+/* stage */
+#stage{position:relative;height:calc(100svh - 33px);min-height:620px;background:var(--bg);color:var(--fg);overflow:hidden;transition:background-color .8s cubic-bezier(.6,0,.2,1),color .8s}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(84px,17vw,250px);line-height:.85;letter-spacing:-.02em;white-space:nowrap;opacity:.14;pointer-events:none;user-select:none}
+.floaters{position:absolute;inset:0;pointer-events:none}
+.floaters img{position:absolute;filter:drop-shadow(0 14px 18px rgba(40,20,20,.18));will-change:transform}
+.cakebox{position:absolute;left:50%;bottom:16%;width:min(56vh,600px);height:min(58vh,560px);transform:translateX(-50%);touch-action:pan-y;cursor:grab;display:flex;align-items:flex-end;justify-content:center}
+.cakebox:active{cursor:grabbing}
+.cakebox img{max-width:100%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 30px 30px rgba(40,20,20,.22));user-select:none;-webkit-user-drag:none}
+.cakebox .shadow{position:absolute;left:8%;right:8%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);z-index:-1}
+.info{position:absolute;left:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:14%;max-width:300px}
+.info .occ{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.info h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1.02;margin:.35rem 0 .7rem}
+.info p{font-size:.92rem;opacity:.82}
+.ask{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 24px));bottom:14%;text-align:right}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.85rem 1.35rem;font-size:.88rem;font-weight:500;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.arrows{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:1.1rem;opacity:.8}
+.arrows button:hover{opacity:1}
+.tabs{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:6px}
+.tabs button{width:54px;height:54px;border-radius:50%;border:1px solid transparent;background:rgba(255,255,255,.35);cursor:pointer;padding:6px;transition:border-color .3s,background .3s,transform .3s}
+.tabs button img{width:100%;height:100%;object-fit:contain}
+.tabs button[aria-current=true]{border-color:currentColor;background:rgba(255,255,255,.6);transform:translateY(-4px)}
+.hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+
+/* cookies */
+section{padding:110px 0}
+.kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:.5rem 0 1rem}
+.lead{color:#5e5450;max-width:520px}
+.press{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;margin-top:50px}
+.bench{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;margin:0 auto}
+.bench canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 22px 22px rgba(60,30,20,.2));transition:filter .25s}
+.bench.down canvas{filter:drop-shadow(0 6px 6px rgba(60,30,20,.25))}
+.controls label{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:22px 0 8px}
+.controls input[type=text]{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font-family:"Cormorant Garamond",serif;font-size:2rem;padding:.2rem 0;outline:none}
+.controls input[type=text]:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-size:.86rem;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.swatches{display:flex;gap:12px}
+.swatches button{width:58px;height:58px;border-radius:50%;border:2px solid transparent;padding:2px;background:none;cursor:pointer}
+.swatches button img{width:100%;height:100%;object-fit:contain}
+.swatches button[aria-pressed=true]{border-color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.tray{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.tray h3{font-weight:500;font-size:.92rem;display:flex;justify-content:space-between}
+.tray h3 span{color:var(--grey);font-weight:400}
+.tray ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;min-height:66px}
+.tray li img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(60,30,20,.2))}
+.tray .empty{color:var(--grey);font-size:.86rem}
+.flyer{position:fixed;z-index:50;pointer-events:none;filter:drop-shadow(0 18px 18px rgba(60,30,20,.25))}
+
+/* christmas */
+.xmas{background:#f3f1ec}
+.xgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:44px}
+.xgrid figure{background:#fff;border-radius:4px;overflow:hidden}
+.xgrid img{width:100%;height:auto}
+.xgrid{align-items:start}
+.xgrid figcaption{padding:14px 16px;font-size:.88rem;color:#5e5450}
+
+/* gallery */
+.gal{columns:3;column-gap:18px;margin-top:44px}
+.gal img{width:100%;margin-bottom:18px;border-radius:4px;break-inside:avoid}
+
+/* order */
+.order{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+form label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);display:grid;gap:6px}
+form input,form select,form textarea{border:1px solid var(--line);background:#fff;border-radius:4px;padding:.75rem .85rem;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink)}
+form textarea{min-height:110px;resize:vertical}
+.sent{display:none;background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:.88rem;color:#5e5450}
+.facts{margin-top:28px;display:grid;gap:12px;font-size:.95rem}
+.facts div{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+.facts b{min-width:96px;font-weight:500;color:var(--grey);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:.8rem;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ nav{display:none}
+ .word{top:40%;font-size:24vw}
+ .cakebox{width:80vw;height:min(38vh,330px);bottom:25%}
+ .info{left:20px;right:20px;bottom:118px;max-width:none;text-align:center}
+ .info h1{font-size:30px;margin:.2rem 0 .3rem}
+ .info p{display:none}
+ .ask{display:none}
+ .hint{display:none}
+ .tabs button{width:42px;height:42px;padding:4px}
+ .press,.order{grid-template-columns:1fr;gap:30px}
+ .xgrid{grid-template-columns:1fr}
+ .gal{columns:2}
+ form{grid-template-columns:1fr}
+ section{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Cake Sugar. Not the official site: nothing is sent, sold or ordered.</div>
+
+<header id="hdr"><div class="wrap">
+ <a class="brand" href="#">CAKE SUGAR<small>custom cakes · Gold Coast</small></a>
+ <nav><a href="#stage">Cakes</a><a href="#cookies">Cookies</a><a href="#christmas">Christmas</a><a href="#order" class="cta">Ask for a cake</a></nav>
+</div></header>
+
+<main>
+<section id="stage" aria-roledescription="carousel" aria-label="Cakes made by Cake Sugar" style="padding:0">
+ <div class="word" id="word">Lambeth</div>
+ <div class="floaters" id="floaters"></div>
+ <div class="cakebox" id="cakebox"><div class="shadow"></div><img id="cake" src="photos/lambeth.webp" alt=""></div>
+ <div class="info" aria-live="polite">
+  <div class="occ" id="occ">Birthday</div>
+  <h1 id="title">Vintage Lambeth</h1>
+  <p id="desc">Piped by hand, layer on layer of shells and swags in soft pastels.</p>
+ </div>
+ <div class="ask">
+  <a class="btn" href="#order" id="askbtn">Ask for one like this</a>
+  <div class="arrows"><button id="prev" aria-label="Previous cake">&larr;</button><button id="next" aria-label="Next cake">&rarr;</button></div>
+ </div>
+ <div class="hint">drag the cake to turn the table</div>
+ <div class="tabs" id="tabs" role="tablist"></div>
+</section>
+
+<section id="cookies"><div class="wrap">
+ <div class="kick">Personalised cookies</div>
+ <h2>Their name, pressed<br>into the fondant.</h2>
+ <p class="lead">Every Cake Sugar cookie is hand-cut, covered and embossed with a stamp. Type a name, pick a cookie, and press.</p>
+ <div class="press">
+  <div class="bench" id="bench"><canvas id="cv" width="760" height="760" aria-label="Embossed cookie preview"></canvas></div>
+  <div class="controls">
+   <label for="nm">Name</label>
+   <input type="text" id="nm" maxlength="11" value="Georgie" autocomplete="off">
+   <label>Message</label>
+   <div class="chips" id="msgs">
+    <button class="chip" aria-pressed="true" data-m="bday">Happy Birthday</button>
+    <button class="chip" aria-pressed="false" data-m="thanks">Thank you</button>
+    <button class="chip" aria-pressed="false" data-m="none">Name only</button>
+   </div>
+   <label>Cookie</label>
+   <div class="swatches" id="sw">
+    <button aria-pressed="true" data-c="pink" aria-label="Pink"><img src="photos/blank-pink.webp" alt=""></button>
+    <button aria-pressed="false" data-c="lemon" aria-label="Lemon"><img src="photos/blank-lemon.webp" alt=""></button>
+    <button aria-pressed="false" data-c="lilac" aria-label="Lilac"><img src="photos/blank-lilac.webp" alt=""></button>
+   </div>
+   <div class="row">
+    <button class="btn" id="pressbtn">Press the stamp</button>
+    <button class="btn ghost" id="addbtn">Add to my order</button>
+   </div>
+   <div class="tray"><h3>My cookie order <span id="count">0 cookies</span></h3><ul id="tray"><li class="empty">Pressed cookies land here.</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="christmas" class="xmas"><div class="wrap">
+ <div class="kick">Christmas 2026</div>
+ <h2>Christmas boxes are open.</h2>
+ <p class="lead">Cupcake trees, wreaths and Grinch cookies, boxed and ready for the office, the teachers or the family table.</p>
+ <div class="xgrid">
+  <figure><img src="photos/p26.webp" alt="Box A: green buttercream tree cupcakes" loading="lazy"><figcaption>Box A · buttercream trees</figcaption></figure>
+  <figure><img src="photos/p27.webp" alt="Box B: Christmas wreath and tree cupcakes" loading="lazy"><figcaption>Box B · wreaths and trees</figcaption></figure>
+  <figure><img src="photos/p29.webp" alt="Grinch themed Christmas cookies" loading="lazy"><figcaption>Grinch cookie packs</figcaption></figure>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="kick">From the kitchen</div>
+ <h2>Made for one day only.</h2>
+ <div class="gal">
+  <img src="photos/p11.webp" alt="Two-tier cake with pink roses and macarons" loading="lazy">
+  <img src="photos/p05.webp" alt="Box of cupcakes and cookies in blush and gold" loading="lazy">
+  <img src="photos/p15.webp" alt="Chocolate cupcakes with lilac buttercream" loading="lazy">
+  <img src="photos/p09.webp" alt="Textured buttercream cake with gold leaf and roses" loading="lazy">
+  <img src="photos/p18.webp" alt="Gift boxes of gold star cookies" loading="lazy">
+  <img src="photos/p02.webp" alt="Wrapped name cookies for party favours" loading="lazy">
+ </div>
+</div></section>
+
+<section id="order"><div class="wrap order">
+ <div>
+  <div class="kick">Custom orders</div>
+  <h2>Tell us about the day.</h2>
+  <p class="lead">Every cake is designed for you. Send the date, the number of guests and any idea or photo, and Cake Sugar replies with a design and a quote.</p>
+  <div class="facts">
+   <div><b>Where</b><span>Bonogin, Gold Coast QLD 4213 · pick-up by arrangement</span></div>
+   <div><b>Phone</b><span>0408 017 521</span></div>
+   <div><b>Follow</b><span>Facebook · Cake Sugar</span></div>
+  </div>
+ </div>
+ <form id="f" novalidate>
+  <label>Your name<input required name="n" autocomplete="name"></label>
+  <label>Email<input required type="email" name="e" autocomplete="email"></label>
+  <label>Occasion<select name="o" id="occsel"><option>Birthday</option><option>Wedding</option><option>Christmas</option><option>Milestone</option><option>Cookies only</option><option>Other</option></select></label>
+  <label>Date needed<input type="date" name="d"></label>
+  <label>Guests<select name="g"><option>Up to 15</option><option>15 to 30</option><option>30 to 60</option><option>60+</option></select></label>
+  <label>Cake you liked<input name="c" id="liked" placeholder="e.g. Vintage Lambeth"></label>
+  <label class="full">Your idea<textarea name="i" placeholder="Colours, theme, flavours, a name to pipe..."></textarea></label>
+  <div class="full"><button class="btn" type="submit">Send my request</button></div>
+  <p class="sent full" id="sent">Demo only: nothing was sent. On the real site this goes straight to Cake Sugar's inbox, with your cookie order attached.</p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>CAKE SUGAR · custom cakes &amp; cookies · Bonogin, Gold Coast</span><span>Demo website by JoDev Digital</span></div></footer>
+
+<script src="gsap.min.js"></script>
+<script>
+const CAKES=[
+ {k:'lambeth',word:'Lambeth',occ:'Birthday',t:'Vintage Lambeth',d:'Piped by hand, layer on layer of shells and swags in soft pastels.',bg:'#fbeee6',fg:'#2d2624',fl:['cookie0','cookie4','cookie5']},
+ {k:'sienna',word:'Sienna',occ:'Birthday',t:'Sienna is 11',d:'A heart cake in red ruffles and ribbon, her name piped in the middle.',bg:'#f6d3d1',fg:'#3b1a1c',fl:['cookie7','cookie9','cookie6']},
+ {k:'twentyone',word:'Twenty-one',occ:'Milestone',t:'The 21st',d:'Burgundy buttercream, anthuriums, orchids and a gold topper.',bg:'#5b1b25',fg:'#f6e9e2',fl:['roses']},
+ {k:'thirty',word:'Thirty',occ:'Milestone',t:'Goodbye 20s, hello 30s',d:'Half black, half ivory: one cake for both sides of the birthday.',bg:'#d9d4cc',fg:'#1f1c1b',fl:[]},
+ {k:'painter',word:'Penelope',occ:'Kids',t:'The little painter',d:'A drip of lilac, a palette on top and paint pots spilling over.',bg:'#e9e2f2',fg:'#2b2433',fl:['paintpots','cookie3']},
+ {k:'icecream',word:'Sprinkles',occ:'Kids',t:'Ice cream party',d:'Candy stripes, a doughnut, a lollipop and a cone tipped on top.',bg:'#d9eeec',fg:'#1d3433',fl:['cookie8','cookie2']},
+ {k:'christmas',word:'Noël',occ:'Christmas',t:'The Christmas cake',d:'White fondant, a red ribbon and a piped Christmas tree.',bg:'#e3ebe3',fg:'#1f2d22',fl:['cookie1','cookie10']}
+];
+// preload
+CAKES.forEach(c=>{const i=new Image();i.src='photos/'+c.k+'.webp'});
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),cake=$('#cake'),box=$('#cakebox'),word=$('#word'),fl=$('#floaters'),tabs=$('#tabs'),hdr=$('#hdr');
+let cur=0,busy=false;
+CAKES.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.setAttribute('aria-label',c.t);b.innerHTML='<img src="photos/'+c.k+'.webp" alt="">';b.onclick=()=>go(i);tabs.appendChild(b)});
+const POS=[[14,22,.9],[83,24,1.05],[24,46,.7],[78,52,.8],[60,12,.6]];
+function floaters(c){
+ fl.innerHTML='';
+ c.fl.forEach((f,i)=>{const im=document.createElement('img');im.src='photos/'+f+'.webp';im.alt='';
+  const p=POS[i%POS.length];const big=(f==='roses'||f==='paintpots');
+  const w=(big?16:9)*p[2];
+  im.style.cssText=`left:${p[0]}%;top:${p[1]}%;width:${w}vw;max-width:${big?240:130}px;margin-left:-${w/2}vw`;
+  fl.appendChild(im);
+  gsap.fromTo(im,{y:60,opacity:0,rotate:(i%2?-14:14)},{y:0,opacity:1,rotate:(i%2?-6:6),duration:.9,delay:.15+i*.08,ease:'power3.out'});
+  gsap.to(im,{y:'+=14',rotate:'+=4',duration:3+i*.4,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1});
+ });
+}
+function paint(c){
+ stage.style.backgroundColor=c.bg;stage.style.color=c.fg;hdr.style.color=c.fg;
+ document.querySelector('meta[name=theme-color]').content=c.bg;
+ [...tabs.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+ $('#liked').placeholder='e.g. '+c.t;
+}
+function go(i,dir){
+ if(busy||i===cur)return;busy=true;
+ dir=dir||(i>cur?1:-1);const c=CAKES[i];cur=i;paint(c);
+ const tl=gsap.timeline({onComplete:()=>busy=false});
+ tl.to(cake,{xPercent:-70*dir,rotate:-8*dir,opacity:0,duration:.42,ease:'power2.in'})
+   .to(word,{opacity:0,y:-20,duration:.3},0)
+   .to(['#occ','#title','#desc'],{opacity:0,y:-10,duration:.25,stagger:.03},0)
+   .add(()=>{cake.src='photos/'+c.k+'.webp';word.textContent=c.word;$('#occ').textContent=c.occ;$('#title').textContent=c.t;$('#desc').textContent=c.d;floaters(c)})
+   .fromTo(cake,{xPercent:70*dir,rotate:8*dir,opacity:0},{xPercent:0,rotate:0,opacity:1,duration:.7,ease:'back.out(1.3)'})
+   .fromTo(word,{opacity:0,y:30},{opacity:.14,y:0,duration:.7,ease:'power3.out'},'<')
+   .fromTo(['#occ','#title','#desc'],{opacity:0,y:14},{opacity:1,y:0,duration:.5,stagger:.06,ease:'power3.out'},'<.1');
+}
+$('#next').onclick=()=>go((cur+1)%CAKES.length,1);
+$('#prev').onclick=()=>go((cur-1+CAKES.length)%CAKES.length,-1);
+$('#askbtn').onclick=()=>{$('#liked').value=CAKES[cur].t;const o=CAKES[cur].occ;$('#occsel').value=['Birthday','Wedding','Christmas'].includes(o)?o:(o==='Kids'?'Birthday':'Milestone')};
+document.addEventListener('keydown',e=>{const r=stage.getBoundingClientRect();if(r.bottom<100||r.top>innerHeight/2)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+// drag = turn the table
+let sx=null,dx=0;
+box.addEventListener('pointerdown',e=>{if(busy)return;sx=e.clientX;dx=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;gsap.set(cake,{x:dx*.6,rotate:dx*.02})});
+const end=()=>{if(sx===null)return;sx=null;if(Math.abs(dx)>70){gsap.set(cake,{x:0});dx<0?$('#next').click():$('#prev').click()}else gsap.to(cake,{x:0,rotate:0,duration:.5,ease:'elastic.out(1,.5)'})};
+box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+// subtle pointer parallax
+stage.addEventListener('pointermove',e=>{if(sx!==null)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to(fl,{x:x*-24,y:y*-16,duration:.8});gsap.to(word,{x:x*14,duration:.8})});
+paint(CAKES[0]);floaters(CAKES[0]);
+
+/* ===== embossed cookie ===== */
+const cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true}),S=cv.width;
+const blanks={};let col='pink',msg='bday',depth=1,base=null;
+function loadBlank(c){return blanks[c]||(blanks[c]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='photos/blank-'+c+'.webp'}))}
+function textMask(name){
+ const m=document.createElement('canvas');m.width=m.height=S;const g=m.getContext('2d');
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='alphabetic';
+ const cx=S*.505,cy=S*.5;name=(name||'').trim();
+ const fit=(font,txt,maxw,size)=>{g.font=font.replace('%',size+'px');while(g.measureText(txt).width>maxw&&size>10){size-=2;g.font=font.replace('%',size+'px')}return size};
+ const sp=(txt,x,y,ls)=>{const w=[...txt].reduce((a,ch)=>a+g.measureText(ch).width+ls,-ls);let px=x-w/2;g.textAlign='left';[...txt].forEach(ch=>{g.fillText(ch,px,y);px+=g.measureText(ch).width+ls});g.textAlign='center'};
+ if(msg==='bday'){
+  g.font='500 '+S*.05+'px Jost';sp('HAPPY',cx,cy-S*.17,S*.03);
+  fit('400 % Sacramento','Birthday',S*.62,S*.2);g.fillText('Birthday',cx,cy+S*.03);
+  if(name){const z=fit('700 % Montserrat',name.toUpperCase(),S*.5,S*.075);sp(name.toUpperCase(),cx,cy+S*.17,z*.12)}
+ }else if(msg==='thanks'){
+  g.font='500 '+S*.045+'px Jost';sp('THANK YOU',cx,cy-S*.14,S*.012);
+  if(name){fit('400 % Sacramento',name,S*.6,S*.2);g.fillText(name,cx,cy+S*.1)}
+ }else{
+  if(name){fit('400 % Sacramento',name,S*.62,S*.24);g.fillText(name,cx,cy+S*.07)}
+ }
+ return g.getImageData(0,0,S,S).data;
+}
+function blur(a,w,r){const t=new Float32Array(a.length),n=2*r+1;for(let p=0;p<2;p++){for(let y=0;y<w;y++){const o=y*w;let s=0;for(let x=-r;x<=r;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){t[o+x]=s/n;s+=a[o+Math.min(w-1,x+r+1)]-a[o+Math.max(0,x-r)]}}for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[Math.min(w-1,Math.max(0,y))*w+x];for(let y=0;y<w;y++){a[y*w+x]=s/n;s+=t[Math.min(w-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}}return a}
+let H=null,M=null;
+async function build(){
+ await Promise.all(['400 60px Sacramento','700 40px Montserrat','500 30px Jost'].map(f=>document.fonts.load(f)));
+ const img=await loadBlank(col);
+ ctx.clearRect(0,0,S,S);const sc=Math.min(S/img.width,S/img.height)*.96;const w=img.width*sc,h=img.height*sc;
+ ctx.drawImage(img,(S-w)/2,(S-h)/2,w,h);base=ctx.getImageData(0,0,S,S);
+ const d=textMask($('#nm').value);M=new Float32Array(S*S);for(let i=0;i<S*S;i++)M[i]=d[i*4]/255;
+ H=blur(Float32Array.from(M),S,3);
+}
+function render(k){
+ if(!base)return;const out=ctx.createImageData(S,S),b=base.data,o=out.data;o.set(b);
+ if(k>0){for(let y=1;y<S-1;y++){for(let x=1;x<S-1;x++){const i=y*S+x;const h=H[i];if(h<0.002&&H[i-1]<0.002&&H[i+S]<0.002&&H[i-S]<0.002)continue;
+  const gx=(H[i+1]-H[i-1]),gy=(H[i+S]-H[i-S]);
+  // depression: light from top-left -> walls facing light are bright on the far side
+  const sh=(gx+gy)*0.7071; // >0 upper-left inner wall (in shadow), <0 lower-right wall (catches light)
+  const j=i*4;if(b[j+3]<200)continue;
+  const e=Math.max(-.22,Math.min(.22,sh*2.2))*k, dd=h*k;
+  const f=1-e, spec=e<0?-e*0.5:0, mx=Math.max(b[j],b[j+1],b[j+2]);
+  for(let c=0;c<3;c++){const v=b[j+c]*(f-dd*0.045)-dd*0.55*(mx-b[j+c])+spec*30;o[j+c]=v<0?0:v>255?255:v}}}}
+ ctx.putImageData(out,0,0);
+}
+const st={v:1};
+async function press(){
+ await build();const bench=$('#bench');bench.classList.add('down');
+ gsap.killTweensOf(st);st.v=0;render(0);
+ gsap.fromTo(cv,{scale:1},{scale:.975,duration:.12,yoyo:true,repeat:1,ease:'power2.inOut',onComplete:()=>bench.classList.remove('down')});
+ gsap.to(st,{v:1,duration:.55,ease:'power3.out',delay:.08,onUpdate:()=>render(st.v)});
+}
+let tmr;$('#nm').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(press,450)});
+$('#pressbtn').onclick=press;
+document.querySelectorAll('#msgs .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#msgs .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));msg=b.dataset.m;press()});
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));col=b.dataset.c;press()});
+let n=0;
+$('#addbtn').onclick=()=>{
+ const url=cv.toDataURL('image/png');const r=cv.getBoundingClientRect();
+ const f=document.createElement('img');f.src=url;f.className='flyer';f.style.cssText+=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(f);
+ const tray=$('#tray');const e=tray.querySelector('.empty');if(e)e.remove();
+ const li=document.createElement('li');const im=document.createElement('img');im.src=url;im.alt='Embossed cookie: '+($('#nm').value||'no name');im.style.opacity=0;li.appendChild(im);tray.appendChild(li);
+ const t=im.getBoundingClientRect();
+ gsap.to(f,{left:t.left,top:t.top,width:t.width,height:t.height,rotate:-12,duration:.75,ease:'power3.inOut',onComplete:()=>{f.remove();im.style.opacity=1;gsap.fromTo(im,{scale:1.25},{scale:1,duration:.5,ease:'back.out(3)'})}});
+ n++;$('#count').textContent=n+(n>1?' cookies':' cookie');
+};
+build().then(()=>render(1));
+
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#sent').style.display='block'});
+</script>
+</body>
+</html>
