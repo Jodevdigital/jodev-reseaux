@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bakers Street · Coffee, bakes and cakes to order in Porvorim, Goa</title>
+<meta name="description" content="Bakers Street, Chogm Road, Porvorim. Coffee, desserts, bread, quick bites and custom cakes. Open every day, 9 am to 10 pm.">
+<meta name="theme-color" content="#f3e8d4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2413;--muted:#7a6553;--paper:#f3e8d4;--paper2:#ecdfc7;--mus:#f0b640;--mauve:#5d4a4e;--tint:#f3d9d3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--mus);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--mus);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+.demo{font-size:12px;text-align:center;padding:7px 14px;color:var(--paper);background:var(--mauve)}
+.demo a{color:var(--mus)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.rule{height:2px;background:var(--mus);width:min(240px,40%);margin:14px 0 22px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px)}
+header .logo img{width:104px}
+header nav{display:flex;gap:24px;font-size:14px}
+header nav a{color:var(--ink);text-decoration:none;opacity:.75}
+@media(hover:hover){header nav a:hover{opacity:1}}
+
+/* ---------- the cake studio ---------- */
+.studio{position:relative;background:var(--tint);transition:background-color .9s ease;overflow:hidden}
+.studio-in{display:grid;grid-template-columns:minmax(300px,.85fr) 1.15fr;gap:clamp(20px,4vw,60px);align-items:end;min-height:calc(100svh - 250px);padding:clamp(10px,2vw,24px) clamp(18px,4vw,48px) 0;max-width:1340px;margin:0 auto}
+.copy{align-self:center;padding:10px 0 30px}
+.kick{font-size:13px;color:var(--muted)}
+.copy h1{font-size:clamp(44px,6.4vw,92px);margin:16px 0 0;min-height:2em}
+.copy h1 .w{display:inline-block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.copy h1.out .w{transform:translateY(-.35em);opacity:0}
+.copy h1.in .w{transform:translateY(.35em);opacity:0;transition:none}
+.copy p.desc{max-width:400px;margin-top:18px;font-size:17px;min-height:3.2em}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.round{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+@media(hover:hover){.round:hover{background:var(--ink);color:var(--paper)}}
+.go{height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer;transition:transform .15s}
+.go:active{transform:scale(.96)}
+.count{font:600 13px Inter;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:6px}
+.note{font-size:13px;color:var(--muted);margin-top:16px;max-width:420px}
+
+.table{position:relative;height:clamp(380px,calc(100svh - 280px),720px);display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y}
+.cake{position:absolute;bottom:4px;left:50%;height:calc(100% - 24px);transform:translateX(-50%);will-change:transform,opacity}
+.cake img{height:100%;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 18px rgba(59,36,19,.18))}
+.cake svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cake text{font-family:Yellowtail,cursive;fill:#b0142c;opacity:.93}
+.shadow{position:absolute;bottom:-14px;left:50%;width:min(70%,520px);height:46px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(59,36,19,.28),transparent);pointer-events:none}
+
+.rail{background:#2a190d;box-shadow:inset 0 10px 18px -10px rgba(0,0,0,.5);padding:14px clamp(18px,4vw,48px) 18px}
+.rail-in{max-width:1340px;margin:0 auto;display:flex;justify-content:safe center;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.rail-in::-webkit-scrollbar{display:none}
+.mini{flex:0 0 auto;height:92px;border:0;background:none;cursor:pointer;padding:6px 10px 0;border-radius:10px;opacity:.55;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.2,1.3)}
+.mini img{height:80px;width:auto}
+.mini[aria-pressed=true]{opacity:1;transform:translateY(-6px)}
+@media(hover:hover){.mini:hover{opacity:.9}}
+.rail-cap{max-width:1340px;margin:0 auto;color:#d9c7ae;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- the order slip ---------- */
+.slip{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--paper);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s;z-index:30;transform:translateX(105%);overflow-y:auto;padding:54px 28px 40px;background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1px);background-size:5px 5px}
+.slip.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(42,25,13,.25)}
+.slip .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.slip h2{font-size:32px}
+.boxph{width:72px;height:72px;border-radius:12px;overflow:hidden;flex:0 0 auto;box-shadow:0 6px 16px rgba(42,25,13,.2)}
+.boxph img{width:100%;height:100%;object-fit:cover}
+.boxph.bump{animation:bump .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
+.close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;font-size:24px;cursor:pointer;line-height:1}
+.slip .for{font-size:14px;color:var(--muted);margin-top:4px}
+.f{margin-top:18px}
+.f>label,.f>span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f input,.f select{width:100%;height:46px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;font-size:16px;border-radius:0}
+.f input:focus,.f select:focus{outline:none;border-bottom-color:var(--mus)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.send{margin-top:26px;width:100%;height:54px;border:0;border-radius:999px;background:var(--mus);color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.send:active{transform:scale(.98)}
+.ticket{display:none;margin-top:22px;border-top:2px dashed var(--ink);padding-top:18px;font-size:15px}
+.ticket b{font-family:'Bricolage Grotesque';font-size:22px;display:block;margin-bottom:6px}
+.slip.done form{display:none}.slip.done .ticket{display:block}
+.table{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:861px){body.ordering .table{transform:translateX(-200px)}}
+.prev{display:none;position:relative;height:190px;margin:4px 0 6px}
+.prev .cake{bottom:0;height:100%}
+.veil{position:fixed;inset:0;background:rgba(42,25,13,.12);opacity:0;pointer-events:none;transition:opacity .4s;z-index:25}
+.veil.on{opacity:1;pointer-events:auto}
+.flyer{position:fixed;z-index:40;pointer-events:none;will-change:transform}
+
+/* ---------- menu ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(40px,5.6vw,76px)}
+.sec-h p{max-width:420px;color:var(--muted)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(30px,6vw,90px);margin-top:44px}
+.grp h3{font-size:24px;margin-top:26px}
+.grp h3 small{float:right;font:600 13px Inter;color:var(--muted);margin-top:8px}
+.grp ul{list-style:none}
+.grp li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-weight:500;border-bottom:1px solid rgba(59,36,19,.1)}
+.grp li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flv{columns:2;gap:24px;list-style:none}
+.flv li{border:0;padding:3px 0;display:block}
+.menu-foot{margin-top:30px;font-size:14px;color:var(--muted);max-width:640px}
+
+/* ---------- counter ---------- */
+.counter{background:var(--mauve);color:var(--paper)}
+.counter .sec-h p{color:#d8c9c4}
+.icons{display:flex;gap:28px;margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d8c9c4}
+.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:12px;margin-top:44px}
+.strip figure{position:relative;overflow:hidden;border-radius:6px}
+.strip figure:first-child{grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.strip figure:hover img{transform:scale(1.04)}}
+.strip figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;background:rgba(42,25,13,.7);padding:4px 10px;border-radius:999px}
+
+/* ---------- place ---------- */
+.place{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:44px}
+.place img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.place .col{display:grid;gap:12px}
+.place .big{aspect-ratio:16/9}
+
+/* ---------- visit ---------- */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.visit dl{margin-top:30px}
+.visit dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.visit dd{font-size:18px;font-weight:500}
+.visit a{color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:18px}
+.status i{width:9px;height:9px;border-radius:50%;background:#3c9a5f}
+.status.shut i{background:#b0142c}
+.visit .ph img{border-radius:6px}
+footer{background:#2a190d;color:#d9c7ae;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{width:84px}
+
+@media(max-width:860px){
+  header nav{display:none}
+  .studio-in{grid-template-columns:1fr;min-height:auto;padding-top:6px}
+  .copy{order:2;padding:0 0 26px}
+  .copy h1{font-size:clamp(40px,11vw,56px);min-height:0;margin-top:10px}
+  .prev{display:block}
+  .veil{background:rgba(42,25,13,.2)}
+  .copy p.desc{font-size:16px}
+  .table{order:1;height:min(56svh,470px)}
+  .cake{height:calc(100% - 14px)}
+  .mini{height:76px}.mini img{height:64px}
+  .menu{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px 180px}
+  .strip figure:first-child{grid-column:span 2;grid-row:auto}
+  .place{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .slip{top:auto;bottom:0;height:92svh;border-radius:18px 18px 0 0;transform:translateY(105%)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a> for Bakers Street, with your own photos and your own cake menu. Not your official site (yet).</div>
+
+<header>
+  <a class="logo" href="#top" aria-label="Bakers Street Goa"><img src="photos/logo.png" alt="Bakers Street Goa" width="432" height="297"></a>
+  <nav><a href="#cakes">Cakes to order</a><a href="#menu">Cake menu</a><a href="#counter">The counter</a><a href="#visit">Visit</a></nav>
+</header>
+
+<main id="top">
+<div class="studio" id="cakes">
+  <div class="studio-in">
+    <div class="copy">
+      <div class="kick">Cakes made to order · Bakers Street, Chogm Road, Porvorim</div>
+      <h1 id="title"></h1>
+      <p class="desc" id="desc"></p>
+      <div class="ctrl">
+        <button class="round" id="prev" aria-label="Previous cake"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="round" id="next" aria-label="Next cake"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button class="go" id="order">Order one like this</button>
+        <span class="count" id="count"></span>
+      </div>
+      <p class="note">These are cakes we really made. Pick one as a starting point, choose your flavour and size, and write the message for the board.</p>
+    </div>
+    <div class="table" id="table">
+      <div class="shadow"></div>
+    </div>
+  </div>
+  <div class="rail"><div class="rail-in" id="rail" role="group" aria-label="Choose a cake"></div></div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>Cake Menu</h2><div class="rule"></div></div><p>Our printed menu, line for line. Prices in rupees, for 1 kg and ½ kg where both exist.</p></div>
+    <div class="menu">
+      <div>
+        <div class="grp"><h3>Signature Cakes <small>1 kg | ½ kg</small></h3><ul>
+          <li><span>Belgian Nutty Crunch</span><span>1600 | 800</span></li><li><span>Belgian Cherry</span><span>1600 | 800</span></li><li><span>Belgian Chocolate</span><span>1500 | 750</span></li><li><span>Devils Dark Chocolate</span><span>1300 | 650</span></li><li><span>Hazelnut Fudge</span><span>1200 | 600</span></li><li><span>White Chocolate</span><span>1100 | 550</span></li><li><span>Rich Chocolate Caramello</span><span>1400 | 700</span></li><li><span>Biscoff</span><span>1300 | 700</span></li><li><span>Red Velvet</span><span>1100 | 550</span></li><li><span>Chocolate Truffle</span><span>1100 | 550</span></li></ul></div>
+        <div class="grp"><h3>Chocolate Cakes with Alcohol</h3><ul>
+          <li><span>Chocolate Whiskey</span><span>1200 | 600</span></li><li><span>Mon Chéri</span><span>1200 | 600</span></li><li><span>Rum and Almond</span><span>1200 | 600</span></li><li><span>Raspberry Cointreau</span><span>1400 | 700</span></li></ul></div>
+        <div class="grp"><h3>Buttercream Cakes</h3><ul>
+          <li><span>Vanilla Buttercream with Butterscotch Crunch</span><span>1100 | 550</span></li><li><span>Salted Caramel Buttercream</span><span>1100 | 550</span></li><li><span>Orange and Fresh Blueberries Buttercream Cake</span><span>1300 | 650</span></li></ul></div>
+        <div class="grp"><h3>Entremet Cakes</h3><ul>
+          <li><span>Hazelnut Praline</span><span>1400</span></li><li><span>Almond Gold</span><span>1400 | 700</span></li><li><span>Tropical Bliss</span><span>1400</span></li><li><span>Caramelised White Chocolate and Raspberry</span><span>1300</span></li><li><span>Dark Chocolate and Passion Fruit</span><span>1200</span></li></ul></div>
+      </div>
+      <div>
+        <div class="grp"><h3>Cheesecakes</h3><ul>
+          <li><span>Baked Baileys Cheesecake</span><span>1500</span></li><li><span>Baked Basque Cheesecake</span><span>1400</span></li><li><span>Blueberry Cheesecake (Cold)</span><span>1200</span></li><li><span>Strawberry Cheesecake (Cold)</span><span>1200</span></li><li><span>Chocolate Cheesecake with Raspberry</span><span>1300</span></li></ul></div>
+        <div class="grp"><h3>Mousse Cakes</h3><ul>
+          <li><span>Tiramisu</span><span>1200</span></li><li><span>Belgian Chocolate Mousse</span><span>1400</span></li><li><span>Biscoff</span><span>1200</span></li></ul></div>
+        <div class="grp"><h3>Cake Flavours <small>for customised cakes</small></h3><ul class="flv" id="flv"></ul></div>
+        <p class="menu-foot">Entremet cakes come in two sizes only, large and small. The final price of a customised cake depends on its exact design. Biscoff and White Chocolate flavours are not available for tall cakes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="counter" id="counter">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>The counter</h2><div class="icons"><span>Shakes</span><span>Bites</span><span>Donuts</span><span>Coffee</span></div></div><p>Coffees, desserts, bread, quick bites, cakes and cookies, every day from 9 in the morning.</p></div>
+    <div class="strip">
+      <figure><img src="photos/case.webp" alt="The Bakers Street cake counter" loading="lazy"><figcaption>The cake counter</figcaption></figure>
+      <figure><img src="photos/donuts.webp" alt="Filled donuts" loading="lazy"><figcaption>Donuts</figcaption></figure>
+      <figure><img src="photos/coffee.webp" alt="Cappuccino and espresso" loading="lazy"><figcaption>Coffee</figcaption></figure>
+      <figure><img src="photos/burger.webp" alt="Burger and coffee" loading="lazy"><figcaption>Bites</figcaption></figure>
+      <figure><img src="photos/puffs.webp" alt="Puffs and pastries at the counter" loading="lazy"><figcaption>Fresh from the oven</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="place">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>On Chogm Road</h2><div class="rule"></div></div><p>The white fence, the plants and the red sofa inside. Look for the lit sign at night.</p></div>
+    <div class="place">
+      <img class="big" src="photos/night-sign.webp" alt="The lit Bakers Street sign at night" loading="lazy">
+      <div class="col"><img src="photos/sofa.webp" alt="The red sofa inside" loading="lazy"><img src="photos/facade.webp" alt="The Bakers Street terrace on Chogm Road" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+  <div class="wrap visit">
+    <div>
+      <h2 style="font-size:clamp(40px,5.6vw,76px)">Come by</h2>
+      <div class="status" id="status"><i></i><span></span></div>
+      <dl>
+        <dt>Address</dt><dd>Chogm Road, Porvorim, Sangolda, Goa 403501</dd>
+        <dt>Hours</dt><dd>Every day, 9 am to 10 pm</dd>
+        <dt>Call or WhatsApp</dt><dd><a href="tel:+919822385822">+91 98223 85822</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/bakersstreetgoa/" target="_blank" rel="noopener">@bakersstreetgoa</a></dd>
+        <dt>Directions</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Bakers+Street+Chogm+Road+Porvorim" target="_blank" rel="noopener">Open in Google Maps</a></dd>
+      </dl>
+    </div>
+    <div class="ph"><img src="photos/sign.webp" alt="The Bakers Street sign by the white fence" loading="lazy"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="photos/logo-w.png" alt="Bakers Street Goa"><span>Dine in · Take away · Delivery</span><span>Demo by <a href="https://jodevdigital.com" style="color:var(--mus)" target="_blank" rel="noopener">JoDev Digital</a></span></div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="slip" id="slip" aria-label="Cake order" aria-hidden="true">
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div class="top"><div><h2>Your cake</h2><div class="for" id="for"></div></div><div class="boxph" id="boxph"><img src="photos/box.webp" alt="Bakers Street box"></div></div>
+  <div class="prev" id="prev2" aria-hidden="true"></div>
+  <div class="rule"></div>
+  <form id="form" novalidate>
+    <div class="f"><label for="fl">Flavour</label><select id="fl"></select></div>
+    <div class="f"><span>Size</span><div class="seg" id="size"><button type="button" aria-pressed="false">½ kg</button><button type="button" aria-pressed="true">1 kg</button><button type="button" aria-pressed="false">2 kg</button><button type="button" aria-pressed="false">Tall cake</button></div><div class="hint" id="szh"></div></div>
+    <div class="f"><label for="dt">For which day?</label><input id="dt" type="date"></div>
+    <div class="f"><label for="msg">Message on the board</label><input id="msg" maxlength="34" placeholder="Happy Birthday Ria" autocomplete="off"><div class="hint" id="msgh">Watch the board: we pipe it just like this.</div></div>
+    <div class="f"><label for="nm">Your name</label><input id="nm" autocomplete="name"></div>
+    <div class="f"><label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" autocomplete="tel"></div>
+    <button class="send" type="submit">Send my request</button>
+    <div class="hint">This is a demo: nothing is sent.</div>
+  </form>
+  <div class="ticket" id="ticket"></div>
+</aside>
+
+<script>
+const C=[
+ {id:'6',w:644,by:.7927,bw:.9953,plain:1,tint:'#f2d6d0',t:'Swan & red roses',d:'A tall white cake, a sugar swan and loose rose petals on a gold board.'},
+ {id:'46',w:670,by:.8073,bw:.9955,plain:1,tint:'#f1dadb',t:'Up, up and away',d:'Two tiers in pink, a little bear and a hot-air balloon on top.'},
+ {id:'117',w:838,by:.7536,bw:.9964,plain:0,tint:'#ecdcc3',t:'A little cowboy turns one',d:'Fences, cacti and a wagon wheel, with the name piped on the board.'},
+ {id:'134',w:1002,by:.8209,bw:.9311,plain:1,tint:'#cfe6e0',t:'Royal teal',d:'Teal with gold lace, a gold fringe and fresh roses on top.'},
+ {id:'135',w:988,by:.6918,bw:.9939,plain:1,tint:'#f4dccf',t:'Flamingo, six today',d:'Sugar flowers, a pineapple six and a pink flamingo.'},
+ {id:'145',w:868,by:.7218,bw:.9977,plain:1,tint:'#ece2c6',t:'Sixty, in stars',d:'Black and gold stars bursting out of a cake for a 60th.'},
+ {id:'154',w:928,by:.7391,bw:.9978,plain:0,tint:'#ead5c1',t:'The matka',d:'A clay pot made of cake, cloth and rope included, message on the board.'}];
+const FLV=['Chocolate Truffle','Hazelnut Fudge','Belgian Chocolate','White Chocolate','Biscoff','Vanilla Buttercream','Salted Caramel Buttercream','Chocolate Whiskey','Mon Chéri','Rum & Almond'];
+const $=s=>document.querySelector(s);
+const table=$('#table'),title=$('#title'),desc=$('#desc'),rail=$('#rail'),studio=$('.studio');
+let cur=-1,busy=false,curEl=null,msg='';
+document.getElementById('flv').innerHTML=FLV.map(f=>'<li>'+f+'</li>').join('');
+$('#fl').innerHTML=FLV.map(f=>'<option>'+f+'</option>').join('');
+C.forEach((c,i)=>{const b=document.createElement('button');b.className='mini';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',c.t);b.innerHTML='<img src="photos/cake-'+c.id+'-s.webp" alt="" width="'+Math.round(c.w*240/1100)+'" height="240">';b.onclick=()=>show(i);rail.appendChild(b)});
+const pre=C.map(c=>{const im=new Image();im.src='photos/cake-'+c.id+'.webp';return im});
+
+function cakeEl(c){
+  const el=document.createElement('div');el.className='cake';
+  const h=1100,w=c.w,cy=c.by*h,rx=c.bw*w/2*.86,ry=(h-cy)*.78,cx=w/2;
+  el.innerHTML='<img src="photos/cake-'+c.id+'.webp" alt="'+c.t+', a cake made by Bakers Street" width="'+w+'" height="1100" draggable="false">'+
+   '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path id="arc'+c.id+'" d="M '+(cx-rx)+' '+cy+' A '+rx+' '+ry+' 0 0 0 '+(cx+rx)+' '+cy+'" fill="none"/><text font-size="'+Math.round(w*.072)+'"><textPath href="#arc'+c.id+'" startOffset="50%" text-anchor="middle"></textPath></text></svg>';
+  return el}
+function words(s){return s.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ')}
+function setMsg(){if(!curEl)return;const c=C[cur];document.querySelectorAll('.cake textPath').forEach(tp=>tp.textContent=c.plain?msg:'');
+  $('#msgh').textContent=c.plain?'Watch the board: we pipe it just like this.':'This one already has its message piped on the board: we write yours the same way.'}
+function show(i,dir){
+  if(busy||i===cur)return;busy=true;dir=dir||(i>cur?1:-1);
+  const c=C[i],old=curEl,el=cakeEl(c);
+  studio.style.backgroundColor=c.tint;document.querySelector('meta[name=theme-color]').content=c.tint;
+  el.style.opacity='0';el.style.transform='translateX(calc(-50% + '+(dir*60)+'%)) rotate('+(dir*6)+'deg)';
+  table.appendChild(el);
+  const go=()=>{
+    if(old){old.animate([{transform:'translateX(-50%)',opacity:1},{transform:'translateX(calc(-50% - '+(dir*70)+'%)) rotate('+(-dir*8)+'deg)',opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}).onfinish=()=>old.remove()}
+    el.animate([{transform:'translateX(calc(-50% + '+(dir*60)+'%)) rotate('+(dir*6)+'deg)',opacity:0},{transform:'translateX(-50%) rotate('+(-dir*1.5)+'deg)',opacity:1,offset:.75},{transform:'translateX(-50%) rotate(0deg)',opacity:1}],{duration:760,delay:old?140:0,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'}).onfinish=()=>{el.style.opacity='1';el.style.transform='translateX(-50%)';el.getAnimations().forEach(a=>a.cancel());busy=false};
+  };
+  const im=el.querySelector('img');(im.complete?Promise.resolve():new Promise(r=>{im.onload=r;im.onerror=r;setTimeout(r,1500)})).then(go);
+  title.classList.add('out');
+  setTimeout(()=>{title.classList.remove('out');title.classList.add('in');title.innerHTML=words(c.t);desc.textContent=c.d;title.offsetWidth;title.classList.remove('in');
+    title.querySelectorAll('.w').forEach((w,k)=>w.style.transitionDelay=(k*60)+'ms')},cur<0?0:260);
+  [...rail.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  {const m=rail.children[i];rail.scrollTo({left:m.offsetLeft-rail.clientWidth/2+m.offsetWidth/2,behavior:cur<0?'auto':'smooth'})}
+  cur=i;curEl=el;setMsg();
+  $('#count').textContent=String(i+1).padStart(2,'0')+' / '+String(C.length).padStart(2,'0');
+  $('#for').textContent='Starting from: '+c.t;
+}
+$('#prev').onclick=()=>show((cur-1+C.length)%C.length,-1);
+$('#next').onclick=()=>show((cur+1)%C.length,1);
+let sx=null;table.addEventListener('pointerdown',e=>{sx=e.clientX});
+table.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)(dx<0?$('#next'):$('#prev')).click()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='Escape')closeSlip()});
+show(0);
+
+/* order slip */
+const slip=$('#slip'),veil=$('#veil');
+function openSlip(){const pv=$('#prev2');pv.innerHTML='';const cl=cakeEl(C[cur]);cl.style.transform='translateX(-50%)';pv.appendChild(cl);setMsg();document.body.classList.add('ordering');slip.classList.remove('done');slip.classList.add('on');veil.classList.add('on');slip.setAttribute('aria-hidden','false');
+  if(innerWidth>860)setTimeout(()=>$('#fl').focus({preventScroll:true}),450)}
+function closeSlip(){document.body.classList.remove('ordering');slip.classList.remove('on');veil.classList.remove('on');slip.setAttribute('aria-hidden','true')}
+$('#order').onclick=openSlip;$('#close').onclick=closeSlip;veil.onclick=closeSlip;
+const d=new Date();d.setDate(d.getDate()+2);const iso=d.toISOString().slice(0,10);$('#dt').min=iso;$('#dt').value=iso;
+const sz=[...$('#size').children];let size='1 kg';
+function szHint(){$('#szh').textContent=(size==='Tall cake'&&/Biscoff|White Chocolate/.test($('#fl').value))?'Biscoff and White Chocolate are not available for tall cakes.':'Final price depends on the exact design.'}
+sz.forEach(b=>b.onclick=()=>{sz.forEach(x=>x.setAttribute('aria-pressed',x===b));size=b.textContent;szHint()});
+$('#fl').onchange=szHint;szHint();
+$('#msg').addEventListener('input',e=>{msg=e.target.value;setMsg()});
+$('#form').onsubmit=e=>{e.preventDefault();
+  if(size==='Tall cake'&&/Biscoff|White Chocolate/.test($('#fl').value)){$('#fl').focus();return}
+  const src=(innerWidth<=860&&$('#prev2 img'))||curEl.querySelector('img'),r=src.getBoundingClientRect(),bx=$('#boxph').getBoundingClientRect();
+  const f=src.cloneNode();f.className='flyer';f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';document.body.appendChild(f);
+  const dx=bx.left+bx.width/2-(r.left+r.width/2),dy=bx.top+bx.height/2-(r.top+r.height/2),s=bx.height/r.height*.9;
+  f.animate([{transform:'none'},{transform:'translate('+dx*.45+'px,'+(dy*.45-90)+'px) scale('+(.5+s/2)+')',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+')',opacity:.2}],{duration:820,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>{
+    f.remove();const b=$('#boxph');b.classList.remove('bump');b.offsetWidth;b.classList.add('bump');
+    const nm=$('#nm').value.trim();
+    $('#ticket').innerHTML='<b>Request noted'+(nm?', '+nm.replace(/[<>&]/g,''):'')+'.</b>'+C[cur].t+' · '+$('#fl').value+' · '+size+'<br>For '+new Date($('#dt').value+'T12:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+(msg?'<br>On the board: “'+msg.replace(/[<>&]/g,'')+'”':'')+'<br><br>On the real site, this request reaches Bakers Street by email and WhatsApp, and we call you back to confirm the design and price. In this demo, nothing was sent.';
+    slip.classList.add('done')}};
+
+/* open now, Goa time */
+(function(){const n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),m=n.getHours()*60+n.getMinutes(),open=m>=540&&m<1320;
+  const s=$('#status');s.classList.toggle('shut',!open);s.querySelector('span').textContent=open?'Open now, until 10 pm':'Closed now, opens at 9 am';})();
+</script>
+</body>
+</html>
