@@ -4,378 +4,331 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Les Créations de Magalie · Coquilles Saint-Jacques décorées à la main</title>
-<meta name="description" content="Coquilles Saint-Jacques décorées et personnalisées à la main : votre animal, Noël, symboles. Sur commande.">
-<meta name="theme-color" content="#0d3a5c">
+<title>Les Créations de Magalie · Coquillages peints à la main</title>
+<meta name="description" content="Coquilles Saint-Jacques peintes et personnalisées à la main. Boutique et créations sur mesure.">
+<meta name="theme-color" content="#0b1015">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --mer:#0d3a5c; --mer2:#1b6a99; --lagon:#5fb4d9; --sable:#f6ecdc; --sable2:#ecdcc2;
-  --corail:#e8713a; --or:#c9a24a; --or2:#f3d98b; --encre:#1d2a33; --gris:#5d6b74;
-}
+:root{--nuit:#0b1015;--nuit2:#141b22;--or:#d4b06a;--or2:#f1dca6;--nacre:#f5f0e8;--nacre2:#e7ddcd;--encre:#1a1f24;--gris:#6b6f73;--mer:#1d5f86}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:Figtree,system-ui,sans-serif;color:var(--encre);background:var(--sable);line-height:1.55;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-::selection{background:var(--corail);color:#fff}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--nacre);color:var(--encre);line-height:1.55;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+::selection{background:var(--or);color:var(--nuit)}
 img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:4px}
-
-/* header */
-.top{position:absolute;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 0}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
-.marque img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 6px 18px rgba(0,0,0,.25)}
-.marque b{font-family:"Dancing Script",cursive;font-size:24px;font-weight:700;line-height:1}
-.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-bottom:1.5px solid var(--or2);padding-bottom:2px}
-
-/* HERO : la vitrine 3D */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;
-  background:
-    radial-gradient(120% 60% at 50% 0%, #2a87bb 0%, transparent 60%),
-    linear-gradient(180deg,#0d3a5c 0%,#12507c 45%,#1b6a99 85%,#5f9fc0 100%);}
-.hero canvas.eau{position:absolute;inset:0;width:100%;height:72%;opacity:.55;mix-blend-mode:screen;pointer-events:none}
-.sable{position:absolute;left:0;right:0;bottom:0;height:34%;background:
-   radial-gradient(60% 40% at 50% 0%, rgba(255,255,255,.35), transparent 70%),
-   linear-gradient(180deg,#e9d7b8,#f6ecdc 60%);
-}
-.sable:before{content:"";position:absolute;inset:-28px 0 auto 0;height:56px;background:linear-gradient(180deg,rgba(27,106,153,0),rgba(233,215,184,1));}
-.scene{position:relative;flex:1;display:flex;align-items:center;justify-content:center;perspective:1100px;min-height:54svh;margin-top:70px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.piece{position:absolute;width:min(68vw,360px);aspect-ratio:1/1.05;display:flex;align-items:flex-end;justify-content:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;transform-style:preserve-3d;will-change:transform}
-.piece .coque{position:relative;width:100%;transform-style:preserve-3d;transition:transform .12s linear}
-.piece img{width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(0,25,45,.45)) drop-shadow(0 4px 4px rgba(0,0,0,.25));pointer-events:none}
-.piece .reflet{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.0;transition:opacity .4s;
-  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-  background:radial-gradient(38% 30% at var(--gx,40%) var(--gy,30%), rgba(255,255,255,.5), rgba(255,255,255,.08) 50%, transparent 75%),
-             linear-gradient(115deg, transparent 30%, rgba(255,255,255,.3) calc(var(--gs,50%) - 3%), rgba(255,255,255,.0) calc(var(--gs,50%) + 8%));}
-.piece.on .reflet{opacity:1}
-.ombre{position:absolute;bottom:-4%;left:15%;right:15%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,10,.35),transparent);transform:translateZ(-1px)}
-.legende{position:relative;z-index:3;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,30,60,.4);min-height:46px;margin-top:-8px}
-.legende b{display:block;font-family:"Dancing Script",cursive;font-size:30px;line-height:1.05}
-.legende span{font-size:14px;color:#dbeefa}
-.points{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;position:relative;z-index:3}
-.points button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}
-.points button.on{width:24px;border-radius:5px;background:#fff}
-.intro{position:relative;z-index:3;margin-top:18px;background:linear-gradient(180deg,rgba(246,236,220,0),#efe2cb 46px,var(--sable));padding:52px 22px calc(26px + env(safe-area-inset-bottom));color:var(--encre);text-align:center}
-.intro h1{font-size:clamp(26px,7vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--mer);max-width:16em;margin:0 auto}
-.intro p{margin:10px auto 0;max-width:30em;color:#3b4b55;font-size:16px}
-.astuce{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:#4b6170;background:rgba(255,255,255,.55);border:1px solid rgba(13,58,92,.12);padding:7px 12px;border-radius:30px;cursor:pointer}
-.astuce i{width:8px;height:8px;border-radius:50%;background:var(--corail);box-shadow:0 0 0 4px rgba(232,113,58,.2)}
-
-section{padding:64px 20px}
-.w{max-width:1080px;margin:0 auto}
-h2{font-size:clamp(26px,6vw,40px);line-height:1.12;letter-spacing:-.02em;color:var(--mer);font-weight:800}
-.lead{color:var(--gris);margin-top:10px;max-width:36em}
-
-/* Atelier : votre animal */
-.atelier{background:#fffaf2;border-top:1px solid var(--sable2);border-bottom:1px solid var(--sable2)}
-.at-grid{display:grid;gap:28px;margin-top:28px}
-@media(min-width:860px){.at-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
-.apercu{position:relative;border-radius:22px;background:
-  radial-gradient(80% 60% at 50% 30%, #ffffff 0%, #f1e6d3 70%), #f1e6d3;
-  aspect-ratio:1/1.02;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:900px}
-.apercu .bois{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#b78a5a,#9c7046);box-shadow:inset 0 6px 10px rgba(0,0,0,.18)}
-.apercu canvas{width:78%;height:auto;position:relative;z-index:2;filter:drop-shadow(0 22px 18px rgba(60,40,10,.35));transition:transform .12s linear}
-.ctrl{display:grid;gap:16px}
-.ctrl label{font-weight:700;font-size:14px;color:var(--mer);display:block;margin-bottom:6px}
-.fichier{display:flex;align-items:center;gap:12px;border:1.5px dashed #c9b28d;border-radius:14px;padding:16px;cursor:pointer;background:#fff}
-.fichier input{display:none}
-.fichier .ic{width:44px;height:44px;border-radius:12px;background:var(--mer);color:#fff;display:grid;place-items:center;font-size:22px;flex:none}
-.fichier small{display:block;color:var(--gris)}
-input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid #d9c8aa;background:#fff;color:var(--encre)}
-textarea{min-height:90px;resize:vertical}
-.choix{display:flex;flex-wrap:wrap;gap:8px}
-.choix button{font:inherit;font-size:14px;padding:9px 14px;border-radius:30px;border:1px solid #d3bf9c;background:#fff;color:var(--encre);cursor:pointer}
-.choix button.on{background:var(--mer);color:#fff;border-color:var(--mer)}
-.note{font-size:13px;color:var(--gris)}
-
-/* Créations */
-.filtres{display:flex;gap:8px;margin:22px 0 18px;overflow-x:auto;scrollbar-width:none}
-.filtres::-webkit-scrollbar{display:none}
-.filtres button{flex:none;font:inherit;font-weight:600;font-size:14px;padding:9px 15px;border-radius:30px;border:1px solid #d3bf9c;background:transparent;cursor:pointer;color:var(--encre)}
-.filtres button.on{background:var(--encre);color:#fff;border-color:var(--encre)}
-.galerie{columns:2 160px;column-gap:12px}
-@media(min-width:860px){.galerie{columns:3}}
-.galerie figure{break-inside:avoid;margin:0 0 12px;border-radius:16px;overflow:hidden;background:#fff;position:relative;cursor:zoom-in}
-.galerie figure img{width:100%;height:auto;transition:transform .5s}
-.galerie figure:hover img{transform:scale(1.03)}
-.galerie figcaption{padding:10px 12px 12px;font-size:14px}
-.galerie figcaption b{display:block;color:var(--mer)}
-.galerie figcaption span{color:var(--gris);font-size:13px}
-.galerie figure.cache{display:none}
-
-/* histoire */
-.histoire{background:var(--mer);color:#e8f2f8;position:relative;overflow:hidden}
-.histoire h2{color:#fff}
-.citation{font-size:clamp(20px,4.8vw,28px);line-height:1.4;margin-top:18px;max-width:30em;color:#fff;font-weight:500}
-.citation:before{content:"«\00a0"}.citation:after{content:"\00a0»"}
-.signe{font-family:"Dancing Script",cursive;font-size:30px;color:var(--or2);margin-top:12px}
-.trois{display:grid;gap:18px;margin-top:34px;border-top:1px solid rgba(255,255,255,.18);padding-top:24px}
-@media(min-width:760px){.trois{grid-template-columns:repeat(3,1fr)}}
-.trois b{display:block;color:var(--or2);font-size:17px;margin-bottom:4px}
-.trois p{font-size:15px;color:#cfe2ee}
-
-/* commande : étiquette cadeau */
-.commande .w{display:grid;gap:30px}
-@media(min-width:860px){.commande .w{grid-template-columns:.9fr 1.1fr;align-items:start}}
-.etiquette{position:relative;background:#f3e3c6 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
-  border-radius:18px;padding:34px 22px 24px;box-shadow:0 18px 40px rgba(80,55,20,.18), inset 0 0 0 1px rgba(120,85,40,.15);
-  clip-path:polygon(0 8%,8% 0,92% 0,100% 8%,100% 100%,0 100%)}
-.etiquette .trou{position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--sable);box-shadow:inset 0 2px 3px rgba(0,0,0,.25), 0 0 0 4px #d7bf93}
-.etiquette h3{font-family:"Dancing Script",cursive;font-size:32px;color:#7a4b1f;text-align:center;margin:10px 0 14px}
-.etiquette .champ{margin-bottom:12px}
-.etiquette label{font-size:13px;font-weight:700;color:#6b4a26;display:block;margin-bottom:5px}
-.etiquette input,.etiquette textarea,.etiquette select{background:rgba(255,255,255,.75);border-color:#cfb489}
-.envoyer{width:100%;font:inherit;font-weight:700;font-size:16px;padding:15px;border-radius:14px;border:0;background:var(--mer);color:#fff;cursor:pointer;margin-top:4px}
-.envoyer:active{transform:scale(.99)}
-.ok{display:none;margin-top:12px;background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mer)}
-.contact p{margin-top:10px}
-.contact a.l{display:flex;gap:12px;align-items:center;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--sable2);font-weight:600}
-.contact a.l span{color:var(--gris);font-weight:400;font-size:14px;display:block}
-.contact a.l i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--sable2);flex:none}
-
-footer{padding:26px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--gris);border-top:1px solid var(--sable2)}
-
-/* visionneuse */
-.vue{position:fixed;inset:0;z-index:50;background:rgba(8,25,40,.92);display:none;align-items:center;justify-content:center;padding:20px}
-.vue.on{display:flex}
-.vue img{max-height:86svh;border-radius:12px}
-.vue button{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;letter-spacing:.01em}
+.barre{position:fixed;z-index:30;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;color:#fff;transition:background .3s,color .3s}
+.barre.claire{background:rgba(245,240,232,.92);color:var(--encre);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--nacre2)}
+.barre a.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.barre a.logo img{width:40px;height:40px;border-radius:50%}
+.barre a.logo span{font-family:Marcellus,serif;font-size:15px;line-height:1.15}
+.sac{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.sac svg{width:24px;height:24px}
+.sac b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--or);color:var(--nuit);font-size:11px;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sac b.on{transform:scale(1)}
+.vitrine{position:relative;height:100svh;min-height:620px;background:var(--nuit);color:#fff;overflow:hidden;touch-action:pan-y}
+.fond{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(34px) brightness(.32) saturate(1.2);transform:scale(1.1)}
+.lumiere{position:absolute;inset:0;background:radial-gradient(42% 34% at var(--lx,50%) var(--ly,42%),rgba(255,236,200,.22),transparent 70%);pointer-events:none;mix-blend-mode:screen}
+.socle{position:absolute;left:50%;top:47%;width:min(78vw,430px);aspect-ratio:1/1.08;transform:translate(-50%,-50%);perspective:900px}
+.objet{position:absolute;inset:0;transform-style:preserve-3d}
+.objet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.objet .ep{filter:brightness(.45) sepia(.4)}
+.glint{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;mix-blend-mode:screen;
+ background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,0) 44%,rgba(255,250,235,.55) 50%,rgba(255,255,255,0) 56%,transparent 62%);background-size:260% 260%;background-position:var(--gp,50%) 50%}
+.reflet-sol{position:absolute;left:50%;top:calc(47% + min(42vw,232px));width:min(60vw,320px);height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(4px)}
+.fiche{position:absolute;left:0;right:0;bottom:0;padding:0 20px calc(22px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.fiche .t small{display:block;color:var(--or2);font-size:13px;margin-bottom:4px;opacity:.9}
+.fiche .t h1{font-size:clamp(28px,8vw,46px);line-height:1.04}
+.fiche .t p{color:#c9c3b8;font-size:14px;margin-top:6px}
+.fiche .nav{display:flex;gap:8px;flex:none}
+.fiche .nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center}
+.fiche .nav svg{width:18px;height:18px}
+.prendre{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 74px);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#bdb5a8}
+.prendre .num{font-family:Marcellus,serif;color:#fff;font-size:15px}
+.ajout{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:var(--or);color:var(--nuit);font-weight:700;font-size:15px;padding:13px 18px;border-radius:2px}
+.ajout:active{transform:translateY(1px)}
+section{padding:72px 20px}
+.w{max-width:1100px;margin:0 auto}
+.titre{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--nacre2);padding-bottom:14px;margin-bottom:22px}
+.titre h2{font-size:clamp(28px,7vw,44px);line-height:1.05}
+.titre p{color:var(--gris);font-size:14px;max-width:18em;text-align:right}
+.rayon{display:flex;gap:18px;font-size:14px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.rayon::-webkit-scrollbar{display:none}
+.rayon button{flex:none;padding:4px 0;color:var(--gris);border-bottom:1px solid transparent}
+.rayon button.on{color:var(--encre);border-color:var(--encre)}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr)}}
+.produit .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--nacre2)}
+.produit .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.produit:hover .ph img{transform:scale(1.05)}
+.produit .ph .u{position:absolute;left:8px;top:8px;background:rgba(245,240,232,.92);font-size:11px;padding:3px 7px}
+.produit h3{font-size:18px;margin-top:10px;line-height:1.2}
+.produit p{font-size:13px;color:var(--gris);margin-top:2px}
+.produit button{margin-top:8px;font-size:14px;font-weight:600;border-bottom:1px solid var(--encre);padding-bottom:1px}
+.produit button.pris{color:var(--mer);border-color:var(--mer)}
+.produit.cache{display:none}
+.mesure{background:var(--nuit2);color:#eee7dc}
+.mesure .titre{border-color:rgba(255,255,255,.12)}
+.mesure .titre p{color:#a9a195}
+.m-grid{display:grid;gap:26px}
+@media(min-width:880px){.m-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.ecrin{position:relative;aspect-ratio:1/1.05;background:radial-gradient(60% 55% at 50% 42%,#2b333b,#12181e 75%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ecrin canvas{height:92%;width:auto;filter:drop-shadow(0 30px 24px rgba(0,0,0,.6))}
+.etapes{display:grid;gap:20px}
+.etapes .n{font-family:Marcellus,serif;color:var(--or);font-size:14px;display:block;margin-bottom:8px}
+.depot{display:flex;align-items:center;gap:14px;border:1px solid rgba(255,255,255,.2);padding:16px;cursor:pointer}
+.depot input{display:none}
+.depot i{font-style:normal;width:44px;height:44px;border:1px solid var(--or);color:var(--or);display:grid;place-items:center;font-size:22px;flex:none}
+.depot small{display:block;color:#a9a195}
+.mesure input[type=text]{width:100%;font:inherit;font-size:16px;padding:14px;background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:0}
+.fins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fins button{border:1px solid rgba(255,255,255,.2);padding:10px 6px;font-size:13px;text-align:center;color:#d9d1c4}
+.fins button.on{border-color:var(--or);color:#fff;background:rgba(212,176,106,.12)}
+.histoire .w{display:grid;gap:26px}
+@media(min-width:880px){.histoire .w{grid-template-columns:.9fr 1.1fr;align-items:center}}
+.histoire img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.histoire blockquote{font-family:Marcellus,serif;font-size:clamp(21px,5.2vw,30px);line-height:1.35}
+.histoire .sig{font-family:"Dancing Script",cursive;font-size:32px;color:var(--mer);margin-top:10px}
+.histoire ul{list-style:none;margin-top:22px;border-top:1px solid var(--nacre2)}
+.histoire li{padding:13px 0;border-bottom:1px solid var(--nacre2);display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.histoire li span{color:var(--gris);text-align:right}
+.contact{background:#fff}
+.contact a.l{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--nacre2);text-decoration:none;font-size:17px}
+.contact a.l span{color:var(--gris);font-size:13px}
+footer{background:var(--nuit);color:#8c877f;font-size:13px;text-align:center;padding:26px 20px calc(30px + env(safe-area-inset-bottom))}
+footer img{width:56px;height:56px;border-radius:50%;margin:0 auto 10px}
+.voile{position:fixed;inset:0;z-index:40;background:rgba(5,8,12,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.voile.on{opacity:1;pointer-events:auto}
+.panier{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:88svh;overflow:auto;background:var(--nacre);transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.panier{left:auto;width:420px;top:0;max-height:none;transform:translateX(102%)}}
+.panier.on{transform:none}
+.panier header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panier h3{font-size:24px}
+.lignes .li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--nacre2)}
+.lignes img{width:56px;height:68px;object-fit:cover;background:#2b333b}
+.lignes .li div{flex:1;font-size:14px}
+.lignes .li b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:16px}
+.lignes .li button{color:var(--gris);font-size:13px;text-decoration:underline}
+.vide{color:var(--gris);font-size:14px;padding:12px 0}
+.panier form{display:grid;gap:10px;margin-top:16px}
+.panier input,.panier textarea{width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid #d6cbb8;background:#fff;border-radius:0}
+.panier textarea{min-height:80px}
+.valider{background:var(--nuit);color:#fff;font-weight:700;padding:15px;font-size:15px}
+.info{font-size:12.5px;color:var(--gris)}
+.merci{display:none;background:#fff;padding:12px;font-size:14px;border-left:2px solid var(--or)}
+.toast{position:fixed;z-index:35;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:var(--nuit);color:#fff;padding:12px 16px;font-size:14px;display:flex;gap:14px;align-items:center;transition:transform .4s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.toast button{color:var(--or2);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <a class="marque" href="#"><img src="img/logo.webp" alt="Logo Les Créations de Magalie"><b>Les Créations<br>de Magalie</b></a>
-  <nav><a href="#commande">Commander</a></nav>
+<header class="barre" id="barre">
+  <a class="logo" href="#"><img src="img/logo.webp" alt="Logo Les Créations de Magalie"><span>Les Créations<br>de Magalie</span></a>
+  <button class="sac" id="ouvrirSac" aria-label="Voir mon panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="compte">0</b></button>
 </header>
-
 <main>
-<section class="hero" id="haut" style="padding:0">
-  <canvas class="eau" aria-hidden="true"></canvas>
-    <div class="scene" id="scene" aria-label="Vitrine des créations, glissez pour changer"></div>
-  <div class="legende" id="legende" aria-live="polite"><b></b><span></span></div>
-  <div class="points" id="points"></div>
-  <div class="intro">
-    <h1>Des coquilles Saint-Jacques décorées à la main, à votre image.</h1>
-    <p>Votre chien, votre chat, un ange, un symbole ou un paysage : chaque coquille de notre région reçoit une image, un vernis brillant et une bordure dorée. Pièce unique, faite sur commande.</p>
-    <button class="astuce" id="gyro"><i></i>Inclinez le téléphone : le vernis prend la lumière</button>
-  </div>
-</section>
-
-<section class="atelier" id="atelier">
-  <div class="w">
-    <h2>Votre compagnon sur une coquille</h2>
-    <p class="lead">Ajoutez une photo de votre animal et son prénom : voici à quoi ressemblera votre coquille, avec sa bordure dorée et son vernis.</p>
-    <div class="at-grid">
-      <div class="apercu" id="apercu"><div class="bois"></div><canvas id="cv" width="720" height="829" aria-label="Aperçu de votre coquille"></canvas></div>
-      <div class="ctrl">
-        <div>
-          <label for="photo">1. La photo</label>
-          <label class="fichier" for="photo" style="margin:0"><input type="file" id="photo" accept="image/*"><span class="ic">+</span><span>Choisir une photo<small>Chien, chat, cheval, famille… elle reste sur votre téléphone</small></span></label>
-        </div>
-        <div>
-          <label for="prenom">2. Le prénom à inscrire</label>
-          <input type="text" id="prenom" maxlength="22" placeholder="Ex. : Chipie" autocomplete="off">
-        </div>
-        <div>
-          <label>3. La finition</label>
-          <div class="choix" id="finition">
-            <button type="button" class="on" data-v="Sur chevalet doré">Sur chevalet doré</button>
-            <button type="button" data-v="Suspension avec ruban rouge">Suspension ruban rouge</button>
-            <button type="button" data-v="Suspension avec ruban blanc">Suspension ruban blanc</button>
-          </div>
-        </div>
-        <p class="note">Aperçu indicatif : Magalie retravaille chaque photo à la main avant de la poser.</p>
-        <a href="#commande" class="envoyer" style="text-align:center;text-decoration:none;display:block">Je veux cette coquille</a>
-      </div>
+<section class="vitrine" id="vitrine" style="padding:0" aria-label="Vitrine : faites tourner la coquille">
+  <div class="fond" id="fond"></div>
+  <div class="lumiere" id="lumiere"></div>
+  <div class="prendre"><span class="num" id="num">01 / 05</span><span>Touchez et faites tourner</span></div>
+  <div class="reflet-sol"></div>
+  <div class="socle"><div class="objet" id="objet"></div></div>
+  <div class="fiche">
+    <div class="t">
+      <small>Coquillages peints à la main</small>
+      <h1 id="nom">Chipie</h1>
+      <p id="det">Suspension sur support doré</p>
+      <button class="ajout" id="ajoutVitrine">Ajouter au panier</button>
+    </div>
+    <div class="nav">
+      <button id="prec" aria-label="Création précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="suiv" aria-label="Création suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
-
-<section id="creations">
+<section id="boutique">
   <div class="w">
-    <h2>Les créations</h2>
-    <p class="lead">Quelques pièces récentes, toutes réalisées par Magalie.</p>
-    <div class="filtres" id="filtres">
-      <button class="on" data-f="tout">Tout</button>
+    <div class="titre"><h2>La boutique</h2><p>Pièces uniques. Chaque coquille vient de notre région et n'existe qu'une fois.</p></div>
+    <div class="rayon" id="rayon">
+      <button class="on" data-f="tout">Tout voir</button>
       <button data-f="animaux">Nos compagnons</button>
       <button data-f="noel">Noël</button>
       <button data-f="symboles">Symboles &amp; paysages</button>
     </div>
-    <div class="galerie" id="galerie">
-      <figure data-c="animaux noel"><img loading="lazy" src="img/tresor-photo.webp" alt="Coquille Trésor et Kalie avec ruban rouge"><figcaption><b>Trésor &amp; Kalie</b><span>Suspension de Noël, ruban rouge</span></figcaption></figure>
-      <figure data-c="symboles"><img loading="lazy" src="img/hamsa-photo.webp" alt="Coquille main de Fatma bleue et or"><figcaption><b>Main de Fatma</b><span>Bleu paon et or, sur chevalet</span></figcaption></figure>
-      <figure data-c="animaux"><img loading="lazy" src="img/chat-photo.webp" alt="Coquille chat noir et fleurs rouges"><figcaption><b>Chat noir aux fleurs</b><span>Bordure dorée, ornement filigrane</span></figcaption></figure>
-      <figure data-c="animaux noel"><img loading="lazy" src="img/shelby-photo.webp" alt="Coquille Shelby, chien en pull de Noël"><figcaption><b>Shelby</b><span>Ambiance Noël, prénom inscrit</span></figcaption></figure>
-      <figure data-c="noel"><img loading="lazy" src="img/renne.webp" alt="Coquille petit renne de Noël"><figcaption><b>Petit renne</b><span>Décoration de Noël</span></figcaption></figure>
-      <figure data-c="animaux noel"><img loading="lazy" src="img/chipie-photo.webp" alt="Coquille Chipie avec ruban rouge sur support doré"><figcaption><b>Chipie</b><span>Suspension sur support doré</span></figcaption></figure>
-      <figure data-c="symboles"><img loading="lazy" src="img/orient.webp" alt="Coquille paysage d'Orient au coucher du soleil"><figcaption><b>Coucher de soleil d'Orient</b><span>Sur chevalet doré</span></figcaption></figure>
-      <figure data-c="symboles noel"><img loading="lazy" src="img/ange.webp" alt="Coquille ange avec ruban blanc"><figcaption><b>L'ange</b><span>Ruban blanc étoilé</span></figcaption></figure>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+<section class="mesure" id="mesure">
+  <div class="w">
+    <div class="titre"><h2>Sur mesure : votre animal</h2><p>Voyez votre coquille avant de la commander.</p></div>
+    <div class="m-grid">
+      <div class="ecrin"><canvas id="cv" width="720" height="1120" aria-label="Aperçu de votre coquille"></canvas></div>
+      <div class="etapes">
+        <div><span class="n">1 · La photo</span>
+          <label class="depot"><input type="file" id="photo" accept="image/*"><i>+</i><span>Choisir une photo<small>Elle reste sur votre téléphone</small></span></label></div>
+        <div><span class="n">2 · Son prénom</span><input type="text" id="prenom" maxlength="20" placeholder="Ex. : Chipie" autocomplete="off"></div>
+        <div><span class="n">3 · La finition</span>
+          <div class="fins" id="fins"><button class="on" data-v="Chevalet doré">Chevalet doré</button><button data-v="Ruban rouge">Ruban rouge</button><button data-v="Ruban blanc">Ruban blanc</button></div></div>
+        <button class="ajout" id="ajoutMesure" style="justify-content:center">Ajouter cette création au panier</button>
+      </div>
     </div>
   </div>
 </section>
-
 <section class="histoire">
   <div class="w">
-    <h2>Une seconde vie pour les coquilles</h2>
-    <p class="citation">Créations faites avec passion et goût pour embellir les coquillages de notre région. Entre Saint-Jacques et huîtres, les coquilles ne seront pas détruites : une forme de recyclage qui rend hommage à la nature.</p>
-    <p class="signe">Magalie</p>
-    <div class="trois">
-      <div><b>De vraies coquilles</b><p>Des coquilles Saint-Jacques et d'huîtres de la région, nettoyées et récupérées plutôt que jetées.</p></div>
-      <div><b>Faites à la main</b><p>Image posée à la main, vernis brillant, bordure dorée et ornements : chaque pièce est unique.</p></div>
-      <div><b>Un cadeau qui touche</b><p>Pour Noël, un anniversaire ou en souvenir d'un compagnon, avec son prénom inscrit.</p></div>
+    <img src="img/hamsa-photo.webp" alt="Coquille main de Fatma sur son chevalet doré" loading="lazy">
+    <div>
+      <blockquote>« Créations faites avec passion et goût pour embellir les coquillages de notre région. Entre Saint-Jacques et huîtres, les coquilles ne seront pas détruites : une forme de recyclage qui rend hommage à la nature. »</blockquote>
+      <p class="sig">Magalie</p>
+      <ul>
+        <li>Coquilles<span>Saint-Jacques et huîtres de la région</span></li>
+        <li>Finitions<span>Vernis brillant, bordure dorée, filigrane</span></li>
+        <li>Présentation<span>Chevalet doré ou ruban à suspendre</span></li>
+        <li>Fabrication<span>À la main, pièce unique</span></li>
+      </ul>
     </div>
   </div>
 </section>
-
-<section class="commande" id="commande">
+<section class="contact" id="contact">
   <div class="w">
-    <div class="contact">
-      <h2>Commander une coquille</h2>
-      <p class="lead">Toutes les pièces sont faites sur commande. Décrivez votre idée, Magalie vous répond avec le prix et le délai.</p>
-      <a class="l" href="tel:+33671343381"><i>☎</i><div>06 71 34 33 81<span>Appel ou SMS</span></div></a>
-      <a class="l" href="mailto:magalieg62@hotmail.fr"><i>✉</i><div>magalieg62@hotmail.fr<span>Réponse par e-mail</span></div></a>
-      <a class="l" href="https://www.facebook.com/profile.php?id=61596399011737" target="_blank" rel="noopener"><i>f</i><div>Créations de Magalie<span>Toutes les nouveautés sur Facebook</span></div></a>
-    </div>
-    <form class="etiquette" id="form" novalidate>
-      <span class="trou" aria-hidden="true"></span>
-      <h3>Ma commande</h3>
-      <div class="champ"><label for="f-nom">Votre prénom et nom</label><input type="text" id="f-nom" required autocomplete="name"></div>
-      <div class="champ"><label for="f-mail">Votre e-mail</label><input type="email" id="f-mail" required autocomplete="email"></div>
-      <div class="champ"><label for="f-theme">Le thème</label>
-        <select id="f-theme"><option>Mon animal (photo)</option><option>Noël</option><option>Ange / spirituel</option><option>Symbole (main de Fatma…)</option><option>Paysage</option><option>Autre idée</option></select></div>
-      <div class="champ"><label for="f-fin">La finition</label>
-        <select id="f-fin"><option>Sur chevalet doré</option><option>Suspension avec ruban rouge</option><option>Suspension avec ruban blanc</option></select></div>
-      <div class="champ"><label for="f-msg">Votre idée</label><textarea id="f-msg" placeholder="Prénom à inscrire, couleurs, pour quelle occasion…"></textarea></div>
-      <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <button class="envoyer" type="submit">Envoyer ma demande</button>
-      <p class="ok" id="ok">Maquette de démonstration : sur le vrai site, votre demande arrive directement chez Magalie.</p>
-    </form>
+    <div class="titre"><h2>Contact</h2><p>Une idée de cadeau ? Magalie vous répond.</p></div>
+    <a class="l" href="mailto:magalieg62@hotmail.fr">magalieg62@hotmail.fr<span>E-mail</span></a>
+    <a class="l" href="tel:+33671343381">06 71 34 33 81<span>Téléphone</span></a>
+    <a class="l" href="https://www.facebook.com/profile.php?id=61596399011737" target="_blank" rel="noopener">Créations de Magalie<span>Facebook</span></a>
   </div>
 </section>
 </main>
-
-<footer>Les Créations de Magalie · Coquilles décorées à la main, sur commande<br>Maquette réalisée par JoDev Digital</footer>
-
-<div class="vue" id="vue"><button aria-label="Fermer">×</button><img alt=""></div>
-
+<footer><img src="img/logo.webp" alt="">Les Créations de Magalie · Coquillages peints à la main<br>Maquette réalisée par JoDev Digital</footer>
+<div class="voile" id="voile"></div>
+<aside class="panier" id="panier" aria-label="Mon panier">
+  <header><h3>Mon panier</h3><button id="fermerSac" aria-label="Fermer" style="font-size:26px">×</button></header>
+  <div class="lignes" id="lignes"></div>
+  <form id="form" novalidate>
+    <input type="text" id="f-nom" placeholder="Prénom et nom" autocomplete="name" required>
+    <input type="email" id="f-mail" placeholder="E-mail" autocomplete="email" required>
+    <textarea id="f-msg" placeholder="Un message pour Magalie (prénom à inscrire, occasion…)"></textarea>
+    <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="valider" type="submit">Envoyer ma commande</button>
+    <p class="info">Magalie confirme le prix, le délai et le retrait ou l'envoi par e-mail.</p>
+    <p class="merci" id="merci">Maquette de démonstration : sur le vrai site, la commande arrive directement chez Magalie.</p>
+  </form>
+</aside>
+<div class="toast" id="toast"><span id="toastTxt">Ajouté au panier</span><button id="toastVoir">Voir</button></div>
 <script>
 (()=>{
-const pieces=[
- {src:'img/chipie.webp',t:'Chipie',s:'Suspension sur support doré'},
- {src:'img/hamsa.webp',t:'Main de Fatma',s:'Bleu paon et or, sur chevalet'},
- {src:'img/tresor-kalie.webp',t:'Trésor & Kalie',s:'Suspension de Noël, ruban rouge'},
- {src:'img/shelby.webp',t:'Shelby',s:'Ambiance Noël, prénom inscrit'},
- {src:'img/chat.webp',t:'Chat noir aux fleurs',s:'Bordure dorée, ornement filigrane'},
+const vit=[
+ {id:'chipie',cut:'img/chipie.webp',ph:'img/chipie-photo.webp',t:'Chipie',d:'Suspension sur support doré'},
+ {id:'hamsa',cut:'img/hamsa.webp',ph:'img/hamsa-photo.webp',t:'Main de Fatma',d:'Bleu paon et or, sur chevalet'},
+ {id:'tresor',cut:'img/tresor-kalie.webp',ph:'img/tresor-photo.webp',t:'Trésor & Kalie',d:'Suspension de Noël, ruban rouge'},
+ {id:'shelby',cut:'img/shelby.webp',ph:'img/shelby-photo.webp',t:'Shelby',d:'Ambiance Noël, prénom inscrit'},
+ {id:'chat',cut:'img/chat.webp',ph:'img/chat-photo.webp',t:'Chat noir aux fleurs',d:'Filigrane doré'},
 ];
-const scene=document.getElementById('scene'),leg=document.getElementById('legende'),pts=document.getElementById('points');
-let cur=2;const els=[];
-pieces.forEach((p,i)=>{
-  const d=document.createElement('div');d.className='piece';
-  d.innerHTML=`<div class="coque"><img src="${p.src}" alt="${p.t}" draggable="false"><div class="reflet" style="-webkit-mask-image:url(${p.src});mask-image:url(${p.src})"></div></div><div class="ombre"></div>`;
-  d.addEventListener('click',()=>{if(i!==cur)go(i)});
-  scene.appendChild(d);els.push(d);
-  const b=document.createElement('button');b.setAttribute('aria-label',p.t);b.onclick=()=>go(i);pts.appendChild(b);
-});
-function layout(){
-  const w=Math.min(innerWidth,1100);
-  els.forEach((e,i)=>{
-    let o=i-cur; const n=pieces.length; if(o>n/2)o-=n; if(o<-n/2)o+=n;
-    const a=Math.abs(o);
-    const x=o*(w<700?w*0.52:260), z=-a*260, ry=o*-28, s=a?0.72:1;
-    e.style.transform=`translate3d(${x}px,${a*-10}px,${z}px) rotateY(${ry}deg) scale(${s})`;
-    e.style.opacity=a>1?0:(a?0.75:1);e.style.filter=a?'blur(1.5px) saturate(.85)':'none';e.style.zIndex=10-a;
-    e.classList.toggle('on',!a);
-  });
-  [...pts.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
-  leg.querySelector('b').textContent=pieces[cur].t;leg.querySelector('span').textContent=pieces[cur].s;
+const produits=[
+ {id:'tresor',ph:'img/tresor-photo.webp',t:'Trésor & Kalie',d:'Suspension, ruban rouge',c:'animaux noel'},
+ {id:'hamsa',ph:'img/hamsa-photo.webp',t:'Main de Fatma',d:'Sur chevalet doré',c:'symboles'},
+ {id:'chat',ph:'img/chat-photo.webp',t:'Chat noir aux fleurs',d:'Filigrane doré',c:'animaux'},
+ {id:'renne',ph:'img/renne.webp',t:'Petit renne',d:'Décoration de Noël',c:'noel'},
+ {id:'shelby',ph:'img/shelby-photo.webp',t:'Shelby',d:'Sur chevalet doré',c:'animaux noel'},
+ {id:'orient',ph:'img/orient.webp',t:'Soir d’Orient',d:'Sur chevalet doré',c:'symboles'},
+ {id:'chipie',ph:'img/chipie-photo.webp',t:'Chipie',d:'Suspension sur support',c:'animaux noel'},
+ {id:'ange',ph:'img/ange.webp',t:'L’ange',d:'Ruban blanc étoilé',c:'symboles noel'},
+];
+const sac=[];const compte=document.getElementById('compte');
+function majSac(){compte.textContent=sac.length;compte.classList.toggle('on',sac.length>0);
+  const L=document.getElementById('lignes');L.innerHTML=sac.length?'':'<p class="vide">Votre panier est vide.</p>';
+  sac.forEach((p,i)=>{const d=document.createElement('div');d.className='li';d.innerHTML=`<img src="${p.ph}" alt=""><div><b>${p.t}</b>${p.d}</div><button data-i="${i}">Retirer</button>`;L.appendChild(d)});
+  L.querySelectorAll('button').forEach(b=>b.onclick=()=>{sac.splice(+b.dataset.i,1);majSac();syncBoutons()});
 }
-function go(i){cur=(i+pieces.length)%pieces.length;layout()}
-layout();addEventListener('resize',layout);
-// swipe
-let sx=null,sy=0,moved=false;
-scene.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false});
-scene.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));moved=true}sx=null});
-let auto=setInterval(()=>go(cur+1),5200);
-scene.addEventListener('pointerdown',()=>{clearInterval(auto)},{once:true});
+function ajouter(p){sac.push(p);majSac();syncBoutons();const t=document.getElementById('toast');document.getElementById('toastTxt').textContent=p.t+' · ajouté au panier';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);if(navigator.vibrate)navigator.vibrate(12);}
+const panier=document.getElementById('panier'),voile=document.getElementById('voile');
+function ouvrir(o){panier.classList.toggle('on',o);voile.classList.toggle('on',o)}
+document.getElementById('ouvrirSac').onclick=()=>ouvrir(true);document.getElementById('toastVoir').onclick=()=>ouvrir(true);
+document.getElementById('fermerSac').onclick=voile.onclick=()=>ouvrir(false);
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('merci').style.display='block'});
+const G=document.getElementById('grille');
+produits.forEach(p=>{const a=document.createElement('article');a.className='produit';a.dataset.c=p.c;a.dataset.id=p.id;
+  a.innerHTML=`<div class="ph"><img loading="lazy" src="${p.ph}" alt="${p.t}"><span class="u">Pièce unique</span></div><h3>${p.t}</h3><p>${p.d}</p><button>Ajouter au panier</button>`;
+  a.querySelector('button').onclick=()=>{if(!sac.find(x=>x.id===p.id))ajouter(p);else ouvrir(true)};G.appendChild(a)});
+function syncBoutons(){G.querySelectorAll('.produit').forEach(a=>{const b=a.querySelector('button'),pris=!!sac.find(x=>x.id===a.dataset.id);b.textContent=pris?'Dans le panier ✓':'Ajouter au panier';b.classList.toggle('pris',pris)})}
+majSac();
+document.querySelectorAll('#rayon button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rayon button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;G.querySelectorAll('.produit').forEach(a=>a.classList.toggle('cache',f!=='tout'&&!a.dataset.c.includes(f)))});
 
-// inclinaison + reflet du vernis (souris, doigt, gyroscope)
-let tx=0,ty=0,vx=0,vy=0,gx=0,gy=0;
-function setTarget(nx,ny){tx=Math.max(-1,Math.min(1,nx));ty=Math.max(-1,Math.min(1,ny))}
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||sx!==null)setTarget((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)});
-function onOri(e){if(e.gamma==null)return;setTarget(e.gamma/25,(e.beta-45)/25)}
-const gyroBtn=document.getElementById('gyro');
-gyroBtn.addEventListener('click',async()=>{
-  try{ if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted')return;} addEventListener('deviceorientation',onOri); gyroBtn.innerHTML='<i></i>Bougez le téléphone doucement';}catch(_){}
-});
-if(typeof DeviceOrientationEvent!=='undefined'&&!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',onOri);
-let t0=performance.now();
-function tick(t){
-  // ressort amorti
-  vx+=(tx-gx)*0.08;vy+=(ty-gy)*0.08;vx*=0.82;vy*=0.82;gx+=vx;gy+=vy;
-  // respiration légère quand rien ne bouge
-  const idle=Math.sin((t-t0)/1600)*0.18;
-  const X=gx+idle*0.6, Y=gy+Math.cos((t-t0)/2100)*0.1;
-  const c=els[cur].querySelector('.coque'), r=els[cur].querySelector('.reflet');
-  c.style.transform=`rotateY(${X*16}deg) rotateX(${-Y*12}deg) translateZ(20px)`;
-  r.style.setProperty('--gx',(50-X*38)+'%');r.style.setProperty('--gy',(35-Y*30)+'%');r.style.setProperty('--gs',(50-X*45)+'%');
-  ac.style.transform=`rotateY(${X*10}deg) rotateX(${-Y*8}deg)`;
-  requestAnimationFrame(tick);
+const objet=document.getElementById('objet'),fond=document.getElementById('fond'),lum=document.getElementById('lumiere');
+const COUCHES=7;let cur=0;
+function monter(i){
+  const p=vit[i];objet.innerHTML='';
+  for(let k=COUCHES;k>=1;k--){const im=new Image();im.src=p.cut;im.className='ep';im.style.transform=`translateZ(${-k*1.6}px)`;objet.appendChild(im)}
+  const f=new Image();f.src=p.cut;f.alt=p.t;objet.appendChild(f);
+  const g=document.createElement('div');g.className='glint';g.style.webkitMaskImage=g.style.maskImage=`url(${p.cut})`;objet.appendChild(g);
+  fond.style.backgroundImage=`url(${p.ph})`;
+  document.getElementById('nom').textContent=p.t;document.getElementById('det').textContent=p.d;
+  document.getElementById('num').textContent=String(i+1).padStart(2,'0')+' / '+String(vit.length).padStart(2,'0');
 }
-const ac=document.getElementById('cv');
-requestAnimationFrame(tick);
+monter(0);
+let ry=0,rx=0,vy=0,vx=0,trY=0,trX=0,drag=false,lx=0,ly=0,sx=0,auto=true;
+const V=document.getElementById('vitrine');
+V.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;auto=false;lx=e.clientX;ly=e.clientY;sx=e.clientX});
+addEventListener('pointermove',e=>{
+  const r=V.getBoundingClientRect();lum.style.setProperty('--lx',(e.clientX/innerWidth*100)+'%');lum.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');
+  if(!drag){if(e.pointerType==='mouse'){trY=(e.clientX/innerWidth-.5)*36;trX=-(e.clientY/innerHeight-.5)*24}return}
+  const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;vy+=dx*.35;vx-=dy*.18});
+addEventListener('pointerup',e=>{if(!drag)return;drag=false;const d=e.clientX-sx;if(Math.abs(d)>110)changer(d<0?1:-1)});
+addEventListener('pointercancel',()=>{drag=false});
+let verrou=false;
+function changer(dir){if(verrou)return;verrou=true;
+  vy+=dir*-30;setTimeout(()=>{cur=(cur+dir+vit.length)%vit.length;monter(cur);ry=(dir>0?150:-150);vy=dir*-10;verrou=false},240);}
+document.getElementById('prec').onclick=()=>{auto=false;changer(-1)};document.getElementById('suiv').onclick=()=>{auto=false;changer(1)};
+document.getElementById('ajoutVitrine').onclick=()=>{const v=vit[cur];const p=produits.find(x=>x.id===v.id)||{id:v.id,ph:v.ph,t:v.t,d:v.d};if(!sac.find(x=>x.id===p.id))ajouter(p);else ouvrir(true)};
+let gy=null;function ori(e){if(e.gamma==null)return;gy=[e.gamma,e.beta]}
+function demanderGyro(){if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',ori)}).catch(()=>{})}}
+if(typeof DeviceOrientationEvent!=='undefined'&&!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',ori);
+addEventListener('click',demanderGyro,{once:true});
+const t0=performance.now();
+function boucle(t){
+  if(gy&&!drag){trY=Math.max(-30,Math.min(30,gy[0]*1.1));trX=Math.max(-20,Math.min(20,-(gy[1]-50)*.6))}
+  else if(auto&&!drag){trY=Math.sin((t-t0)/2400)*22;trX=Math.cos((t-t0)/3100)*6}
+  if(!drag){const tgt=Math.round((ry-trY)/360)*360+trY;vy+=(tgt-ry)*0.035;vx+=(trX-rx)*0.06}
+  vy*=0.9;vx*=0.86;ry+=vy;rx+=vx;
+  objet.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const n=((ry%360)+360)%360,face=Math.cos(n*Math.PI/180);
+  const g=objet.querySelector('.glint');if(g){g.style.setProperty('--gp',(50+(n>180?n-360:n)/1.4+rx*1.5)+'%');g.style.opacity=Math.max(0,face)}
+  requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+setInterval(()=>{if(auto)changer(1)},6500);
+const barre=document.getElementById('barre');addEventListener('scroll',()=>barre.classList.toggle('claire',scrollY>innerHeight*.8),{passive:true});
 
-// reflets de l'eau (caustiques légers)
-const eau=document.querySelector('canvas.eau'),ex=eau.getContext('2d');
-function sz(){eau.width=innerWidth/3|0;eau.height=(innerHeight*0.72)/3|0}sz();addEventListener('resize',sz);
-const rays=[...Array(9)].map((_,i)=>({x:Math.random(),w:.03+Math.random()*.08,s:.2+Math.random()*.5,p:Math.random()*6}));
-(function water(t){const W=eau.width,H=eau.height;ex.clearRect(0,0,W,H);
-  rays.forEach(r=>{const x=(r.x+Math.sin(t/4000*r.s+r.p)*.06)*W;const g=ex.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(190,235,255,.35)');g.addColorStop(1,'rgba(190,235,255,0)');ex.fillStyle=g;ex.beginPath();ex.moveTo(x,0);ex.lineTo(x+r.w*W,0);ex.lineTo(x+r.w*W*2.6+W*.08,H);ex.lineTo(x-W*.04,H);ex.fill();});
-  requestAnimationFrame(water)})(0);
-
-// Atelier : aperçu personnalisé
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-const masque=new Image(),contour=new Image(),base=new Image();
-masque.src='img/masque.png';contour.src='img/contour.webp';base.src='img/chat.webp';
-let photo=null,prenom='';
-function cover(img,W,H){const s=Math.max(W/img.width,H/img.height);return [ (W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s]}
-function draw(){
-  const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
-  if(!photo){cx.drawImage(base,0,0,W,H);}
-  else{
-    cx.save();const [x,y,w,h]=cover(photo,W*.92,H*.82);cx.drawImage(photo,x+W*.04,y+H*.12,w,h);
-    // léger ton chaud vernis
-    cx.globalCompositeOperation='soft-light';cx.fillStyle='rgba(255,200,120,.35)';cx.fillRect(0,0,W,H);
-    cx.globalCompositeOperation='destination-in';cx.drawImage(masque,0,0,W,H);cx.restore();
-    // vignettage des bords comme le vernis sur la nacre
-    cx.save();cx.globalCompositeOperation='source-atop';const g=cx.createRadialGradient(W/2,H*.55,W*.2,W/2,H*.55,W*.55);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(60,35,10,.38)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.restore();
-    cx.drawImage(contour,0,0,W,H);
-  }
-  if(prenom){
-    cx.save();cx.font='700 92px "Dancing Script", cursive';cx.textAlign='center';
-    cx.lineWidth=10;cx.strokeStyle='rgba(255,255,255,.95)';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=8;
-    cx.strokeText(prenom,W/2,H*.86);cx.shadowBlur=0;cx.fillStyle='#b0352a';cx.fillText(prenom,W/2,H*.86);cx.restore();
-  }
-  // brillance
-  cx.save();cx.globalCompositeOperation='source-atop';const s=cx.createLinearGradient(0,0,W,H);s.addColorStop(.25,'rgba(255,255,255,0)');s.addColorStop(.38,'rgba(255,255,255,.28)');s.addColorStop(.46,'rgba(255,255,255,0)');cx.fillStyle=s;cx.fillRect(0,0,W,H);cx.restore();
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');const oc=document.createElement('canvas');oc.width=720;oc.height=829;const ox=oc.getContext('2d');
+const I=s=>{const i=new Image();i.onload=()=>dessiner();i.src=s;return i};
+let photo=null,prenom='',fin='Chevalet doré';
+const masque=I('img/masque.png'),contour=I('img/contour.webp'),base=I('img/chat.webp'),ruban=I('img/ruban.webp'),chev=I('img/chevalet.webp');
+function pret(i){return i&&i.complete&&i.naturalWidth}
+function dessiner(){
+  if(![masque,contour,base].every(pret))return;
+  const W=720,H=829,OY=230;ox.clearRect(0,0,W,H);cx.clearRect(0,0,cv.width,cv.height);
+  ox.globalCompositeOperation='source-over';
+  if(!photo)ox.drawImage(base,0,0,W,H);
+  else{const s=Math.max(W*.94/photo.width,H*.84/photo.height),w=photo.width*s,h=photo.height*s;
+    ox.drawImage(photo,(W-w)/2,H*.11+(H*.84-h)/2,w,h);
+    ox.globalCompositeOperation='soft-light';ox.fillStyle='rgba(255,205,130,.3)';ox.fillRect(0,0,W,H);
+    ox.globalCompositeOperation='destination-in';ox.drawImage(masque,0,0,W,H);
+    ox.globalCompositeOperation='source-atop';const g=ox.createRadialGradient(W/2,H*.56,W*.22,W/2,H*.56,W*.56);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(70,40,10,.42)');ox.fillStyle=g;ox.fillRect(0,0,W,H);
+    ox.globalCompositeOperation='source-over';ox.drawImage(contour,0,0,W,H)}
+  if(prenom){ox.save();ox.font='700 96px "Dancing Script", cursive';ox.textAlign='center';ox.lineWidth=9;ox.strokeStyle='rgba(255,250,240,.95)';ox.shadowColor='rgba(0,0,0,.4)';ox.shadowBlur=8;ox.strokeText(prenom,W/2,H*.85);ox.shadowBlur=0;ox.fillStyle='#a3271f';ox.fillText(prenom,W/2,H*.85);ox.restore()}
+  ox.save();ox.globalCompositeOperation='source-atop';const s2=ox.createLinearGradient(0,0,W,H);s2.addColorStop(.24,'rgba(255,255,255,0)');s2.addColorStop(.36,'rgba(255,255,255,.3)');s2.addColorStop(.44,'rgba(255,255,255,0)');ox.fillStyle=s2;ox.fillRect(0,0,W,H);ox.restore();
+  if(fin==='Chevalet doré'&&pret(chev)){const ew=W*.8,eh=chev.naturalHeight*ew/chev.naturalWidth;cx.drawImage(chev,(W-ew)/2,OY+H-eh*.5,ew,eh)}
+  cx.drawImage(oc,0,OY);
+  if(fin!=='Chevalet doré'&&pret(ruban)){const rw=W*.64,rh=ruban.naturalHeight*rw/ruban.naturalWidth;cx.save();if(fin==='Ruban blanc')cx.filter='saturate(0) brightness(2.7) contrast(.8)';cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=12;cx.shadowOffsetY=5;cx.drawImage(ruban,(W-rw)/2,OY-rh+80,rw,rh);cx.restore()}
 }
-let n=0;[masque,contour,base].forEach(i=>i.onload=()=>{if(++n===3)draw()});
-document.fonts&&document.fonts.ready.then(draw);
-document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{photo=i;draw()};i.src=URL.createObjectURL(f)});
-document.getElementById('prenom').addEventListener('input',e=>{prenom=e.target.value.trim();draw()});
-document.querySelectorAll('#finition button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#finition button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('f-fin').value=b.dataset.v});
-
-// filtres
-document.querySelectorAll('#filtres button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filtres button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('#galerie figure').forEach(fg=>fg.classList.toggle('cache',f!=='tout'&&!fg.dataset.c.includes(f)))});
-// visionneuse
-const vue=document.getElementById('vue');
-document.querySelectorAll('#galerie figure').forEach(fg=>fg.onclick=()=>{vue.querySelector('img').src=fg.querySelector('img').src;vue.classList.add('on')});
-vue.onclick=()=>vue.classList.remove('on');
-// formulaire (démo, non relié)
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.style.display='block';const p=document.getElementById('prenom').value;if(p&&!document.getElementById('f-msg').value)document.getElementById('f-msg').value='Prénom à inscrire : '+p;});
+document.fonts&&document.fonts.ready.then(dessiner);
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{photo=i;dessiner()};i.src=URL.createObjectURL(f)});
+document.getElementById('prenom').addEventListener('input',e=>{prenom=e.target.value.trim();dessiner()});
+document.querySelectorAll('#fins button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fins button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fin=b.dataset.v;dessiner()});
+document.getElementById('ajoutMesure').onclick=()=>{ajouter({id:'mesure-'+Date.now(),ph:cv.toDataURL('image/png'),t:'Sur mesure'+(prenom?' · '+prenom:''),d:fin})};
 })();
 </script>
 </body>
