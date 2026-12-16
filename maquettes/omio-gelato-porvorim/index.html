@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>O'mio Gelato · Artisanal gelato in Porvorim, Goa</title>
+<meta name="description" content="O'mio Gelato, natural Italian gelato in Alto Porvorim since 2018. Pick your flavours from the case, open every day till 2:30 am.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a44;--muted:#6b6f7a;--cream:#f4efe6;--acc:#e0764a;--tint:#efe3bf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+.demo{font-size:12px;text-align:center;padding:7px 14px;color:#fff;background:var(--ink)}
+.demo a{color:#ffc9a8}
+
+/* ---------- the case ---------- */
+.stage{position:relative;min-height:100svh;background:color-mix(in srgb,var(--tint) 46%,var(--cream));transition:background-color .8s ease;display:grid;grid-template-columns:minmax(300px,.82fr) 1.18fr;grid-template-rows:auto 1fr auto;column-gap:clamp(24px,4vw,64px);padding:22px clamp(18px,4vw,60px) 28px}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.stage{background:var(--tint)}}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.mark b{font:400 30px/1 Oswald;letter-spacing:.04em}
+.mark span{font:300 11px Oswald;letter-spacing:.42em}
+nav{display:flex;gap:22px;font-size:14px}
+nav a{text-decoration:none;color:var(--ink);opacity:.75}
+@media(hover:hover){nav a:hover{opacity:1}}
+.copy{align-self:center;padding:30px 0}
+.where{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.name{font:400 clamp(46px,6.6vw,96px)/.96 'DM Serif Display',serif;letter-spacing:-.01em;margin:16px 0 18px;min-height:2em}
+.name .w{display:inline-block}
+.sub{font-size:15.5px;color:#3d4458;max-width:38ch}
+.acts{display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+.add{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s}
+.add:active{transform:scale(.96)}
+.nav2{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(31,42,68,.25);background:transparent;cursor:pointer;font-size:18px}
+.count{font-size:13px;color:var(--muted);margin-left:6px}
+.view{position:relative;align-self:center;border-radius:28px;overflow:hidden;aspect-ratio:6/5;max-height:72svh;width:100%;background:#cfc8bc url(photos/case-s.webp) 0 0/215% auto no-repeat;cursor:zoom-in;box-shadow:0 40px 80px -40px rgba(31,42,68,.45);transition:background-position .85s cubic-bezier(.65,0,.2,1),background-size .85s cubic-bezier(.65,0,.2,1)}
+.view.hd{background-image:url(photos/case.webp)}
+.view .lab{position:absolute;left:16px;bottom:14px;font-size:12px;color:#fff;background:rgba(31,42,68,.55);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;transition:opacity .4s .5s,left .85s cubic-bezier(.65,0,.2,1),top .85s cubic-bezier(.65,0,.2,1);border:2px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none;opacity:0}
+.view.z .ring{opacity:1}
+.tags{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;padding:26px 4px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tags::-webkit-scrollbar{display:none}
+.tag{flex:none;scroll-snap-align:center;position:relative;width:92px;height:104px;border:0;background:none;cursor:pointer;transition:transform .25s}
+.tag svg{position:absolute;inset:0;width:100%;height:100%}
+.tag span{position:absolute;left:8px;right:8px;top:18px;font:400 15px/1.05 Kalam,cursive;color:#fff;text-align:center}
+.tag i{position:absolute;left:50%;bottom:-2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);opacity:0;transition:opacity .2s}
+.tag[aria-pressed=true]{transform:translateY(-8px)}
+.tag[aria-pressed=true] i{opacity:1}
+@media(hover:hover){.tag:hover{transform:translateY(-5px)}}
+
+/* cup */
+.cup{position:fixed;z-index:20;right:18px;bottom:18px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 20px 50px -20px rgba(31,42,68,.4);width:min(330px,calc(100vw - 36px));transform:translateY(130%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cup.on{transform:none}
+.cup h4{font:500 13px Oswald;letter-spacing:.18em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.cup h4 b{font:600 15px Inter;letter-spacing:0;text-transform:none}
+.scoops{display:flex;gap:8px;margin:12px 0;min-height:54px;align-items:center}
+.sc{position:relative;width:54px;height:54px;border-radius:50%;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.sc::after{content:"×";position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;line-height:18px;text-align:center;opacity:0;transition:opacity .2s}
+@media(hover:hover){.sc:hover::after{opacity:1}}
+.slot{width:54px;height:54px;border-radius:50%;border:1.5px dashed #c9c3b8}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{border:1.5px solid #e2ddd3;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.sizes button:disabled{opacity:.35;cursor:not-allowed}
+.cup .go{display:block;width:100%;margin-top:10px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:11px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;font-size:14px}
+.cup .note{font-size:12px;color:var(--muted);margin-top:8px;display:none}
+.cup .note.on{display:block}
+.fly{position:fixed;z-index:30;border-radius:50%;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35);background-repeat:no-repeat}
+
+/* ---------- sections ---------- */
+section{padding:clamp(70px,10vw,130px) clamp(18px,4vw,60px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font:400 clamp(36px,4.8vw,64px)/1 'DM Serif Display',serif}
+.lead{color:#4a5165;max-width:56ch;margin-top:16px;font-size:16px}
+.hr{height:1px;background:rgba(31,42,68,.15);margin:36px 0}
+/* menu */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px);margin-top:44px}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.board{grid-template-columns:1fr}}
+.board h3{font:500 13px Oswald;letter-spacing:.2em;text-transform:uppercase;padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}
+.board h3 small{display:block;font:400 11px Inter;letter-spacing:.06em;color:var(--muted);text-transform:none;margin-top:2px}
+.it{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(31,42,68,.1);font-size:14.5px}
+.it b{font-weight:500;font-variant-numeric:tabular-nums}
+.it em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+/* why */
+.why{background:var(--ink);color:#eef0f5}
+.why h2{color:#fff}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;margin-top:40px;font-size:15px}
+.vs>div{padding:18px 16px;border-top:1px solid rgba(255,255,255,.14)}
+.vs .h{font:400 13px Oswald;letter-spacing:.2em;text-transform:uppercase;color:#a9b2c7;border-top:0}
+.vs .k{font:400 22px 'DM Serif Display',serif;color:#fff;padding-left:0}
+.vs .g{color:#fff}
+.vs .i{color:#a9b2c7}
+.why .src{font-size:12.5px;color:#a9b2c7;margin-top:22px}
+@media(max-width:640px){.vs{grid-template-columns:1fr 1fr}.vs .k{grid-column:1/-1;padding-bottom:0}.vs .h:first-child{display:none}}
+/* place */
+.place .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:10px;margin-top:44px}
+.place figure{overflow:hidden;border-radius:18px;position:relative}
+.place figure img{width:100%;height:100%;object-fit:cover}
+.place figure:first-child{grid-row:span 2}
+.place figcaption{position:absolute;left:14px;bottom:12px;font-size:12.5px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media(max-width:760px){.place .grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.place figure{aspect-ratio:1}.place figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+dl{display:grid;grid-template-columns:110px 1fr;gap:14px 18px;margin-top:30px;font-size:15px}
+dt{font:400 12px Oswald;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin-top:22px;padding:7px 14px;border-radius:999px;background:#fff}
+.open i{width:8px;height:8px;border-radius:50%;background:#2e9d58}
+.open.shut i{background:#c0392b}
+.visit img{border-radius:22px;width:100%;aspect-ratio:4/5;object-fit:cover}
+footer{padding:26px 18px 110px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--ink)}
+
+@media(max-width:860px){
+ .stage{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;padding-top:16px}
+ nav{display:none}
+ .view{order:2;margin-top:18px;aspect-ratio:5/4}
+ .copy{order:3;padding:18px 0 0}
+ .tags{order:4;padding-top:16px}
+ .name{font-size:clamp(40px,12vw,60px);margin:10px 0 10px;min-height:0}
+ .acts{margin-top:18px}
+ .cup{left:12px;right:12px;bottom:12px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){.view,.stage,.cup{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a> for O'mio Gelato, with your own photos and your own menu. Not your official site (yet).</div>
+
+<header class="stage" id="stage">
+ <div class="bar">
+  <a class="mark" href="#stage"><b>O'MIO</b><span>GELATO</span></a>
+  <nav><a href="#menu">Menu</a><a href="#why">Why gelato</a><a href="#place">The place</a><a href="#visit">Visit</a></nav>
+ </div>
+ <div class="copy">
+  <p class="where">Natural Italian gelato · Alto Porvorim · since 2018</p>
+  <h1 class="name" id="name" aria-live="polite">Pick a tray</h1>
+  <p class="sub" id="sub">This is your real case, tray by tray. Tap a tray or a tag to look closer, then add it to your cup: up to 2 flavours in a regular cup, 3 in a medium.</p>
+  <div class="acts">
+   <button class="nav2" type="button" id="prev" aria-label="Previous flavour">‹</button>
+   <button class="nav2" type="button" id="next" aria-label="Next flavour">›</button>
+   <button class="add" type="button" id="add">Add a scoop</button>
+   <span class="count" id="count"></span>
+  </div>
+ </div>
+ <div class="view" id="view" role="img" aria-label="The O'mio gelato case"><div class="ring"></div><span class="lab" id="lab">The case at O'mio</span></div>
+ <div class="tags" id="tags" role="group" aria-label="Flavours in the case"></div>
+</header>
+
+<aside class="cup" id="cup" aria-label="Your cup">
+ <h4>Your cup <b id="price">₹180</b></h4>
+ <div class="scoops" id="scoops"></div>
+ <div class="sizes" id="sizes" role="group" aria-label="Cup size"></div>
+ <button class="go" type="button" id="go">Order for pick-up</button>
+ <p class="note" id="note" role="status"></p>
+</aside>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <h2>The board</h2>
+  <p class="lead">Exactly what hangs over your counter, with your prices.</p>
+  <div class="board">
+   <div><h3>Artisanal gelatos</h3>
+    <div class="it"><span>Regular Cup<em>100 gms, up to 2 flavours</em></span><b>180</b></div>
+    <div class="it"><span>Medium Cup<em>150 gms, up to 3 flavours</em></span><b>250</b></div>
+    <div class="it"><span>Large Cup<em>250 gms</em></span><b>420</b></div>
+    <div class="it"><span>Divine Tub<em>500 gms</em></span><b>800</b></div>
+    <div class="it"><span>Waffle Cones</span><b>30</b></div>
+   </div>
+   <div><h3>Specialty coffees<small>Hot ones</small></h3>
+    <div class="it"><span>Espresso</span><b>90</b></div><div class="it"><span>Doppio</span><b>160</b></div><div class="it"><span>Machiato</span><b>120</b></div><div class="it"><span>Cappucino</span><b>180</b></div><div class="it"><span>Latte</span><b>200</b></div><div class="it"><span>Flat White</span><b>200</b></div><div class="it"><span>Americano</span><b>180</b></div><div class="it"><span>Omioccino</span><b>220</b></div>
+   </div>
+   <div><h3>Specialty coffees<small>Cold ones</small></h3>
+    <div class="it"><span>Iced Cappuccino</span><b>200</b></div><div class="it"><span>Iced Americano</span><b>200</b></div><div class="it"><span>Iced Omioccino</span><b>240</b></div><div class="it"><span>Thicc Cold Coffee</span><b>250</b></div><div class="it"><span>Hazelnut Frappe</span><b>280</b></div><div class="it"><span>Vanilla Frappe</span><b>260</b></div><div class="it"><span>Salted Caramel Frappe</span><b>280</b></div><div class="it"><span>Pistachio Frappe</span><b>300</b></div><div class="it"><span>Affogato</span><b>250</b></div>
+   </div>
+   <div><h3>Shakes &amp; smoothies</h3>
+    <div class="it"><span>Belgian Chocolate Shake</span><b>240</b></div><div class="it"><span>Coconut &amp; Cashew Shake</span><b>250</b></div><div class="it"><span>Chikoo Overload Shake</span><b>230</b></div><div class="it"><span>Almond &amp; Dates Shake</span><b>250</b></div><div class="it"><span>Wildberry Yogurt Smoothie</span><b>250</b></div><div class="it"><span>Acai Berry Yogurt Smoothie</span><b>280</b></div>
+    <h3 style="margin-top:26px">Brownies</h3>
+    <div class="it"><span>Choco Fudge Brownie</span><b>180</b></div><div class="it"><span>Cheesecake Fudge Brownie</span><b>200</b></div><div class="it"><span>Brownie With Gelato</span><b>280</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="why" id="why">
+ <div class="wrap">
+  <h2>Gelato vs ice cream</h2>
+  <p class="lead" style="color:#c9d0de">From the chalkboard on your wall, the one guests read while they wait.</p>
+  <div class="vs">
+   <div class="h"></div><div class="h">Gelato</div><div class="h">Ice cream</div>
+   <div class="k">Texture</div><div class="g">20 to 30% air, which makes it very smooth.</div><div class="i">60 to 100% air, which gives it a harder texture.</div>
+   <div class="k">Fat</div><div class="g">Varies from 5 to 9%.</div><div class="i">A minimum of 10%.</div>
+   <div class="k">Served at</div><div class="g">−15 °C</div><div class="i">About −18 to −20 °C</div>
+  </div>
+ </div>
+</section>
+
+<section class="place" id="place">
+ <div class="wrap">
+  <h2>The place</h2>
+  <p class="lead">Orange arches, the green counter, French doors onto the garden seats on Chogm Road.</p>
+  <div class="grid">
+   <figure><img src="photos/counter.webp" alt="The O'mio counter with orange arches and the green gelato case" loading="lazy"><figcaption>The counter</figcaption></figure>
+   <figure><img src="photos/facade.webp" alt="O'mio shopfront with the teal sign and garden seating" loading="lazy"><figcaption>Chogm Road</figcaption></figure>
+   <figure><img src="photos/cup-choc.webp" alt="Chocolate gelato in an O'mio cup" loading="lazy"></figure>
+   <figure><img src="photos/waffle.webp" alt="Waffle with two scoops of gelato" loading="lazy"><figcaption>Waffle with gelato</figcaption></figure>
+   <figure><img src="photos/cold-coffee.webp" alt="O'mio cold coffee bottle" loading="lazy"><figcaption>Thicc cold coffee</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div>
+   <h2>Come by</h2>
+   <div class="open" id="open"><i></i><span id="opent">…</span></div>
+   <dl>
+    <dt>Where</dt><dd>Shop No G1, Chogm Rd, opposite Sapana Habitat, Alto Porvorim, Goa 403501</dd>
+    <dt>Hours</dt><dd>Every day, 11:30 am – 2:30 am</dd>
+    <dt>Call</dt><dd><a href="tel:+919595361839">+91 95953 61839</a></dd>
+    <dt>Guests</dt><dd>4.4 on Google, 886 reviews</dd>
+    <dt>Service</dt><dd>Dine-in, takeaway and delivery</dd>
+   </dl>
+  </div>
+  <img src="photos/night.webp" alt="O'mio lit up at night" loading="lazy">
+ </div>
+</section>
+<footer>Demo by <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a> · photos from your public Google listing · nothing on this page is sent anywhere.</footer>
+
+<script>
+const F=[
+ ['Sicilian Pistachio',.9714,.47,'#b9bf7f'],['Tender Coconut',.2429,.42,'#e8ece2'],['Strawberry',.60,.46,'#eaa9ba'],
+ ['Roasted Hazelnut',.5393,.40,'#d2b58c'],['Salted Caramel',.3429,.42,'#cf9f62'],['Tiramisu',.7357,.45,'#a8775a'],
+ ['Vanilla Bean',.1786,.42,'#efe0b4'],['Roasted Almonds',.4214,.43,'#dcc092'],['Wildberry Sorbet',.85,.49,'#cd5a7f'],
+ ['Blueberry Cheesecake',.8786,.84,'#8f7bb0'],['Serroura',.4929,.72,'#dccaa2'],['Ferrero Rocher',.3071,.70,'#8a5f49'],
+ ['Lotus Biscoff',.6857,.74,'#cf8d4e'],['Dark Chocolate',.0786,.60,'#6a4433'],['Blueberry Yogurt',.175,.65,'#b896c0']
+];
+const R=3200/1488,Z=3.4;
+const view=document.getElementById('view'),stage=document.getElementById('stage'),nameEl=document.getElementById('name'),tags=document.getElementById('tags'),lab=document.getElementById('lab');
+let cur=-1;
+const hi=new Image();hi.onload=()=>view.classList.add('hd');hi.src='photos/case.webp';
+function geom(z,px,py){const w=view.clientWidth,h=view.clientHeight;const iw=z*w,ih=iw/R;let x=w/2-px*iw,y=h/2-py*ih;x=Math.min(0,Math.max(w-iw,x));y=Math.min(0,Math.max(h-ih,y));return{iw,ih,x,y,w,h}}
+function z0(){return Math.max(1,R*view.clientHeight/view.clientWidth)}
+function paint(){let g;if(cur<0){g=geom(z0(),.5,.45)}else{const f=F[cur];g=geom(Z,f[1],f[2])}view.style.backgroundSize=g.iw+'px '+g.ih+'px';view.style.backgroundPosition=g.x+'px '+g.y+'px';view.classList.toggle('z',cur>=0);if(cur>=0){const f=F[cur],r=view.querySelector('.ring');r.style.left=(f[1]*g.iw+g.x)+'px';r.style.top=(f[2]*g.ih+g.y)+'px'}return g}
+const tagSVG='<svg viewBox="0 0 92 104" aria-hidden="true"><path d="M46 2C22 2 6 19 6 41c0 25 24 40 37 59 1.5 2.4 4.5 2.4 6 0C62 81 86 66 86 41 86 19 70 2 46 2z" fill="#151515"/></svg>';
+F.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='tag';b.setAttribute('aria-pressed','false');b.innerHTML=tagSVG+'<span>'+f[0]+'</span><i></i>';b.onclick=()=>pick(i);tags.appendChild(b)});
+function setName(t){nameEl.innerHTML=t.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)[...nameEl.children].forEach((s,k)=>s.animate([{opacity:0,transform:'translateY(.35em)'},{opacity:1,transform:'none'}],{duration:520,delay:k*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+function pick(i){cur=(i+F.length)%F.length;const f=F[cur];document.documentElement.style.setProperty('--tint',f[3]);setName(f[0]);lab.textContent=f[0]+' · tray '+(cur+1)+' of '+F.length;
+ [...tags.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));tags.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});paint()}
+document.getElementById('prev').onclick=()=>pick(cur<0?F.length-1:cur-1);
+document.getElementById('next').onclick=()=>pick(cur+1);
+view.addEventListener('click',e=>{const r=view.getBoundingClientRect();const g=paint();const px=(e.clientX-r.left-g.x)/g.iw,py=(e.clientY-r.top-g.y)/g.ih;let best=0,bd=1e9;F.forEach((f,i)=>{const d=Math.hypot((f[1]-px)*R,f[2]-py);if(d<bd){bd=d;best=i}});if(cur===best&&bd<.06){add();return}pick(best)});
+addEventListener('resize',paint);paint();
+/* cup */
+const SIZES=[['Regular',180,2],['Medium',250,3],['Large',420,3],['Divine Tub',800,3]];
+let size=0,cup=[];const cupEl=document.getElementById('cup'),scEl=document.getElementById('scoops'),szEl=document.getElementById('sizes'),price=document.getElementById('price'),count=document.getElementById('count'),note=document.getElementById('note');
+SIZES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[0]+' ₹'+s[1];b.onclick=()=>{size=i;drawCup()};szEl.appendChild(b)});
+function chipBg(el,f,d){const iw=d*Z*1.15,ih=iw/R;el.style.backgroundImage='url(photos/case-s.webp)';el.style.backgroundSize=iw+'px '+ih+'px';el.style.backgroundPosition=(d/2-f[1]*iw)+'px '+(d/2-f[2]*ih)+'px'}
+function drawCup(){const max=SIZES[size][2];if(cup.length>max){size=SIZES.findIndex(s=>s[2]>=cup.length)}
+ scEl.innerHTML='';cup.forEach((k,j)=>{const d=document.createElement('button');d.type='button';d.className='sc';d.title='Remove '+F[k][0];d.setAttribute('aria-label','Remove '+F[k][0]);chipBg(d,F[k],54);d.onclick=()=>{cup.splice(j,1);drawCup()};scEl.appendChild(d)});
+ for(let j=cup.length;j<SIZES[size][2];j++){const s=document.createElement('span');s.className='slot';scEl.appendChild(s)}
+ [...szEl.children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===size);b.disabled=SIZES[i][2]<cup.length});
+ price.textContent='₹'+SIZES[size][1];count.textContent=cup.length?cup.length+' in your cup':'';cupEl.classList.toggle('on',cup.length>0);note.classList.remove('on')}
+function add(){if(cur<0){pick(0);return}if(cup.length>=3){note.textContent='This demo takes up to 3 flavours per cup. Tap a scoop to swap it.';note.classList.add('on');cupEl.classList.add('on');return}
+ if(cup.length>=SIZES[size][2])size=SIZES.findIndex(s=>s[2]>cup.length);
+ const k=cur;cup.push(k);drawCup();const tgt=scEl.children[cup.length-1];tgt.style.visibility='hidden';
+ const vr=view.getBoundingClientRect(),tr=tgt.getBoundingClientRect();const D=150;const fl=document.createElement('div');fl.className='fly';fl.style.cssText+=';left:'+(vr.left+vr.width/2-D/2)+'px;top:'+(vr.top+vr.height/2-D/2)+'px;width:'+D+'px;height:'+D+'px';
+ const g=paint();fl.style.backgroundImage=getComputedStyle(view).backgroundImage.split(',').pop();fl.style.backgroundSize=g.iw+'px '+g.ih+'px';fl.style.backgroundPosition=(g.x-(g.w/2-D/2))+'px '+(g.y-(g.h/2-D/2))+'px';document.body.appendChild(fl);
+ const dx=tr.left+tr.width/2-(vr.left+vr.width/2),dy=tr.top+tr.height/2-(vr.top+vr.height/2),s=tr.width/D;
+ const a=fl.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-120)+'px) scale('+(1+s)/2+')',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+')'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:720,easing:'cubic-bezier(.5,0,.3,1)'});
+ a.onfinish=()=>{fl.remove();tgt.style.visibility='';tgt.animate([{transform:'scale(1.25)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}}
+document.getElementById('add').onclick=add;
+document.getElementById('go').onclick=()=>{note.innerHTML='Demo only, nothing was sent. On your real site this reaches you on WhatsApp: <b>'+SIZES[size][0]+' cup, '+cup.map(k=>F[k][0]).join(' + ')+', ₹'+SIZES[size][1]+'</b>, ready at the counter.';note.classList.add('on')};
+drawCup();
+/* open now, Goa time */
+(function st(){const n=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),m=n.getHours()*60+n.getMinutes();const open=m>=690||m<150;const hh=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+ document.getElementById('open').classList.toggle('shut',!open);document.getElementById('opent').textContent=(open?'Open now':'Opens at 11:30 am')+' · '+hh+' in Goa';setTimeout(st,60000)})();
+</script>
+</body>
+</html>
