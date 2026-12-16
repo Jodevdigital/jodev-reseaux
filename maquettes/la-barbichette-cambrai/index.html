@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Barbichette – Barbier coiffeur homme à Cambrai</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="La Barbichette, barbier coiffeur homme au 10 rue des Chaudronniers à Cambrai. Coupes, dégradés, rituels barbe. Ronan vous reçoit du lundi au samedi.">
+<meta name="theme-color" content="#0f0e0d">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#accueil" class="brand" aria-label="La Barbichette, accueil"><img src="img/wordmark.png" alt="La Barbichette" width="626" height="79"></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="#coupes">Les coupes</a>
+    <a href="#barbe">La barbe</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#salon">Le salon</a>
+    <a href="#infos">Infos</a>
+  </nav>
+  <button class="btn btn-gold btn-sm" data-book>Réserver</button>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <img class="hero-img" src="img/p024.webp" alt="Ronan taille une barbe dans le salon, devant la vitrine de la rue des Chaudronniers" width="2000" height="1334">
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <p class="kicker">Barbier · coiffeur homme · Cambrai</p>
+    <h1>Je te tiens, tu me tiens… <em>par la barbichette.</em></h1>
+    <p class="lead">Ronan vous reçoit au 10 rue des Chaudronniers : coupes, dégradés, rituels barbe à la serviette chaude. Sur rendez-vous, sans attendre.</p>
+    <div class="hero-cta">
+      <button class="btn btn-gold" data-book>Réserver un créneau</button>
+      <a class="btn btn-line" href="#coupes">Voir les coupes</a>
+    </div>
+    <ul class="hero-facts">
+      <li><strong>5,0</strong><span>427 avis clients</span></li>
+      <li><strong id="status">…</strong><span id="statusSub">horaires du salon</span></li>
+      <li><strong>dès 15 €</strong><span>coupe ou barbe</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="looks" id="coupes">
+  <div class="looks-sticky">
+    <div class="looks-head">
+      <p class="kicker">Les coupes du salon</p>
+      <h2>Même place, même lumière.<br><em>Dix coupes signées Ronan.</em></h2>
+      <p class="muted">Ce sont de vrais clients, photographiés au fauteuil. Faites défiler : chaque coupe arrive comme un passage de tondeuse, de la nuque vers le haut.</p>
+      <ol class="looks-list" id="looksList"></ol>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage">
+        <canvas id="stage" width="720" height="900" aria-label="Coupes réalisées au salon"></canvas>
+        <div class="stage-count"><span id="lkNum">01</span> / <span id="lkTot">10</span></div>
+      </div>
+      <div class="stage-cap">
+        <div>
+          <p class="cap-name" id="lkName">—</p>
+          <p class="cap-presta" id="lkPresta">—</p>
+        </div>
+        <button class="btn btn-gold btn-sm" id="lkBook">Réserver cette coupe</button>
+      </div>
+      <div class="stage-nav">
+        <button class="round" id="lkPrev" aria-label="Coupe précédente">‹</button>
+        <button class="round" id="lkNext" aria-label="Coupe suivante">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beard" id="barbe">
+  <div class="beard-photo">
+    <img src="img/p017.webp" alt="Rasage au coupe-chou après la serviette chaude" loading="lazy" width="1000" height="1000">
+  </div>
+  <div class="beard-text">
+    <p class="kicker">La barbe</p>
+    <h2>Serviette chaude, vapeur, <em>coupe-chou.</em></h2>
+    <p class="muted">Trois rituels selon le temps que vous avez. La taille se fait au peigne et aux ciseaux, les contours au rasoir, puis un soin pour finir.</p>
+    <ul class="rituals">
+      <li><div><b>La Détente du Barbier</b><span>Taille, serviette chaude, rasage, soin, vapeur</span></div><i>45 min</i><strong>31 €</strong></li>
+      <li><div><b>Rituel du Barbier</b><span>Taille, serviette chaude, rasage, soin</span></div><i>30 min</i><strong>26 €</strong></li>
+      <li><div><b>La Classique du Barbier</b><span>Taille, finition tondeuse, soin</span></div><i>15 min</i><strong>15 €</strong></li>
+      <li><div><b>Coloration barbe</b><span>Couleur et soin</span></div><i>1 h</i><strong>22 €</strong></li>
+    </ul>
+    <figure class="ba">
+      <img src="img/p062.webp" alt="Avant et après d'une taille de barbe longue au salon" loading="lazy" width="686" height="960">
+      <figcaption>Avant / après, au salon.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="carte" id="tarifs">
+  <div class="carte-head">
+    <p class="kicker">Tarifs</p>
+    <h2>La carte, <em>sans surprise.</em></h2>
+    <p class="muted">Paiement sur place. Cliquez sur une prestation pour réserver directement.</p>
+  </div>
+  <div class="carte-grid" id="carte"></div>
+</section>
+
+<section class="noel" id="noel">
+  <div class="noel-in">
+    <div class="noel-text">
+      <p class="kicker">Jusqu'au 25 décembre</p>
+      <h2>La Poke'coupe <em>de Noël.</em></h2>
+      <p>Shampoing, soin capillaire profond, coupe, rinçage et coiffage, avec un petit échantillon de produit cheveux. Chaque Poke'coupe vous inscrit au jeu-concours de Noël du salon, sans supplément.</p>
+      <div class="noel-price"><strong>25 €</strong><span>30 min · du 1er au 25 décembre</span></div>
+      <button class="btn btn-gold" data-book="Poke'coupe de Noël">Réserver ma Poke'coupe</button>
+    </div>
+    <div class="gift">
+      <figure class="gift-main"><img src="img/p065.webp" alt="Chèque cadeau La Barbichette posé devant le singe doré du salon" loading="lazy" width="720" height="960"></figure>
+      <div class="gift-side">
+        <figure><img src="img/p015.webp" alt="Coffret barbe en carton kraft avec baume, huiles et shampoing" loading="lazy" width="900" height="1200"></figure>
+        <figure><img src="img/p001.webp" alt="Produits Man Moustache et Dopp kit en vente au salon" loading="lazy" width="900" height="1200"></figure>
+      </div>
+      <p class="gift-cap">Chèque cadeau et coffrets barbe en vente au salon : l'idée cadeau toute trouvée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <div class="salon-head">
+    <p class="kicker">Le salon</p>
+    <h2>Un univers chaleureux, <em>presque familial.</em></h2>
+    <p class="muted">Fauteuil en cuir, miroir doré, bol à raser gravé au nom de la maison. On vient pour une coupe, on repart détendu.</p>
+  </div>
+  <div class="salon-grid">
+    <figure class="s1"><img src="img/p023.webp" alt="Ronan et un client souriants dans le grand miroir doré" loading="lazy" width="1000" height="1116"></figure>
+    <figure class="s2"><img src="img/p016.webp" alt="Le fauteuil de barbier en cuir camel" loading="lazy" width="1100" height="1100"></figure>
+    <figure class="s3"><img src="img/p027.webp" alt="Le bol à raser en bois gravé La Barbichette" loading="lazy" width="1200" height="800"></figure>
+    <figure class="s4"><img src="img/p038.webp" alt="Ronan au travail, reflet dans le miroir" loading="lazy" width="1100" height="1100"></figure>
+  </div>
+  <blockquote class="quote">« Excellent barbier-coiffeur ! Je recommande vivement Ronan. Très bon accueil, conseils personnalisés. »<cite>Mathieu, avis client</cite></blockquote>
+</section>
+
+<section class="infos" id="infos">
+  <div class="infos-col">
+    <img class="infos-logo" src="img/logo.png" alt="Logo La Barbichette, blaireau doré" width="839" height="592" loading="lazy">
+  </div>
+  <div class="infos-col">
+    <p class="kicker">Venir au salon</p>
+    <h2>10 rue des Chaudronniers<br><em>59400 Cambrai</em></h2>
+    <table class="hours" id="hours">
+      <tr data-d="1"><th>Lundi</th><td>9h30 – 15h30</td></tr>
+      <tr data-d="2"><th>Mardi</th><td>9h00 – 19h00</td></tr>
+      <tr data-d="3"><th>Mercredi</th><td>Fermé</td></tr>
+      <tr data-d="4"><th>Jeudi</th><td>9h00 – 19h00</td></tr>
+      <tr data-d="5"><th>Vendredi</th><td>9h00 – 19h00</td></tr>
+      <tr data-d="6"><th>Samedi</th><td>9h00 – 19h00</td></tr>
+      <tr data-d="0"><th>Dimanche</th><td>Fermé</td></tr>
+    </table>
+    <div class="infos-links">
+      <a class="btn btn-gold" href="#" data-book>Réserver en ligne</a>
+      <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=10+rue+des+Chaudronniers+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <p class="muted small">Téléphone : 03 27 73 40 68 · Instagram : ronan_labarbichette</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="img/wordmark.png" alt="La Barbichette" width="626" height="79" loading="lazy">
+  <p>Maquette de démonstration réalisée par JoDev Digital. Les réservations de cette page ne sont pas envoyées.</p>
+</footer>
+
+<div class="mbar" id="mbar">
+  <span>5,0 · 427 avis</span>
+  <button class="btn btn-gold btn-sm" data-book>Réserver</button>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" data-close aria-label="Fermer">×</button>
+    <p class="kicker">Réservation</p>
+    <h3 id="sheetTitle">Votre rendez-vous</h3>
+    <label class="f">Prestation
+      <select id="bkPresta"></select>
+    </label>
+    <p class="f-lab">Jour</p>
+    <div class="days" id="bkDays"></div>
+    <p class="f-lab">Heure</p>
+    <div class="slots" id="bkSlots"></div>
+    <div class="f2">
+      <label class="f">Prénom<input id="bkName" autocomplete="given-name" maxlength="40"></label>
+      <label class="f">Téléphone<input id="bkTel" type="tel" autocomplete="tel" maxlength="20"></label>
+    </div>
+    <div class="sum" id="bkSum"></div>
+    <button class="btn btn-gold btn-block" id="bkGo">Confirmer le rendez-vous</button>
+    <p class="muted small center">Démonstration : rien n'est envoyé.</p>
+    <div class="done" id="bkDone" hidden>
+      <img src="img/brush.png" alt="" width="365" height="492">
+      <p class="done-t">C'est noté !</p>
+      <p id="bkDoneTxt" class="muted"></p>
+      <button class="btn btn-line" data-close>Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
