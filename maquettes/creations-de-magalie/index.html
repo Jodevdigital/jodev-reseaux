@@ -120,21 +120,26 @@ h1,h2,h3{font-weight:300;text-transform:uppercase;letter-spacing:.04em;line-heig
 @media(hover:hover){.carte .plus:hover{background:var(--encre);color:var(--fond)}}
 .note-prix{text-align:center;color:var(--doux);font-weight:300;font-style:italic;margin-top:46px}
 
-/* l'atelier en vidéo, au défilement */
-.film{height:380vh;position:relative;background:#16110c}
-.scene{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
-#ecran{position:absolute;inset:0;width:100%;height:100%}
-.voile-film{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))}
-.etape{position:absolute;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));padding:0 26px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
-.etape.on{opacity:1;transform:none}
-.etape h2{font-size:clamp(24px,6vw,40px);max-width:20ch;margin:0 auto;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.etape p{font-weight:300;font-style:italic;margin-top:10px;font-size:18px}
-.etape .pil{margin-top:22px}
-.film-tete{position:absolute;top:calc(96px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:13px;letter-spacing:.24em;text-transform:uppercase;opacity:.9}
-.barre-p{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));width:120px;height:1px;background:rgba(255,255,255,.35);transform:translateX(-50%)}
-.barre-p i{display:block;height:100%;width:0;background:#fff}
-#defile{display:none}
-@media(min-width:980px){.scene canvas{left:50%!important;width:min(56vh,100%)!important;transform:translateX(-50%)}.film{background:#16110c}}
+/* la fabrication en vidéo */
+.fab{background:var(--encre);color:#f3ece1}
+.fab-grille{display:grid;gap:38px;align-items:center}
+@media(min-width:900px){.fab-grille{grid-template-columns:minmax(0,400px) 1fr;gap:80px;justify-content:center}}
+.fab-video{position:relative;aspect-ratio:9/16;max-height:82svh;margin:0 auto;width:100%;max-width:420px;overflow:hidden;border-radius:4px;background:#1a140e}
+.fab-video video{width:100%;height:100%;object-fit:cover;display:block}
+.fab-pause{position:absolute;right:12px;bottom:18px;width:44px;height:44px;border-radius:50%;background:rgba(20,14,8,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fab-pause svg{width:18px;height:18px}
+.fab-barre{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.fab-barre i{display:block;height:100%;width:0;background:#f3ece1}
+.fab h2{font-size:clamp(26px,6.2vw,38px)}
+.fab-sous{color:#bfb3a3;font-weight:300;font-style:italic;margin-top:8px}
+.fab-etapes{list-style:none;margin:28px 0 30px;border-top:1px solid rgba(243,236,225,.18)}
+section[id]{scroll-margin-top:74px}
+.fab-etapes li{cursor:pointer;padding:18px 0;border-bottom:1px solid rgba(243,236,225,.18);opacity:.55;transition:opacity .5s}
+.fab-etapes li.on{opacity:1}
+.fab-etapes b{display:block;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.fab-etapes span{font-weight:300}
+.fab .pil{background:transparent;color:#f3ece1;border-color:#f3ece1}
+@media(hover:hover){.fab .pil:hover{background:#f3ece1;color:var(--encre)}}
 
 /* comment commander */
 .cmd{display:grid;gap:50px}
@@ -286,17 +291,23 @@ footer .bas{font-size:12.5px;opacity:.7;display:flex;flex-direction:column;gap:4
   </div>
 </section>
 
-<section class="film" id="atelier-film" aria-label="De la coquille brute à la création finie, vidéo de Magalie">
-  <div class="scene">
-    <canvas id="ecran" width="540" height="960"></canvas>
-    <div class="voile-film"></div>
-    <p class="film-tete">L'atelier</p>
-    <div class="etape" data-a="0" data-b=".3"><h2>Tout commence par une coquille brute</h2><p>Récupérée plutôt que jetée.</p></div>
-    <div class="etape" data-a=".31" data-b=".5"><h2>Poncée à la main, coquille par coquille</h2></div>
-    <div class="etape" data-a=".52" data-b=".82"><h2>Peinte, vernie, bordée d'or</h2></div>
-    <div class="etape" data-a=".84" data-b="1.1"><h2>Posée sur son pied doré</h2><p>10 € l'ensemble</p><a class="pil clair" href="#creations">Voir les créations</a></div>
-    <div id="defile"></div>
-    <div class="barre-p"><i id="prog"></i></div>
+<section class="bloc fab" id="atelier-film">
+  <div class="w fab-grille">
+    <div class="fab-video">
+      <video id="fabVid" poster="img/fabrication.jpg" muted loop playsinline preload="metadata" aria-label="Vidéo de Magalie : ponçage puis pose d'une coquille renard sur son pied doré"><source src="fabrication.mp4" type="video/mp4"><source src="fabrication.webm" type="video/webm"></video>
+      <button class="fab-pause" id="fabPause" aria-label="Mettre en pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg></button>
+      <div class="fab-barre"><i id="fabProg"></i></div>
+    </div>
+    <div class="fab-texte">
+      <h2>La fabrication</h2>
+      <p class="fab-sous">Filmée par Magalie, dans son atelier.</p>
+      <ol class="fab-etapes" id="fabEtapes">
+        <li data-a="0" data-b="4.5"><b>Le ponçage</b><span>La coquille brute est poncée à la main, coquille par coquille.</span></li>
+        <li data-a="4.5" data-b="11"><b>La peinture</b><span>L'image est posée, vernie puis bordée d'or.</span></li>
+        <li data-a="11" data-b="99"><b>La pose</b><span>La coquille trouve sa place sur son pied doré. 10&nbsp;€ l'ensemble.</span></li>
+      </ol>
+      <a class="pil" href="#creations">Voir les créations</a>
+    </div>
   </div>
 </section>
 
@@ -557,18 +568,16 @@ function fiche(p){let q=1;const perso=p.b==='Personnalisable';
   $('qm').onclick=()=>{q=Math.max(1,q-1);maj()};$('qp').onclick=()=>{q++;maj()};
   $('fa').onclick=()=>{const pr=perso&&$('fp').value.trim();ajouter({key:p.id+$('ff').value+(pr||''),img:p.ph[0],t:p.t+(pr?' · '+pr:''),d:$('ff').value,p:p.p,q});fermer()};
   $('fiche').scrollTop=0;ouvrir($('fiche'))}
-/* film au défilement : images réelles des vidéos de Magalie */
-const N=115,ecran=$('ecran'),ex=ecran.getContext('2d'),imgs=new Array(N);let cour=-1;
-function src(i){return 'film/'+String(i+1).padStart(3,'0')+'.webp'}
-function charge(i){if(imgs[i])return imgs[i];const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===cour||cour<0)peindre(i,true)};imgs[i]=im;return im}
-function peindre(i,force){if(i===cour&&!force)return;let k=i;while(k>=0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;if(k<0)return;cour=i;
-  const im=imgs[k],W=ecran.width=ecran.clientWidth*Math.min(2,devicePixelRatio),H=ecran.height=ecran.clientHeight*Math.min(2,devicePixelRatio);const s=Math.max(W/im.naturalWidth,H/im.naturalHeight);ex.drawImage(im,(W-im.naturalWidth*s)/2,(H-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)}
-for(let i=0;i<N;i+=6)charge(i);setTimeout(()=>{for(let i=0;i<N;i++)charge(i)},300);
-const film=$('atelier-film'),etapes=[...document.querySelectorAll('.etape')];let pc=0,pv=0;
-function prog(){const r=film.getBoundingClientRect();const tot=film.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/tot))}
-(function tic(){pc=prog();pv+=(pc-pv)*.18;const f=Math.min(N-1,Math.round(pv*(N-1)));peindre(f);
-  etapes.forEach(e=>e.classList.toggle('on',pv>=+e.dataset.a&&pv<+e.dataset.b));$('prog').style.width=(pv*100)+'%';$('defile').style.opacity=pv>.03?0:1;requestAnimationFrame(tic)})();
-addEventListener('resize',()=>peindre(cour,true));
+/* vidéo de fabrication : lecture quand elle est visible, étapes synchronisées */
+const v=$('fabVid'),etp=[...document.querySelectorAll('#fabEtapes li')];let pauseVolontaire=false;
+new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting&&!pauseVolontaire)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()},{threshold:.35}).observe(v);
+$('fabPause').onclick=()=>{if(v.paused){pauseVolontaire=false;v.play()}else{pauseVolontaire=true;v.pause()}};
+const icoP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>',icoL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+v.addEventListener('play',()=>{$('fabPause').innerHTML=icoP;$('fabPause').setAttribute('aria-label','Mettre en pause')});
+v.addEventListener('pause',()=>{$('fabPause').innerHTML=icoL;$('fabPause').setAttribute('aria-label','Lire la vidéo')});
+v.addEventListener('timeupdate',()=>{const t=v.currentTime;etp.forEach(li=>li.classList.toggle('on',t>=+li.dataset.a&&t<+li.dataset.b));$('fabProg').style.width=(v.duration?t/v.duration*100:0)+'%'});
+etp.forEach(li=>li.onclick=()=>{v.currentTime=+li.dataset.a+.05;pauseVolontaire=false;v.play()});
+etp[0].classList.add('on');
 
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');const oc=document.createElement('canvas');oc.width=720;oc.height=829;const ox=oc.getContext('2d');
 const I=s=>{const i=new Image();i.onload=()=>dessiner();i.src=s;return i};
