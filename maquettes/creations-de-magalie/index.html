@@ -570,7 +570,8 @@ function fiche(p){let q=1;const perso=p.b==='Personnalisable';
   $('fiche').scrollTop=0;ouvrir($('fiche'))}
 /* vidéo de fabrication : lecture quand elle est visible, étapes synchronisées */
 const v=$('fabVid'),etp=[...document.querySelectorAll('#fabEtapes li')];let pauseVolontaire=false;
-new IntersectionObserver(es=>{const e=es[0];if(e.isIntersecting&&!pauseVolontaire)v.play().catch(()=>{});else if(!e.isIntersecting)v.pause()},{threshold:.35}).observe(v);
+let vuAvant=false;function voirVid(){const r=v.getBoundingClientRect(),vis=Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>r.height*.35;if(vis!==vuAvant){vuAvant=vis;if(vis&&!pauseVolontaire)v.play().catch(()=>{});else if(!vis)v.pause()}}
+let vidT=0;addEventListener('scroll',()=>{if(!vidT)vidT=requestAnimationFrame(()=>{vidT=0;voirVid()})},{passive:true});voirVid();
 $('fabPause').onclick=()=>{if(v.paused){pauseVolontaire=false;v.play()}else{pauseVolontaire=true;v.pause()}};
 const icoP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>',icoL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
 v.addEventListener('play',()=>{$('fabPause').innerHTML=icoP;$('fabPause').setAttribute('aria-label','Mettre en pause')});
