@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head><script id="demo-mail">(function(){function t(){var d=document.getElementById('demo-toast');if(!d){d=document.createElement('div');d.id='demo-toast';d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(92vw,460px);background:#111;color:#fff;font:500 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;transition:opacity .3s';document.body.appendChild(d)}d.textContent='Ceci est une démo : sur votre vrai site, les demandes de vos clients vous arriveront directement par email.';d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity='0'},4200)}Object.defineProperty(window,'__demoMail',{set:t,get:function(){return''},configurable:true});var o=window.open;window.open=function(u){if(String(u||'').indexOf('mailto:')===0){t();return null}return o.apply(window,arguments)};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(a){e.preventDefault();e.stopImmediatePropagation();t()}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&String(f.getAttribute('action')||'').indexOf('mailto:')===0){e.preventDefault();t()}},true)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Restaurant du Musée Matisse · Le Cateau-Cambrésis</title>
+<meta name="description" content="Le Restaurant du Musée Matisse, 17 place du Commandant Édouard Richez au Cateau-Cambrésis : welshs, entrecôte, tartare, burger au Maroilles, andouillette médaillée d'or, moules du vendredi. En face du musée, terrasse sur la place.">
+<meta name="theme-color" content="#1f3fbf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bleu:#1f3fbf;--bleu2:#16308f;--corail:#e8543a;--jaune:#f6c52e;--vert:#25875a;--rose:#f3a6b5;
+  --papier:#ffffff;--gris:#f3f2ef;--encre:#16161d;--mute:#5d5d6b;--ligne:rgba(22,22,29,.12);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--papier);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.h{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.sur{font-size:14px;font-weight:700;color:#c23f27}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.b{background:var(--bleu);color:#fff}
+.btn.b:hover{background:var(--bleu2)}
+.btn.o{box-shadow:inset 0 0 0 1.5px var(--encre);background:transparent}
+.btn.o:hover{background:var(--encre);color:#fff}
+:focus-visible{outline:2.5px solid var(--corail);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.plein{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--ligne)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{font-family:'Gloock';font-weight:400;font-size:19px;line-height:1;display:block}
+.logo small{font-size:12px;color:var(--mute);display:block;margin-top:4px}
+nav.menu{display:flex;gap:26px;font-size:15px;font-weight:600}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{opacity:1}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media (max-width:900px){nav.menu{display:none}}
+
+/* hero papier découpé */
+.hero{padding:118px 0 70px;position:relative;overflow-x:clip}
+.kick{font-size:16px;color:var(--mute)}
+.hero-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px)}
+.hero h1 em{font-style:normal;color:var(--bleu)}
+.hero .lead{margin-top:18px;font-size:19px;color:var(--mute);max-width:500px}
+.etat{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:600;font-size:15px}
+.etat i{width:10px;height:10px;border-radius:50%;background:#a4a4ad}
+.etat.ouvert i{background:var(--vert);box-shadow:0 0 0 4px rgba(37,135,90,.2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.avis{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;color:var(--mute)}
+.avis b{font-size:22px;color:var(--encre);font-weight:800}
+.scene{position:relative;aspect-ratio:1/1}
+.scene .photo{position:absolute;inset:9% 7% 11% 9%;border-radius:28px;overflow:hidden;z-index:2;box-shadow:0 30px 60px -30px rgba(22,22,29,.5)}
+.scene .photo img{width:100%;height:100%;object-fit:cover}
+.forme{position:absolute;z-index:1;transition:transform 1.4s var(--ease)}
+.forme.dessus{z-index:3}
+.f1{width:42%;left:-4%;top:-2%;color:var(--bleu)}
+.f2{width:30%;right:-4%;top:4%;color:var(--jaune)}
+.f3{width:34%;right:-2%;bottom:-3%;color:var(--corail)}
+.f4{width:20%;left:2%;bottom:4%;color:var(--vert)}
+.f5{width:13%;right:10%;bottom:16%;color:var(--rose)}
+.f6{width:10%;left:16%;top:12%;color:#fff}
+.forme svg{width:100%;height:auto;display:block}
+.scene.pret .f1{transform:rotate(-8deg)}.scene.pret .f2{transform:rotate(12deg)}.scene.pret .f3{transform:rotate(-6deg)}.scene.pret .f4{transform:rotate(14deg)}
+.scene .f1,.scene .f2,.scene .f3,.scene .f4{transform:scale(.6) rotate(-30deg)}
+@media (max-width:900px){.hero-g{grid-template-columns:1fr;gap:30px}.hero{padding-top:100px}}
+
+/* bande musée */
+.musee{background:var(--bleu);color:#fff;padding:20px 0}
+.musee .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;font-weight:600}
+.musee span{opacity:.9}
+
+/* table : la carte en images */
+.table{padding:110px 0;overflow-x:clip}
+.table .tete{max-width:680px}
+.table h2{font-size:clamp(34px,4.6vw,62px)}
+.table .tete p{color:var(--mute);margin-top:12px}
+.table-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;margin-top:48px;align-items:start}
+.plats-l{list-style:none;counter-reset:p;border-top:1px solid var(--ligne)}
+.plats-l li{border-bottom:1px solid var(--ligne)}
+.pl{counter-increment:p;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;width:100%;padding:22px 0;background:none;border:0;text-align:left;cursor:pointer}
+.pl::before{content:counter(p,decimal-leading-zero);font-size:13px;font-weight:700;color:#8a8a96;transition:color .3s}
+.pl b{font-family:'Gloock',Georgia,serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.1;transition:color .35s,transform .5s var(--ease);display:block}
+.pl .px{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.pl small{grid-column:2/4;color:var(--mute);font-size:15px}
+.pl[aria-pressed="true"] b{color:var(--bleu);transform:translateX(10px)}
+.pl[aria-pressed="true"]::before{color:var(--corail)}
+.pl:hover b{transform:translateX(10px)}
+.cadre{position:sticky;top:100px}
+.cadre .fond{position:absolute;inset:22% 26% -8% -10%;z-index:0;transition:transform 1.1s var(--ease),color .6s}
+.cadre .fond svg{width:100%;height:100%;display:block}
+.vitre{position:relative;z-index:1;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--gris);box-shadow:0 40px 70px -40px rgba(22,22,29,.55)}
+.vitre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1s var(--ease),transform 1.4s var(--ease)}
+.vitre img.on{clip-path:inset(0 0 0 0);transform:scale(1);z-index:2}
+.vitre img.sort{clip-path:inset(0 0 0 0);transform:scale(1);z-index:1}
+.legende{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;font-weight:700;font-size:15px}
+.legende span:last-child{color:var(--bleu);white-space:nowrap}
+@media (max-width:900px){
+ .table-g{grid-template-columns:1fr;gap:28px}
+ .cadre{order:-1;top:72px;z-index:5;background:var(--papier);padding:10px 0 14px;box-shadow:0 18px 18px -18px rgba(22,22,29,.25)}
+ .vitre{aspect-ratio:16/11;max-width:420px;margin-inline:auto}
+ .cadre .fond{display:none}
+ .pl{padding:18px 0}
+}
+
+/* carte */
+.carte{padding:0 0 110px}
+.carte .tete{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.carte h2{font-size:clamp(34px,4.4vw,58px)}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.onglets button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ligne);background:#fff;font-weight:700;cursor:pointer}
+.onglets button[aria-selected="true"]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.plats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin-top:26px}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:16px 0;border-bottom:1px solid var(--ligne)}
+.ligne b{font-size:17px}
+.ligne .px{font-weight:800;color:var(--bleu)}
+.ligne small{color:var(--mute);font-size:14px;grid-column:1/-1}
+.ligne i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#fdf0c7;margin-left:8px;vertical-align:2px}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){.plats{grid-template-columns:1fr}}
+
+/* galerie */
+.galerie{padding:0 0 110px}
+.mosaique{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px}
+.mosaique figure{position:relative;border-radius:20px;overflow:hidden}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mosaique figure:hover img{transform:scale(1.04)}
+.mosaique figcaption{position:absolute;left:10px;bottom:10px;background:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.g1{grid-row:span 2}.g4{grid-row:span 2}
+@media (max-width:860px){.mosaique{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+
+/* venir */
+.venir{background:var(--gris);padding:100px 0}
+.venir-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.venir h2{font-size:clamp(34px,4.4vw,56px)}
+.venir p{color:var(--mute);margin-top:14px;max-width:480px}
+.horaires{background:#fff;border-radius:22px;overflow:hidden}
+.horaires div{display:grid;grid-template-columns:120px 1fr;padding:13px 20px;border-top:1px solid var(--ligne);font-size:15px}
+.horaires div:first-child{border-top:0}
+.horaires .auj{background:#eef1fc;font-weight:700}
+.horaires .f{color:#9a9aa5}
+.contact{display:grid;gap:6px;margin-top:22px}
+.contact a{font-weight:600}
+@media (max-width:860px){.venir-g{grid-template-columns:1fr}}
+
+footer{padding:44px 0 30px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px;color:var(--mute)}
+.demo{margin-top:20px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* === site cinéma : traversée de la place, en vraies photos === */
+.cine{position:relative;height:900vh;background:var(--papier)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--papier);color:var(--encre)}
+.plans{position:absolute;top:50%;right:max(20px,calc((100vw - 1200px)/2));height:min(80vh,820px);aspect-ratio:4/5;transform:translateY(-46%);border-radius:26px;overflow:hidden;background:var(--gris);box-shadow:0 50px 90px -50px rgba(22,22,29,.6);isolation:isolate}
+.plans img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden}
+.voile{display:none}
+.txt,.fin{position:absolute;left:max(20px,calc((100vw - 1200px)/2));width:min(500px,calc(100vw - min(80vh,820px)*.8 - 120px));top:50%;transform:translateY(-40%)}
+.txt{height:340px;pointer-events:none}
+.txt .l{position:absolute;inset:0 auto auto 0;opacity:0;will-change:transform,opacity}
+.txt .l small{display:block;font-size:14px;font-weight:700;color:#c23f27;margin-bottom:14px}
+.txt .l b{display:block;font-family:'Gloock',Georgia,serif;font-weight:400;font-size:clamp(44px,5.2vw,84px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.txt .l span{display:block;margin-top:18px;font-size:18px;color:var(--mute);max-width:400px}
+.fin{opacity:0;visibility:hidden}
+.fin.on{visibility:visible}
+.fin h1{font-size:clamp(46px,5.4vw,88px)}
+.fin h1 em{font-style:normal;color:var(--bleu)}
+.kick-c{font-size:14px;font-weight:700;color:#c23f27;margin-bottom:14px}
+.btn.o-c{box-shadow:inset 0 0 0 1.5px var(--encre);background:transparent}
+.btn.o-c:hover{background:var(--encre);color:#fff}
+.barre{position:absolute;left:max(20px,calc((100vw - 1200px)/2));width:min(500px,calc(100vw - min(80vh,820px)*.8 - 120px));bottom:clamp(28px,6vh,56px);height:2px;background:var(--ligne)}
+.barre i{display:block;height:100%;width:100%;background:var(--bleu);transform-origin:0 50%;transform:scaleX(0)}
+.defile{position:absolute;left:max(20px,calc((100vw - 1200px)/2));bottom:calc(clamp(28px,6vh,56px) + 14px);font-size:13px;font-weight:600;color:var(--mute);transition:opacity .4s}
+@media (max-width:899px){
+ .cine{height:760vh}
+ .stage{background:#111;color:#fff}
+ .plans{inset:0;top:0;right:0;height:auto;aspect-ratio:auto;transform:none;border-radius:0;box-shadow:none}
+ .voile{display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,14,.5) 0,rgba(10,10,14,0) 22%,rgba(10,10,14,0) 48%,rgba(10,10,14,.82) 100%)}
+ .txt,.fin{left:20px;right:20px;width:auto;top:auto;bottom:74px;transform:none}
+ .txt{height:auto;min-height:190px}
+ .txt .l{inset:auto 0 0 0}
+ .txt .l small,.kick-c{color:#ffd9cf}
+ .txt .l b{font-size:clamp(38px,11vw,54px)}
+ .txt .l span{color:rgba(255,255,255,.86);font-size:16px}
+ .fin h1 em{color:#fff}
+ .fin .etat{color:#fff}
+ .btn.o-c{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+ .barre{left:20px;right:20px;width:auto;bottom:34px;background:rgba(255,255,255,.25)}
+ .barre i{background:#fff}
+ .defile{display:none}
+ header.sur-cine:not(.plein) .logo b,header.sur-cine:not(.plein) .logo small,header.sur-cine:not(.plein) nav.menu a{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.cine{height:auto}.stage{position:relative;height:auto;padding:130px 0 80px}.plans,.voile,.txt,.barre,.defile{display:none}.fin{position:relative;inset:auto;left:auto;top:auto;transform:none;opacity:1;visibility:visible;width:min(1200px,100% - 40px);margin:auto}.stage{background:var(--papier);color:var(--encre)}}
+
+</style>
+</head>
+<body>
+<header id="hd" class="sur-cine">
+  <div class="w hd">
+    <a class="logo" href="#top" aria-label="Restaurant du Musée Matisse, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6c8-4 18 2 22 8s4 16-4 20-20 2-24-6S0 10 8 6z" fill="#1f3fbf"/><path d="M14 13c3 1 4 5 2 8s-1 7 3 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Restaurant du Musée Matisse</b><small>Le Cateau-Cambrésis</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#assiettes">Les plats</a>
+      <a href="#carte">La carte</a>
+      <a href="#photos">En images</a>
+      <a href="#venir">Horaires</a>
+    </nav>
+    <a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="cine" id="cine" aria-label="Visite du restaurant en images">
+  <div class="stage" id="stage">
+    <div class="plans" id="plans"></div>
+    <div class="voile"></div>
+    <div class="txt" id="txt" aria-live="off"></div>
+    <div class="fin" id="fin">
+      <p class="kick-c">17 place du Commandant Richez · Le Cateau-Cambrésis</p>
+      <h1 class="h">Une table <em>en face du musée.</em></h1>
+      <div class="etat" id="etat"><i></i><span>…</span></div>
+      <div class="ctas">
+        <a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver une table</a>
+        <a class="btn o-c" href="#assiettes">Voir la carte</a>
+      </div>
+    </div>
+    <div class="barre" aria-hidden="true"><i id="barre"></i></div>
+    <p class="defile" id="defile" aria-hidden="true">Faites défiler</p>
+  </div>
+</section>
+
+
+<div class="musee"><div class="w"><span>Juste en face du musée départemental Matisse</span><span>Terrasse sur la place</span><span>Café dès 9 h</span><span>Ouvert jusqu'à 23 h le vendredi et le samedi</span></div></div>
+
+<section class="table" id="assiettes">
+  <div class="w">
+    <div class="tete rv">
+      <p class="sur">Avant ou après le musée</p>
+      <h2 class="h">Ce qu'on vient manger en face de Matisse.</h2>
+      <p>Les vraies assiettes de la maison, photographiées en salle et en terrasse. Passez sur un plat pour le voir arriver sur la table.</p>
+    </div>
+    <div class="table-g">
+      <ol class="plats-l rv" id="plats-l"></ol>
+      <div class="cadre rv" aria-live="polite">
+        <div class="fond" id="fond" aria-hidden="true"><svg viewBox="0 0 200 200" preserveAspectRatio="none"><path fill="currentColor" d="M100 6c16 18 10 40 32 46s50-6 60 16-18 34-14 56 28 38 8 54-40-8-60 0-32 30-54 16 6-38-10-54S-2 126 8 102s38-14 44-36S82-10 100 6z"/></svg></div>
+        <div class="vitre" id="vitre"><div class="legende"><span id="lg-n"></span><span id="lg-p"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="w">
+    <div class="tete rv">
+      <h2 class="h">La carte</h2>
+      <p class="note">Frites ou salade avec les plats. Les moules, c'est le vendredi.</p>
+    </div>
+    <div class="onglets" role="tablist" id="onglets"></div>
+    <div class="plats" id="plats" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="galerie" id="photos">
+  <div class="w">
+    <div class="mosaique rv">
+      <figure class="g1"><img src="../photos/terrasse.webp" alt="La terrasse du restaurant devant les façades en briques de la place" loading="lazy"><figcaption>La terrasse</figcaption></figure>
+      <figure><img src="../photos/tartare.webp" alt="Tartare de bœuf au jaune d'œuf et frites" loading="lazy"><figcaption>Tartare</figcaption></figure>
+      <figure><img src="../photos/burger.webp" alt="Burger servi avec frites" loading="lazy"><figcaption>Burger</figcaption></figure>
+      <figure class="g4"><img src="../photos/musee.webp" alt="Le palais Fénelon qui abrite le musée Matisse, avec sa fontaine" loading="lazy"><figcaption>Le musée, en face</figcaption></figure>
+      <figure><img src="../photos/cochonnailles.webp" alt="Assiette de charcuterie et fromage à partager" loading="lazy"><figcaption>À partager</figcaption></figure>
+      <figure><img src="../photos/moelleux.webp" alt="Dessert au chocolat, chantilly et glace" loading="lazy"><figcaption>Les desserts</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="w venir-g">
+    <div class="rv">
+      <p class="sur">Nous trouver</p>
+      <h2 class="h">Sur la place, en face du musée.</h2>
+      <p>Réservez en ligne en deux clics, ou passez prendre un café dès 9 h.</p>
+      <div class="contact">
+        <span>17 place du Commandant Édouard Richez, 59360 Le Cateau-Cambrésis</span>
+        <a href="tel:+33327840265">03 27 84 02 65</a>
+        <a href="mailto:demo">adresse masquée (démo)</a>
+      </div>
+      <div class="ctas"><a class="btn b" href="https://app.viteunetable.com/fr/reservation/restaurant-du-musee-matisse/" target="_blank" rel="noopener">Réserver une table</a></div>
+    </div>
+    <div class="horaires rv" id="horaires"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="ft"><span>Restaurant du Musée Matisse · Le Cateau-Cambrésis</span><span>03 27 84 02 65</span></div>
+    <p class="demo">Maquette de démonstration réalisée par JoDev Digital. Photos et carte : Restaurant du Musée Matisse. Les formes colorées sont un clin d'œil à la technique des papiers découpés, pas des œuvres du musée.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  
+
+  // la carte en images (vraies photos de la maison)
+  var P=[
+    {n:'Entrecôte de bœuf',p:'24,00 €',d:'Pièce d\'environ 350 g, frites et salade',i:'entrecote',a:'Entrecôte de bœuf servie avec frites, salade et sauce'},
+    {n:'Véritable tartare de bœuf',p:'17,90 €',d:'Taillé au couteau, kimchi, jaune d\'œuf',i:'tartare',a:'Tartare de bœuf au jaune d\'œuf et frites'},
+    {n:'Burger au Maroilles',p:'16,90 €',d:'Steak 180 g, bacon, Maroilles fondu, oignons crispy',i:'burger',a:'Burger au Maroilles avec frites'},
+    {n:'Pavé de bœuf',p:'19,50 €',d:'Cœur de rumsteck 180 g',i:'pave',a:'Pavé de bœuf grillé avec frites et légumes'},
+    {n:'Tarte au Maroilles',p:'7,50 €',d:'En entrée, avec sa salade',i:'tarte-maroilles',a:'Tarte au Maroilles avec salade et frites'},
+    {n:'Assiette de cochonnailles',p:'7,50 €',d:'Charcuterie et fromage, à partager ou pas',i:'cochonnailles',a:'Assiette de charcuterie et de fromage'},
+    {n:'Et pour finir…',p:'Desserts',d:'Moelleux au chocolat, coupes glacées, gourmandises',i:'moelleux',a:'Moelleux au chocolat, chantilly et glace'}
+  ];
+  var TEINTES=['var(--bleu)','var(--jaune)','var(--corail)','var(--vert)','var(--rose)','var(--bleu)','var(--jaune)'];
+  var ol=document.getElementById('plats-l'),vt=document.getElementById('vitre'),fond=document.getElementById('fond'),cur=-1,imgs=[];
+  P.forEach(function(x,k){
+    var im=new Image();im.src='../photos/'+x.i+'.webp';im.alt=x.a;im.decoding='async';vt.insertBefore(im,vt.firstChild);imgs.push(im);
+    var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='pl';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<b>'+x.n+'</b><span class="px">'+x.p+'</span><small>'+x.d+'</small>';
+    b.addEventListener('click',function(){voir(k)});
+    b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)voir(k)});
+    b.addEventListener('focus',function(){voir(k)});
+    li.appendChild(b);ol.appendChild(li)});
+  function voir(k){if(k===cur)return;var prev=cur;cur=k;
+    ol.querySelectorAll('.pl').forEach(function(b,j){b.setAttribute('aria-pressed',j===k?'true':'false')});
+    imgs.forEach(function(im,j){im.classList.remove('sort');if(j===prev)im.classList.add('sort');if(j!==k)im.classList.remove('on')});
+    void imgs[k].offsetWidth;imgs[k].classList.add('on');
+    setTimeout(function(){if(cur===k&&prev>=0)imgs[prev].classList.remove('sort')},1050);
+    document.getElementById('lg-n').textContent=P[k].n;document.getElementById('lg-p').textContent=P[k].p;
+    fond.style.color=TEINTES[k];fond.style.transform='rotate('+((k%2?1:-1)*(4+k*3))+'deg) scale('+(1+(k%3)*.02)+')';
+  }
+  voir(0);
+  // sur téléphone : le plat qui passe sous la photo s'affiche tout seul
+  if(!matchMedia('(hover:hover)').matches&&'IntersectionObserver' in window){
+    var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){voir([].indexOf.call(ol.querySelectorAll('.pl'),e.target))}})},{rootMargin:'-62% 0px -30% 0px'});
+    ol.querySelectorAll('.pl').forEach(function(b){io3.observe(b)});
+  }
+
+  var W=[
+    {n:'Welsh simple',p:'18,50',d:'Pain complet, jambon, cheddar'},
+    {n:'Welsh complet',p:'19,50',d:'Pain complet, jambon, cheddar, œuf au plat'},
+    {n:'Welsh royal',p:'20,50',d:'Pain complet, jambon, cheddar, steak haché, œuf au plat'},
+    {n:'Welsh au Maroilles',p:'19,50',d:'Pain complet, jambon, cheddar, Maroilles'},
+    {n:'Welsh burger',p:'20,50',d:'Burger au cheddar, gratiné au cheddar, œuf au plat'},
+    {n:'Welsh végétarien',p:'18,50',d:'Pain complet, champignons, cheddar'}
+  ];
+  // carte
+  var CARTE={
+    'Entrées':[['Œufs cocotte au Maroilles','7,50'],['Tartare aux 2 saumons et ananas','9,50'],['Tarte au Maroilles','7,50'],['Assiette de cochonnailles','7,50'],['Duo de toasts chauds','7,50'],['Burrata royale','9,50'],['Planche à partager','10,00']],
+    'Viandes':[['Pavé de bœuf','19,50','Cœur de rumsteck 180 g'],['Entrecôte de bœuf','24,00','Pièce d\'environ 350 g'],['Bavette d\'aloyau','18,50','Pièce d\'environ 160 g'],['Véritable tartare de bœuf au kimchi','17,90','Taillé au couteau, condiments, sésame'],['Burger au Maroilles','16,90','Steak 180 g, bacon, Maroilles, oignons crispy'],['Andouillette au beurre persillé','19,50','Andouillette à la fraise de veau, « Médaillé d\'or »','or'],['Carbonade de joue de porc','18,50','Recette du chef Guy Dauchez','chef'],['Potjevleesch','18,50','Frites, salade'],['Assiette de kebab végétarien','18,90','Protéines de blé et de pois'],['Burger végétarien','16,90','Galette de légumes, sauce au choix']],
+    'Poissons':[['Tartare aux 2 saumons et ananas','19,50'],['Pavé de saumon rôti','19,50'],['Dos de cabillaud en croûte de chorizo','18,50']],
+    'Le vendredi':[['Moules marinières','15,50'],['Moules au Maroilles','17,00'],['Moules au chorizo','17,00']]
+  };
+  var on=document.getElementById('onglets'),pl=document.getElementById('plats');
+  function montre(cat,b){on.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');
+    pl.innerHTML=CARTE[cat].map(function(p){var t=p[3]==='or'?'<i>Médaille d\'or</i>':p[3]==='chef'?'<i>Recette du chef</i>':'';return '<div class="ligne"><b>'+p[0]+t+'</b><span class="px">'+p[1]+' €</span>'+(p[2]?'<small>'+p[2]+'</small>':'')+'</div>'}).join('')}
+  Object.keys(CARTE).forEach(function(cat,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=cat;b.addEventListener('click',function(){montre(cat,b)});on.appendChild(b);if(i===1)montre(cat,b)});
+  var wb=document.createElement('button');wb.type='button';wb.setAttribute('role','tab');wb.textContent='Welshs';wb.addEventListener('click',function(){pl.innerHTML=W.map(function(w){return '<div class="ligne"><b>'+w.n+'</b><span class="px">'+w.p+' €</span><small>'+w.d+'</small></div>'}).join('');on.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});wb.setAttribute('aria-selected','true')});on.insertBefore(wb,on.children[2]);
+
+  // horaires réels (0 = dimanche), en minutes
+  var H={0:[540,990],1:null,2:[540,1020],3:[540,900],4:[540,900],5:[540,1380],6:[540,1380]};
+  var NOMS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  function hh(m){var h=Math.floor(m/60),mn=m%60;return h+' h'+(mn?' '+mn:'')}
+  var auj=new Date().getDay();
+  document.getElementById('horaires').innerHTML=[1,2,3,4,5,6,0].map(function(j){var h=H[j];return '<div'+(j===auj?' class="auj"':'')+'><span>'+NOMS[j]+'</span><span'+(h?'':' class="f"')+'>'+(h?hh(h[0])+' – '+hh(h[1]):'Fermé')+'</span></div>'}).join('');
+  (function(){var n=new Date(),m=n.getHours()*60+n.getMinutes(),d=n.getDay(),h=H[d],el=document.getElementById('etat'),s=el.querySelector('span');
+    if(h&&m>=h[0]&&m<h[1]){el.classList.add('ouvert');s.textContent='Ouvert, jusqu\'à '+hh(h[1])}
+    else{for(var i=0;i<8;i++){var j=(d+i)%7;if(!H[j])continue;if(i===0&&m>=H[j][0])continue;s.textContent='Fermé · on rouvre '+(i===0?"aujourd'hui":i===1?'demain':NOMS[j].toLowerCase())+' à '+hh(H[j][0]);break}}})();
+
+  var hd=document.getElementById('hd');function sc(){var c=document.getElementById('cine');hd.classList.toggle('plein',c?c.getBoundingClientRect().bottom<80:scrollY>30)}addEventListener('scroll',sc,{passive:true});sc();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+})();
+</script>
+<script>
+/* site cinéma : une traversée de la place pilotée par le défilement, uniquement avec les vraies photos de la maison */
+(function(){
+  var cine=document.getElementById('cine'),plans=document.getElementById('plans'),txt=document.getElementById('txt'),fin=document.getElementById('fin'),barre=document.getElementById('barre'),defile=document.getElementById('defile'),hd=document.getElementById('hd');
+  var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // chaque plan : photo, point de visée (où la caméra avance), zoom de départ et d'arrivée, texte
+  var S=[
+    {i:'musee',fx:50,fy:58,z0:1.02,z1:1.32,t:'Le Cateau-Cambrésis',b:'Face au musée Matisse.',s:'Le palais Fénelon, sa fontaine, sa place pavée.'},
+    {i:'portail',fx:50,fy:62,z0:1.0,z1:1.45,t:'On traverse la place',b:'Juste en face,',s:''},
+    {i:'terrasse',fx:46,fy:72,z0:1.02,z1:1.4,t:'17 place du Commandant Richez',b:'une terrasse au soleil.',s:'Café dès 9 h, cuisine maison du Nord.'},
+    {i:'table',fx:52,fy:56,z0:1.0,z1:1.38,t:'Installez-vous',b:'Votre table est dressée.',s:''},
+    {i:'carbonade',fx:62,fy:44,z0:1.22,z1:1.0,t:'Spécialité du Nord · 18,50 €',b:'Carbonade de joue de porc.',s:'La recette du chef Guy Dauchez.'},
+    {i:'tarte-maroilles',fx:44,fy:62,z0:1.2,z1:1.0,t:'En entrée · 7,50 €',b:'Tarte au Maroilles.',s:''},
+    {i:'entrecote',fx:62,fy:62,z0:1.2,z1:1.0,t:'Environ 350 g · 24,00 €',b:'L’entrecôte.',s:'Frites, salade et sa sauce.'},
+    {i:'moelleux',fx:48,fy:52,z0:1.22,z1:1.0,t:'Pour finir',b:'Moelleux au chocolat.',s:''},
+    {i:'facade-2',fx:50,fy:50,z0:1.12,z1:1.0,fin:true}
+  ];
+  var N=S.length,imgs=[],lab=[];
+  S.forEach(function(s,k){
+    var im=new Image();im.src='../photos/'+s.i+'.webp';im.alt='';im.decoding='async';if(k<3)im.fetchPriority='high';
+    im.style.objectPosition=s.fx+'% '+s.fy+'%';im.style.transformOrigin=s.fx+'% '+s.fy+'%';plans.appendChild(im);imgs.push(im);
+    if(!s.fin){var d=document.createElement('div');d.className='l';d.innerHTML='<small>'+s.t+'</small><b>'+s.b+'</b>'+(s.s?'<span>'+s.s+'</span>':'');txt.appendChild(d);lab.push(d)}else lab.push(null);
+  });
+  if(reduit){imgs[N-1].style.opacity=1;return}
+  function cl(x){return x<0?0:x>1?1:x}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  var X=.2; // part de chaque plan consacrée au fondu enchaîné
+  var dernier=-1,raf=0;
+  function rendu(){
+    raf=0;
+    var r=cine.getBoundingClientRect(),h=r.height-innerHeight,p=cl(-r.top/(h||1));
+    if(Math.abs(p-dernier)<.0004)return;dernier=p;
+    var f=p*(N-.45); // position continue entre les plans
+    for(var k=0;k<N;k++){
+      var s=S[k],d=f-k,op,z,bl=0;
+      // la caméra avance dans le plan k pendant d = -X (il apparaît) jusqu'à d = 1 (il est recouvert)
+      var t=cl((d+X)/(1+X));z=s.z0+(s.z1-s.z0)*ease(t);
+      if(d<-X||d>1.001)op=0;
+      else if(d<0){var a=(d+X)/X;op=k===0?1:ease(a);bl=k===0?0:(1-a)*4}
+      else op=1;
+      if(k===0&&d<0)op=1;
+      if(d>1-X){z*=1+ease(cl((d-(1-X))/X))*.12}
+      var im=imgs[k];
+      im.style.opacity=op.toFixed(3);
+      im.style.visibility=op>0?'visible':'hidden';
+      im.style.transform='scale('+z.toFixed(4)+')';
+      im.style.filter=bl>.05?'blur('+bl.toFixed(2)+'px)':'none';
+      im.style.zIndex=k;
+      var L=lab[k];
+      if(L){var m=d<0?cl((d+.12)/.12):1-cl((d-.8)/.12);if(k===0&&d<0)m=1;L.style.opacity=m.toFixed(3);L.style.transform='translate3d(0,'+((1-m)*(d<.4?24:-14)).toFixed(1)+'px,0)'}
+    }
+    var fo=cl((f-(N-1.08))/.16);fin.style.opacity=fo.toFixed(3);fin.classList.toggle('on',fo>.02);fin.style.marginTop=((1-fo)*24).toFixed(1)+'px';
+    barre.style.transform='scaleX('+p.toFixed(4)+')';
+    defile.style.opacity=p>.02?0:.8;
+    hd.classList.toggle('sur-cine',r.bottom>80);
+  }
+  function demande(){if(!raf)raf=requestAnimationFrame(rendu)}
+  addEventListener('scroll',demande,{passive:true});addEventListener('resize',function(){dernier=-1;demande()});
+  rendu();
+})();
+</script>
+</body>
+</html>
