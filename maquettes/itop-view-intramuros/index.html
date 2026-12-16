@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>i-Top View Cafe and Restaurant · Intramuros, Manila</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A café under the wisteria on the 4th floor of the Intramall Building, Intramuros. Coffee, bistro plates, birthdays, buffets, club nights and The Coffee Lounge workshops.">
+<meta name="theme-color" content="#FE955E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter+Tight:wght@500;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--or:#FE955E;--or2:#f07c40;--ink:#231d1a;--cream:#f7f1ea;--taupe:#8b7a69;--teal:#1d6b66;--red:#9f1d22;--line:rgba(35,29,26,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:hidden}
+::selection{background:var(--or);color:#fff}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+.demo{background:#111;color:#ddd;font-size:.75rem;text-align:center;padding:.5rem 1rem}
+.demo b{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+
+/* header */
+header{position:absolute;left:0;right:0;z-index:20;color:#fff}
+header .wrap{display:flex;align-items:center;gap:1.4rem;padding-top:1.1rem;padding-bottom:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:#fff}
+.badge{width:52px;height:52px;background:var(--or);display:grid;place-items:center;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.badge img{width:34px}
+.brand b{display:block;font-weight:700;font-size:1.15rem;letter-spacing:.01em}
+.brand small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+header nav{margin-left:auto;display:flex;gap:1.6rem;font-weight:500;font-size:.88rem}
+header nav a{color:#fff;text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hcta{background:var(--or);color:#fff;text-decoration:none;font-weight:600;font-size:.86rem;padding:.7rem 1.05rem;border-radius:3px}
+
+/* hero */
+.hero{position:relative;height:min(100svh,980px);min-height:620px;overflow:hidden;background:#3b2f2a}
+.hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%}
+.hero .fallback{object-fit:cover;object-position:50% 0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0,transparent 17%,transparent 40%,rgba(20,14,11,.55) 62%,rgba(20,14,11,.9) 100%),linear-gradient(90deg,rgba(20,14,11,.45),transparent 60%);pointer-events:none}
+.hero .txt{position:absolute;left:0;right:0;bottom:clamp(2rem,6vh,4rem);z-index:2;color:#fff}
+.hero h1{font-weight:700;font-size:clamp(2.1rem,5.3vw,4.4rem);line-height:1.04;letter-spacing:-.02em;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{max-width:36rem;margin-top:1rem;font-size:clamp(.95rem,1.3vw,1.08rem);color:#f1e7df}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin-top:1.6rem}
+.btn{display:inline-block;background:var(--or);color:#fff;text-decoration:none;font-weight:600;padding:.95rem 1.3rem;border-radius:3px;border:0;cursor:pointer}
+.btn.line{background:transparent;border:1px solid rgba(255,255,255,.7)}
+.hint{font-size:.8rem;color:#e9ddd4;display:flex;align-items:center;gap:.5rem}
+.hint i{display:inline-block;width:26px;height:1px;background:currentColor}
+
+/* hall */
+.hall{padding:clamp(4rem,9vw,7rem) 0}
+.hall .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,4rem);align-items:end}
+h2{font-weight:700;font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:1.05rem;margin-top:1.1rem;color:#4a3f39;max-width:34rem}
+.facts{margin-top:2rem;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#8a7c73;padding-top:.2rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pair img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pair img:last-child{margin-top:3rem}
+
+/* planner */
+.plan{background:#fff;padding:clamp(4rem,9vw,7rem) 0;border-top:1px solid var(--line)}
+.plan .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.plan .head p{max-width:30rem;color:#5a4e47}
+.occ{display:flex;flex-wrap:wrap;gap:.5rem;margin:2.2rem 0 1.4rem}
+.occ button{border:1px solid var(--line);background:var(--cream);padding:.65rem 1rem;border-radius:40px;cursor:pointer;font-weight:500;font-size:.9rem}
+.occ button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:#ddd}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.photo img.on{opacity:1}
+.photo .cap{position:absolute;left:1rem;bottom:1rem;background:rgba(20,14,11,.72);color:#fff;font-size:.8rem;padding:.45rem .7rem;border-radius:2px;z-index:2}
+.photo .alt{position:absolute;right:1rem;bottom:1rem;z-index:2;display:flex;gap:.4rem}
+.photo .alt button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.photo .alt button[aria-pressed=true]{background:#fff}
+.card{background:var(--or);color:#fff;border-radius:3px;padding:1.6rem 1.5rem 1.4rem;box-shadow:0 20px 40px rgba(240,124,64,.25)}
+.card .top{display:flex;align-items:center;gap:.7rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.4)}
+.card .top img{width:30px}
+.card .top b{font-size:1rem;display:block}.card .top small{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.f{margin-top:1rem}
+.f label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.35rem;opacity:.92}
+.f input[type=date],.f select,.f input[type=text]{width:100%;background:rgba(255,255,255,.16);border:0;border-bottom:1.5px solid #fff;padding:.55rem .6rem;color:#fff;border-radius:2px 2px 0 0}
+.f input::placeholder{color:rgba(255,255,255,.8)}
+.f select option{color:#222}
+.f input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.guests{display:flex;align-items:center;gap:1rem}
+.guests input{flex:1;accent-color:#fff}
+.guests output{font-weight:700;font-size:1.6rem;min-width:3ch;text-align:right}
+.sw{display:flex;gap:.55rem;margin-top:.2rem}
+.sw button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);padding:0;cursor:pointer;background-size:cover;background-position:center;transition:transform .2s}
+.sw button[aria-pressed=true]{border-color:#fff;transform:scale(1.08);box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.sum{margin-top:1.2rem;padding:1rem;background:#fff;color:var(--ink);border-radius:2px;font-size:.92rem;line-height:1.45}
+.sum b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or2);margin-bottom:.3rem}
+.card .btn{width:100%;margin-top:1rem;background:var(--ink)}
+.note{font-size:.72rem;margin-top:.7rem;opacity:.9}
+
+/* coffee lounge */
+.lounge{background:var(--taupe);color:#fff;overflow:hidden;position:relative}
+.big{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.06em;line-height:.78;font-size:clamp(5rem,17vw,15.5rem);white-space:nowrap}
+.big.t{margin-left:-.06em;padding-top:.25em}
+.big.b{text-align:right;margin-right:-.05em;padding-bottom:.08em}
+.lounge .mid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(2rem,5vw,4rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.lounge h3{font-family:"Inter Tight";font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.pk{margin-top:1rem;border-top:1px solid rgba(255,255,255,.35)}
+.pk div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.pk strong{font-family:"Inter Tight";font-weight:800;font-size:1.7rem;letter-spacing:-.02em;white-space:nowrap}
+.pk p{font-size:.92rem}
+.pk em{display:block;font-style:italic;font-weight:600}
+.small{font-size:.72rem;opacity:.85;margin-top:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.cal{background:#efe9e1;color:#2b2622;border-radius:2px;padding:1.6rem 1.4rem 1.3rem;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.cal .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.cal .ttl{font-family:"Inter Tight";font-weight:800;color:var(--red);font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.02em;line-height:1;margin-top:.5rem}
+.cal .scr{font-family:"Pinyon Script",cursive;color:#2b2622;font-size:clamp(2.2rem,4vw,3rem);line-height:.6;display:block;margin:.1rem 0 .9rem 2.2rem}
+.cal .when{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.days{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.3rem;border-top:1px solid #b8aea4}
+.days button{background:none;border:0;border-left:1px solid #b8aea4;cursor:pointer;padding:.5rem 0 .4rem;position:relative}
+.days button:first-child{border-left:0}
+.days small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #b8aea4;padding-bottom:.35rem;margin:0 -1px}
+.days span{display:block;font-family:"Inter Tight";font-weight:500;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.2;letter-spacing:-.03em}
+.days svg{position:absolute;left:50%;top:58%;width:86%;height:74%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.days path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.days button[aria-pressed=true] path{transition:stroke-dashoffset .7s cubic-bezier(.4,.1,.2,1);stroke-dashoffset:0}
+.ws{display:flex;gap:.4rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.ws button{border:1px solid #8b7a69;background:transparent;border-radius:30px;padding:.45rem .8rem;font-size:.8rem;cursor:pointer}
+.ws button[aria-pressed=true]{background:#2b2622;color:#fff;border-color:#2b2622}
+.slip{margin-top:1rem;font-size:.88rem;border-top:1px dashed #a99c90;padding-top:.8rem;min-height:3.2em}
+.cal .btn{background:var(--red);margin-top:.6rem;width:100%}
+
+/* gallery */
+.gal{padding:clamp(4rem,9vw,7rem) 0}
+.strip{display:grid;grid-template-columns:1.3fr .8fr 1fr;grid-template-rows:auto auto;gap:.8rem;margin-top:2rem}
+.strip figure{position:relative;overflow:hidden;border-radius:2px}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip .a{grid-row:span 2}
+.strip figcaption{position:absolute;left:.7rem;bottom:.7rem;background:rgba(255,255,255,.92);font-size:.75rem;padding:.3rem .55rem;border-radius:2px}
+.strip .b,.strip .c,.strip .d,.strip .e{aspect-ratio:4/3}
+
+/* visit */
+.visit{background:var(--ink);color:#f1e7df;padding:clamp(4rem,9vw,6.5rem) 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.visit h2{color:#fff}
+.visit dl{margin-top:1.8rem;border-top:1px solid rgba(255,255,255,.15)}
+.visit dl div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.visit dt{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#b9aaa0;padding-top:.2rem}
+.visit img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+footer{background:#171210;color:#9d8f86;font-size:.78rem;padding:1.4rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{color:#fff}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,calc(100% + 2rem));opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:.8rem 1.1rem;border-radius:3px;font-size:.85rem;z-index:50;transition:transform .35s;max-width:calc(100% - 2rem)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+@media(max-width:900px){header nav{display:none}.hcta{margin-left:auto}.hall .grid,.stage,.lounge .mid,.visit .grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip .a{grid-row:auto;grid-column:span 2;aspect-ratio:4/3}}
+@media(max-width:560px){.brand small{display:none}.badge{width:44px;height:44px}.badge img{width:28px}.facts div{grid-template-columns:1fr;gap:.2rem}.visit dl div{grid-template-columns:1fr;gap:.2rem}.hero{min-height:640px}.pair img:last-child{margin-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> made by JoDev Digital for i-Top View Cafe and Restaurant, with photos from your Facebook page. Nothing on this page is sent to anyone.</div>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><span class="badge"><img src="photos/logo-icon.png" alt=""></span><span><b>i-Top View</b><small>Cafe &amp; Restaurant</small></span></a>
+  <nav aria-label="Main"><a href="#hall">The hall</a><a href="#events">Events</a><a href="#lounge">The Coffee Lounge</a><a href="#visit">Find us</a></nav>
+  <a class="hcta" href="#events">Plan an event</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="i-Top View dining hall">
+ <img class="fallback" src="photos/hall.jpg" alt="The dining hall of i-Top View under a ceiling of hanging wisteria flowers">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="txt"><div class="wrap">
+  <h1>A café under the wisteria, <em>4th floor, Intramuros.</em></h1>
+  <p>i-Top View Cafe and Restaurant, in the Intramall Building on Escuela Street. Coffee and bistro plates every day, and a hall for your birthdays, buffets, date nights and club meetings.</p>
+  <div class="row"><a class="btn" href="#events">Plan an event</a><a class="btn line" href="#lounge">The Coffee Lounge</a><span class="hint"><i></i>Run your hand through the flowers</span></div>
+ </div></div>
+</section>
+
+<section class="hall" id="hall">
+ <div class="wrap grid">
+  <div>
+   <h2>One long hall, flowers all over the ceiling</h2>
+   <p class="lead">Long marble tables with gold chairs, windows on both sides, sunflowers on the green wall, and the stage at the back for the band or the screen.</p>
+   <div class="facts">
+    <div><span>Where</span><p>4th Floor, Intramall Building, 706 Escuela Street, Intramuros</p></div>
+    <div><span>Everyday</span><p>Coffee, drinks and bistro plates, walk-in</p></div>
+    <div><span>Events</span><p>Birthdays and baptisms, buffets, date nights, club meetings with screen and stage</p></div>
+   </div>
+  </div>
+  <div class="pair">
+   <img src="photos/hall-blue.webp" alt="Tables set under blue and white wisteria" loading="lazy" width="825" height="1100">
+   <img src="photos/hall-night.webp" alt="A full hall during a club night" loading="lazy" width="1100" height="496" style="aspect-ratio:3/4;object-position:35% 50%">
+  </div>
+ </div>
+</section>
+
+<section class="plan" id="events">
+ <div class="wrap">
+  <div class="head"><h2>Plan your event in the hall</h2><p>Choose the occasion and the table colour, set the number of guests, and send us the card. We reply with the setup and the menu.</p></div>
+  <div class="occ" role="group" aria-label="Occasion" id="occ"></div>
+  <div class="stage">
+   <div class="photo" id="photo"><div class="cap" id="cap"></div><div class="alt" id="alt"></div></div>
+   <form class="card" id="card" novalidate>
+    <div class="top"><img src="photos/logo-icon.png" alt=""><span><b>Event inquiry</b><small>i-Top View · Intramuros</small></span></div>
+    <div class="f"><label for="g">Guests</label><div class="guests"><input type="range" id="g" min="2" max="120" step="1" value="40"><output id="gv" for="g">40</output></div></div>
+    <div class="f"><label>Table colour</label><div class="sw" id="sw" role="group" aria-label="Table colour"></div></div>
+    <div class="f two"><div><label for="d">Date</label><input type="date" id="d"></div><div><label for="t">Time</label><select id="t"><option>11:00 AM</option><option>1:00 PM</option><option>4:00 PM</option><option selected>6:00 PM</option><option>7:30 PM</option></select></div></div>
+    <div class="f"><label for="n">Your name</label><input type="text" id="n" placeholder="e.g. Maria" autocomplete="off" maxlength="60"></div>
+    <div class="sum" aria-live="polite"><b>Your card</b><span id="sum"></span></div>
+    <button class="btn" type="submit">Send the inquiry</button>
+    <p class="note">Demo only: on your real site this card reaches you by email or Messenger.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="lounge" id="lounge">
+ <div class="big t" aria-hidden="true">the coffee</div>
+ <div class="wrap mid">
+  <div>
+   <h3>The Coffee Lounge at i-Top View</h3>
+   <div class="pk">
+    <div><p><em>Latte art lesson</em>1 drink of your choice, 1 pastry of your choice</p><strong>₱190</strong></div>
+    <div><p><em>Latte art for two</em>2 drinks of your choice, 2 pastries of your choice</p><strong>₱349</strong></div>
+    <div><p><em>Make your own matcha</em>Whisk it, mix it, make it yours</p><strong>₱190</strong></div>
+   </div>
+   <p class="small">Prices may vary for walk-in customers</p>
+  </div>
+  <div class="cal" id="cal">
+   <div class="k">Become a barista at</div>
+   <div class="ttl">THE COFFEE</div><span class="scr">Lounge</span>
+   <div class="when">4:30 PM onwards</div>
+   <div class="days" id="days" role="group" aria-label="Pick a day"></div>
+   <div class="ws" id="ws" role="group" aria-label="Workshop"></div>
+   <div class="slip" id="slip" aria-live="polite">Circle a day to save your seat.</div>
+   <button class="btn" type="button" id="save">Save my seat</button>
+  </div>
+ </div>
+ <div class="big b" aria-hidden="true">lounge</div>
+</section>
+
+<section class="gal" id="gallery">
+ <div class="wrap">
+  <h2>Nights in the hall</h2>
+  <div class="strip">
+   <figure class="a"><img src="photos/buffet-blue.webp" alt="Buffet with blue and white skirting and gold displays" loading="lazy"><figcaption>Buffet, blue and white</figcaption></figure>
+   <figure class="b"><img src="photos/date-night.webp" alt="Red table set for a date night" loading="lazy"><figcaption>Date night</figcaption></figure>
+   <figure class="c"><img src="photos/birthday.webp" alt="Baptism with blue balloons and hot air balloon backdrop" loading="lazy"><figcaption>Baptism</figcaption></figure>
+   <figure class="d"><img src="photos/meeting.webp" alt="Club meeting with screen and stage" loading="lazy"><figcaption>Club meeting</figcaption></figure>
+   <figure class="e"><img src="photos/buffet-green.webp" alt="Green and white buffet table" loading="lazy"><figcaption>Buffet, green and white</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap grid">
+  <div>
+   <h2>Take the lift to the 4th floor</h2>
+   <dl>
+    <div><dt>Address</dt><dd>4th Floor, Intramall Building, 706 Escuela Street, Intramuros, Manila 1002</dd></div>
+    <div><dt>Phone</dt><dd>0906 142 4241</dd></div>
+    <div><dt>Messenger</dt><dd>i-Top View Cafe and Restaurant</dd></div>
+   </dl>
+  </div>
+  <img src="photos/evening.webp" alt="Evening under the flowers at i-Top View" loading="lazy">
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span><b>i-Top View Cafe and Restaurant</b> · Intramuros, Manila</span><span>Demo by JoDev Digital, not the official website.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3800)};
+
+/* ---------- wisteria: the real ceiling photo, strands swaying in WebGL ---------- */
+(function(){
+ const cv=$('#gl'),gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
+ if(!gl)return;
+ const img=new Image();img.src='photos/hall.jpg';
+ const N=96,pos=new Float32Array(N),vel=new Float32Array(N),buf=new Uint8Array(N*4);
+ const vs=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}`;
+ const fs=`precision highp float;varying vec2 v;uniform sampler2D img,off;uniform vec2 sc,of;uniform float t,amp;
+ float zone(float x){return mix(.24,.40,smoothstep(.22,.34,x))-smoothstep(.9,.99,x)*.08;}
+ void main(){vec2 uv=v*sc+of; float z=zone(uv.x);
+  float d=(texture2D(off,vec2(uv.x,.5)).r*2.-1.);
+  float depth=clamp(uv.y/z,0.,1.); float w=pow(depth,1.35)*(1.-smoothstep(z,z+.035,uv.y));
+  float breeze=sin(t*.55+uv.x*5.)*.35+sin(t*1.3+uv.x*23.)*.15+sin(t*2.1+uv.x*61.)*.06;
+  float dx=(d+breeze*.22)*amp*w + sin(uv.x*410.+t*1.6)*.0006*w;
+  float dy=-abs(d)*amp*.25*w*depth;
+  gl_FragColor=texture2D(img,vec2(uv.x-dx,uv.y-dy));}`;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+ gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n);
+ const mk=(unit)=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return tx};
+ const tImg=mk(0),tOff=mk(1);
+ gl.uniform1i(U('img'),0);gl.uniform1i(U('off'),1);
+ let W=0,H=0,iw=1,ih=1,scx=1,scy=1,ofx=0,visible=true,ready=false,last=performance.now(),t0=last;
+ const AMP=.022;gl.uniform1f(U('amp'),AMP);
+ function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);gl.viewport(0,0,W,H);
+  const ca=W/H,ia=iw/ih; if(ca>ia){scx=1;scy=ia/ca;ofx=0}else{scy=1;scx=ca/ia;ofx=(1-scx)/2}
+  gl.uniform2f(U('sc'),scx,scy);gl.uniform2f(U('of'),ofx,0)}
+ img.onload=()=>{iw=img.naturalWidth;ih=img.naturalHeight;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tImg);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);size();ready=true;cv.style.opacity=1;if(!RM)requestAnimationFrame(loop);else draw(0)};
+ cv.style.opacity=0;
+ addEventListener('resize',()=>{if(ready){size();if(RM)draw(0)}});
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&ready&&!RM){last=performance.now();requestAnimationFrame(loop)}}).observe(cv);
+ // pointer brushes through the strands
+ let px=null,py=null,pt=0;
+ function brush(cx,cy){const r=cv.getBoundingClientRect();const x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;
+  const ux=x*scx+ofx,uy=y*scy; const now=performance.now();
+  if(px!==null&&now-pt<120&&uy<.47){const vx=(ux-px)/Math.max(8,now-pt)*16;
+   for(let i=0;i<N;i++){const cx2=(i+.5)/N,dd=Math.abs(cx2-ux);if(dd<.07){const f=1-dd/.07;vel[i]+=vx*f*f*2.6}}}
+  px=ux;py=uy;pt=now}
+ cv.parentElement.addEventListener('pointermove',e=>brush(e.clientX,e.clientY),{passive:true});
+ cv.parentElement.addEventListener('touchmove',e=>{const t=e.touches[0];brush(t.clientX,t.clientY)},{passive:true});
+ cv.parentElement.addEventListener('pointerleave',()=>{px=null});
+ // a soft gust when the page loads, so the ceiling is seen moving
+ setTimeout(()=>{for(let i=0;i<N;i++)vel[i]+=Math.sin(i/N*Math.PI)*.35*(i%2?1:.8)},700);
+ function step(dt){for(let k=0;k<2;k++){const h=dt/2;
+  for(let i=0;i<N;i++){const l=pos[Math.max(0,i-1)],rr=pos[Math.min(N-1,i+1)];
+   const a=-pos[i]*38-vel[i]*2.1+(l+rr-2*pos[i])*30;vel[i]+=a*h}
+  for(let i=0;i<N;i++){pos[i]+=vel[i]*h;pos[i]=Math.max(-1,Math.min(1,pos[i]))}}}
+ function draw(t){for(let i=0;i<N;i++){const v=Math.round((pos[i]*.5+.5)*255);buf[i*4]=v;buf[i*4+1]=v;buf[i*4+2]=v;buf[i*4+3]=255}
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tOff);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,1,0,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+  gl.uniform1f(U('t'),t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+ function loop(now){if(!visible)return;const dt=Math.min(.033,(now-last)/1000);last=now;step(dt);draw((now-t0)/1000);requestAnimationFrame(loop)}
+})();
+
+/* ---------- event planner ---------- */
+const OCC=[
+ {k:'birthday',l:'Birthday or baptism',ph:[['birthday','Baptism with balloons and backdrop'],['birthday-2','Blue tables under the wisteria']],sw:'blue',g:40},
+ {k:'buffet',l:'Buffet',ph:[['buffet-green','Green and white buffet'],['buffet-blue','Blue and white buffet']],sw:'green',g:60},
+ {k:'date',l:'Date night',ph:[['date-night','Red table for two'],['date-night-2','Valentine dinner']],sw:'red',g:2,pos:'50% 75%'},
+ {k:'meeting',l:'Meeting or club night',ph:[['meeting','Screen and stage'],['club-night','Full hall for a club']],sw:'bluewhite',g:50}];
+const SW=[['blue','Light blue'],['green','Green and white'],['red','Red'],['bluewhite','Blue and white']];
+let occ=0,alt=0,sw='blue';
+const photo=$('#photo'),imgs={};
+OCC.forEach(o=>o.ph.forEach(([s,a])=>{const i=document.createElement('img');i.src='photos/'+s+'.webp';i.alt=a;i.loading='lazy';photo.prepend(i);imgs[s]=i}));
+OCC.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o.l;b.onclick=()=>{occ=i;alt=0;sw=o.sw;$('#g').value=o.g;$('#gv').textContent=o.g;render()};$('#occ').appendChild(b)});
+SW.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label',l);b.title=l;b.style.backgroundImage='url(photos/sw-'+k+'.webp)';b.onclick=()=>{sw=k;render()};$('#sw').appendChild(b)});
+const d=new Date();d.setDate(d.getDate()+21);$('#d').value=d.toISOString().slice(0,10);
+const fmt=v=>{if(!v)return'date to confirm';const x=new Date(v+'T12:00');return x.toLocaleDateString('en-PH',{weekday:'short',day:'numeric',month:'short'})};
+function render(){const o=OCC[occ];
+ [...$('#occ').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===occ));
+ Object.values(imgs).forEach(i=>i.classList.remove('on'));const p=o.ph[alt];imgs[p[0]].classList.add('on');imgs[p[0]].style.objectPosition=(alt===0&&o.pos)||'50% 50%';imgs[p[0]].loading='eager';$('#cap').textContent=p[1];
+ $('#alt').innerHTML='';o.ph.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.setAttribute('aria-pressed',i===alt);b.onclick=()=>{alt=i;render()};$('#alt').appendChild(b)});
+ [...$('#sw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sw));
+ const n=$('#n').value.trim(),swl=SW.find(s=>s[0]===sw)[1].toLowerCase();
+ $('#sum').textContent=`${o.l} for ${$('#g').value} ${$('#g').value==1?'guest':'guests'}, ${swl} tables, ${fmt($('#d').value)} at ${$('#t').value}${n?', for '+n:''}.`}
+$('#g').oninput=()=>{$('#gv').textContent=$('#g').value;render()};['#d','#t','#n'].forEach(s=>$(s).addEventListener('input',render));
+$('#card').onsubmit=e=>{e.preventDefault();toast('Demo: on your real site, this card would be sent to i-Top View.')};
+render();
+
+/* ---------- coffee lounge calendar ---------- */
+const days=$('#days'),now=new Date(),th=new Date(now);th.setDate(now.getDate()+((4-now.getDay()+7)%7||7));
+const WS=['Latte art lesson','Latte art for two','Make your own matcha'];let day=1,ws=0;
+['Thursday','Friday','Saturday'].forEach((nm,i)=>{const dt=new Date(th);dt.setDate(th.getDate()+i);const b=document.createElement('button');b.type='button';b._d=dt;
+ b.innerHTML=`<small>${nm}</small><span>${dt.getDate()}</span><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M58 8C30 4 8 20 9 41c1 22 24 33 46 31 22-2 38-17 36-35C89 18 70 6 47 9"/></svg>`;
+ b.setAttribute('aria-label',nm+' '+dt.getDate());b.onclick=()=>{day=i;cal()};days.appendChild(b)});
+WS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{ws=i;cal()};$('#ws').appendChild(b)});
+function cal(){[...days.children].forEach((b,i)=>{b.setAttribute('aria-pressed',false);if(i===day){void b.offsetWidth;b.setAttribute('aria-pressed',true)}});
+ [...$('#ws').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ws));
+ const dt=days.children[day]._d;$('#slip').textContent=`${WS[ws]}, ${dt.toLocaleDateString('en-PH',{weekday:'long',day:'numeric',month:'long'})}, 4:30 PM onwards.`}
+$('#save').onclick=()=>toast('Demo: on your real site, the seat request would reach The Coffee Lounge.');
+cal();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>J's Cuisine · Packed meals for events, from Intramuros (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1a1411;--wood:#4a2f20;--red:#e23e3a;--red2:#c22d2a;--cream:#f7f2ec;--paper:#fffdf8;--ink:#1f1a17;--mute:#776a62;--kraft:#c9a27a;
+--sans:Montserrat,system-ui,sans-serif;--hand:Kalam,cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#ece4da}::-webkit-scrollbar-thumb{background:var(--red);border-radius:10px;border:2px solid #ece4da}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pad{padding-left:clamp(1.1rem,6vw,6rem);padding-right:clamp(1.1rem,6vw,6rem)}
+.demo{background:#000;color:#d9cfc8;font-size:.76rem;text-align:center;padding:.5rem 1rem}.demo b{color:#fff}
+header{background:var(--dark);color:#fff;display:flex;align-items:center;gap:1.5rem;padding-top:.8rem;padding-bottom:.8rem;position:relative}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 14px,transparent 14px 30px);pointer-events:none}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;position:relative}
+.logo img{height:46px;width:auto}
+.logo b{display:block;font-weight:600;letter-spacing:.08em;font-size:1.15rem;line-height:1}
+.logo small{display:block;font-size:.56rem;letter-spacing:.2em;font-weight:500;margin-top:.3rem;opacity:.85}
+header nav{margin-left:auto;display:flex;gap:1.6rem;font-weight:600;font-size:.86rem;position:relative}
+header nav a{color:#e9e0da;text-decoration:none}header nav a:hover{color:#fff}
+.hbtn{position:relative;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:.82rem;padding:.6rem 1rem;border-radius:3px}
+
+.hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-top:clamp(2.4rem,5vw,4.5rem);padding-bottom:clamp(2.4rem,5vw,4.5rem);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 75% 50%,rgba(226,62,58,.12),transparent 70%);pointer-events:none}
+h1{font-weight:800;font-size:clamp(2.3rem,4.6vw,4.1rem);line-height:1.02;letter-spacing:-.02em;position:relative}
+h1 span{color:var(--red)}
+.hero p{color:#d6cbc4;margin-top:1.1rem;max-width:31rem;position:relative}
+.hero .row{display:flex;gap:.8rem;margin-top:1.6rem;flex-wrap:wrap;position:relative}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:.85rem 1.25rem;border-radius:3px;font-size:.92rem}
+.btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.5)}
+.facts{display:flex;gap:2rem;margin-top:2rem;position:relative;flex-wrap:wrap}
+.facts div{font-size:.8rem;color:#bfb2aa;line-height:1.3}.facts b{display:block;color:#fff;font-size:1.05rem}
+
+/* clamshell boxes */
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.2vw,.9rem);perspective:1100px;position:relative}
+.bx{position:relative;aspect-ratio:4/3;border-radius:6px;cursor:pointer;transform-style:preserve-3d}
+.bx .meal{position:absolute;inset:0;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 10px 22px rgba(0,0,0,.5)}
+.bx .meal img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .7s}
+.bx .lid{position:absolute;inset:0;transform-origin:50% 0;transition:transform .75s cubic-bezier(.3,1.25,.45,1);transform-style:preserve-3d;z-index:2}
+.bx .lid .top,.bx .lid .under{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.bx .lid .top img{width:100%;height:100%;object-fit:cover}
+.bx .lid .top:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.18));}
+.bx .lid .under{transform:rotateX(180deg);background:linear-gradient(180deg,#f4f2ee,#dcd8d1);box-shadow:inset 0 0 0 6px #ebe8e2,inset 0 0 22px rgba(0,0,0,.18)}
+.bx.open .lid{transform:rotateX(-118deg)}
+.bx.open .meal img{transform:scale(1)}
+.bx .cap{position:absolute;left:.5rem;bottom:.45rem;z-index:1;background:rgba(26,20,17,.82);color:#fff;font-size:.7rem;font-weight:600;padding:.2rem .45rem;border-radius:2px;opacity:0;transition:opacity .3s .35s}
+.bx.open .cap{opacity:1}
+.bxhint{grid-column:1/-1;font-family:var(--hand);font-size:1.2rem;color:#ffcfb8;text-align:center;margin-top:.4rem}
+.bxhint button{text-decoration:underline;text-underline-offset:3px;font-family:var(--hand);font-size:1.2rem;color:#fff}
+
+section{padding-top:clamp(3.5rem,7vw,6rem);padding-bottom:clamp(3.5rem,7vw,6rem)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.2rem}
+h2{font-weight:800;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05;letter-spacing:-.02em;max-width:17ch}
+.sh p{max-width:29rem;color:var(--mute)}
+
+/* sets + clipboard */
+.order{display:grid;grid-template-columns:1.6fr minmax(290px,1fr);gap:clamp(1.2rem,3vw,3rem);align-items:start}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.set{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(60,30,20,.08);display:flex;flex-direction:column}
+.set img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.set .b{padding:.7rem .8rem .8rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.set h3{font-size:.9rem;line-height:1.3;font-weight:700}
+.qty{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border:1.5px solid #e6ddd5;border-radius:4px}
+.qty button{width:2.4rem;height:2.2rem;font-weight:800;font-size:1.1rem;color:var(--red)}
+.qty button:hover{background:#fbefed}
+.qty input{width:3.6rem;text-align:center;border:0;font:700 1rem var(--sans);outline:0;background:transparent;-moz-appearance:textfield}
+.qty input::-webkit-inner-spin-button{display:none}
+.set.on{box-shadow:0 0 0 2px var(--red),0 8px 20px rgba(60,30,20,.08)}
+
+.clip{position:sticky;top:1rem;background:#8a5b3a;background-image:linear-gradient(135deg,rgba(255,255,255,.06),transparent 40%),repeating-linear-gradient(95deg,rgba(0,0,0,.05) 0 3px,transparent 3px 11px);border-radius:10px;padding:2.3rem .8rem .9rem;box-shadow:0 22px 40px rgba(60,30,20,.3)}
+.clip:before{content:"";position:absolute;left:50%;top:-.6rem;width:7.5rem;height:2.4rem;transform:translateX(-50%);border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#e9e9e9,#a9a9a9 45%,#d4d4d4 55%,#8c8c8c);box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.sheet{background:var(--paper);border-radius:2px;padding:1rem 1rem .9rem;box-shadow:0 2px 4px rgba(0,0,0,.2);background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(70,120,180,.18) 27px 28px);background-position:0 3.2rem}
+.sheet h3{font-weight:800;font-size:1rem;display:flex;justify-content:space-between;align-items:baseline}
+.sheet h3 small{font-weight:500;font-size:.7rem;color:var(--mute)}
+.sheet ul{list-style:none;font-family:var(--hand);font-size:1.12rem;line-height:28px;margin-top:.7rem;min-height:5.6rem;color:#1d3b7a}
+.sheet li{display:flex;justify-content:space-between;gap:.5rem}
+.sheet li.e{color:#a1968e}
+.sheet .tot{font-family:var(--hand);font-size:1.35rem;font-weight:700;color:#1d3b7a;border-top:2px solid #1d3b7a;margin-top:.3rem;padding-top:.15rem;display:flex;justify-content:space-between}
+.sheet label{display:block;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:.65rem}
+.sheet input,.sheet select{width:100%;border:0;border-bottom:1.5px solid #cbbfb4;background:transparent;font-family:var(--hand);font-size:1.15rem;color:#1d3b7a;outline:0;padding:0}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.guests{display:flex;align-items:center;gap:.6rem}
+.guests input[type=range]{flex:1;accent-color:var(--red)}
+.guests output{font-family:var(--hand);font-size:1.3rem;color:#1d3b7a;min-width:3.2rem;text-align:right}
+.sheet .go{margin-top:.9rem;width:100%;background:var(--red);color:#fff;font-weight:700;padding:.72rem;border-radius:3px}
+.sheet .note{font-size:.74rem;color:var(--mute);margin-top:.5rem;min-height:1.1em}
+.sheet .fill{font-size:.74rem;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px;margin-top:.2rem}
+
+.wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,240px);gap:clamp(.6rem,1.4vw,1rem)}
+.wall figure{position:relative;overflow:hidden;border-radius:6px}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall .w2{grid-column:span 2}.wall .h2{grid-row:span 2}
+.wall figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(255,253,248,.95);font-size:.78rem;font-weight:600;padding:.25rem .55rem;border-radius:2px}
+
+.visit{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.visit img{border-radius:6px;width:100%;aspect-ratio:3/2;object-fit:cover}
+.visit dl{display:grid;grid-template-columns:7rem 1fr;gap:.6rem 1rem;margin-top:1.2rem}
+.visit dt{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#bfb2aa;padding-top:.2rem}
+.visit p{color:#d6cbc4;margin-top:1rem}
+footer{background:#000;color:#bfb2aa;font-size:.8rem;padding-top:1.4rem;padding-bottom:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}footer b{color:#fff}
+
+@media(max-width:1000px){.order{grid-template-columns:1fr}.clip{position:relative;top:0;max-width:30rem}.sets{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){header nav{display:none}.hbtn{margin-left:auto}.hero,.visit{grid-template-columns:1fr}.wall{grid-template-columns:1fr 1fr}.wall .w2{grid-column:span 2}}
+@media(max-width:560px){.boxes{grid-template-columns:repeat(2,1fr)}.boxes .bx:nth-child(n+5){display:none}.boxes{row-gap:3.2rem;margin-top:3rem}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.facts b{font-size:.85rem}.facts div{font-size:.72rem}.sets{grid-template-columns:1fr 1fr;gap:.6rem}.set h3{font-size:.8rem}.logo b{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.bx .lid,.bx .meal img{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> made by JoDev Digital for J's Cuisine, with photos from your Facebook page. Nothing on this page is sent to anyone.</div>
+<header class="pad">
+ <a class="logo" href="#"><img src="photos/flame.png" alt=""><span><b>J'S CUISINE</b><small>SIZZLING RESTAURANT</small></span></a>
+ <nav><a href="#sets">Meal sets</a><a href="#events">Event days</a><a href="#visit">Intramuros</a></nav>
+ <a class="hbtn" href="#sets">Get a quote</a>
+</header>
+
+<div class="hero pad">
+ <div>
+  <h1>Packed meals for your event, <span>cooked in Intramuros.</span></h1>
+  <p>J's Cuisine, also known as J's Sizzling, on Anda Street. We cook and pack the meals for concerts, launches, school events and office days, and bring them to your venue on time.</p>
+  <div class="row"><a class="btn" href="#sets">Build your order</a><a class="btn line" href="#events">See our event days</a></div>
+  <div class="facts"><div><b>Rice meals</b>with a fruit on the side</div><div><b>Pasta &amp; sandwiches</b>for snack time</div><div><b>Branded boxes</b>sealed and labelled</div></div>
+ </div>
+ <div class="boxes" id="boxes"></div>
+</div>
+
+<section class="pad" id="sets">
+ <div class="sh"><h2>Pick the sets, we pack the boxes</h2><p>These are sets we have packed for real events. Set your number of guests, choose how many of each, and send us the sheet. We reply with a quote.</p></div>
+ <div class="order">
+  <div class="sets" id="setlist"></div>
+  <aside class="clip">
+   <form class="sheet" id="sheet" novalidate>
+    <h3>Order sheet <small id="sd"></small></h3>
+    <label for="g">Guests</label>
+    <div class="guests"><input type="range" id="g" min="20" max="1000" step="10" value="150"><output id="go">150</output></div>
+    <ul id="lines"><li class="e">No sets yet.</li></ul>
+    <div class="tot"><span>Boxes</span><span id="tb">0 / 150</span></div>
+    <button type="button" class="fill" id="fill">Split my guests between the sets I picked</button>
+    <div class="two">
+     <div><label for="dd">Event date</label><input type="date" id="dd"></div>
+     <div><label for="tt">Delivery time</label><select id="tt"><option>10:00 AM</option><option selected>11:30 AM</option><option>1:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select></div>
+    </div>
+    <label for="vn">Venue</label><input id="vn" autocomplete="off" placeholder="e.g. a hall in Intramuros">
+    <button class="go" type="submit">Send for a quote</button>
+    <p class="note" id="note"></p>
+   </form>
+  </aside>
+ </div>
+</section>
+
+<section class="pad" id="events" style="background:#efe7de">
+ <div class="sh"><h2>Event days</h2><p>Hundreds of boxes, labelled, stacked and ready before the doors open. Sandwiches in kraft sleeves, rice meals in sealed trays, bags for the crew.</p></div>
+ <div class="wall">
+  <figure class="w2 h2"><img src="photos/stacks.webp" alt="Stacks of sealed meal trays on a long table" loading="lazy"><figcaption>Sealed and stacked</figcaption></figure>
+  <figure class="h2"><img src="photos/boxes.webp" alt="White meal boxes with the J's Cuisine label" loading="lazy"><figcaption>Our label on every box</figcaption></figure>
+  <figure><img src="photos/sandwich-boxes.webp" alt="Sandwiches in kraft boxes" loading="lazy"><figcaption>Sandwich boxes</figcaption></figure>
+  <figure><img src="photos/bags.webp" alt="Paper bags and boxes with the delivery sheet" loading="lazy" style="object-position:50% 60%"><figcaption>Checked against the list</figcaption></figure>
+  <figure class="w2"><img src="photos/kraftboxes.webp" alt="Rows of kraft meal boxes" loading="lazy"><figcaption>Rows for the crew</figcaption></figure>
+  <figure class="w2"><img src="photos/m-bistek.webp" alt="Rice meals with bistek and lumpia" loading="lazy"><figcaption>Bistek, lumpia, rice</figcaption></figure>
+ </div>
+</section>
+
+<section class="pad visit" id="visit">
+ <div>
+  <h2>Eat in at J's Sizzling</h2>
+  <p>When there is no event to cook for, our sizzling plates are waiting in Intramuros, a short walk from the walls.</p>
+  <dl>
+   <dt>Address</dt><dd>Casa Solanda Building, 864 Anda St, Intramuros, Manila</dd>
+   <dt>Contact</dt><dd>Message us on Facebook or by email</dd>
+  </dl>
+ </div>
+ <img src="photos/entrance.webp" alt="Iron gates in the Intramuros walls" loading="lazy">
+</section>
+<footer class="pad"><span><b>J's Cuisine</b> · Sizzling restaurant and event meals, Intramuros</span><span>Demo by JoDev Digital, not the official website.</span></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const manila=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
+const S=[
+ ['m-chicken','Glazed chicken with sesame, rice and watermelon'],
+ ['m-bistek','Bistek with onions, lumpia and rice'],
+ ['m-carbonara','Carbonara, fried chicken and garlic bread'],
+ ['m-lumpia','Lumpia, stir-fried pork, salad and rice'],
+ ['m-bbq','Pork barbecue, rice and cantaloupe'],
+ ['m-sandwich','Sandwich with chicken bites'],
+ ['m-sausage','Sausages, fried rice and beef'],
+ ['m-glaze','Chicken in soy glaze, rice and turon'],
+ ['m-pechay','Fried pork with pechay and rice']
+];
+// hero clamshells: real closed boxes on top, real meals inside
+const lids=['lid1','lid2','lid3','lid4','lid5','lid6'];const inside=[0,1,2,3,4,7];
+const bx=$('#boxes');
+inside.forEach((si,k)=>{const d=document.createElement('div');d.className='bx';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Open the box: '+S[si][1]);
+ d.innerHTML=`<div class="meal"><img src="photos/${S[si][0]}.webp" alt="${S[si][1]}"></div><span class="cap">${S[si][1]}</span><div class="lid"><div class="top"><img src="photos/${lids[k]}.webp" alt=""></div><div class="under"></div></div>`;
+ const t=()=>{d.dataset.pin=d.dataset.pin==='1'?'0':'1';d.classList.toggle('open',d.dataset.pin==='1')};d.addEventListener('click',t);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+ if(matchMedia('(hover:hover)').matches){d.addEventListener('pointerenter',()=>d.classList.add('open'));d.addEventListener('pointerleave',()=>{if(d.dataset.pin!=='1')d.classList.remove('open')})}
+ bx.appendChild(d)});
+const h=document.createElement('p');h.className='bxhint';h.innerHTML='Lift a lid to see what is inside, or <button type="button" id="all">open them all</button>';bx.appendChild(h);
+$('#all').addEventListener('click',()=>{const b=$$('.bx');const any=b.some(x=>!x.classList.contains('open'));b.forEach((x,i)=>setTimeout(()=>{x.dataset.pin=any?'1':'0';x.classList.toggle('open',any)},RM?0:i*90))});
+// sets
+const q=S.map(()=>0);const list=$('#setlist');
+S.forEach(([img,n],i)=>{const d=document.createElement('div');d.className='set';d.innerHTML=`<img src="photos/${img}.webp" alt="${n}" loading="lazy"><div class="b"><h3>${n}</h3><div class="qty"><button type="button" aria-label="Fewer">−</button><input type="number" min="0" max="2000" value="0" aria-label="Boxes of ${n}"><button type="button" aria-label="More">+</button></div></div>`;
+ const inp=d.querySelector('input');const [mi,pl]=d.querySelectorAll('button');
+ const set=v=>{q[i]=Math.max(0,Math.min(2000,v|0));inp.value=q[i];d.classList.toggle('on',q[i]>0);render()};
+ mi.onclick=()=>set(q[i]-10);pl.onclick=()=>set(q[i]+10);inp.oninput=()=>set(+inp.value);d._set=set;list.appendChild(d)});
+const g=$('#g'),go=$('#go');
+function render(){const G=+g.value;go.textContent=G;const ul=$('#lines');ul.innerHTML='';let tot=0;
+ S.forEach(([,n],i)=>{if(q[i]>0){tot+=q[i];const li=document.createElement('li');li.innerHTML=`<span>${n}</span><span>${q[i]}</span>`;ul.appendChild(li)}});
+ if(!tot)ul.innerHTML='<li class="e">No sets yet.</li>';
+ $('#tb').textContent=`${tot} / ${G}`;$('#tb').style.color=tot&&tot!==G?'#c22d2a':'';$('#note').textContent=''}
+g.addEventListener('input',render);
+$('#fill').addEventListener('click',()=>{let picked=q.map((v,i)=>v>0?i:-1).filter(i=>i>=0);if(!picked.length)picked=[0,1,2];const G=+g.value,base=Math.floor(G/picked.length/10)*10;let rest=G-base*picked.length;const sets=$$('.set');q.fill(0);sets.forEach((s,i)=>s._set(0));picked.forEach((i,k)=>{sets[i]._set(base+(k===0?rest:0))})});
+(function(){const d=manila();d.setDate(d.getDate()+7);$('#dd').value=d.toISOString().slice(0,10);$('#sd').textContent='J\'s Cuisine · Intramuros'})();
+$('#sheet').addEventListener('submit',e=>{e.preventDefault();const tot=q.reduce((a,b)=>a+b,0);if(!tot){$('#note').textContent='Pick at least one set first.';return}$('#note').textContent=`Demo only: on your real site this sheet (${tot} boxes, delivery ${$('#tt').value}) reaches you by email and you reply with the quote.`});
+render();
+})();
+</script>
+</body>
+</html>
