@@ -3,46 +3,36 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const eur=n=>n.toFixed(2).replace('.',',')+' €';
 
-/* ---------- the turntable: their four real bowls, shot from above ---------- */
+/* ---------- le plat à l'affiche : leurs vraies photos, la scène change avec le plat ---------- */
 const D=[
- ['riz-saute','Riz sauté','Riz sauté aux petits pois et carottes, saucisse grillée, omelette en lanières.'],
- ['poulet-hoisin','Poulet hoisin','Poulet grillé à la sauce hoisin, riz blanc, carottes râpées et salade.'],
- ['nouilles-sautees','Nouilles sautées','Nouilles plates sautées, poulet laqué, champignon noir et poivron.'],
- ['porc-croustillant','Porc croustillant','Poitrine de porc à la peau croustillante, riz blanc, sauce pimentée et crudités.']];
-const cv=$('#stage'),g=cv.getContext('2d');
-let S=600,dpr=1,phi=0,omega=0,drag=null,front=0,shadow=null;
-const imgs=D.map(d=>{const i=new Image();i.src='img/'+d[0]+'.webp';i.onload=()=>draw();return i;});
-function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();S=r.width;cv.width=Math.round(S*dpr);cv.height=Math.round(S*dpr);
-  const d=Math.max(8,Math.round(S*.38*dpr*1.25));shadow=document.createElement('canvas');shadow.width=shadow.height=d;const s=shadow.getContext('2d');
-  const gr=s.createRadialGradient(d/2,d/2,d*.28,d/2,d/2,d/2);gr.addColorStop(0,'rgba(0,0,0,.62)');gr.addColorStop(.55,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');s.fillStyle=gr;s.fillRect(0,0,d,d);
-  draw();}
-function draw(){
-  if(!shadow)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,S,S);
-  const c=S/2,R=S*.29,Dm=S*.38;
-  const pos=D.map((_,i)=>{const p=phi+i*Math.PI/2;return[c-R*Math.sin(p),c+R*Math.cos(p),p];});
-  pos.forEach(([x,y])=>{const d=Dm*1.25;g.drawImage(shadow,x-d/2+S*.022,y-d/2+S*.034,d,d);});
-  pos.forEach(([x,y,p],i)=>{const im=imgs[i];if(!im.complete||!im.naturalWidth)return;g.save();g.translate(x,y);g.rotate(p);g.drawImage(im,-Dm/2,-Dm/2,Dm,Dm);g.restore();});
-}
-function nearest(){let best=0,bd=9;D.forEach((_,i)=>{const p=((phi+i*Math.PI/2)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);const d=Math.min(p,2*Math.PI-p);if(d<bd){bd=d;best=i;}});return best;}
-function setFront(i){if(i===front)return;front=i;const box=$('.dish');box.classList.add('swap');setTimeout(()=>{$('#dName').textContent=D[i][1];$('#dDesc').textContent=D[i][2];box.classList.remove('swap');},reduce?0:220);}
-let target=null,raf=0;
-function loop(){raf=0;
-  if(!drag){
-    if(target===null&&Math.abs(omega)<.004){target=Math.round(phi/(Math.PI/2))*Math.PI/2;}
-    if(target!==null){const f=(target-phi)*.12;omega=omega*.72+f;if(Math.abs(target-phi)<.0008&&Math.abs(omega)<.0008){phi=target;omega=0;target=null;draw();setFront(nearest());return;}}
-    else omega*=.95;
-    phi+=omega;
-  }
-  draw();setFront(nearest());raf=requestAnimationFrame(loop);}
-const kick=()=>{if(!raf)raf=requestAnimationFrame(loop);};
-const ang=e=>{const r=cv.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);};
-cv.addEventListener('pointerdown',e=>{drag={a:ang(e)};omega=0;target=null;cv.setPointerCapture(e.pointerId);kick();$('.stage-hint').style.visibility='hidden';});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(e);let d=a-drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;phi+=d;omega=omega*.5+d*.5;drag.a=a;});
-const up=()=>{if(!drag)return;drag=null;omega=Math.max(-.25,Math.min(.25,omega));kick();};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-const step=s=>{target=(target!==null?target:Math.round(phi/(Math.PI/2))*Math.PI/2)+s*Math.PI/2;if(reduce){phi=target;target=null;draw();setFront(nearest());return;}kick();};
-$('#next').addEventListener('click',()=>step(-1));$('#prev').addEventListener('click',()=>step(1));
-size();addEventListener('resize',size);
+ ['135','#2a160c',0,'Le plat maison','Le BÔBUN signature','Vermicelles de riz, bœuf sauté, nems croustillants, carottes, concombre, soja et menthe fraîche.'],
+ ['088','#0b0a09',0,'Bol du jour','Vermicelles, poulet et crudités','Poulet, vermicelles de riz, papaye râpée, tomates cerises, cacahuètes, coriandre et menthe.'],
+ ['157','#2a160a',0,'À partager','La crêpe croustillante','Crêpe dorée et garnie, salade fraîche et sauce aux cacahuètes pour tremper.'],
+ ['061','#ebe7e1',1,'Street food','Bao au poulet croustillant','Pain vapeur moelleux, poulet croustillant, sauce pimentée, sésame, ciboule et crudités.'],
+ ['067','#3a3d42',0,'Au wok','Nouilles sautées aux crevettes','Nouilles plates sautées au wok, crevettes, ciboule. Servies dans leur bol kraft.'],
+ ['122','#3a2a1c',0,'Fraîcheur','Le bol omelette','Omelette fine, farce maison, salade et sauce aux cacahuètes à part.']];
+const heroEl=$('#hero'),media=$('#hMedia'),rail=$('#rail');
+D.forEach((d,i)=>{const im=new Image();im.src='img/h'+d[0]+'.webp';im.alt='';im.className='hp'+(i?'':' on');im.decoding='async';media.appendChild(im);
+  const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',d[4]);if(!i)b.className='on';
+  b.innerHTML='<img src="img/t'+d[0]+'.webp" alt="" width="220" height="220"><span>'+d[4]+'</span>';b.onclick=()=>{stopAuto();show(i,b);};rail.appendChild(b);});
+const pics=$$('.hp',media);let cur=0,busy=false;
+function paint(i){const d=D[i];heroEl.style.setProperty('--bg',d[1]);heroEl.classList.toggle('light',!!d[2]);}
+paint(0);
+function show(i,from){if(i===cur||busy)return;busy=true;const d=D[i],old=pics[cur],nw=pics[i];
+  const mr=media.getBoundingClientRect();let ox=50,oy=50;
+  if(from){const r=from.getBoundingClientRect();ox=(r.left+r.width/2-mr.left)/mr.width*100;oy=(r.top+r.height/2-mr.top)/mr.height*100;}
+  nw.style.zIndex=3;old.style.zIndex=2;nw.classList.add('on');
+  const dur=reduce?1:950;
+  nw.animate([{clipPath:`circle(0% at ${ox}% ${oy}%)`,transform:'scale(1.1)'},{clipPath:`circle(160% at ${ox}% ${oy}%)`,transform:'scale(1)'}],{duration:dur,easing:'cubic-bezier(.6,0,.2,1)'});
+  paint(i);
+  const box=$('.dish');box.classList.add('swap');
+  setTimeout(()=>{$('#dK').textContent=d[3];$('#dName').textContent=d[4];$('#dDesc').textContent=d[5];box.classList.remove('swap');},reduce?0:260);
+  $$('button',rail).forEach((b,j)=>b.classList.toggle('on',j===i));
+  setTimeout(()=>{old.classList.remove('on');old.style.zIndex='';nw.style.zIndex='';cur=i;busy=false;},dur+30);}
+let auto=setInterval(()=>{if(document.hidden)return;if(heroEl.getBoundingClientRect().bottom<0)return;const n=(cur+1)%D.length;show(n,$$('button',rail)[n]);},5200);
+function stopAuto(){clearInterval(auto);}
+let sx=null;heroEl.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;sx=e.clientX;});
+addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){stopAuto();const n=(cur+(dx<0?1:D.length-1))%D.length;show(n,$$('button',rail)[n]);}});
 
 /* ---------- la carte de la semaine (du 7 au 13 décembre) ---------- */
 const M=[['Entrées & gourmandises',[
