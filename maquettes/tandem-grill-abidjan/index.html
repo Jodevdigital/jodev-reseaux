@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tandem Grill House · Grillades au feu de bois · Cocody, Abidjan</title>
+<meta name="description" content="Tandem Grill House, boulevard des Martyrs à Cocody : grillades au feu de bois, cocktails, matchs en direct, live le samedi. Ouvert 7 j/7 dès 17h.">
+<meta name="theme-color" content="#140806">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Great+Vibes&family=Lilita+One&family=Tinos&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vert:#1d4a45;--orange:#e0602a;--nuit:#120806;--papier:#fbfaf7;--encre:#1c1a18;
+  --c:#f47a20;
+  --t-or:#f47a20;--t-cy:#1ea7e1;--t-ve:#1aa553;--t-ma:#c845b5;--t-ro:#e1252b;--t-bl:#1d3fb0;--t-ja:#f8c443;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Cabin,"Gill Sans",system-ui,sans-serif;background:var(--nuit);color:#fff;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--t-ma);color:#fff}
+:focus-visible{outline:3px solid var(--t-ja);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.lil{font-family:"Lilita One",Cabin,sans-serif;font-weight:400;letter-spacing:.01em}
+.scr{font-family:Yellowtail,cursive}
+
+/* ---------- logo ---------- */
+.logo svg{display:block;height:100%;width:auto}
+.logo .seg{mix-blend-mode:multiply}
+.chip{background:#fff;border-radius:10px;padding:8px 14px 6px;display:inline-flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.chip .logo{height:30px}
+.chip small{font:700 8.5px/1 Cabin;letter-spacing:.32em;color:#2b2b2b;text-transform:uppercase}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,34px);transition:background .3s}
+header.sc{background:rgba(18,8,6,.86);backdrop-filter:blur(10px)}
+header nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+header nav a{text-decoration:none;opacity:.86}
+header nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;background:var(--t-ja);color:#1b1205}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.wa{background:#1fa855;color:#fff}
+@media (max-width:900px){header nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,5,3,.88) 0%,rgba(14,5,3,.55) 42%,rgba(14,5,3,0) 70%),linear-gradient(0deg,rgba(14,5,3,.9),rgba(14,5,3,0) 45%)}
+.hero .in{position:relative;z-index:2;padding:0 0 clamp(34px,7vh,70px)}
+.hero h1{font-family:"Lilita One";font-weight:400;font-size:clamp(42px,6.6vw,92px);line-height:.98;max-width:12ch;letter-spacing:.005em}
+.hero h1 .scr{display:block;font-size:.56em;color:var(--t-ja);transform:rotate(-4deg);transform-origin:left;margin:.18em 0 .1em .1em;line-height:1}
+.hero p.l{font-size:clamp(16px,1.5vw,19px);max-width:46ch;margin:22px 0 28px;color:#f2e6df}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:6px 34px;padding:16px 0 0;margin-top:34px;font-size:14.5px;color:#f0e2da}
+.strip b{color:#fff}
+@media (max-width:700px){.hero>img{object-position:78% 50%}.hero::after{background:linear-gradient(0deg,rgba(14,5,3,.95) 8%,rgba(14,5,3,.55) 55%,rgba(14,5,3,.2))}}
+
+/* ---------- SIP stage ---------- */
+.stage{position:relative;background:color-mix(in srgb,var(--c) 30%,#0b0706);transition:background .7s ease;overflow:hidden;padding:clamp(60px,9vh,110px) 0}
+.stage .ghost-name{position:absolute;right:-1vw;bottom:-.12em;font-family:"Lilita One";font-size:clamp(90px,17vw,250px);line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 70%,#fff);opacity:.28;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.shead{position:relative;margin-bottom:clamp(30px,5vh,54px)}.shead h2{font-weight:400;font-size:clamp(34px,4.6vw,64px);color:#ffb070;transform:rotate(-2.5deg);transform-origin:left;line-height:1.05}.shead p{color:#f1e4dc;margin-top:12px;max-width:52ch}
+.stage .grid{position:relative;display:grid;grid-template-columns:300px 1fr 330px;gap:clamp(20px,3vw,46px);align-items:center}
+.plats{list-style:none;border-top:1px solid rgba(255,255,255,.2)}
+.plats li{border-bottom:1px solid rgba(255,255,255,.2)}
+.plats button{width:100%;display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:baseline;background:none;border:0;color:#fff;text-align:left;padding:13px 4px;opacity:.6;transition:opacity .2s,padding .25s}
+.plats button:hover{opacity:.95}
+.plats button[aria-selected=true]{opacity:1;padding-left:12px}
+.plats button[aria-selected=true] .n{color:var(--c)}
+.plats .n{font:700 12px Cabin;letter-spacing:.05em}
+.plats .nm{font-weight:600;font-size:16.5px}
+.plats .px{font-size:14px;color:#ffe9d6}
+.plate{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate img.in{clip-path:circle(0% at var(--x,50%) var(--y,50%));animation:wipe .85s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+.plate .tag{position:absolute;left:16px;bottom:16px;background:rgba(10,6,5,.72);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-size:13px;z-index:3}
+.fiche h3{font-family:"Lilita One";font-weight:400;font-size:clamp(34px,3.6vw,50px);line-height:1.02}
+.fiche .cat{display:inline-block;font:700 12px Cabin;letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin-bottom:12px;filter:brightness(1.35)}
+.fiche p{color:#f1e4dc;margin:14px 0 18px}
+.fiche .prix{font-family:"Lilita One";font-size:44px;line-height:1}
+.fiche .prix small{font:600 15px Cabin;opacity:.8;margin-left:4px}
+.fiche .acc{font-size:13.5px;color:#e8d3c6;margin:14px 0 22px}
+.fiche .row{display:flex;gap:10px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.4);border-radius:999px}
+.qty button{background:none;border:0;color:#fff;width:40px;height:44px;font-size:20px}
+.qty output{min-width:22px;text-align:center;font-weight:700}
+.add{background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 22px;height:46px;font-weight:700;font-size:15px;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.stage .hint{position:relative;margin-top:34px;font-size:13.5px;color:#e3cfc3}
+@media (max-width:1000px){.stage .grid{grid-template-columns:1fr}.plats{display:flex;overflow-x:auto;gap:8px;border:0;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.plats li{border:0;flex:0 0 auto;scroll-snap-align:start}.plats button{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 15px;grid-template-columns:auto auto;white-space:nowrap}.plats button[aria-selected=true]{padding-left:15px;background:var(--c);border-color:var(--c)}.plats .n{display:none}.plate{max-width:520px;width:100%;margin:0 auto}}
+
+/* ---------- carte ---------- */
+.carte{background:var(--papier);color:var(--encre);padding:clamp(70px,10vh,120px) 0}
+.carte .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.carte h2{font-family:"Lilita One";font-weight:400;color:var(--vert);font-size:clamp(36px,4.4vw,60px);line-height:1}
+.carte .head p{max-width:44ch;color:#55504a}
+.tabs{display:inline-flex;background:#ece8e1;border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;border-radius:999px;padding:10px 20px;font-weight:700;color:#5a544d}
+.tabs button[aria-selected=true]{background:#fff;color:var(--vert);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.menu{background:#fff;border:1px solid #e6e1d8;border-radius:6px;padding:clamp(24px,4vw,54px);box-shadow:0 30px 60px -30px rgba(40,30,20,.25);position:relative}
+.menu .logo{height:46px;margin:0 auto 26px;width:max-content}
+.menu .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px clamp(24px,4vw,56px)}
+.menu h4{font-family:"Lilita One";font-weight:400;color:var(--vert);font-size:23px;text-align:center;letter-spacing:.03em;margin:22px 0 12px}
+.menu h4:first-child{margin-top:0}
+.it{display:flex;justify-content:space-between;gap:12px;font-size:16.5px;line-height:1.3;margin:6px 0}
+.it span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.it em{font-style:normal;font-size:12px;color:#888}
+.ds{font-size:13px;color:#7a746c;margin:-3px 0 8px;line-height:1.35}
+.menu .note{font-family:Yellowtail;color:var(--orange);font-size:28px;line-height:1.05;text-align:center;transform:rotate(-6deg);margin:24px 0}
+.box{border:1.5px solid #9fb2b1;padding:18px 18px 8px;text-align:center}
+.box b{display:block;font-weight:700;font-size:18px;margin-top:8px}
+.box .p{font-weight:700;font-size:18px}
+.box .ds{margin:2px 0 12px}
+.menu[hidden]{display:none}
+@media (max-width:860px){.menu .cols{grid-template-columns:1fr}}
+
+/* ---------- semaine ---------- */
+.semaine{padding:clamp(70px,10vh,120px) 0;background:#160a07}
+.semaine h2,.anniv h2,.resa h2,.infos h2{font-family:"Lilita One";font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1}
+.ce-soir{display:flex;align-items:center;gap:14px;margin:18px 0 40px;font-size:17px;color:#f3e3d9}
+.ce-soir .dot{width:10px;height:10px;border-radius:50%;background:#2fd06c;box-shadow:0 0 0 0 rgba(47,208,108,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(47,208,108,0)}100%{box-shadow:0 0 0 0 rgba(47,208,108,0)}}
+.jours{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+.jour{position:relative}
+.jour img{aspect-ratio:1;object-fit:cover;border-radius:14px;width:100%}
+.jour h3{font-family:"Lilita One";font-weight:400;font-size:26px;margin:16px 0 4px}
+.jour .q{font:700 12px Cabin;letter-spacing:.16em;text-transform:uppercase;color:var(--t-ja)}
+.jour p{color:#e3d2c7;font-size:15px;margin-top:6px}
+.jour.today img{outline:3px solid var(--t-ja);outline-offset:4px}
+.jour.today .q::after{content:" · ce soir";color:#2fd06c}
+.rail{display:flex;gap:14px;overflow-x:auto;margin-top:46px;padding-bottom:8px;scrollbar-color:#5a3b30 transparent}
+.rail img{height:230px;width:auto;border-radius:10px;flex:0 0 auto}
+@media (max-width:860px){.jours{grid-template-columns:1fr}.rail img{height:180px}}
+
+/* ---------- anniversaires ---------- */
+.anniv{background:var(--papier);color:var(--encre);padding:clamp(70px,10vh,120px) 0}
+.anniv .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.anniv h2{color:var(--vert)}
+.anniv .intro{color:#555;margin:14px 0 30px;max-width:46ch}
+.form-a{border:1.5px solid #1c1a18;padding:30px clamp(18px,3vw,36px) 26px;position:relative;background:#fff}
+.form-a .band{position:absolute;top:-19px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#eea084,#d9574a);color:#fff;font-weight:700;letter-spacing:.06em;padding:9px 26px;white-space:nowrap;font-size:15px}
+.form-a .sub{text-align:center;font-style:italic;color:#444;font-size:14px;margin:6px 0 16px}
+.formule{display:block;border:0;background:none;width:100%;text-align:center;padding:12px 10px;border-radius:10px;color:inherit;transition:background .2s}
+.formule .gv{font-family:"Great Vibes";font-size:44px;line-height:1.1}
+.formule .pl{font-size:15px;color:#333}
+.formule .pl b{display:block;font-size:12px;letter-spacing:.14em;margin-bottom:4px}
+.formule[aria-pressed=true]{background:#fbefe9;box-shadow:inset 0 0 0 2px #d9574a}
+.calc{background:#1d4a45;color:#fff;border-radius:16px;padding:26px}
+.calc label{display:block;font-size:14px;color:#cfe0dd;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--t-ja)}
+.calc .tot{font-family:"Lilita One";font-size:clamp(40px,4.6vw,58px);line-height:1;margin:16px 0 4px}
+.calc .det{font-size:14px;color:#cfe0dd}
+.calc .acc{font-size:13.5px;color:#cfe0dd;margin:14px 0 18px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+@media (max-width:860px){.anniv .grid{grid-template-columns:1fr}}
+
+/* ---------- livraison ---------- */
+.yango{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.yango .l{background:#e8231f;padding:clamp(40px,6vw,80px) clamp(22px,5vw,70px);display:flex;flex-direction:column;justify-content:center}
+.yango .r{background:#ffc20e;position:relative;overflow:hidden;aspect-ratio:1}
+.yango .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yango h2{font-family:"Lilita One";font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1}
+.yango .pill{display:inline-block;background:#111;color:#fff;font-weight:700;font-style:italic;border-radius:6px;padding:6px 14px;margin:18px 0 6px;width:max-content}
+.yango p{max-width:42ch;margin-top:12px}
+@media (max-width:760px){.yango{grid-template-columns:1fr}.yango .r{min-height:280px}}
+
+/* ---------- réservation ---------- */
+.resa{padding:clamp(70px,10vh,120px) 0;background:#0f1320}
+.resa .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.carton{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.carton img{width:100%;height:auto}
+.carton .face{position:absolute;left:0;top:0;width:600px;height:330px;transform-origin:0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Tinos,"Times New Roman",serif;color:#121212;mix-blend-mode:multiply;filter:blur(.35px);pointer-events:none;text-align:center}
+.carton .face .r1{font-size:150px;line-height:1;letter-spacing:-.01em;transition:font-size .35s}
+.carton .face .r2{font-size:50px;line-height:1.15;margin-top:6px;max-width:560px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.carton .face .r3{font-size:40px;line-height:1.15;color:#2a2a2a}
+.carton.named .face .r1{font-size:92px}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.f .full{grid-column:1/-1}
+form.f label{display:block;font-size:13.5px;color:#c8cfe3;margin-bottom:6px}
+form.f input,form.f select{width:100%;background:#1a2035;border:1px solid #333d5c;color:#fff;border-radius:10px;padding:13px 14px;font:inherit;font-size:16px}
+form.f input:focus,form.f select:focus{border-color:var(--t-ja);outline:none}
+.resa .intro{color:#c8cfe3;margin:14px 0 26px}
+.wa-prev{display:none;margin-top:18px;background:#e7ddd3;border-radius:14px;padding:14px;color:#111;font-size:14.5px}
+.wa-prev.show{display:block}
+.wa-prev .bub{background:#d9fdd3;border-radius:10px 10px 2px 10px;padding:10px 12px;margin-left:auto;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wa-prev .demo{font-size:12.5px;color:#5c5047;margin-top:10px}
+@media (max-width:900px){.resa .grid{grid-template-columns:1fr}}
+
+/* ---------- infos ---------- */
+.infos{padding:clamp(60px,9vh,100px) 0;background:#160a07}
+.infos .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,60px)}
+.infos dl{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:16px}
+.infos dt{color:#c7aea0;font-size:14px}
+.infos iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:16px;filter:grayscale(.2) contrast(1.05)}
+@media (max-width:860px){.infos .grid{grid-template-columns:1fr}}
+footer{padding:28px 0 110px;background:#0c0504;color:#b8a399;font-size:13.5px;text-align:center}
+
+/* ---------- commande ---------- */
+.bag{white-space:nowrap;position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:50;display:flex;align-items:center;gap:14px;background:#fff;color:#1b1205;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-weight:600}
+.bag.on{transform:translate(-50%,0)}
+.bag .c{background:var(--t-ro);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:13px}
+.bag button{background:#1b1205;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700}
+.fly{position:fixed;z-index:60;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+dialog.panel{margin:auto 0 0 auto;height:100%;max-height:100%;width:min(440px,100vw);border:0;background:#fff;color:#1b1205;padding:26px 24px;overflow:auto}
+dialog.panel::backdrop{background:rgba(0,0,0,.55)}
+.panel h3{font-family:"Lilita One";font-weight:400;font-size:32px}
+.panel .x{position:absolute;right:16px;top:14px;background:#f1ede8;border:0;border-radius:50%;width:38px;height:38px;font-size:20px}
+.ln{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.ln img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.ln .q{font-size:13px;color:#777}
+.ln .m{display:flex;gap:6px}
+.ln .m button{width:30px;height:30px;border-radius:50%;border:1px solid #ccc;background:#fff}
+.panel .tot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:16px 0}
+.panel .mode{display:flex;gap:8px;margin-bottom:14px}
+.panel .mode button{flex:1;border:1.5px solid #ddd;background:#fff;border-radius:10px;padding:11px;font-weight:600}
+.panel .mode button[aria-pressed=true]{border-color:var(--t-ro);background:#fff3f2}
+.panel input{width:100%;border:1px solid #ccc;border-radius:10px;padding:12px;font:inherit;font-size:16px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.plate img.in{clip-path:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="tandem">
+      <!-- t -->
+      <path class="seg" d="M38 12V168Q38 196 70 196" fill="none" stroke="#f47a20" stroke-width="30"/>
+      <rect class="seg" x="14" y="78" width="62" height="26" fill="#1aa553"/>
+      <!-- a -->
+      <circle class="seg" cx="138" cy="146" r="38" fill="none" stroke="#1ea7e1" stroke-width="28"/>
+      <rect class="seg" x="166" y="92" width="28" height="104" fill="#e0574c"/>
+      <!-- n -->
+      <rect class="seg" x="218" y="92" width="28" height="104" fill="#13336e"/>
+      <path class="seg" d="M232 196V148A40 40 0 0 1 312 148V196" fill="none" stroke="#22c27a" stroke-width="28"/>
+      <!-- d -->
+      <circle class="seg" cx="372" cy="146" r="38" fill="none" stroke="#22c27a" stroke-width="28"/>
+      <rect class="seg" x="400" y="10" width="28" height="186" fill="#d24cbb"/>
+      <!-- e -->
+      <path class="seg" d="M520 182A38 38 0 1 1 538 140" fill="none" stroke="#f47a20" stroke-width="28"/>
+      <path class="seg" d="M462 162L548 126" fill="none" stroke="#e1252b" stroke-width="22"/>
+      <!-- m -->
+      <rect class="seg" x="572" y="92" width="28" height="104" fill="#1d3fb0"/>
+      <path class="seg" d="M586 196V140A32 32 0 0 1 650 140V196" fill="none" stroke="#d24cbb" stroke-width="28"/>
+      <path class="seg" d="M650 196V140A32 32 0 0 1 714 140V196" fill="none" stroke="#f8c443" stroke-width="28"/>
+    </g>
+  </defs>
+</svg>
+
+<header id="hd">
+  <a href="#top" class="chip" aria-label="Tandem Grill House, accueil">
+    <span class="logo"><svg viewBox="0 0 730 206"><use href="#tandem"/></svg></span>
+    <small>Grill house</small>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#feu">Au feu de bois</a><a href="#carte">La carte</a><a href="#semaine">La semaine</a><a href="#anniv">Anniversaires</a><a href="#livraison">Livraison</a>
+  </nav>
+  <a class="btn" href="#resa">Réserver</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/salle.webp" alt="La salle de Tandem Grill House le soir, lumière rouge et panneaux lumineux" fetchpriority="high">
+  <div class="wrap in">
+    <h1>Grillades au feu de bois <span class="scr">à Cocody</span></h1>
+    <p class="l">Brochettes, côtelettes, poissons braisés, planches à partager et cocktails maison. Les grands matchs en direct, les jeux le mercredi et le live sur le grill chaque samedi.</p>
+    <div class="cta">
+      <a class="btn" href="#resa">Réserver une table</a>
+      <a class="btn ghost" href="#carte">Voir la carte et les prix</a>
+    </div>
+    <div class="strip">
+      <span><b>Boulevard des Martyrs</b>, Cocody</span>
+      <span>Ouvert <b>7 j/7 dès 17h</b></span>
+      <span>Livraison Yango <b>18h – 23h30</b></span>
+      <span><b>07 79 35 78 15</b> · 01 60 42 63 68</span>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="stage" id="feu" aria-label="Nos grillades au feu de bois">
+  <div class="wrap shead"><h2 class="scr">Toutes nos viandes sont cuites au feu de bois</h2><p>Choisissez un plat : la photo, le prix et la couleur changent. Ajoutez-le, il part dans votre commande.</p></div>
+  <div class="ghost-name" id="ghost" aria-hidden="true">Filet</div>
+  <div class="wrap grid">
+    <ul class="plats" role="tablist" id="plats" aria-label="Choisir une grillade"></ul>
+    <div class="plate" id="plate"><img src="img/filet.webp" alt="" id="plateImg"><span class="tag" id="plateTag">Photo du restaurant</span></div>
+    <div class="fiche" aria-live="polite">
+      <span class="cat" id="fCat">Bœuf</span>
+      <h3 id="fNom">Brochettes de filet</h3>
+      <p id="fDesc"></p>
+      <div class="prix" id="fPrix">8 000<small>F CFA</small></div>
+      <div class="acc">Accompagnement au choix : attiéké, alloco, frites ou frites d'igname. Sauces maison.</div>
+      <div class="row">
+        <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Plus">+</button></div>
+        <button type="button" class="add" id="add">Ajouter à ma commande</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hint">Les flèches du clavier passent d'un plat à l'autre. Toutes les photos sont celles de Tandem.</div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>La carte</h2></div>
+      <div class="tabs" role="tablist" aria-label="Choisir la carte">
+        <button role="tab" aria-selected="true" data-m="m1">Cuisine</button>
+        <button role="tab" aria-selected="false" data-m="m2">Bar</button>
+      </div>
+    </div>
+
+    <div class="menu" id="m1">
+      <div class="logo"><svg viewBox="0 0 730 206" style="height:46px"><use href="#tandem"/></svg></div>
+      <div class="cols">
+        <div>
+          <h4>SALADE</h4>
+          <div class="it"><span>Salade maison</span><span>3 000</span></div>
+          <div class="ds">Salade, maïs, concombre, oignon, tomate, sauce maison</div>
+          <h4>NOTRE BURGER</h4>
+          <div class="it"><span>Tandem steakhouse burger</span><span>8 000</span></div>
+          <div class="ds">Viande hachée, fromage, oignon, tomate, salade verte, sauce maison</div>
+          <div class="note">Toutes nos viandes<br>sont cuites au feu de bois</div>
+          <h4>VOLAILLE</h4>
+          <div class="it"><span>Brochettes de poulet</span><span>6 000</span></div>
+          <div class="it"><span>Brochettes de gésiers</span><span>5 000</span></div>
+          <div class="it"><span>Cailles braisées</span><span>8 000</span></div>
+          <div class="it"><span>Poulet braisé</span><span>8 000</span></div>
+          <div class="it"><span>Pintade braisée</span><span>13 000</span></div>
+          <div class="it"><span>Lapin braisé</span><span>15 000</span></div>
+        </div>
+        <div>
+          <h4>BŒUF</h4>
+          <div class="it"><span>Brochettes de filet</span><span>8 000</span></div>
+          <div class="it"><span>Queue de bœuf braisée</span><span>13 000</span></div>
+          <div class="it"><span>Entrecôte de bœuf <em>(importée)</em></span><span>17 000</span></div>
+          <h4>AGNEAU</h4>
+          <div class="it"><span>Choukouya façon Tandem</span><span>8 000</span></div>
+          <div class="it"><span>Côtelettes d'agneau</span><span>11 000</span></div>
+          <h4>PORC</h4>
+          <div class="it"><span>Côte de porc braisée</span><span>7 000</span></div>
+          <div class="it"><span>Travers de porc braisés</span><span>11 000</span></div>
+          <div class="it"><span>Ribs sauce barbecue</span><span>12 000</span></div>
+          <h4>MER</h4>
+          <div class="it"><span>Brochettes d'escargots</span><span>9 000</span></div>
+          <div class="it"><span>Brochettes de gambas</span><span>11 000</span></div>
+          <div class="it"><span>Machoiron braisé</span><span>10 / 13 000</span></div>
+          <div class="it"><span>Carpe braisée</span><span>10 / 12 / 14 000</span></div>
+          <div class="it"><span>Sole braisée</span><span>10 / 12 / 16 / 18 000</span></div>
+        </div>
+        <div>
+          <div class="box">
+            <h4>NOS PLANCHES</h4>
+            <b>La planche du fermier</b><div class="p">15 000</div>
+            <div class="ds">Poulet braisé, lapin braisé, brochettes de gésiers</div>
+            <b>La planche du chasseur</b><div class="p">20 000</div>
+            <div class="ds">Côtelettes d'agneau, brochettes de filet, travers de porc</div>
+            <b>La planche du pêcheur</b><div class="p">22 000</div>
+            <div class="ds">Carpe braisée, brochettes de gambas, brochettes d'escargots</div>
+          </div>
+          <h4>ACCOMPAGNEMENTS</h4>
+          <div class="ds" style="text-align:center">Attiéké, alloco, frites, frites d'igname</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu" id="m2" hidden>
+      <div class="logo"><svg viewBox="0 0 730 206" style="height:46px"><use href="#tandem"/></svg></div>
+      <div class="cols">
+        <div>
+          <h4>COCKTAILS</h4>
+          <div class="it"><span>Tandem</span><span>6 000</span></div><div class="ds">Vodka, jus de passion, curaçao bleu, citrons verts, menthe fraîche</div>
+          <div class="it"><span>Mojito</span><span>6 000</span></div><div class="ds">Rhum blanc, sirop de sucre, soda, citrons verts, menthe fraîche</div>
+          <div class="it"><span>Massaï</span><span>6 000</span></div><div class="ds">Rhum blanc, jus de gingembre, sirop de sucre, menthe fraîche</div>
+          <div class="it"><span>Pharaon</span><span>6 000</span></div><div class="ds">Vodka, jus d'hibiscus, sirop de grenadine, menthe fraîche, citrons verts</div>
+          <div class="it"><span>Nirvana</span><span>6 000</span></div><div class="ds">Vodka, purée de mangue, jus d'orange, citrons verts</div>
+          <h4>VINS</h4>
+          <div class="it"><span>Roche Mazet</span><span>12 000</span></div>
+          <div class="it"><span>E. Guigal</span><span>18 000</span></div>
+          <div class="it"><span>Calvet</span><span>14 000</span></div>
+          <div class="it"><span>Rosé d'Anjou</span><span>14 000</span></div>
+        </div>
+        <div>
+          <h4>VIRGIN COCKTAILS</h4>
+          <div class="it"><span>Virgin mojito</span><span>5 000</span></div><div class="ds">Soda, sirop de sucre, menthe fraîche, citrons verts</div>
+          <div class="it"><span>Baobab</span><span>5 000</span></div><div class="ds">Jus de gingembre, sirop de pêche, feuilles de basilic, citrons verts</div>
+          <div class="it"><span>Savanna</span><span>5 000</span></div><div class="ds">Jus d'ananas, jus d'orange, sirop de grenadine, citrons verts, menthe fraîche</div>
+          <h4>SPIRITUEUX</h4>
+          <div class="it"><span>Verre de vin <em>(blanc/rouge)</em></span><span>3 000</span></div>
+          <div class="it"><span>Martini <em>(blanc/rouge)</em></span><span>3 000</span></div>
+          <div class="it"><span>Bailey's</span><span>4 000</span></div>
+          <div class="it"><span>Jack Daniels</span><span>4 000</span></div>
+          <div class="it"><span>Johnnie Black</span><span>5 000</span></div>
+          <div class="it"><span>Laurent Perrier</span><span>50 000</span></div>
+        </div>
+        <div>
+          <h4>BOISSONS FROIDES</h4>
+          <div class="it"><span>Eau <em>(1,5 L)</em></span><span>2 000</span></div>
+          <div class="it"><span>Redbull</span><span>2 500</span></div>
+          <div class="it"><span>Jus de passion</span><span>2 000</span></div>
+          <div class="it"><span>Jus de fruits locaux</span><span>1 000</span></div><div class="ds">Bissap, gingembre, tamarin</div>
+          <div class="it"><span>Jus de fruits</span><span>1 500</span></div><div class="ds">Orange, ananas</div>
+          <div class="it"><span>Sucrerie</span><span>1 000</span></div><div class="ds">Coca, Fanta, Orangina</div>
+          <div class="it"><span>Despérados</span><span>2 000</span></div>
+          <div class="it"><span>Heineken</span><span>2 000</span></div>
+          <div class="it"><span>Guinness</span><span>2 000</span></div>
+          <div class="it"><span>Budweiser</span><span>1 500</span></div>
+          <div class="it"><span>Beaufort</span><span>1 000</span></div>
+          <div class="it"><span>Shots</span><span>3 à 5 000</span></div>
+          <h4>BOISSONS CHAUDES</h4>
+          <div class="it"><span>Cocktail détox</span><span>3 000</span></div>
+          <div class="it"><span>Thé au choix</span><span>1 500</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="semaine" id="semaine">
+  <div class="wrap">
+    <h2>La semaine chez Tandem</h2>
+    <div class="ce-soir"><span class="dot" aria-hidden="true"></span><span id="ceSoir">Ce soir : grillades et cocktails dès 17h.</span></div>
+    <div class="jours">
+      <article class="jour" data-d="3">
+        <img src="img/af-jeux.webp" alt="Affiche Tandem : jeux de cartes et ludo tous les mercredis" loading="lazy">
+        <div class="q">Tous les mercredis</div>
+        <h3>Jeux de cartes &amp; ludo</h3>
+        <p>Le rendez-vous des vrais joueurs. Venez entre amis, les jeux sont sur place.</p>
+      </article>
+      <article class="jour" data-d="6">
+        <img src="img/af-live.webp" alt="Affiche Tandem : live sur le grill, music live et karaoké live tous les samedis à 21h" loading="lazy">
+        <div class="q">Tous les samedis · 21h</div>
+        <h3>Live sur le grill</h3>
+        <p>Music live et karaoké live, pendant que la braise tourne.</p>
+      </article>
+      <article class="jour" data-d="m">
+        <img src="img/af-match.webp" alt="Affiche Tandem : jour de match en direct" loading="lazy">
+        <div class="q">Soirs de match</div>
+        <h3>Les grands matchs en direct</h3>
+        <p>Ligue des champions, Liga, Premier League : sur grand écran, avec la planche du chasseur.</p>
+      </article>
+    </div>
+    <div class="rail" aria-label="Vos dernières affiches">
+      <img src="img/af-samedi.webp" alt="Affiche live tous les samedis" loading="lazy">
+      <img src="img/af-pecheur.webp" alt="Affiche la planche du pêcheur" loading="lazy">
+      <img src="img/af-jeux2.webp" alt="Affiche des cartes, des dés, des rires" loading="lazy">
+      <img src="img/af-bouffe.webp" alt="Affiche la vraie bonne bouffe" loading="lazy">
+      <img src="img/af-match2.webp" alt="Affiche jour de match" loading="lazy">
+      <img src="img/af-ambiance.webp" alt="Affiche plats et ambiance" loading="lazy">
+      <img src="img/mojito.webp" alt="Mojito au bar Tandem" loading="lazy">
+      <img src="img/cocktail-rouge.webp" alt="Cocktail rouge au bar Tandem" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="anniv" id="anniv">
+  <div class="wrap grid">
+    <div>
+      <h2>Fêter un anniversaire</h2>
+      <p class="intro">Plat + boisson par personne, à partir de 6 personnes. Choisissez la formule, indiquez le nombre d'invités : le total s'affiche tout de suite.</p>
+      <div class="form-a">
+        <div class="band">NOS FORMULES ANNIVERSAIRE</div>
+        <div class="sub">Plat + boisson / minimum 6 personnes</div>
+        <button type="button" class="formule" data-p="10000" aria-pressed="true">
+          <div class="gv">10 000 / Personne</div>
+          <div class="pl"><b>PLATS AU CHOIX</b>1/2 poulet braisé · brochettes de poulet · brochettes de gésiers</div>
+        </button>
+        <button type="button" class="formule" data-p="15000" aria-pressed="false">
+          <div class="gv">15 000 / Personne</div>
+          <div class="pl"><b>PLATS AU CHOIX</b>Pavé de filet de bœuf · choukouya façon Tandem · travers de porc · côtelettes d'agneau · poisson braisé</div>
+        </button>
+        <div class="sub" style="margin-top:14px;font-style:normal"><b>Boisson au choix :</b> jus de fruit, bière, cocktail, verre de vin</div>
+      </div>
+    </div>
+    <div class="calc">
+      <label for="inv">Nombre d'invités : <b id="invV">10</b></label>
+      <input type="range" id="inv" min="6" max="60" value="10">
+      <div class="tot" id="aTot">100 000 F</div>
+      <div class="det" id="aDet">10 personnes × 10 000 F</div>
+      <div class="acc">Accompagnement inclus : attiéké, alloco, frites, frites d'igname.</div>
+      <a class="btn" href="#resa" id="aGo">Réserver pour cet anniversaire</a>
+    </div>
+  </div>
+</section>
+
+<section class="yango" id="livraison">
+  <div class="l">
+    <h2>Livré chez vous avec Yango</h2>
+    <span class="pill">LUNDI AU DIMANCHE · 18H – 23H30</span>
+    <p>Terrasse, cocktails, grillades : commandez sur Yango Deli (« Tandem Grill House ») ou préparez votre commande ici et envoyez-la sur WhatsApp.</p>
+    <div style="margin-top:22px"><a class="btn" href="#feu" style="background:#fff;color:#c0141a">Préparer ma commande</a></div>
+  </div>
+  <div class="r"><img src="img/af-yango.webp" alt="Affiche Tandem livraison Yango Deli, lundi au dimanche 18h-23h30" loading="lazy"></div>
+</section>
+
+<section class="resa" id="resa">
+  <div class="wrap grid">
+    <div class="carton" id="carton">
+      <img src="img/reserve.webp" alt="Chevalet « Réservé » sur une table de Tandem" id="cartonImg" width="1140" height="860" loading="lazy">
+      <div class="face" id="face" aria-hidden="true"><div class="r1">Réservé</div><div class="r2" id="r2"></div><div class="r3" id="r3"></div></div>
+    </div>
+    <div>
+      <h2>Réserver une table</h2>
+      <p class="intro">Votre nom s'écrit sur le chevalet de votre table. On vous confirme sur WhatsApp.</p>
+      <form class="f" id="fr" novalidate>
+        <div class="full"><label for="rn">Nom</label><input id="rn" maxlength="28" autocomplete="name" placeholder="Ex. Mme Koné"></div>
+        <div><label for="rp">Personnes</label><select id="rp"></select></div>
+        <div><label for="ro">Occasion</label><select id="ro"><option>Dîner</option><option>Soir de match</option><option>Live du samedi</option><option>Jeux du mercredi</option><option>Anniversaire</option></select></div>
+        <div><label for="rd">Date</label><input type="date" id="rd"></div>
+        <div><label for="rh">Heure</label><select id="rh"></select></div>
+        <div class="full"><button class="btn wa" type="submit" style="width:100%;justify-content:center">Envoyer ma demande sur WhatsApp</button></div>
+      </form>
+      <div class="wa-prev" id="waR" role="status"><div class="bub" id="waRt"></div><div class="demo">Démonstration : sur le vrai site, ce message part sur le WhatsApp de Tandem (07 79 35 78 15). Ici, rien n'est envoyé.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap grid">
+    <div>
+      <h2>Nous trouver</h2>
+      <dl>
+        <dt>Adresse</dt><dd>Boulevard des Martyrs, Cocody, Abidjan<br><small style="color:#c7aea0">Sur Yango et Google Maps : « Tandem Grill House »</small></dd>
+        <dt>Horaires</dt><dd>Tous les jours à partir de 17h</dd>
+        <dt>Livraison</dt><dd>Yango Deli, 18h – 23h30</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+2250779357815">07 79 35 78 15</a> · <a href="tel:+2250160426368">01 60 42 63 68</a></dd>
+        <dt>Instagram</dt><dd>@tandem.grill.house</dd>
+      </dl>
+    </div>
+    <iframe title="Plan d'accès Tandem Grill House" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Tandem%20Grill%20House%20Boulevard%20des%20Martyrs%20Cocody%20Abidjan&z=15&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>Maquette de démonstration réalisée par JoDev Digital pour Tandem Grill House. Photos, affiches et prix : ceux de Tandem. Les formulaires ne sont reliés à rien.</footer>
+
+<div class="bag" id="bag" aria-live="polite"><span class="c" id="bagC">0</span><span id="bagT">0 F</span><button type="button" id="bagO">Ma commande</button></div>
+
+<dialog class="panel" id="panel" aria-labelledby="pt">
+  <button class="x" type="button" id="px" aria-label="Fermer">×</button>
+  <h3 id="pt">Ma commande</h3>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="pTot">0 F</span></div>
+  <div class="mode"><button type="button" aria-pressed="true" data-v="Livraison Yango">Livraison Yango</button><button type="button" aria-pressed="false" data-v="À emporter">À emporter</button><button type="button" aria-pressed="false" data-v="Sur place">Sur place</button></div>
+  <input id="pAd" placeholder="Quartier / adresse de livraison" maxlength="80">
+  <button class="btn wa" type="button" id="pGo" style="width:100%;justify-content:center">Envoyer sur WhatsApp</button>
+  <div class="wa-prev" id="waP" role="status"><div class="bub" id="waPt"></div><div class="demo">Démonstration : rien n'est envoyé.</div></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return n.toLocaleString('fr-FR').replace(/ | /g,' ')};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header */
+var hd=$('#hd');addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>40)},{passive:true});
+
+/* ---------- plats (SIP) ---------- */
+var P=[
+ {k:'filet',n:'Brochettes de filet',g:'Filet',cat:'Bœuf',p:8000,c:'#f47a20',d:'Filet de bœuf en brochette, saisi sur la braise et servi avec les sauces maison.'},
+ {k:'porc',n:'Côte de porc braisée',g:'Porc',cat:'Porc',p:7000,c:'#1ea7e1',d:'Une belle côte, marinée aux herbes, dorée au feu de bois.'},
+ {k:'agneau',n:"Côtelettes d'agneau",g:'Agneau',cat:'Agneau',p:11000,c:'#1aa553',d:"Côtelettes d'agneau grillées, marinade verte maison et coleslaw."},
+ {k:'gesiers',n:'Brochettes de gésiers',g:'Gésiers',cat:'Volaille',p:5000,c:'#c845b5',d:'Le classique des soirs de match : gésiers en brochette, trois sauces.'},
+ {k:'poulet',n:'Brochettes de poulet',g:'Poulet',cat:'Volaille',p:6000,c:'#e1252b',d:'Poulet mariné aux épices, piment rouge et crudités.'},
+ {k:'planche',n:'La planche du chasseur',g:'Chasseur',cat:'Planche à partager',p:20000,c:'#1d3fb0',d:"Côtelettes d'agneau, brochettes de filet et travers de porc, pour 2 ou 3."},
+ {k:'sole',n:'Poisson braisé',g:'Poisson',cat:'Mer',p:10000,from:true,c:'#e9b21f',d:'Sole, carpe ou machoiron, braisé entier et servi sur planche. Prix selon la taille (10 000 à 18 000).'}
+];
+var ul=$('#plats'),cur=0;
+P.forEach(function(o,i){var li=document.createElement('li');li.innerHTML='<button role="tab" type="button" aria-selected="'+(i?'false':'true')+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><span class="nm">'+o.n+'</span><span class="px">'+(o.from?'dès ':'')+fmt(o.p)+'</span></button>';ul.appendChild(li);
+  var im=new Image();im.src='img/'+o.k+'.webp';});
+var stage=$('#feu'),plate=$('#plate');
+function show(i,ev){
+  if(i===cur&&ev)return; cur=(i+P.length)%P.length;var o=P[cur];
+  ul.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-selected',j===cur)});
+  stage.style.setProperty('--c',o.c);
+  $('#ghost').textContent=o.g;$('#fCat').textContent=o.cat;$('#fNom').textContent=o.n;$('#fDesc').textContent=o.d;
+  $('#fPrix').innerHTML=(o.from?'<small style="margin:0 6px 0 0">dès</small>':'')+fmt(o.p)+'<small>F CFA</small>';
+  $('#qv').textContent='1';
+  var old=plate.querySelectorAll('img');var ni=new Image();ni.alt=o.n+', photo de Tandem';ni.src='img/'+o.k+'.webp';
+  var r=plate.getBoundingClientRect(),x='50%',y='50%';
+  if(ev&&ev.clientX){x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100))+'%';y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100))+'%'}
+  ni.style.setProperty('--x',x);ni.style.setProperty('--y',y);ni.className='in';
+  plate.insertBefore(ni,$('#plateTag'));
+  ni.addEventListener('animationend',function(){old.forEach(function(e){e.remove()});ni.className=''});
+  if(RM){old.forEach(function(e){e.remove()});ni.className=''}
+}
+ul.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i,e)});
+ul.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show(cur+1);ul.querySelectorAll('button')[cur].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show(cur-1);ul.querySelectorAll('button')[cur].focus()}});
+plate.addEventListener('click',function(e){show(cur+1,e)});
+$('#qm').onclick=function(){var v=$('#qv');v.textContent=Math.max(1,+v.textContent-1)};
+$('#qp').onclick=function(){var v=$('#qv');v.textContent=Math.min(20,+v.textContent+1)};
+
+/* ---------- commande ---------- */
+var cart={};
+function cartTotal(){var t=0,n=0;Object.keys(cart).forEach(function(k){t+=cart[k]*P[k].p;n+=cart[k]});return [t,n]}
+function refresh(){var tn=cartTotal();$('#bagC').textContent=tn[1];$('#bagT').textContent=fmt(tn[0])+' F';$('#bag').classList.toggle('on',tn[1]>0);
+  var h='';Object.keys(cart).forEach(function(k){var o=P[k];h+='<div class="ln"><img src="img/'+o.k+'.webp" alt=""><div><b>'+o.n+'</b><div class="q">'+cart[k]+' × '+fmt(o.p)+' F</div></div><div class="m"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Retirer un">−</button><button type="button" data-k="'+k+'" data-d="1" aria-label="Ajouter un">+</button></div></div>'});
+  $('#lines').innerHTML=h||'<p style="color:#777;margin:16px 0">Votre commande est vide.</p>';$('#pTot').textContent=fmt(tn[0])+' F';}
+$('#add').addEventListener('click',function(){
+  var q=+$('#qv').textContent;cart[cur]=(cart[cur]||0)+q;
+  var src=plate.querySelector('img:last-of-type'),r=src.getBoundingClientRect();
+  var f=document.createElement('img');f.src=src.src;f.className='fly';var s=Math.min(r.width,r.height)*.6;
+  f.style.cssText='left:'+(r.left+r.width/2-s/2)+'px;top:'+(r.top+r.height/2-s/2)+'px;width:'+s+'px;height:'+s+'px';
+  document.body.appendChild(f);$('#bag').classList.add('on');
+  var b=$('#bagC').getBoundingClientRect();
+  if(RM){f.remove();refresh();return}
+  var dx=b.left+13-(r.left+r.width/2),dy=b.top+13-(r.top+r.height/2);
+  f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.5+'px,'+(dy*.5-120)+'px) scale(.5)',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.08)',opacity:.6}],{duration:820,easing:'cubic-bezier(.5,0,.6,1)'}).onfinish=function(){f.remove();refresh();$('#bagC').animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300})};
+});
+var panel=$('#panel');
+$('#bagO').onclick=function(){refresh();$('#waP').classList.remove('show');panel.showModal()};
+$('#px').onclick=function(){panel.close()};
+panel.addEventListener('click',function(e){if(e.target===panel)panel.close();var b=e.target.closest('[data-k]');if(b){var k=b.dataset.k;cart[k]+=+b.dataset.d;if(cart[k]<=0)delete cart[k];refresh()}});
+var mode='Livraison Yango';
+panel.querySelectorAll('.mode button').forEach(function(b){b.onclick=function(){mode=b.dataset.v;panel.querySelectorAll('.mode button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#pAd').style.display=mode==='Livraison Yango'?'':'none'}});
+$('#pGo').onclick=function(){var tn=cartTotal();if(!tn[1])return;var t='Bonjour Tandem, je voudrais commander :\n';Object.keys(cart).forEach(function(k){t+='• '+cart[k]+' × '+P[k].n+'\n'});t+='Total : '+fmt(tn[0])+' F CFA\nMode : '+mode;var a=$('#pAd').value.trim();if(mode==='Livraison Yango'&&a)t+='\nAdresse : '+a;$('#waPt').textContent=t;$('#waP').classList.add('show')};
+
+/* ---------- carte tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b);$('#'+x.dataset.m).hidden=x!==b})}});
+
+/* ---------- ce soir ---------- */
+var d=new Date().getDay(),cs=$('#ceSoir');
+if(d===3){cs.textContent='Ce soir : jeux de cartes et ludo, grillades dès 17h.';document.querySelector('.jour[data-d="3"]').classList.add('today')}
+else if(d===6){cs.textContent='Ce soir : live sur le grill à 21h, music live et karaoké.';document.querySelector('.jour[data-d="6"]').classList.add('today')}
+else{cs.textContent='Ce soir : grillades au feu de bois et cocktails dès 17h. Livraison Yango de 18h à 23h30.'}
+
+/* ---------- anniversaires ---------- */
+var aP=10000;
+function aCalc(){var n=+$('#inv').value;$('#invV').textContent=n;$('#aTot').textContent=fmt(n*aP)+' F';$('#aDet').textContent=n+' personnes × '+fmt(aP)+' F'}
+document.querySelectorAll('.formule').forEach(function(b){b.onclick=function(){aP=+b.dataset.p;document.querySelectorAll('.formule').forEach(function(x){x.setAttribute('aria-pressed',x===b)});aCalc()}});
+$('#inv').oninput=aCalc;
+$('#aGo').addEventListener('click',function(){$('#ro').value='Anniversaire';var n=+$('#inv').value,sel=$('#rp');sel.value=String(Math.min(n,30));update()});
+
+/* ---------- réservation : chevalet ---------- */
+var rp=$('#rp');for(var i=1;i<=30;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i>1?' personnes':' personne');rp.appendChild(o)}rp.value='4';
+var rh=$('#rh');for(var h=17;h<=23;h++){['00','30'].forEach(function(m){if(h===23&&m==='30')return;var o=document.createElement('option');o.textContent=h+'h'+m;rh.appendChild(o)})}rh.value='20h00';
+var rd=$('#rd'),t0=new Date();rd.value=t0.toISOString().slice(0,10);rd.min=rd.value;
+var JO=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+function dlab(){if(!rd.value)return'';var x=new Date(rd.value+'T12:00');return JO[x.getDay()]+' '+String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')}
+function update(){var n=$('#rn').value.trim();var c=$('#carton');c.classList.toggle('named',!!n);$('#r2').textContent=n;$('#r3').textContent=n?(rp.value+' pers. · '+dlab()+' · '+rh.value):'';fit()}
+['input','change'].forEach(function(e){$('#fr').addEventListener(e,update)});
+
+/* homographie : carré 600x330 -> 4 coins du chevalet (photo 1140 px de large) */
+var Q=[[252,298],[836,166],[878,486],[302,654]];
+function solve(A,b){var n=b.length;for(var i=0;i<n;i++){var m=i;for(var r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;var t=A[i];A[i]=A[m];A[m]=t;t=b[i];b[i]=b[m];b[m]=t;for(r=i+1;r<n;r++){var f=A[r][i]/A[i][i];for(var c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}var x=new Array(n);for(i=n-1;i>=0;i--){var s=b[i];for(c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function fit(){var img=$('#cartonImg'),W=img.clientWidth;if(!W)return;var k=W/1140;var src=[[0,0],[600,0],[600,330],[0,330]];var A=[],b=[];
+  for(var i=0;i<4;i++){var x=src[i][0],y=src[i][1],u=Q[i][0]*k,v=Q[i][1]*k;A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+  var h=solve(A,b);var m=[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1];
+  $('#face').style.transform='matrix3d('+m.join(',')+')'}
+$('#cartonImg').addEventListener('load',fit);addEventListener('resize',fit);fit();
+$('#fr').addEventListener('submit',function(e){e.preventDefault();var n=$('#rn').value.trim()||'(votre nom)';
+  $('#waRt').textContent='Bonjour Tandem, je souhaite réserver une table.\nNom : '+n+'\nPersonnes : '+rp.value+'\nDate : '+dlab()+' à '+rh.value+'\nOccasion : '+$('#ro').value;$('#waR').classList.add('show')});
+update();
+
+show(0);
+})();
+</script>
+</body>
+</html>
