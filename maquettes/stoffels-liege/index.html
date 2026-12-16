@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pâtisserie Stoffels · Artisan pâtissier à Liège</title>
+<meta name="description" content="Pâtisserie Stoffels, rue Saint-Paul 10 à Liège : viennoiseries, pâtisseries, pains, salon de thé. Catalogue des fêtes et commande des bûches.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--aub:#1a0c30;--aub2:#24123f;--silver:#d9d6df;--gold:#a8823e;--gold2:#c9a35c;--ink:#1d1a22;--paper:#fbf9f5;--line:#e7e1d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.caps{text-transform:uppercase;letter-spacing:.32em;font-size:11px;font-weight:600}
+/* bandeau commandes */
+.notice{background:var(--gold);color:#fff;font-size:12.5px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+.notice b{font-weight:700}
+.notice #cd{font-variant-numeric:tabular-nums;font-weight:700}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--aub);color:var(--silver)}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;gap:20px}
+.hd .logo{width:150px}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold2);color:#fff;background:transparent;padding:11px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--gold)}
+.btn .n{background:var(--gold);color:#fff;border-radius:20px;min-width:20px;height:20px;font-size:11px;display:grid;place-items:center;letter-spacing:0;padding:0 6px}
+/* hero */
+.hero{background:var(--aub);color:var(--silver);position:relative;overflow:hidden}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr minmax(320px,470px);gap:64px;padding:70px 28px 90px;align-items:center}
+.hero .wm{width:min(560px,100%);margin:6px 0 34px}
+.hero h1{font-weight:300;font-size:clamp(30px,3.6vw,48px);line-height:1.12;color:#fff;letter-spacing:-.01em;max-width:560px}
+.hero h1 i{font-style:italic;color:var(--gold2)}
+.hero p.lead{margin-top:22px;font-size:15px;line-height:1.75;max-width:480px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid rgba(217,214,223,.25);padding:9px 14px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7a7486}
+.dot.on{background:#57c27a;box-shadow:0 0 0 4px rgba(87,194,122,.18)}
+.hero .ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn.fill{background:var(--gold);border-color:var(--gold)}
+.btn.fill:hover{background:var(--gold2)}
+.vitrine{position:relative;aspect-ratio:1179/1541;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);cursor:crosshair}
+.vitrine img{width:100%;height:100%;object-fit:contain;background:#ddd}
+.glint{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(img/hero-spec.png) center/100% 100% no-repeat;mask:url(img/hero-spec.png) center/100% 100% no-repeat;background:radial-gradient(circle at var(--x,50%) var(--y,40%),rgba(255,250,235,.95) 0,rgba(255,240,210,.55) 9%,rgba(255,230,190,0) 26%);mix-blend-mode:screen;opacity:.95}
+.vitrine figcaption{position:absolute;left:-1px;bottom:-34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+/* section commune */
+section{position:relative}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}
+.kick{color:var(--gold);}
+h2{font-weight:300;font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.01em;margin-top:14px}
+/* saisons (sélecteur) */
+.saisons{transition:background-color .7s ease;padding:100px 0 110px;color:#fff;overflow:hidden}
+.s-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;min-height:560px}
+.s-txt .kick{color:rgba(255,255,255,.75)}
+.s-title{font-size:clamp(34px,4.4vw,62px);font-weight:300;line-height:1.05;margin-top:16px;min-height:2.1em}
+.s-title i{font-style:italic}
+.s-desc{margin-top:22px;font-size:15.5px;line-height:1.75;max-width:440px;opacity:.88;min-height:5.3em}
+.s-quote{margin-top:16px;font-style:italic;font-weight:300;font-size:17px;opacity:.95;min-height:1.6em}
+.s-nav{display:flex;gap:10px;margin-top:38px;align-items:center}
+.s-nav button{width:52px;height:52px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:18px;transition:background .2s}
+.s-nav button:hover{background:rgba(255,255,255,.12)}
+.s-count{margin-left:14px;font-size:12px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.s-tabs{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap}
+.s-tabs button{background:none;border:0;color:#fff;opacity:.5;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent}
+.s-tabs button.on{opacity:1;border-color:#fff}
+.stage{position:relative;height:560px;touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+.prod{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-height:88%;max-width:92%;filter:drop-shadow(0 38px 34px rgba(0,0,0,.35));transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s;user-select:none;-webkit-user-drag:none}
+.prod.side{max-height:34%;max-width:36%;left:14%;top:82%;filter:drop-shadow(0 24px 22px rgba(0,0,0,.35))}
+.prod.out-l{transform:translate(-160%,-46%) rotate(-8deg);opacity:0}
+.prod.out-r{transform:translate(60%,-46%) rotate(8deg);opacity:0}
+.prod.side.out-l,.prod.side.out-r{transform:translate(-50%,-150%);opacity:0}
+.halo{position:absolute;left:50%;top:56%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+/* catalogue */
+.cat{padding:110px 0}
+.cat-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.cat-head p{font-size:15px;line-height:1.75;color:#55505d;max-width:520px}
+.cat-grid{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.book{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(40,20,60,.35)}
+.book .bh{width:100%;aspect-ratio:1170/420;object-fit:cover}
+.pages{padding:10px 48px 48px}
+.ptabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.ptabs button{border:0;background:none;padding:14px 14px 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8b8494;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs button.on{color:var(--gold);border-color:var(--gold)}
+.pg{display:none}
+.pg.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.it{padding:16px 0;border-bottom:1px dashed #ece6da;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:start}
+.it h4{color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
+.it h4 small{font-size:12px;text-transform:none;letter-spacing:0;margin-left:8px;font-weight:600}
+.it p{font-size:14px;line-height:1.6;color:#3b3742;grid-column:1/2}
+.it .pr{font-size:14px;white-space:nowrap;text-align:right}
+.add{display:flex;gap:6px;justify-content:flex-end;grid-column:2/3;grid-row:1/3;align-self:center;flex-wrap:wrap}
+.add button{border:1px solid var(--gold);background:#fff;color:var(--gold);font-size:12px;padding:8px 11px;transition:all .15s;white-space:nowrap}
+.add button:hover{background:var(--gold);color:#fff}
+.add button.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(.92);background:var(--gold);color:#fff}}
+.row{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed #ece6da;font-size:14px}
+.row small{display:block;color:#8b8494;font-size:12px}
+.row .u{color:#8b8494;font-size:13px}
+.row button{border:1px solid var(--gold);background:#fff;color:var(--gold);width:32px;height:32px;font-size:16px}
+.row button:hover{background:var(--gold);color:#fff}
+.conseil{margin-top:26px;font-size:13.5px;line-height:1.65;color:#55505d;background:#faf6ee;padding:16px 18px;border-left:2px solid var(--gold)}
+.conseil b{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:11px;display:block;margin-bottom:4px}
+.sizes{display:flex;gap:0;border:1px solid var(--line);width:max-content;margin:0 0 6px}
+.sizes button{border:0;background:#fff;padding:10px 16px;font-size:13px}
+.sizes button.on{background:var(--aub);color:#fff}
+/* bon de commande */
+.bon{position:sticky;top:96px;background:var(--aub);color:var(--silver);padding:28px 26px}
+.bon h3{font-weight:300;font-size:24px;color:#fff;margin:10px 0 18px}
+.occ{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(217,214,223,.3);margin-bottom:12px}
+.occ button{background:none;border:0;color:var(--silver);padding:11px 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.occ button.on{background:var(--gold);color:#fff}
+.occ-info{font-size:12.5px;line-height:1.6;opacity:.85;margin-bottom:18px;min-height:3.2em}
+.lines{border-top:1px solid rgba(217,214,223,.2);max-height:260px;overflow:auto}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(217,214,223,.12);font-size:13px}
+.ln .q{display:flex;align-items:center;gap:6px}
+.ln .q button{width:24px;height:24px;border:1px solid rgba(217,214,223,.35);background:none;color:#fff;font-size:13px;line-height:1}
+.ln .p{font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.empty{font-size:13px;opacity:.6;padding:16px 0;line-height:1.6}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 18px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.tot b{font-size:26px;letter-spacing:0;color:#fff;font-weight:400;font-variant-numeric:tabular-nums}
+.bon input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(217,214,223,.35);color:#fff;padding:11px 0;font:inherit;font-size:14px;margin-bottom:6px;outline:none}
+.bon input::placeholder{color:rgba(217,214,223,.55)}
+.bon input:focus{border-color:var(--gold2)}
+.bon .send{width:100%;margin-top:18px;justify-content:center;background:var(--gold);border-color:var(--gold)}
+.bon .send:disabled{opacity:.4;cursor:not-allowed}
+.bon .fine{font-size:11.5px;opacity:.6;margin-top:12px;line-height:1.55}
+.ticket{display:none;background:#fff;color:var(--ink);padding:22px;margin-top:4px;position:relative}
+.ticket.on{display:block;animation:fade .4s}
+.ticket .no{font-size:34px;font-weight:300;letter-spacing:.04em;color:var(--aub);margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.ticket p{font-size:13px;line-height:1.6;color:#4a4552}
+/* maison */
+.maison{background:var(--aub);color:var(--silver);padding:110px 0}
+.maison h2{color:#fff}
+.mosa{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px;margin-top:46px}
+.mosa figure{overflow:hidden;position:relative}
+.mosa img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.mosa figure:hover img{transform:scale(1.04)}
+.m1{grid-column:1/6;grid-row:span 3}.m2{grid-column:6/9;grid-row:span 2}.m3{grid-column:9/13;grid-row:span 2}.m4{grid-column:6/10;grid-row:span 2}.m5{grid-column:10/13;grid-row:span 2}.m6{grid-column:1/6;grid-row:span 1}
+.maison .txt{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.maison .txt p{font-size:15px;line-height:1.8;opacity:.8}
+/* infos */
+.infos{padding:100px 0}
+.igrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;margin-top:40px}
+.ibox{border-top:1px solid var(--ink);padding-top:20px}
+.ibox h4{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ibox p,.ibox li{font-size:15px;line-height:1.8}
+.ibox ul{list-style:none}
+.hrs li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-size:14px}
+.hrs li.today{font-weight:700}
+.status{display:inline-flex;gap:8px;align-items:center;margin-bottom:14px;font-size:14px}
+.ibox a{text-decoration:none;border-bottom:1px solid var(--gold)}
+footer{background:var(--aub);color:var(--silver);padding:40px 0;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{width:120px;opacity:.9}
+.demo{position:fixed;left:16px;bottom:16px;z-index:60;background:#fff;color:#333;font-size:11.5px;padding:8px 12px;border:1px solid #ddd;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--aub);color:#fff;padding:12px 18px;font-size:13px;z-index:70;transition:all .35s;pointer-events:none;border-left:3px solid var(--gold)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+@media (max-width:980px){
+ nav{display:none}
+ .hero-in{grid-template-columns:1fr;gap:40px;padding:44px 22px 70px}
+ .vitrine{max-width:440px;width:100%;margin:auto}
+ .s-grid{grid-template-columns:1fr;min-height:0}
+ .stage{height:400px;order:-1}
+ .cat-head,.cat-grid,.maison .txt,.igrid{grid-template-columns:1fr}
+ .bon{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;max-height:86vh;overflow:auto;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+ .bon.open{transform:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--aub);color:#fff;padding:12px 18px;justify-content:space-between;align-items:center;font-size:13px;border-top:2px solid var(--gold)}
+ .mbar button{background:var(--gold);border:0;color:#fff;padding:10px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+ .demo{display:none}
+ .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ptabs button{white-space:nowrap;padding:12px 10px}
+ footer{padding-bottom:80px}
+ .pages{padding:6px 20px 30px}
+ .mosa{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+ .mosa figure{grid-column:auto!important;grid-row:span 1!important}
+ .mosa .m1{grid-column:1/3!important;grid-row:span 2!important}
+ .hd{padding:12px 18px}.hd .logo{width:120px}
+ .hd .btn{padding:9px 12px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="notice">Noël : commandes jusqu'au <b>lundi 21 décembre, 18h00</b> · retrait le jeudi 24, de 10h à 16h · plus que <span id="cd">…</span></div>
+<header><div class="hd">
+ <a href="#top" aria-label="Pâtisserie Stoffels"><img class="logo" src="img/logo-w.png" alt="Stoffels Pâtisserie Liège" width="717" height="130"></a>
+ <nav><a href="#saisons">La vitrine</a><a href="#catalogue">Catalogue des fêtes</a><a href="#maison">L'atelier</a><a href="#infos">Infos</a></nav>
+ <a class="btn" href="#catalogue" id="hbtn">Ma commande <span class="n" id="hn">0</span></a>
+</div></header>
+
+<section class="hero" id="top"><div class="hero-in">
+ <div>
+  <div class="caps" style="opacity:.6">Rue Saint-Paul 10 · Liège</div>
+  <img class="wm" src="img/logo-w.png" alt="" width="717" height="130">
+  <h1>Entrez, <i>la magie</i> commence ici.</h1>
+  <p class="lead">Viennoiseries, pâtisseries, pains et salon de thé, rue Saint-Paul, au cœur de Liège. Pour les fêtes, toutes les bûches et les entremets du catalogue se commandent désormais en ligne.</p>
+  <div class="chips">
+   <span class="chip"><span class="dot" id="hdot"></span><span id="hstat">Horaires</span></span>
+   <span class="chip">Mardi → samedi · 7h30 – 18h00</span>
+   <span class="chip">★ 4,1 · 282 avis Google</span>
+  </div>
+  <div class="ctas"><a class="btn fill" href="#catalogue">Commander ma bûche</a><a class="btn" href="#saisons">Voir la vitrine</a></div>
+ </div>
+ <figure class="vitrine" id="vit"><img src="img/hero.jpg" alt="Entremets au caramel et crème vanille, feuille d'or, Pâtisserie Stoffels" width="1000" height="1307"><div class="glint" id="glint"></div><figcaption>Passez la souris : la lumière de la vitrine</figcaption></figure>
+</div></section>
+
+<section class="saisons" id="saisons" style="background:#33204f"><div class="wrap s-grid">
+ <div class="s-txt">
+  <div class="caps kick">La vitrine, au fil de l'année</div>
+  <h2 class="s-title" id="st"></h2>
+  <p class="s-desc" id="sd"></p>
+  <p class="s-quote" id="sq"></p>
+  <div class="s-nav"><button id="sp" aria-label="Précédent">←</button><button id="sn" aria-label="Suivant">→</button><span class="s-count" id="sc"></span></div>
+  <div class="s-tabs" id="stabs"></div>
+ </div>
+ <div class="stage" id="stage"><div class="halo"></div></div>
+</div></section>
+
+<section class="cat" id="catalogue"><div class="wrap">
+ <div class="cat-head">
+  <div><div class="caps kick">Le catalogue des fêtes 2026 – 2027</div><h2>Choisissez, on prépare.<br>Vous passez le prendre.</h2></div>
+  <p>Le catalogue que vous connaissez, page par page. Ajoutez vos bûches, vos mignardises et vos pains : vous recevez tout de suite votre numéro de commande, sans attendre le SMS ni le mail de retour.</p>
+ </div>
+ <div class="cat-grid">
+  <div class="book">
+   <img class="bh" src="img/cat-head.jpg" alt="Noël, les bûches · Nouvel An, les entremets" width="1170" height="420">
+   <div class="pages">
+    <div class="ptabs" id="ptabs">
+     <button class="on" data-p="0">Bûches & entremets</button><button data-p="1">Mignardises & salé</button><button data-p="2">Accompagnements</button><button data-p="3">Pains</button>
+    </div>
+    <div class="pg on" id="pg0">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+      <div class="sizes" id="sizes"><button class="on" data-s="4">4 pers. · 32,00 €</button><button data-s="6">6 pers. · 44,00 €</button></div>
+      <span style="font-size:12px;color:#8b8494">Même carte en bûche (Noël) ou en entremets (Nouvel An)</span>
+     </div>
+     <div id="buches"></div>
+     <div class="conseil"><b>Conseil</b>Conservez toutes vos bûches au réfrigérateur jusqu'à consommation SAUF la bûche Moka, que nous vous conseillons de sortir du réfrigérateur 30 minutes avant dégustation si vous aimez une crème au beurre plus onctueuse.</div>
+    </div>
+    <div class="pg" id="pg1"><div id="minis"></div></div>
+    <div class="pg" id="pg2"><div id="accs"></div></div>
+    <div class="pg" id="pg3"><div id="pains"></div><div class="conseil"><b>Conseil</b>Pour savourer le croquant de nos petits pains et baguettes, passez-les 3 minutes dans un four préchauffé à 180°.</div></div>
+    <p style="font-size:12.5px;color:#8b8494;margin-top:22px;line-height:1.6">Pas de prise de commande pour les bûchettes ou les gâteaux individuels : venez les choisir en magasin. Pour les retardataires, il y aura bien évidemment un bel assortiment dans notre comptoir.</p>
+   </div>
+  </div>
+  <aside class="bon" id="bon">
+   <div class="caps" style="color:var(--gold2)">Bon de commande</div>
+   <h3>Votre commande</h3>
+   <div class="occ" id="occ"><button class="on" data-o="noel">Noël</button><button data-o="nouvel">Nouvel An</button></div>
+   <div class="occ-info" id="occi"></div>
+   <div class="lines" id="lines"></div>
+   <div class="tot"><span>Total</span><b id="tot">0,00 €</b></div>
+   <input id="nm" placeholder="Votre nom" autocomplete="name">
+   <input id="tel" placeholder="Votre numéro de téléphone" autocomplete="tel" inputmode="tel">
+   <button class="btn send" id="send" disabled>Recevoir mon numéro de commande</button>
+   <p class="fine">Le paiement se fait comme d'habitude. Aucune commande n'est prise en compte via les réseaux sociaux.</p>
+   <div class="ticket" id="ticket"></div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="maison" id="maison"><div class="wrap">
+ <div class="txt"><div><div class="caps" style="color:var(--gold2)">L'atelier</div><h2>Derrière le comptoir,<br>le geste du pâtissier.</h2></div>
+ <p>« Cette année encore, notre équipe met tout son cœur et sa passion dans chaque création pour illuminer vos tables et égayer votre réveillon. »</p></div>
+ <div class="mosa">
+  <figure class="m1"><img src="img/s12.jpg" alt="À l'atelier Stoffels" loading="lazy"></figure>
+  <figure class="m2"><img src="img/s23.jpg" alt="Entremets chocolat" loading="lazy"></figure>
+  <figure class="m3"><img src="img/s27.jpg" alt="Tartelettes au caramel" loading="lazy"></figure>
+  <figure class="m4"><img src="img/s38.jpg" alt="Découpe à l'atelier" loading="lazy"></figure>
+  <figure class="m5"><img src="img/s08.jpg" alt="Préparation sur grille" loading="lazy"></figure>
+  <figure class="m6"><img src="img/s26.jpg" alt="Croustillants aux fruits secs" loading="lazy"></figure>
+ </div>
+</div></section>
+
+<section class="infos" id="infos"><div class="wrap">
+ <div class="caps kick">Nous trouver</div><h2>Rue Saint-Paul 10, Liège.</h2>
+ <div class="igrid">
+  <div class="ibox"><h4>Horaires</h4><div class="status"><span class="dot" id="idot"></span><span id="istat"></span></div>
+   <ul class="hrs" id="hrs"></ul></div>
+  <div class="ibox"><h4>Ouvertures spéciales fêtes</h4><ul>
+   <li>Dimanche 20 décembre · 7h30 – 18h00</li><li>Lundi 21 décembre · 7h30 – 18h00</li><li>Fermé le vendredi 25 décembre</li><li>Fermé dimanche 27 et lundi 28 décembre</li><li>Fermé le vendredi 1<sup>er</sup> janvier</li><li style="margin-top:10px"><b>Galette des rois</b> en avant-première le 31 décembre</li></ul></div>
+  <div class="ibox"><h4>Contact</h4><p>Rue Saint-Paul 10<br>4000 Liège<br><a href="tel:+3242234556">04 223 45 56</a><br><a href="mailto:patisserie.stoffels@skynet.be">patisserie.stoffels@skynet.be</a></p>
+   <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie+Stoffels+Rue+Saint-Paul+10+Li%C3%A8ge" target="_blank" rel="noopener">Itinéraire Google Maps</a></p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><img src="img/logo-w.png" alt="Stoffels"><span>Pâtisserie Stoffels SRL · BCE 0691.771.831 · Rue Saint-Paul 10, 4000 Liège</span><span style="opacity:.55">Maquette JoDev Digital · démonstration, aucune commande n'est envoyée</span></div></footer>
+<div class="demo">Maquette proposée par JoDev Digital · aucune commande n'est envoyée</div>
+<div class="mbar" id="mbar"><span id="mtxt">Votre commande · 0 article</span><button id="mopen">Voir</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), eur=n=>n.toFixed(2).replace('.',',')+' €';
+/* ---- heure de Liège ---- */
+function liege(){const p=new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return o}
+const days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+function openNow(){const o=liege();const wd=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'].indexOf(o.weekday);const m=+o.hour*60+ +o.minute;const md=o.month+'-'+o.day;
+ const closed=['12-25','12-27','12-28','01-01'];const special=['12-20','12-21'];
+ let isOpenDay=(wd>=1&&wd<=5)||special.includes(md); if(closed.includes(md))isOpenDay=false;
+ return {open:isOpenDay&&m>=450&&m<1080,wd,m,isOpenDay}}
+function status(){const s=openNow();const txt=s.open?'Ouvert · ferme à 18h00':(s.isOpenDay&&s.m<450?'Fermé · ouvre à 7h30':'Fermé pour le moment');
+ for(const[d,t]of[['#hdot','#hstat'],['#idot','#istat']]){$(d).classList.toggle('on',s.open);$(t).textContent=txt}
+ $('#hrs').innerHTML=days.map((d,i)=>`<li class="${i===s.wd?'today':''}"><span>${d}</span><span>${i>=1&&i<=5?'7h30 – 18h00':'Fermé'}</span></li>`).join('')}
+status();setInterval(status,60000);
+/* ---- compte à rebours clôture ---- */
+const occs={noel:{close:new Date('2026-12-21T18:00:00+01:00'),lab:'Noël',info:'Commandes clôturées le <b>lundi 21 décembre à 18h00</b>. Retrait le <b>jeudi 24 décembre</b>, entre 10h00 et 16h00, dans le fond du magasin.',retrait:'jeudi 24 décembre, entre 10h00 et 16h00'},
+ nouvel:{close:new Date('2026-12-29T18:00:00+01:00'),lab:'Nouvel An',info:'Commandes clôturées le <b>mardi 29 décembre à 18h00</b>. Retrait le <b>jeudi 31 décembre</b>, entre 9h00 et 16h00, dans le fond du magasin.',retrait:'jeudi 31 décembre, entre 9h00 et 16h00'}};
+function cd(){const d=occs.noel.close-new Date();if(d<=0){$('#cd').textContent='commandes de Noël clôturées';return}const j=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),mi=Math.floor(d%36e5/6e4);$('#cd').textContent=(j?j+' j ':'')+h+' h '+String(mi).padStart(2,'0')+' min'}
+cd();setInterval(cd,30000);
+/* ---- lumière de vitrine (reflets réels du glaçage) ---- */
+(()=>{const v=$('#vit'),g=$('#glint');let tx=.42,ty=.32,x=tx,y=ty,auto=true,t0=performance.now();
+ v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;auto=false});
+ v.addEventListener('pointerleave',()=>auto=true);
+ (function f(t){if(auto){const k=(t-t0)/4200;tx=.48+.28*Math.sin(k);ty=.42+.14*Math.sin(k*1.7)}x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.setProperty('--x',(x*100)+'%');g.style.setProperty('--y',(y*100)+'%');requestAnimationFrame(f)})(t0)})();
+/* ---- vitrine au fil de l'année ---- */
+const S=[
+ {t:'Les <i>entremets</i><br>du comptoir',d:'Dômes glacés, caramel miroir, feuille d\'or : ce qui sort de l\'atelier chaque semaine, posé sur la carte blanche de la maison.',q:'',bg:'#33204f',a:'s17.webp',b:'s37.webp',tab:'Entremets'},
+ {t:'La galette<br><i>des rois</i>',d:'Feuilletage doré, rosace tracée au couteau et sa couronne. En avant-première dès le 31 décembre.',q:'« L\'épiphanie, c\'est tout le mois de janvier chez Stoffels. »',bg:'#9c7330',a:'s30.webp',b:'s29.webp',tab:'Épiphanie'},
+ {t:'La <i>Saint-Valentin</i>',d:'Cœurs glacés rouge vif, chocolat en cœur et coffret de pralines : la vitrine change de couleur en février.',q:'',bg:'#8a0f1f',a:'s21.webp',b:'s24.webp',tab:'Saint-Valentin'}];
+let si=0;const stage=$('#stage');
+$('#stabs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.tab}</button>`).join('');
+S.forEach(s=>{[s.a,s.b].filter(Boolean).forEach(f=>{const i=new Image();i.src='img/'+f})});
+function showS(i,dir){si=(i+S.length)%S.length;const s=S[si];
+ stage.querySelectorAll('.prod').forEach(p=>{p.classList.add(dir>0?'out-l':'out-r');setTimeout(()=>p.remove(),700)});
+ const mk=(f,side)=>{const im=document.createElement('img');im.src='img/'+f;im.alt='';im.className='prod'+(side?' side':'')+' '+(dir>0?'out-r':'out-l');stage.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.remove('out-r','out-l')));return im};
+ mk(s.a);if(s.b)setTimeout(()=>mk(s.b,true),120);
+ $('#saisons').style.backgroundColor=s.bg;$('#st').innerHTML=s.t;$('#sd').textContent=s.d;$('#sq').textContent=s.q;$('#sc').textContent=String(si+1).padStart(2,'0')+' / '+String(S.length).padStart(2,'0');
+ document.querySelectorAll('#stabs button').forEach((b,k)=>b.classList.toggle('on',k===si))}
+showS(0,1);$('#sn').onclick=()=>showS(si+1,1);$('#sp').onclick=()=>showS(si-1,-1);
+$('#stabs').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;if(i!==si)showS(i,i>si?1:-1)}};
+let sx=null;stage.addEventListener('pointerdown',e=>{sx=e.clientX});window.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)showS(si+(d<0?1:-1),d<0?1:-1)});
+/* ---- catalogue (contenu réel du catalogue 2026) ---- */
+const BU=[['Framboises en folie','Notre signature','Alliance de crème onctueuse à la vanille et de confit de framboises fraîches sur une génoise moelleuse enveloppée d\'un biscuit rose, le tout garni d\'une délicieuse meringue italienne parsemée de framboises.'],
+['L\'Éphémère au citron','','Crumble, biscuit madeleine citron, confit acidulé, ganache montée, crémeux citron yuzu, mousse légère à la vanille.'],
+['Tendresse','','Mousse au chocolat grand cru sur un cœur de crème brûlée à la vanille, caramel fondant et feuillantine pralinée croustillante, le tout sublimé d\'un glaçage noir brillant.'],
+['Crousti noisette','','Mousse onctueuse au chocolat noir, douce crème au praliné maison, crumble croustillant à la fleur de sel. Glaçage aux éclats de noisettes torréfiées.'],
+['Samba','','Harmonie de textures entre mousse chocolat fondant et mousse chocolat au lait, reposant sur un biscuit intense 100 % chocolat et une feuillantine pralinée craquante. Glaçage noir éclatant.'],
+['Moka prestige','','Un mariage raffiné entre la douceur d\'une crème au beurre café, le moelleux intense du biscuit, le croustillant praliné et les éclats de noisettes.']];
+let size=4;const SP={4:32,6:44};
+function rBu(){$('#buches').innerHTML=BU.map((b,i)=>`<div class="it"><div><h4>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</h4></div><div class="add"><button data-b="${i}">+ ${size} pers.</button></div><p>${b[2]}</p></div>`).join('')}
+rBu();
+$('#sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=+b.dataset.s;document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x===b));rBu()};
+$('#buches').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=BU[+b.dataset.b];add((occ==='noel'?'Bûche ':'Entremets ')+it[0]+' · '+size+' pers.',SP[size]);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+const MI=[['Les gâteaux de soirée','16 pour 40,00 €',40,'Assortiment de 16 mignardises festives : 4 Tentation (mousse chocolat noir truffé d\'une framboise fraîche), 4 Framboise en folie, 4 Croûtes citron meringuées, 4 Choux caramel cacahuète.'],
+['Les réductions salées','20 pour 48,00 €',48,'Assortiment de petits zakouskis : 3 mini-gougères béchamel Parmesan, 3 mini-croustades tomates Emmenthal, 3 mini-vidés aux crevettes, 3 mini-feuilletés poulet curry, 3 mini-quiches lorraine, 5 mini-croque-monsieur.'],
+['Quichette végétarienne','7,00 €',7,'Brocolis, carottes, poivrons.'],['Quichette italienne','7,00 €',7,'Tomates, mozzarella et basilic.'],['Quichette lorraine','7,00 €',7,'La classique aux lardons et Emmenthal.']];
+$('#minis').innerHTML=MI.map((m,i)=>`<div class="it"><div><h4>${m[0]}</h4></div><div class="add"><span class="pr" style="align-self:center;margin-right:8px">${m[1]}</span><button data-m="${i}">+ Ajouter</button></div><p>${m[3]}</p></div>`).join('');
+$('#minis').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=MI[+b.dataset.m];add(m[0],m[2]);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+const AC=[['Nos macarons maison','L\'étui de 6 pièces',12],['Les différentes sortes de truffes maison','Le sachet de 200 g',15],['Les mendiants chocolat au lait ou fondant','Le sachet de 200 g',15],['Les orangettes','Le sachet de 200 g',15],['Les sablés pour votre café','Le sachet de 150 g',9],['Les petits financiers','Le sachet de 12 pièces',9],['Les baisers','Le sachet de 150 g',9]];
+const PA=[['Pain brioché','Idéal pour accompagner votre saumon fumé ou autre entrée',5.5],['Cramique','Idéal pour accompagner votre foie gras',5.9],['Parisienne blanche','',0.6],['Parisienne grise','',0.7],['Parisiennes assorties céréales','Blanches et grises au pavot, sésame, céréales',0.7],['Parisienne noix-raisins','',0.8],['Parisienne olive','',0.8],['Parisienne à l\'ancienne','Levain',0.9],['Petit pavé gris aux céréales','',1.2],['Mini-sandwich','',0.7],['Mini-sandwichs assortis','Pavot, sésame, céréales',0.8],['Petite baguette poivre et sel','',1.8],['Baguette tradition','',2],['Baguette à l\'ancienne','Levain',2.3],['Bâtard au levain','',3.3],['Bâtard au lard','',4.3],['Bâtard aux olives','',4.3],['Pain synergie','Idéal pour vos huîtres et vos fromages',4.8],['Pain aux noix','',4.8],['Pain noix raisin','',4.8],['Pavé Breton','',4],['Petite boule d\'épeautre','Farine bio',4.5],['Baguette chasseur','Lardons, oignons cuits, Emmenthal',5]];
+const rows=(L,k)=>L.map((a,i)=>`<div class="row"><span>${a[0]}${a[1]&&k==='p'?`<small>${a[1]}</small>`:''}</span><span class="u">${k==='a'?a[1]:''}</span><span>${eur(a[2])}</span><button data-${k}="${i}" aria-label="Ajouter">+</button></div>`).join('');
+$('#accs').innerHTML=rows(AC,'a');$('#pains').innerHTML=rows(PA,'p');
+$('#accs').onclick=e=>{const b=e.target.closest('button');if(b){const a=AC[+b.dataset.a];add(a[0]+' · '+a[1].toLowerCase(),a[2])}};
+$('#pains').onclick=e=>{const b=e.target.closest('button');if(b){const a=PA[+b.dataset.p];add(a[0],a[2])}};
+$('#ptabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pg').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.p))};
+/* ---- bon de commande ---- */
+let occ='noel';const cart=new Map();
+function setOcc(o){occ=o;document.querySelectorAll('#occ button').forEach(b=>b.classList.toggle('on',b.dataset.o===o));$('#occi').innerHTML=occs[o].info;
+ const nc=new Map();cart.forEach((v,k)=>{const nk=k.replace(/^(Bûche|Entremets) /,o==='noel'?'Bûche ':'Entremets ');const e=nc.get(nk);nc.set(nk,e?{p:v.p,q:e.q+v.q}:v)});cart.clear();nc.forEach((v,k)=>cart.set(k,v));render()}
+$('#occ').onclick=e=>{const b=e.target.closest('button');if(b)setOcc(b.dataset.o)};
+function add(n,p){const e=cart.get(n);cart.set(n,{p,q:(e?e.q:0)+1});render();toast('Ajouté : '+n);const h=$('#hn');h.animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function render(){const L=$('#lines');let t=0,c=0;
+ if(!cart.size)L.innerHTML='<p class="empty">Votre bon est vide. Ajoutez une bûche, des mignardises ou vos pains depuis le catalogue.</p>';
+ else L.innerHTML=[...cart].map(([n,v])=>{t+=v.p*v.q;c+=v.q;return`<div class="ln"><span>${n}</span><span class="q"><button data-k="${encodeURIComponent(n)}" data-d="-1">−</button>${v.q}<button data-k="${encodeURIComponent(n)}" data-d="1">+</button></span><span class="p">${eur(v.p*v.q)}</span></div>`}).join('');
+ $('#tot').textContent=eur(t);$('#hn').textContent=c;$('#mtxt').textContent='Votre commande · '+c+' article'+(c>1?'s':'')+' · '+eur(t);check()}
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=decodeURIComponent(b.dataset.k);const v=cart.get(k);v.q+= +b.dataset.d;if(v.q<=0)cart.delete(k);render()};
+function check(){$('#send').disabled=!(cart.size&&$('#nm').value.trim().length>1&&$('#tel').value.replace(/\D/g,'').length>=9)}
+$('#nm').oninput=check;$('#tel').oninput=check;
+$('#send').onclick=()=>{const o=occs[occ];const no=(occ==='noel'?'24':'31')+'-'+String(100+Math.floor(Math.random()*400)).padStart(4,'0');
+ $('#ticket').innerHTML=`<div class="caps" style="color:var(--gold)">${o.lab} · commande enregistrée</div><div class="no">N° ${no}</div><p>Merci ${$('#nm').value.trim().split(' ')[0]} ! Retrait le <b>${o.retrait}</b>, dans le fond du magasin. Munissez-vous de ce numéro. Total : <b>${$('#tot').textContent}</b>.</p><p style="margin-top:10px;font-size:11.5px;color:#8b8494">Démonstration : rien n'a été envoyé.</p>`;
+ $('#ticket').classList.add('on');$('#ticket').scrollIntoView({behavior:'smooth',block:'nearest'})};
+setOcc('noel');
+$('#mopen').onclick=()=>$('#bon').classList.toggle('open');
+document.addEventListener('click',e=>{if(innerWidth<=980&&$('#bon').classList.contains('open')&&!e.target.closest('#bon')&&!e.target.closest('#mbar')&&!e.target.closest('.add')&&!e.target.closest('.row'))$('#bon').classList.remove('open')});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+</script>
+</body>
+</html>
