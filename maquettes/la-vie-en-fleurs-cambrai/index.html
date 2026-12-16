@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Vie en Fleurs – Artisan fleuriste, 37 rue Sadi Carnot à Cambrai</title>
+<meta name="description" content="Bouquets, compositions, deuil, mariages, plantes et ateliers floraux. Artisan fleuriste à Cambrai, retrait en boutique et livraison.">
+<meta name="theme-color" content="#a9b0b6">
+<link rel="preload" href="img/facade.jpg" as="image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo">Maquette proposée par JoDev Digital : démonstration, aucune commande n'est transmise.</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="La Vie en Fleurs, accueil"><span class="sign">LA VÍE EN FLEURS</span><span class="sub">Artisan fleuriste · Cambrai</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#bouquet">Commander</a><a href="#creations">Créations</a><a href="#ateliers">Ateliers</a><a href="#venir">Venir</a>
+  </nav>
+  <span class="status" data-status><i></i><b>…</b></span>
+  <a class="btn btn-pink" href="#bouquet">Commander un bouquet</a>
+</header>
+
+<section class="hero" aria-label="La boutique">
+  <canvas id="facade" aria-label="La façade de La Vie en Fleurs, 37 rue Sadi Carnot, avec son étal de fleurs sur le trottoir"></canvas>
+  <img class="hero-fallback" src="img/facade.jpg" alt="La façade de La Vie en Fleurs, rue Sadi Carnot à Cambrai" width="1600" height="1200">
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <p class="kick">37 rue Sadi Carnot · Cambrai</p>
+    <h1>Des fleurs fraîches, <em>composées à la main.</em></h1>
+    <ul class="facts">
+      <li><strong>4,9/5</strong> sur Google · 116 avis</li>
+      <li><span data-status-text>…</span></li>
+      <li>Retrait en boutique · Livraison</li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-pink" href="#bouquet">Commander un bouquet</a>
+      <a class="btn btn-ghost" href="tel:+33951430010">09 51 43 00 10</a>
+    </div>
+  </div>
+  <p class="hint" aria-hidden="true"><span class="hint-d">Passez la souris dans les fleurs</span><span class="hint-m">Glissez le doigt dans les fleurs</span></p>
+</section>
+
+<section class="order" id="bouquet">
+  <div class="wrap order-grid">
+    <figure class="mood">
+      <div class="mood-frame"><img id="moodImg" src="img/f016.webp" alt="Bouquet de La Vie en Fleurs dans les tons roses" width="750" height="1000"></div>
+      <figcaption id="moodCap">Un bouquet de la boutique, dans les tons roses tendres.</figcaption>
+    </figure>
+    <form class="order-form" id="orderForm" novalidate>
+      <p class="kick dark">Bouquet sur commande</p>
+      <h2>Dites-nous l'occasion, <em>on compose le reste.</em></h2>
+      <p class="lead">Chaque bouquet est fait le jour même avec les fleurs de saison. Choisissez une teinte : la photo montre une de nos compositions dans cet esprit.</p>
+
+      <fieldset><legend>Occasion</legend>
+        <div class="chips" data-group="occ">
+          <button type="button" class="chip on">Anniversaire</button><button type="button" class="chip">Pour dire je t'aime</button><button type="button" class="chip">Merci</button><button type="button" class="chip">Naissance</button><button type="button" class="chip">Deuil</button><button type="button" class="chip">Juste comme ça</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Teinte</legend>
+        <div class="tones" data-group="tone">
+          <button type="button" class="tone on" data-tone="rose" style="--c:#efb3c8">Roses tendres</button>
+          <button type="button" class="tone" data-tone="rouge" style="--c:#c8202f">Rouges</button>
+          <button type="button" class="tone" data-tone="vif" style="--c:#f08a2b">Colorés</button>
+          <button type="button" class="tone" data-tone="blanc" style="--c:#f3f1ea">Blancs</button>
+          <button type="button" class="tone" data-tone="soleil" style="--c:#f3c623">Soleil</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Votre budget</legend>
+        <div class="chips" data-group="bud">
+          <button type="button" class="chip">30 €</button><button type="button" class="chip on">40 €</button><button type="button" class="chip">50 €</button><button type="button" class="chip">70 €</button><button type="button" class="chip">Plus</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Remise</legend>
+        <div class="seg" data-group="mode">
+          <button type="button" class="on" data-mode="retrait">Retrait en boutique</button><button type="button" data-mode="livraison">Livraison</button>
+        </div>
+        <div class="row">
+          <label>Date<input type="date" id="oDate" required></label>
+          <label class="addr" hidden>Adresse de livraison<input type="text" id="oAddr" placeholder="Rue, ville" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <label class="full">Mot sur la carte <span class="opt">(facultatif)</span><textarea id="oCard" rows="2" maxlength="160" placeholder="Joyeux anniversaire maman !"></textarea></label>
+      <div class="row">
+        <label>Votre nom<input type="text" id="oName" required autocomplete="off"></label>
+        <label>Téléphone<input type="tel" id="oTel" required autocomplete="off"></label>
+      </div>
+      <button class="btn btn-ink submit" type="submit">Envoyer la demande</button>
+      <p class="msg" id="oMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="creations" id="creations">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nos créations</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" class="on" data-f="tout">Tout</button><button role="tab" data-f="bouquets">Bouquets</button><button role="tab" data-f="noel">Noël</button><button role="tab" data-f="deuil">Deuil</button><button role="tab" data-f="evenements">Événements</button><button role="tab" data-f="plantes">Plantes &amp; boutique</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="ateliers" id="ateliers">
+  <div class="wrap at-grid">
+    <div class="at-photos">
+      <img src="img/f003.webp" alt="Centre de table de Noël réalisé à la boutique" loading="lazy" width="1000" height="750">
+      <img src="img/f010.webp" alt="Centre de table composé pendant un atelier" loading="lazy" width="1000" height="750">
+    </div>
+    <div class="at-text">
+      <p class="kick dark">Les ateliers floraux</p>
+      <h2>Composez, créez, <em>épanouissez votre créativité.</em></h2>
+      <p class="lead">Deux heures à la boutique, de 14 h à 16 h, pour repartir avec votre création. Une collation vous est proposée.</p>
+      <ol class="season">
+        <li class="past"><span>Sam. 26 sept.</span>Centre de table d'automne</li>
+        <li class="past"><span>Sam. 17 oct.</span>Le photophore et ses végétaux</li>
+        <li class="past"><span>Sam. 21 nov.</span>La corne d'abondance</li>
+        <li class="next"><span>Lun. 21 déc.</span>Le centre de table Noël</li>
+      </ol>
+      <form class="book" id="bookForm" novalidate>
+        <div class="book-head"><strong>Lundi 21 décembre · 14 h – 16 h</strong><span>40 € par personne</span></div>
+        <div class="row">
+          <label>Personnes
+            <span class="qty"><button type="button" data-q="-1" aria-label="Une personne de moins">−</button><output id="bQ">1</output><button type="button" data-q="1" aria-label="Une personne de plus">+</button></span>
+          </label>
+          <label>Nom<input type="text" id="bName" required autocomplete="off"></label>
+        </div>
+        <button class="btn btn-ink" type="submit">Réserver · <span id="bTot">40 €</span></button>
+        <p class="msg" id="bMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap venir-grid">
+    <div>
+      <h2>Venir à la boutique</h2>
+      <p class="addr-big">37 rue Sadi Carnot<br>59400 Cambrai</p>
+      <p class="muted">Boutique partenaire Interflora · retrait en boutique ou livraison.</p>
+      <div class="cta">
+        <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Vie+en+Fleurs+37+Rue+Sadi+Carnot+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn-line" href="tel:+33951430010">09 51 43 00 10</a>
+      </div>
+    </div>
+    <table class="hours" aria-label="Horaires d'ouverture">
+      <tbody>
+        <tr data-d="1"><th>Lundi</th><td>9 h – 12 h · 14 h – 19 h</td></tr>
+        <tr data-d="2"><th>Mardi</th><td>9 h – 12 h · 14 h – 19 h</td></tr>
+        <tr data-d="3"><th>Mercredi</th><td>9 h – 12 h · 14 h – 18 h</td></tr>
+        <tr data-d="4"><th>Jeudi</th><td>Fermé</td></tr>
+        <tr data-d="5"><th>Vendredi</th><td>9 h – 12 h · 14 h – 19 h</td></tr>
+        <tr data-d="6"><th>Samedi</th><td>9 h – 12 h · 14 h – 19 h</td></tr>
+        <tr data-d="0"><th>Dimanche</th><td>9 h 30 – 13 h</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span class="sign small">LA VÍE EN FLEURS</span>
+    <span>Artisan fleuriste · 37 rue Sadi Carnot, Cambrai · 09 51 43 00 10</span>
+    <span class="muted">Maquette réalisée par JoDev Digital</span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-line" href="tel:+33951430010">Appeler</a><a class="btn btn-pink" href="#bouquet">Commander</a></div>
+<script src="app.js"></script>
+</body>
+</html>
