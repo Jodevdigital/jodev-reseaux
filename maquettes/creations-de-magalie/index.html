@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Les Créations de Magalie · Coquillages décorés à la main</title>
 <meta name="description" content="Boutique de coquilles Saint-Jacques décorées et personnalisées à la main : animaux, Noël, symboles. Pièces uniques.">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#1d5c86">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -54,6 +54,22 @@ h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;letter-spacing:-.0
 .btn.contour{border:1px solid rgba(255,255,255,.7);color:#fff}
 .btn.mer{background:var(--mer);color:#fff;width:100%}
 
+
+/* film au défilement */
+.film{position:relative;height:460vh;background:#1b130d}
+.film .scene{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden}
+#ecran{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voile-film{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,6,.0) 35%,rgba(15,10,6,.55) 62%,rgba(15,10,6,.85) 100%);pointer-events:none}
+.etape{position:absolute;left:0;right:0;bottom:0;padding:0 20px 46px;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.etape.on{opacity:1;transform:none;pointer-events:auto}
+.etape small{display:inline-block;font-size:12px;letter-spacing:.08em;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.etape h1,.etape h2{font-size:clamp(30px,8.4vw,58px);line-height:1.04;max-width:12em;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.etape p{margin-top:10px;color:#f0e6da;font-size:16px}
+.etape .px{font-family:"DM Serif Display",serif;font-size:30px;color:#f3d79a;margin-top:6px}
+.defile{position:absolute;top:16px;right:16px;color:#fff;font-size:12.5px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;transition:opacity .4s}
+.defile span{width:6px;height:10px;border:1.5px solid #fff;border-radius:4px;position:relative}
+.barre-p{position:absolute;left:20px;right:20px;bottom:18px;height:2px;background:rgba(255,255,255,.22)}
+.barre-p i{display:block;height:100%;width:0;background:#f3d79a}
 /* réassurance */
 .rea{border-bottom:1px solid var(--ligne);background:var(--fond)}
 .rea .w{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding-top:14px;padding-bottom:14px}
@@ -80,8 +96,8 @@ section.bloc{padding:54px 0}
 .filtres::-webkit-scrollbar{display:none}
 .filtres button{flex:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--ligne);font-size:13.5px;font-weight:500;background:#fff}
 .filtres button.on{background:var(--encre);border-color:var(--encre);color:#fff}
-.grille{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
-@media(min-width:900px){.grille{grid-template-columns:repeat(4,1fr);gap:34px 18px}}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+@media(min-width:900px){.grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}}
 .carte{cursor:pointer}
 .carte .ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--sable)}
 .carte .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -203,13 +219,16 @@ footer .bas{border-top:1px solid #2b3944;padding-top:16px;font-size:12px;display
 </nav>
 
 <main>
-<section class="hero" aria-label="Coquille main de Fatma, bleu paon et or">
-  <img src="img/hero.webp" alt="Coquille Saint-Jacques décorée d'une main de Fatma bleu paon et or, sur son chevalet" fetchpriority="high">
-  <div class="eclat" id="eclat"></div>
-  <div class="txt">
-    <h1>Des coquillages qui deviennent des souvenirs.</h1>
-    <p>Coquilles Saint-Jacques de notre région, décorées et vernies à la main. Votre animal, Noël, un symbole : chaque pièce est unique.</p>
-    <div class="btns"><a class="btn plein" href="#boutique">Voir la boutique</a><a class="btn contour" href="#perso">Personnaliser</a></div>
+<section class="film" id="film" aria-label="De la coquille brute à la création finie, vidéo de Magalie">
+  <div class="scene">
+    <canvas id="ecran" width="540" height="960"></canvas>
+    <div class="voile-film"></div>
+    <div class="etape" data-a="0" data-b=".26"><small>01</small><h1>Tout commence par une coquille Saint-Jacques de notre région.</h1><p>Récupérée plutôt que jetée.</p></div>
+    <div class="etape" data-a=".27" data-b=".40"><small>02</small><h2>Magalie la ponce à la main, coquille par coquille.</h2></div>
+    <div class="etape" data-a=".43" data-b=".80"><small>03</small><h2>Puis elle la peint, la vernit et la borde d'or.</h2></div>
+    <div class="etape fin" data-a=".83" data-b="1.1"><small>04</small><h2>Posée sur son pied doré.</h2><p class="px">10 € l'ensemble</p><div class="btns"><a class="btn plein" href="#boutique">Voir la boutique</a><a class="btn contour" href="#perso">Avec votre animal</a></div></div>
+    <div class="defile" id="defile"><span></span>Faites défiler</div>
+    <div class="barre-p"><i id="prog"></i></div>
   </div>
 </section>
 
@@ -250,7 +269,7 @@ footer .bas{border-top:1px solid #2b3944;padding-top:16px;font-size:12px;display
         <div><span class="n">1. Sa photo</span><label class="depot"><input type="file" id="photo" accept="image/*"><i>+</i><span><b style="font-weight:600">Ajouter une photo</b><small>Aperçu immédiat, la photo reste sur votre téléphone</small></span></label></div>
         <div><span class="n">2. Son prénom</span><input type="text" id="prenom" maxlength="20" placeholder="Ex. : Chipie" autocomplete="off"></div>
         <div><span class="n">3. La finition</span><div class="fins" id="fins"><button class="on" data-v="Chevalet doré">Chevalet doré</button><button data-v="Ruban rouge">Ruban rouge</button><button data-v="Ruban blanc">Ruban blanc</button></div></div>
-        <button class="ajout" id="ajoutMesure">Ajouter au panier · 35,00 €</button>
+        <button class="ajout" id="ajoutMesure">Ajouter au panier · sur devis</button>
         <p class="petit">Magalie retravaille chaque photo avant de la poser et vous envoie un aperçu avant fabrication.</p>
       </div>
     </div>
@@ -288,7 +307,7 @@ footer .bas{border-top:1px solid #2b3944;padding-top:16px;font-size:12px;display
   <div class="w">
     <div class="marque"><img src="img/logo.webp" alt=""><b>Les Créations de Magalie</b></div>
     <nav><a href="#boutique">Boutique</a><a href="#perso">Personnaliser</a><a href="#faq">Livraison</a><a href="#contact">Contact</a><a href="#">Mentions légales</a><a href="#">CGV</a></nav>
-    <div class="bas"><span>© 2026 Les Créations de Magalie</span><span>Maquette JoDev Digital · prix indicatifs</span></div>
+    <div class="bas"><span>© 2026 Les Créations de Magalie</span><span>Maquette JoDev Digital · prix à confirmer</span></div>
   </div>
 </footer>
 
@@ -312,16 +331,17 @@ footer .bas{border-top:1px solid #2b3944;padding-top:16px;font-size:12px;display
 
 <script>
 (()=>{
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const eur=n=>(n==null||isNaN(n))?'Sur devis':n.toFixed(2).replace('.',',')+' €';
 const produits=[
- {id:'tresor',ph:['img/tresor-photo.webp','img/tresor-kalie.webp'],t:'Trésor & Kalie',d:'Ruban rouge',p:35,c:'animaux noel',b:'Personnalisable'},
- {id:'hamsa',ph:['img/hamsa-photo.webp','img/hamsa.webp'],t:'Main de Fatma',d:'Sur chevalet doré',p:32,c:'symboles',b:'Pièce unique'},
- {id:'chat',ph:['img/chat-photo.webp','img/chat.webp'],t:'Chat noir aux fleurs',d:'Filigrane doré',p:32,c:'animaux',b:'Pièce unique'},
- {id:'renne',ph:['img/renne.webp'],t:'Petit renne de Noël',d:'Sur chevalet doré',p:25,c:'noel',b:'Noël'},
- {id:'shelby',ph:['img/shelby-photo.webp','img/shelby.webp'],t:'Shelby',d:'Chevalet doré',p:35,c:'animaux noel',b:'Personnalisable'},
- {id:'orient',ph:['img/orient.webp'],t:'Soir d’Orient',d:'Sur chevalet doré',p:29,c:'symboles',b:'Pièce unique'},
- {id:'chipie',ph:['img/chipie-photo.webp','img/chipie.webp'],t:'Chipie',d:'Support doré',p:38,c:'animaux noel',b:'Personnalisable'},
- {id:'ange',ph:['img/ange.webp'],t:'L’ange',d:'Ruban blanc étoilé',p:29,c:'symboles noel',b:'Noël'},
+ {id:'renard',ph:['img/renard.webp'],t:'Renard aux fleurs',d:'Coquille sur pied + ornement doré',p:10,c:'animaux',b:'Nouveau'},
+ {id:'tresor',ph:['img/tresor-photo.webp','img/tresor-kalie.webp'],t:'Trésor & Kalie',d:'Ruban rouge',p:10,c:'animaux noel',b:'Personnalisable'},
+ {id:'hamsa',ph:['img/hamsa-photo.webp','img/hamsa.webp'],t:'Main de Fatma',d:'Sur chevalet doré',p:10,c:'symboles',b:'Pièce unique'},
+ {id:'chat',ph:['img/chat-photo.webp','img/chat.webp'],t:'Chat noir aux fleurs',d:'Filigrane doré',p:10,c:'animaux',b:'Pièce unique'},
+ {id:'renne',ph:['img/renne.webp'],t:'Petit renne de Noël',d:'Sur chevalet doré',p:10,c:'noel',b:'Noël'},
+ {id:'shelby',ph:['img/shelby-photo.webp','img/shelby.webp'],t:'Shelby',d:'Chevalet doré',p:10,c:'animaux noel',b:'Personnalisable'},
+ {id:'orient',ph:['img/orient.webp'],t:'Soir d’Orient',d:'Sur chevalet doré',p:10,c:'symboles',b:'Pièce unique'},
+ {id:'chipie',ph:['img/chipie-photo.webp','img/chipie.webp'],t:'Chipie',d:'Support doré',p:10,c:'animaux noel',b:'Personnalisable'},
+ {id:'ange',ph:['img/ange.webp'],t:'L’ange',d:'Ruban blanc étoilé',p:10,c:'symboles noel',b:'Noël'},
 ];
 const sac=[];const $=id=>document.getElementById(id);
 /* feuilles */
@@ -337,7 +357,7 @@ function majSac(){const n=sac.reduce((s,x)=>s+x.q,0);$('compte').textContent=n;$
   const L=$('lignes');L.innerHTML=sac.length?'':'<p class="vide">Votre panier est vide.</p>';
   sac.forEach((x,i)=>{const d=document.createElement('div');d.className='li';d.innerHTML=`<img src="${x.img}" alt=""><div><b>${x.t}</b>${x.d}${x.q>1?' · ×'+x.q:''}</div><div class="pr">${eur(x.p*x.q)}<button data-i="${i}">Retirer</button></div>`;L.appendChild(d)});
   L.querySelectorAll('button').forEach(b=>b.onclick=()=>{sac.splice(+b.dataset.i,1);majSac()});
-  $('total').hidden=!sac.length;$('totalV').textContent=eur(sac.reduce((s,x)=>s+x.p*x.q,0));}
+  $('total').hidden=!sac.length;$('totalV').textContent=eur(sac.reduce((s,x)=>s+(x.p||0)*x.q,0))+(sac.some(x=>x.p==null)?' + sur devis':'');}
 function ajouter(x){const e=sac.find(s=>s.key===x.key);if(e)e.q+=x.q;else sac.push(x);majSac();
   $('toastImg').src=x.img;$('toastTxt').innerHTML=`<b>${x.t}</b><br>ajouté au panier`;const t=$('toast');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800);if(navigator.vibrate)navigator.vibrate(10)}
 $('ouvrirSac').onclick=()=>ouvrir($('panier'));$('toastVoir').onclick=()=>{$('toast').classList.remove('on');ouvrir($('panier'))};
@@ -364,15 +384,18 @@ function fiche(p){let q=1;const perso=p.b==='Personnalisable';
   $('qm').onclick=()=>{q=Math.max(1,q-1);maj()};$('qp').onclick=()=>{q++;maj()};
   $('fa').onclick=()=>{const pr=perso&&$('fp').value.trim();ajouter({key:p.id+$('ff').value+(pr||''),img:p.ph[0],t:p.t+(pr?' · '+pr:''),d:$('ff').value,p:p.p,q});fermer()};
   $('fiche').scrollTop=0;ouvrir($('fiche'))}
-/* éclat du vernis sur la vraie photo du hero */
-const ec=$('eclat');let cible=.2,val=.2,gyro=false;
-function ori(e){if(e.gamma==null)return;gyro=true;cible=Math.max(0,Math.min(1,.5+e.gamma/40))}
-if(typeof DeviceOrientationEvent!=='undefined'&&!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',ori);
-addEventListener('touchend',()=>{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',ori)}).catch(()=>{})},{once:true});
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){cible=e.clientX/innerWidth}});
-addEventListener('scroll',()=>{if(!gyro)cible=.15+Math.min(1,scrollY/400)*.8},{passive:true});
-const t0=performance.now();
-(function f(t){const c=gyro?cible:cible+Math.sin((t-t0)/2600)*.18;val+=(c-val)*.07;ec.style.setProperty('--p',(100-val*100)+'%');requestAnimationFrame(f)})(t0);
+/* film au défilement : images réelles des vidéos de Magalie */
+const N=115,ecran=$('ecran'),ex=ecran.getContext('2d'),imgs=new Array(N);let cour=-1;
+function src(i){return 'film/'+String(i+1).padStart(3,'0')+'.webp'}
+function charge(i){if(imgs[i])return imgs[i];const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===cour||cour<0)peindre(i,true)};imgs[i]=im;return im}
+function peindre(i,force){if(i===cour&&!force)return;let k=i;while(k>=0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;if(k<0)return;cour=i;
+  const im=imgs[k],W=ecran.width=ecran.clientWidth*Math.min(2,devicePixelRatio),H=ecran.height=ecran.clientHeight*Math.min(2,devicePixelRatio);const s=Math.max(W/im.naturalWidth,H/im.naturalHeight);ex.drawImage(im,(W-im.naturalWidth*s)/2,(H-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s)}
+for(let i=0;i<N;i+=6)charge(i);setTimeout(()=>{for(let i=0;i<N;i++)charge(i)},300);
+const film=$('film'),etapes=[...document.querySelectorAll('.etape')];let pc=0,pv=0;
+function prog(){const r=film.getBoundingClientRect();const tot=film.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/tot))}
+(function tic(){pc=prog();pv+=(pc-pv)*.18;const f=Math.min(N-1,Math.round(pv*(N-1)));peindre(f);
+  etapes.forEach(e=>e.classList.toggle('on',pv>=+e.dataset.a&&pv<+e.dataset.b));$('prog').style.width=(pv*100)+'%';$('defile').style.opacity=pv>.03?0:1;requestAnimationFrame(tic)})();
+addEventListener('resize',()=>peindre(cour,true));
 
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');const oc=document.createElement('canvas');oc.width=720;oc.height=829;const ox=oc.getContext('2d');
 const I=s=>{const i=new Image();i.onload=()=>dessiner();i.src=s;return i};
@@ -400,7 +423,7 @@ document.fonts&&document.fonts.ready.then(dessiner);
 document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{photo=i;dessiner()};i.src=URL.createObjectURL(f)});
 document.getElementById('prenom').addEventListener('input',e=>{prenom=e.target.value.trim();dessiner()});
 document.querySelectorAll('#fins button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fins button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fin=b.dataset.v;dessiner()});
-document.getElementById('ajoutMesure').onclick=()=>{ajouter({key:'mesure-'+Date.now(),img:cv.toDataURL('image/png'),t:'Sur mesure'+(prenom?' · '+prenom:''),d:fin,p:35,q:1})};
+document.getElementById('ajoutMesure').onclick=()=>{ajouter({key:'mesure-'+Date.now(),img:cv.toDataURL('image/png'),t:'Sur mesure'+(prenom?' · '+prenom:''),d:fin,p:10,q:1})};
 
 })();
 </script>
