@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sugar High Bakery · Kapitolyo, Pasig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--beige:#ddcbbd;--brown:#4a2a1f;--teal:#2f8f88;--teal2:#3ea8a0;--pink:#f1b3c8;--cream:#fbf6f1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--brown);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--teal2);color:#fff}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+button{font-family:inherit}
+
+/* hero = their own campaign poster */
+.hero{min-height:100vh;background:var(--beige);display:grid;grid-template-rows:auto 1fr;overflow:hidden;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 4vw}
+header img{height:50px;display:block}
+header nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+header nav a{text-decoration:none;color:var(--brown);border-bottom:1px solid transparent}
+header nav a:hover{border-color:currentColor}
+.stage{display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:0 4vw}
+.copy{align-self:center;padding-bottom:8vh}
+.copy .line{min-height:2.3em}
+.copy h1{font-weight:700;font-size:clamp(40px,5vw,76px);line-height:1.04;letter-spacing:-.02em;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.copy p.sub{font-weight:300;font-size:clamp(18px,1.7vw,26px);margin-top:14px;transition:opacity .3s .1s,transform .4s .1s cubic-bezier(.2,.8,.2,1)}
+.copy .out{opacity:0;transform:translateY(12px)}
+.ctrl{display:flex;align-items:center;gap:18px;margin-top:40px;flex-wrap:wrap}
+.btn{border:0;border-radius:40px;padding:15px 24px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .12s,background .2s;text-decoration:none;display:inline-block}
+.btn:active{transform:scale(.95)}
+.btn.dark{background:var(--brown);color:#fff}
+.btn.dark:hover{background:#2f1810}
+.btn.ghost{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.count{font-size:14px;opacity:.75;font-variant-numeric:tabular-nums}
+.pile{position:relative;height:calc(100vh - 98px);display:flex;justify-content:center;align-items:flex-end}
+.pileinner{position:relative;width:min(40vw,560px);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pileinner img.base{width:100%;display:block;filter:drop-shadow(0 18px 18px rgba(60,30,20,.18))}
+.pileinner .drop{position:absolute;left:12%;width:61%;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(60,30,20,.22))}
+.crumbs{position:absolute;inset:0;pointer-events:none}
+
+/* inside the shop */
+.inside{position:relative;height:92vh;min-height:520px;background:url(img/inside.webp) center 40%/cover}
+.inside .card{position:absolute;left:4vw;bottom:5vw;background:var(--cream);padding:28px 30px;max-width:420px;border-radius:6px}
+.inside h2,.box h2,.cakes h2{font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.06;letter-spacing:-.015em}
+.inside .card p{margin-top:12px;font-size:16px;line-height:1.6}
+.inside .card small{display:block;margin-top:14px;font-size:14px;color:var(--teal);font-weight:500}
+
+/* box of six */
+.box{display:grid;grid-template-columns:6fr 5fr;min-height:92vh}
+.box .ph{background:url(img/tray.webp) center/cover}
+.box .tx{padding:9vh 5vw;display:flex;flex-direction:column;justify-content:center;background:#f6e3ea}
+.box .lead{font-size:17px;line-height:1.6;margin-top:14px;max-width:40ch}
+.carton{margin-top:30px;width:min(100%,430px);aspect-ratio:3/2;background:var(--teal2);border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;box-shadow:inset 0 0 0 6px #5cc0b8,0 30px 40px -26px rgba(20,70,66,.7);position:relative}
+.carton:before{content:"";position:absolute;left:0;right:0;top:-14px;height:18px;background:var(--pink);border-radius:8px 8px 2px 2px;transform:perspective(300px) rotateX(40deg);transform-origin:bottom;box-shadow:0 -2px 0 #e99cb6 inset}
+.slot{border-radius:50%;background:#2a8a83;box-shadow:inset 0 6px 10px rgba(0,0,0,.25);position:relative;overflow:visible}
+.slot img{position:absolute;inset:-3%;width:106%;height:106%;border-radius:50%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.flav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.flav button{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(74,42,31,.25);background:#fff;border-radius:40px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;color:var(--brown);cursor:pointer;transition:transform .12s,background .2s}
+.flav button img{width:28px;height:28px;border-radius:50%}
+.flav button:active{transform:scale(.94)}
+.flav .clear{background:transparent;border-style:dashed}
+.slip{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.slip input{font:15px Poppins,sans-serif;padding:13px 16px;border-radius:40px;border:1px solid rgba(74,42,31,.3);min-width:220px;background:#fff;color:var(--brown)}
+.slip .btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* cakes */
+.cakes{padding:110px 4vw}
+.cakes .row{display:grid;grid-template-columns:5fr 4fr 4fr;gap:2vw;margin-top:44px;align-items:end}
+.cakes img{width:100%;display:block;border-radius:6px;object-fit:cover}
+.cakes .row img:nth-child(1){aspect-ratio:4/5;object-position:50% 70%}
+.cakes .row img:nth-child(2),.cakes .row img:nth-child(3){aspect-ratio:3/4}
+.cakes .lead{font-size:17px;line-height:1.6;margin-top:14px;max-width:48ch}
+
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:70px 4vw 90px;border-top:1px solid rgba(74,42,31,.15)}
+.visit h3{font-weight:600;font-size:20px;color:var(--teal);margin-bottom:12px}
+.visit p{font-size:16px;line-height:1.6}
+footer{background:var(--teal);color:#e6f6f4;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 4vw;font-size:13px}
+footer img{height:38px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);opacity:0;visibility:hidden;background:var(--brown);color:#fff;padding:14px 20px;border-radius:40px;font-size:15px;transition:.4s cubic-bezier(.2,.9,.3,1.2);z-index:20}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+@media (max-width:900px){
+ header nav{display:none}
+ header img{height:38px}
+ .stage{grid-template-columns:1fr;align-items:start}
+ .copy{padding-bottom:0}
+ .copy h1{font-size:38px}
+ .copy .line{min-height:0}
+ .ctrl{margin-top:22px}
+ .hero{min-height:0}
+ .pile{height:60vh;margin-top:10px}
+ .pileinner{width:86vw}
+ .inside{height:70vh}
+ .inside .card{left:5vw;right:5vw;bottom:5vw;max-width:none;padding:22px}
+ .box{grid-template-columns:1fr}
+ .box .ph{height:50vh}
+ .cakes{padding:70px 6vw}
+ .cakes .row{grid-template-columns:1fr 1fr}
+ .cakes .row img:nth-child(1){grid-column:1/3}
+ .visit{grid-template-columns:1fr;padding:50px 6vw}
+ .slip input{flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+ <header><img src="img/logo-teal.png" alt="Sugar High Bakery"><nav><a href="#box">Cookie box</a><a href="#inside">The café</a><a href="#cakes">Cakes</a><a href="#visit">Visit</a></nav></header>
+ <div class="stage">
+  <div class="copy">
+   <div class="line"><h1 id="h">He broke your heart.</h1></div>
+   <p class="sub" id="s">Our cookies can help fix the mood.</p>
+   <div class="ctrl"><button class="btn dark" id="more">Another excuse</button><a class="btn ghost" href="#box">Order a box</a><span class="count" id="count">1 cookie prescribed</span></div>
+  </div>
+  <div class="pile"><div class="pileinner" id="pile"><img class="base" src="img/stack.webp" alt="A stack of Sugar High cookies, chewy inside" id="base"></div></div>
+ </div>
+</section>
+
+<section class="inside" id="inside">
+ <div class="card"><h2>Pink walls, teal seats, Kapitolyo.</h2><p>Come in for a cookie break and a coffee, stay for the pasta. Open Monday to Sunday.</p><small>8006 Pioneer cor. United &amp; Brixton St., Brgy. Kapitolyo, Pasig</small></div>
+</section>
+
+<section class="box" id="box">
+ <div class="ph" role="img" aria-label="A tray of Sugar High cookies"></div>
+ <div class="tx">
+  <h2>Fill your box of six.</h2>
+  <p class="lead">Tap a cookie to drop it in the box. Leave your name and we'll have it ready at the counter.</p>
+  <div class="carton" id="carton"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+  <div class="flav" id="flav">
+   <button data-k="confetti"><img src="img/c-confetti.webp" alt="">Confetti Cheesecake Surprise</button>
+   <button data-k="biscoff"><img src="img/c-biscoff.webp" alt="">Lotus Biscoff Cheesecake</button>
+   <button data-k="brookie"><img src="img/c-brookie.webp" alt="">Peanut Butter Brookie</button>
+   <button class="clear" id="clear">Empty the box</button>
+  </div>
+  <form class="slip" id="slip"><input id="nm" placeholder="Your name" autocomplete="off"><button class="btn dark" id="go" disabled>Reserve my box</button></form>
+ </div>
+</section>
+
+<section class="cakes" id="cakes">
+ <h2>Customized cakes, by Sugar High.</h2>
+ <p class="lead">Birthdays, anniversaries, the big 65th. Tell us the date and the idea, we design the cake around it.</p>
+ <div class="row">
+  <img src="img/cake-teal.webp" alt="A teal customized cake" loading="lazy">
+  <img src="img/cake-gold.webp" alt="A two-tier cake with gold pearls and strawberries" loading="lazy">
+  <img src="img/cake-berry.webp" alt="A chocolate cake topped with strawberries" loading="lazy">
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div><h3>Find us</h3><p>8006 Pioneer cor. United &amp; Brixton St.<br>Brgy. Kapitolyo, Pasig</p></div>
+ <div><h3>Open</h3><p>Monday to Sunday</p></div>
+ <div><h3>Order</h3><p>At the counter, or delivered by GrabFood.<br>Instagram @sugarhighbakeryph</p></div>
+</section>
+
+<footer><img src="img/logo-white.png" alt="Sugar High Bakery"><p>Demo website made by JoDev Digital for Sugar High Bakery. All photos from Sugar High's own page.</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const LINES=[["He broke your heart.","Our cookies can help fix the mood."],["He stopped replying.","Our delivery still arrives."],["He left you on read.","We won't."],["He forgot your good morning text.","We never forget your order."]];
+let li=0,n=1;const pile=$('#pile'),base=$('#base');
+let AC;function ac(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function thud(v){try{const a=ac(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);g.gain.setValueAtTime(.22*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.2);
+ const b=a.createBuffer(1,a.sampleRate*.08,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=a.createBufferSource(),f=a.createBiquadFilter(),g2=a.createGain();f.type='highpass';f.frequency.value=1800;g2.gain.value=.12*v;s.buffer=b;s.connect(f).connect(g2).connect(a.destination);s.start(t)}catch(e){}}
+let stackH=0;// height (px, in pile coords) already stacked above the base
+const drops=[];
+function fit(){const H=pile.parentNode.clientHeight*.94,h=base.offsetHeight+stackH;const s=Math.min(1,H/h);pile.style.transform=`scale(${s})`}
+function addCookie(){
+ const im=new Image();im.src='img/top-cookie.webp';im.className='drop';im.alt='';
+ const flip=Math.random()<.5,rot=(Math.random()*2-1)*4,dx=(Math.random()*2-1)*5;
+ pile.appendChild(im);
+ im.onload=()=>{
+  const w=pile.clientWidth*.61,h=w*im.naturalHeight/im.naturalWidth;
+  const landing=base.offsetHeight*.205+stackH; // the top cookie in the photo starts ~20% from the top of the stack image
+  const restBottom=base.offsetHeight-landing+h*.12;// overlap a little, cookies sink into each other
+  stackH+=h*.62;fit();
+  let y=-(innerHeight*.9),vy=0;const k=`translateX(${dx}%) rotate(${rot}deg) scaleX(${flip?-1:1})`;
+  im.style.bottom=restBottom+'px';
+  let last=performance.now(),bounced=0;
+  (function f(t){const dt=Math.min(.033,(t-last)/1000);last=t;vy+=4200*dt;y+=vy*dt;
+   if(y>=0){y=0;if(Math.abs(vy)>300){thud(Math.min(1,vy/1500));vy=-vy*.28;bounced++;pile.animate([{transform:pile.style.transform},{transform:pile.style.transform+' scaleY(.985)'},{transform:pile.style.transform}],{duration:220})}else vy=0}
+   im.style.transform=`translateY(${y}px) ${k}`;
+   if(y!==0||vy!==0)requestAnimationFrame(f)})(last);
+ };
+ drops.push(im);
+}
+function setLine(i){const h=$('#h'),s=$('#s');h.classList.add('out');s.classList.add('out');setTimeout(()=>{h.textContent=LINES[i][0];s.textContent=LINES[i][1];h.classList.remove('out');s.classList.remove('out')},300)}
+$('#more').onclick=()=>{ac();li=(li+1)%LINES.length;n++;setLine(li);addCookie();$('#count').textContent=n+' cookies prescribed';if(n>=6){$('#more').textContent='Okay, a box of six';$('#more').onclick=()=>$('#box').scrollIntoView({behavior:'smooth'})}};
+addEventListener('resize',fit);base.complete?fit():base.onload=fit;
+
+/* box of six */
+const slots=[...document.querySelectorAll('.slot')];let filled=0;
+$('#flav').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;ac();
+ if(filled>=6){say('The box is full. Empty it to start again.');return}
+ const s=slots[filled++],im=new Image();im.src=`img/c-${b.dataset.k}.webp`;im.alt=b.textContent;s.appendChild(im);
+ im.animate([{transform:'translateY(-160px) rotate(-30deg)',opacity:0},{transform:'translateY(6px) rotate(4deg)',opacity:1,offset:.7},{transform:'translateY(0) rotate(0)'}],{duration:520,easing:'cubic-bezier(.3,.8,.4,1)'});
+ setTimeout(()=>thud(.5),360);check()});
+$('#clear').onclick=()=>{slots.forEach(s=>s.innerHTML='');filled=0;check()};
+const nm=$('#nm'),go=$('#go');function check(){go.disabled=!(filled===6&&nm.value.trim().length>1)}nm.addEventListener('input',check);
+const toast=$('#toast');function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),3600)}
+$('#slip').addEventListener('submit',e=>{e.preventDefault();say('Demo only: on the real site this would reach Sugar High.')});
+})();
+</script>
+</body>
+</html>
