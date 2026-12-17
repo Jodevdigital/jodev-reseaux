@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>L’Ouvrée · Bistrot bourguignon & bar à vins · Château-Thierry</title>
+<meta name="description" content="L’Ouvrée, bistrot bourguignon, bar à vins, caviste et café au 3 Grande Rue à Château-Thierry. Menu du jour, carte, cave, réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ardoise:#36444a; --nuit:#232c30; --craie:#f3eee5; --papier:#faf7f1;
+  --vin:#a3161d; --vin-2:#7c1016; --bois:#8a5a35; --encre:#1d2326; --gris:#6c777b;
+  --serif:"Bodoni Moda", "Didot", Georgia, serif; --sans:"Karla", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--encre);background:var(--papier);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.kicker{font:700 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vin)}
+h2{font:500 clamp(2rem,4.2vw,3.3rem)/1.05 var(--serif);letter-spacing:-.01em;margin:.5rem 0 1rem}
+h2 em{font-style:italic;color:var(--vin)}
+.lead{font-size:1.08rem;color:#3d474b;max-width:56ch}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+
+/* header */
+.topbar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.7rem clamp(1rem,3vw,2.2rem);transition:background .3s,box-shadow .3s}
+.topbar.solid{background:rgba(35,44,48,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
+.brand img{width:52px;height:52px}
+.brand span{font:500 .72rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.nav{display:flex;gap:1.6rem;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-size:.92rem;opacity:.86}
+.nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 .92rem var(--sans);padding:.85rem 1.35rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-vin{background:var(--vin);color:#fff}
+.btn-vin:hover{background:var(--vin-2)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.nav .btn{opacity:1;padding:.6rem 1.1rem}
+@media(max-width:860px){.nav a:not(.btn){display:none}.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:0 0 clamp(2.5rem,6vw,4.5rem)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,29,.55) 0,rgba(20,26,29,0) 22%,rgba(20,26,29,0) 42%,rgba(20,26,29,.86) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:end}
+.hero .kicker{color:#f2c9c4}
+.hero h1{font:500 clamp(3.4rem,10vw,8rem)/.9 var(--serif);letter-spacing:-.02em;margin:.8rem 0 1rem}
+.hero p{font-size:1.12rem;max-width:44ch;opacity:.92}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.note{justify-self:end;background:rgba(243,238,229,.96);color:var(--encre);border-radius:14px;padding:1.1rem 1.2rem;max-width:300px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.note b{font:500 2.1rem/1 var(--serif)}
+.note .stars{color:#d9a21b;letter-spacing:.1em}
+.note small{display:block;color:var(--gris);font-size:.84rem;margin-top:.35rem}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.note{justify-self:start;padding:.8rem 1rem}.note b{font-size:1.6rem}.hero::after{background:linear-gradient(180deg,rgba(20,26,29,.5) 0,rgba(20,26,29,.1) 18%,rgba(20,26,29,.55) 38%,rgba(20,26,29,.92) 62%,rgba(20,26,29,.95) 100%)}.hero>img{object-position:62% 40%}}
+
+/* origines */
+.origines{background:var(--papier)}
+.origines .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.citation{font:italic 500 clamp(1.5rem,2.6vw,2.1rem)/1.3 var(--serif);color:var(--ardoise)}
+.citation::before{content:"“";color:var(--vin);font-size:3.2rem;line-height:0;vertical-align:-.9rem;margin-right:.2rem}
+.def{margin-top:1.6rem;padding-left:1rem;border-left:3px solid var(--vin);color:#4a5458}
+.def b{font-family:var(--serif);font-weight:700}
+.origines figure{position:relative}
+.origines figure img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.origines figcaption{font-size:.82rem;color:var(--gris);margin-top:.6rem}
+@media(max-width:860px){.origines .wrap{grid-template-columns:1fr}}
+
+/* ardoise (signature) */
+.ardoise{background:var(--nuit);color:var(--craie);overflow:hidden}
+.ardoise .kicker{color:#e48f88}
+.ardoise .lead{color:#c5ccc9}
+.ard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;margin-top:2.5rem}
+.pile{position:relative;aspect-ratio:3/4;width:min(440px,100%);margin:0 auto;touch-action:none;user-select:none}
+.pile .card{position:absolute;inset:0;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.05) inset;background:#111;will-change:transform;cursor:grab}
+.pile .card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pile .card:active{cursor:grabbing}
+.pile .hint{position:absolute;left:50%;bottom:-2.6rem;transform:translateX(-50%);font-size:.82rem;color:#9aa5a2;white-space:nowrap}
+.lecture{border-top:1px solid rgba(243,238,229,.15);padding-top:1.4rem}
+.lecture .date{font:italic 500 clamp(1.8rem,3.2vw,2.6rem)/1.1 var(--serif)}
+.lecture ol{list-style:none;margin:1.2rem 0 1.4rem;display:grid;gap:.75rem}
+.lecture li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;font-size:1.05rem}
+.lecture li span{font:700 .72rem/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#e48f88}
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.4rem}
+.formules div{border:1px solid rgba(243,238,229,.18);border-radius:10px;padding:.75rem .8rem}
+.formules b{display:block;font:500 1.45rem/1.1 var(--serif)}
+.formules small{color:#aab3b0;font-size:.8rem;line-height:1.35;display:block;margin-top:.2rem}
+.ctrl{display:flex;gap:.6rem;align-items:center;margin-top:1.6rem}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,238,229,.3);background:transparent;color:var(--craie);font-size:1.2rem;cursor:pointer}
+.ctrl button:hover{background:rgba(243,238,229,.1)}
+.ctrl .count{font-size:.9rem;color:#aab3b0;margin-left:.4rem}
+@media(max-width:860px){.ard-grid{grid-template-columns:1fr}.pile{width:min(340px,86vw)}.lecture{margin-top:2.5rem}}
+
+/* carte */
+.carte-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.carte{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,4rem);margin-top:2.6rem}
+.rub h3{font:700 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vin);padding-bottom:.8rem;border-bottom:1px solid #ddd4c6;margin:2rem 0 .4rem}
+.plat{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:.8rem 0;border-bottom:1px dotted #d8cfbf;align-items:baseline}
+.plat b{font:500 1.12rem/1.35 var(--serif)}
+.plat small{display:block;color:var(--gris);font-size:.88rem;margin-top:.1rem}
+.plat i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.plat.photo{cursor:pointer}
+.tag{font:700 .6rem var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--vin);border:1px solid var(--vin);border-radius:99px;padding:.12rem .4rem;margin-left:.5rem;vertical-align:.2rem}
+.plat.photo:hover b,.plat.photo:focus b{color:var(--vin)}
+.vue{position:sticky;top:90px;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#eee}
+.vue img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.vue figcaption{position:absolute;left:0;right:0;bottom:0;padding:1rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font:italic 500 1.1rem var(--serif)}
+.carte-cols{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.carte-note{font-size:.86rem;color:var(--gris);margin-top:1.4rem}
+@media(max-width:860px){.carte,.carte-cols{grid-template-columns:1fr}.vue{position:relative;top:0;order:-1}}
+
+/* cave */
+.cave{background:var(--ardoise);color:var(--craie)}
+.cave .kicker{color:#f0aaa3}
+.cave .lead{color:#d5dbd8}
+.cave-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr;grid-template-rows:auto auto;gap:14px;margin-top:2.4rem}
+.cave-grid img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.cave-grid .a{grid-row:span 2}
+.cave-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.cave-list div{border-top:1px solid rgba(243,238,229,.25);padding-top:1rem}
+.cave-list b{font:500 1.3rem var(--serif);display:block;margin-bottom:.3rem}
+.cave-list p{color:#cfd6d3;font-size:.95rem}
+@media(max-width:860px){.cave-grid{grid-template-columns:1fr 1fr}.cave-grid .a{grid-column:span 2;grid-row:auto}.cave-list{grid-template-columns:1fr}}
+
+/* salle */
+.salle-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.duo img{border-radius:6px;width:100%;height:100%;object-fit:cover}
+.duo img:first-child{grid-row:span 2;aspect-ratio:2/3}
+.evts{margin-top:1.8rem;display:grid;gap:.9rem}
+.evt{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid #e3dbcf}
+.evt span{font:700 .72rem/1.8 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--vin)}
+@media(max-width:860px){.salle-grid{grid-template-columns:1fr}}
+.large{margin-top:clamp(3rem,6vw,5rem)}
+.large img{width:100%;border-radius:6px;aspect-ratio:21/8;object-fit:cover}
+.large p{font-size:.85rem;color:var(--gris);margin-top:.6rem}
+
+/* avis */
+.avis{background:var(--craie)}
+.avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+.avis blockquote{background:#fff;border-radius:12px;padding:1.5rem;font:italic 500 1.08rem/1.5 var(--serif);color:#2b3236}
+.avis blockquote footer{font:700 .8rem var(--sans);font-style:normal;color:var(--gris);margin-top:1rem;letter-spacing:.04em}
+@media(max-width:860px){.avis-grid{grid-template-columns:1fr}}
+
+/* infos + resa */
+.infos .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.facade img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.horaires{margin-top:1.4rem;width:100%;border-collapse:collapse;font-size:.98rem}
+.horaires td{padding:.55rem 0;border-bottom:1px solid #e6ded2}
+.horaires td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.horaires tr.today td{color:var(--vin);font-weight:700}
+.horaires tr.ferme td:last-child{color:var(--gris)}
+.adresse{margin-top:1.2rem;font-size:.98rem}
+.adresse a{color:var(--vin)}
+.resa{background:var(--nuit);color:var(--craie);border-radius:16px;padding:clamp(1.4rem,3vw,2.2rem)}
+.resa h2{color:#fff}
+.resa .kicker{color:#e48f88}
+.f{display:grid;gap:1rem;margin-top:1.4rem}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f label{font-size:.8rem;letter-spacing:.06em;color:#b7c0bd;display:grid;gap:.4rem}
+.f input,.f select,.f textarea{font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(243,238,229,.2);border-radius:10px;padding:.8rem .9rem;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #e48f88;outline-offset:1px}
+.f select option{color:#000}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}
+.seg button{flex:1;min-width:5.5rem;font:500 .95rem var(--sans);padding:.7rem .6rem;border-radius:10px;border:1px solid rgba(243,238,229,.22);background:transparent;color:var(--craie);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--craie);color:var(--nuit);border-color:var(--craie)}
+.seg button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.dispo{font-size:.85rem;color:#aab3b0;min-height:1.3em}
+.demo{font-size:.8rem;color:#8e9996}
+@media(max-width:860px){.infos .wrap{grid-template-columns:1fr}.f .row{grid-template-columns:1fr}}
+
+/* carton */
+.carton-wrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(15,19,21,.72);padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.carton-wrap.on{opacity:1;pointer-events:auto}
+.carton{width:min(420px,94vw);background:#fffdf8;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.45);transform:translateY(24px) rotate(-1.5deg);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+.carton-wrap.on .carton{transform:none}
+.vichy{height:26px;background-color:#fff;background-image:linear-gradient(90deg,rgba(163,22,29,.55) 50%,transparent 50%),linear-gradient(rgba(163,22,29,.55) 50%,transparent 50%);background-size:18px 18px}
+.carton .in{padding:1.4rem 1.6rem 1.6rem;text-align:center}
+.carton img{width:72px;margin:0 auto .6rem}
+.carton h3{font:500 1.7rem var(--serif)}
+.carton .nom{font:italic 500 1.35rem var(--serif);color:var(--vin);margin:.3rem 0 1rem}
+.carton dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;text-align:left;font-size:.95rem;border-top:1px dashed #cfc4b2;border-bottom:1px dashed #cfc4b2;padding:.9rem 0}
+.carton dt{color:var(--gris)}
+.carton dd{font-weight:700}
+.carton p{font-size:.82rem;color:var(--gris);margin-top:.9rem}
+.carton .btn{margin-top:1rem}
+
+footer.pied{background:var(--nuit);color:#aab3b0;padding:2.4rem 0;font-size:.86rem}
+footer.pied .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#" aria-label="L’Ouvrée, accueil"><img src="photos/logo.png" alt="Logo L’Ouvrée" width="52" height="52"><span>Bar à vins · Restaurant<br>Caviste · Café</span></a>
+  <nav class="nav">
+    <a href="#ardoise">L’ardoise</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#salle">La salle</a><a href="#infos">Infos</a>
+    <a class="btn btn-vin" href="#reserver">Réserver</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Présentation">
+  <img src="photos/salle.webp" alt="La salle de L’Ouvrée : grande tablée dressée, banquette en velours rouge, murs gris ardoise" fetchpriority="high">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Bistrot bourguignon · Château-Thierry</div>
+      <h1>L’Ouvrée</h1>
+      <p>Œufs en meurette, escargots au beurre maison, vins de Bourgogne au verre et une ardoise réécrite chaque matin, au 3 Grande Rue.</p>
+      <div class="cta">
+        <a class="btn btn-vin" href="#reserver">Réserver une table</a>
+        <a class="btn btn-ghost" href="#ardoise">Voir l’ardoise du jour</a>
+      </div>
+    </div>
+    <aside class="note" aria-label="Avis Google">
+      <b>4,7</b> <span class="stars">★★★★★</span>
+      <small>432 avis Google · « l’accueil est vraiment top »</small>
+    </aside>
+  </div>
+</section>
+
+<section class="origines">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Nos origines</div>
+      <p class="citation">Dans un esprit bistrot bourguignon, mes origines, venez nous retrouver dans une ambiance chaleureuse.</p>
+      <p class="def"><b>Une ouvrée,</b> en Bourgogne, c’est la parcelle de vigne qu’un vigneron travaillait en une journée. Ici, c’est une maison où l’on prend le temps : bar à vins, restaurant, caviste et café, du déjeuner jusqu’au dernier verre.</p>
+    </div>
+    <figure>
+      <img src="photos/salle-long.webp" alt="La grande salle sous les poutres blanchies, tables dressées et cave à vins au fond" loading="lazy">
+      <figcaption>La salle du fond, sous les poutres, avec la cave en vue.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ardoise" id="ardoise">
+  <div class="wrap">
+    <div class="kicker">Le menu du jour</div>
+    <h2>Une ardoise <em>neuve</em> chaque matin</h2>
+    <p class="lead">L’ardoise est réécrite à la craie tous les jours et posée sur le bar. Faites glisser l’ardoise du dessus pour retrouver celles des jours passés.</p>
+
+    <div class="ard-grid">
+      <div class="pile" id="pile" aria-label="Pile des ardoises du menu du jour">
+        <div class="hint">Glissez l’ardoise vers le côté</div>
+      </div>
+      <div class="lecture" aria-live="polite">
+        <div class="date" id="aDate">Mardi 30 janvier</div>
+        <ol id="aList"></ol>
+        <div class="formules">
+          <div><b>17 €</b><small>entrée + plat<br>ou plat + dessert</small></div>
+          <div><b>22 €</b><small>entrée + plat<br>+ dessert</small></div>
+          <div><b>12,50 €</b><small>plat seul</small></div>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="prev" aria-label="Ardoise précédente">←</button>
+          <button type="button" id="next" aria-label="Ardoise suivante">→</button>
+          <span class="count" id="aCount">1 / 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="carte-head">
+      <div>
+        <div class="kicker">La carte</div>
+        <h2>Les classiques <em>de la maison</em></h2>
+      </div>
+      <p class="lead" style="max-width:40ch">Touchez un plat marqué « photo » pour le voir tel qu’il arrive à table.</p>
+    </div>
+    <div class="carte-cols" style="margin-top:1.6rem">
+      <div>
+        <div class="rub"><h3>Entrées</h3>
+          <div class="plat photo" data-img="oeufs" data-cap="Œufs en meurette"><b>Œufs en meurette<em class="tag">photo</em><small>la recette bourguignonne, sauce au vin rouge</small></b><i>8,50 €</i></div>
+          <div class="plat"><b>Velouté de chou-fleur<small>chips de jambon, sel au vin rouge</small></b><i>7,90 €</i></div>
+          <div class="plat"><b>Tartare de thon<small>soja, graines de sésame</small></b><i>8,90 €</i></div>
+          <div class="plat photo" data-img="escargots" data-cap="Coquelon d’escargots, beurre maison"><b>Coquelon d’escargots, beurre maison<em class="tag">photo</em><small>les 6 · les 12</small></b><i>7,00 € · 12,50 €</i></div>
+        </div>
+        <div class="rub"><h3>Plats</h3>
+          <div class="plat photo" data-img="saucisse" data-cap="Saucisse de Toulouse, sauce échalotes"><b>Saucisse de Toulouse<em class="tag">photo</em><small>sauce échalotes, purée</small></b><i>18,50 €</i></div>
+          <div class="plat"><b>Parmentier de canard au vin rouge</b><i>19,50 €</i></div>
+          <div class="plat photo" data-img="piece" data-cap="Pièce du boucher, frites maison"><b>Pièce du boucher<em class="tag">photo</em><small>sauce du moment, frites maison</small></b><i>19,50 €</i></div>
+          <div class="plat"><b>Cassolette de poissons au vin blanc<small>riz, carottes, échalotes, persil</small></b><i>18,90 €</i></div>
+          <div class="plat"><b>Risotto de crozets<small>butternut et noisette · végétarien</small></b><i>17,90 €</i></div>
+        </div>
+        <div class="rub"><h3>Trou champenois</h3>
+          <div class="plat"><b>Sorbet citron vert, champagne rosé de saignée<small>Champagne O. Belin</small></b><i>5,00 €</i></div>
+        </div>
+        <div class="rub"><h3>Desserts</h3>
+          <div class="plat"><b>Duo de mousses au chocolat façon liégeois</b><i>8,50 €</i></div>
+          <div class="plat"><b>Assiette de fromages</b><i>8,50 €</i></div>
+          <div class="plat"><b>Île flottante au pralin rose</b><i>7,50 €</i></div>
+          <div class="plat"><b>Café gourmand</b><i>8,00 €</i></div>
+          <div class="plat"><b>Tiramisu</b><i>8,50 €</i></div>
+        </div>
+        <p class="carte-note">Carte de saison, susceptible d’évoluer. Menu enfant avec frites maison.</p>
+      </div>
+      <figure class="vue" id="vue">
+        <img src="photos/oeufs.webp" alt="Œufs en meurette" id="vueImg">
+        <figcaption id="vueCap">Œufs en meurette</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cave" id="cave">
+  <div class="wrap">
+    <div class="kicker">Bar à vins & caviste</div>
+    <h2>La Bourgogne <em>au verre</em>, ou à emporter</h2>
+    <p class="lead">Beaune premier cru, Aloxe-Corton, Pommard, champagnes de vignerons : la cave se goûte au comptoir avec une planche, et les bouteilles repartent sous le bras.</p>
+    <div class="cave-grid">
+      <img class="a" src="photos/cave-1.webp" alt="Bouteilles de Bourgogne alignées sur le comptoir : Aloxe-Corton, Pommard, champagne" loading="lazy">
+      <img src="photos/cave-3.webp" alt="Champagne de vigneron" loading="lazy">
+      <img src="photos/cave-4.webp" alt="Bouteilles de Bourgogne" loading="lazy">
+      <img src="photos/planche.webp" alt="Planche de charcuterie et fromages avec un Beaujolais" loading="lazy" style="grid-column:span 2">
+    </div>
+    <div class="cave-list">
+      <div><b>Au verre</b><p>Une sélection qui tourne avec les arrivages, à demander au comptoir.</p></div>
+      <div><b>Planches à partager</b><p>Charcuterie, fromages, cornichons et pain, pour l’apéritif ou l’afterwork.</p></div>
+      <div><b>À emporter</b><p>Toutes les bouteilles de la cave sont disponibles à emporter, pour offrir ou pour la table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="wrap salle-grid">
+    <div class="duo">
+      <img src="photos/banquette.webp" alt="La banquette en velours rouge et la grande table dressée" loading="lazy">
+      <img src="photos/porte.webp" alt="La salle avec le logo L’Ouvrée sur la porte" loading="lazy">
+      <img src="photos/tables.webp" alt="Tables dressées sous les suspensions" loading="lazy">
+    </div>
+    <div>
+      <div class="kicker">La salle</div>
+      <h2>Pour un déjeuner, <em>ou pour fêter</em></h2>
+      <p class="lead">Anniversaires, repas de famille, repas d’équipe : la grande tablée se dresse pour les groupes, et la salle se privatise sur demande.</p>
+      <div class="evts">
+        <div class="evt"><span>Le vendredi</span><div>Retour des huîtres, fines de claire, dès 10 h pendant le marché.</div></div>
+        <div class="evt"><span>En novembre</span><div>Le Beaujolais nouveau fêté en musique, avec accordéon.</div></div>
+        <div class="evt"><span>21 juin</span><div>Concert pop, rock, funk devant la terrasse pour la Fête de la musique.</div></div>
+      </div>
+      <a class="btn btn-vin" href="#reserver" style="margin-top:1.6rem">Demander pour un groupe</a>
+    </div>
+  </div>
+  <div class="wrap large">
+    <img src="photos/salle2.webp" alt="La salle côté rue, carrelage en damier et ardoise au mur" loading="lazy">
+    <p>Côté rue : le damier, l’ardoise au mur et les tables pour deux.</p>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <div class="kicker">Ils en parlent</div>
+    <h2>4,7 sur Google, <em>432 avis</em></h2>
+    <div class="avis-grid">
+      <blockquote>« Un très bon restaurant proposant des plats bien cuisinés. La salle, l’ambiance et le service y sont agréables. Un menu enfant aussi appréciable avec des frites maison. »<footer>Phidias · Google</footer></blockquote>
+      <blockquote>« Nous avons réservé pour nos 34 ans de mariage. Un très bel accueil, une équipe très souriante. Repas excellent, du début à la fin. »<footer>Tetelle L. · Google</footer></blockquote>
+      <blockquote>« Accueillis par un serveur d’une grande gentillesse, extrêmement disponible. La carte est très complète, les œufs en meurette un vrai régal. »<footer>Yo K. · Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Nous trouver</div>
+      <h2>3 Grande Rue</h2>
+      <figure class="facade"><img src="photos/facade.webp" alt="La façade de L’Ouvrée le soir, tonneaux et oliviers devant la vitrine" loading="lazy"></figure>
+      <table class="horaires" id="horaires" aria-label="Horaires d’ouverture">
+        <tr data-d="1"><td>Lundi</td><td>11 h – 15 h</td></tr>
+        <tr data-d="2" class="ferme"><td>Mardi</td><td>Fermé</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>11 h – 15 h</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>11 h – 15 h · 18 h – 23 h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>10 h – 15 h · 18 h – 23 h</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>11 h – 15 h · 18 h – 23 h</td></tr>
+        <tr data-d="0"><td>Dimanche</td><td>11 h – 16 h</td></tr>
+      </table>
+      <p class="adresse">3 – 5 Grande Rue, 02400 Château-Thierry<br>
+      <a href="https://www.google.com/maps/search/?api=1&query=L%E2%80%99Ouvr%C3%A9e%203%20Grande%20Rue%20Ch%C3%A2teau-Thierry" target="_blank" rel="noopener">Itinéraire</a> · 03 23 69 49 72</p>
+    </div>
+
+    <div class="resa" id="reserver">
+      <div class="kicker">Réservation</div>
+      <h2>Réserver une table</h2>
+      <form class="f" id="form" novalidate>
+        <div class="row">
+          <label>Date<input type="date" id="fDate" required></label>
+          <label>Couverts<select id="fCouv"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9+">9 et plus (groupe)</option></select></label>
+        </div>
+        <div>
+          <label style="margin-bottom:.4rem">Service</label>
+          <div class="seg" id="seg">
+            <button type="button" data-s="midi" aria-pressed="true">Déjeuner</button>
+            <button type="button" data-s="soir" aria-pressed="false">Dîner</button>
+          </div>
+          <div class="dispo" id="dispo"></div>
+        </div>
+        <div class="row">
+          <label>Nom<input id="fNom" autocomplete="name" required placeholder="Votre nom"></label>
+          <label>E-mail<input id="fMail" type="email" autocomplete="email" required placeholder="vous@exemple.fr"></label>
+        </div>
+        <label>Une occasion, une demande ?<textarea id="fMsg" rows="2" placeholder="Anniversaire, chaise bébé, table près de la vitrine…"></textarea></label>
+        <button class="btn btn-vin" type="submit" style="justify-content:center">Demander la réservation</button>
+        <p class="demo">Maquette de démonstration : aucune donnée n’est envoyée.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="carton-wrap" id="carton" role="dialog" aria-modal="true" aria-label="Carton de réservation">
+  <div class="carton">
+    <div class="vichy"></div>
+    <div class="in">
+      <img src="photos/logo.png" alt="">
+      <h3>Demande envoyée</h3>
+      <div class="nom" id="cNom"></div>
+      <dl><dt>Date</dt><dd id="cDate"></dd><dt>Service</dt><dd id="cServ"></dd><dt>Couverts</dt><dd id="cCouv"></dd><dt>Note</dt><dd id="cMsg"></dd></dl>
+      <p>L’Ouvrée vous confirme la table par e-mail dans la journée. À très vite, 3 Grande Rue.</p>
+      <button class="btn btn-vin" type="button" id="cClose">Fermer</button>
+    </div>
+    <div class="vichy"></div>
+  </div>
+</div>
+
+<footer class="pied">
+  <div class="wrap">
+    <span>L’Ouvrée · Bar à vins, restaurant, caviste, café · 3 – 5 Grande Rue, 02400 Château-Thierry</span>
+    <span>Maquette proposée par JoDev Digital</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const topbar=document.getElementById('topbar');
+const onScroll=()=>topbar.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ===== Ardoises : la pile ===== */
+const A=[
+ {id:166,d:'Mardi 30 janvier',l:[['Entrée','Poireaux vinaigrette'],['Plat','Boudin noir aux pommes'],['Dessert','Panacotta clémentine']]},
+ {id:175,d:'Jeudi 11 janvier',l:[['Entrée','Museau vinaigrette'],['Plat','Fricassée de boudin blanc forestière, riz'],['Dessert','Crème fleur d’oranger']]},
+ {id:159,d:'Jeudi 29 février',l:[['Entrée','Salade parisienne'],['Plat','Jambonnette de dinde confite'],['Dessert','Poire façon Belle-Hélène']]},
+ {id:171,d:'Un jeudi d’hiver',l:[['Entrée','Chou-fleur vinaigrette'],['Plat','Tête de veau, sauce gribiche'],['Dessert','Gâteau renversé à l’ananas']]},
+ {id:174,d:'Un mardi de décembre',l:[['Entrée','Œufs mimosa'],['Plat','Saumonette au beurre blanc, riz, fondue de poireaux'],['Dessert','Flan pâtissier']]},
+ {id:131,d:'Jeudi 4 juillet',l:[['Entrée','Carottes râpées'],['Plat','Andouillette, frites'],['Dessert','Tarte aux pommes']]},
+ {id:129,d:'Jeudi 11 juillet',l:[['Entrée','Salade piémontaise'],['Plat','Filet mignon à la moutarde, ratatouille'],['Dessert','Éclair chocolat noisette']]},
+ {id:127,d:'Jeudi 18 juillet',l:[['Entrée','Concombre à la crème'],['Plat','Osso buco de dinde à la provençale, riz'],['Dessert','Salade de pastèque']]},
+ {id:122,d:'Un vendredi d’été',l:[['Entrée','Salade de chèvre pané'],['Plat','Poulet coco curry, riz'],['Dessert','Brownie deux chocolats']]},
+ {id:124,d:'Un mercredi d’automne',l:[['Entrée','Tartine fromage frais, jambon cru'],['Plat','Rôti de porc à la moutarde'],['Dessert','Tarte mirabelle']]}
+];
+const pile=document.getElementById('pile');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let order=A.map((_,i)=>i), idx=0;
+const cards=A.map((a,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<img src="photos/ardoise-${a.id}.webp" alt="Ardoise du menu du jour : ${a.d}" draggable="false" ${i>2?'loading="lazy"':''}>`;pile.appendChild(c);return c;});
+// stable small rotations per card, like boards stacked by hand
+const rot=A.map((_,i)=>[-3.2,2.4,-1.1,3.4,-2.6,1.4,-3.8,2.9,-0.8,2.1][i%10]);
+function layout(animate=true){
+  order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=100-pos;
+    const depth=Math.min(pos,4);
+    c.style.transition=animate&&!reduce?'transform .55s cubic-bezier(.2,.8,.2,1), filter .4s':'none';
+    c.style.transform=pos===0?`translate(0,0) rotate(${rot[ci]*.25}deg)`:`translate(${depth*7}px,${depth*-6}px) rotate(${rot[ci]}deg) scale(${1-depth*.025})`;
+    c.style.filter=pos===0?'none':`brightness(${1-depth*.12})`;
+    c.style.pointerEvents=pos===0?'auto':'none';
+  });
+  const a=A[order[0]];
+  document.getElementById('aDate').textContent=a.d;
+  document.getElementById('aList').innerHTML=a.l.map(([k,v])=>`<li><span>${k}</span>${v}</li>`).join('');
+}
+function countText(){document.getElementById('aCount').textContent=`${(idx%A.length)+1} / ${A.length}`}
+function throwTop(dir){
+  const ci=order[0],c=cards[ci];
+  c.style.transition=reduce?'none':'transform .42s cubic-bezier(.3,.6,.4,1)';
+  c.style.transform=`translate(${dir*120}%, -6%) rotate(${dir*24}deg)`;
+  setTimeout(()=>{order.push(order.shift());idx++;layout(false);
+    // send thrown card to the back smoothly
+    requestAnimationFrame(()=>layout(true));countText();},reduce?0:300);
+}
+function bringBack(){
+  const ci=order[order.length-1],c=cards[ci];
+  order.unshift(order.pop());idx=(idx-1+A.length)%A.length;
+  c.style.transition='none';c.style.zIndex=200;c.style.transform='translate(-120%,-6%) rotate(-24deg)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{layout(true);countText();}));
+}
+// drag with velocity
+let drag=null;
+pile.addEventListener('pointerdown',e=>{const c=cards[order[0]];if(!c.contains(e.target))return;
+  drag={x:e.clientX,y:e.clientY,t:performance.now(),vx:0,lx:e.clientX,lt:performance.now(),c};c.setPointerCapture(e.pointerId);c.style.transition='none';});
+pile.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,now=performance.now();
+  drag.vx=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;
+  drag.c.style.transform=`translate(${dx}px,${dy*.35}px) rotate(${dx/14}deg)`;});
+const end=e=>{if(!drag)return;const dx=e.clientX-drag.x;const w=pile.clientWidth;
+  if(Math.abs(dx)>w*.28||Math.abs(drag.vx)>.6){throwTop(Math.sign(dx||drag.vx));}
+  else{layout(true);}
+  drag=null;};
+pile.addEventListener('pointerup',end);pile.addEventListener('pointercancel',end);
+document.getElementById('next').onclick=()=>throwTop(1);
+document.getElementById('prev').onclick=()=>bringBack();
+pile.tabIndex=0;pile.addEventListener('keydown',e=>{if(e.key==='ArrowRight')throwTop(1);if(e.key==='ArrowLeft')bringBack();});
+layout(false);countText();
+
+/* ===== Carte : photo du plat ===== */
+const vueImg=document.getElementById('vueImg'),vueCap=document.getElementById('vueCap'),vue=document.getElementById('vue');
+document.querySelectorAll('.plat.photo').forEach(p=>{p.tabIndex=0;
+  const show=()=>{if(vueImg.dataset.k===p.dataset.img)return;vueImg.style.opacity=0;
+    const im=new Image();im.onload=()=>{vueImg.src=im.src;vueImg.alt=p.dataset.cap;vueImg.dataset.k=p.dataset.img;vueCap.textContent=p.dataset.cap;vueImg.style.opacity=1;};im.src=`photos/${p.dataset.img}.webp`;
+    if(innerWidth<860)vue.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});};
+  p.addEventListener('click',show);p.addEventListener('keydown',e=>{if(e.key==='Enter')show();});
+  if(matchMedia('(hover:hover)').matches)p.addEventListener('mouseenter',show);
+});
+
+/* ===== Horaires : jour courant (heure de Paris) ===== */
+const paris=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const today=document.querySelector(`#horaires tr[data-d="${paris.getDay()}"]`);today&&today.classList.add('today');
+
+/* ===== Réservation ===== */
+const H={0:['midi'],1:['midi'],2:[],3:['midi'],4:['midi','soir'],5:['midi','soir'],6:['midi','soir']};
+const fDate=document.getElementById('fDate'),seg=[...document.querySelectorAll('#seg button')],dispo=document.getElementById('dispo');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let d0=new Date(paris);while(H[d0.getDay()].length===0)d0.setDate(d0.getDate()+1);
+fDate.min=iso(paris);fDate.value=iso(d0);
+let service='midi';
+function maj(){const d=new Date(fDate.value+'T12:00');if(isNaN(d))return;const ok=H[d.getDay()];
+  seg.forEach(b=>{b.disabled=!ok.includes(b.dataset.s);});
+  if(!ok.length){dispo.textContent='Fermé le mardi : choisissez un autre jour.';seg.forEach(b=>b.setAttribute('aria-pressed','false'));return;}
+  if(!ok.includes(service))service=ok[0];
+  seg.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===service)));
+  dispo.textContent=ok.length===1?'Ce jour-là : service du midi uniquement.':'Déjeuner 11 h – 15 h · dîner 18 h – 23 h.';}
+seg.forEach(b=>b.onclick=()=>{if(b.disabled)return;service=b.dataset.s;maj();});
+fDate.addEventListener('change',maj);maj();
+const carton=document.getElementById('carton');
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const nom=document.getElementById('fNom'),mail=document.getElementById('fMail');
+  const d=new Date(fDate.value+'T12:00');
+  if(!nom.value.trim()){nom.focus();return;} if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value)){mail.focus();return;}
+  if(!H[d.getDay()]||!H[d.getDay()].length){fDate.focus();return;}
+  document.getElementById('cNom').textContent=nom.value.trim();
+  document.getElementById('cDate').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('cServ').textContent=service==='midi'?'Déjeuner':'Dîner';
+  const cv=document.getElementById('fCouv').value;document.getElementById('cCouv').textContent=cv==='9+'?'Groupe (9 et plus)':cv;
+  document.getElementById('cMsg').textContent=document.getElementById('fMsg').value.trim()||'—';
+  carton.classList.add('on');document.getElementById('cClose').focus();});
+const close=()=>carton.classList.remove('on');
+document.getElementById('cClose').onclick=close;carton.addEventListener('click',e=>{if(e.target===carton)close();});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
