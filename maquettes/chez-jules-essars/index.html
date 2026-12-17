@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Chez Jules · Boulangerie-pâtisserie à Essars</title>
+<meta name="theme-color" content="#f7f1e7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Nunito+Sans:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f1e7;--paper:#fffdf8;--tan:#c9a27e;--tan2:#a97f58;--ink:#1e1712;--choc:#4a2a17;--mute:#7a6a5c;--line:#e6d9c6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--tan);color:#fff}
+:focus-visible{outline:2px solid var(--tan2);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Libre Caslon Text",serif;font-weight:700;line-height:1.15}
+.demo{position:fixed;left:0;right:0;top:0;z-index:60;background:#1e1712;color:#ddd0bf;font-size:12.5px;text-align:center;padding:5px 10px}
+.demo b{color:#fff;font-weight:700}
+/* HERO */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#e9e4dc}
+#cake{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,241,231,.97) 0,rgba(247,241,231,.85) 24%,rgba(247,241,231,0) 40%)}
+.panel{position:absolute;z-index:3;left:clamp(16px,4vw,60px);top:50%;transform:translateY(-46%);width:min(400px,34vw)}
+.panel .logo{width:128px;height:auto;margin-bottom:14px}
+.panel h1{font-size:clamp(26px,2.4vw,34px)}
+.panel .sub{margin-top:8px;color:var(--mute)}
+.order{margin-top:22px;background:var(--paper);border:1px solid var(--line);padding:18px;box-shadow:0 18px 40px rgba(74,42,23,.08)}
+.order .t{font-weight:700;font-size:15px;margin-bottom:10px}
+.order .row{display:grid;grid-template-columns:1fr 88px;gap:10px}
+.order label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--mute);min-width:0}
+.order input,.order select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #d9c7ae;background:#fff;border-radius:3px;width:100%;min-width:0;color:var(--ink)}
+.order .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;border:0;font:inherit;font-weight:700;padding:12px 20px;cursor:pointer;border-radius:3px;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.tel{position:absolute;z-index:3;top:44px;right:clamp(16px,3vw,40px);background:rgba(255,253,248,.92);text-decoration:none;font-weight:700;padding:9px 16px;border-radius:3px;border:1px solid var(--line)}
+/* band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band div{padding:20px clamp(14px,2.4vw,30px);border-right:1px solid var(--line);font-size:15px;color:var(--mute)}
+.band div:last-child{border-right:0}
+.band b{display:block;color:var(--ink);font-size:16px}
+section{padding:clamp(64px,9vw,120px) clamp(16px,5vw,64px)}
+.h2{font-size:clamp(26px,2.6vw,36px)}
+.lede{max-width:700px;margin-top:12px;color:#5a4b3e;font-size:18px}
+/* morning */
+.morning{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line);background:var(--paper)}
+.slot{display:grid;grid-template-rows:auto 1fr;position:relative}
+.slot+.slot{border-left:1px solid var(--line)}
+.slot .hd{padding:20px 22px;display:flex;align-items:baseline;gap:14px}
+.slot .hr{font-family:"Libre Caslon Text",serif;font-size:42px;font-weight:700;color:var(--tan2)}
+.slot .what{font-weight:700}
+.slot .what small{display:block;font-weight:400;color:var(--mute)}
+.slot img{width:100%;height:clamp(240px,28vw,380px);object-fit:cover}
+.now{position:absolute;top:14px;right:14px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:20px;display:none}
+.slot.is-now .now{display:block}
+/* vitrine */
+.vit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.vit button{all:unset;cursor:pointer;position:relative;display:block;overflow:hidden;aspect-ratio:1;background:#ddd}
+.vit img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vit button:hover img,.vit button:focus-visible img{transform:scale(1.05)}
+.vit span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(0deg,rgba(30,23,18,.7),rgba(30,23,18,0))}
+.vit .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.tray{position:fixed;inset:0;z-index:80;background:rgba(30,23,18,.86);display:none;align-items:center;justify-content:center;padding:20px}
+.tray.open{display:flex}
+.tray figure{max-width:min(1100px,94vw);max-height:90vh;display:grid;gap:10px;color:#fff}
+.tray img{max-height:80vh;width:auto;margin:0 auto}
+.tray button{position:absolute;top:44px;right:20px;all:unset;cursor:pointer;color:#fff;font-size:30px;line-height:1;padding:8px 14px}
+/* commande */
+.cmd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;background:var(--paper)}
+.cmd .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmd .pics img{width:100%;aspect-ratio:1;object-fit:cover}
+.cmd ul{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+.cmd li{padding:12px 0;border-bottom:1px solid var(--line);color:#5a4b3e}
+.cmd li b{color:var(--ink)}
+.quote{font-family:"Libre Caslon Text",serif;font-size:20px;line-height:1.5;border-left:3px solid var(--tan);padding-left:18px;margin-top:24px;color:#3d3026}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:14px 20px;border-left:4px solid var(--tan);max-width:92vw;font-size:15px;z-index:90;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--ink);color:#cfc2b2;padding:54px clamp(16px,5vw,64px);display:grid;grid-template-columns:auto 1fr 1fr;gap:34px;font-size:15px}
+footer img{width:110px;height:auto;filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+footer b{color:#fff;display:block;margin-bottom:6px}
+.mk{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font-size:12.5px;color:#8b7d6e}
+@media (max-width:900px){
+ .demo .lg{display:none}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ #cake{position:relative;height:64svh;order:1}
+ .hero .veil{display:none}
+ .panel{position:static;transform:none;width:auto;order:2;padding:22px 16px 30px;background:var(--cream)}
+ .panel .logo{width:96px;position:absolute;top:40px;left:14px;background:rgba(255,253,248,.85);border-radius:50%}
+ .tel{top:52px}
+ .band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}.band div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .morning,.cmd{grid-template-columns:1fr}.slot+.slot{border-left:0;border-top:1px solid var(--line)}
+ .vit{grid-template-columns:1fr 1fr}
+ footer{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maquette de démonstration</b> par JoDev Digital<span class="lg"> · aucune donnée n'est envoyée depuis cette page</span></div>
+
+<section class="hero" id="top" style="padding:0">
+  <canvas id="cake" role="img" aria-label="Un gâteau aux fruits de Chez Jules, avec la plaque en chocolat blanc où s'écrit le prénom choisi"></canvas>
+  <div class="veil"></div>
+  <a class="tel" href="tel:+33321527094">03 21 52 70 94</a>
+  <div class="panel">
+    <img class="logo" src="img/logo.png" alt="Chez Jules, artisan boulanger, pâtissier, traiteur" width="520" height="520">
+    <h1>Chez Jules, boulangerie-pâtisserie à Essars</h1>
+    <p class="sub">Un petit commerce de village qui travaille les produits locaux et de saison.</p>
+    <form class="order" id="order" novalidate>
+      <div class="t">Écrivez le prénom, on le trace sur la plaque</div>
+      <div class="row">
+        <label>Prénom<input id="nm" maxlength="12" autocomplete="off" value="Camille"></label>
+        <label>Âge<input id="ag" inputmode="numeric" maxlength="3" value="7"></label>
+      </div>
+      <div class="row2">
+        <label>Parts<select id="pt"><option>6 parts</option><option selected>8 parts</option><option>10 parts</option><option>12 parts</option></select></label>
+        <label>Pour le<input id="dt" type="date"></label>
+      </div>
+      <button class="btn" type="submit">Commander ce gâteau</button>
+      <p class="hint">Le prénom s'écrit au chocolat, sur la vraie plaque du gâteau.</p>
+    </form>
+  </div>
+</section>
+
+<div class="band">
+  <div><b>71 rue du 11 Novembre</b>Essars, près de Béthune</div>
+  <div><b>Dès 6 h le matin</b>baguettes et viennoiseries</div>
+  <div><b>03 21 52 70 94</b>commandes</div>
+  <div><b>Boulanger · pâtissier · traiteur</b>produits locaux et de saison</div>
+</div>
+
+<section id="matin">
+  <h2 class="h2">Le matin chez Jules</h2>
+  <p class="lede">La boutique ouvre dès 6 h pour ceux qui partent tôt. Le reste de la vitrine arrive à partir de 7 h 30.</p>
+  <div class="morning">
+    <div class="slot" id="s6"><span class="now">En ce moment</span><div class="hd"><span class="hr">6 h 00</span><span class="what">Baguettes, pains au chocolat, croissants<small>pour la route, avant le travail</small></span></div><img src="img/pains.jpg" alt="Les pains de la boulangerie dans leur panière" loading="lazy"></div>
+    <div class="slot" id="s7"><span class="now">En ce moment</span><div class="hd"><span class="hr">7 h 30</span><span class="what">Le reste de la vitrine<small>pâtisseries, choux, tartes, gâteaux du jour</small></span></div><img src="img/choux-caramel.jpg" alt="Une plaque de choux au caramel" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="vitrine" style="padding-top:0">
+  <h2 class="h2">La vitrine</h2>
+  <p class="lede">Choux, Paris-Brest, Opéra, tartes de saison : tout est fait sur place. Touchez une photo pour la voir en grand.</p>
+  <div class="vit" id="vit">
+    <button class="big" data-src="img/paris-brest.jpg"><img src="img/paris-brest.jpg" alt="Paris-Brest en fleur" loading="lazy"><span>Paris-Brest</span></button>
+    <button data-src="img/choux-chocolat.jpg"><img src="img/choux-chocolat.jpg" alt="Choux au chocolat" loading="lazy"><span>Choux chocolat</span></button>
+    <button data-src="img/choux-glaces.jpg"><img src="img/choux-glaces.jpg" alt="Choux glacés" loading="lazy"><span>Choux glacés</span></button>
+    <button data-src="img/opera.jpg"><img src="img/opera.jpg" alt="Opéra" loading="lazy"><span>Opéra</span></button>
+    <button data-src="img/tarte-pommes.jpg"><img src="img/tarte-pommes.jpg" alt="Tarte aux pommes en rosace" loading="lazy"><span>Tarte aux pommes</span></button>
+    <button data-src="img/tarte-fraises.jpg"><img src="img/tarte-fraises.jpg" alt="Tarte aux fraises" loading="lazy"><span>Tarte aux fraises</span></button>
+    <button data-src="img/choux-craquelin.jpg"><img src="img/choux-craquelin.jpg" alt="Choux craquelin" loading="lazy"><span>Choux craquelin</span></button>
+    <button data-src="img/couronne.jpg"><img src="img/couronne.jpg" alt="Couronne de choux" loading="lazy"><span>Couronne de choux</span></button>
+    <button data-src="img/entremets-caramel.jpg"><img src="img/entremets-caramel.jpg" alt="Entremets caramel et copeaux de chocolat" loading="lazy"><span>Entremets caramel</span></button>
+  </div>
+</section>
+
+<section class="cmd" id="commande">
+  <div class="pics">
+    <img src="img/anniversaire.jpg" alt="Gâteau d'anniversaire avec plaque écrite" loading="lazy">
+    <img src="img/coeur-rose.jpg" alt="Gâteau cœur rose" loading="lazy">
+    <img src="img/entremets.jpg" alt="Entremets" loading="lazy">
+    <img src="img/coeurs.jpg" alt="Tartes en cœur" loading="lazy">
+  </div>
+  <div>
+    <h2 class="h2">Gâteaux sur commande</h2>
+    <p class="lede">Anniversaires, fêtes de famille, Saint-Valentin : on écrit le prénom sur la plaque et on adapte les parfums.</p>
+    <p class="quote">« Parrain, cette année pour mon anniversaire je voudrais un gâteau au caramel et au spéculoos ! »<br><small style="font-family:'Nunito Sans';font-size:14px;color:var(--mute)">C'est comme ça qu'est née une de nos nouveautés.</small></p>
+    <ul>
+      <li><b>Pâtisserie</b> : entremets, choux, tartes, Paris-Brest</li>
+      <li><b>Boulangerie</b> : baguettes, viennoiseries dès 6 h</li>
+      <li><b>Traiteur</b> : sur demande, pour vos repas de famille</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo.png" alt="Chez Jules" width="520" height="520">
+  <div><b>Boulangerie-Pâtisserie Chez Jules</b>71 rue du 11 Novembre<br>62400 Essars<br><a href="https://www.google.com/maps/search/71+rue+du+11+Novembre+Essars" target="_blank" rel="noopener">Itinéraire</a></div>
+  <div><b>Contact</b><a href="tel:+33321527094">03 21 52 70 94</a><br><a href="https://www.facebook.com/ChezJulesESSARS" target="_blank" rel="noopener">Facebook</a></div>
+  <p class="mk">Maquette réalisée par JoDev Digital à partir des photos publiques de la boulangerie. Démo : aucune commande n'est envoyée.</p>
+</footer>
+<div class="tray" id="tray" role="dialog" aria-modal="true" aria-label="Photo en grand"><button id="close" aria-label="Fermer">×</button><figure><img id="trimg" alt=""><figcaption id="trcap"></figcaption></figure></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const cv=document.getElementById('cake'),cx=cv.getContext('2d');
+const img=new Image();img.src='img/gateau.jpg';
+const IW=1797,IH=1746;
+let txt={a:'Camille',b:'7 ans'},prog=1,t0=0;
+function geom(){const W=cv.clientWidth,H=cv.clientHeight,mob=innerWidth<=900;
+ let s,ox,oy;
+ if(mob){s=Math.max(W/IW,H/IH)*1.02;ox=(W-IW*s)*.5;oy=(H-IH*s)*.3}
+ else{s=Math.max(H/IH*1.04,(W*.62)/IW);ox=W-IW*s+IW*s*.04;oy=(H-IH*s)*.45}
+ return {W,H,s,ox,oy,iw:IW*s,ih:IH*s,mob}}
+function draw(){const d=Math.min(devicePixelRatio||1,2);const g=geom();
+ if(cv.width!==Math.round(g.W*d)){cv.width=Math.round(g.W*d);cv.height=Math.round(g.H*d)}
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,g.W,g.H);
+ if(!img.complete)return;
+ cx.fillStyle='#ebe7e1';cx.fillRect(0,0,g.W,g.H);
+ cx.drawImage(img,g.ox,g.oy,g.iw,g.ih);
+ if(!g.mob){const gr=cx.createLinearGradient(g.ox,0,g.ox+g.iw*.22,0);gr.addColorStop(0,'rgba(235,231,225,1)');gr.addColorStop(1,'rgba(235,231,225,0)');cx.fillStyle=gr;cx.fillRect(g.ox-2,0,g.iw*.22+2,g.H);}
+ // plaque lines (image fractions measured on the real photo)
+ const lines=[[txt.a,.462,.33],[txt.b,.50,.43]];
+ const fs=.085*g.ih;
+ cx.save();
+ const total=lines.reduce((a,l)=>a+l[0].length,0)||1;let used=0;
+ lines.forEach(([s,u,v],li)=>{if(!s)return;
+  const x=g.ox+u*g.iw,y=g.oy+v*g.ih;
+  cx.save();cx.translate(x,y);cx.rotate(-.04);
+  let f=fs;cx.font=`${f}px Sacramento`;let w=cx.measureText(s).width;const maxW=.5*g.iw;if(w>maxW){f*=maxW/w;cx.font=`${f}px Sacramento`;w=maxW}
+  // piping progress: reveal from left
+  const share=s.length/total;const p=Math.max(0,Math.min(1,(prog-used)/share));used+=share;
+  cx.beginPath();cx.rect(-w/2-f*.3,-f,(w+f*.6)*p,f*1.6);cx.clip();
+  cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineCap='round';
+  const lw=f*.06;
+  cx.shadowColor='rgba(40,20,8,.35)';cx.shadowOffsetX=f*.02;cx.shadowOffsetY=f*.035;cx.shadowBlur=f*.03;
+  cx.strokeStyle='#3c2010';cx.fillStyle='#3c2010';cx.lineWidth=lw;cx.strokeText(s,0,0);cx.fillText(s,0,0);
+  cx.shadowColor='transparent';
+  // glossy bevel kept inside the piped line
+  cx.globalCompositeOperation='source-atop';
+  cx.strokeStyle='#8a5634';cx.lineWidth=lw;cx.strokeText(s,-lw*.22,-lw*.3);
+  cx.strokeStyle='#3c2010';cx.lineWidth=lw;cx.strokeText(s,lw*.12,lw*.16);
+  cx.globalCompositeOperation='source-over';
+  cx.restore();});
+ cx.restore();}
+function pipe(){prog=0;t0=performance.now();(function step(t){prog=Math.min(1,(t-t0)/(380+70*(txt.a.length+txt.b.length)));draw();if(prog<1)requestAnimationFrame(step)})(t0)}
+const nm=document.getElementById('nm'),ag=document.getElementById('ag');
+function upd(){const a=nm.value.replace(/[<>]/g,'').trim();const n=ag.value.replace(/\D/g,'').slice(0,3);txt={a:a,b:n?n+(n==='1'?' an':' ans'):''};}
+let deb;[nm,ag].forEach(i=>i.addEventListener('input',()=>{upd();clearTimeout(deb);deb=setTimeout(pipe,350);draw()}));
+addEventListener('resize',draw);
+Promise.all([new Promise(r=>img.complete?r():img.onload=r),document.fonts.load('40px Sacramento')]).then(()=>{upd();pipe()});
+const dt=document.getElementById('dt');const t=new Date();t.setDate(t.getDate()+3);dt.min=new Date().toISOString().slice(0,10);dt.valueAsDate=t;
+const toast=document.getElementById('toast');function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),4200)}
+document.getElementById('order').addEventListener('submit',e=>{e.preventDefault();if(!nm.value.trim()){nm.focus();say('Écrivez un prénom pour la plaque.');return}say('Démo : commande notée pour « '+nm.value.trim().replace(/[<>]/g,'')+' », mais rien n\'est envoyé depuis cette maquette.')});
+// morning: highlight the current slot (only between 6 h and 13 h)
+const h=new Date().getHours()+new Date().getMinutes()/60;
+if(h>=6&&h<7.5)document.getElementById('s6').classList.add('is-now');else if(h>=7.5&&h<13)document.getElementById('s7').classList.add('is-now');
+// vitrine lightbox
+const tray=document.getElementById('tray'),trimg=document.getElementById('trimg'),trcap=document.getElementById('trcap');let last;
+document.querySelectorAll('#vit button').forEach(b=>b.onclick=()=>{last=b;trimg.src=b.dataset.src;trimg.alt=b.querySelector('img').alt;trcap.textContent=b.querySelector('span').textContent;tray.classList.add('open');document.getElementById('close').focus()});
+function close(){tray.classList.remove('open');last&&last.focus()}
+document.getElementById('close').onclick=close;tray.onclick=e=>{if(e.target===tray)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&tray.classList.contains('open'))close()});
+})();
+</script>
+</body>
+</html>
