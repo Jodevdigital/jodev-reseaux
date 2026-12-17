@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Vie est Belge · Bar à bières belges, Grand-Place de Mons</title>
+<meta name="description" content="Bar à bières belges sur la Grand-Place de Mons. Ambassadeur Paix Dieu, plus de 60 bières, terrasse, jeux de société. Ouvert 7j/7 dès 9h.">
+<meta name="theme-color" content="#23262a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Fira+Sans+Condensed:wght@400;500;600&family=Fira+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23262a;--ink2:#2f3338;--paper:#f3f1ec;--line:rgba(255,255,255,.12);--mut:#a9adb2;--gold:#f2c230;--red:#d8332b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:#eceae6;font:400 16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}
+.script{font-family:Courgette,cursive;font-weight:400}
+.cond{font-family:"Fira Sans Condensed",sans-serif}
+.kick{font:500 13px/1 "Fira Sans Condensed";letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{font:400 clamp(34px,4.4vw,54px)/1.08 Courgette,cursive;color:#fff;margin:.35em 0 .4em}
+p.lead{color:#cfd1d4;max-width:56ch}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+.top.s{background:rgba(35,38,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:28px;height:68px}
+.top .logo{width:150px}
+.top nav{display:flex;gap:22px;margin-left:auto;font:500 15px "Fira Sans Condensed"}
+.top nav a{text-decoration:none;color:#e6e4df}
+.top nav a:hover{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px "Fira Sans Condensed";padding:7px 12px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#5bd17a;box-shadow:0 0 0 3px rgba(91,209,122,.18)}
+.pill.off .dot{background:#999;box-shadow:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,22,25,.55) 0,rgba(20,22,25,0) 22%,rgba(20,22,25,.35) 50%,rgba(20,22,25,.92) 100%)}
+.hero .w{padding:0 0 56px}
+.hero .big{width:min(560px,88%);filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
+.hero .sub{margin-top:16px;font:500 clamp(17px,1.7vw,21px)/1.35 "Fira Sans Condensed";color:#fff;max-width:40ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font:400 15px "Fira Sans Condensed";color:#e3e1dc}
+.meta b{color:var(--gold);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{appearance:none;border:0;cursor:pointer;font:600 16px "Fira Sans Condensed";padding:14px 22px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--gold);color:#1d1f22}
+.btn.y:hover{background:#ffd447}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn.g:hover{background:rgba(255,255,255,.18)}
+
+section{padding:110px 0}
+.sec-paper{background:var(--paper);color:#26292d}
+.sec-paper h2{color:#24272b}
+.sec-paper p.lead{color:#4a4e53}
+
+/* Paix Dieu */
+.pd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.pd figure{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.pd figure img{width:100%;height:100%;object-fit:cover}
+.moon{display:flex;gap:18px;align-items:center;margin:26px 0 30px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03)}
+.moon .n{font:600 44px/1 "Fira Sans Condensed";color:var(--gold);min-width:64px;text-align:center}
+.moon .t{font:400 15px/1.4 "Fira Sans Condensed";color:#d6d8db}
+.moon .t b{color:#fff;font-weight:600}
+.fut{width:100%;border-collapse:collapse;font:400 17px "Fira Sans Condensed"}
+.fut td{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.fut td:last-child{text-align:right;color:#fff;font-weight:600;white-space:nowrap;padding-left:14px}
+.fut small{color:var(--mut);font-size:13px}
+.fut tr.hl td:first-child{color:var(--gold)}
+
+/* Surprise */
+.surp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-bottom:34px}
+.draw{display:flex;gap:10px;flex-wrap:wrap}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 22px;align-items:start}
+.stage .card[data-c="0"]{grid-column:1;grid-row:1}.stage .card[data-c="1"]{grid-column:2;grid-row:1/3}
+.stage .tickets{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr);margin-top:0}
+.card{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card{position:relative;border-radius:6px;overflow:hidden}
+.card img{width:100%}
+.card .dim{position:absolute;inset:0;background:rgba(10,11,13,.0);transition:background .35s;pointer-events:none}
+.stage.on .card .dim{background:rgba(10,11,13,.62)}
+.card .spot{position:absolute;left:0;right:0;height:var(--h,4%);top:0;opacity:0;pointer-events:none;
+  background:radial-gradient(60% 120% at 50% 50%,rgba(255,236,170,.22),rgba(255,236,170,0) 70%);
+  backdrop-filter:brightness(2.3) saturate(1.2);-webkit-backdrop-filter:brightness(2.3) saturate(1.2);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  border-top:1px solid rgba(242,194,48,.0);border-bottom:1px solid rgba(242,194,48,.0);transition:top .09s linear}
+.card .spot.v{opacity:1}
+.card .spot.lock{border-color:rgba(242,194,48,.9);transition:top .09s linear,border-color .3s}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tk{background:var(--paper);color:#26292d;border-radius:8px;padding:16px 18px;min-height:96px;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 0;opacity:.18;border:1px dashed rgba(0,0,0,.15)}
+.tk.f{opacity:1;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:translateY(-10px) scale(.96)}100%{transform:none}}
+.tk .q{font:500 12px "Fira Sans Condensed";letter-spacing:.12em;text-transform:uppercase;color:#8a8d91}
+.tk .b{font:400 22px/1.2 Courgette,cursive;margin-top:4px}
+.tk .d{font:400 14px "Fira Sans Condensed";color:#5b5f64;margin-top:2px}
+.note{font:400 14px "Fira Sans Condensed";color:var(--mut);margin-top:14px}
+
+/* maison */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:#ddd;min-height:260px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.03)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(15,16,18,.85));color:#fff}
+.tile .cap b{display:block;font:400 22px Courgette,cursive}
+.tile .cap span{font:400 15px/1.4 "Fira Sans Condensed";color:#e2e2e2}
+.t1{grid-column:span 7;min-height:420px}.t2{grid-column:span 5}.t3{grid-column:span 4}.t4{grid-column:span 4}.t5{grid-column:span 4}
+.serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 30px;margin-top:46px}
+.serv div{border-top:2px solid #26292d;padding-top:14px}
+.serv b{font:600 17px "Fira Sans Condensed";display:block;margin-bottom:4px}
+.serv span{font:400 15px/1.45 "Fira Sans Condensed";color:#55595e}
+
+/* belgicismes */
+.dico{columns:3;column-gap:40px;margin-top:30px}
+.dico p{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font:400 16px "Fira Sans Condensed";color:#cfd1d4}
+.dico p b{color:#fff;font-weight:600;margin-right:6px}
+
+/* mosaic */
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px;grid-auto-flow:dense}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.mos .a{grid-row:span 2}.mos .c{grid-column:span 2}
+
+/* infos */
+.infos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+.hours{width:100%;border-collapse:collapse;font:400 17px "Fira Sans Condensed";margin-top:14px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(0,0,0,.1)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:600;color:#000}
+.hours tr.today td:first-child:after{content:" · aujourd'hui";color:#b08a10;font-weight:500}
+.adr{font:400 18px/1.5 "Fira Sans Condensed";margin-top:10px}
+.adr a{text-decoration:none;border-bottom:1px solid rgba(0,0,0,.25)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+form .full{grid-column:1/-1}
+label{font:500 13px "Fira Sans Condensed";color:#55595e;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;font:400 16px "Fira Sans";padding:12px 13px;border:1px solid #cfccc5;border-radius:6px;background:#fff;color:#222}
+textarea{min-height:90px;resize:vertical}
+.ok{display:none;margin-top:12px;padding:14px 16px;border-radius:6px;background:#26292d;color:#fff;font:400 15px "Fira Sans Condensed"}
+.ok.v{display:block}
+.revs{display:flex;align-items:baseline;gap:10px;margin-top:24px;font:400 16px "Fira Sans Condensed";color:#4a4e53}
+.revs b{font:600 34px "Fira Sans Condensed";color:#24272b}
+
+footer{padding:46px 0 60px;font:400 14px "Fira Sans Condensed";color:var(--mut)}
+footer .w{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+footer img{width:140px;opacity:.85}
+
+.mbar{display:none}
+
+@media (max-width:980px){
+  .w{width:calc(100% - 36px)}
+  .top nav{display:none}
+  .top .w{height:58px;gap:12px}
+  .top .logo{width:118px}
+  .top .pill{margin-left:auto}
+  .hero{min-height:88svh}
+  .hero>img{object-position:58% 60%}
+  .hero:after{background:linear-gradient(180deg,rgba(20,22,25,.55) 0,rgba(20,22,25,0) 20%,rgba(20,22,25,.55) 42%,rgba(20,22,25,.93) 70%)}
+  .hero .w{padding-bottom:34px}
+  .meta{gap:6px 16px;font-size:14px}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+  section{padding:72px 0}
+  .pd{grid-template-columns:minmax(0,1fr);gap:30px}
+  .pd figure{aspect-ratio:4/4.4}
+  .surp-head{grid-template-columns:minmax(0,1fr);gap:18px}
+  .draw .btn{flex:1 1 0;justify-content:center;padding:14px 10px}
+  .stage{display:block;height:380px;padding:0;border-radius:10px;overflow:hidden;background:#1b1d20}
+  .stage .rail{position:absolute;left:0;top:0;width:100%;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+  .stage .card{border-radius:0;margin-bottom:0}
+  .tickets{grid-template-columns:minmax(0,1fr)}
+  .tk{min-height:0;padding:12px 16px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .t1,.t2,.t3,.t4,.t5{grid-column:auto;min-height:250px}
+  .t1{min-height:300px}
+  .serv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 18px}
+  .dico{columns:1}
+  .mos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:150px;gap:8px}
+  .mos .c{grid-column:span 2}
+  .mos .a{grid-row:auto}
+  .infos{grid-template-columns:minmax(0,1fr);gap:40px}
+  form{grid-template-columns:minmax(0,1fr)}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px;transform:translateY(140%);transition:transform .35s}
+  .mbar.v{transform:none}
+  .mbar a{flex:1;text-align:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+}
+@media (min-width:981px){.stage .rail{display:contents}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="w">
+    <a href="#"><img class="logo" src="img/logo-white.png" alt="La Vie est Belge" width="868" height="192"></a>
+    <nav><a href="#paixdieu">Paix Dieu</a><a href="#surprise">Bière surprise</a><a href="#maison">La maison</a><a href="#infos">Infos</a></nav>
+    <span class="pill" id="st"><span class="dot"></span><span id="stt">Ouvert</span></span>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <img src="img/hero.webp" alt="La terrasse de La Vie est Belge sur la Grand-Place de Mons" width="2200" height="1650" fetchpriority="high">
+  <div class="w">
+    <h1><img class="big" src="img/logo-white.png" alt="La Vie est Belge" width="868" height="192"></h1>
+    <p class="sub">Le bar à bières belges de la Grand-Place de Mons. Plus de 60 bières, chacune dans son verre.</p>
+    <div class="meta"><span><b>4,7★</b> · 1 959 avis Google</span><span>7j/7 dès 9h</span><span>Terrasse sur la Grand-Place</span></div>
+    <div class="cta"><a class="btn y" href="#surprise">Tirer une bière surprise</a><a class="btn g" href="#paixdieu">Voir les bières au fût</a></div>
+  </div>
+</section>
+
+<section id="paixdieu">
+  <div class="w pd">
+    <figure><img src="img/pd-verre.webp" alt="Une Paix Dieu servie dans son verre" width="900" height="2000" loading="lazy" style="object-position:50% 30%"></figure>
+    <div>
+      <span class="kick">Ambassadeur Paix Dieu</span>
+      <h2>Brassée les soirs de pleine lune</h2>
+      <p class="lead">Comme au temps de l'abbaye de la Paix Dieu, à Amay, où le calendrier lunaire rythmait la vie des moniales. La brasserie Caulier ne la brasse qu'à la pleine lune. Chez nous, elle coule au fût.</p>
+      <div class="moon"><div class="n" id="mn">7</div><div class="t" id="mt">jours avant la prochaine pleine lune</div></div>
+      <table class="fut">
+        <tr class="hl"><td>Paix Dieu <small>25 cl</small></td><td>3,40 €</td></tr>
+        <tr class="hl"><td>Paix Dieu <small>33 cl</small></td><td>4,50 €</td></tr>
+        <tr class="hl"><td>Paix Dieu <small>50 cl · servie dans son verre Prestige</small></td><td>6,50 €</td></tr>
+        <tr><td>Triple Karmeliet <small>25 / 33 cl</small></td><td>3,20 / 3,90 €</td></tr>
+        <tr><td>Leffe Blonde <small>33 cl</small></td><td>3,80 €</td></tr>
+        <tr><td>Jupiler <small>25 / 33 / 50 cl</small></td><td>2,20 / 2,80 / 4,10 €</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="surprise" style="background:#2b2e33">
+  <div class="w">
+    <div class="surp-head">
+      <div>
+        <span class="kick">Bière surprise · 4,20 € · les 3 pour 11,60 €</span>
+        <h2>À la carte… ou pas&nbsp;!</h2>
+        <p class="lead">Vous ne savez pas quoi prendre&nbsp;? On tire pour vous une bière au hasard sur notre carte en bouteille. Essayez ici, puis demandez-la au bar.</p>
+      </div>
+      <div class="draw"><button class="btn y" id="d1">Tirer 1 bière</button><button class="btn g" id="d3">Tirer les 3</button></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rail" id="rail">
+        <div class="card" data-c="0"><img src="img/carte-069.webp" alt="Notre carte des bières en bouteille, de Barbãr à Kasteel" width="880" height="1055"><div class="dim"></div><div class="spot"></div></div>
+        <div class="card" data-c="1"><img src="img/carte-052.webp" alt="Notre carte des bières en bouteille, de Kriek à Zestra" width="880" height="1300"><div class="dim"></div><div class="spot"></div></div>
+      </div>
+    </div>
+    <div class="tickets" id="tks">
+      <div class="tk"><span class="q">Bière 1</span><span class="b">?</span></div>
+      <div class="tk"><span class="q">Bière 2</span><span class="b">?</span></div>
+      <div class="tk"><span class="q">Bière 3</span><span class="b">?</span></div>
+    </div>
+    <p class="note" style="max-width:70ch">Notre vraie carte, photographiée en terrasse. Le service choisit ensuite la variante (blonde, brune, triple…) selon le stock.</p>
+  </div>
+</section>
+
+<section id="maison" class="sec-paper">
+  <div class="w">
+    <span class="kick" style="color:#a07c0a">La maison</span>
+    <h2>Un salon belge sur la Grand-Place</h2>
+    <p class="lead">Damier noir et blanc, canapés aux couleurs du drapeau, vieilles plaques émaillées et une expo à l'étage. On vient pour une bière, on reste pour une partie.</p>
+    <div class="grid" style="margin-top:40px">
+      <div class="tile t1"><img src="img/salon.webp" alt="Le salon et ses coussins noir jaune rouge" loading="lazy" width="1400" height="1054"><div class="cap"><b>Le salon</b><span>Canapés, coussins noir-jaune-rouge et vue sur la place.</span></div></div>
+      <div class="tile t2"><img src="img/echecs.webp" alt="Un jeu d'échecs sur une table" loading="lazy" width="800" height="854"><div class="cap"><b>Jeux de société offerts</b><span>Demandez la liste au bar, contre une pièce d'identité.</span></div></div>
+      <div class="tile t3"><img src="img/expo.webp" alt="Le mur de portraits de l'exposition" loading="lazy" width="1400" height="788"><div class="cap"><b>Expo permanente</b><span>À l'étage. Un coup de cœur&nbsp;? Chaque œuvre peut être acquise.</span></div></div>
+      <div class="tile t4"><img src="img/affiches.webp" alt="Mur d'affiches de bières belges anciennes" loading="lazy" width="1000" height="1333"><div class="cap"><b>Les affiches</b><span>Duvel, Mort Subite, Vedett… un siècle de pub belge.</span></div></div>
+      <div class="tile t5"><img src="img/bar.webp" alt="Le bar et son damier" loading="lazy" width="1400" height="1050"><div class="cap"><b>Le comptoir</b><span>Tabourets hauts et damier, pour les habitués.</span></div></div>
+    </div>
+    <div class="serv">
+      <div><b>Piano à disposition</b><span>Vous savez jouer&nbsp;? Demandez au bar, ou venez avec votre instrument.</span></div>
+      <div><b>Froid en terrasse&nbsp;?</b><span>Un plaid vous est prêté gratuitement.</span></div>
+      <div><b>Happy Birthday</b><span>Le jour de votre anniversaire, dès 20 € commandés, un galopin de Paix Dieu offert.</span></div>
+      <div><b>Fidélité Joyn</b><span>Cumulez des points et échangez-les contre des cadeaux.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="belgicismes">
+  <div class="w">
+    <span class="kick">Quelques belgicismes</span>
+    <h2>Pour aider nos amis français</h2>
+    <div class="dico">
+      <p><b>Affond</b>cul sec</p><p><b>Baquer</b>annuler, jeter</p><p><b>Blocus</b>période de révisions</p><p><b>Faire bob</b>ne pas boire pour pouvoir conduire</p><p><b>Bourgmestre</b>maire</p><p><b>Brosser</b>sécher un cours</p><p><b>Carolo</b>habitant de Charleroi</p><p><b>Chemisette</b>marcel</p><p><b>Comique</b>drôle</p><p><b>Copion</b>antisèche</p><p><b>Drache</b>grosse averse</p><p><b>Ducasse</b>grosse fête traditionnelle</p><p><b>Faire la crêpe</b>s'allonger pour bronzer</p><p><b>Farde</b>classeur</p><p><b>Guinze</b>résultat d'un abus de pintes</p><p><b>Pinte</b>31,75 cl de bière, plus la mousse</p><p><b>Savoir</b>pouvoir</p><p><b>À tantôt&nbsp;!</b>à tout à l'heure</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w mos">
+    <img class="a" src="img/pd-terrasse.webp" alt="Une Paix Dieu en terrasse face au beffroi" loading="lazy" width="1000" height="1333">
+    <img src="img/vitre.webp" alt="Vitre : il y a toujours une bonne raison d'être heureux" loading="lazy" width="1400" height="790">
+    <img src="img/orval.webp" alt="L'ardoise Orval au mur" loading="lazy" width="540" height="540">
+    <img class="a" src="img/plaque.webp" alt="Plaque émaillée : de tous les peuples de la Gaule, les Belges sont les plus braves" loading="lazy" width="900" height="1200">
+    <img class="c" src="img/nuit.webp" alt="L'enseigne La Vie est Belge le soir" loading="lazy" width="1600" height="900">
+    <img src="img/corne.webp" alt="La Corne servie dans son support en bois" loading="lazy" width="1000" height="1000">
+    <img src="img/pd-duo.webp" alt="Deux verres de Paix Dieu" loading="lazy" width="1200" height="1200">
+    <img class="c" src="img/paixdieu-mur.webp" alt="Le coin Paix Dieu du bar" loading="lazy" width="1400" height="788">
+  </div>
+</section>
+
+<section id="infos" class="sec-paper">
+  <div class="w infos">
+    <div>
+      <span class="kick" style="color:#a07c0a">Infos pratiques</span>
+      <h2>On vous attend</h2>
+      <p class="adr">Grand-Place 40, 7000 Mons<br><a href="tel:+3265678078">+32 65 67 80 78</a> · <a href="https://www.facebook.com/VEBMons/" target="_blank" rel="noopener">Facebook</a></p>
+      <table class="hours" id="hrs">
+        <tr data-d="1"><td>Lundi</td><td>9h – 2h</td></tr>
+        <tr data-d="2"><td>Mardi</td><td>9h – 2h</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>9h – 2h</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>9h – 2h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>9h – 3h</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>9h – 3h</td></tr>
+        <tr data-d="0"><td>Dimanche</td><td>9h – 2h</td></tr>
+      </table>
+      <div class="revs"><b>4,7</b> sur 5 · 1 959 avis Google</div>
+    </div>
+    <div>
+      <span class="kick" style="color:#a07c0a">Groupes & anniversaires</span>
+      <h2 style="font-size:clamp(28px,3vw,38px)">Réserver une table</h2>
+      <p class="lead">Afterwork, anniversaire, enterrement de vie de garçon&nbsp;: dites-nous combien vous serez, on vous garde la place.</p>
+      <form id="f" novalidate>
+        <div><label for="fn">Nom</label><input id="fn" required autocomplete="name"></div>
+        <div><label for="fp">Personnes</label><select id="fp"><option>2 à 4</option><option>5 à 8</option><option>9 à 15</option><option>Plus de 15</option></select></div>
+        <div><label for="fd">Date</label><input id="fd" type="date"></div>
+        <div><label for="fw">Où&nbsp;?</label><select id="fw"><option>Salon</option><option>Terrasse</option><option>À l'étage (expo)</option></select></div>
+        <div class="full"><label for="fm">Un mot&nbsp;?</label><textarea id="fm" placeholder="C'est pour un anniversaire…"></textarea></div>
+        <div class="full"><button class="btn y" type="submit" style="width:100%;justify-content:center">Envoyer la demande</button></div>
+      </form>
+      <div class="ok" id="ok">Démonstration&nbsp;: dans le vrai site, votre demande arrivera directement par email au bar.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <img src="img/logo-white.png" alt="La Vie est Belge" width="868" height="192">
+    <span>La Vie est Belge SRL · BCE 0672.856.336 · Grand-Place 40, 7000 Mons</span>
+    <span>L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</span>
+    <span>Maquette réalisée par JoDev Digital</span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn y" href="#surprise">Bière surprise</a><a class="btn g" style="background:#2b2e33" href="tel:+3265678078">Appeler</a></div>
+
+<script>
+// header + mobile bar
+const hdr=document.getElementById('top'),mbar=document.getElementById('mbar');
+let inS=false;new IntersectionObserver(es=>{inS=es[0].isIntersecting;upd()}).observe(document.getElementById('surprise'));
+function upd(){hdr.classList.toggle('s',scrollY>40);mbar.classList.toggle('v',scrollY>innerHeight*.7&&!inS)}
+addEventListener('scroll',upd,{passive:true});
+
+// live status (Europe/Brussels)
+(function(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'}));
+  const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  const close=dd=>(dd===5||dd===6)?3:2; // closing hour after midnight for the day that started
+  const prev=(d+6)%7;
+  let open=false,label='';
+  if(h>=9){open=true;label='Ouvert · jusqu\'à '+close(d)+'h'}
+  else if(h<close(prev)){open=true;label='Ouvert · jusqu\'à '+close(prev)+'h'}
+  else label='Fermé · ouvre à 9h';
+  document.getElementById('stt').textContent=label;
+  if(!open)document.getElementById('st').classList.add('off');
+  const tr=document.querySelector('#hrs tr[data-d="'+(h<close(prev)?prev:d)+'"]');tr&&tr.classList.add('today');
+})();
+
+// next full moon (mean synodic month)
+(function(){
+  const syn=29.530588853, ref=Date.UTC(2000,0,6,18,14);
+  const now=Date.now(); let k=Math.floor((now-ref)/864e5/syn);
+  let fm=ref+(k*syn+syn/2)*864e5; if(fm<now-12*36e5) fm+=syn*864e5;
+  const days=Math.round((fm-now)/864e5);
+  const ds=new Date(fm).toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Brussels'});
+  const n=document.getElementById('mn'),t=document.getElementById('mt');
+  if(days<=0){n.textContent='●';t.innerHTML='<b>C\'est la pleine lune ce soir.</b> Une Paix Dieu s\'impose.'}
+  else{n.textContent=days;t.innerHTML=(days>1?'jours':'jour')+' avant la prochaine pleine lune<br><b>'+ds+'</b>'}
+})();
+
+// ===== Bière surprise : spotlight on the real photographed card =====
+const C0=[['Barbãr','Blonde ou Rouge · 8 % · 33 cl'],['Bon Secours','Ambrée, Blonde ou Brune · 8 % · 33 cl'],['Bon Secours','4 Houblons ou Prestige · 33 cl'],['Bush Caractère','12 % · 33 cl'],['Carlsberg','ou Carlsberg Zéro · 25 cl'],['Chimay','Dorée ou Triple · 33 cl'],['Chimay','Bleue ou Verte · 33 cl'],['Chouffe','Blonde ou Cherry · 8 % · 33 cl'],['Corne','Blonde, Black, Triple ou Quadruple · 33 cl'],['Cuvée des Trolls','7 % · 33 cl'],['Delirium','Tremens ou Red · 33 cl'],['Desperados','5,9 % · 33 cl'],['Dominicains','Double, Triple ou Quadruple · 33 cl'],['Duvel','Blonde ou 666 · 33 cl'],['Duvel Triple Hop','Cashmere · 9,5 % · 33 cl'],['Floris','Fraise ou Passion · 3,6 % · 33 cl'],['Fram\'Bush','8,5 % · 33 cl'],['Grisette Blanche Bio','5,2 % · 25 cl'],['Grisette Blonde Bio','sans gluten · 5 % · 25 cl'],['Grisette Citra Hop','sans gluten · 7,5 % · 25 cl'],['Hoegaarden','Blanche ou Rosée · 25 cl'],['Jack\'s Precious IPA','5,9 % · 33 cl'],['Kasteel','Rouge, Framboise ou Tropical · 33 cl']];
+const Y0=[45,90,133,176,220,263,307,350,395,438,481,525,569,613,656,699,742,785,829,871,913,955,995];
+const C1=[['Kriek','3,5 % · 25 cl'],['Kwak Ambrée','8,4 % · 33 cl'],['Leffe Blonde','6,6 % · 33 cl'],['Leffe Zéro','0 % · 33 cl'],['Liefmans Fruitesse','ou Liefmans Zéro · 25 cl'],['Liefmans Pêche','3,8 % · 25 cl'],['L\'Impératrice','9 % · 33 cl'],['Moinette','Ambrée, Blonde ou Bio · 33 cl'],['Mongozo','Banane, Coco ou Mangue · 33 cl'],['Orval','6,2 % · 33 cl'],null,['Pêche Mel Bush','8,5 % · 33 cl'],['Pêcheresse','2,5 % · 25 cl'],['Piraat Red','10,5 % · 33 cl'],['Quintine Blonde','8 % · 33 cl'],['Rasta Troll','7 % · 33 cl'],['Rochefort','8 ou 10 · 33 cl'],['St-Feuillien','Blonde ou Grand Cru · 33 cl'],['Straffe Hendrik Triple','9 % · 33 cl'],['Tarot','d\'or ou noir · 25 cl'],['Tête de mort','Triple ou Red · 8,2 % · 33 cl'],['Tripick Poire-Grenade','4,2 % · 33 cl'],['Triple d\'Anvers','8 % · 33 cl'],['Troubadour Magma','9 % · 33 cl'],['Urine','7 % · 33 cl'],['Vedett IPA','6 % · 33 cl'],['Walk the red carpet','7,5 % · 33 cl'],['Westmalle Triple','9,5 % · 33 cl'],['Zestra','0,3 % · 33 cl']];
+const Y1=[35,80,123,166,209,252,296,339,383,425,468,511,555,598,642,685,728,772,815,858,901,945,988,1033,1076,1119,1162,1205,1248];
+const H=[1055,1300];
+const ALL=[];C0.forEach((b,i)=>ALL.push({c:0,i,y:Y0[i],b}));C1.forEach((b,i)=>b&&ALL.push({c:1,i,y:Y1[i],b}));
+const stage=document.getElementById('stage'),rail=document.getElementById('rail'),cards=[...stage.querySelectorAll('.card')];
+const spots=cards.map(c=>c.querySelector('.spot'));
+const mob=()=>matchMedia('(max-width:980px)').matches;
+const tksEl=document.getElementById('tks');
+function lay(){if(mob()){if(tksEl.parentNode!==stage.parentNode)stage.after(tksEl)}else if(tksEl.parentNode!==rail)rail.append(tksEl)}
+lay();
+let busy=false;
+function place(e){
+  spots.forEach((s,k)=>s.classList.toggle('v',k===e.c));
+  const s=spots[e.c], img=cards[e.c].querySelector('img');
+  const scale=img.clientHeight/H[e.c];
+  s.style.setProperty('--h',(40*scale)+'px');
+  s.style.top=((e.y-19)*scale)+'px';
+  if(mob()){
+    const off=cards[e.c].offsetTop+(e.y*scale);
+    const maxT=rail.scrollHeight-stage.clientHeight;
+    rail.style.transform='translateY('+(-Math.max(0,Math.min(maxT,off-stage.clientHeight/2)))+'px)';
+  }
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function spin(exclude){
+  let pool=ALL.filter(e=>!exclude.includes(e));
+  const target=pool[Math.floor(Math.random()*pool.length)];
+  let idx=Math.floor(Math.random()*ALL.length);
+  const steps=26+Math.floor(Math.random()*8);
+  spots.forEach(s=>s.classList.remove('lock'));
+  for(let k=0;k<steps;k++){
+    idx=(idx+1+Math.floor(Math.random()*3))%ALL.length;
+    place(ALL[idx]); await wait(45+Math.pow(k/steps,3)*260);
+  }
+  place(target); await wait(120);
+  spots[target.c].classList.add('lock');
+  if(navigator.vibrate)navigator.vibrate(18);
+  return target;
+}
+async function draw(n){
+  if(busy)return; busy=true;
+  stage.classList.add('on');
+  const tks=[...document.querySelectorAll('.tk')];
+  tks.forEach((t,k)=>{t.classList.remove('f');t.querySelector('.b').textContent='?';const d=t.querySelector('.d');d&&d.remove();t.style.display=(n===1&&k>0&&mob())?'none':''});
+  if(mob()) scrollTo({top:stage.getBoundingClientRect().top+scrollY-74,behavior:'smooth'});
+  const got=[];
+  for(let k=0;k<n;k++){
+    const e=await spin(got); got.push(e);
+    const t=tks[k]; t.querySelector('.b').textContent=e.b[0];
+    const d=document.createElement('span');d.className='d';d.textContent=e.b[1];t.appendChild(d);
+    void t.offsetWidth; t.classList.add('f');
+    await wait(n>1?650:0);
+  }
+  busy=false;
+}
+document.getElementById('d1').onclick=()=>draw(1);
+document.getElementById('d3').onclick=()=>draw(3);
+addEventListener('resize',()=>{lay();if(!busy){spots.forEach(s=>s.classList.remove('v'));stage.classList.remove('on');rail.style.transform=''}});
+
+// demo form (not wired)
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').classList.add('v')});
+</script>
+</body>
+</html>
