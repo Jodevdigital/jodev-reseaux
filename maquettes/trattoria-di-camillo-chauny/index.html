@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trattoria Di Camillo · Restaurant italien · Chauny</title>
+<meta name="description" content="Trattoria Di Camillo, restaurant italien au 8 rue Jean-Jacques Rousseau à Chauny. Pizzas, cuisine italienne, terrasse. Ouvert du mardi au samedi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#151515; --noir-2:#232323; --craie:#f5f0e6; --blanc:#fffdf8;
+  --rouge:#b3312b; --rouge-2:#8f2520; --vert:#4f8a3a; --gris:#6f6a63; --trait:#e3dccf;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--noir);background:var(--craie);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.kicker{font:600 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--rouge)}
+h2{font:500 clamp(2.1rem,4.4vw,3.4rem)/1.04 var(--serif);letter-spacing:-.005em;margin:.55rem 0 1rem}
+h2 em{font-style:italic;color:var(--rouge)}
+p.lead{font-size:1.06rem;color:#3c3934;max-width:34em}
+
+/* bandeau tricolore en biais, comme sur leur enseigne */
+.tri{position:absolute;top:0;right:0;width:150px;height:150px;overflow:hidden;pointer-events:none}
+.tri i{position:absolute;width:260px;height:14px;right:-70px;transform:rotate(45deg);transform-origin:center}
+.tri i:nth-child(1){top:22px;background:var(--vert)}
+.tri i:nth-child(2){top:36px;background:#f4f1ea}
+.tri i:nth-child(3){top:50px;background:var(--rouge)}
+
+/* en-tête : le panneau noir de la façade */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(21,21,21,.96);color:var(--blanc);backdrop-filter:blur(6px);overflow:hidden}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.logo{font:400 2rem/1 var(--script);text-decoration:none;white-space:nowrap;padding-top:4px}
+nav.menu{display:flex;gap:1.6rem;font-size:.86rem;letter-spacing:.04em;margin-right:110px}
+nav.menu a{text-decoration:none;opacity:.78}
+nav.menu a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:600 .86rem/1 var(--sans);letter-spacing:.06em;padding:.95rem 1.35rem;border-radius:2px;text-decoration:none;background:var(--rouge);color:#fff;transition:background .2s}
+.btn:hover{background:var(--rouge-2)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+header.top .tri{width:110px;height:66px}
+header.top .tri i{height:9px;width:200px;right:-70px}
+header.top .tri i:nth-child(1){top:4px}header.top .tri i:nth-child(2){top:13px}header.top .tri i:nth-child(3){top:22px}
+
+/* héros */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--noir)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 46%,rgba(0,0,0,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 3.4rem}
+.hero .lieu{font:500 .8rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.9}
+.hero h1{font:400 clamp(3.4rem,9vw,7.6rem)/.95 var(--script);margin:.6rem 0 .3rem;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .sous{font:italic 500 clamp(1.2rem,2.2vw,1.6rem)/1.3 var(--serif);opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.chip{font-size:.82rem;padding:.55rem .85rem;border:1px solid rgba(255,255,255,.35);border-radius:2px;background:rgba(0,0,0,.25);backdrop-filter:blur(3px)}
+.chip b{font-weight:600}
+.chip.etat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.5rem;background:#9a9a9a;vertical-align:1px}
+.chip.etat.ouvert::before{background:#7fd36a}
+
+/* LE MUR : signature */
+#mur{position:relative;height:520vh;background:var(--noir)}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--noir)}
+.monde{position:absolute;left:0;top:0;width:1536px;height:2048px;transform-origin:0 0;will-change:transform}
+.monde img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none}
+.monde .mur{width:1536px;height:2048px}
+.monde .champ{width:828px;height:1104px;transform-origin:0 0}
+.monde .champ.nb{filter:grayscale(1) contrast(1.06) brightness(.96)}
+.legende{position:absolute;left:0;right:0;bottom:0;padding:0 0 clamp(1.6rem,5vh,3rem);z-index:3;color:#fff;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));}
+.legende .wrap{position:relative;min-height:7.5rem}
+.legende p{position:absolute;left:0;bottom:0;max-width:30em;font:500 clamp(1.25rem,2.4vw,1.8rem)/1.25 var(--serif);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.legende p.on{opacity:1;transform:none}
+.legende p small{display:block;font:400 .82rem/1.5 var(--sans);opacity:.75;margin-top:.5rem;letter-spacing:.02em}
+.etiquette{position:absolute;top:84px;left:clamp(1rem,4vw,3rem);z-index:3;color:#fff}
+.etiquette .kicker{color:#fff;opacity:.75}
+.barre{position:absolute;right:clamp(1rem,4vw,3rem);top:84px;z-index:3;width:2px;height:120px;background:rgba(255,255,255,.18)}
+.barre i{display:block;width:100%;background:#fff;height:0}
+
+/* salle */
+section.bloc{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.salle-grille{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:2.6rem}
+.salle-grille figure{position:relative;overflow:hidden;background:#ddd}
+.salle-grille figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.salle-grille figure:hover img{transform:scale(1.035)}
+.salle-grille figcaption{position:absolute;left:0;bottom:0;padding:.7rem .9rem;color:#fff;font-size:.82rem;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.f1{grid-column:1/8;aspect-ratio:7/6}
+.f2{grid-column:8/13;aspect-ratio:5/6}
+.f3{grid-column:1/5;aspect-ratio:4/5}
+.f4{grid-column:5/9;aspect-ratio:4/5}
+.f5{grid-column:9/13;aspect-ratio:4/5}
+.entete{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end}
+
+/* terrasse */
+.terrasse{background:var(--blanc)}
+.ter{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:14px;align-items:stretch}
+.ter img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.ter .txt{padding:1rem 0 1rem 2rem;display:flex;flex-direction:column;justify-content:center}
+
+/* ce qu'on vient manger */
+.manger{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.manger .photo{position:relative}
+.manger .photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.manger .photo span{position:absolute;left:0;bottom:-1px;background:var(--craie);padding:.6rem 1rem 0 0;font-size:.8rem;color:var(--gris)}
+.plats{list-style:none;border-top:1px solid var(--trait);margin-top:1.6rem}
+.plats li{display:grid;grid-template-columns:1fr auto;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.plats b{font:600 1.35rem/1.2 var(--serif)}
+.plats q{display:block;font-size:.93rem;color:#4b4741;margin-top:.25rem;quotes:"« " " »"}
+.plats cite{font-style:normal;font-size:.75rem;color:var(--gris);white-space:nowrap}
+.note-demo{margin-top:1.3rem;font-size:.82rem;color:var(--gris);border-left:2px solid var(--vert);padding-left:.8rem}
+
+/* avis */
+.avis{background:var(--noir);color:var(--blanc);position:relative;overflow:hidden}
+.avis .tri{opacity:.9}
+.note-g{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.note-g strong{font:500 4.4rem/1 var(--serif)}
+.note-g span{opacity:.75;font-size:.92rem}
+.avis-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.6rem}
+.avis-grille blockquote{border-top:1px solid rgba(255,255,255,.22);padding-top:1.2rem}
+.avis-grille p{font:italic 500 1.28rem/1.35 var(--serif)}
+.avis-grille footer{margin-top:.9rem;font-size:.8rem;opacity:.65}
+.etoiles{color:#f0c24b;letter-spacing:.15em;font-size:.85rem;margin-bottom:.5rem}
+
+/* infos + réservation */
+.infos{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4.5rem)}
+.horaires{width:100%;border-collapse:collapse;margin:1.4rem 0 1.8rem;font-size:.95rem}
+.horaires td{padding:.62rem 0;border-bottom:1px solid var(--trait)}
+.horaires td:last-child{text-align:right;color:#3c3934}
+.horaires tr.auj td{font-weight:600;color:var(--rouge)}
+.horaires tr.ferme td:last-child{color:var(--gris)}
+.coord{display:grid;gap:.4rem;font-size:.98rem}
+.coord a{text-decoration:none;border-bottom:1px solid var(--trait)}
+.carte-facade{display:flex;gap:1rem;align-items:center;margin-top:2rem}
+.carte-facade img{width:150px;aspect-ratio:4/3;object-fit:cover}
+.carte-facade p{font-size:.86rem;color:var(--gris)}
+
+form.resa{background:var(--blanc);padding:clamp(1.5rem,3.5vw,2.6rem);position:relative;box-shadow:0 1px 0 var(--trait)}
+form.resa h3{font:400 2.4rem/1 var(--script);margin-bottom:.3rem}
+form.resa .sub{font-size:.88rem;color:var(--gris);margin-bottom:1.5rem}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.champs label{display:flex;flex-direction:column;gap:.35rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.champs .plein{grid-column:1/-1}
+input,select{font:400 1rem var(--sans);padding:.78rem .85rem;border:1px solid #d7cfc1;background:#fff;border-radius:2px;color:var(--noir);width:100%}
+input:focus,select:focus{outline:2px solid var(--vert);outline-offset:1px}
+.services{display:flex;gap:.5rem}
+.services button{flex:1;font:500 .92rem var(--sans);padding:.78rem;border:1px solid #d7cfc1;background:#fff;cursor:pointer;border-radius:2px}
+.services button[aria-pressed=true]{background:var(--noir);color:#fff;border-color:var(--noir)}
+.services button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.couverts{display:flex;align-items:center;border:1px solid #d7cfc1;background:#fff;border-radius:2px}
+.couverts button{width:44px;height:44px;border:0;background:none;font-size:1.2rem;cursor:pointer}
+.couverts output{flex:1;text-align:center;font-weight:600}
+.msg{font-size:.85rem;color:var(--rouge);min-height:1.2em;margin-top:.8rem}
+form.resa .btn{width:100%;justify-content:center;margin-top:.6rem;padding:1.05rem}
+.demo{font-size:.75rem;color:var(--gris);margin-top:.8rem;text-align:center}
+.ticket{position:absolute;inset:0;background:var(--blanc);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.ticket.on{opacity:1;pointer-events:auto}
+.ticket img{width:120px;margin-bottom:.6rem}
+.ticket h4{font:400 2.4rem/1 var(--script)}
+.ticket p{margin-top:.6rem;color:#3c3934;max-width:24em}
+
+footer.bas{background:var(--noir);color:#cfc9bf;padding:2.6rem 0;font-size:.84rem;position:relative;overflow:hidden}
+footer.bas .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer.bas .logo{color:#fff;font-size:1.8rem}
+
+@media (max-width:900px){
+  nav.menu{display:none}
+  header.top .btn{padding:.7rem .9rem;margin-right:64px}
+  .entete,.manger,.infos{grid-template-columns:1fr}
+  .salle-grille{grid-template-columns:1fr 1fr}
+  .f1,.f2,.f3,.f4,.f5{grid-column:auto;aspect-ratio:4/5}
+  .f1{grid-column:1/-1;aspect-ratio:4/3}
+  .ter{grid-template-columns:1fr 1fr}
+  .ter .txt{grid-column:1/-1;padding:1.5rem 0 0;order:-1}
+  .avis-grille{grid-template-columns:1fr}
+  .hero img{object-position:58% 60%}
+  .barre{display:none}
+}
+@media (max-width:520px){
+  .logo{font-size:1.65rem}
+  .champs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .legende p{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Trattoria Di Camillo</a>
+    <nav class="menu">
+      <a href="#mur">Le mur</a><a href="#salle">La salle</a><a href="#terrasse">La terrasse</a><a href="#avis">Avis</a><a href="#infos">Infos</a>
+    </nav>
+    <a class="btn" href="#infos">Réserver</a>
+  </div>
+  <div class="tri"><i></i><i></i><i></i></div>
+</header>
+
+<section class="hero">
+  <img src="photos/facade.webp" alt="La façade rouge et verte de la Trattoria Di Camillo, rue Jean-Jacques Rousseau à Chauny" fetchpriority="high">
+  <div class="wrap">
+    <div class="lieu">Restaurant italien · Chauny</div>
+    <h1>Trattoria Di Camillo</h1>
+    <div class="sous">Benvenuti a tutti.</div>
+    <div class="chips">
+      <span class="chip"><b>4,7</b> ★ · 262 avis Google</span>
+      <span class="chip"><b>96 %</b> recommandent · 382 avis Facebook</span>
+      <span class="chip etat" id="etat">Du mardi au samedi</span>
+    </div>
+  </div>
+</section>
+
+<section id="mur" aria-label="Le mur de la salle">
+  <div class="scene" id="scene">
+    <div class="etiquette"><span class="kicker">Le mur de la salle</span></div>
+    <div class="barre"><i id="barre"></i></div>
+    <div class="monde" id="monde">
+      <img class="mur" id="imgMur" src="photos/mur.webp" alt="Le joug rouge et trois photos noir et blanc accrochés au mur de briques blanches de la salle">
+      <img class="champ nb" id="champNB" src="photos/champ.webp" alt="" aria-hidden="true">
+      <img class="champ" id="champCol" src="photos/champ.webp" alt="Deux bœufs blancs attelés dans un champ fraîchement labouré, en couleurs">
+    </div>
+    <div class="legende">
+      <div class="wrap">
+        <p data-de="0" data-a=".2">Au mur de la salle, sous le vieux joug peint en rouge, trois photos en noir et blanc.<small>Faites défiler.</small></p>
+        <p data-de=".22" data-a=".5">Approchez-vous de celle de gauche.</p>
+        <p data-de=".52" data-a=".76">Ce n'est pas une vieille carte postale.</p>
+        <p data-de=".78" data-a="1.01">C'est cette photo-là, en couleurs : deux bœufs blancs, un champ fraîchement labouré.<small>Le tirage est accroché dans la salle, la photo couleur est sur la page Facebook de la Trattoria.</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="salle">
+  <div class="wrap">
+    <div class="entete">
+      <div>
+        <span class="kicker">La salle</span>
+        <h2>Poutres blanches, chaises noires,<br><em>et des visages au mur.</em></h2>
+      </div>
+      <p class="lead">Une grande salle claire, un comptoir habillé de pierre blanche, une cheminée et, partout, des photos de famille en noir et blanc. On y vient en couple, entre amis ou à huit autour d'une table.</p>
+    </div>
+    <div class="salle-grille">
+      <figure class="f1"><img src="photos/salle-cheminee.webp" alt="La salle avec sa cheminée blanche et le joug rouge" loading="lazy" style="object-position:50% 62%"><figcaption>La cheminée et le joug rouge</figcaption></figure>
+      <figure class="f2"><img src="photos/salle-bar.webp" alt="Le comptoir arrondi en pierre blanche" loading="lazy"><figcaption>Le comptoir</figcaption></figure>
+      <figure class="f3"><img src="photos/salle-portraits.webp" alt="Le mur couvert de portraits noir et blanc" loading="lazy"><figcaption>Le mur des portraits</figcaption></figure>
+      <figure class="f4"><img src="photos/portraits.webp" alt="Deux portraits de famille encadrés" loading="lazy"><figcaption>Photos de famille</figcaption></figure>
+      <figure class="f5"><img src="photos/salle-poutres.webp" alt="La salle sous les poutres blanches" loading="lazy"><figcaption>Sous les poutres</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc terrasse" id="terrasse">
+  <div class="wrap ter">
+    <img src="photos/terrasse.webp" alt="La terrasse en bois avec ses parasols rouges" loading="lazy">
+    <img src="photos/terrasse-2.webp" alt="Tables dressées sur la terrasse" loading="lazy">
+    <div class="txt">
+      <span class="kicker">La terrasse</span>
+      <h2>Parasols rouges<br><em>sur le bois.</em></h2>
+      <p class="lead">Aux beaux jours, le repas passe dehors : un grand plancher en bois à l'abri des palissades, des parasols rouges et les tables dressées comme en salle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="cuisine">
+  <div class="wrap manger">
+    <div class="photo">
+      <img src="photos/tomates.webp" alt="Une caisse de tomates rouges et trois espressos sur une table" loading="lazy">
+      <span>Des caisses de tomates et trois espressos.</span>
+    </div>
+    <div>
+      <span class="kicker">À table</span>
+      <h2>Ce que les clients<br><em>viennent chercher.</em></h2>
+      <p class="lead">Une cuisine italienne familiale, généreuse et à prix doux : 10 à 20 € par personne selon les clients Google.</p>
+      <ul class="plats">
+        <li><div><b>Les pizzas</b><q>Les pizzas sont super bonnes et copieuses.</q></div><cite>Céline J.</cite></li>
+        <li><div><b>Les produits</b><q>Les produits sont frais et viennent directement d'Italie.</q></div><cite>Cecilia F.</cite></li>
+        <li><div><b>Le tiramisu</b><q>Tiramisu et Ice Tea maison excellent !</q></div><cite>Jérémy P.</cite></li>
+        <li><div><b>De l'entrée au dessert</b><q>Nous n'en avons pas laissé une miette !</q></div><cite>Ingrid C.</cite></li>
+      </ul>
+      <p class="note-demo">Dans la version finale, cette partie devient votre carte complète, avec vos plats, vos prix et vos propres photos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc avis" id="avis">
+  <div class="tri"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <span class="kicker" style="color:#fff;opacity:.7">Avis</span>
+    <div class="note-g"><strong>4,7</strong><span>sur 5 · 262 avis Google<br>96 % de recommandations sur Facebook (382 avis)</span></div>
+    <div class="avis-grille">
+      <blockquote><div class="etoiles">★★★★★</div><p>« L'accueil est tout simplement parfait, on se sent immédiatement bien reçu. »</p><footer>Aurore D. · Google</footer></blockquote>
+      <blockquote><div class="etoiles">★★★★★</div><p>« Une cuisine gourmande et de qualité, à prix raisonnables. Bravo Claudio et à toute son équipe. »</p><footer>Cédric M. · Google</footer></blockquote>
+      <blockquote><div class="etoiles">★★★★★</div><p>« Très convivial et chaleureux. Le repas était vraiment très bon, et les tarifs sont très abordables. »</p><footer>Ryan B. · Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="infos">
+  <div class="wrap infos">
+    <div>
+      <span class="kicker">Infos pratiques</span>
+      <h2>8 rue Jean-Jacques Rousseau,<br><em>Chauny.</em></h2>
+      <table class="horaires" id="horaires"></table>
+      <div class="coord">
+        <a href="tel:+33323522240">03 23 52 22 40</a>
+        <a href="tel:+33642897410">06 42 89 74 10</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Trattoria+Di+Camillo+8+rue+Jean-Jacques+Rousseau+02300+Chauny" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+      </div>
+      <div class="carte-facade">
+        <img src="photos/facade-soir.webp" alt="La Trattoria à la tombée de la nuit" loading="lazy">
+        <p>La façade rouge à l'angle de la rue : impossible de la manquer. Fermé le dimanche, le lundi et les jours fériés.</p>
+      </div>
+    </div>
+
+    <form class="resa" id="resa" novalidate>
+      <h3>Réserver une table</h3>
+      <p class="sub">Choisissez le jour et le service, on vous confirme rapidement.</p>
+      <div class="champs">
+        <label>Date<input type="date" id="date" required></label>
+        <label>Couverts
+          <div class="couverts"><button type="button" id="moins" aria-label="Un couvert de moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Un couvert de plus">+</button></div>
+        </label>
+        <div class="plein">
+          <label style="margin-bottom:.35rem">Service</label>
+          <div class="services"><button type="button" id="midi" aria-pressed="false">Midi · 12h–13h30</button><button type="button" id="soir" aria-pressed="false">Soir · 19h–21h</button></div>
+        </div>
+        <label>Heure<select id="heure"></select></label>
+        <label>Nom<input type="text" id="nom" autocomplete="name" required></label>
+        <label class="plein">Téléphone<input type="tel" id="tel" autocomplete="tel" required></label>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="demo">Maquette de démonstration : aucune demande n'est réellement envoyée.</p>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <img src="photos/benvenuti.png" alt="Claudio en tenue de chef, pouce levé">
+        <h4>Grazie !</h4>
+        <p id="recap"></p>
+        <button type="button" class="btn ghost" id="refaire" style="margin-top:1.2rem">Nouvelle demande</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="bas">
+  <div class="tri"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <span class="logo">Trattoria Di Camillo</span>
+    <span>8 rue Jean-Jacques Rousseau · 02300 Chauny · 03 23 52 22 40</span>
+    <span style="opacity:.6">Maquette réalisée par JoDev Digital</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+/* ---------- LE MUR : le cadre de gauche devient la photo couleur ---------- */
+// homographie mesurée (SIFT) : photo couleur (828×1104) -> photo du mur (1536×2048)
+const H=[[0.475507256,-0.0125212732,47.7666258],[-0.0316466398,0.473581791,1021.11901],[-0.0000289305829,-0.0000181550578,1]];
+const quadChamp=[[59.7,115.4],[670.1,110.0],[667.7,917.4],[68.4,925.2]]; // le tirage, vu dans la photo couleur
+const plein=[[0,0],[828,0],[828,1104],[0,1104]];
+const m3d=`matrix3d(${H[0][0]},${H[1][0]},0,${H[2][0]},${H[0][1]},${H[1][1]},0,${H[2][1]},0,0,1,0,${H[0][2]},${H[1][2]},0,1)`;
+const nb=document.getElementById('champNB'),col=document.getElementById('champCol'),mur=document.getElementById('imgMur');
+nb.style.transform=col.style.transform=m3d;
+const monde=document.getElementById('monde'),scene=document.getElementById('scene'),sec=document.getElementById('mur');
+const legs=[...sec.querySelectorAll('.legende p')],barre=document.getElementById('barre');
+// vues (rectangles dans les coordonnées de la photo du mur)
+const V0={x:0,y:250,w:1536,h:1330};          // le joug + les trois cadres
+const V1={x:52,y:1060,w:336,h:445};          // le cadre de gauche
+const V2={x:34,y:1019,w:419,h:569};          // la photo couleur entière
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const HD=66;
+function fit(v,pad){const W=scene.clientWidth,Hh=scene.clientHeight-HD;const s=Math.min(W*(1-pad)/v.w,Hh*(1-pad)/v.h);return{s,cx:v.x+v.w/2,cy:v.y+v.h/2}}
+function poly(t){return 'polygon('+quadChamp.map((q,i)=>`${q[0]+(plein[i][0]-q[0])*t}px ${q[1]+(plein[i][1]-q[1])*t}px`).join(',')+')'}
+let last=-1;
+function rendu(){
+  const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-scene.clientHeight;
+  const p=cl(-r.top/tot);
+  if(Math.abs(p-last)<0.0004&&last>=0)return; last=p;
+  const W=scene.clientWidth,Hh=scene.clientHeight,mob=W<700;
+  const a=fit(V0,mob?0.02:0.06),b=fit(V1,mob?0.08:0.1),c=fit(V2,mob?0.1:0.14);
+  let s,cx,cy;
+  const z=ease(seg(p,.1,.46)),e=ease(seg(p,.76,.93));
+  if(p<.76){ // zoom vers le cadre, centre qui suit l'échelle
+    s=a.s*Math.pow(b.s/a.s,z); const k=(1/a.s-1/s)/(1/a.s-1/b.s);
+    cx=a.cx+(b.cx-a.cx)*k; cy=a.cy+(b.cy-a.cy)*k;
+  }else{s=b.s+(c.s-b.s)*e;cx=b.cx+(c.cx-b.cx)*e;cy=b.cy+(c.cy-b.cy)*e;}
+  monde.style.transform=`translate(${W/2-cx*s}px,${HD+(Hh-HD)/2-cy*s}px) scale(${s})`;
+  // 1) le tirage noir et blanc net remplace le reflet de la vitre
+  nb.style.opacity=ease(seg(p,.46,.54)).toFixed(3);
+  // 2) développement de la couleur depuis le centre
+  const d=ease(seg(p,.54,.76)), R=(d*95).toFixed(1);
+  const m=d<=0?'radial-gradient(circle at 50% 52%,#000 0%,transparent 0%)':d>=1?'none':`radial-gradient(circle at 50% 52%,#000 ${R}%,transparent ${Math.min(100,+R+18)}%)`;
+  col.style.webkitMaskImage=col.style.maskImage=m;
+  col.style.opacity=d>0?1:0;
+  // 3) le cadre s'ouvre sur toute la photo, le mur s'efface
+  const k=poly(e); nb.style.clipPath=col.style.clipPath=k;
+  mur.style.opacity=(1-ease(seg(p,.8,.95))).toFixed(3);
+  legs.forEach(l=>l.classList.toggle('on',p>=+l.dataset.de&&p<+l.dataset.a));
+  barre.style.height=(p*100).toFixed(1)+'%';
+}
+function boucle(){rendu();requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+addEventListener('resize',()=>{last=-1});
+
+/* ---------- horaires (heure de Paris) ---------- */
+const H7={1:null,2:[[12,0,13,30],[19,0,21,0]],3:[[12,0,13,30],[19,0,21,0]],4:[[12,0,13,30],[19,0,21,0]],5:[[12,0,13,30],[19,0,21,30]],6:[[19,0,21,30]],0:null};
+const noms=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const paris=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const jr=paris.getDay(),mn=paris.getHours()*60+paris.getMinutes();
+const fmt=(h,m)=>h+'h'+(m?String(m).padStart(2,'0'):'');
+const tb=document.getElementById('horaires');
+[2,3,4,5,6,0,1].forEach(j=>{const tr=document.createElement('tr');const v=H7[j];
+  tr.innerHTML=`<td>${noms[j]}</td><td>${v?v.map(x=>fmt(x[0],x[1])+' – '+fmt(x[2],x[3])).join(' · '):'Fermé'}</td>`;
+  if(!v)tr.className='ferme'; if(j===jr)tr.classList.add('auj'); tb.appendChild(tr);});
+const etat=document.getElementById('etat');const v=H7[jr];
+const ouvert=v&&v.some(x=>mn>=x[0]*60+x[1]&&mn<x[2]*60+x[3]);
+etat.textContent=ouvert?'Ouvert en ce moment':'Fermé en ce moment · du mardi au samedi';
+etat.classList.toggle('ouvert',!!ouvert);
+
+/* ---------- réservation (démo) ---------- */
+const date=document.getElementById('date'),bm=document.getElementById('midi'),bs=document.getElementById('soir'),heure=document.getElementById('heure'),msg=document.getElementById('msg');
+let service=null,nbc=2;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let d0=new Date(paris);while(!H7[d0.getDay()])d0.setDate(d0.getDate()+1);
+date.min=iso(paris);date.value=iso(d0);
+function creneaux(){
+  const d=new Date(date.value+'T12:00');const v=H7[d.getDay()];heure.innerHTML='';msg.textContent='';
+  if(!v){bm.disabled=bs.disabled=true;service=null;bm.setAttribute('aria-pressed','false');bs.setAttribute('aria-pressed','false');msg.textContent='La Trattoria est fermée ce jour-là (dimanche, lundi et jours fériés).';return}
+  const midi=v.find(x=>x[0]<15),soir=v.find(x=>x[0]>=15);
+  bm.disabled=!midi;bs.disabled=!soir;
+  bs.textContent='Soir · '+(soir?fmt(soir[0],soir[1])+'–'+fmt(soir[2],soir[3]):'fermé');
+  if(!service||(service==='midi'&&!midi)||(service==='soir'&&!soir))service=midi?'midi':'soir';
+  bm.setAttribute('aria-pressed',service==='midi');bs.setAttribute('aria-pressed',service==='soir');
+  const x=service==='midi'?midi:soir;
+  for(let t=x[0]*60+x[1];t<=x[2]*60+x[3]-30;t+=15){const o=document.createElement('option');o.textContent=fmt(Math.floor(t/60),t%60);heure.appendChild(o)}
+}
+date.addEventListener('change',creneaux);
+bm.onclick=()=>{service='midi';creneaux()};bs.onclick=()=>{service='soir';creneaux()};
+const out=document.getElementById('nb');
+document.getElementById('moins').onclick=()=>{nbc=Math.max(1,nbc-1);out.textContent=nbc};
+document.getElementById('plus').onclick=()=>{nbc=Math.min(30,nbc+1);out.textContent=nbc};
+creneaux();
+const f=document.getElementById('resa'),tk=document.getElementById('ticket');
+f.addEventListener('submit',e=>{e.preventDefault();
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.trim();
+  if(!service||!heure.value){msg.textContent='Choisissez un jour d\'ouverture.';return}
+  if(nom.length<2){msg.textContent='Indiquez votre nom.';return}
+  if(tel.replace(/\D/g,'').length<10){msg.textContent='Indiquez un numéro de téléphone valide.';return}
+  const d=new Date(date.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('recap').textContent=`${nom}, votre demande pour ${nbc} ${nbc>1?'personnes':'personne'} le ${d} à ${heure.value} est bien notée (démonstration).`;
+  tk.classList.add('on');});
+document.getElementById('refaire').onclick=()=>{tk.classList.remove('on');f.reset();nbc=2;out.textContent=2;date.value=iso(d0);creneaux()};
+})();
+</script>
+</body>
+</html>
