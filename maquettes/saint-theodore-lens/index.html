@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Brasserie Saint Théodore · Estaminet et bières de Lens</title>
+<meta name="theme-color" content="#3d2317">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#3d2317;--brown2:#55301f;--cream:#f5ecdc;--paper:#fbf6ec;--gold:#e0a43a;--green:#5f7a2e;--brick:#a2452c;--ink:#22150e;--tint:#3d2317}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--brown)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Bitter,serif;font-weight:800;line-height:1.15}
+.demo{position:fixed;left:0;right:0;top:0;z-index:60;background:#140c07;color:#d9ccb7;font-size:12.5px;text-align:center;padding:5px 10px}
+.demo b{color:#fff;font-weight:600}
+/* HERO */
+.hero{position:relative;color:#fff;background:var(--brown)}
+.stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#6b8fb0}
+.stage img.base,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img.base{object-position:50% 55%}
+.stage .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,10,5,.45) 0,rgba(20,10,5,0) 18%,rgba(20,10,5,0) 52%,rgba(30,15,8,.78) 100%)}
+.logo{position:absolute;z-index:6;top:44px;left:clamp(14px,3vw,40px);width:clamp(92px,9vw,128px);height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.45))}
+.toptel{position:absolute;z-index:6;top:52px;right:clamp(14px,3vw,40px);background:rgba(61,35,23,.86);color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:3px}
+#bottle{position:absolute;z-index:4;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+#bottle img{height:100%;width:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+#shadow{position:absolute;z-index:3;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(25,10,4,.55),rgba(25,10,4,0));}
+.htext{position:absolute;z-index:5;left:clamp(16px,4vw,56px);bottom:clamp(26px,5vh,56px);max-width:560px}
+.htext h1{font-size:clamp(28px,3.2vw,44px);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.htext p{margin-top:10px;font-size:18px;color:#f3e7d6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.picker{position:absolute;z-index:5;right:clamp(16px,4vw,56px);bottom:clamp(26px,5vh,56px);width:min(380px,40vw);background:rgba(34,21,14,.84);backdrop-filter:blur(8px);border-top:4px solid var(--tint);padding:16px 18px;transition:border-color .4s}
+.picker .q{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d8c6ad}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 12px}
+.chips button{all:unset;cursor:pointer;padding:8px 10px;font-weight:600;font-size:14.5px;border:1px solid rgba(255,255,255,.22);color:#f2e6d4;line-height:1.2}
+.chips button[aria-pressed=true]{background:#fff;color:var(--brown);border-color:#fff}
+.chips button:active{transform:translateY(1px)}
+.binfo h3{font-size:22px}
+.binfo .meta{display:flex;gap:10px;align-items:center;margin:4px 0 6px;font-size:14px;color:#e8d9c3}
+.medal{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.medal i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.binfo p{font-size:15px;color:#dccdb6;line-height:1.45}
+/* band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);background:var(--brown);color:#e9dcc7}
+.band div{padding:20px clamp(14px,2.4vw,30px);border-right:1px solid rgba(255,255,255,.1);font-size:15px}
+.band div:last-child{border-right:0}
+.band b{display:block;color:#fff;font-size:16px}
+section{padding:clamp(64px,9vw,120px) clamp(16px,5vw,64px)}
+.h2{font-size:clamp(26px,2.6vw,36px);color:var(--brown)}
+.lede{max-width:720px;margin-top:14px;color:#4b3a2e;font-size:18px}
+/* medals */
+.medals{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.mlist{list-style:none;margin-top:26px;border-top:2px solid var(--brown)}
+.mlist li{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid #e0d2bb}
+.mlist li i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.mlist b{font-size:18px}
+.mlist small{color:#7a6655;font-size:14px}
+.mlist span{font-weight:600;color:var(--brown2);font-size:15px}
+.glass{position:relative}
+.glass img{width:100%;max-width:440px;aspect-ratio:1/2;object-fit:cover;margin:0 auto}
+.glass figcaption{font-size:14px;color:#7a6655;margin-top:8px}
+/* table */
+.table{background:var(--brown);color:var(--cream)}
+.table .h2{color:#fff}
+.table .lede{color:#e3d4bd}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(255,255,255,.18)}
+.dishes div{padding:22px 22px 22px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.dishes div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.18)}
+.dishes b{font-family:Bitter,serif;font-size:21px;color:#fff;display:block;margin-bottom:4px}
+.dishes p{color:#d9c8af;font-size:15.5px}
+.note{margin-top:22px;font-size:14.5px;color:#bba78c}
+/* estaminet mosaic */
+.mos{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,15vw,210px);gap:8px;margin-top:40px}
+.mos figure{position:relative;overflow:hidden;background:#ccc}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mos figure:hover img{transform:scale(1.04)}
+.mos figcaption{position:absolute;left:10px;bottom:8px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 6px #000}
+.m1{grid-column:span 3;grid-row:span 2}.m2{grid-column:span 3;grid-row:span 2}.m3{grid-column:span 2;grid-row:span 2}.m4{grid-column:span 2;grid-row:span 2}.m5{grid-column:span 2;grid-row:span 2}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;background:#f0e3cc}
+.match img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.match .stripe{display:inline-block;background:#d4121b;color:#ffd200;font-weight:600;padding:4px 12px;font-size:14px;margin-bottom:14px;letter-spacing:.04em}
+/* colis */
+.colis{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.crate{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#c99a63,#a87644);border-radius:4px;box-shadow:inset 0 -18px 0 rgba(0,0,0,.12),0 24px 40px rgba(60,30,10,.25);display:flex;align-items:flex-end;justify-content:center;gap:1.2%;padding:0 4% 9%;overflow:hidden}
+.crate:before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,#b7834f,#946234);border-top:3px solid #7d5128;z-index:2}
+.crate .brand{position:absolute;z-index:3;left:50%;bottom:12%;transform:translateX(-50%);font-family:Bitter,serif;font-weight:800;color:rgba(61,35,23,.72);letter-spacing:.16em;font-size:clamp(12px,1.4vw,17px);white-space:nowrap}
+.slot{position:relative;z-index:1;height:86%;width:13.5%;display:flex;align-items:flex-end;justify-content:center}
+.slot img{height:100%;width:auto;max-width:none;animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+.slot.empty{border-left:2px dashed rgba(61,35,23,.18);border-right:2px dashed rgba(61,35,23,.18);height:40%}
+@keyframes drop{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+.qty{list-style:none;margin:22px 0;border-top:1px solid #dccbb0}
+.qty li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #dccbb0}
+.qty b{font-size:17px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1px solid #b9a07d;font-weight:600;font-size:18px;background:#fff}
+.step button:active{background:var(--brown);color:#fff}
+.step output{min-width:18px;text-align:center;font-weight:600}
+.btn{display:inline-block;background:var(--brown);color:#fff;text-decoration:none;padding:13px 22px;font:inherit;font-weight:600;border:0;cursor:pointer;border-radius:3px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.f label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#6b5848;min-width:0}
+.f input{font:inherit;padding:10px 12px;border:1px solid #cdb99a;background:#fff;border-radius:2px;min-width:0;width:100%}
+.count{font-size:14.5px;color:#6b5848;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--brown);color:#fff;padding:14px 20px;border-left:4px solid var(--gold);max-width:92vw;font-size:15px;z-index:70;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--ink);color:#cdbda6;padding:54px clamp(16px,5vw,64px);display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:34px;font-size:15px;align-items:start}
+footer img{width:96px;height:auto}
+footer b{color:#fff;display:block;margin-bottom:6px}
+.mk{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font-size:12.5px;color:#8a7a68}
+@media (max-width:900px){
+ .demo .lg{display:none}
+ .stage{height:74svh;min-height:500px}
+ .htext,.picker{position:static;max-width:none;width:auto}
+ .hhead{display:none}
+ .mob{background:var(--brown);color:#fff;padding:22px 16px 26px}
+ .picker{background:transparent;backdrop-filter:none;padding:16px 0 0;border-top-width:3px}
+ .band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}
+ .medals,.match,.colis{grid-template-columns:1fr}
+ .dishes{grid-template-columns:1fr}.dishes div+div{padding-left:0;border-left:0}
+ .mos{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .m1,.m2{grid-column:span 2;grid-row:span 2}.m3,.m4{grid-column:span 1;grid-row:span 2}.m5{grid-column:span 2;grid-row:span 2}
+ footer{grid-template-columns:1fr 1fr}
+}
+@media (min-width:901px){.mob{display:contents}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maquette de démonstration</b> par JoDev Digital<span class="lg"> · aucune donnée n'est envoyée depuis cette page</span></div>
+
+<section class="hero" id="top" style="padding:0">
+ <div class="stage" id="stage">
+  <img class="base" id="base" src="img/hero.jpg" alt="La terrasse sous la treille de la Brasserie Saint Théodore à Lens">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <img class="logo" src="img/logo.png" alt="Brasserie Saint Théodore, Lens" width="420" height="421">
+  <a class="toptel" href="tel:+33321285960">03 21 28 59 60</a>
+  <div id="shadow"></div>
+  <div id="bottle"><img id="bimg" src="img/b-lensoise-triple.png" alt=""></div>
+ </div>
+<div class="mob">
+  <div class="htext">
+    <h1>Brasserie Saint Théodore, estaminet et bières brassées à Lens</h1>
+    <p>Cuisine du Nord, savoir-faire brésilien, et une bière lensoise brassée sur place, rue Paul Bert.</p>
+  </div>
+  <div class="picker" id="picker">
+    <div class="q">Quelle bière on vous sert ?</div>
+    <div class="chips" id="chips"></div>
+    <div class="binfo" aria-live="polite"><h3 id="bn"></h3><div class="meta" id="bm"></div><p id="bd"></p></div>
+  </div>
+</div>
+</section>
+
+<div class="band">
+  <div><b>238 rue Paul Bert</b>62300 Lens</div>
+  <div><b>03 21 28 59 60</b>réservations</div>
+  <div><b>Guide du Routard 2025</b>adresse recommandée</div>
+  <div><b>94 % recommandent</b>avis Facebook</div>
+</div>
+
+<section class="medals" id="bieres">
+  <div>
+    <h2 class="h2">Quatre médailles en 2025</h2>
+    <p class="lede">Au Paris International Trophy 2025, les bières de la brasserie sont reparties avec deux médailles d'or, une d'argent et une de bronze. Elles sont brassées ici, à Lens, et servies à l'estaminet.</p>
+    <ul class="mlist">
+      <li><i style="background:#d9b13b"></i><div><b>La Lensoise</b><br><small>blonde · 5 %</small></div><span>Or</span></li>
+      <li><i style="background:#d9b13b"></i><div><b>Beowulf</b><br><small>triple · 10 %</small></div><span>Or</span></li>
+      <li><i style="background:#c0c4c8"></i><div><b>La Lensoise Triple</b><br><small>triple · 8,6 %</small></div><span>Argent</span></li>
+      <li><i style="background:#b9773f"></i><div><b>Cœur de Braise</b><br><small>blonde · 6,2 %</small></div><span>Bronze</span></li>
+    </ul>
+  </div>
+  <figure class="glass"><img src="img/lensoise-verre.jpg" alt="Un verre de La Lensoise sur la terrasse" loading="lazy"><figcaption>La Lensoise, servie au jardin. Elle porte le nom de la ville d'adoption de son brasseur.</figcaption></figure>
+</section>
+
+<section class="table" id="table">
+  <h2 class="h2">À table, entre le Nord et le Brésil</h2>
+  <p class="lede">Une cuisine régionale, généreuse, souvent cuisinée à la bière de la maison, avec la touche brésilienne de Rubens.</p>
+  <div class="dishes">
+    <div><b>Carbonnade flamande</b><p>mijotée à La Lensoise, servie avec des frites</p></div>
+    <div><b>Potjevlesch</b><p>aux trois viandes, en gelée, comme dans le Nord</p></div>
+    <div><b>Poulet stroganoff</b><p>le plat que les clients citent dans leurs avis</p></div>
+  </div>
+  <p class="note">Plat du jour, carte et prix : à compléter avec vous (photo de l'ardoise ou de la carte).</p>
+</section>
+
+<section id="estaminet">
+  <h2 class="h2">L'estaminet</h2>
+  <p class="lede">Des chopes au mur, une lampe de mineur, des motos d'époque au-dessus du bar et les photos du bassin minier : on boit sa bière dans un petit musée.</p>
+  <div class="mos">
+    <figure class="m1"><img src="img/entree.jpg" alt="L'entrée de l'estaminet et l'enseigne Bar open" loading="lazy"><figcaption>L'entrée</figcaption></figure>
+    <figure class="m2"><img src="img/salle.jpg" alt="La salle de l'estaminet avec la moto au-dessus du bar" loading="lazy"><figcaption>La salle</figcaption></figure>
+    <figure class="m3"><img src="img/moto.jpg" alt="Moto ancienne exposée" loading="lazy"><figcaption>La moto de 1955</figcaption></figure>
+    <figure class="m4"><img src="img/chopes.jpg" alt="Chopes et lampe de mineur au mur" loading="lazy"><figcaption>Chopes et lampe de mineur</figcaption></figure>
+    <figure class="m5"><img src="img/velo-bieres.jpg" alt="Vélo ancien et bouteilles de la brasserie" loading="lazy"><figcaption>Les bouteilles, à emporter</figcaption></figure>
+  </div>
+</section>
+
+<section class="match">
+  <img src="img/terrasse.jpg" alt="La terrasse sous la vigne" loading="lazy">
+  <div>
+    <span class="stripe">SANG ET OR</span>
+    <h2 class="h2">Avant le match, on passe à la brasserie</h2>
+    <p class="lede">Les soirs où le RC Lens joue à Bollaert, on vient se réchauffer l'estomac à l'estaminet avant d'aller au stade, ou on reste devant l'écran. L'été, c'est la terrasse sous la treille et le jardin.</p>
+    <p class="lede" style="font-size:16px">Ici, un encart « prochain match » se mettrait à jour tout seul avec le calendrier du club.</p>
+  </div>
+</section>
+
+<section class="colis" id="noel">
+  <div>
+    <h2 class="h2">Le colis de Noël</h2>
+    <p class="lede">Composez votre caisse de six bouteilles, à retirer à la brasserie.</p>
+    <ul class="qty" id="qty"></ul>
+    <p class="count" id="count"></p>
+    <form class="f" id="f" novalidate>
+      <label>Nom<input id="nm" maxlength="30" autocomplete="off" placeholder="Votre nom"></label>
+      <label>Retrait le<input id="dt" type="date"></label>
+    </form>
+    <button class="btn" id="go">Réserver mon colis</button>
+  </div>
+  <div class="crate" id="crate" aria-label="Votre caisse"><span class="brand">BRASSERIE SAINT THÉODORE · LENS</span></div>
+</section>
+
+<footer>
+  <img src="img/logo.png" alt="Brasserie Saint Théodore" width="420" height="421">
+  <div><b>Adresse</b>Estaminet Saint Théodore / Le Derby<br>238 rue Paul Bert<br>62300 Lens<br><a href="https://www.google.com/maps/search/238+rue+Paul+Bert+62300+Lens" target="_blank" rel="noopener">Itinéraire</a></div>
+  <div><b>Contact</b><a href="tel:+33321285960">03 21 28 59 60</a><br><a href="https://www.facebook.com/saintheodore" target="_blank" rel="noopener">Facebook</a></div>
+  <div><b>À consommer avec modération</b>L'abus d'alcool est dangereux pour la santé.</div>
+  <p class="mk">Maquette réalisée par JoDev Digital à partir des photos publiques de la brasserie (photo de la salle : Florent Burton / Office de tourisme Lens-Liévin). Démo : aucune commande n'est envoyée.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const B=[
+ {k:'lt',n:'La Lensoise Triple',img:'img/b-lensoise-triple.png',deg:'8,6 %',m:['Argent','#c0c4c8'],tint:'#1f4b57',ar:276/1008,d:"La grande sœur de La Lensoise : une triple ronde et chaude, médaille d'argent 2025."},
+ {k:'bw',n:'Beowulf',img:'img/b-beowulf.png',deg:'10 %',m:['Or','#d9b13b'],tint:'#7a2a17',ar:401/1500,d:"Une triple puissante, à l'étiquette de guerrier viking. Médaille d'or 2025."},
+ {k:'cb',n:'Cœur de Braise blonde',img:'img/b-coeur-blonde.png',deg:'6,2 %',m:['Bronze','#b9773f'],tint:'#b2541f',ar:351/1309,d:"« C'est l'histoire des charbons ardents » : une blonde en hommage au bassin minier et aux supporters de Bollaert."},
+ {k:'ca',n:'Cœur de Braise ambrée',img:'img/b-coeur-ambree.png',deg:'',m:null,tint:'#2f3f8f',ar:260/963,d:"La version ambrée de Cœur de Braise, sous son étiquette de druide."}
+];
+B.forEach(b=>{const i=new Image();i.src=b.img});
+const chips=document.getElementById('chips'),picker=document.getElementById('picker');
+const bottle=document.getElementById('bottle'),bimg=document.getElementById('bimg'),sh=document.getElementById('shadow'),base=document.getElementById('base'),hero=document.getElementById('stage');
+let cur=0;
+B.forEach((b,i)=>{const x=document.createElement('button');x.textContent=b.n;x.setAttribute('aria-pressed',i===0);x.onclick=()=>pick(i);chips.appendChild(x)});
+// place bottle on the real table: image point (u,v) -> hero px (object-fit cover, position 50% 55%)
+function map(u,v){const W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/2048,H/2048),iw=2048*s,ih=2048*s;return[(W-iw)*.5+u*iw,(H-ih)*.55+v*ih,ih]}
+function place(){const b=B[cur];const mob=innerWidth<=900;const [x,y,ih]=map(mob?.62:.52,mob?.84:.785);const h=Math.min(ih*(mob?.42:.36),hero.clientHeight*.6);const w=h*b.ar;
+ bottle.style.cssText=`left:${x-w/2}px;top:${y-h}px;height:${h}px;width:${w}px`;
+ sh.style.cssText=`left:${x-w*1.1}px;top:${y-h*.05}px;width:${w*2.2}px;height:${h*.1}px`;}
+let anim;
+function pick(i){if(i===cur&&bimg.dataset.set)return;cur=i;const b=B[i];
+ [...chips.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
+ picker.style.borderTopColor=b.tint;
+ document.getElementById('bn').textContent=b.n;
+ document.getElementById('bm').innerHTML=(b.deg?`<span>${b.deg}</span>`:'')+(b.m?`<span class="medal"><i style="background:${b.m[1]}"></i>Médaille ${b.m[0].toLowerCase()==='or'?"d'or":b.m[0].toLowerCase()==='argent'?"d'argent":'de bronze'} 2025</span>`:'');
+ document.getElementById('bd').textContent=b.d;
+ if(!bimg.dataset.set){bimg.dataset.set=1;place();return}
+ // lift, swap, put down with a small wobble
+ bottle.animate([{transform:'translateY(0)'},{transform:'translateY(-18%) rotate(-3deg)',opacity:0}],{duration:220,easing:'ease-in',fill:'forwards'}).onfinish=()=>{
+   bimg.src=b.img;place();
+   bottle.animate([{transform:'translateY(-22%)',opacity:0},{transform:'translateY(0)',opacity:1,offset:.55},{transform:'rotate(2.2deg)',offset:.7},{transform:'rotate(-1.2deg)',offset:.85},{transform:'none',opacity:1}],{duration:620,easing:'ease-out',fill:'forwards'});
+   sh.animate([{opacity:.2,transform:'scaleX(.6)'},{opacity:1,transform:'none'}],{duration:400,delay:220,fill:'both'});
+ };}
+addEventListener('resize',place);
+pick(0);
+
+// WebGL: the real vine canopy moves in the wind; the pointer pushes the leaves
+const cv=document.getElementById('gl');const gl=cv.getContext('webgl',{premultipliedAlpha:false});
+if(gl){
+ const vs=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}`;
+ const fs=`precision mediump float;varying vec2 v;uniform sampler2D T,M;uniform float t;uniform vec2 sc,of,ms;uniform float push;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ void main(){vec2 uv=v*sc+of; if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0);return;}
+  float m=texture2D(M,uv).r;
+  vec2 w=vec2(n(uv*6.+vec2(t*.35,t*.2))-.5,n(uv*6.+vec2(7.3,-t*.3))-.5)*.010;
+  w+=vec2(sin(t*1.3+uv.y*18.+uv.x*9.)*.0025,cos(t*1.1+uv.x*14.)*.0018);
+  vec2 d=uv-ms;float r=length(d);w+=normalize(d+1e-4)*push*.018*exp(-r*r*60.);
+  gl_FragColor=texture2D(T,uv+w*m);}`;
+ const sh2=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh2(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh2(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+ function tex(u,unit){return new Promise(r=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);r()};im.src=u})}
+ const U=n=>gl.getUniformLocation(pr,n);
+ let mx=.5,my=.1,push=0,pt=0;
+ hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const W=r.width,H=r.height,s=Math.max(W,H);
+   // to image uv (square image, cover, pos 50% 55%)
+   const iw=s,ih=s,ox=(W-iw)*.5,oy=(H-ih)*.55;mx=(e.clientX-r.left-ox)/iw;my=(e.clientY-r.top-oy)/ih;push=1});
+ Promise.all([tex('img/hero.jpg',0),tex('img/feuilles.png',1)]).then(()=>{
+  gl.uniform1i(U('T'),0);gl.uniform1i(U('M'),1);base.style.visibility='hidden';
+  function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height);
+   const W=cv.clientWidth,H=cv.clientHeight,s=Math.max(W,H);gl.uniform2f(U('sc'),W/s,H/s);gl.uniform2f(U('of'),(s-W)*.5/s,(s-H)*.55/s)}
+  addEventListener('resize',size);size();
+  const vis={v:true};new IntersectionObserver(e=>vis.v=e[0].isIntersecting).observe(hero);
+  (function fr(ms){if(vis.v){push*=.96;gl.uniform1f(U('t'),ms/1000);gl.uniform2f(U('ms'),mx,my);gl.uniform1f(U('push'),push);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(fr)})(0);
+ });
+}
+
+// colis de Noël
+const qty=document.getElementById('qty'),crate=document.getElementById('crate'),count=document.getElementById('count');
+const q={lt:2,bw:2,cb:1,ca:1};
+B.forEach(b=>{const li=document.createElement('li');li.innerHTML=`<b>${b.n}</b><span class="step"><button aria-label="Retirer une ${b.n}">−</button><output>${q[b.k]}</output><button aria-label="Ajouter une ${b.n}">+</button></span>`;
+ const [m,o,p]=li.querySelector('.step').children;
+ m.onclick=()=>{if(q[b.k]>0){q[b.k]--;draw()}};
+ p.onclick=()=>{const tot=Object.values(q).reduce((a,c)=>a+c,0);if(tot>=6){say('La caisse est pleine : six bouteilles maximum.');return}q[b.k]++;draw(b.k)};
+ li._o=o;li._k=b.k;qty.appendChild(li)});
+function draw(added){[...qty.children].forEach(li=>li._o.value=li._o.textContent=q[li._k]);
+ [...crate.querySelectorAll('.slot')].forEach(s=>s.remove());
+ const list=[];B.forEach(b=>{for(let i=0;i<q[b.k];i++)list.push(b)});
+ const brand=crate.querySelector('.brand');
+ list.forEach((b,i)=>{const s=document.createElement('div');s.className='slot';const im=document.createElement('img');im.src=b.img;im.alt=b.n;if(!(added&&b.k===added&&i===list.map(x=>x.k).lastIndexOf(added)))im.style.animation='none';s.appendChild(im);crate.insertBefore(s,brand)});
+ for(let i=list.length;i<6;i++){const s=document.createElement('div');s.className='slot empty';crate.insertBefore(s,brand)}
+ count.textContent=list.length+' bouteille'+(list.length>1?'s':'')+' sur 6';}
+draw();
+const dt=document.getElementById('dt');const t0=new Date();dt.min=t0.toISOString().slice(0,10);
+const toast=document.getElementById('toast');function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('show'),4000)}
+document.getElementById('go').onclick=()=>{const nm=document.getElementById('nm').value.trim();const tot=Object.values(q).reduce((a,c)=>a+c,0);
+ if(tot===0){say('Ajoutez au moins une bouteille.');return}
+ if(!nm){document.getElementById('nm').focus();say('Indiquez votre nom pour le retrait.');return}
+ say('Démo : votre colis de '+tot+' bouteille'+(tot>1?'s':'')+' est noté, mais rien n\'est envoyé depuis cette maquette.')};
+})();
+</script>
+</body>
+</html>
