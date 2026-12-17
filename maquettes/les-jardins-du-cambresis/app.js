@@ -174,17 +174,6 @@
     items.forEach((it) => it.classList.toggle('off', f !== 'tout' && it.dataset.c !== f));
   }));
 
-  /* ---------- Crédit d'impôt ---------- */
-  const eur = (n) => n.toLocaleString('fr-FR') + '\u00a0€';
-  const ci = document.getElementById('calcIn');
-  const majCalc = () => {
-    const v = +ci.value, c = Math.round(v / 2);
-    document.getElementById('calcF').textContent = eur(v);
-    document.getElementById('calcC').textContent = '−\u00a0' + eur(c);
-    document.getElementById('calcR').textContent = eur(v - c);
-  };
-  ci.addEventListener('input', majCalc); majCalc();
-
   /* ---------- Formulaire (démo, rien n'est envoyé) ---------- */
   const surf = document.getElementById('surf'), so = document.getElementById('surfOut');
   const majS = () => { so.textContent = (+surf.value).toLocaleString('fr-FR') + '\u00a0m²'; };
