@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Garage de Maupas · Réparation toutes marques à Soissons</title>
+<meta name="description" content="Garage de Maupas, 9 rue de Maupas à Soissons : entretien, diagnostic, géométrie, rénovation des optiques, véhicules anciens. Réparation toutes marques.">
+<meta name="theme-color" content="#16226b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16226b; --navy2:#0f1850; --orange:#e8541f; --cream:#f3e6d2; --paper:#fbf8f3;
+  --ink:#14172a; --mute:#5d6175; --line:#e3ddd2;
+  --cond:"Barlow Condensed",system-ui,sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- barre ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:58px;height:auto}
+.brand b{font-family:var(--cond);font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-size:12px;opacity:.8;letter-spacing:.02em;margin-top:3px}
+.top .xs{display:none}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.9}
+.top nav a:hover{opacity:1}
+.top .tel{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.03em;background:var(--orange);color:#fff;padding:9px 16px;border-radius:4px;text-decoration:none;opacity:1!important}
+.top.solid{background:var(--navy);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+@media(max-width:860px){.top nav a:not(.tel){display:none}.top .lg{display:none}.top .xs{display:inline}.brand small{display:none}.top .tel{font-size:16px;padding:8px 12px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:min(92vh,860px);min-height:560px;color:#fff;overflow:hidden;background:#222}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,40,.55) 0%,rgba(10,14,40,0) 20%,rgba(10,14,40,0) 40%,rgba(10,14,40,.85) 100%),linear-gradient(90deg,rgba(10,14,40,.55) 0%,rgba(10,14,40,0) 60%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px}
+.hero .kick{font-family:var(--cond);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--cream);display:flex;align-items:center;gap:10px}
+.hero .kick i{display:inline-block;width:22px;height:2px;background:var(--orange)}
+.hero h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(44px,7vw,96px);line-height:.9;letter-spacing:.005em;margin:14px 0 18px}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--orange);text-transform:none;letter-spacing:0}
+.hero p{max-width:540px;font-size:18px;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:4px;padding:14px 22px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.o{background:var(--orange);color:#fff}
+.btn.w{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn.n{background:var(--navy);color:#fff}
+.hero .note{position:absolute;right:20px;bottom:18px;z-index:2;font-size:12px;opacity:.7}
+.facts{background:var(--navy);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.facts div{padding:22px 18px;border-left:1px solid rgba(255,255,255,.12)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:var(--cond);font-weight:700;font-size:30px;line-height:1}
+.facts span{font-size:14px;opacity:.78}
+@media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div{border-top:1px solid rgba(255,255,255,.1)}}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.eyebrow{font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);font-size:14px}
+h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(36px,5vw,62px);line-height:.95;color:var(--navy);margin:10px 0 18px}
+h2 em{font-style:italic;font-weight:600;text-transform:none;color:var(--orange)}
+.lead{font-size:18px;color:var(--mute);max-width:560px}
+
+/* ---------- optiques (signature) ---------- */
+.opt{background:#0d1233;color:#fff;position:relative;overflow:hidden}
+.opt h2{color:#fff}
+.opt .lead{color:rgba(255,255,255,.72)}
+.opt .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:56px;align-items:center}
+.stage{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#000;touch-action:none;user-select:none;-webkit-user-select:none;aspect-ratio:970/730}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:none}
+.pad{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.0) 0 52%,rgba(255,255,255,.55) 53% 55%,rgba(255,255,255,0) 56%),radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.pad::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
+.stage.on .pad{opacity:1}
+.hint{position:absolute;left:16px;bottom:16px;background:rgba(10,14,40,.72);backdrop-filter:blur(6px);padding:9px 14px;border-radius:4px;font-size:14px;transition:opacity .3s;pointer-events:none}
+.tag{position:absolute;left:16px;top:16px;font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;background:#fff;color:var(--navy);padding:6px 10px;border-radius:3px}
+.meter{margin-top:30px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:15px}
+.meter .row b{font-size:44px;letter-spacing:0;font-weight:700;color:var(--orange)}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .2s}
+.steps{list-style:none;margin-top:28px;display:grid;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:rgba(255,255,255,.8)}
+.steps li::before{counter-increment:s;content:counter(s);flex:0 0 26px;height:26px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600}
+.opt .tools{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.ghost{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px 16px;border-radius:4px;font-weight:500}
+.ghost:hover{border-color:#fff}
+.done{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;background:var(--orange);display:inline-block;padding:4px 10px;border-radius:3px;font-size:14px;margin-left:10px;opacity:0;transform:translateY(4px);transition:.3s}
+.done.show{opacity:1;transform:none}
+@media(max-width:900px){.opt .grid{grid-template-columns:1fr;gap:34px}.stage{order:-1}}
+
+/* ---------- atelier ---------- */
+.svc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start;margin-top:40px}
+.list{list-style:none;border-top:1px solid var(--line)}
+.list button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 4px;color:var(--ink)}
+.list .n{font-family:var(--cond);font-weight:600;color:var(--mute);font-size:15px}
+.list b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;text-transform:uppercase;line-height:1.05;color:var(--navy);transition:color .2s}
+.list div span{display:block;font-size:15px;color:var(--mute);margin-top:4px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.list .ar{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.list button[aria-selected=true] b{color:var(--orange)}
+.list button[aria-selected=true] div span{max-height:90px}
+.list button[aria-selected=true] .ar{background:var(--orange);border-color:var(--orange);color:#fff;transform:rotate(-45deg)}
+.shot{position:sticky;top:96px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#ddd}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.shot figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--navy);font-size:13px;font-weight:600;padding:6px 10px;border-radius:3px;z-index:2}
+.reemploi{margin-top:28px;padding:18px 20px;background:var(--cream);border-radius:6px;font-size:15px;color:#4a3f30}
+.reemploi b{color:var(--navy)}
+@media(max-width:900px){.svc .grid{grid-template-columns:1fr;gap:26px}.shot{position:relative;top:0;order:-1}}
+
+/* ---------- anciennes ---------- */
+.old{background:var(--cream);position:relative;overflow:hidden}
+.old::before{content:"";position:absolute;right:-120px;top:-60px;width:520px;height:900px;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.55) 46px 92px);transform:skewX(-12deg);pointer-events:none}
+.old .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;position:relative}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:40px;position:relative}
+.mosaic figure{position:relative;overflow:hidden;border-radius:6px;background:#ccc}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.03)}
+.mosaic .a{grid-row:span 2}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media(max-width:760px){.mosaic{grid-template-columns:1fr}.mosaic .a{grid-row:auto}}
+
+/* ---------- confiance ---------- */
+.trust .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.awards{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:end}
+.awards img{border-radius:4px;box-shadow:0 14px 40px rgba(20,23,42,.15)}
+.score{display:flex;align-items:center;gap:18px;margin:26px 0}
+.score b{font-family:var(--cond);font-weight:700;font-size:72px;line-height:.8;color:var(--navy)}
+.stars{color:var(--orange);letter-spacing:3px;font-size:20px}
+.score small{display:block;color:var(--mute);font-size:14px}
+.quotes{display:grid;gap:14px}
+.quotes blockquote{border-left:3px solid var(--orange);padding:4px 0 4px 18px}
+.quotes p{font-size:16.5px}
+.quotes cite{display:block;font-style:normal;color:var(--mute);font-size:13.5px;margin-top:4px}
+@media(max-width:900px){.trust .grid{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- infos ---------- */
+.info{background:var(--navy);color:#fff}
+.info h2{color:#fff}
+.info .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.pics{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.pics img{border-radius:6px;width:100%;height:100%;object-fit:cover}
+.hours{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.hours td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--orange);font-weight:600}
+.addr{margin-top:28px;display:grid;gap:6px;font-size:16px}
+.addr a{color:#fff}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-top:6px;padding:6px 12px;border-radius:30px;background:rgba(255,255,255,.08)}
+.open i{width:8px;height:8px;border-radius:50%;background:#9aa0b8}
+.open.yes i{background:#46c37b;box-shadow:0 0 0 4px rgba(70,195,123,.2)}
+@media(max-width:900px){.info .grid{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- rendez-vous ---------- */
+.rdv .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+form{display:grid;gap:18px}
+label.l{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+.plate{display:flex;align-items:stretch;border:2px solid #20242f;border-radius:6px;overflow:hidden;max-width:330px;background:#fff}
+.plate .eu{background:#1d3fb8;color:#fff;width:38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5px;font-weight:700;font-size:14px}
+.plate .eu svg{margin-bottom:auto;margin-top:6px}
+.plate input{border:0;outline:0;flex:1;min-width:0;font-family:var(--cond);font-weight:700;font-size:32px;letter-spacing:.06em;text-align:center;text-transform:uppercase;padding:6px 4px;color:#111}
+.plate .dep{background:#1d3fb8;width:38px;color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 14px;font-size:14.5px;color:var(--ink);transition:.15s}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.days button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 2px;text-align:center;color:var(--ink);min-width:0}
+.days b{display:block;font-family:var(--cond);font-size:22px;line-height:1}
+.days small{font-size:12px;color:var(--mute);text-transform:capitalize}
+.days button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
+.days button[aria-pressed=true] small{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input.f,textarea.f{width:100%;border:1px solid var(--line);background:#fff;border-radius:6px;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink)}
+input.f:focus,textarea.f:focus{outline:2px solid var(--navy);outline-offset:-1px}
+.demo{font-size:13px;color:var(--mute)}
+.ticket{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 26px 22px;box-shadow:0 20px 50px rgba(20,23,42,.08);overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(115deg,var(--orange) 0 14px,#fff 14px 22px)}
+.ticket .h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px dashed #cfc8bb;padding-bottom:14px}
+.ticket .h b{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:22px;color:var(--navy);line-height:1}
+.ticket .h small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.ticket .h img{width:64px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:16px 0;font-size:15px}
+.ticket dt{color:var(--mute)}
+.ticket dd{text-align:right;font-weight:600}
+.ticket .pl{font-family:var(--cond);letter-spacing:.06em;font-size:18px}
+.ticket .zone{height:78px}
+.ticket .foot{border-top:1px dashed #cfc8bb;padding-top:12px;font-size:13px;color:var(--mute)}
+.stamp{position:absolute;right:26px;bottom:66px;transform:rotate(-12deg) scale(1.25);opacity:0;border:3px solid var(--orange);color:var(--orange);font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:20px;padding:4px 12px;border-radius:4px;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .2s;pointer-events:none;max-width:calc(100% - 44px);white-space:nowrap}
+.ticket.ok .stamp{opacity:.9;transform:rotate(-12deg) scale(1)}
+@media(max-width:900px){.rdv .grid{grid-template-columns:1fr;gap:34px}.ticket{position:relative;top:0}}
+@media(max-width:420px){.days small{font-size:11px}.days b{font-size:19px}.two{grid-template-columns:1fr}}
+
+@media(max-width:860px){.hero::after{background:linear-gradient(180deg,rgba(10,14,40,.5) 0%,rgba(10,14,40,.05) 16%,rgba(10,14,40,.35) 34%,rgba(10,14,40,.88) 62%)}}
+footer{background:#0b0f2c;color:rgba(255,255,255,.65);font-size:14px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <img src="photos/silhouette-blanc.png" alt="" width="58" height="34">
+      <span><b>Garage de Maupas</b><small>Réparation toutes marques · Soissons</small></span>
+    </a>
+    <nav>
+      <a href="#atelier">L'atelier</a>
+      <a href="#optiques">Optiques</a>
+      <a href="#anciennes">Anciennes</a>
+      <a href="#infos">Horaires</a>
+      <a class="tel" href="#rdv"><span class="lg">Prendre rendez-vous</span><span class="xs">Rendez-vous</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="photos/atelier.webp" alt="L'atelier du Garage de Maupas avec une Volvo P1800 verte au premier plan" fetchpriority="high">
+  <div class="wrap">
+    <div class="kick"><i></i>9 rue de Maupas · Soissons</div>
+    <h1>Garage<br>de Maupas<br><em>toutes marques</em></h1>
+    <p>Entretien, diagnostic, géométrie, rénovation des optiques… et une vraie place pour les anciennes. Un garage de quartier, avec l'équipement d'un grand atelier.</p>
+    <div class="cta">
+      <a class="btn o" href="#rdv">Demander un rendez-vous</a>
+      <a class="btn w" href="#optiques">Essayer la rénovation d'un phare</a>
+    </div>
+  </div>
+  <div class="note">Membre du réseau 1,2,3 AutoService</div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>4,7 / 5</b><span>78 avis Google</span></div>
+    <div><b>Toutes marques</b><span>citadines, SUV, sportives</span></div>
+    <div><b>Lauréat 2010</b><span>Grands Prix des Réseaux</span></div>
+    <div><b>Lun → Sam</b><span>samedi matin ouvert</span></div>
+  </div>
+</div>
+
+<section class="opt" id="optiques">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Rénovation des optiques</div>
+      <h2>Phares jaunis ?<br><em>On leur rend leur éclat.</em></h2>
+      <p class="lead">Un phare opaque éclaire moins et peut faire échouer le contrôle technique. Ce phare est passé à l'atelier : frottez-le pour le polir, comme nous l'avons fait.</p>
+      <div class="meter">
+        <div class="row"><span>Polissage <span class="done" id="done">Comme neuf</span></span><b id="pct">0 %</b></div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <ol class="steps">
+        <li>Ponçage à l'eau, grain après grain, pour enlever la couche jaunie.</li>
+        <li>Polissage jusqu'à retrouver un plastique transparent.</li>
+        <li>Protection anti-UV pour que le résultat tienne dans le temps.</li>
+      </ol>
+      <div class="tools">
+        <button class="ghost" id="reset" type="button">Recommencer</button>
+        <button class="ghost" id="finish" type="button">Voir le résultat final</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv" width="970" height="730" aria-label="Phare avant rénovation : frottez pour le polir"></canvas>
+      <div class="pad" id="pad"></div>
+      <span class="tag" id="tag">Avant</span>
+      <div class="hint" id="hint">Frottez le phare avec le doigt ou la souris</div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="atelier">
+  <div class="wrap">
+    <div class="eyebrow">L'atelier</div>
+    <h2>Ce qu'on fait <em>chez nous</em></h2>
+    <p class="lead">Un devis clair avant chaque intervention, et des réparations faites sur place, toutes marques.</p>
+    <div class="grid">
+      <div>
+        <ul class="list" role="tablist" id="list">
+          <li><button role="tab" aria-selected="true" data-img="entretien" data-cap="Entretien d'une Clio à l'atelier"><span class="n">01</span><div><b>Entretien &amp; vidange</b><span>Révision constructeur sans perdre votre garantie, vidange, filtres, courroie de distribution.</span></div><i class="ar">→</i></button></li>
+          <li><button role="tab" aria-selected="false" data-img="diagnostic" data-cap="Valise de diagnostic branchée sur une Jaguar"><span class="n">02</span><div><b>Diagnostic électronique</b><span>Valise multimarque pour lire les défauts, voyants allumés, pannes électriques.</span></div><i class="ar">→</i></button></li>
+          <li><button role="tab" aria-selected="false" data-img="geometrie" data-cap="Géométrie sur le pont, capteurs montés sur les roues"><span class="n">03</span><div><b>Géométrie &amp; parallélisme</b><span>Réglage sur banc avec capteurs : pneus usés de travers, volant décentré, voiture qui tire.</span></div><i class="ar">→</i></button></li>
+          <li><button role="tab" aria-selected="false" data-img="pont" data-cap="Pont élévateur 5 000 kg"><span class="n">04</span><div><b>Freins, pneus, suspension</b><span>Plaquettes, disques, amortisseurs et montage de pneus, sur notre pont élévateur.</span></div><i class="ar">→</i></button></li>
+          <li><button role="tab" aria-selected="false" data-img="optique" data-cap="Optique rénovée à l'atelier"><span class="n">05</span><div><b>Rénovation des optiques</b><span>Phares jaunis ou opaques remis à neuf, sans changer le bloc.</span></div><i class="ar">→</i></button></li>
+        </ul>
+        <p class="reemploi"><b>Pièces de réemploi :</b> pour certaines réparations, vous pouvez choisir une pièce issue de l'économie circulaire, moins chère que la neuve. On vous le propose sur le devis.</p>
+      </div>
+      <figure class="shot" id="shot">
+        <img src="photos/entretien.webp" alt="" data-k="entretien">
+        <figcaption id="cap">Entretien d'une Clio à l'atelier</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="old" id="anciennes">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Véhicules anciens</div>
+        <h2>Les anciennes<br><em>ont leur place ici.</em></h2>
+      </div>
+      <p class="lead">Audi 100, Austin, Volvo P1800, Peugeot 204… Elles passent sur le même pont que les voitures récentes, avec le temps et le soin qu'elles demandent.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="a"><img src="photos/audi-face.webp" alt="Audi 100 bleue à l'atelier" loading="lazy"><figcaption>Audi 100</figcaption></figure>
+      <figure><img src="photos/audi-profil.webp" alt="Audi 100 de profil près du pont" loading="lazy"><figcaption>Sur le pont, à côté de l'outillage</figcaption></figure>
+      <figure><img src="photos/anglaise.webp" alt="Deux berlines anglaises blanches à l'atelier" loading="lazy"><figcaption>Deux anglaises en visite</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap grid">
+    <div class="awards">
+      <img src="photos/prix-2010.webp" alt="Diplôme Grands Prix des Réseaux 2010 décerné au Garage de Maupas" loading="lazy">
+      <img src="photos/prix-2012.webp" alt="Plaque Grands Prix des Réseaux 2012" loading="lazy">
+    </div>
+    <div>
+      <div class="eyebrow">Ils en parlent</div>
+      <h2>Un garage <em>qu'on recommande</em></h2>
+      <div class="score"><b>4,7</b><div><div class="stars">★★★★★</div><small>78 avis sur Google</small></div></div>
+      <div class="quotes">
+        <blockquote><p>« Accueil chaleureux, de la disponibilité, un travail rapide et soigné, et des prix plutôt raisonnables. »</p><cite>Patrick S., avis Google</cite></blockquote>
+        <blockquote><p>« Ils font toujours leur maximum pour trouver une solution rapidement, même dans la journée. »</p><cite>Caro, avis Google</cite></blockquote>
+        <blockquote><p>« Sympathique, honnête, très compétent : cet établissement fait honneur à la profession. »</p><cite>Laurent, avis Google</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="infos">
+  <div class="wrap grid">
+    <div class="pics">
+      <img src="photos/facade.webp" alt="L'équipe devant le Garage de Maupas" loading="lazy">
+      <img src="photos/attente.webp" alt="Salle d'attente du garage" loading="lazy">
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--cream)">Nous trouver</div>
+      <h2>9 rue de Maupas,<br><em>Soissons</em></h2>
+      <div class="open" id="open"><i></i><span>…</span></div>
+      <table class="hours" id="hours"></table>
+      <div class="addr">
+        <span>9 rue de Maupas, 02200 Soissons</span>
+        <a href="https://www.google.com/maps/search/?api=1&query=Garage+de+Maupas+9+rue+de+Maupas+Soissons" target="_blank" rel="noopener">Ouvrir l'itinéraire →</a>
+        <span>03 23 73 25 96 · garage.de.maupas@orange.fr</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rdv" id="rdv">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Rendez-vous</div>
+      <h2>Réservez <em>votre passage</em></h2>
+      <p class="lead" style="margin-bottom:28px">Indiquez votre plaque et ce qu'il faut faire : on vous rappelle pour confirmer le créneau et vous donner un devis.</p>
+      <form id="form" novalidate>
+        <div>
+          <label class="l" for="plate">Immatriculation</label>
+          <div class="plate"><span class="eu"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffd400"><circle cx="12" cy="3.5" r="1.1"/><circle cx="16.2" cy="4.6" r="1.1"/><circle cx="19.3" cy="7.7" r="1.1"/><circle cx="20.4" cy="12" r="1.1"/><circle cx="19.3" cy="16.3" r="1.1"/><circle cx="16.2" cy="19.4" r="1.1"/><circle cx="12" cy="20.5" r="1.1"/><circle cx="7.8" cy="19.4" r="1.1"/><circle cx="4.7" cy="16.3" r="1.1"/><circle cx="3.6" cy="12" r="1.1"/><circle cx="4.7" cy="7.7" r="1.1"/><circle cx="7.8" cy="4.6" r="1.1"/></g></svg>F</span><input id="plate" maxlength="9" placeholder="AB-123-CD" autocomplete="off" inputmode="text"><span class="dep">02</span></div>
+        </div>
+        <div>
+          <label class="l">Intervention</label>
+          <div class="chips" id="chips">
+            <button type="button" aria-pressed="true">Entretien / vidange</button>
+            <button type="button" aria-pressed="false">Diagnostic</button>
+            <button type="button" aria-pressed="false">Freins</button>
+            <button type="button" aria-pressed="false">Pneus</button>
+            <button type="button" aria-pressed="false">Géométrie</button>
+            <button type="button" aria-pressed="false">Optiques</button>
+            <button type="button" aria-pressed="false">Véhicule ancien</button>
+          </div>
+        </div>
+        <div>
+          <label class="l">Jour souhaité</label>
+          <div class="days" id="days"></div>
+        </div>
+        <div>
+          <label class="l">Moment</label>
+          <div class="chips" id="moment">
+            <button type="button" aria-pressed="true">Matin</button>
+            <button type="button" aria-pressed="false">Après-midi</button>
+          </div>
+        </div>
+        <div class="two">
+          <div><label class="l" for="nom">Nom</label><input class="f" id="nom" autocomplete="name"></div>
+          <div><label class="l" for="tel">Téléphone</label><input class="f" id="tel" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <button class="btn o" type="submit" style="justify-self:start">Envoyer la demande</button>
+        <p class="demo">Maquette de démonstration : aucune donnée n'est envoyée.</p>
+      </form>
+    </div>
+    <aside class="ticket" id="ticket" aria-live="polite">
+      <div class="h">
+        <div><b>Demande d'intervention</b><small id="num">N° —</small></div>
+        <img src="photos/silhouette.png" alt="">
+      </div>
+      <dl>
+        <dt>Véhicule</dt><dd class="pl" id="tPl">— — —</dd>
+        <dt>Travaux</dt><dd id="tSv">Entretien / vidange</dd>
+        <dt>Jour</dt><dd id="tDay">—</dd>
+        <dt>Moment</dt><dd id="tMo">Matin</dd>
+        <dt>Client</dt><dd id="tNm">—</dd>
+      </dl>
+      <div class="zone"></div><div class="foot">Garage de Maupas · Soissons · 03 23 73 25 96</div>
+      <div class="stamp">Demande reçue</div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Garage de Maupas · Réparation toutes marques · Soissons</span>
+    <span>Maquette proposée par <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a></span>
+  </div>
+</footer>
+
+<script>
+/* barre */
+const topbar=document.getElementById('top');
+const onScroll=()=>topbar.classList.toggle('solid',scrollY>innerHeight*.6);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- polissage du phare ---------- */
+(()=>{
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),pad=document.getElementById('pad');
+  const W=cv.width,H=cv.height;
+  const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s});
+  const reveal=document.createElement('canvas');reveal.width=W;reveal.height=H;const rc=reveal.getContext('2d');
+  const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');
+  let before,after,maskData,maskSum=0,raf=0,last=null,down=false,finished=false;
+  const pctEl=document.getElementById('pct'),bar=document.getElementById('bar'),done=document.getElementById('done'),hint=document.getElementById('hint'),tag=document.getElementById('tag');
+  Promise.all([load('photos/optique-avant.jpg'),load('photos/optique-apres.jpg'),load('photos/optique-masque.png')]).then(([b,a,m])=>{
+    before=b;after=a;
+    const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mx=mc.getContext('2d');mx.drawImage(m,0,0,W,H);
+    const d=mx.getImageData(0,0,W,H).data;maskData=new Uint8Array(W*H);
+    for(let i=0;i<W*H;i++){maskData[i]=d[i*4+3];maskSum+=d[i*4+3]}
+    /* le masque du phare limite le polissage à l'optique */
+    window.__lensMask=mc;
+    draw();
+  });
+  function draw(){
+    raf=0;if(!before)return;
+    ctx.drawImage(before,0,0,W,H);
+    tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);
+    tc.drawImage(reveal,0,0);
+    tc.globalCompositeOperation='source-in';tc.drawImage(window.__lensMask,0,0);
+    /* le masque est en niveaux de gris : on utilise sa luminance comme alpha via un second passage */
+    tc.globalCompositeOperation='source-in';tc.drawImage(after,0,0,W,H);
+    ctx.drawImage(tmp,0,0);
+  }
+  function req(){if(!raf)raf=requestAnimationFrame(draw)}
+  function stamp(x,y){
+    const r=58,g=rc.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba(0,0,0,.16)');g.addColorStop(.6,'rgba(0,0,0,.09)');g.addColorStop(1,'rgba(0,0,0,0)');
+    rc.fillStyle=g;rc.beginPath();rc.arc(x,y,r,0,Math.PI*2);rc.fill();
+  }
+  function pos(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height,px:e.clientX-b.left,py:e.clientY-b.top}}
+  let tick=0;
+  function measure(){
+    const d=rc.getImageData(0,0,W,H).data;let s=0;
+    for(let i=0,j=3;i<W*H;i+=3,j+=12){const mv=maskData[i];if(mv)s+=mv*Math.min(1,d[j]/235)}
+    const p=Math.min(100,Math.round(s/(maskSum/3)*100));
+    setPct(p>=97?100:p);
+  }
+  function setPct(p){pctEl.textContent=p+' %';bar.style.width=p+'%';tag.textContent=p>=100?'Après':(p>0?'En cours':'Avant');if(p>=100&&!finished){finished=true;done.classList.add('show')}}
+  function move(e){
+    const p=pos(e);pad.style.transform=`translate(${p.px}px,${p.py}px)`;
+    if(!down)return;
+    if(last){const dx=p.x-last.x,dy=p.y-last.y,dist=Math.hypot(dx,dy),n=Math.max(1,Math.ceil(dist/9));for(let k=1;k<=n;k++)stamp(last.x+dx*k/n,last.y+dy*k/n)}else stamp(p.x,p.y);
+    last=p;req();if(++tick%6===0)measure();
+  }
+  cv.addEventListener('pointerdown',e=>{down=true;last=null;stage.classList.add('on');hint.style.opacity=0;cv.setPointerCapture(e.pointerId);move(e)});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')stage.classList.add('on');move(e)});
+  const up=()=>{down=false;last=null;measure()};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('pointerleave',e=>{if(!down)stage.classList.remove('on')});
+  document.getElementById('reset').onclick=()=>{rc.clearRect(0,0,W,H);finished=false;done.classList.remove('show');setPct(0);hint.style.opacity=1;req()};
+  document.getElementById('finish').onclick=()=>{
+    let t0=performance.now();const from=rc.getImageData(0,0,W,H);
+    const step=now=>{const k=Math.min(1,(now-t0)/900);rc.globalAlpha=.12;rc.fillStyle='#000';rc.fillRect(0,0,W,H);rc.globalAlpha=1;req();
+      setPct(Math.max(parseInt(pctEl.textContent)||0,Math.round(k*100)));if(k<1)requestAnimationFrame(step);else{rc.fillRect(0,0,W,H);req();setPct(100)}};
+    requestAnimationFrame(step);hint.style.opacity=0;
+  };
+})();
+
+/* ---------- liste atelier ---------- */
+(()=>{
+  const list=document.getElementById('list'),shot=document.getElementById('shot'),cap=document.getElementById('cap');
+  const src=k=>k==='optique'?'photos/optique-apres.jpg':'photos/'+k+'.webp';
+  ['diagnostic','geometrie','pont','optique'].forEach(k=>{const i=new Image();i.src=src(k)});
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    const old=shot.querySelector('img:last-of-type');if(old.dataset.k===b.dataset.img)return;
+    const im=new Image();im.src=src(b.dataset.img);im.alt='';im.dataset.k=b.dataset.img;im.style.opacity=0;
+    shot.insertBefore(im,cap);cap.textContent=b.dataset.cap;
+    im.decode().catch(()=>{}).then(()=>{requestAnimationFrame(()=>im.style.opacity=1);setTimeout(()=>{shot.querySelectorAll('img').forEach(x=>{if(x!==im)x.remove()})},500)});
+  });
+})();
+
+/* ---------- horaires (heure de Paris) ---------- */
+const HOURS={1:[[9,18]],2:[[9,18]],3:[[9,18]],4:[[9,18]],5:[[9,18]],6:[[9,12]],0:[]};
+const NAMES=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+function parisNow(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const wd={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[p.find(x=>x.type==='weekday').value];
+  return{d:wd,h:+p.find(x=>x.type==='hour').value+ +p.find(x=>x.type==='minute').value/60}}
+(()=>{
+  const n=parisNow(),t=document.getElementById('hours');
+  [1,2,3,4,5,6,0].forEach(d=>{const tr=document.createElement('tr');if(d===n.d)tr.className='today';
+    tr.innerHTML=`<td style="text-transform:capitalize">${NAMES[d]}</td><td>${HOURS[d].length?HOURS[d].map(([a,b])=>`${a} h – ${b} h`).join(' · '):'Fermé'}</td>`;t.appendChild(tr)});
+  const open=HOURS[n.d].some(([a,b])=>n.h>=a&&n.h<b),el=document.getElementById('open');
+  el.classList.toggle('yes',open);
+  let msg='Fermé en ce moment';
+  if(open){const end=HOURS[n.d].find(([a,b])=>n.h>=a&&n.h<b)[1];msg=`Ouvert · ferme à ${end} h`}
+  else{for(let k=0;k<8;k++){const d=(n.d+k)%7,sl=HOURS[d].find(([a])=>k>0||a>n.h);if(sl){msg=`Fermé · ouvre ${k===0?"aujourd'hui":k===1?'demain':NAMES[d]} à ${sl[0]} h`;break}}}
+  el.querySelector('span').textContent=msg;
+})();
+
+/* ---------- rendez-vous ---------- */
+(()=>{
+  const $=id=>document.getElementById(id);
+  const plate=$('plate'),days=$('days');
+  plate.addEventListener('input',()=>{
+    let v=plate.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7),o='';
+    for(let i=0;i<v.length;i++){if(i===2||i===5)o+='-';o+=v[i]}
+    plate.value=o;$('tPl').textContent=o||'— — —';
+  });
+  /* 6 prochains jours ouvrés */
+  const n=parisNow();let d=new Date(),c=0,first=true;
+  while(c<6){d.setDate(d.getDate()+1);const wd=d.getDay();if(!HOURS[wd].length)continue;
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',first);b.dataset.wd=wd;
+    const lbl=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});b.dataset.l=lbl;
+    b.innerHTML=`<small>${d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')}</small>`;
+    days.appendChild(b);if(first){$('tDay').textContent=lbl}first=false;c++}
+  const moment=$('moment');
+  function syncSat(){const sel=days.querySelector('[aria-pressed=true]'),sat=sel&&sel.dataset.wd==='6',pm=moment.children[1];
+    pm.disabled=sat;pm.style.opacity=sat?.4:1;if(sat&&pm.getAttribute('aria-pressed')==='true'){pm.setAttribute('aria-pressed','false');moment.children[0].setAttribute('aria-pressed','true');$('tMo').textContent='Matin'}}
+  days.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tDay').textContent=b.dataset.l;syncSat()});
+  moment.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;moment.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tMo').textContent=b.textContent});
+  const chips=$('chips');
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+    const s=[...chips.querySelectorAll('[aria-pressed=true]')].map(x=>x.textContent);$('tSv').textContent=s.join(', ')||'—'});
+  $('nom').addEventListener('input',e=>$('tNm').textContent=e.target.value||'—');
+  $('form').addEventListener('submit',e=>{e.preventDefault();
+    if(!plate.value){plate.focus();plate.parentElement.style.borderColor='#e8541f';return}
+    plate.parentElement.style.borderColor='';
+    $('num').textContent='N° '+String(Date.now()).slice(-6);
+    const t=$('ticket');t.classList.remove('ok');void t.offsetWidth;t.classList.add('ok');
+    if(innerWidth<900)t.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
