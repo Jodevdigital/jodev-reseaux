@@ -248,10 +248,12 @@ const bottle=document.getElementById('bottle'),bimg=document.getElementById('bim
 let cur=0;
 B.forEach((b,i)=>{const x=document.createElement('button');x.textContent=b.n;x.setAttribute('aria-pressed',i===0);x.onclick=()=>pick(i);chips.appendChild(x)});
 // place bottle on the real table: image point (u,v) -> hero px (object-fit cover, position 50% 55%)
-function map(u,v){const W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/2048,H/2048),iw=2048*s,ih=2048*s;return[(W-iw)*.5+u*iw,(H-ih)*.55+v*ih,ih]}
-function place(){const b=B[cur];const mob=innerWidth<=900;const [x,y,ih]=map(mob?.62:.52,mob?.84:.785);const h=Math.min(ih*(mob?.42:.36),hero.clientHeight*.6);const w=h*b.ar;
- bottle.style.cssText=`left:${x-w/2}px;top:${y-h}px;height:${h}px;width:${w}px`;
- sh.style.cssText=`left:${x-w*1.1}px;top:${y-h*.05}px;width:${w*2.2}px;height:${h*.1}px`;}
+let P=.55;
+function posY(){const W=hero.clientWidth,H=hero.clientHeight,ih=Math.max(W,H);if(ih<=H){P=.55;return}P=Math.min(.55,Math.max(0,(.80*ih-H)/(ih-H)));base.style.objectPosition='50% '+(P*100)+'%';}
+function map(u,v){const W=hero.clientWidth,H=hero.clientHeight,s=Math.max(W/2048,H/2048),iw=2048*s,ih=2048*s;return[(W-iw)*.5+u*iw,(H-ih)*P+v*ih,ih]}
+function place(){posY();const b=B[cur];const mob=innerWidth<=900;const [x,y,ih]=map(mob?.62:.52,mob?.84:.785);let h=Math.min(ih*(mob?.42:.36),hero.clientHeight*.6);const w0=1;const yb=Math.min(y,hero.clientHeight*1.04);if(yb<y)h=hero.clientHeight*.66;const w=h*b.ar;
+ bottle.style.cssText=`left:${x-w/2}px;top:${yb-h}px;height:${h}px;width:${w}px`;
+ sh.style.cssText=`left:${x-w*1.1}px;top:${yb-h*.05}px;width:${w*2.2}px;height:${h*.1}px`;}
 let anim;
 function pick(i){if(i===cur&&bimg.dataset.set)return;cur=i;const b=B[i];
  [...chips.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));
@@ -291,11 +293,11 @@ if(gl){
  let mx=.5,my=.1,push=0,pt=0;
  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const W=r.width,H=r.height,s=Math.max(W,H);
    // to image uv (square image, cover, pos 50% 55%)
-   const iw=s,ih=s,ox=(W-iw)*.5,oy=(H-ih)*.55;mx=(e.clientX-r.left-ox)/iw;my=(e.clientY-r.top-oy)/ih;push=1});
+   const iw=s,ih=s,ox=(W-iw)*.5,oy=(H-ih)*P;mx=(e.clientX-r.left-ox)/iw;my=(e.clientY-r.top-oy)/ih;push=1});
  Promise.all([tex('img/hero.jpg',0),tex('img/feuilles.png',1)]).then(()=>{
   gl.uniform1i(U('T'),0);gl.uniform1i(U('M'),1);base.style.visibility='hidden';
   function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height);
-   const W=cv.clientWidth,H=cv.clientHeight,s=Math.max(W,H);gl.uniform2f(U('sc'),W/s,H/s);gl.uniform2f(U('of'),(s-W)*.5/s,(s-H)*.55/s)}
+   const W=cv.clientWidth,H=cv.clientHeight,s=Math.max(W,H);gl.uniform2f(U('sc'),W/s,H/s);gl.uniform2f(U('of'),(s-W)*.5/s,(s-H)*P/s)}
   addEventListener('resize',size);size();
   const vis={v:true};new IntersectionObserver(e=>vis.v=e[0].isIntersecting).observe(hero);
   (function fr(ms){if(vis.v){push*=.96;gl.uniform1f(U('t'),ms/1000);gl.uniform2f(U('ms'),mx,my);gl.uniform1f(U('push'),push);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}requestAnimationFrame(fr)})(0);
