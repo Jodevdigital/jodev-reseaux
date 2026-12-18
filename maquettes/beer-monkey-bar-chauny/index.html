@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Beer Monkey Bar Chauny · Bar, burgers, planches · 2 rue Ferdinand Buisson</title>
+<meta name="description" content="Beer Monkey Bar à Chauny : bières, cocktails, burgers et planches maison, baby-foot, flipper et DJ dans un vieux camion. Ouvert tous les jours dès 16 h, 2 rue Ferdinand Buisson.">
+<meta name="theme-color" content="#0f0f10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0f0f10;--noir2:#19191b;--jaune:#f4c21b;--blanc:#f3f0e8;--gris:#9a968e;--titre:'Bebas Neue',Impact,sans-serif;--txt:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--noir);color:var(--blanc);font:400 1rem/1.6 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1220px,100% - 2.5rem);margin-inline:auto}
+.k{font:700 .74rem/1 var(--txt);letter-spacing:.22em;text-transform:uppercase;color:var(--jaune);margin-bottom:.9rem}
+h2{font:400 clamp(2.8rem,6vw,5.2rem)/.9 var(--titre);letter-spacing:.01em}
+h2 span{color:var(--jaune)}
+
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
+header.plein{background:#0f0f10e8;backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.marque{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.marque img{width:38px;height:38px;border-radius:50%;mix-blend-mode:screen}
+.marque b{font:400 1.45rem/1 var(--titre);letter-spacing:.04em}
+nav{display:flex;gap:1.6rem}
+nav a{text-decoration:none;font-size:.9rem;color:#f3f0e8bb}
+nav a:hover{color:#fff}
+.cta{background:var(--jaune);color:#111;border-radius:99px;padding:.6rem 1.1rem;font-weight:700;font-size:.86rem;text-decoration:none;border:0;white-space:nowrap}
+.cta:hover{background:#ffd43c}
+
+/* entrée : on passe le portail */
+#entree{height:320vh;position:relative}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+#ext{object-position:67% 75%}
+#int{opacity:0;transform:scale(1.18)}
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,#000a 0%,#0000 30%,#0000 55%,#000d 100%);pointer-events:none}
+.txt-ext,.txt-int{position:absolute;left:0;right:0;bottom:8svh;will-change:opacity,transform}
+.txt-ext h1{font:400 clamp(3.4rem,9vw,8.4rem)/.86 var(--titre);letter-spacing:.01em}
+.txt-ext h1 span{color:var(--jaune)}
+.txt-ext p{margin-top:1rem;max-width:30rem;color:#f3f0e8dd}
+.txt-int{opacity:0}
+.txt-int h2{font-size:clamp(3rem,7vw,6.4rem)}
+.etat{display:inline-flex;align-items:center;gap:.5rem;background:#0f0f10c0;border:1px solid #ffffff22;border-radius:99px;padding:.4rem .9rem;font-size:.86rem;margin-bottom:1rem;backdrop-filter:blur(6px)}
+.etat i{width:.55rem;height:.55rem;border-radius:50%;background:#7c7c7c}
+.etat.ouvert i{background:#3ddc6a;box-shadow:0 0 0 4px #3ddc6a33}
+.txt-int .act{display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap}
+.btn2{border:1px solid #ffffff55;border-radius:99px;padding:.6rem 1.1rem;text-decoration:none;font-size:.86rem}
+.defile{position:absolute;right:1.4rem;bottom:8svh;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#fff9;writing-mode:vertical-rl}
+
+section{padding:100px 0;scroll-margin-top:60px}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.tete p{max-width:30rem;color:var(--gris)}
+
+/* recoins */
+.recoins{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:.8rem}
+.recoins figure{position:relative;overflow:hidden;border-radius:14px;background:#222}
+.recoins img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.recoins figure:hover img{transform:scale(1.04)}
+.recoins figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;background:linear-gradient(#0000,#000c)}
+.recoins figcaption b{display:block;font:400 1.6rem/1 var(--titre);letter-spacing:.02em}
+.recoins figcaption span{font-size:.84rem;color:#f3f0e8cc}
+.r1{grid-column:span 5;grid-row:span 4}.r2{grid-column:span 7;grid-row:span 2}.r3{grid-column:span 4;grid-row:span 2}.r4{grid-column:span 3;grid-row:span 2}
+.r5{grid-column:span 4;grid-row:span 3}.r6{grid-column:span 4;grid-row:span 3}.r7{grid-column:span 4;grid-row:span 3}
+
+/* cuisine */
+.cuisine{background:var(--jaune);color:#111}
+.cuisine .k{color:#111}
+.cu{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.cu img{border-radius:16px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.cu p.lead{margin:1.2rem 0 1.8rem;font-size:1.05rem;max-width:32rem}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#11111126;border-radius:14px;overflow:hidden}
+.plats div{background:var(--jaune);padding:1.1rem 1.2rem}
+.plats b{font:400 1.5rem/1 var(--titre);display:block;margin-bottom:.3rem}
+.plats p{font-size:.88rem}
+.cu blockquote{margin-top:1.6rem;font-size:1.02rem;font-style:italic;border-left:3px solid #111;padding-left:1rem}
+.cu cite{display:block;font-size:.8rem;font-style:normal;margin-top:.3rem;opacity:.75}
+
+/* verres */
+.verres{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.verres img{border-radius:16px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.verres ul{list-style:none;margin-top:1.4rem;border-top:1px solid #ffffff1c}
+.verres li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid #ffffff1c}
+.verres li span{color:var(--gris);font-size:.9rem;text-align:right}
+
+/* avis */
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.avis div{background:var(--noir2);border-radius:14px;padding:1.4rem;font-size:.95rem;color:#f3f0e8dd}
+.avis cite{display:block;margin-top:.8rem;font-style:normal;font-size:.8rem;color:var(--jaune)}
+.note{display:flex;align-items:baseline;gap:1rem;margin-bottom:2rem}
+.note b{font:400 5rem/1 var(--titre);color:var(--jaune)}
+.note span{color:var(--gris)}
+
+/* infos + résa */
+.infos{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+#horaires{width:100%;border-collapse:collapse;margin:1.4rem 0}
+#horaires td{padding:.6rem 0;border-bottom:1px solid #ffffff16}
+#horaires td:last-child{text-align:right}
+#horaires tr.auj td{color:var(--jaune);font-weight:700}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem}
+.puces span{border:1px solid #ffffff2a;border-radius:99px;padding:.3rem .8rem;font-size:.82rem}
+.resa{background:var(--blanc);color:#111;border-radius:20px;padding:2rem}
+.resa h3{font:400 2.4rem/1 var(--titre)}
+.resa .sous{color:#5d5a55;font-size:.9rem;margin:.4rem 0 1.3rem}
+.onglets{display:grid;grid-template-columns:repeat(3,1fr);background:#1111110f;border-radius:99px;padding:4px;margin-bottom:1.2rem}
+.onglets label{position:relative;text-align:center;padding:.55rem .3rem;border-radius:99px;font-size:.85rem;font-weight:500;cursor:pointer}
+.onglets input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.onglets label:has(input:checked){background:#111;color:#fff}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ch label{display:flex;flex-direction:column;gap:.3rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#5d5a55}
+.ch .w{grid-column:span 2}
+.ch input,.ch select{font:400 1rem var(--txt);color:#111;border:1px solid #11111129;border-radius:10px;padding:.65rem .7rem;background:#fff;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+.ch input:focus,.ch select:focus{outline:2px solid var(--jaune);outline-offset:1px}
+.envoyer{margin-top:1.2rem;background:#111;color:#fff;border:0;border-radius:99px;padding:.8rem 1.4rem;font-weight:700}
+.demo{font-size:.76rem;color:#6b6862;margin-top:.8rem}
+#err{color:#b3261e;font-size:.86rem;min-height:1.2em;margin-top:.6rem}
+.ticket{display:none}
+.ticket.on{display:block;animation:pose .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pose{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.billet{position:relative;background:#111;color:#fff;border-radius:16px;padding:1.6rem 1.4rem;margin:1rem 0;overflow:hidden}
+.billet::before,.billet::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--blanc);transform:translateY(-50%)}
+.billet::before{left:-13px}.billet::after{right:-13px}
+.billet img{width:64px;height:64px;mix-blend-mode:screen;margin-bottom:.6rem}
+.billet h4{font:400 2rem/1 var(--titre);color:var(--jaune)}
+.billet dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin-top:1rem;font-size:.92rem}
+.billet dt{color:#aaa}
+footer{border-top:1px solid #ffffff14;padding:2.4rem 0;color:var(--gris);font-size:.85rem}
+footer b{font:400 1.4rem var(--titre);color:var(--blanc);letter-spacing:.03em}
+
+@media (max-width:900px){
+  nav{display:none}
+  section{padding:70px 0}
+  .recoins{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .recoins figure{grid-column:auto!important;grid-row:span 1!important}
+  .recoins .r1,.recoins .r2{grid-column:span 2!important;grid-row:span 2!important}
+  .cu,.verres,.infos{grid-template-columns:1fr;gap:2rem}
+  .cu img{aspect-ratio:4/3}
+  .plats{grid-template-columns:1fr}
+  .avis{grid-template-columns:1fr}
+  .resa{padding:1.4rem}
+  .defile{display:none}
+  #ext{object-position:64% 70%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="marque" href="#entree"><img src="photos/logo.webp" alt=""><b>Beer Monkey Bar</b></a>
+    <nav><a href="#recoins">Le bar</a><a href="#cuisine">La cuisine</a><a href="#verres">À boire</a><a href="#infos">Horaires</a></nav>
+    <a class="cta" href="#resa">Réserver</a>
+  </div>
+</header>
+
+<section id="entree" style="padding:0">
+  <div class="scene" id="scene">
+    <img id="int" src="photos/bar.webp" alt="Le comptoir du Beer Monkey Bar, colonnes violettes et tireuses">
+    <img id="ext" src="photos/exterieur.webp" alt="L'entrée du Beer Monkey Bar, rue Ferdinand Buisson à Chauny, avec le portail au singe">
+    <div class="voile"></div>
+    <div class="txt-ext wrap" id="tExt">
+      <p class="k">Chauny · 2 rue Ferdinand Buisson</p>
+      <h1>Beer Monkey <span>Bar</span></h1>
+      <p>Bières, cocktails, burgers maison et un vieux camion transformé en cabine de DJ. Poussez le portail.</p>
+    </div>
+    <div class="txt-int wrap" id="tInt">
+      <div class="etat" id="etat"><i></i><span>…</span></div>
+      <h2>#TheplaceTO<span>beer</span></h2>
+      <div class="act"><a class="cta" href="#resa">Réserver une table</a><a class="btn2" href="#recoins">Faire le tour du bar</a></div>
+    </div>
+    <span class="defile" id="defile">Défilez pour entrer</span>
+  </div>
+</section>
+
+<section id="recoins">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="k">Le tour du bar</p><h2>Chaque recoin <span>a son histoire</span></h2></div>
+      <p>Tôle ondulée, briques, néons et objets chinés : ici, la déco se visite. Petit tour des coins préférés des habitués.</p>
+    </div>
+    <div class="recoins">
+      <figure class="r1"><img src="photos/camion-dj.webp" alt="Cabine de vieux camion transformée en cabine de DJ" loading="lazy"><figcaption><b>Le camion DJ</b><span>Une vraie cabine de camion, platines à la place du volant.</span></figcaption></figure>
+      <figure class="r2"><img src="photos/bar-nuit.webp" alt="Le comptoir Beer Monkey Bar le soir" loading="lazy"><figcaption><b>Le comptoir</b><span>Les tireuses, les colonnes violettes et le feu tricolore.</span></figcaption></figure>
+      <figure class="r3"><img src="photos/baby-foot.webp" alt="Baby-foot devant le mur végétal et l'écran BMB" loading="lazy"><figcaption><b>Baby-foot</b><span>Sous l'écran, devant le mur végétal.</span></figcaption></figure>
+      <figure class="r4"><img src="photos/flipper.webp" alt="Flipper éclairé en violet" loading="lazy"><figcaption><b>Le flipper</b><span>Une partie entre deux verres.</span></figcaption></figure>
+      <figure class="r5"><img src="photos/moto.webp" alt="Moto ancienne et bidons sur une étagère au-dessus du bar" loading="lazy"><figcaption><b>La moto</b><span>Perchée au-dessus du bar, avec ses vieux bidons.</span></figcaption></figure>
+      <figure class="r6"><img src="photos/escalier.webp" alt="Escalier couvert d'affiches de films" loading="lazy"><figcaption><b>L'escalier</b><span>Des centaines d'affiches, du sol au plafond.</span></figcaption></figure>
+      <figure class="r7"><img src="photos/pompe-essence.webp" alt="Pompe à essence rouge vintage et tables en touret" loading="lazy"><figcaption><b>La pompe à essence</b><span>Et les tables en tourets de câble.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cuisine" class="cuisine">
+  <div class="wrap cu">
+    <img src="photos/biere-casque.webp" alt="Verre de bière et casque de moto posés sur une table du bar" loading="lazy">
+    <div>
+      <p class="k">La cuisine</p>
+      <h2>Burgers &amp; planches, faits ici</h2>
+      <p class="lead">Au snack Burger Monkey, Tomy et son équipe préparent les burgers à la viande Angus, les planches à partager et les sauces maison, de la sauce au Jack Daniel's à la sauce parmesan. Il y a aussi de quoi faire pour les végétariens.</p>
+      <div class="plats">
+        <div><b>Burgers Angus</b><p>Viande Angus, le Bill Out et les autres, servis avec frites.</p></div>
+        <div><b>Planches à partager</b><p>Pour l'apéro entre amis, à composer autour d'une tournée.</p></div>
+        <div><b>Sauces maison</b><p>Jack Daniel's, parmesan : on vous les conseille au comptoir.</p></div>
+        <div><b>Végé-friendly</b><p>Des options sans viande, demandez à Tomy.</p></div>
+      </div>
+      <blockquote>« Tomy, tes planches et ta sauce au Jack Daniel's, c'est une tuerie. L'ambiance est cool et conviviale. »<cite>Aurélien, avis Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="verres">
+  <div class="wrap verres">
+    <div>
+      <p class="k">À boire</p>
+      <h2>Une large gamme <span>derrière le comptoir</span></h2>
+      <ul>
+        <li>Bières pression<span>la colonne de tireuses du bar</span></li>
+        <li>Ambassadeur Paix Dieu<span>la triple qui se brasse à la pleine lune</span></li>
+        <li>Cocktails<span>classiques et créations de la maison</span></li>
+        <li>Spiritueux<span>une large gamme, de l'apéro au digestif</span></li>
+        <li>Softs<span>pour ceux qui conduisent</span></li>
+      </ul>
+    </div>
+    <img src="photos/coin-paix-dieu.webp" alt="Le coin Paix Dieu avec mange-debout en ancien tracteur rouge" loading="lazy">
+  </div>
+</section>
+
+<section id="avis" style="padding-top:20px">
+  <div class="wrap">
+    <div class="note"><b>4,7</b><span>sur 5 · 107 avis Google</span></div>
+    <div class="avis">
+      <div>« Le bar est super sympa pour passer un très bon moment entre amis. Si vous avez faim, n'hésitez pas à profiter du Burger Monkey qui propose d'excellents burgers ! »<cite>Maxime C., avis Google</cite></div>
+      <div>« Superbe découverte. Très bien situé, proche de la gare. Excellents burgers viande Angus. Choix de bières et cocktails. Super ambiance. »<cite>Christophe M., avis Google</cite></div>
+      <div>« Bar très joli avec une ambiance au top, parfait pour y passer une bonne soirée. Mention spéciale au chef cuistot. »<cite>Manon F., avis Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap infos">
+    <div>
+      <p class="k">Infos pratiques</p>
+      <h2>2 rue Ferdinand <span>Buisson</span></h2>
+      <p style="color:var(--gris);margin-top:.8rem">02300 Chauny, à deux pas de la gare. Terrasse devant le bar.</p>
+      <table id="horaires">
+        <tr data-j="1"><td>Lundi</td><td>16h – minuit</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>16h – minuit</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>16h – minuit</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>16h – minuit</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>16h – 1h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>16h – 1h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>16h – 23h</td></tr>
+      </table>
+      <div class="puces"><span>Ouvert 7 j / 7</span><span>Terrasse</span><span>Burgers &amp; planches</span><span>Baby-foot · flipper</span><span>03 23 38 63 48</span></div>
+    </div>
+
+    <div class="resa" id="resa">
+      <form id="form" novalidate>
+        <h3>Réserver au Monkey</h3>
+        <p class="sous">Une table pour ce soir, un anniversaire ou toute une soirée : on vous répond vite.</p>
+        <div class="onglets">
+          <label><input type="radio" name="t" value="Table" checked>Une table</label>
+          <label><input type="radio" name="t" value="Anniversaire">Anniversaire</label>
+          <label><input type="radio" name="t" value="Privatisation">Privatiser</label>
+        </div>
+        <div class="ch">
+          <label>Jour<input type="date" id="date" required></label>
+          <label>Heure<select id="heure"></select></label>
+          <label>Personnes<select id="pers"></select></label>
+          <label>Coin préféré<select id="coin"><option>Peu importe</option><option>Près du camion DJ</option><option>Côté baby-foot</option><option>Banquettes</option><option>Terrasse</option></select></label>
+          <label>Nom<input type="text" id="nom" autocomplete="name" required></label>
+          <label>Téléphone<input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <p id="err" role="alert"></p>
+        <button class="envoyer" type="submit">Envoyer la demande</button>
+        <p class="demo">Démonstration : aucune donnée n'est envoyée depuis cette page.</p>
+      </form>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <h3>C'est noté !</h3>
+        <div class="billet">
+          <img src="photos/logo.webp" alt="">
+          <h4 id="tT"></h4>
+          <dl><dt>Quand</dt><dd id="tQ"></dd><dt>Pour</dt><dd id="tP"></dd><dt>Coin</dt><dd id="tC"></dd><dt>Nom</dt><dd id="tN"></dd></dl>
+        </div>
+        <p class="demo">(démonstration, rien n'a été envoyé)</p>
+        <button class="envoyer" type="button" id="encore">Nouvelle demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><b>Beer Monkey Bar Chauny</b><br>2 rue Ferdinand Buisson, 02300 Chauny · photos de leur fiche Google</div></footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+/* ---------- entrée : zoom vers le portail au singe, puis la salle ---------- */
+const E=document.getElementById('entree'),ext=document.getElementById('ext'),int=document.getElementById('int'),tE=document.getElementById('tExt'),tI=document.getElementById('tInt'),def=document.getElementById('defile');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let raf=0;
+/* position du panneau « Monkey Bar » du portail dans la photo (1400×1050) */
+const SX=940/1400,SY=790/1050;
+function origine(){const W=ext.clientWidth,Hh=ext.clientHeight,k=Math.max(W/1400,Hh/1050),iw=1400*k,ih=1050*k;
+  const ox=(W-iw)*parseFloat(getComputedStyle(ext).objectPosition.split(' ')[0])/100,oy=(Hh-ih)*parseFloat(getComputedStyle(ext).objectPosition.split(' ')[1])/100;
+  ext.style.transformOrigin=`${(ox+SX*iw).toFixed(0)}px ${(oy+SY*ih).toFixed(0)}px`}
+function maj(){raf=0;
+  const r=E.getBoundingClientRect(),tot=E.offsetHeight-innerHeight,p=cl(-r.top/tot);
+  const z=ease(cl(p/.55));                       // on avance vers le portail
+  ext.style.transform=`scale(${1+z*1.15})`;
+  const f=cl((p-.4)/.16);                        // on passe le portail
+  ext.style.opacity=1-f;
+  int.style.opacity=p>.38?1:0;int.style.transform=`scale(${1.18-.18*ease(cl((p-.4)/.45))})`;
+  tE.style.opacity=1-cl(p/.22);tE.style.transform=`translateY(${-cl(p/.22)*30}px)`;
+  const g=cl((p-.6)/.2);tI.style.opacity=g;tI.style.transform=`translateY(${(1-g)*24}px)`;
+  def.style.opacity=1-cl(p/.1);
+  hdr.classList.toggle('plein',r.bottom<innerHeight+10);
+}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(maj)},{passive:true});addEventListener('resize',()=>{origine();maj()});origine();maj();
+
+/* ---------- ouvert / fermé maintenant ---------- */
+const H={0:[16,23],1:[16,24],2:[16,24],3:[16,24],4:[16,24],5:[16,25],6:[16,25]};
+(function(){
+  const n=new Date(),j=n.getDay(),h=n.getHours()+n.getMinutes()/60,veille=(j+6)%7;
+  let ouvert=false,txt='';
+  if(h>=H[j][0]&&h<H[j][1]){ouvert=true;const f=H[j][1]%24;txt=`Ouvert maintenant · jusqu'à ${f===0?'minuit':f+'h'}`}
+  else if(H[veille][1]>24&&h<H[veille][1]-24){ouvert=true;txt=`Ouvert maintenant · jusqu'à ${H[veille][1]-24}h`}
+  else txt=h<16?'Ouvre aujourd\'hui à 16h':'Fermé · ouvre demain à 16h';
+  const e=document.getElementById('etat');e.classList.toggle('ouvert',ouvert);e.querySelector('span').textContent=txt;
+  document.querySelector(`#horaires [data-j="${j}"]`)?.classList.add('auj');
+})();
+
+/* ---------- réservation (démo) ---------- */
+const f=document.getElementById('form'),tk=document.getElementById('ticket'),err=document.getElementById('err'),dI=document.getElementById('date'),hS=document.getElementById('heure'),pS=document.getElementById('pers');
+pS.innerHTML=Array.from({length:19},(_,i)=>`<option${i===2?' selected':''}>${i+2}</option>`).join('')+'<option>20 et plus</option>';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+dI.min=iso(new Date());dI.value=iso(new Date());
+function heures(){const d=new Date(dI.value+'T12:00'),fin=H[d.getDay()][1];const o=[];for(let t=16*60;t<=(fin-1)*60;t+=30)o.push(pad(Math.floor(t/60)%24)+'h'+pad(t%60));hS.innerHTML=o.map(x=>`<option${x==='19h00'?' selected':''}>${x}</option>`).join('')}
+dI.addEventListener('change',heures);heures();
+f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.replace(/\s/g,'');
+  if(!nom){err.textContent='Indiquez votre nom.';return}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(tel)){err.textContent='Indiquez un numéro de téléphone valide.';return}
+  const t=f.querySelector('input[name=t]:checked').value,d=new Date(dI.value+'T12:00');
+  document.getElementById('tT').textContent=t==='Table'?'Une table au Monkey':t;
+  document.getElementById('tQ').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+hS.value;
+  document.getElementById('tP').textContent=pS.value+' personnes';document.getElementById('tC').textContent=document.getElementById('coin').value;document.getElementById('tN').textContent=nom;
+  f.style.display='none';tk.classList.add('on');
+});
+document.getElementById('encore').addEventListener('click',()=>{tk.classList.remove('on');f.reset();f.style.display='';dI.value=iso(new Date());heures()});
+</script>
+</body>
+</html>
