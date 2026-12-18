@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Pierre à Clous · Restaurant · 17 rue Châtelaine, Laon</title>
+<meta name="description" content="La Pierre à Clous, restaurant de la ville haute de Laon, rue Châtelaine à deux pas de la cathédrale. Cuisine maison, carte du jour, terrasse dans la rue piétonne. Du mardi au samedi, midi et soir.">
+<meta name="theme-color" content="#2f4434">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#2f4434;--vert2:#3f5a45;--creme:#f4eed8;--papier:#efe7cc;--encre:#1d1f1c;--gris:#6d6a5f;--noir:#141514;--or:#c9a96a;
+--sign:'Cinzel',Georgia,serif;--serif:'Cormorant Garamond',Georgia,serif;--txt:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--creme);color:var(--encre);font:400 1rem/1.65 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.k{display:block;font:700 .72rem/1 var(--txt);letter-spacing:.24em;text-transform:uppercase;color:var(--vert2);margin-bottom:.9rem}
+h2{font:500 clamp(2rem,4.4vw,3.3rem)/1.05 var(--serif);letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--vert2)}
+[id]{scroll-margin-top:60px}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+header.plein{background:rgba(47,68,52,.96);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.barre{display:flex;align-items:center;justify-content:space-between;height:68px;color:#fff}
+.marque{font:700 1.05rem/1 var(--sign);letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.marque small{display:block;font:500 .58rem/1 var(--txt);letter-spacing:.32em;opacity:.75;margin-bottom:.32rem}
+nav{display:flex;gap:1.6rem;align-items:center;font-size:.9rem}
+nav a{text-decoration:none;opacity:.88}
+nav a:hover{opacity:1}
+.cta{background:var(--creme);color:var(--vert);padding:.62rem 1.1rem;border-radius:2px;font-weight:700;opacity:1!important}
+@media(max-width:820px){nav a:not(.cta){display:none}.hero .lieu{font-size:.68rem;letter-spacing:.18em}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--vert)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,17,.55) 0,rgba(15,22,17,0) 30%,rgba(15,22,17,.1) 50%,rgba(15,22,17,.82) 100%)}
+@media(min-width:821px){.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,22,17,.72) 0,rgba(15,22,17,.35) 45%,rgba(15,22,17,0) 70%)}}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(2.5rem,7vh,4.5rem)}
+.hero .lieu{display:block;font:500 .78rem/1.4 var(--txt);letter-spacing:.26em;text-transform:uppercase;opacity:.9}
+.hero h1{font:700 clamp(2.7rem,8.4vw,6.6rem)/.95 var(--sign);letter-spacing:.04em;margin:.9rem 0 1.1rem;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero p.acc{font:italic 500 clamp(1.2rem,2.2vw,1.55rem)/1.4 var(--serif);max-width:36rem;opacity:.95}
+.ligne-h{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;align-items:center;margin-top:1.8rem;font-size:.92rem}
+.etat{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .85rem;border:1px solid rgba(255,255,255,.35);border-radius:40px;backdrop-filter:blur(6px);background:rgba(0,0,0,.18)}
+.etat i{width:8px;height:8px;border-radius:50%;background:#c9786a}
+.etat.ouvert i{background:#8fd18a;box-shadow:0 0 0 4px rgba(143,209,138,.25)}
+.note{display:inline-flex;gap:.45rem;align-items:center}
+.note b{font-size:1.05rem}
+.etoiles{color:#f2c94c;letter-spacing:1px}
+
+/* porte-menu */
+#carte{background:linear-gradient(180deg,var(--creme),#e9e2c8)}
+.carte-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.carte-tete p{max-width:30rem;color:var(--gris)}
+.zone{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.onglets{display:flex;gap:.4rem;margin-bottom:1rem}
+.onglets button{padding:.6rem 1.1rem;font:700 .78rem/1 var(--txt);letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(29,31,28,.2);border-radius:2px;color:var(--encre);background:transparent;transition:background .25s,color .25s}
+.onglets button[aria-selected=true]{background:var(--vert);border-color:var(--vert);color:#fff}
+.porte{position:relative;padding:clamp(14px,2.4vw,22px);background:linear-gradient(135deg,#2a2b2a,#0e0f0e 40%,#1d1e1d 60%,#0b0b0b);border-radius:3px;box-shadow:0 30px 60px -25px rgba(20,25,20,.55),0 2px 0 rgba(255,255,255,.05) inset}
+.porte::before{content:"";position:absolute;inset:clamp(10px,1.9vw,17px);border:1px solid rgba(255,255,255,.07);pointer-events:none;border-radius:2px}
+.vitre{position:relative;aspect-ratio:900/1273;overflow:hidden;background:#111;box-shadow:0 0 0 1px #000 inset,0 8px 18px rgba(0,0,0,.6) inset}
+.feuille{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s;will-change:transform}
+.feuille img{width:100%;height:100%;object-fit:cover}
+.feuille.cache{opacity:0;transform:translateY(7%) rotate(.6deg);pointer-events:none}
+.feuille.sort{opacity:0;transform:translateY(-9%) rotate(-.8deg);pointer-events:none}
+.vitre::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.14) 38%,rgba(255,255,255,0) 46%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07) 76%,rgba(255,255,255,0) 84%)}
+.plat{position:absolute;left:4%;right:2%;z-index:3;display:block;text-align:left;cursor:pointer}
+.plat .marq{position:absolute;inset:-3px 0;background:linear-gradient(90deg,rgba(230,201,92,.0),rgba(230,201,92,.42) 6%,rgba(230,201,92,.38) 94%,rgba(230,201,92,0));mix-blend-mode:multiply;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.3,.7,.2,1);border-radius:3px}
+.plat:hover .marq,.plat.actif .marq,.plat:focus-visible .marq{transform:scaleX(1)}
+.plat:focus-visible{outline:none}
+.plat svg{position:absolute;left:-1%;top:50%;width:clamp(18px,3.4vw,26px);height:clamp(18px,3.4vw,26px);transform:translateY(-55%)}
+.plat svg path{fill:none;stroke:#3a3b44;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .45s ease}
+.plat.coche svg path{stroke-dashoffset:0}
+.aide{margin-top:1rem;font-size:.86rem;color:var(--gris);display:flex;gap:.5rem;align-items:center}
+.aide svg{flex:none}
+
+.cote{position:sticky;top:100px}
+.cliche{background:#fff;padding:12px 12px 16px;box-shadow:0 22px 50px -22px rgba(25,30,25,.45);transform:rotate(1.2deg);max-width:430px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cliche .ph{aspect-ratio:4/3.4;background:#e8e2cc;overflow:hidden;position:relative}
+.cliche .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.cliche .ph .vide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;font:italic 500 1.35rem/1.35 var(--serif);color:var(--gris);background:repeating-linear-gradient(0deg,#efe8cf 0 31px,#e3dbbd 31px 32px)}
+.cliche .leg{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-top:.85rem;padding:0 .2rem}
+.cliche .leg b{font:600 1.35rem/1.2 var(--serif)}
+.cliche .leg span{font:700 1rem/1 var(--txt);color:var(--vert2);white-space:nowrap}
+.cliche .vide[hidden]{display:none}
+.cliche small{display:block;padding:.3rem .2rem 0;color:var(--gris);font-size:.78rem}
+.envies{margin-top:2rem;max-width:430px}
+.envies h3{font:700 .72rem/1 var(--txt);letter-spacing:.22em;text-transform:uppercase;color:var(--vert2);margin-bottom:.8rem}
+.envies ul{list-style:none;border-top:1px solid rgba(29,31,28,.15)}
+.envies li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(29,31,28,.12);font:500 1.08rem/1.3 var(--serif)}
+.envies li button{color:var(--gris);font-size:.8rem;text-decoration:underline}
+.envies .rien{color:var(--gris);font-size:.9rem;font-family:var(--txt)}
+.envies a.go{display:inline-block;margin-top:1.1rem;background:var(--vert);color:#fff;padding:.8rem 1.2rem;text-decoration:none;font-weight:700;border-radius:2px}
+@media(max-width:880px){.zone{grid-template-columns:1fr}.cote{position:static}.cliche{transform:none;max-width:none}.envies{max-width:none}}
+
+/* salle */
+#salle{background:var(--vert);color:var(--creme)}
+#salle .k{color:var(--or)}
+#salle h2 em{color:var(--or)}
+.salle-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:2.6rem}
+.salle-g figure{position:relative;overflow:hidden;background:#24352a}
+.salle-g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.salle-g figure:hover img{transform:scale(1.04)}
+.salle-g figcaption{position:absolute;left:0;bottom:0;padding:.7rem .9rem;font-size:.8rem;letter-spacing:.06em;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);width:100%}
+.salle-g .g1{grid-row:span 2;aspect-ratio:auto}
+.salle-g .g2,.salle-g .g3,.salle-g .g4,.salle-g .g5{aspect-ratio:4/3.3}
+.salle-txt{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+.salle-txt p{opacity:.86;max-width:32rem}
+@media(max-width:820px){.salle-txt{grid-template-columns:1fr;gap:1.2rem}.salle-g{grid-template-columns:1fr 1fr}.salle-g .g1{grid-column:span 2;grid-row:auto;aspect-ratio:4/3.6}}
+
+/* rue */
+#rue .grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rue-ph{position:relative;aspect-ratio:4/5}
+.rue-ph img{position:absolute;object-fit:cover;box-shadow:0 25px 50px -25px rgba(0,0,0,.5)}
+.rue-ph .a{inset:0 22% 12% 0;width:78%;height:88%}
+.rue-ph .b{right:0;bottom:0;width:46%;height:46%;border:8px solid var(--creme)}
+.faits{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
+.faits li{display:flex;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid rgba(29,31,28,.12)}
+.faits b{min-width:7.5rem;font:700 .74rem/1.9 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--vert2)}
+@media(max-width:820px){#rue .grille{grid-template-columns:1fr}}
+
+/* avis */
+#avis{background:#e9e2c8}
+.avis-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.4rem}
+.avis-g blockquote{background:var(--creme);padding:1.5rem 1.4rem;font:500 1.12rem/1.45 var(--serif);display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.avis-g cite{font:700 .76rem/1.4 var(--txt);letter-spacing:.08em;font-style:normal;color:var(--gris)}
+.avis-g .etoiles{font-size:.9rem}
+@media(max-width:980px){.avis-g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.avis-g{grid-template-columns:1fr}}
+
+/* réservation + infos */
+#reserver .grille{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4.5rem)}
+.horaires{list-style:none;margin-top:1.6rem;border-top:1px solid rgba(29,31,28,.15)}
+.horaires li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(29,31,28,.12);font-size:.95rem}
+.horaires li.auj{font-weight:700;color:var(--vert)}
+.horaires li span:last-child{color:var(--gris)}
+.horaires li.auj span:last-child{color:var(--vert)}
+.coord{margin-top:1.6rem;display:grid;gap:.4rem;font-size:.95rem}
+.carte-plan{margin-top:1.6rem;aspect-ratio:16/9;border:0;width:100%;filter:grayscale(.35) sepia(.15)}
+form{background:#fff;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 25px 60px -35px rgba(25,30,25,.45)}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font:700 .7rem/1 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+input,select,textarea{font:500 1rem/1.3 var(--txt);color:var(--encre);padding:.75rem .8rem;border:1px solid #d6cfb6;border-radius:2px;background:#fbf9f1;width:100%;min-width:0}
+textarea{min-height:5.5rem;resize:vertical}
+.service{display:flex;gap:.5rem;grid-column:1/-1}
+.service label{flex:1;position:relative}
+.service input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.service span{display:block;text-align:center;padding:.8rem;border:1px solid #d6cfb6;font:700 .82rem/1 var(--txt);letter-spacing:.12em;color:var(--encre);border-radius:2px;transition:.2s}
+.service input:checked+span{background:var(--vert);border-color:var(--vert);color:#fff}
+.service input:disabled+span{opacity:.35;text-decoration:line-through}
+.plein-l{grid-column:1/-1}
+.envoyer{margin-top:1.2rem;width:100%;background:var(--vert);color:#fff;padding:1rem;font-weight:700;letter-spacing:.06em;border-radius:2px}
+.err{color:#a8432f;font-size:.88rem;min-height:1.3rem;margin-top:.6rem}
+.demo{font-size:.78rem;color:var(--gris);margin-top:.4rem}
+.ticket{display:none;background:var(--papier);padding:2rem 1.8rem;position:relative;box-shadow:0 25px 60px -35px rgba(25,30,25,.45)}
+.ticket.on{display:block;animation:pose .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pose{from{opacity:0;transform:translateY(14px) rotate(-1deg)}}
+.ticket h3{font:700 1.1rem/1 var(--sign);letter-spacing:.12em;text-align:center}
+.ticket .sous{text-align:center;font:italic 500 1.05rem var(--serif);color:var(--gris);margin:.4rem 0 1.4rem}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.2rem;font-size:.95rem;border-top:1px dashed #b9b095;padding-top:1rem}
+.ticket dt{font:700 .7rem/1.9 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.ticket p.fin{margin-top:1.3rem;font-size:.86rem;color:var(--gris);border-top:1px dashed #b9b095;padding-top:1rem}
+.ticket button{margin-top:1rem;text-decoration:underline;color:var(--vert)}
+@media(max-width:820px){#reserver .grille{grid-template-columns:1fr}.champs{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:.8rem;background:#fff;padding:8px 12px 8px 8px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);border-radius:4px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.toast img,.toast .tv{width:64px;height:64px;object-fit:cover;flex:none;border-radius:2px;background:#efe8cf}
+.toast b{display:block;font:600 1.08rem/1.2 var(--serif)}
+.toast span{font-size:.8rem;color:var(--vert2);font-weight:700}
+.toast.on{transform:none}
+@media(max-width:880px){.toast{display:flex}}
+footer{background:var(--noir);color:#bdb8a6;padding:2.6rem 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer b{font:700 .95rem var(--sign);letter-spacing:.12em;color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header id="haut">
+  <div class="wrap barre">
+    <a class="marque" href="#"><small>RESTAURANT</small>LA PIERRE À CLOUS</a>
+    <nav>
+      <a href="#carte">La carte</a><a href="#salle">La salle</a><a href="#rue">Nous trouver</a><a href="#avis">Avis</a>
+      <a class="cta" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <picture>
+    <source media="(min-width:821px)" srcset="photos/enseigne.webp">
+    <img src="photos/facade.webp" alt="La façade verte du restaurant La Pierre à Clous, rue Châtelaine à Laon" fetchpriority="high">
+  </picture>
+  <div class="wrap">
+    <span class="lieu">17 rue Châtelaine · Ville haute de Laon</span>
+    <h1>La Pierre<br>à Clous</h1>
+    <p class="acc">Une rue piétonne, à deux pas de la cathédrale et de l'hôtel de ville. Une cuisine généreuse, une salle chaleureuse et une équipe aux petits soins.</p>
+    <div class="ligne-h">
+      <span class="etat" id="etat"><i></i><span>…</span></span>
+      <span class="note"><span class="etoiles">★★★★★</span><b>4,7</b> · 317 avis Google</span>
+    </div>
+  </div>
+</section>
+
+<section id="carte">
+  <div class="wrap">
+    <div class="carte-tete">
+      <div><span class="k">La carte</span><h2>La même carte que<br><em>devant la porte</em></h2></div>
+      <p>Ce sont les vraies feuilles affichées dans le porte-menu de la rue Châtelaine. Passez le doigt sur un plat pour le voir, touchez-le pour le noter dans vos envies avant de réserver.</p>
+    </div>
+    <div class="zone">
+      <div>
+        <div class="onglets" role="tablist">
+          <button role="tab" aria-selected="true" data-f="0">Entrées</button>
+          <button role="tab" aria-selected="false" data-f="1">Plats</button>
+          <button role="tab" aria-selected="false" data-f="2">Desserts</button>
+        </div>
+        <div class="porte">
+          <div class="vitre" id="vitre"></div>
+        </div>
+        <p class="aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11V5a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v2m0 0a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Touchez une ligne de la carte.</p>
+      </div>
+      <aside class="cote">
+        <figure class="cliche" id="cliche">
+          <div class="ph"><img id="clImg" alt="" src="photos/tartare-st-jacques.webp"><div class="vide" id="clVide" hidden></div></div>
+          <figcaption class="leg"><b id="clNom">Tartare de noix de Saint-Jacques et mangue</b><span id="clPrix">9,50 €</span></figcaption>
+          <small id="clSrc">Photo prise par un client</small>
+        </figure>
+        <div class="envies">
+          <h3>Vos envies</h3>
+          <ul id="envies"><li class="rien">Rien de noté pour l'instant.</li></ul>
+          <a class="go" href="#reserver" id="goRes" hidden>Réserver avec ces envies</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="wrap">
+    <div class="salle-txt">
+      <div><span class="k">La salle</span><h2>Pierre, briques<br>et <em>banquettes vertes</em></h2></div>
+      <p>Murs de pierre et de briques, grande table d'hôtes sous l'horloge, banquettes capitonnées, comptoir en bois. Et, quelque part en salle, la pierre qui a donné son nom à la maison : demandez-nous sa légende.</p>
+    </div>
+    <div class="salle-g">
+      <figure class="g1"><img src="photos/salle-pierre.webp" alt="Table d'hôtes sous l'horloge, mur de pierre et briques" loading="lazy"><figcaption>La grande table, sous l'horloge</figcaption></figure>
+      <figure class="g2"><img src="photos/banquettes.webp" alt="Banquettes vertes capitonnées" loading="lazy"><figcaption>Les banquettes</figcaption></figure>
+      <figure class="g3"><img src="photos/bar.webp" alt="Le comptoir en bois" loading="lazy"><figcaption>Le comptoir</figcaption></figure>
+      <figure class="g4"><img src="photos/salle.webp" alt="La salle et ses tables" loading="lazy"><figcaption>La salle</figcaption></figure>
+      <figure class="g5"><img src="photos/terrasse.webp" alt="Une table en terrasse" loading="lazy"><figcaption>En terrasse, dans la rue</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rue">
+  <div class="wrap grille">
+    <div class="rue-ph">
+      <img class="a" src="photos/rue-parapluies.webp" alt="La rue Châtelaine sous les parapluies colorés" loading="lazy">
+      <img class="b" src="photos/cathedrale.webp" alt="La cathédrale de Laon" loading="lazy">
+    </div>
+    <div>
+      <span class="k">Nous trouver</span>
+      <h2>Rue Châtelaine,<br><em>dans la ville haute</em></h2>
+      <p style="margin-top:1rem;color:var(--gris);max-width:30rem">Une petite rue piétonne entre la cathédrale et l'hôtel de ville. Quand il fait beau, les tables sortent sur les pavés.</p>
+      <ul class="faits">
+        <li><b>Adresse</b><span>17 rue Châtelaine, 02000 Laon</span></li>
+        <li><b>À pied</b><span>À deux pas de la cathédrale Notre-Dame et de l'hôtel de ville</span></li>
+        <li><b>Téléphone</b><span><a href="tel:+33323793939">03 23 79 39 39</a></span></li>
+        <li><b>Budget</b><span>De 10 à 60 € par personne</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <span class="k">Ils en parlent</span>
+    <h2>4,7 sur 5, <em>317 avis Google</em></h2>
+    <div class="avis-g">
+      <blockquote><span>« Petit restaurant mais grande qualité. Jolie carte assez diversifiée, avec des plats très bien réalisés, comme le tartare de St Jacques et mangue. »</span><cite><span class="etoiles">★★★★★</span><br>B. Lagoon</cite></blockquote>
+      <blockquote><span>« Franchement une super découverte ! Un grand bravo à la cuisinière, tout était délicieux. L'ambiance est chaleureuse, on s'y sent vraiment bien. »</span><cite><span class="etoiles">★★★★★</span><br>Myriam</cite></blockquote>
+      <blockquote><span>« Service excellent par Mathys, très accueillant, très bon conseil, très chaleureux. Le patron au top aussi, très agréable. »</span><cite><span class="etoiles">★★★★★</span><br>Gaetane M.</cite></blockquote>
+      <blockquote><span>« Lieu très sympa dans une petite rue piétonne de la ville haute, décoré avec goût et où la pierre à clous est exposée. »</span><cite><span class="etoiles">★★★★★</span><br>titia59186</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap grille">
+    <div>
+      <span class="k">Réserver</span>
+      <h2>Une table,<br><em>midi ou soir</em></h2>
+      <ul class="horaires" id="horaires">
+        <li data-j="2"><span>Mardi</span><span>12h – 14h · 19h15 – 21h</span></li>
+        <li data-j="3"><span>Mercredi</span><span>12h – 14h · 19h15 – 21h</span></li>
+        <li data-j="4"><span>Jeudi</span><span>12h – 14h · 19h15 – 21h</span></li>
+        <li data-j="5"><span>Vendredi</span><span>12h – 14h · 19h15 – 21h</span></li>
+        <li data-j="6"><span>Samedi</span><span>12h – 14h · 19h15 – 21h</span></li>
+        <li data-j="0"><span>Dimanche</span><span>Fermé</span></li>
+        <li data-j="1"><span>Lundi</span><span>Fermé</span></li>
+      </ul>
+      <div class="coord"><span>17 rue Châtelaine, 02000 Laon</span><span><a href="tel:+33323793939">03 23 79 39 39</a></span></div>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <div class="champs">
+          <label>Date<input type="date" id="date" required></label>
+          <label>Couverts<select id="pers"></select></label>
+          <div class="service">
+            <label><input type="radio" name="s" value="Midi" checked><span>MIDI</span></label>
+            <label><input type="radio" name="s" value="Soir"><span>SOIR</span></label>
+          </div>
+          <label>Heure<select id="heure"></select></label>
+          <label>Nom<input type="text" id="nom" autocomplete="name"></label>
+          <label class="plein-l">Téléphone<input type="tel" id="tel" autocomplete="tel" inputmode="tel"></label>
+          <label class="plein-l">Vos envies, une précision<textarea id="mot" placeholder="Terrasse si possible, un anniversaire…"></textarea></label>
+        </div>
+        <button class="envoyer" type="submit">Demander ma table</button>
+        <p class="err" id="err" aria-live="polite"></p>
+        <p class="demo">Maquette de démonstration : rien n'est envoyé.</p>
+      </form>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <h3>LA PIERRE À CLOUS</h3>
+        <p class="sous">Demande de réservation</p>
+        <dl>
+          <dt>Quand</dt><dd id="tQ"></dd>
+          <dt>Couverts</dt><dd id="tP"></dd>
+          <dt>Au nom de</dt><dd id="tN"></dd>
+          <dt>Envies</dt><dd id="tE"></dd>
+        </dl>
+        <p class="fin">L'équipe vous rappelle pour confirmer. Ce ticket est une démonstration : aucune demande n'a été envoyée.</p>
+        <button type="button" id="encore">Faire une autre demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" aria-live="polite"><img id="tImg" alt=""><div><b id="tNom"></b><span id="tEtat"></span></div></div>
+
+<footer>
+  <div class="wrap"><b>LA PIERRE À CLOUS</b><span>17 rue Châtelaine, 02000 Laon · 03 23 79 39 39</span><span>Maquette réalisée par JoDev Digital</span></div>
+</footer>
+
+<script>
+/* ---------- header ---------- */
+const hd=document.getElementById('haut');
+addEventListener('scroll',()=>hd.classList.toggle('plein',scrollY>60),{passive:true});
+
+/* ---------- la carte : vraies feuilles du porte-menu ---------- */
+const H=1273;
+const F=[
+ {img:'carte-entrees',l:[
+  [552,594,'Carpaccio de bœuf','9,50 €','carpaccio'],
+  [666,736,'Tartare de noix de Saint-Jacques et mangue','9,50 €','tartare-st-jacques'],
+  [800,850,'Terrine de canard au magret fumé','7,90 €','terrine'],
+  [910,962,'Saumon fumé sauce aneth','9,50 €','']]},
+ {img:'carte-plats',l:[
+  [203,277,'Linguines saumon fumé, Saint-Jacques ou ail et jambon Serrano','dès 17,90 €','linguines'],
+  [300,360,'Burger effiloché de canard, frites et salade','18,50 €','burger'],
+  [382,424,'Burger effiloché de porc barbecue, frites et salade','18,50 €','burger'],
+  [436,472,'Burger ch\'ti (maroilles) ou classic (cheddar)','18,50 €','burger'],
+  [503,542,'Fondant de volaille farci aux cèpes','19,80 €',''],
+  [566,603,'Rôti de bœuf sauce champignons','21,80 €','roti-boeuf'],
+  [626,690,'Tartare de bœuf au couteau, frites et salade','19,50 €',''],
+  [707,744,'Souris d\'agneau cuite au thym','26,50 €',''],
+  [759,799,'Magret de canard sauce vinaigre de Xérès et miel','23,50 €','magret'],
+  [822,887,'Mini jambonneau de porc, Xérès-miel ou moutarde à l\'ancienne','21,50 €',''],
+  [910,951,'Filet de dorade royale sauce champagne','22,50 €',''],
+  [971,1018,'Aile de raie beurre, vinaigre et câpres ou sauce champagne','22,50 €',''],
+  [1045,1110,'Petit camembert pané, jambon Serrano et coppa','19,50 €',''],
+  [1130,1176,'Les végétariens : burger ou linguines de légumes','17,90 €',''],
+  [1199,1248,'Menu enfant','13,50 €','']]},
+ {img:'carte-desserts',l:[
+  [237,284,'Assortiment de fromages','5,50 €','fromages'],
+  [309,355,'Crème brûlée et sa boule vanille','6,50 €','creme-brulee'],
+  [381,424,'Mousse au chocolat','6,50 €',''],
+  [450,494,'Moelleux au chocolat et sa boule vanille','6,50 €',''],
+  [518,562,'Café ou thé gourmand (4 desserts)','8,50 €','cafe-gourmand'],
+  [586,675,'Brioche perdue, glace spéculos ou caramel beurre salé','7,50 €',''],
+  [697,785,'Gaufre et sa boule de glace','6,50 €',''],
+  [850,894,'Café liégeois, chocolat liégeois','7,50 €',''],
+  [915,959,'Dame blanche','7,50 €',''],
+  [981,1023,'Coupe exotique (avec rhum)','8,50 €',''],
+  [1046,1092,'Coupe Pierre à Clous : poire, noix et eau-de-vie de poire','8,50 €','coupe-pierre-a-clous']]}
+];
+const vitre=document.getElementById('vitre');
+const tick='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16c3 2 5 5 7 8 4-8 8-14 14-19"/></svg>';
+F.forEach((f,i)=>{
+  const d=document.createElement('div');d.className='feuille'+(i?' cache':'');d.dataset.i=i;
+  d.innerHTML=`<img src="photos/${f.img}.webp" alt="" ${i?'loading="lazy"':''}>`+f.l.map((l,k)=>
+    `<button class="plat" style="top:${(l[0]/H*100).toFixed(2)}%;height:${((l[1]-l[0])/H*100).toFixed(2)}%" data-k="${i}-${k}" aria-label="${l[2]}, ${l[3]}"><span class="marq"></span>${tick}</button>`).join('');
+  vitre.appendChild(d);
+});
+const feuilles=[...vitre.querySelectorAll('.feuille')],tabs=[...document.querySelectorAll('.onglets button')];
+let cur=0;
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  const n=+b.dataset.f;if(n===cur)return;
+  tabs.forEach(t=>t.setAttribute('aria-selected',t===b));
+  const old=feuilles[cur];old.classList.add('sort');
+  setTimeout(()=>{old.classList.remove('sort');old.classList.add('cache')},600);
+  feuilles[n].classList.remove('cache');cur=n;
+}));
+const clImg=document.getElementById('clImg'),clVide=document.getElementById('clVide'),clNom=document.getElementById('clNom'),clPrix=document.getElementById('clPrix'),clSrc=document.getElementById('clSrc');
+function montre(l){
+  clNom.textContent=l[2];clPrix.textContent=l[3];
+  if(l[4]){clVide.hidden=true;clImg.style.opacity=0;const im=new Image();im.onload=()=>{clImg.src=im.src;clImg.style.opacity=1};im.src='photos/'+l[4]+'.webp';clSrc.textContent='Photo prise par un client';}
+  else{clImg.style.opacity=0;clVide.hidden=false;clVide.textContent=l[2];clSrc.textContent='À découvrir sur place';}
+}
+const choix=new Map(),ul=document.getElementById('envies'),go=document.getElementById('goRes');
+function rendEnvies(){
+  if(!choix.size){ul.innerHTML='<li class="rien">Rien de noté pour l\'instant.</li>';go.hidden=true;return}
+  ul.innerHTML=[...choix].map(([k,l])=>`<li><span>${l[2]}</span><button data-r="${k}">retirer</button></li>`).join('');go.hidden=false;
+}
+ul.addEventListener('click',e=>{const k=e.target.dataset.r;if(!k)return;choix.delete(k);vitre.querySelector(`[data-k="${k}"]`).classList.remove('coche');rendEnvies()});
+vitre.addEventListener('pointerover',e=>{const b=e.target.closest('.plat');if(!b||e.pointerType!=='mouse')return;const [i,k]=b.dataset.k.split('-');montre(F[i].l[k])});
+vitre.addEventListener('click',e=>{const b=e.target.closest('.plat');if(!b)return;const [i,k]=b.dataset.k.split('-'),l=F[i].l[k];
+  vitre.querySelectorAll('.plat.actif').forEach(x=>x.classList.remove('actif'));b.classList.add('actif');montre(l);
+  if(choix.has(b.dataset.k)){choix.delete(b.dataset.k);b.classList.remove('coche')}else{choix.set(b.dataset.k,l);b.classList.add('coche')}
+  rendEnvies();
+  if(matchMedia('(max-width:880px)').matches){const t=document.getElementById('toast'),ti=document.getElementById('tImg');
+    ti.src=l[4]?'photos/'+l[4]+'.webp':'photos/carte-'+['entrees','plats','desserts'][i]+'.webp';
+    document.getElementById('tNom').textContent=l[2];document.getElementById('tEtat').textContent=l[3]+(choix.has(b.dataset.k)?' · noté dans vos envies ✓':' · retiré de vos envies');
+    t.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('on'),2600);}
+});
+
+/* ---------- ouvert maintenant ---------- */
+const S={0:null,1:null,2:1,3:1,4:1,5:1,6:1};
+const svc=[[12*60,14*60],[19*60+15,21*60]];
+(function(){
+  const n=new Date(),j=n.getDay(),m=n.getHours()*60+n.getMinutes(),e=document.getElementById('etat');let t,o=false;
+  if(S[j]){
+    if(m>=svc[0][0]&&m<svc[0][1]){o=true;t='Ouvert · service du midi jusqu\'à 14h'}
+    else if(m>=svc[1][0]&&m<svc[1][1]){o=true;t='Ouvert · service du soir jusqu\'à 21h'}
+    else if(m<svc[0][0])t='Ouvre aujourd\'hui à 12h';
+    else if(m<svc[1][0])t='Réouvre ce soir à 19h15';
+  }
+  if(!t){let k=1;while(!S[(j+k)%7])k++;const nom=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][(j+k)%7];t='Fermé · réouvre '+(k===1?'demain':nom)+' à 12h'}
+  e.classList.toggle('ouvert',o);e.querySelector('span').textContent=t;
+  document.querySelector(`#horaires [data-j="${j}"]`)?.classList.add('auj');
+})();
+
+/* ---------- réservation (démo) ---------- */
+const f=document.getElementById('form'),tk=document.getElementById('ticket'),err=document.getElementById('err'),dI=document.getElementById('date'),hS=document.getElementById('heure'),pS=document.getElementById('pers');
+pS.innerHTML=Array.from({length:12},(_,i)=>`<option${i===1?' selected':''}>${i+1}</option>`).join('')+'<option>Plus de 12</option>';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function prochainOuvert(d){while(!S[d.getDay()])d.setDate(d.getDate()+1);return d}
+dI.min=iso(new Date());dI.value=iso(prochainOuvert(new Date()));
+function heures(){
+  const d=new Date(dI.value+'T12:00'),ouvert=!!S[d.getDay()];
+  f.querySelectorAll('.service input').forEach(i=>i.disabled=!ouvert);
+  if(!ouvert){hS.innerHTML='<option>Fermé ce jour-là</option>';return}
+  const s=f.querySelector('input[name=s]:checked').value,o=[];
+  const [a,b]=s==='Midi'?[12*60,13*60+30]:[19*60+15,20*60+30];
+  for(let t=a;t<=b;t+=15)o.push(Math.floor(t/60)+'h'+pad(t%60));
+  hS.innerHTML=o.map(x=>`<option>${x}</option>`).join('');
+}
+dI.addEventListener('change',heures);f.querySelectorAll('.service input').forEach(i=>i.addEventListener('change',heures));heures();
+f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  const d=new Date(dI.value+'T12:00');
+  if(!S[d.getDay()]){err.textContent='Le restaurant est fermé le dimanche et le lundi.';return}
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.replace(/[\s.]/g,'');
+  if(!nom){err.textContent='Indiquez votre nom.';return}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(tel)){err.textContent='Indiquez un numéro de téléphone valide.';return}
+  document.getElementById('tQ').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+hS.value;
+  document.getElementById('tP').textContent=pS.value;
+  document.getElementById('tN').textContent=nom;
+  const env=[...choix.values()].map(l=>l[2]),mot=document.getElementById('mot').value.trim();
+  document.getElementById('tE').textContent=(env.join(', ')||'')+(mot?(env.length?' · ':'')+mot:'')||'—';
+  f.style.display='none';tk.classList.add('on');
+});
+document.getElementById('encore').addEventListener('click',()=>{tk.classList.remove('on');f.reset();f.style.display='';dI.value=iso(prochainOuvert(new Date()));heures()});
+</script>
+</body>
+</html>
