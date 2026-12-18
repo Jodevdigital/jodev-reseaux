@@ -36,12 +36,13 @@ const PANELS=[
 const track=$('#track'),wrap=$('#trackWrap'),info=$('#pinInfo'),fill=$('#barFill'),tabs=$$('.rayons button');
 PANELS.forEach((p,i)=>{
   const d=document.createElement('div');d.className='panel';d.dataset.i=i;
-  d.innerHTML='<img src="img/'+p.img+'.webp" alt="'+p.alt+'" width="800" height="453" draggable="false"'+(i>1?' loading="lazy"':'')+'><span class="tag">'+p.tag+'</span>';
+  d.innerHTML='<img src="img/'+p.img+'.webp" alt="'+p.alt+'" width="1600" height="906" draggable="false"'+(i>1?' loading="lazy"':'')+'><span class="tag">'+p.tag+'</span>';
   p.pins.forEach(([x,y,l])=>{const b=document.createElement('button');b.type='button';b.className='pin'+(x<.25?' l':x>.72?' r':'');b.style.left=x*100+'%';b.style.top=y*100+'%';
     b.setAttribute('aria-label',l);b.innerHTML='<span class="lbl">'+l+'</span>';
-    b.addEventListener('click',e=>{if(moved>6)return;$$('.pin.on').forEach(o=>o!==b&&o.classList.remove('on'));b.classList.toggle('on');
+    b.addEventListener('click',e=>{if(moved>6)return;$$('.pin.on').forEach(o=>o!==b&&o.classList.remove('on'));b.classList.toggle('on');document.querySelectorAll('#shelf button').forEach(s=>s.classList.toggle('on',b.classList.contains('on')&&s.textContent===l));
       info.innerHTML=b.classList.contains('on')?'<b>'+l+'</b> · rayon '+p.tag.toLowerCase():'Touchez un point pour lire l\'étiquette.'});
     d.appendChild(b)});
+  d.addEventListener('click',e=>{if(moved>6||e.target.closest('.pin'))return;if(!d.classList.contains('act'))target=off(i)});
   track.appendChild(d);
 });
 let x=0,v=0,target=null,maxX=0,dragging=false,sx=0,lx=0,lt=0,moved=0;
@@ -50,10 +51,13 @@ function measure(){maxX=Math.max(0,track.scrollWidth-wrap.clientWidth+parseFloat
 addEventListener('resize',measure);addEventListener('load',measure);measure();
 const off=i=>Math.min(maxX,panels[i].offsetLeft-parseFloat(getComputedStyle(track).paddingLeft));
 function active(){let best=0,bd=1e9;panels.forEach((p,i)=>{const d=Math.abs(off(i)-x);if(d<bd){bd=d;best=i}});return best}
-let lastA=-1;
+let lastA=-1;const shelf=$('#shelf');
+function fillShelf(a){shelf.innerHTML='';const pins=panels[a].querySelectorAll('.pin');PANELS[a].pins.forEach(([,, l],k)=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(/Label Rouge|Blason/.test(l))b.className='lr';
+  b.onmouseenter=()=>pins[k].classList.add('on');b.onmouseleave=()=>{if(!b.classList.contains('on'))pins[k].classList.remove('on')};
+  b.onclick=()=>{const on=!b.classList.contains('on');shelf.querySelectorAll('button').forEach(x=>x.classList.remove('on'));$$('.pin.on').forEach(o=>o.classList.remove('on'));if(on){b.classList.add('on');pins[k].classList.add('on');info.innerHTML='<b>'+l+'</b> · rayon '+PANELS[a].tag.toLowerCase()}};shelf.appendChild(b)})}
 function render(){
   track.style.transform='translate3d('+(-x)+'px,0,0)';
-  const a=active();if(a!==lastA){lastA=a;tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===a))}
+  const a=active();if(a!==lastA){lastA=a;tabs.forEach((t,i)=>t.setAttribute('aria-selected',i===a));panels.forEach((p,i)=>p.classList.toggle('act',i===a));$$('.pin.on').forEach(o=>o.classList.remove('on'));fillShelf(a)}
   const pr=maxX?x/maxX:0;fill.style.transform='translateX('+(pr*400)+'%)';
 }
 function loop(){
