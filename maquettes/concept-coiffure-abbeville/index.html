@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept Coiffure · Masculin, féminin, barbier · Abbeville</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#2a2a2b;--ink:#191919;--or:#e8553a;--wood:#d9b98a;--stone:#eceae6;--grey:#7c7c7c;--line:#dcd8d2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--stone);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.st{font-family:'Allerta Stencil',sans-serif;letter-spacing:.04em}
+.cn{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#111;color:#cfcfcf;font-size:12px;text-align:center;padding:6px 10px}
+.demo b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:var(--sign);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.logo{font-family:'Allerta Stencil';font-size:23px;letter-spacing:.06em;text-decoration:none;color:#fff;white-space:nowrap}
+.logo b{color:var(--or);font-weight:400}
+nav{display:flex;gap:26px;font-size:14px}
+nav a{color:#fff;text-decoration:none;opacity:.72}
+nav a:hover{opacity:1}
+.open{font-size:13px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#6fcf7f}
+.dot.off{background:var(--or)}
+
+/* ---------- la façade : deux portes ---------- */
+.street{position:relative;background:#111;overflow:hidden}
+.stage{position:relative;aspect-ratio:1355/760;max-height:calc(100vh - 60px);margin:0 auto;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:0 0;transition:transform 1.15s cubic-bezier(.65,0,.25,1);will-change:transform}
+.cam img{width:100%;height:100%;object-fit:cover}
+.door{position:absolute;border:0;background:transparent;cursor:pointer;outline:none;transition:box-shadow .45s ease}
+.door:hover,.door:focus-visible{box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 0 9999px rgba(10,10,10,.55)}
+.door .lab{position:absolute;left:50%;top:-46px;transform:translate(-50%,6px);opacity:0;transition:.3s;background:var(--or);color:#fff;font-family:'Barlow Condensed';letter-spacing:.18em;text-transform:uppercase;font-size:14px;padding:7px 14px;white-space:nowrap;pointer-events:none}
+.door:hover .lab,.door:focus-visible .lab{opacity:1;transform:translate(-50%,0)}
+#dM{left:15.9%;top:32.9%;width:35.4%;height:52.6%}
+#dF{left:61.6%;top:36.8%;width:27.7%;height:46%}
+.inside{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.inside img{width:100%;height:100%;object-fit:cover}
+.inside:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%)}
+.street.in .inside.on{opacity:1;pointer-events:auto}
+.panel{position:absolute;left:0;top:0;bottom:0;z-index:2;width:min(520px,92%);padding:clamp(24px,5vw,64px);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.panel h2{font-family:'Allerta Stencil';font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1}
+.panel h2 b{color:var(--or);font-weight:400}
+.panel ul{list-style:none;margin:22px 0;border-top:1px solid rgba(255,255,255,.25)}
+.panel li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px}
+.panel li small{opacity:.7}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:.16em;font-size:15px;padding:13px 20px;border:0;cursor:pointer;text-decoration:none;background:var(--or);color:#fff;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.btn.dark{background:var(--sign)}
+.hint{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:22px 28px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));transition:opacity .4s}
+.street.in .hint{opacity:0;pointer-events:none}
+.hint h1{font-family:'Allerta Stencil';font-weight:400;font-size:clamp(22px,2.6vw,34px);line-height:1.1}
+.hint p{font-size:14px;opacity:.85;margin-top:4px}
+.pick{display:flex;gap:8px}
+.pick button{font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:.16em;font-size:14px;padding:11px 16px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;cursor:pointer}
+.pick button:hover{background:var(--or);border-color:var(--or)}
+
+section{padding:92px 0}
+.kick{font-size:13px;color:var(--grey)}
+h2.t{font-family:'Allerta Stencil';font-weight:400;font-size:clamp(30px,4vw,48px);line-height:1.05;margin:8px 0 14px}
+h2.t b{color:var(--or);font-weight:400}
+.lead{max-width:640px;color:#444;font-size:17px}
+
+/* atelier */
+.atel{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.ph img.w{grid-column:span 2;aspect-ratio:16/9}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.facts div{background:#fff;padding:16px 18px;border-left:3px solid var(--or);font-size:14px;color:#555}
+.facts b{display:block;font-family:'Barlow Condensed';font-size:20px;letter-spacing:.04em;color:var(--ink);font-weight:600}
+
+/* enfants */
+#enfants{background:var(--sign);color:#eee}
+#enfants .kick{color:#a5a5a5}
+#enfants .lead{color:#cfcfcf}
+.kids{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.kids blockquote{background:#333;padding:22px;font-size:15.5px;line-height:1.55;color:#e6e6e6;position:relative}
+.kids blockquote:before{content:"";position:absolute;left:0;top:0;width:34px;height:3px;background:var(--or)}
+.kids cite{display:block;margin-top:12px;font-style:normal;font-size:12px;color:#aaa;letter-spacing:.12em;text-transform:uppercase}
+.stars{color:#f2b544;letter-spacing:2px;font-size:13px}
+
+/* boutique */
+.bq{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:34px}
+.bq figure{position:relative;overflow:hidden;background:#ddd}
+.bq img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bq figure:hover img{transform:scale(1.05)}
+.bq figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:13px;padding:4px 10px}
+.bq .big{grid-column:span 2;grid-row:span 2}
+.bq .tall{grid-row:span 2}
+
+/* avis */
+.av{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}
+.av blockquote{border-top:2px solid var(--ink);padding-top:16px;font-size:15px;color:#333}
+.av cite{display:block;margin-top:10px;font-style:normal;font-size:12px;color:var(--grey);letter-spacing:.12em;text-transform:uppercase}
+
+/* rdv */
+#rdv{background:#fff}
+.rs{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+form{background:var(--stone);padding:28px}
+label{display:block;font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:#555;margin:16px 0 8px}
+label:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:64px;padding:11px 8px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:14px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--sign);color:#fff;border-color:var(--sign)}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);font:inherit;background:#fff}
+form .btn{width:100%;justify-content:center;margin-top:22px}
+.ticket{display:none;margin-top:16px;padding:16px;background:#fff;border-left:3px solid var(--or);font-size:14px}
+.ticket.on{display:block;animation:tk .35s ease}
+@keyframes tk{from{opacity:0;transform:translateY(6px)}}
+.hrs div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs .now{font-weight:600}
+.coll{margin-top:28px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;font-size:15px;color:#444}
+.coll img{width:120px;height:120px;object-fit:cover}
+footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media (max-width:900px){
+ nav{display:none}
+ section{padding:68px 0}
+ .atel,.rs{grid-template-columns:1fr}
+ .kids,.av{grid-template-columns:1fr 1fr}
+ .bq{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ .stage{aspect-ratio:auto;height:calc(100svh - 60px);max-height:760px}
+ .cam{right:auto;width:auto;aspect-ratio:1355/760;height:100%}
+ .street.in .panel{justify-content:flex-end;padding-bottom:70px}
+ .inside:after{background:linear-gradient(0deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.4) 55%,rgba(0,0,0,.1))}
+ .hint{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){
+ .wrap{padding:0 18px}
+ .open span.t{display:none}
+ .kids,.av{grid-template-columns:1fr}
+ .facts{grid-template-columns:1fr}
+ .door .lab{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maquette de démonstration</b> réalisée par JoDev Digital pour Concept Coiffure · aucune donnée n'est envoyée</div>
+<header><div class="wrap hd">
+ <a class="logo" href="#top">CONC<b>E</b>PT COIFFUR<b>E</b></a>
+ <nav class="cn"><a href="#top">Le salon</a><a href="#atelier">L'atelier</a><a href="#enfants">Les enfants</a><a href="#boutique">La boutique</a><a href="#rdv">Rendez-vous</a></nav>
+ <div class="open"><span class="dot" id="dot"></span><span class="t" id="st">…</span></div>
+</div></header>
+
+<div class="street" id="top">
+ <div class="stage" id="stage">
+  <div class="cam" id="cam">
+   <img src="photos/facade.webp" alt="La façade de Concept Coiffure, parvis Saint-Vulfran à Abbeville : côté masculin à gauche, côté féminin à droite">
+   <button class="door" id="dM" data-s="m" aria-label="Entrer côté masculin"><span class="lab">Entrer côté masculin</span></button>
+   <button class="door" id="dF" data-s="f" aria-label="Entrer côté féminin"><span class="lab">Entrer côté féminin</span></button>
+  </div>
+  <div class="inside" id="iM">
+   <img src="photos/masculin.webp" alt="L'espace masculin, fauteuils de barbier et engrenages sur la vitrine">
+   <div class="panel">
+    <div class="cn" style="font-size:13px;opacity:.8">Porte de gauche</div>
+    <h2>Côté <b>masculin</b></h2>
+    <ul>
+     <li>Shampooing, coupe, coiffage</li>
+     <li>Barbier à l'ancienne <small>· taille et entretien de barbe</small></li>
+     <li>Coupe aux ciseaux <small>· comme le disent vos clients, « chose rare de nos jours »</small></li>
+     <li>Coupe enfant</li>
+    </ul>
+    <div class="row"><a class="btn" href="#rdv" data-goto="m">Prendre rendez-vous</a><button class="btn line back" type="button">← Revenir sur le parvis</button></div>
+   </div>
+  </div>
+  <div class="inside" id="iF">
+   <img src="photos/feminin.webp" alt="L'espace féminin et ses bacs à shampooing">
+   <div class="panel">
+    <div class="cn" style="font-size:13px;opacity:.8">Porte de droite</div>
+    <h2>Côté <b>féminin</b></h2>
+    <ul>
+     <li>Shampooing, coupe, coiffage</li>
+     <li>Couleur et soin <small>· mèches, couleurs franches</small></li>
+     <li>Permanente et soin</li>
+     <li>Shampooing et coiffage <small>· chignons et coiffures de mariage</small></li>
+    </ul>
+    <div class="row"><a class="btn" href="#rdv" data-goto="f">Prendre rendez-vous</a><button class="btn line back" type="button">← Revenir sur le parvis</button></div>
+   </div>
+  </div>
+  <div class="hint">
+   <div><h1>Le salon du parvis Saint-Vulfran</h1><p>Deux vitrines, deux portes. Choisissez la vôtre.</p></div>
+   <div class="pick"><button data-s="m" type="button">Masculin</button><button data-s="f" type="button">Féminin</button></div>
+  </div>
+ </div>
+</div>
+
+<section id="atelier">
+ <div class="wrap atel">
+  <div class="ph">
+   <img class="w" src="photos/barbier.webp" alt="Le coin barbier, son enseigne tournante" loading="lazy">
+   <img src="photos/tonys-barber.webp" alt="Le meuble barbier en bois de palette" loading="lazy">
+   <img src="photos/enseigne-fer.webp" alt="L'enseigne Concept Coiffure en fer forgé" loading="lazy">
+  </div>
+  <div>
+   <div class="kick cn">L'atelier</div>
+   <h2 class="t">Bois brut, métal<br>et <b>engrenages</b></h2>
+   <p class="lead">Des meubles en bois de palette, une enseigne en fer découpé, des engrenages jusque sur les vitrines : chez Concept Coiffure, le décor a été fait comme un atelier. Et on vous y sert un petit café pendant la coupe.</p>
+   <div class="facts">
+    <div><b>4,6 / 5</b>101 avis Google</div>
+    <div><b>Avec ou sans</b>rendez-vous</div>
+    <div><b>Label Qualité</b>Toute-Belle</div>
+    <div><b>Devis gratuit</b>sur simple demande</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="enfants">
+ <div class="wrap">
+  <div class="kick cn">Les petits clients</div>
+  <h2 class="t">Même les enfants<br>qui ont <b>peur</b> en ressortent fiers</h2>
+  <p class="lead">C'est ce qui revient le plus souvent dans vos avis : la patience avec les enfants.</p>
+  <div class="kids">
+   <blockquote><span class="stars">★★★★★</span><br>Un grand merci pour votre patience, votre douceur et votre sympathie avec mon fils aujourd'hui. Il était très paniqué à l'idée de se faire couper les cheveux…<cite>Élodie · Google</cite></blockquote>
+   <blockquote><span class="stars">★★★★★</span><br>J'y suis allée pour mes petits-enfants : un véritable cocon, des coiffeuses géniales avec les enfants et super professionnelles.<cite>Carole · Google</cite></blockquote>
+   <blockquote><span class="stars">★★★★★</span><br>Venue au salon pour ma petite puce de 5 ans et demi, rouquine aux yeux bleus et cheveux bouclés. Elle est juste magnifique.<cite>Émilie · Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="boutique">
+ <div class="wrap">
+  <div class="kick cn">La boutique du salon</div>
+  <h2 class="t">On vient pour une coupe,<br>on repart avec <b>un sac</b></h2>
+  <p class="lead">Sacs, pochettes, boucles d'oreilles, pinces à chignon, porte-clés et les soins Sweo : une vraie petite boutique, à côté des fauteuils.</p>
+  <div class="bq">
+   <figure class="big"><img src="photos/boutique-meuble.webp" alt="" loading="lazy"><figcaption>Le meuble boutique</figcaption></figure>
+   <figure class="tall"><img src="photos/sac-vert.webp" alt="" loading="lazy"><figcaption>Sacs</figcaption></figure>
+   <figure><img src="photos/boucles.webp" alt="" loading="lazy"><figcaption>Boucles d'oreilles</figcaption></figure>
+   <figure><img src="photos/pinces.webp" alt="" loading="lazy"><figcaption>Pinces à chignon</figcaption></figure>
+   <figure><img src="photos/sweo-ete.webp" alt="" loading="lazy"><figcaption>Soins Sweo</figcaption></figure>
+   <figure><img src="photos/pochettes.webp" alt="" loading="lazy"><figcaption>Pochettes</figcaption></figure>
+   <figure><img src="photos/porte-cles.webp" alt="" loading="lazy"><figcaption>Porte-clés</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="avis">
+ <div class="wrap">
+  <div class="kick cn">Ils en parlent</div>
+  <h2 class="t">« Mon <b>nouveau</b> salon »</h2>
+  <div class="av">
+   <blockquote>Super salon, un accueil chaleureux et agréable. La coupe homme se fait aux ciseaux, chose rare de nos jours.<cite>Kevin · Google</cite></blockquote>
+   <blockquote>Salon au top, les coiffeuses super sympa et très compétentes, de vraies artistes. Je recommande aussi bien femme qu'homme.<cite>Francine · Google</cite></blockquote>
+   <blockquote>Accueil irréprochable. Salon chaleureux et propreté excellente. A su prendre du temps pour des conseils. Résultat au top, superbe couleur.<cite>Christelle · Google</cite></blockquote>
+   <blockquote>Une équipe géniale, très pro et sympathique. On n'est jamais déçus, aussi bien pour les coupes que pour les mèches.<cite>Nadège · Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="rdv">
+ <div class="wrap rs">
+  <div>
+   <div class="kick cn">Avec ou sans rendez-vous</div>
+   <h2 class="t">Réservez <b>votre</b> fauteuil</h2>
+   <p class="lead">Choisissez votre côté, votre prestation et votre créneau. Le salon vous confirme par retour.</p>
+   <div class="hrs" id="hrs" style="margin-top:26px"></div>
+   <div class="coll"><img src="photos/collegiale.webp" alt="La collégiale Saint-Vulfran, en face du salon" loading="lazy"><div><b>24 parvis Saint-Vulfran, Abbeville</b><br>Juste en face de la collégiale.<br>03 22 24 83 25</div></div>
+  </div>
+  <form id="f" novalidate>
+   <label>Côté</label><div class="seg" id="cote"></div>
+   <label>Prestation</label><div class="seg" id="presta"></div>
+   <label>Jour</label><div class="seg" id="jours"></div>
+   <label>Heure</label><div class="seg" id="heures"></div>
+   <label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom" autocomplete="off">
+   <button class="btn dark" type="submit">Demander mon rendez-vous</button>
+   <div class="ticket" id="ticket"></div>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap ft">
+ <a class="logo" href="#top">CONC<b>E</b>PT COIFFUR<b>E</b></a>
+ <div>24 parvis Saint-Vulfran, 80100 Abbeville · 03 22 24 83 25</div>
+ <div>Maquette JoDev Digital</div>
+</div></footer>
+
+<script>
+/* ---------- horaires (Google) ---------- */
+const H={2:[[540,720],[840,1140]],3:[[540,720],[840,1140]],4:[[540,720],[840,1140]],5:[[540,720],[840,1140]],6:[[540,1020]]};
+const JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const fm=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+(function(){const d=new Date(),w=d.getDay(),m=d.getHours()*60+d.getMinutes(),h=H[w]||[];
+ const cur=h.find(x=>m>=x[0]&&m<x[1]);document.getElementById('dot').classList.toggle('off',!cur);
+ let txt;if(cur)txt='Ouvert · jusqu\'à '+fm(cur[1]);else{const nx=h.find(x=>m<x[0]);if(nx)txt='Fermé · rouvre à '+fm(nx[0]);else{for(let i=1;i<8;i++){const k=(w+i)%7;if(H[k]){txt='Fermé · rouvre '+(i==1?'demain':JN[k].toLowerCase())+' à '+fm(H[k][0][0]);break}}}}
+ document.getElementById('st').textContent=txt;
+ const el=document.getElementById('hrs');[2,3,4,5,6,0,1].forEach(k=>{const r=document.createElement('div');if(k==w)r.className='now';r.innerHTML='<span>'+JN[k]+'</span><span>'+(H[k]?H[k].map(x=>fm(x[0])+' – '+fm(x[1])).join(' · '):'Fermé')+'</span>';el.appendChild(r)})})();
+
+/* ---------- les deux portes ---------- */
+const street=document.querySelector('.street'),cam=document.getElementById('cam'),stage=document.getElementById('stage');
+const R={m:[.159,.329,.354,.526],f:[.616,.368,.277,.46]};
+let side=null;
+function base(){const sw=stage.clientWidth,sh=stage.clientHeight,cw=cam.offsetWidth,ch=cam.offsetHeight;return {sw,sh,cw,ch,ox:(sw-cw)/2}}
+function restT(){const b=base();return b.cw>b.sw+2?'translate('+b.ox+'px,0)':'none'}
+function enter(s){if(side)return;side=s;const b=base(),r=R[s];
+ const x=(r[0]+r[2]/2)*b.cw,y=(r[1]+r[3]/2)*b.ch,sc=Math.max(b.sw/(r[2]*b.cw),b.sh/(r[3]*b.ch))*1.25;
+ cam.style.transition='';cam.style.transform='translate('+(b.sw/2-x*sc)+'px,'+(b.sh/2-y*sc)+'px) scale('+sc+')';
+ setTimeout(()=>{document.getElementById(s=='m'?'iM':'iF').classList.add('on');street.classList.add('in')},700)}
+function leave(){document.querySelectorAll('.inside').forEach(i=>i.classList.remove('on'));street.classList.remove('in');
+ setTimeout(()=>{cam.style.transition='';cam.style.transform=restT();side=null},250)}
+document.querySelectorAll('.door,.pick button').forEach(d=>d.addEventListener('click',()=>enter(d.dataset.s)));
+document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',leave));
+addEventListener('keydown',e=>{if(e.key=='Escape'&&side)leave()});
+function layout(){cam.style.transition='none';cam.style.transform=restT();side=null;document.querySelectorAll('.inside').forEach(i=>i.classList.remove('on'));street.classList.remove('in')}
+addEventListener('resize',layout);layout();
+
+/* ---------- rendez-vous (démo) ---------- */
+const P={m:['Coupe homme','Barbe','Coupe + barbe','Coupe enfant'],f:['Coupe & coiffage','Couleur & soin','Mèches','Permanente','Chignon']};
+const S={c:'f',p:'Coupe & coiffage',j:null,h:null};
+function seg(id,items,key,on){const el=document.getElementById(id);el.innerHTML='';items.forEach(it=>{const v=it.v??it,b=document.createElement('button');b.type='button';b.textContent=it.l??it;b.setAttribute('aria-pressed',S[key]===v);b.onclick=()=>{S[key]=v;on&&on();draw()};el.appendChild(b)})}
+const jl=[];for(let i=0,d=new Date();jl.length<5&&i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(H[w]&&!(i==0&&d.getHours()>=16))jl.push({v:x.toISOString().slice(0,10),l:(i==0?'Auj.':JN[w].slice(0,3)+'. '+x.getDate()),w})}
+S.j=jl[0].v;
+function slots(){const w=jl.find(x=>x.v==S.j).w,o=[];H[w].forEach(r=>{for(let m=r[0];m<=r[1]-60;m+=60)o.push(fm(m))});return o}
+function draw(){seg('cote',[{v:'m',l:'Masculin'},{v:'f',l:'Féminin'}],'c',()=>{S.p=P[S.c][0]});seg('presta',P[S.c],'p');seg('jours',jl,'j',()=>{S.h=null});const sl=slots();if(!sl.includes(S.h))S.h=sl[Math.min(2,sl.length-1)];seg('heures',sl,'h')}
+draw();
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',()=>{S.c=a.dataset.goto;S.p=P[S.c][0];draw()}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const it=jl.find(x=>x.v==S.j),n=(document.getElementById('nom').value.trim()||'Votre nom').replace(/[<>&]/g,'');const t=document.getElementById('ticket');
+ t.innerHTML='<b>Demande prête</b> · '+S.p+' (côté '+(S.c=='m'?'masculin':'féminin')+'), '+JN[it.w].toLowerCase()+' '+new Date(S.j).getDate()+' à '+S.h+', au nom de '+n+'.<br><small>Sur le vrai site, le salon reçoit la demande et vous confirme par e-mail. (Démo : rien n\'est envoyé.)</small>';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')});
+</script>
+</body>
+</html>
