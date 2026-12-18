@@ -38,69 +38,69 @@
   const onScroll = () => top.classList.toggle('is-solid', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- Signature : loupe sur la vraie vitrine ---------- */
-  const SPOTS = [
-    { n: 'Cookie matcha chocolat blanc', x: 570, y: 465 },
-    { n: 'Flan', x: 530, y: 650 },
-    { n: 'Cake citron', x: 650, y: 960 },
-    { n: 'Éclairs au chocolat', x: 900, y: 1130 },
-    { n: 'Moelleux Nutella noisettes', x: 1130, y: 1200 },
-    { n: 'Croissants', x: 1080, y: 80 }
+  /* ---------- Signature : la caméra avance dans la vraie vitrine ---------- */
+  const IW = 1200, IH = 1600;
+  const STOPS = [
+    { x: 600, y: 760, z: 1, n: 'La vitrine', t: 'Ce matin dans la vitrine', d: 'Faites défiler : on s’approche de chaque gourmandise.' },
+    { x: 570, y: 470, z: 1.55, n: '1 / 6', t: 'Cookie matcha chocolat blanc', d: 'Le cookie vert au matcha, avec ses pépites de chocolat blanc.', p: '3,50 €' },
+    { x: 530, y: 650, z: 1.5, n: '2 / 6', t: 'Flan', d: 'Bien doré sur le dessus, servi à la part.', p: '3 €' },
+    { x: 690, y: 960, z: 1.5, n: '3 / 6', t: 'Cake citron pavot', d: 'Nappé de glaçage au citron et décoré de fleurs.', p: '4,50 €' },
+    { x: 930, y: 1130, z: 1.55, n: '4 / 6', t: 'Éclairs au chocolat', d: 'Alignés sur leur planche, glaçage au chocolat.' },
+    { x: 1110, y: 1200, z: 1.55, n: '5 / 6', t: 'Moelleux Nutella noisettes', d: 'Le cœur au Nutella, les noisettes tout autour.', p: '4,00 €' },
+    { x: 1040, y: 110, z: 1.5, n: '6 / 6', t: 'Croissants', d: 'Sur l’étagère du haut, pour le petit-déjeuner dès l’ouverture.' }
   ];
-  const W = 1200, HH = 1600, ZOOM = 2.4;
-  const stage = $('#stage'), loupe = $('#loupe'), now = $('#now'), chips = $('#chips'), cap = $('#cap');
-  loupe.style.backgroundImage = 'url(img/vitrine.webp)';
-  let pos = { x: 0, y: 0 }, anim = null, cur = -1;
-
-  SPOTS.forEach((s, i) => {
-    const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = s.n;
-    b.addEventListener('click', () => goTo(i));
-    li.appendChild(b); chips.appendChild(li);
-  });
-  const chipBtns = $$('button', chips);
-
-  function size() { const r = stage.getBoundingClientRect(); return { w: r.width, h: r.height, r }; }
-  function toStage(s) { const { w, h } = size(); return { x: s.x / W * w, y: s.y / HH * h }; }
-  function place(x, y) {
-    const { w, h } = size();
-    x = Math.max(0, Math.min(w, x)); y = Math.max(0, Math.min(h, y));
-    pos = { x, y };
-    const s = loupe.offsetWidth;
-    loupe.style.transform = `translate3d(${x}px,${y}px,0)`;
-    loupe.style.backgroundSize = `${w * ZOOM}px ${h * ZOOM}px`;
-    loupe.style.backgroundPosition = `${-(x * ZOOM - s / 2)}px ${-(y * ZOOM - s / 2)}px`;
-    // gourmandise la plus proche
-    let best = -1, bd = Infinity;
-    SPOTS.forEach((sp, i) => { const p = toStage(sp); const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = i; } });
-    setCur(bd < w * 0.14 ? best : -1);
+  const walk = $('#vitrine'), cam = $('#cam'), vimg = $('#vitImg'), cap = $('#cap');
+  const capN = $('#capN'), capT = $('#capT'), capD = $('#capD'), dots = $('#dots');
+  vimg.style.width = IW + 'px'; vimg.style.height = IH + 'px';
+  STOPS.slice(1).forEach(() => dots.appendChild(document.createElement('li')));
+  const dotEls = $$('li', dots);
+  const mob = () => innerWidth <= 900;
+  function camFor(st) {
+    const W = innerWidth, Hh = walk.firstElementChild.clientHeight;
+    const c = Math.max(W / IW, Hh / IH), S = c * (mob() ? Math.min(st.z * 1.15, 1.9) : st.z);
+    const tx = st.z === 1 ? W / 2 : (mob() ? W / 2 : W * 0.64), ty = st.z === 1 ? Hh / 2 : (mob() ? Hh * 0.36 : Hh * 0.47);
+    let ox = tx - S * st.x, oy = ty - S * st.y;
+    ox = Math.min(0, Math.max(W - S * IW, ox)); oy = Math.min(0, Math.max(Hh - S * IH, oy));
+    return { S, ox, oy };
   }
-  function setCur(i) {
-    if (i === cur) return; cur = i;
-    chipBtns.forEach((b, k) => b.classList.toggle('is-on', k === i));
-    now.textContent = i < 0 ? 'Promenez la loupe sur la vitrine' : SPOTS[i].n;
-    cap.textContent = i < 0 ? 'Glissez le doigt sur la vitrine' : SPOTS[i].n;
+  let shown = -1;
+  function caption(k) {
+    if (k === shown) return; shown = k;
+    cap.classList.add('is-out');
+    setTimeout(() => {
+      const st = STOPS[k];
+      capN.textContent = st.n; capT.textContent = st.t; capD.textContent = st.d;
+      const old = cap.querySelector('.walk__price'); if (old) old.remove();
+      if (st.p) { const p = document.createElement('p'); p.className = 'walk__price'; p.textContent = st.p; cap.appendChild(p); }
+      cap.classList.remove('is-out');
+    }, 180);
+    dotEls.forEach((d, i) => d.classList.toggle('is-on', i === k - 1));
   }
-  function goTo(i) {
-    const t = toStage(SPOTS[i]), f = { ...pos }, t0 = performance.now(), D = 650;
-    cancelAnimationFrame(anim);
-    const ease = k => 1 - Math.pow(1 - k, 3);
-    const step = n => {
-      const k = Math.min(1, (n - t0) / D), e = ease(k);
-      place(f.x + (t.x - f.x) * e, f.y + (t.y - f.y) * e);
-      if (k < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let target = 0, cur = 0, raf = 0;
+  function progress() {
+    const r = walk.getBoundingClientRect(), span = walk.offsetHeight - walk.firstElementChild.clientHeight;
+    return Math.max(0, Math.min(1, -r.top / span));
   }
-  function fromEvent(e) { const { r } = size(); place(e.clientX - r.left, e.clientY - r.top); }
-  stage.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); stage.setPointerCapture(e.pointerId); fromEvent(e); });
-  stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || stage.hasPointerCapture(e.pointerId)) { cancelAnimationFrame(anim); fromEvent(e); } });
-  stage.addEventListener('pointerup', e => { if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId); });
-  const init = () => { const t = toStage(SPOTS[0]); place(t.x, t.y); };
-  const img = $('#vitImg');
-  if (img.complete) init(); else img.addEventListener('load', init);
-  addEventListener('resize', () => { if (cur >= 0) { const t = toStage(SPOTS[cur]); place(t.x, t.y); } else init(); });
+  function render(p) {
+    const segs = STOPS.length - 1, f = p * segs, i = Math.min(segs - 1, Math.floor(f)), local = f - i;
+    const hold = 0.4, k = local < hold ? 0 : ease((local - hold) / (1 - hold));
+    const a = camFor(STOPS[i]), b = camFor(STOPS[i + 1]);
+    const S = a.S + (b.S - a.S) * k, ox = a.ox + (b.ox - a.ox) * k, oy = a.oy + (b.oy - a.oy) * k;
+    cam.style.transform = `translate3d(${ox}px,${oy}px,0) scale(${S})`;
+    caption(k > 0.5 ? i + 1 : i);
+  }
+  function tick() {
+    cur += (target - cur) * 0.14;
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    render(cur);
+    raf = cur === target ? 0 : requestAnimationFrame(tick);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onWalk() { target = progress(); if (reduce) { cur = target; render(cur); } else if (!raf) raf = requestAnimationFrame(tick); }
+  addEventListener('scroll', onWalk, { passive: true });
+  addEventListener('resize', () => { cur = target = progress(); render(cur); });
+  cur = target = progress(); render(cur);
 
   /* ---------- Mosaïque sucré / boissons ---------- */
   const MOS = {
