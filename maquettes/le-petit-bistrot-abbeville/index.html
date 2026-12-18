@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Le Petit Bistrot · Café, brasserie, gourmandises · Abbeville</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--sign:#1c1c1d;--paper:#f4f1ec;--grey:#8b8f93;--line:#e2ddd5;--red:#d9574c;--blue:#5db4c2;--wood:#c9a679}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.cap{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#111;color:#cfcfcf;font-size:12px;text-align:center;padding:6px 10px}
+.demo b{color:#fff;font-weight:500}
+
+/* header like their sign */
+header{position:sticky;top:0;z-index:50;background:var(--sign);color:#fff;border-bottom:1px solid #000}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:.35em;font-family:'Oswald',sans-serif;font-weight:400;font-size:24px;letter-spacing:.06em;text-decoration:none;line-height:1}
+.logo i{font-style:normal;font-size:.42em;letter-spacing:.12em;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:2px 3px}
+nav{display:flex;gap:28px;font-size:12px}
+nav a{text-decoration:none;opacity:.75;transition:opacity .2s}
+nav a:hover{opacity:1}
+.hd .st{font-size:12px;display:flex;align-items:center;gap:8px;opacity:.9}
+.dot{width:7px;height:7px;border-radius:50%;background:#6fcf7f;box-shadow:0 0 0 3px rgba(111,207,127,.18)}
+.dot.off{background:#d9574c;box-shadow:0 0 0 3px rgba(217,87,76,.18)}
+
+/* hero */
+.hero{position:relative;height:min(74vh,660px);min-height:420px;overflow:hidden;background:#222}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.intro{background:var(--sign);color:#fff;padding:40px 0 46px}
+.intro .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.intro .tag{font-size:12px;color:#aaa}
+.intro h1{font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.12;margin-top:10px}
+.intro .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:#ccc}
+.intro .meta span{display:flex;align-items:center;gap:8px}
+.ctas{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:13px;padding:14px 22px;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--sign);color:#fff}
+.hero .ctas{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+
+section{padding:96px 0}
+.kick{font-size:12px;color:var(--grey)}
+h2{font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:.03em;margin:10px 0 16px}
+.lead{max-width:620px;color:#444}
+
+/* ardoise */
+#ardoise{background:#121212;color:#eee;padding-bottom:80px}
+#ardoise .kick{color:#9a9a9a}
+#ardoise .lead{color:#bdbdbd}
+.ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.frame{position:relative;margin-top:36px;padding:clamp(10px,1.6vw,22px);background:linear-gradient(135deg,#d8b88a,#b98f5c 45%,#cfae80);border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.2)}
+.board{position:relative;aspect-ratio:1328/614;overflow:hidden;border-radius:2px;cursor:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.board img,.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.board #wet{pointer-events:none;mix-blend-mode:multiply}
+.board .glow{position:absolute;left:0;right:0;height:12.5%;pointer-events:none;background:radial-gradient(60% 120% at 45% 50%,rgba(255,226,170,.22),rgba(255,226,170,0) 70%);mix-blend-mode:screen;transition:top .5s,opacity .5s}
+.sponge{position:absolute;width:118px;height:58px;pointer-events:none;border-radius:10px;background:linear-gradient(180deg,#f2d14b 0 56%,#2f7d4c 56% 100%);box-shadow:0 10px 18px rgba(0,0,0,.45);transform:translate(-50%,-50%) rotate(-8deg);opacity:0;transition:opacity .2s;z-index:3}
+.sponge:before{content:"";position:absolute;inset:4px 6px 46% 6px;border-radius:6px;background:radial-gradient(circle,rgba(0,0,0,.12) 1.2px,transparent 1.6px) 0 0/7px 7px}
+.board.on .sponge{opacity:1}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;flex-wrap:wrap}
+.wk{font-family:'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#fff}
+.wk small{display:block;font-family:'Work Sans';letter-spacing:0;text-transform:none;color:#9a9a9a;font-size:13px}
+.bar{flex:1;max-width:260px;height:2px;background:#333;position:relative}
+.bar b{position:absolute;left:0;top:0;bottom:0;background:var(--blue);width:0;transition:width .2s}
+.ctrl .btn{background:#262626;color:#fff;box-shadow:inset 0 0 0 1px #3a3a3a}
+.days{margin-top:34px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #2c2c2c}
+.days div{padding:18px 14px 6px 0;border-right:1px solid #2c2c2c;padding-left:14px;transition:background .3s}
+.days div:first-child{padding-left:0}
+.days div:last-child{border-right:0}
+.days b{display:block;font-family:'Oswald';font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:#8f8f8f}
+.days span{display:block;margin-top:6px;font-size:15px;color:#eee;line-height:1.4}
+.days .in span{color:#f0c36d}
+.days .today{background:linear-gradient(180deg,rgba(255,226,170,.08),transparent)}
+.days .today b{color:#f0c36d}
+
+/* indien */
+.ind{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px;gap:10px}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.mos .a{grid-row:1/3}
+.mos .d{grid-column:1/3}
+.list{margin-top:22px;border-top:1px solid var(--line)}
+.list li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li em{font-style:normal;color:var(--grey);font-size:13px;white-space:nowrap}
+
+/* carte */
+#carte{background:#fff}
+.tabs{display:flex;gap:6px;margin:30px 0 26px;flex-wrap:wrap}
+.tabs button{font-family:'Oswald';text-transform:uppercase;letter-spacing:.16em;font-size:13px;padding:11px 18px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--sign);color:#fff;border-color:var(--sign)}
+.pan{display:none}
+.pan.on{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pan figure{position:relative;overflow:hidden;background:#eee;aspect-ratio:4/3}
+.pan figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pan figure:hover img{transform:scale(1.04)}
+.pan figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.pan .txt{aspect-ratio:auto;background:var(--paper);padding:26px}
+.pan .txt h3{font-family:'Oswald';font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:16px;margin-bottom:10px}
+.pan .txt ul{list-style:none}
+.pan .txt li{padding:7px 0;border-bottom:1px dashed #d8d2c8;font-size:15px}
+.pan .txt li small{color:var(--grey)}
+
+/* lieu */
+.lieu{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.lieu img{width:100%;height:100%;object-fit:cover}
+.lieu .r{display:grid;gap:18px;grid-template-rows:1fr 1fr}
+.badge{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
+.badge div{border:1px solid var(--line);padding:14px 18px;font-size:13px;color:#555;background:#fff}
+.badge b{display:block;font-family:'Oswald';font-weight:400;font-size:22px;color:var(--ink)}
+
+/* avis */
+#avis{background:var(--sign);color:#eee}
+#avis .kick{color:#999}
+.av{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.av blockquote{border-top:1px solid #444;padding-top:18px;font-size:15px;line-height:1.55;color:#ddd}
+.av cite{display:block;margin-top:14px;font-style:normal;font-size:12px;color:#999;letter-spacing:.1em;text-transform:uppercase}
+.stars{color:#f0c36d;letter-spacing:2px;font-size:13px}
+
+/* résa */
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form{background:#fff;padding:30px;border:1px solid var(--line)}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#666;margin:16px 0 8px;font-family:'Oswald'}
+label:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:54px;padding:11px 6px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;font-size:14px;transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:var(--sign);color:#fff;border-color:var(--sign)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);font:inherit}
+.chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14px;text-transform:none;letter-spacing:0;font-family:'Work Sans';color:#333}
+form .btn{width:100%;justify-content:center;margin-top:22px}
+.ticket{display:none;margin-top:18px;padding:18px;background:var(--paper);border-left:3px solid var(--blue);font-size:14px}
+.ticket.on{display:block;animation:tk .35s ease}
+@keyframes tk{from{opacity:0;transform:translateY(6px)}}
+.info dl{display:grid;grid-template-columns:120px 1fr;gap:10px 18px;margin-top:22px;font-size:15px}
+.info dt{color:var(--grey)}
+.hrs div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs .now{font-weight:600}
+footer{background:#0e0e0e;color:#888;padding:46px 0 70px;font-size:13px}
+footer .logo{color:#fff;font-size:20px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media (max-width:900px){
+ nav{display:none}
+ section{padding:70px 0}
+ .ind,.rs,.lieu,.intro .in{grid-template-columns:1fr}
+ .intro .in{gap:22px}
+ .mos{grid-template-rows:150px 150px 150px}
+ .pan.on{grid-template-columns:1fr 1fr}
+ .av{grid-template-columns:1fr 1fr}
+ .days{grid-template-columns:1fr;border-top:0}
+ .days div{border-right:0;border-top:1px solid #2c2c2c;padding:12px 0;display:flex;gap:14px}
+ .days b{min-width:86px;margin-top:2px}
+ .days span{margin-top:0}
+ .sponge{width:74px;height:36px}
+ .lieu .r{grid-template-rows:auto;grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+ .wrap{padding:0 18px}
+ .hero{height:52vh;min-height:300px}
+ .hero img{object-position:42% 50%}
+ .hd .st span.t{display:none}
+ .pan.on{grid-template-columns:1fr}
+ .av{grid-template-columns:1fr}
+ form{padding:20px}
+ .info dl{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maquette de démonstration</b> réalisée par JoDev Digital pour Le Petit Bistrot · aucune donnée n'est envoyée</div>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#top">LE <i>PETIT</i> BISTROT</a>
+  <nav class="cap"><a href="#ardoise">L'ardoise</a><a href="#indien">Le samedi indien</a><a href="#carte">Café & carte</a><a href="#lieu">Le lieu</a><a href="#resa">Réserver</a></nav>
+  <div class="st"><span class="dot" id="dot"></span><span class="t" id="st">…</span></div>
+ </div>
+</header>
+
+<div class="hero" id="top">
+ <img src="photos/facade.webp" alt="L'enseigne du Petit Bistrot, place Max Lejeune à Abbeville">
+</div>
+<div class="intro">
+ <div class="wrap in">
+  <div>
+   <div class="cap tag">Café · Brasserie · Gourmandises</div>
+   <h1>Le café-brasserie de la place Max Lejeune, à Abbeville</h1>
+  </div>
+  <div>
+   <div class="meta">
+    <span><span class="stars">★★★★★</span> 4,5 · 383 avis Google</span>
+    <span>Mardi → samedi, 8h30 – 19h</span>
+    <span>Boire · Lire · Manger</span>
+   </div>
+   <div class="ctas"><a class="btn" href="#ardoise">Voir l'ardoise de la semaine</a><a class="btn ghost" href="#resa">Réserver le midi</a></div>
+  </div>
+ </div>
+</div>
+
+<section id="ardoise">
+ <div class="wrap">
+  <div class="ahead">
+   <div>
+    <div class="kick cap">Plats du jour · uniquement le midi</div>
+    <h2>Passez l'éponge sur l'ardoise</h2>
+    <p class="lead">Chaque semaine, le patron réécrit l'ardoise à la main. Frottez-la (souris ou doigt) : la semaine s'efface et la suivante apparaît, exactement comme sur le vrai tableau de la salle.</p>
+   </div>
+  </div>
+  <div class="frame">
+   <div class="board" id="board" aria-label="Ardoise des plats du jour, frottez pour passer à la semaine suivante">
+    <img id="under" alt="">
+    <canvas id="cv"></canvas>
+    <canvas id="wet"></canvas>
+    <div class="glow" id="glow"></div>
+    <div class="sponge" id="sponge"></div>
+   </div>
+  </div>
+  <div class="ctrl">
+   <div class="wk" id="wk">…</div>
+   <div class="bar" aria-hidden="true"><b id="prog"></b></div>
+   <button class="btn" id="auto" type="button">Effacer pour moi</button>
+  </div>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section id="indien">
+ <div class="wrap ind">
+  <div class="mos">
+   <img class="a" src="photos/indien-2.webp" alt="Plat indien du Petit Bistrot" loading="lazy">
+   <img src="photos/indien-3.webp" alt="Plat indien servi avec riz" loading="lazy">
+   <img src="photos/indien-4.webp" alt="Plat indien en sauce" loading="lazy">
+   <img class="d" src="photos/indien-1.webp" alt="Plat indien et papadum" loading="lazy">
+  </div>
+  <div>
+   <div class="kick cap">Le samedi midi</div>
+   <h2>Le samedi,<br>le plat est indien.</h2>
+   <p class="lead">Le samedi, l'ardoise change de continent. Les habitués le disent dans leurs avis : « on voyage en mangeant ». Quelques plats indiens déjà passés sur l'ardoise :</p>
+   <ul class="list">
+    <li>Poulet Madras <em>samedi 2 déc.</em></li>
+    <li>Poulet Korma <em>samedi 12 août</em></li>
+    <li>Butter chicken <em>samedi 28 oct.</em></li>
+    <li>Poulet Balti · Poulet Jalfrezi <em>et d'autres samedis</em></li>
+   </ul>
+   <p class="lead" style="margin-top:22px">Et de temps en temps, un <b>apéro tapas à l'indienne</b> le vendredi soir, annoncé ici et sur Facebook.</p>
+  </div>
+ </div>
+</section>
+
+<section id="carte">
+ <div class="wrap">
+  <div class="kick cap">Café · brasserie · gourmandises</div>
+  <h2>De 8h30 à 19h, toujours quelque chose</h2>
+  <p class="lead">Le café du matin, le plat du jour à midi, une gaufre à 16h, une Tripel Karmeliet en terrasse avant de rentrer.</p>
+  <div class="tabs" role="tablist">
+   <button role="tab" aria-selected="true" data-p="p1">Brasserie</button>
+   <button role="tab" aria-selected="false" data-p="p2">Gourmandises</button>
+   <button role="tab" aria-selected="false" data-p="p3">Boissons coup de cœur</button>
+  </div>
+  <div class="pan on" id="p1">
+   <figure><img src="photos/assiette.webp" alt="" loading="lazy"><figcaption>Assiette de charcuterie, frites maison</figcaption></figure>
+   <figure><img src="photos/moules.webp" alt="" loading="lazy"><figcaption>Moules frites façon « Petit Bistrot »</figcaption></figure>
+   <figure><img src="photos/risotto.webp" alt="" loading="lazy"><figcaption>Plat du jour et sa salade</figcaption></figure>
+   <figure><img src="photos/plat-frites.webp" alt="" loading="lazy"><figcaption>Plat mijoté, frites</figcaption></figure>
+   <figure><img src="photos/plat-semoule.webp" alt="" loading="lazy"><figcaption>Sauté en sauce, semoule</figcaption></figure>
+   <figure><img src="photos/huitres.webp" alt="" loading="lazy"><figcaption>Huîtres, selon la saison</figcaption></figure>
+  </div>
+  <div class="pan" id="p2">
+   <figure><img src="photos/gaufres.webp" alt="" loading="lazy"><figcaption>Gaufres et chocolat chaud</figcaption></figure>
+   <figure><img src="photos/latte.webp" alt="" loading="lazy"><figcaption>Latte macchiato</figcaption></figure>
+   <figure><img src="photos/tarte.webp" alt="" loading="lazy"><figcaption>Part de tarte</figcaption></figure>
+   <figure><img src="photos/cappuccino.webp" alt="" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+   <figure><img src="photos/gaufre-choco.webp" alt="" loading="lazy"><figcaption>Gaufre au chocolat</figcaption></figure>
+   <figure><img src="photos/glace.webp" alt="" loading="lazy"><figcaption>Coupe glacée</figcaption></figure>
+  </div>
+  <div class="pan" id="p3">
+   <figure style="grid-column:span 2"><img src="photos/boissons.webp" alt="Ardoise des boissons coup de cœur" loading="lazy"></figure>
+   <div class="txt"><h3>Boissons coup de cœur</h3><ul>
+    <li>Thé chaï indien</li><li>Latte macchiato</li><li>Ginger beer <small>(sans alcool)</small></li><li>Chocolat bavarois ou irlandais</li><li>Tripel Karmeliet <small>(bière pression)</small></li><li>Lion <small>(bière sri-lankaise)</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="lieu">
+ <div class="wrap">
+  <div class="kick cap">Le lieu</div>
+  <h2>Une salle, une véranda, la place devant</h2>
+  <p class="lead">Au cœur d'Abbeville, place Max Lejeune. Une petite salle chaleureuse, une véranda chauffée face à la place, et la terrasse quand le soleil s'y met.</p>
+  <div class="lieu" style="margin-top:32px">
+   <img src="photos/veranda.webp" alt="La véranda face à la place" loading="lazy">
+   <div class="r"><img src="photos/salle.webp" alt="La salle" loading="lazy"><img src="photos/set-table.webp" alt="Le set de table du Petit Bistrot" loading="lazy"></div>
+  </div>
+  <div class="badge">
+   <div><b>4,5 / 5</b>383 avis Google</div>
+   <div><b>2022</b>Tripadvisor Travellers' Choice</div>
+   <div><b>Midi</b>plat du jour, sur place ou à emporter</div>
+  </div>
+ </div>
+</section>
+
+<section id="avis">
+ <div class="wrap">
+  <div class="kick cap">Ils en parlent</div>
+  <h2>Ce que disent les clients</h2>
+  <div class="av">
+   <blockquote><span class="stars">★★★★★</span><br>Les plats indiens sont délicieux, tout comme le risotto au poulet et aux champignons.<cite>Eugénie · Google</cite></blockquote>
+   <blockquote><span class="stars">★★★★★</span><br>Un seul plat du jour, le fish and chips. Je me suis laissé tenter malgré de mauvaises expériences anglaises… Ici il était délicieux.<cite>Denise · Google</cite></blockquote>
+   <blockquote><span class="stars">★★★★★</span><br>Les plats étaient délicieux, préparés avec soin et servis généreusement. Une excellente adresse où l'on se sent bien.<cite>Thom · Google</cite></blockquote>
+   <blockquote><span class="stars">★★★★★</span><br>Endroit agréable, on voyage en mangeant. Les patrons sont très à l'écoute de leurs clients.<cite>Raymond · Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="resa">
+ <div class="wrap rs">
+  <div>
+   <div class="kick cap">Le midi, du mardi au samedi</div>
+   <h2>Gardez-vous une table</h2>
+   <p class="lead">Le plat du jour part vite, surtout le samedi. Demandez votre table, on vous confirme par retour.</p>
+   <div class="info">
+    <dl>
+     <dt>Adresse</dt><dd>15 place Max Lejeune<br>80100 Abbeville</dd>
+     <dt>Téléphone</dt><dd>03 22 24 24 13</dd>
+     <dt>Facebook</dt><dd>Le Petit Bistrot Abbeville</dd>
+    </dl>
+    <div class="hrs" id="hrs" style="margin-top:26px"></div>
+   </div>
+  </div>
+  <form id="f" novalidate>
+   <label>Jour</label><div class="seg" id="jours"></div>
+   <label>Heure</label><div class="seg" id="heures"></div>
+   <label>Couverts</label><div class="seg" id="pax"></div>
+   <label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom" autocomplete="off">
+   <label class="chk"><input type="checkbox" id="pi"> Je viens pour le plat indien du samedi</label>
+   <button class="btn dark" type="submit">Demander ma table</button>
+   <div class="ticket" id="ticket"></div>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap ft">
+  <div><a class="logo" href="#top">LE <i>PETIT</i> BISTROT</a><div class="cap" style="font-size:11px;margin-top:8px">Boire · Lire · Manger</div></div>
+  <div>15 place Max Lejeune, Abbeville · 03 22 24 24 13</div>
+  <div>Maquette JoDev Digital</div>
+ </div>
+</footer>
+
+<script>
+/* ---------- horaires (Google : mar–sam 8h30–19h) ---------- */
+const H={2:[510,1140],3:[510,1140],4:[510,1140],5:[510,1140],6:[510,1140]};
+const JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+(function(){
+ const d=new Date(),w=d.getDay(),m=d.getHours()*60+d.getMinutes(),h=H[w];
+ const open=h&&m>=h[0]&&m<h[1];
+ document.getElementById('dot').classList.toggle('off',!open);
+ document.getElementById('st').textContent=open?'Ouvert · jusqu\'à 19h':'Fermé · ouvre '+(function(){for(let i=0;i<8;i++){const k=(w+i)%7;if(H[k]&&(i>0||m<H[k][0]))return(i==0?'à':i==1?'demain':JN[k].toLowerCase())+' 8h30'}})();
+ const hr=document.getElementById('hrs');
+ [2,3,4,5,6,0,1].forEach(k=>{const r=document.createElement('div');if(k==w)r.className='now';r.innerHTML='<span>'+JN[k]+'</span><span>'+(H[k]?'8h30 – 19h':'Fermé')+'</span>';hr.appendChild(r)});
+})();
+
+/* ---------- l'ardoise ---------- */
+const WEEKS=[
+ {img:'photos/ardoise-075.webp',t:'Semaine du 24 octobre',s:'Ardoise d\'octobre 2017',d:[['Mardi','Saucisse de Montbéliard, lentilles'],['Mercredi','Noisettes de dinde sauce forestière'],['Jeudi','Penne sauce grand-mère'],['Vendredi','Sauté de porc au camembert'],['Samedi','Plat indien : butter chicken',1]]},
+ {img:'photos/ardoise-070.webp',t:'Semaine du 8 août',s:'Ardoise d\'août 2017',d:[['Mardi','Penne sauce grand-mère (pâtes fraîches)'],['Mercredi','Sauté de porc aux fruits secs et aux épices'],['Jeudi','Pas de service le midi, ouverture à 14h'],['Vendredi','Moules frites façon « Petit Bistrot »'],['Samedi','Plat indien : poulet korma',1]]},
+ {img:'photos/ardoise-074.webp',t:'Semaine du 22 août',s:'Ardoise d\'août 2017',d:[['Mardi','Poulet basquaise'],['Mercredi','Filet de colin façon « fish & chips »'],['Jeudi','Fermé'],['Vendredi','Fermé'],['Samedi','Fermé, réouverture le 1er septembre']]}
+];
+const ROWY=[.47,.585,.695,.79,.91]; /* centre des lignes mardi→samedi */
+const board=document.getElementById('board'),tp=document.getElementById('cv'),wet=document.getElementById('wet'),under=document.getElementById('under'),sponge=document.getElementById('sponge'),glow=document.getElementById('glow');
+const tc=tp.getContext('2d'),wc=wet.getContext('2d');
+const imgs=WEEKS.map(w=>{const i=new Image();i.src=w.img;return i});
+let cur=0,W=0,Hh=0,dpr=Math.min(2,window.devicePixelRatio||1),done=false,fading=false;
+const today=new Date().getDay(); /* 2..6 = mardi..samedi */
+function size(){const r=board.getBoundingClientRect();W=r.width;Hh=r.height;[tp,wet].forEach(c=>{c.width=W*dpr;c.height=Hh*dpr});draw()}
+function draw(){tc.globalCompositeOperation='source-over';tc.globalAlpha=1;tc.clearRect(0,0,tp.width,tp.height);if(imgs[cur].complete)tc.drawImage(imgs[cur],0,0,tp.width,tp.height);under.src=WEEKS[(cur+1)%3].img;wc.clearRect(0,0,wet.width,wet.height);done=false;fading=false;prog(0);days()}
+function days(){const w=WEEKS[cur];document.getElementById('wk').innerHTML=w.t+'<small>'+w.s+' · frottez pour la suivante</small>';
+ document.getElementById('days').innerHTML=w.d.map((x,i)=>'<div class="'+(x[2]?'in ':'')+(i+2==today?'today':'')+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ if(today>=2&&today<=6){glow.style.opacity=1;glow.style.top=(ROWY[today-2]*100-6.2)+'%'}else glow.style.opacity=0}
+/* brosse éponge : rectangle doux + grain, comme une éponge humide */
+const brush=document.createElement('canvas');
+function mkBrush(){const bw=Math.round(W*.13*dpr),bh=Math.round(bw*.48);brush.width=bw;brush.height=bh;const b=brush.getContext('2d');
+ const g=b.createLinearGradient(0,0,0,bh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.18,'rgba(0,0,0,.9)');g.addColorStop(.82,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');
+ b.fillStyle=g;b.beginPath();b.roundRect?b.roundRect(0,0,bw,bh,bh*.3):b.rect(0,0,bw,bh);b.fill();
+ b.globalCompositeOperation='destination-out';for(let i=0;i<bw*1.4;i++){const y=Math.random()*bh;b.fillStyle='rgba(0,0,0,'+(Math.random()*.55)+')';b.fillRect(Math.random()*bw,y,1+Math.random()*bw*.25,1)}}
+let last=null,down=false;
+function stamp(x,y){
+ tc.globalCompositeOperation='destination-out';
+ const bw=brush.width,bh=brush.height;
+ tc.save();tc.translate(x*dpr,y*dpr);tc.rotate(-.14);tc.drawImage(brush,-bw/2,-bh/2);tc.restore();
+ /* traînée humide : l'ardoise mouillée est plus sombre, elle sèche ensuite */
+ wc.save();wc.translate(x*dpr,y*dpr);wc.rotate(-.14);wc.globalAlpha=.16;wc.drawImage(brush,-bw/2,-bh/2);wc.restore();
+}
+function line(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.max(1,Math.hypot(dx,dy)/(W*.012));for(let i=1;i<=n;i++)stamp(a[0]+dx*i/n,a[1]+dy*i/n)}
+function pos(e){const r=board.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+board.addEventListener('pointerenter',()=>board.classList.add('on'));
+board.addEventListener('pointerleave',()=>{board.classList.remove('on');down=false;last=null});
+board.addEventListener('pointerdown',e=>{down=true;board.classList.add('on');board.setPointerCapture(e.pointerId);last=pos(e);stamp(...last);move(e)});
+board.addEventListener('pointerup',e=>{down=false;last=null;if(e.pointerType!='mouse')board.classList.remove('on')});
+board.addEventListener('pointermove',move);
+function move(e){const p=pos(e);sponge.style.left=p[0]+'px';sponge.style.top=p[1]+'px';
+ /* souris : on frotte en survolant avec le bouton appuyé OU simplement en passant (plus naturel) */
+ if((down||e.pointerType=='mouse')&&!fading){if(last)line(last,p);last=p}}
+/* séchage de la traînée humide */
+(function dry(){wc.globalCompositeOperation='destination-out';wc.fillStyle='rgba(0,0,0,.035)';wc.fillRect(0,0,wet.width,wet.height);wc.globalCompositeOperation='source-over';requestAnimationFrame(dry)})();
+/* mesure de la surface effacée */
+const sm=document.createElement('canvas');sm.width=60;sm.height=28;const sc=sm.getContext('2d',{willReadFrequently:true});
+function prog(v){document.getElementById('prog').style.width=Math.min(100,v/0.62*100)+'%'}
+setInterval(()=>{if(fading||!W)return;sc.clearRect(0,0,60,28);sc.drawImage(tp,0,0,60,28);const d=sc.getImageData(0,0,60,28).data;let c=0;for(let i=3;i<d.length;i+=4)if(d[i]<60)c++;const v=c/(60*28);prog(v);if(v>.62)finish()},250);
+function finish(){if(fading)return;fading=true;let a=1;(function f(){a-=.06;tc.globalCompositeOperation='destination-out';tc.fillStyle='rgba(0,0,0,.12)';tc.fillRect(0,0,tp.width,tp.height);if(a>0)requestAnimationFrame(f);else{cur=(cur+1)%3;draw()}})()}
+/* bouton : l'éponge fait des allers-retours toute seule */
+document.getElementById('auto').addEventListener('click',()=>{if(fading)return;board.classList.add('on');let t=0;const rows=7;const run=()=>{if(fading){board.classList.remove('on');last=null;return}t+=.022;const row=Math.floor(t),f=t-row;if(row>=rows){board.classList.remove('on');last=null;finish();return}
+ const x=(row%2?1-f:f)*W*1.1-W*.05,y=(row+.5)/rows*Hh+Math.sin(f*9)*Hh*.02;const p=[x,y];sponge.style.left=x+'px';sponge.style.top=y+'px';if(last&&f>.02)line(last,p);last=f>.97?null:p;requestAnimationFrame(run)};run()});
+imgs[0].onload=()=>{size();mkBrush()};
+window.addEventListener('resize',()=>{size();mkBrush()});
+if(imgs[0].complete){size();mkBrush()}
+
+/* ---------- onglets carte ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x==b));document.querySelectorAll('.pan').forEach(p=>p.classList.toggle('on',p.id==b.dataset.p))}));
+
+/* ---------- réservation (démo, rien n'est envoyé) ---------- */
+const S={j:null,h:null,p:2};
+function seg(id,items,key,fmt){const el=document.getElementById(id);el.innerHTML='';items.forEach(it=>{const b=document.createElement('button');b.type='button';b.textContent=fmt?fmt(it):it.l;if(it.dis)b.disabled=true;b.setAttribute('aria-pressed',S[key]===(it.v??it));b.onclick=()=>{S[key]=it.v??it;seg(id,items,key,fmt);if(key=='j')pi()};el.appendChild(b)})}
+const jl=[];for(let i=0,d=new Date();jl.length<5&&i<14;i++){const x=new Date(d);x.setDate(d.getDate()+i);const w=x.getDay();if(H[w]&&!(i==0&&d.getHours()*60+d.getMinutes()>810)){jl.push({v:x.toISOString().slice(0,10),l:(i==0?'Auj.':JN[w].slice(0,3)+'. '+x.getDate()),w})}}
+S.j=jl[0].v;seg('jours',jl,'j');
+S.h='12h15';seg('heures',['12h00','12h15','12h30','12h45','13h00','13h30'],'h',x=>x);
+seg('pax',[1,2,3,4,5,6,'7+'],'p',x=>x);
+function pi(){const it=jl.find(x=>x.v==S.j);const c=document.getElementById('pi');c.disabled=!(it&&it.w==6);if(c.disabled)c.checked=false}
+pi();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const it=jl.find(x=>x.v==S.j),n=document.getElementById('nom').value.trim()||'Votre nom';const t=document.getElementById('ticket');
+ t.innerHTML='<b>Demande prête</b> · '+JN[it.w]+' '+new Date(S.j).getDate()+' à '+S.h+', '+S.p+' couvert'+(S.p==1?'':'s')+' au nom de '+n.replace(/[<>&]/g,'')+(document.getElementById('pi').checked?', pour le plat indien':'')+'.<br><small>Sur le vrai site, le Petit Bistrot reçoit la demande et vous confirme par e-mail. (Démo : rien n\'est envoyé.)</small>';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')});
+</script>
+</body>
+</html>
