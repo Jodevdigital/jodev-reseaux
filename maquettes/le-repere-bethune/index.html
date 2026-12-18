@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Repère · Estaminet sur la Grand-Place de Béthune</title>
+<meta name="description" content="Le Repère, estaminet chic au 20 Grand-Place à Béthune : cuisine locale faite maison, suggestion de la semaine, bières pression.">
+<meta name="theme-color" content="#14251c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/salle.jpg">
+<style>
+:root{--green:#1d3a2b;--deep:#14251c;--gold:#d2b06a;--gold2:#e8d3a1;--cream:#f5efe3;--ink:#1a1a17;--mute:#6c665c;--line:#e2d9c8;--brick:#9b4a32}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.cz{font-family:Cinzel,Georgia,serif}
+
+.top{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:40px;padding:18px 32px;color:#fff}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font:600 25px/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold2)}
+.logo b small{font-size:.62em;margin-right:.25em;vertical-align:.28em}
+.logo span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.top nav{display:flex;gap:24px;font-size:14px}
+.top nav a{text-decoration:none;opacity:.85}
+.top .tel{margin-left:auto;font-size:14px;text-decoration:none;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:3px;background:var(--gold);color:var(--deep);font-weight:600;font-size:14px;text-decoration:none}
+
+/* HERO: the real room, pick your seats */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--deep);color:#fff}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,17,.86) 0%,rgba(14,22,17,.55) 32%,rgba(14,22,17,0) 58%),linear-gradient(180deg,rgba(14,22,17,.55),transparent 22%);pointer-events:none}
+svg.mats{position:absolute;left:0;top:0;overflow:visible}
+.mat{cursor:pointer}
+.mat polygon{fill:rgba(255,226,160,0);stroke:rgba(232,211,161,0);stroke-width:4;transition:fill .35s,stroke .35s}
+.mat:hover polygon,.mat:focus-visible polygon{stroke:rgba(232,211,161,.9);stroke-dasharray:14 10}
+.mat.on polygon{fill:rgba(255,214,140,.28);stroke:var(--gold2);stroke-dasharray:none}
+.mat.hint polygon{stroke:rgba(232,211,161,.75);stroke-dasharray:14 10}
+.mat .tag{opacity:0;transition:opacity .3s}
+.mat.on .tag{opacity:1}
+.mat .tag rect{fill:var(--deep);stroke:var(--gold);stroke-width:2}
+.mat .tag text{fill:var(--gold2);font:600 30px Cinzel,serif;text-anchor:middle;dominant-baseline:central}
+.mat:focus{outline:none}
+
+.panel{position:absolute;left:56px;bottom:56px;width:410px;z-index:3}
+.panel h1{font:600 clamp(30px,3vw,42px)/1.12 Cinzel,serif;letter-spacing:.01em;margin-bottom:14px;text-wrap:balance}
+.panel p.lead{opacity:.86;font-size:16px;margin-bottom:26px}
+.card{background:rgba(20,37,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(210,176,106,.35);border-radius:4px;padding:20px 22px}
+.count{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(210,176,106,.25);padding-bottom:14px;margin-bottom:14px}
+.count b{font:600 34px/1 Cinzel,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.count span{font-size:14px;opacity:.8}
+.count .pm{display:flex;gap:6px}
+.count .pm button{width:32px;height:32px;border:1px solid rgba(210,176,106,.5);border-radius:3px;color:var(--gold2);font-size:18px;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.row button{padding:8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:3px;font-size:13.5px}
+.row button.on{background:var(--gold2);color:var(--deep);border-color:var(--gold2)}
+.row button:disabled{opacity:.3;cursor:not-allowed}
+.card .go{width:100%;margin-top:8px}
+.card .go:disabled{opacity:.45;cursor:not-allowed}
+.card small{display:block;font-size:12px;opacity:.55;margin-top:10px}
+
+/* sections */
+section{padding:100px 56px}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{font:600 12px/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--brick);margin-bottom:14px}
+.h2{font:600 clamp(26px,2.6vw,38px)/1.15 Cinzel,serif;color:var(--deep);margin-bottom:14px}
+.sub{color:var(--mute);max-width:600px}
+
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:40px}
+.now{background:var(--green);color:#fff;border-radius:4px;padding:40px;position:relative;overflow:hidden}
+.now .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.now h3{font:600 clamp(30px,3vw,44px)/1.1 Cinzel,serif;color:var(--gold2);margin:16px 0 6px}
+.now .d{opacity:.85;font-size:17px}
+.now .px{display:flex;align-items:baseline;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(210,176,106,.3)}
+.now .px b{font:600 44px/1 Cinzel,serif;color:#fff}
+.now .px span{font-size:14px;opacity:.75}
+.now .cafe{margin-top:18px;font-size:15px;opacity:.88}
+.now .cafe b{color:var(--gold2);font-weight:600}
+.past h4{font:600 12px/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.past .it{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:15px 0;border-bottom:1px solid var(--line);cursor:default}
+.past .it b{font-weight:600}
+.past .it small{grid-column:1;color:var(--mute);font-size:14px}
+.past .it em{font-style:normal;font-size:13px;color:var(--mute);grid-row:1/3;grid-column:2;align-self:center}
+.past .it.ph{cursor:pointer}
+.past .it.ph em{color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+.past .peek{border-radius:4px;overflow:hidden;max-height:0;transition:max-height .5s ease;margin-top:0}
+.past .peek.on{max-height:420px;margin-top:12px}
+.past .peek img{width:100%;height:400px;object-fit:cover}
+
+.plates{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:10px;margin-top:40px}
+.plates figure{position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.plates figure:first-child{grid-row:1/3}
+.plates img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.plates figure:hover img{transform:scale(1.04)}
+.plates figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,37,28,.85);color:var(--gold2);font-size:13px;padding:6px 10px;border-radius:3px}
+
+.beers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.beer{padding:24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-right:24px}
+.beer b{font:600 20px Cinzel,serif;color:var(--deep)}
+.beer span{color:var(--mute);font-size:14px}
+
+.belfry{position:relative;min-height:88vh;color:#fff;display:flex;align-items:flex-end;padding:0;overflow:hidden;background:var(--deep)}
+.belfry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.belfry::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,22,17,.85),rgba(14,22,17,0) 55%)}
+.belfry .wrap{position:relative;z-index:2;padding:0 56px 70px;width:100%}
+.belfry .h2{color:#fff}
+.belfry p{max-width:540px;opacity:.88}
+
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.gift .pic{border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.gift .pic img{width:100%;height:100%;object-fit:cover}
+.gform label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}
+.gform input{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.amts{display:flex;gap:8px;flex-wrap:wrap}
+.amts button{padding:10px 16px;border:1px solid var(--line);border-radius:3px;background:#fff;font-weight:500}
+.amts button.on{background:var(--green);color:var(--gold2);border-color:var(--green)}
+.ticket{margin-top:26px;background:var(--green);color:var(--gold2);border-radius:4px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ticket .t1{font:600 13px Cinzel,serif;letter-spacing:.12em}
+.ticket .t2{color:#fff;font-size:15px;margin-top:4px}
+.ticket b{font:600 34px Cinzel,serif}
+
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.infos h4{font:600 12px/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--brick);margin-bottom:14px}
+.infos p,.infos li{font-size:15.5px}
+.infos ul{list-style:none}
+.infos li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.infos li.x span:last-child{color:var(--brick)}
+.infos a{text-decoration:none;border-bottom:1px solid var(--gold)}
+footer{background:var(--deep);color:rgba(255,255,255,.6);padding:34px 56px;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font:600 16px Cinzel,serif;color:var(--gold2);letter-spacing:.06em}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,calc(100% + 40px));opacity:0;background:var(--deep);color:#fff;border:1px solid rgba(210,176,106,.4);padding:14px 18px;border-radius:4px;font-size:14px;max-width:min(92vw,540px);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1000px){
+  .top{padding:14px 16px;gap:12px}
+  .top nav,.top .tel{display:none}
+  .top .btn{margin-left:auto;padding:9px 13px;font-size:13px}
+  .logo b{font-size:20px}
+  .logo span{font-size:9.5px}
+  .hero{min-height:0}
+  .hero .ph{object-position:100% 50%;height:calc(100% - var(--cardh,250px))}
+  .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+  .row::-webkit-scrollbar{display:none}
+  .row button{flex:none;padding:7px 11px}
+  .card small{margin-top:6px}
+  .hero .shade{background:linear-gradient(180deg,rgba(14,22,17,.8),rgba(14,22,17,.15) 26%,transparent 40%)}
+  .panel{left:0;right:0;bottom:0;width:auto}
+  .card{border-radius:0;border-left:0;border-right:0;border-bottom:0;background:var(--deep);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .panel h1{position:absolute;top:-1px;transform:translateY(calc(-100svh + 100% + 90px));font-size:22px;display:none}
+  .panel p.lead{display:none}
+  .card{padding:14px 14px}
+  .count{padding-bottom:10px;margin-bottom:10px}
+  .count b{font-size:26px}
+  .mhead{position:absolute;left:16px;right:16px;top:74px;z-index:3}
+  .mhead h2{font:600 22px/1.15 Cinzel,serif;color:#fff}
+  .mhead p{font-size:13.5px;opacity:.85;margin-top:6px}
+  section{padding:68px 18px}
+  .sugg,.gift{grid-template-columns:1fr;gap:34px}
+  .now{padding:28px}
+  .plates{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px}
+  .plates figure:first-child{grid-column:1/3;grid-row:auto}
+  .beers{grid-template-columns:1fr}
+  .belfry{min-height:80svh}
+  .belfry .wrap{padding:0 18px 44px}
+  .infos{grid-template-columns:1fr;gap:30px}
+  footer{padding:26px 18px}
+}
+@media (min-width:1001px){.mhead{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#"><b><small>Le</small>Repère</b><span>Estaminet · Béthune</span></a>
+  <nav><a href="#suggestion">La suggestion</a><a href="#assiettes">Assiettes</a><a href="#carte-cadeau">Carte cadeau</a><a href="#infos">Infos</a></nav>
+  <a class="tel" href="tel:+33321528233">03 21 52 82 33</a>
+  <a class="btn" href="#reserver">Réserver</a>
+</header>
+
+<section class="hero" id="reserver" style="padding:0" aria-label="Choisir sa place dans la salle">
+  <img class="ph" id="ph" src="img/salle.jpg" srcset="img/salle-900.jpg 900w, img/salle.jpg 1500w" sizes="100vw" alt="La salle du Repère : la grande table en bois, la banquette capitonnée, le mur de briques et les sets de table à la carte du Repère">
+  <div class="shade"></div>
+  <svg class="mats" id="mats" viewBox="0 0 1500 2000" aria-label="Places à la grande table"></svg>
+  <div class="mhead"><h2>Choisissez vos places</h2><p>Touchez les sets de table sur la photo de la salle.</p></div>
+  <div class="panel">
+    <h1>Choisissez votre place à la grande table.</h1>
+    <p class="lead">C'est la vraie salle du Repère, au 20 Grand-Place. Cliquez sur les sets de table pour réserver vos couverts.</p>
+    <div class="card">
+      <div class="count"><div><b id="n">0</b> <span id="nl">couvert</span></div><div class="pm"><button id="minus" aria-label="Un couvert de moins">−</button><button id="plus" aria-label="Un couvert de plus">+</button></div></div>
+      <div class="row" id="days"></div>
+      <div class="row" id="svc"></div>
+      <button class="btn go" id="go" disabled>Choisissez au moins une place</button>
+      <small>Démo : rien n'est envoyé depuis cette page.</small>
+    </div>
+  </div>
+</section>
+
+<section id="suggestion">
+  <div class="wrap">
+    <div class="kick">Le midi, du mardi au vendredi</div>
+    <h2 class="h2">La suggestion de la semaine</h2>
+    <p class="sub">Chaque semaine, un plat du jour fait maison, annoncé sur la page du Repère.</p>
+    <div class="sugg">
+      <div class="now">
+        <div class="lbl">Cette semaine</div>
+        <h3>Tartiflette</h3>
+        <div class="d">au reblochon gratiné</div>
+        <div class="px"><b>16,90 €</b><span>uniquement le midi,<br>du mardi au vendredi</span></div>
+        <div class="cafe">Complétez avec le <b>Café Douceur</b> (café et 3 mignardises sucrées) : <b>19,90 €</b> au total.</div>
+      </div>
+      <div class="past">
+        <h4>Les semaines précédentes</h4>
+        <div class="it"><b>Blanquette de veau</b><small>accompagnée de riz</small><em>16,90 €</em></div>
+        <div class="it"><b>Roll chicken</b><small>sauce paprika, frites et salade</small><em>16,90 €</em></div>
+        <div class="it"><b>Boudin blanc</b><small>compote de pomme, frites fraîches au gras de bœuf</small><em>16,90 €</em></div>
+        <div class="it"><b>Le couscous</b><small>3 viandes du Repère</small><em>16,90 €</em></div>
+        <div class="it ph" id="bn" tabindex="0" role="button" aria-expanded="false"><b>Le boudin noir</b><small>de la Boucherie Deguillemont à Vaudricourt</small><em>Voir l'assiette</em></div>
+        <div class="peek" id="peek"><img src="img/boudin.jpg" alt="Le boudin noir et sa purée, servis au Repère"></div>
+        <div class="it"><b>Pressé de volaille</b><small>sauce champignons, frites fraîches au gras de bœuf</small><em>16,90 €</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assiettes" style="background:#ece4d4">
+  <div class="wrap">
+    <div class="kick">Cuisine locale, faite maison</div>
+    <h2 class="h2">Dans les assiettes</h2>
+    <p class="sub">Des produits d'ici et des frites fraîches au gras de bœuf. Photos prises au Repère.</p>
+    <div class="plates">
+      <figure><img src="img/cote.jpg" alt="Pièce de bœuf, frites fraîches et sauce, sur planche"></figure>
+      <figure><img src="img/gratin.jpg" alt="Plat gratiné, œuf au plat, frites et salade"></figure>
+      <figure><img src="img/biere.jpg" alt="Une Brugse Zot pression et un plat mijoté"><figcaption>Brugse Zot à la pression</figcaption></figure>
+      <figure style="grid-column:2/4"><img src="img/poisson.jpg" alt="Assiette de poisson, sauce et légumes" style="object-position:50% 60%"></figure>
+    </div>
+    <div class="beers">
+      <div class="beer"><b>Brugse Zot</b><span>6°</span></div>
+      <div class="beer"><b>Queue de Charrue</b><span>6,6°</span></div>
+      <div class="beer"><b>Bon Secours</b><span>8°</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="belfry" aria-label="Face au beffroi">
+  <img src="img/beffroi.jpg" alt="Le beffroi de Béthune vu depuis la fenêtre du Repère">
+  <div class="wrap">
+    <div class="kick" style="color:var(--gold)">20 Grand-Place</div>
+    <h2 class="h2">Au pied du beffroi</h2>
+    <p>Depuis les fenêtres de la salle, la vue donne droit sur le beffroi et les façades de la Grand-Place de Béthune.</p>
+  </div>
+</section>
+
+<section id="carte-cadeau">
+  <div class="wrap gift">
+    <div class="pic"><img src="img/carte-cadeau.jpg" alt="La carte cadeau du Repère, verte et dorée"></div>
+    <div>
+      <div class="kick">À offrir</div>
+      <h2 class="h2">La carte cadeau</h2>
+      <p class="sub">Un repas au Repère, à offrir pour Noël ou pour un anniversaire. Composez-la ici, elle se prépare en ligne.</p>
+      <div class="gform">
+        <label>Montant de votre choix</label>
+        <div class="amts" id="amts"></div>
+        <label for="gname">Pour</label>
+        <input id="gname" maxlength="28" placeholder="Prénom de la personne" autocomplete="off">
+        <div class="ticket"><div><div class="t1">LE REPÈRE · CARTE CADEAU</div><div class="t2" id="gfor">Pour …</div></div><b id="gamt">50 €</b></div>
+        <button class="btn" id="gift" style="margin-top:16px">Commander la carte</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="background:#ece4d4">
+  <div class="wrap">
+    <h2 class="h2">Infos pratiques</h2>
+    <div class="infos">
+      <div><h4>Adresse</h4><p>Le Repère<br>20 Grand-Place<br>62400 Béthune</p><p style="margin-top:12px"><a href="tel:+33321528233">03 21 52 82 33</a></p></div>
+      <div><h4>Service</h4><ul><li><span>Le midi</span><span>12h – 14h</span></li><li><span>Le soir</span><span>19h – 22h</span></li><li><span>Le dimanche</span><span>midi</span></li></ul></div>
+      <div><h4>Pendant les fêtes</h4><ul><li><span>24 décembre</span><span>ouvert le midi</span></li><li class="x"><span>25 décembre</span><span>fermé</span></li><li><span>1er janvier</span><span>midi et soir</span></li></ul><p style="margin-top:12px;color:var(--mute);font-size:14px">Pas de menu unique : toute la carte habituelle reste disponible.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><b>LE REPÈRE</b><span>Maquette réalisée par JoDev Digital</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const MATS=[
+ [[760,1340],[947,1293],[1247,1587],[1000,1753]],
+ [[1013,1267],[1147,1207],[1500,1400],[1340,1500]],
+ [[613,1133],[740,1100],[880,1240],[707,1297]],
+ [[824,1103],[913,1067],[1100,1173],[973,1213]],
+ [[553,1033],[667,1009],[733,1100],[600,1120]],
+ [[715,1000],[780,980],[907,1044],[827,1067]]
+];
+const svg=$('#mats'),ph=$('#ph');
+const NS='http://www.w3.org/2000/svg';
+let extra=0;const sel=new Set();
+MATS.forEach((p,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','mat');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Place '+(i+1));
+  const pg=document.createElementNS(NS,'polygon');pg.setAttribute('points',p.map(q=>q.join(',')).join(' '));g.appendChild(pg);
+  const cx=p.reduce((a,q)=>a+q[0],0)/4,cy=p.reduce((a,q)=>a+q[1],0)/4;
+  const t=document.createElementNS(NS,'g');t.setAttribute('class','tag');
+  const r=document.createElementNS(NS,'rect');r.setAttribute('x',cx-26);r.setAttribute('y',cy-26);r.setAttribute('width',52);r.setAttribute('height',52);r.setAttribute('rx',4);
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',cx);tx.setAttribute('y',cy+1);t.appendChild(r);t.appendChild(tx);g.appendChild(t);g._t=tx;
+  const tog=()=>{sel.has(i)?sel.delete(i):sel.add(i);g.classList.toggle('on',sel.has(i));g.setAttribute('aria-pressed',sel.has(i));stopHint();upd()};
+  g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+  svg.appendChild(g);MATS[i].g=g;
+});
+// keep SVG aligned with the cover-fitted photo (object-position aware)
+function fit(){
+  const W=ph.clientWidth,H=ph.clientHeight,iw=1500,ih=2000;
+  const s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s;
+  const pos=getComputedStyle(ph).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  const x=(W-w)*pos[0],y=(H-h)*pos[1];
+  const ts=Math.max(52,28/s);MATS.forEach(m=>{const r=m.g.querySelector('rect'),t=m.g._t;const cx=+t.getAttribute('x'),cy=+t.getAttribute('y')-1;r.setAttribute('x',cx-ts/2);r.setAttribute('y',cy-ts/2);r.setAttribute('width',ts);r.setAttribute('height',ts);t.style.fontSize=(ts*.58)+'px'});
+  svg.style.left=x+'px';svg.style.top=y+'px';svg.style.width=w+'px';svg.style.height=h+'px';
+}
+function cardh(){document.querySelector('.hero').style.setProperty('--cardh',(matchMedia('(max-width:1000px)').matches?document.querySelector('.card').offsetHeight:0)+'px')}
+cardh();addEventListener('resize',()=>{cardh();fit()});ph.complete?fit():ph.addEventListener('load',fit);fit();
+// gentle hint: outline the mats one after another until the first click
+let hintT,hi=0;function hint(){MATS.forEach(m=>m.g.classList.remove('hint'));MATS[hi%MATS.length].g.classList.add('hint');hi++;hintT=setTimeout(hint,900)}
+function stopHint(){clearTimeout(hintT);MATS.forEach(m=>m.g.classList.remove('hint'))}
+setTimeout(hint,1200);
+
+// days + service
+const days=[];{const d=new Date();d.setHours(12);for(let k=0;days.length<5&&k<14;k++){const iso=d.toISOString().slice(5,10);if(iso!=='12-25')days.push(new Date(d));d.setDate(d.getDate()+1)}}
+let day=0,svc=0;
+const SV=['Midi · 12h – 14h','Soir · 19h – 22h'];
+function svcAllowed(k){const iso=days[day].toISOString().slice(5,10);if(iso==='12-24'&&k===1)return false;if(days[day].getDay()===0&&k===1)return false;return true}
+function chips(){
+  const fd=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+  $('#days').innerHTML='';days.forEach((d,k)=>{const b=document.createElement('button');b.textContent=k===0?"Aujourd'hui":fd(d);b.className=k===day?'on':'';b.onclick=()=>{day=k;if(!svcAllowed(svc))svc=0;chips();upd()};$('#days').appendChild(b)});
+  $('#svc').innerHTML='';SV.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.className=k===svc?'on':'';b.disabled=!svcAllowed(k);b.onclick=()=>{svc=k;chips();upd()};$('#svc').appendChild(b)});
+}
+function total(){return sel.size+extra}
+function upd(){
+  // number tags in click order
+  [...sel].forEach((i,k)=>{MATS[i].g._t.textContent=k+1});
+  const n=total();$('#n').textContent=n;$('#nl').textContent=n>1?'couverts':'couvert';
+  const g=$('#go');g.disabled=n===0;
+  g.textContent=n===0?'Choisissez au moins une place':'Réserver '+n+' couvert'+(n>1?'s':'')+(svc===0?' le midi':' le soir');
+}
+$('#plus').onclick=()=>{if(sel.size<MATS.length){const i=MATS.findIndex((m,k)=>!sel.has(k));MATS[i].g.dispatchEvent(new Event('click'))}else{extra=Math.min(extra+1,24);upd()}};
+$('#minus').onclick=()=>{if(extra>0){extra--;upd();return}const a=[...sel];if(a.length){MATS[a[a.length-1]].g.dispatchEvent(new Event('click'))}};
+chips();upd();cardh();fit();
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
+$('#go').onclick=()=>toast("Ce n'est qu'une démo : rien n'est envoyé. Sur le vrai site, la réservation arrivera chez Le Repère.");
+
+// boudin noir peek
+const bn=$('#bn');bn.onclick=()=>{const o=$('#peek').classList.toggle('on');bn.setAttribute('aria-expanded',o);bn.querySelector('em').textContent=o?'Masquer':"Voir l'assiette"};
+bn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bn.click()}};
+
+// gift card
+let amt=50;const AM=[30,50,80,100];
+function gif(){$('#amts').innerHTML='';AM.forEach(a=>{const b=document.createElement('button');b.textContent=a+' €';b.className=a===amt?'on':'';b.onclick=()=>{amt=a;gif()};$('#amts').appendChild(b)});$('#gamt').textContent=amt+' €';const n=$('#gname').value.trim();$('#gfor').textContent='Pour '+(n||'…')}
+$('#gname').addEventListener('input',gif);gif();
+$('#gift').onclick=()=>toast("Ce n'est qu'une démo : rien n'est envoyé ni payé depuis cette page.");
+})();
+</script>
+</body>
+</html>
