@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aroma · Art Home Fleurs · Fleuriste à Namur, Erpent et Jambes</title>
+<meta name="description" content="Aroma, fleuriste à Namur depuis 1993 : bouquets sur mesure, créations de Noël, deuil et événements. Trois boutiques : Namur, Erpent, Jambes.">
+<meta name="theme-color" content="#111110">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:760px)">
+<style>
+:root{--ink:#111110;--ink2:#4b4945;--mute:#85827b;--bg:#f6f4f0;--line:#e4e0d9;--card:#fff;--scene:#6e1a2c;--r:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:16px/1.6 Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.005em}
+.wrap{max-width:1260px;margin:0 auto;padding:0 32px}
+.demo{position:fixed;left:0;right:0;top:0;z-index:70;background:#000;color:#cfcac2;font-size:12.5px;text-align:center;padding:6px 12px}
+.demo b{color:#fff;font-weight:500}.demo .ds{display:none}
+section[id]{scroll-margin-top:96px}
+/* header */
+header{position:fixed;top:30px;left:0;right:0;z-index:60;transition:background .3s,color .3s;color:#fff}
+header.solid{background:rgba(17,17,16,.96)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px}
+.mark{display:flex;flex-direction:column;line-height:1}
+.mark b{font-weight:400;font-size:27px;letter-spacing:.2em}
+.mark small{font-size:9.5px;letter-spacing:.34em;margin-top:5px;opacity:.85}
+nav{display:flex;gap:30px;align-items:center;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+nav a.l{opacity:.88}nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:var(--r);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:background .2s,color .2s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#ebe7e0}
+.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:#2b2a27}
+.btn.o{border:1px solid rgba(255,255,255,.7);color:#fff}.btn.o:hover{background:rgba(255,255,255,.12)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;overflow:hidden;background:#222}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,9,.82) 0,rgba(10,10,9,.55) 38%,rgba(10,10,9,.05) 70%),linear-gradient(0deg,rgba(10,10,9,.55),rgba(10,10,9,0) 40%)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:56px}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(42px,5.6vw,80px);line-height:1;margin:16px 0 18px;max-width:12ch}
+.hero p{max-width:44ch;font-size:clamp(16px,1.3vw,18.5px);color:#e9e5de;font-weight:300}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fetes{position:absolute;right:32px;bottom:56px;z-index:2;background:rgba(10,10,9,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:18px 22px;font-size:14px;min-width:260px}
+.fetes b{display:block;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:8px;color:#d9c9a5}
+.fetes div{display:flex;justify-content:space-between;gap:18px;padding:3px 0}
+/* titres */
+.s{padding:120px 0}
+.kick{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.s h2{font-size:clamp(36px,4.2vw,60px);line-height:1.02;font-weight:500;max-width:18ch}
+.lead{max-width:56ch;margin-top:16px;color:var(--ink2);font-size:17.5px;font-weight:300}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+/* SIGNATURE : message -> bouquet */
+.msg{background:var(--scene);color:#fff;transition:background-color .9s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.msg .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;min-height:calc(100svh - 100px);padding-top:90px;padding-bottom:90px}
+.msg .kick{color:rgba(255,255,255,.7)}
+.quote{font-size:clamp(40px,5vw,74px);line-height:1.02;min-height:2.1em;margin:10px 0 26px}
+.quote span{display:inline-block}
+.picker{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.22);max-width:460px}
+.pk{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.22);font-size:17px;color:rgba(255,255,255,.66);transition:color .2s,padding .3s}
+.pk:hover{color:#fff}
+.pk.on{color:#fff;padding-left:14px}
+.pk i{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;transition:background .2s}
+.pk.on i{background:#fff}
+.desc{margin-top:22px;font-size:15px;color:rgba(255,255,255,.78);max-width:44ch;min-height:3.2em}
+.msg .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+.stage:before{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));filter:blur(4px)}
+.stage img{position:absolute;width:88%;bottom:12%;left:6%;will-change:transform,opacity;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+.card{position:absolute;right:2%;top:10%;width:min(220px,38%);background:#efe6d6;color:#2b2722;padding:16px 18px 18px;transform:rotate(4deg);box-shadow:0 16px 30px rgba(0,0,0,.25);font-size:13px;border-radius:2px}
+.card small{display:block;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#8d8578;margin-bottom:6px}
+.card p{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.1}
+/* noël */
+.noel{background:#111110;color:#fff}
+.noel .kick{color:#d9c9a5}.noel .lead{color:#cbc6bd}
+.ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ng figure{position:relative;overflow:hidden;border-radius:var(--r);background:#222}
+.ng figure.t{grid-row:span 2}
+.ng img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .8s}
+.ng figure.t img{aspect-ratio:auto}
+.ng figure:hover img{transform:scale(1.03)}
+.ng figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0));font-size:15px}
+.ng figcaption small{display:block;font-size:12.5px;color:#cfc9bf}
+.noel-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border:1px solid #2e2d2a}
+.noel-info div{padding:24px 24px;border-left:1px solid #2e2d2a}
+.noel-info div:first-child{border-left:0}
+.noel-info b{display:block;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#d9c9a5;margin-bottom:8px}
+.noel-info p{color:#dcd7cf;font-size:15px}
+/* namur */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*18px)/3.3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;cursor:grab;scrollbar-width:thin}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail figure{scroll-snap-align:start;user-select:none}
+.rail .im{overflow:hidden;border-radius:var(--r);aspect-ratio:9/10;background:#ddd}
+.rail img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rail figcaption{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.15;max-width:26ch}
+.rnav{display:flex;gap:8px}
+.rnav button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fff}
+.rnav button:hover{border-color:var(--ink)}
+/* boutiques */
+.shops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.shop .im{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:#ddd}
+.shop img{width:100%;height:100%;object-fit:cover}
+.shop h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;margin:18px 0 2px}
+.shop .ad{color:var(--ink2);font-size:15.5px}
+.st{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;letter-spacing:.04em}
+.st i{width:8px;height:8px;border-radius:50%;background:#9a958c}
+.st.open i{background:#3d8c5a}
+.hours{margin-top:14px;font-size:14.5px;color:var(--ink2);border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.hours div.today{color:var(--ink);font-weight:500}
+/* histoire */
+.story{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:60px;align-items:center}
+.story .ph{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:end}
+.story .ph img{border-radius:var(--r);width:100%;object-fit:cover}
+.story blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,2.6vw,36px);line-height:1.18;margin-top:18px}
+.story cite{display:block;font-style:normal;margin-top:14px;font-size:14px;color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.svc div{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;padding-right:16px}
+.svc b{display:block;font-weight:500}
+.svc span{color:var(--mute);font-size:14px}
+/* commande */
+.order{background:#ebe7e0}
+.og{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px}
+fieldset{border:0;margin-bottom:24px}
+legend,label.t{display:block;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);font-size:15px;cursor:pointer;transition:all .15s;line-height:1.25}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fbfaf8;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.count{font-size:12.5px;color:var(--mute);text-align:right;margin-top:4px}
+.recap{position:sticky;top:120px;background:var(--scene);color:#fff;border-radius:var(--r);padding:28px;transition:background-color .9s}
+.recap .im{aspect-ratio:1/1;display:grid;place-items:center}
+.recap img{width:82%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.3))}
+.recap .card{position:relative;right:auto;top:auto;width:auto;transform:rotate(-1.5deg);margin-top:-8px}
+.recap dl{margin-top:20px;font-size:14.5px}
+.recap dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.recap dt{color:rgba(255,255,255,.7)}
+.ok{display:none;margin-top:18px;padding:18px;background:#f3efe8;border-left:2px solid var(--ink);font-size:15px}
+.ok.on{display:block}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+footer{background:#000;color:#bdb8b0;padding:70px 0 110px;font-size:14.5px}
+footer .g{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h4{color:#fff;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin-bottom:12px}
+footer .mark{color:#fff}
+.legal{margin-top:46px;padding-top:20px;border-top:1px solid #262523;font-size:12.5px;color:#7f7b74}
+.callbar{display:none}
+@media (max-width:1000px){
+ .msg .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+ .ng{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail{grid-auto-columns:calc((100% - 18px)/1.8)}
+ .shops{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .story,.og{grid-template-columns:minmax(0,1fr)}
+ .recap{position:static}
+ footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+ .demo .dl{display:none}.demo .ds{display:inline}
+ .wrap{padding:0 20px}
+ nav a.l{display:none}
+ nav .btn{height:40px;padding:0 14px;font-size:12.5px}
+ .hd{height:60px}
+ .mark b{font-size:22px}.mark small{font-size:8px}
+ .hero{height:auto;min-height:0;background:#0f0e0d}
+ .hero picture,.hero img{position:relative;display:block;height:58svh;min-height:380px}
+ .hero img{object-position:50% 30%}
+ .hero:after{inset:auto 0 auto 0;top:calc(58svh - 120px);height:121px;background:linear-gradient(180deg,rgba(15,14,13,0),#0f0e0d)}
+ @supports not (height:1svh){.hero:after{top:calc(58vh - 120px)}}
+ .hero:before{content:"";position:absolute;left:0;right:0;top:0;height:170px;z-index:1;background:linear-gradient(180deg,rgba(10,10,9,.7),rgba(10,10,9,0))}
+ .hero .in{position:relative;padding-top:4px;padding-bottom:110px;margin-top:-56px}
+ .hero h1{font-size:44px}
+ .fetes{display:none}
+ .s{padding:76px 0}
+ .head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:30px}
+ .msg .wrap{padding-top:64px;padding-bottom:64px;gap:10px}
+ .stage{order:-1;width:100%;max-width:360px;margin:0 auto}
+ .card{width:44%;padding:10px 12px 12px;top:4%}
+ .card p{font-size:17px}
+ .quote{font-size:40px;min-height:2.1em;margin:6px 0 18px}
+ .picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0}
+ .pk{border:1px solid rgba(255,255,255,.3);border-radius:var(--r);padding:12px;font-size:15px;justify-content:center;text-align:center;line-height:1.25}
+ .pk i{display:none}
+ .pk.on{padding-left:12px;background:#fff;color:var(--ink)}
+ .ng{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .ng figure.t{grid-row:auto}
+ .ng figure.t img{aspect-ratio:4/5}
+ .ng figcaption{font-size:13.5px;padding:24px 10px 10px}
+ .ng figcaption small{display:none}
+ .noel-info{grid-template-columns:minmax(0,1fr)}
+ .noel-info div{border-left:0;border-top:1px solid #2e2d2a}
+ .noel-info div:first-child{border-top:0}
+ .rail{grid-auto-columns:80%}
+ .rnav{display:none}
+ .shops{grid-template-columns:minmax(0,1fr);gap:40px}
+ .story{gap:34px}
+ .svc{grid-template-columns:minmax(0,1fr)}
+ form{padding:20px}
+ .opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1fr)}
+ footer .g{grid-template-columns:minmax(0,1fr)}
+ .callbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;transition:transform .3s}
+ .callbar.hide{transform:translateY(110%)}
+ .callbar a{height:46px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+ .callbar a.a{border:1px solid var(--ink)}
+ .callbar a.b{background:var(--ink);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span class="dl">Maquette de démonstration réalisée par <b>JoDev Digital</b> pour Aroma · aucun formulaire n'envoie de données</span><span class="ds">Maquette <b>JoDev Digital</b> · démonstration</span></div>
+
+<header id="hd">
+ <div class="wrap hd">
+  <a href="#top" class="mark" aria-label="Aroma, accueil"><b>AROMA</b><small>ART HOME FLEURS</small></a>
+  <nav>
+   <a class="l" href="#bouquets">Bouquets</a>
+   <a class="l" href="#noel">Noël</a>
+   <a class="l" href="#boutiques">Boutiques</a>
+   <a class="l" href="#histoire">Depuis 1993</a>
+   <a class="btn w" href="#commande">Commander</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <picture>
+  <source media="(max-width:760px)" srcset="img/hero-m.webp">
+  <img src="img/hero.webp" alt="Bouquets prêts à emporter dans les sacs noirs Aroma, en boutique" width="1600" height="1066" fetchpriority="high">
+ </picture>
+ <div class="in wrap">
+  <p class="eyebrow">Fleuriste à Namur depuis 1993</p>
+  <h1 class="serif">Des fleurs qui parlent pour vous</h1>
+  <p>Créations florales sur mesure, Noël, deuil et événements. Trois boutiques à Namur, Erpent et Jambes, ouvertes 7 jours sur 7.</p>
+  <div class="acts">
+   <a class="btn w" href="#bouquets">Choisir un bouquet</a>
+   <a class="btn o" href="#boutiques">Nos boutiques</a>
+  </div>
+ </div>
+ <div class="fetes" aria-label="Horaires des fêtes">
+  <b>Horaires des fêtes</b>
+  <div><span>24 et 31 décembre</span><span>8h – 18h</span></div>
+  <div><span>25 déc. et 1er janvier</span><span>10h – 17h</span></div>
+ </div>
+</section>
+
+<section class="msg" id="bouquets" aria-label="À chaque message son bouquet">
+ <div class="wrap">
+  <div>
+   <p class="kick">À chaque message son bouquet</p>
+   <h2 class="quote serif" id="quote" aria-live="polite">« Je t'aime passionnément »</h2>
+   <div class="picker" role="tablist" aria-label="Choisir un message">
+    <button class="pk on" data-k="0" role="tab" aria-selected="true">Je t'aime passionnément<i></i></button>
+    <button class="pk" data-k="1" role="tab" aria-selected="false">Merci pour l'invitation<i></i></button>
+    <button class="pk" data-k="2" role="tab" aria-selected="false">Tu comptes pour moi<i></i></button>
+    <button class="pk" data-k="3" role="tab" aria-selected="false">Tu es exceptionnel·le<i></i></button>
+   </div>
+   <p class="desc" id="desc"></p>
+   <div class="acts"><a class="btn w" href="#commande" id="pickThis">Commander ce bouquet</a></div>
+  </div>
+  <div class="stage" id="stage">
+   <img id="bq" src="img/b-h160.webp" alt="" width="900" height="889">
+   <div class="card" aria-hidden="true"><small>Aroma · Namur</small><p id="cardTxt">Je t'aime passionnément</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s noel" id="noel">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <p class="kick">Noël chez Aroma</p>
+    <h2 class="serif">Couronnes, centres de table et bouquets de fête</h2>
+   </div>
+   <p class="lead">Quelle couronne sera suspendue à votre porte ? Tout est fait à la main dans nos trois boutiques, à emporter ou à faire livrer.</p>
+  </div>
+  <div class="ng">
+   <figure class="t"><img src="img/x-8.webp" alt="Couronne de porte aux pommes de pin, boules rouges et ruban doré" loading="lazy" width="800" height="1000"><figcaption>Couronne de porte<small>Pommes de pin, boules rouges et dorées</small></figcaption></figure>
+   <figure><img src="img/x-144.webp" alt="Jacinthes en bulbe sur rondins de bois" loading="lazy" width="800" height="1067"><figcaption>Jacinthes sur rondin<small>Bulbes, mousse, cannelle</small></figcaption></figure>
+   <figure><img src="img/x-2.webp" alt="Grand bouquet rouge de Noël" loading="lazy" width="800" height="1000"><figcaption>Bouquet rouge<small>Roses, ilex et boules</small></figcaption></figure>
+   <figure class="t"><img src="img/x-9.webp" alt="Couronne blanche, rose et argent" loading="lazy" width="800" height="1000"><figcaption>Couronne givrée<small>Blanc, rose et argent</small></figcaption></figure>
+   <figure><img src="img/x-149.webp" alt="Centre de table sur bûche avec jacinthes et baies rouges" loading="lazy" width="800" height="1000"><figcaption>Centre de table bûche<small>Jacinthes, baies, boules mauves</small></figcaption></figure>
+   <figure><img src="img/x-146.webp" alt="Composition rouge sous cloche en verre" loading="lazy" width="800" height="1000"><figcaption>Sous cloche<small>Fleurs rouges sous verre</small></figcaption></figure>
+  </div>
+  <div class="noel-info">
+   <div><b>Horaires des fêtes</b><p>24 et 31 décembre : 8h à 18h<br>25 décembre et 1er janvier : 10h à 17h</p></div>
+   <div><b>Bons cadeaux</b><p>Offrez une attention florale : le bon se règle en boutique ou à distance.</p></div>
+   <div><b>Commandes à distance</b><p>Vous êtes loin ? Commandez, nous préparons et livrons en région namuroise.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="namur">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <p class="kick">Aroma &amp; Namur</p>
+    <h2 class="serif">Une histoire d'amour depuis 1993</h2>
+    <p class="lead">Nos bouquets ont fait le tour de la ville. Les légendes sont celles de notre série publiée sur Facebook.</p>
+   </div>
+   <div class="rnav"><button id="prev" aria-label="Précédent"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="#111" stroke-width="1.5"/></svg></button><button id="next" aria-label="Suivant"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="#111" stroke-width="1.5"/></svg></button></div>
+  </div>
+  <div class="rail" id="rail">
+   <figure><div class="im"><img src="img/n-103.webp" alt="Bouquet Aroma devant La Bourse" loading="lazy" width="900" height="979"></div><figcaption>Au cœur de Namur, nos fleurs célèbrent l'élégance des lieux.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-104.webp" alt="Bouquet Aroma devant le théâtre" loading="lazy" width="900" height="767"></div><figcaption>Ici, chaque scène inspire nos bouquets à prendre la parole.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-105.webp" alt="Bouquet Aroma devant les lettres NAMUR" loading="lazy" width="900" height="978"></div><figcaption>Et quand la ville s'écrit, nos bouquets lui répondent en couleurs.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-106.webp" alt="Bouquet Aroma au pied d'un buste" loading="lazy" width="900" height="983"></div><figcaption>Sur la pierre de Vérité, où les menteries se racontent, nos fleurs ne disent que la beauté.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-107.webp" alt="Bouquet Aroma au pied d'une fontaine" loading="lazy" width="900" height="800"></div><figcaption>Sous le regard des anges, nos bouquets prennent une touche de magie.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-108.webp" alt="Bouquet Aroma entre deux statues de bronze" loading="lazy" width="900" height="983"></div><figcaption>Même les escargots savent que la patience fait fleurir la beauté.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-109.webp" alt="Bouquet Aroma au bord de la Meuse, citadelle en fond" loading="lazy" width="900" height="983"></div><figcaption>Entre ciel et pierre, la ville nous souffle ses secrets floraux.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-111.webp" alt="Bouquet Aroma devant une façade de restaurant" loading="lazy" width="900" height="983"></div><figcaption>Entre saveurs et parfums, chaque bouquet trouve sa note parfaite.</figcaption></figure>
+   <figure><div class="im"><img src="img/n-112.webp" alt="Bouquet Aroma au confluent" loading="lazy" width="900" height="992"></div><figcaption>Où les eaux se rejoignent, nos inspirations se rencontrent.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="boutiques" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Trois boutiques</p><h2 class="serif">Namur, Erpent et Jambes</h2></div><p class="lead">Ouvert 7 jours sur 7 : le dimanche matin à Erpent et à Jambes.</p></div>
+  <div class="shops" id="shops">
+   <article class="shop" data-sun="0"><div class="im"><img src="img/shop-namur.webp" alt="Boutique Aroma de Namur" loading="lazy" width="800" height="1272"></div><h3>Namur</h3><p class="ad">Rue de l'Ouvrage 6, 5000 Namur</p><p class="st"><i></i><span></span></p><div class="hours"></div></article>
+   <article class="shop" data-sun="1"><div class="im"><img src="img/shop-erpent.webp" alt="Boutique Aroma d'Erpent" loading="lazy" width="800" height="1272"></div><h3>Erpent</h3><p class="ad">Chaussée de Marche 524, 5101 Erpent</p><p class="st"><i></i><span></span></p><div class="hours"></div></article>
+   <article class="shop" data-sun="1"><div class="im"><img src="img/shop-jambes.webp" alt="Boutique Aroma de Jambes" loading="lazy" width="800" height="1136"></div><h3>Jambes</h3><p class="ad">Av. du Bourgmestre Jean Materne 57, 5100 Jambes</p><p class="st"><i></i><span></span></p><div class="hours"></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="histoire" style="background:#fff;border-top:1px solid var(--line)">
+ <div class="wrap story">
+  <div class="ph">
+   <img src="img/fond.webp" alt="Stéphane et Laurence au bord de la Meuse, citadelle de Namur en fond" loading="lazy" width="1000" height="922" style="aspect-ratio:4/5">
+   <img src="img/equipe.webp" alt="L'équipe Aroma en boutique avec un bouquet" loading="lazy" width="900" height="1125" style="aspect-ratio:4/5">
+  </div>
+  <div>
+   <p class="kick">Depuis 1993</p>
+   <h2 class="serif">Plus de 30 ans de fleurs et de bonheur</h2>
+   <blockquote>« Depuis 3 décennies, Stéphane, Laurence et leur équipe mettent leur savoir-faire au service des Namurois. »<cite>Aroma, sur sa page Facebook</cite></blockquote>
+   <div class="svc">
+    <div><b>Bouquets sur mesure</b><span>Pour chaque message, chaque budget</span></div>
+    <div><b>Deuil</b><span>Gerbes et compositions mortuaires</span></div>
+    <div><b>Événements</b><span>Montages floraux pour mariages et entreprises</span></div>
+    <div><b>Plantes &amp; déco</b><span>Plantes, bougies et parfums d'ambiance</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s order" id="commande">
+ <div class="wrap">
+  <div class="head"><div><p class="kick">Commande</p><h2 class="serif">Préparez votre bouquet</h2></div><p class="lead">Choisissez, écrivez votre carte, nous préparons. Retrait en boutique ou livraison en région namuroise.</p></div>
+  <div class="og">
+   <form id="f" novalidate>
+    <fieldset><legend>Bouquet</legend>
+     <div class="opts" id="optB">
+      <label><input type="radio" name="b" value="0" checked><span>Passion</span></label>
+      <label><input type="radio" name="b" value="1"><span>Merci</span></label>
+      <label><input type="radio" name="b" value="2"><span>Tendresse</span></label>
+      <label><input type="radio" name="b" value="3"><span>Exception</span></label>
+      <label><input type="radio" name="b" value="4"><span>Noël</span></label>
+      <label><input type="radio" name="b" value="5"><span>Deuil</span></label>
+     </div>
+    </fieldset>
+    <fieldset><legend>Taille</legend>
+     <div class="opts"><label><input type="radio" name="t" value="Délicat"><span>Délicat</span></label><label><input type="radio" name="t" value="Généreux" checked><span>Généreux</span></label><label><input type="radio" name="t" value="Spectaculaire"><span>Spectaculaire</span></label></div>
+    </fieldset>
+    <div style="margin-bottom:22px"><label class="t" for="carte">Texte de la carte</label><textarea id="carte" maxlength="140">Je t'aime passionnément</textarea><p class="count"><span id="cc">0</span>/140</p></div>
+    <fieldset><legend>Réception</legend>
+     <div class="opts two"><label><input type="radio" name="r" value="Retrait" checked><span>Retrait en boutique</span></label><label><input type="radio" name="r" value="Livraison"><span>Livraison</span></label></div>
+    </fieldset>
+    <fieldset id="fsShop"><legend>Boutique</legend>
+     <div class="opts"><label><input type="radio" name="s" value="Namur" checked><span>Namur</span></label><label><input type="radio" name="s" value="Erpent"><span>Erpent</span></label><label><input type="radio" name="s" value="Jambes"><span>Jambes</span></label></div>
+    </fieldset>
+    <div class="row" id="rowAdr" hidden><div style="grid-column:1/-1"><label class="t" for="adr">Adresse de livraison</label><input id="adr" type="text" placeholder="Rue, numéro, commune"></div></div>
+    <div class="row">
+     <div><label class="t" for="dt">Date</label><input id="dt" type="date"></div>
+     <div><label class="t" for="nm">Votre nom</label><input id="nm" type="text" autocomplete="name"></div>
+    </div>
+    <div class="row">
+     <div><label class="t" for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+     <div><label class="t" for="em">E-mail</label><input id="em" type="email" autocomplete="email"></div>
+    </div>
+    <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn k" type="submit">Envoyer ma commande</button>
+    <p class="small">Maquette : la commande n'est envoyée nulle part.</p>
+    <div class="ok" id="ok"></div>
+   </form>
+   <aside class="recap" aria-label="Récapitulatif">
+    <div class="im"><img id="rImg" src="img/b-h160.webp" alt="" width="900" height="889"></div>
+    <div class="card"><small>Aroma · Namur</small><p id="rCard">Je t'aime passionnément</p></div>
+    <dl>
+     <div><dt>Bouquet</dt><dd id="rB">Passion</dd></div>
+     <div><dt>Taille</dt><dd id="rT">Généreux</dd></div>
+     <div><dt>Réception</dt><dd id="rR">Retrait à Namur</dd></div>
+     <div><dt>Date</dt><dd id="rD">À choisir</dd></div>
+    </dl>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><a href="#top" class="mark"><b>AROMA</b><small>ART HOME FLEURS</small></a><p style="margin-top:16px;max-width:36ch">Fleuriste à Namur depuis 1993. Créations florales, gerbes mortuaires, montages événementiels.</p></div>
+   <div><h4>Contact</h4>+32 81 22 26 60<br>aromanamur@gmail.com</div>
+   <div><h4>Boutiques</h4>Rue de l'Ouvrage 6, Namur<br>Chaussée de Marche 524, Erpent<br>Av. Bourgmestre J. Materne 57, Jambes</div>
+   <div><h4>Horaires</h4>Lun – jeu 9h30 – 18h30<br>Ven 9h30 – 19h · Sam 9h – 19h<br>Dim 10h – 13h (sauf Namur)</div>
+  </div>
+  <p class="legal">AROMA SRL · BCE 0799.824.188 · Maquette réalisée par JoDev Digital, non officielle</p>
+ </div>
+</footer>
+
+<div class="callbar" id="cb"><a class="a" href="#boutiques">Boutiques</a><a class="b" href="#commande">Commander</a></div>
+
+<script>
+(()=>{
+const hd=document.getElementById('hd');const onS=()=>hd.classList.toggle('solid',scrollY>innerHeight*.7);addEventListener('scroll',onS,{passive:true});onS();
+const B=[
+ {img:'b-h160',msg:"Je t'aime passionnément",name:'Passion',bg:'#6e1a2c',d:'Boîte chapeau noire, roses pêche et poudrées, gerbera rose, œillets et orchidée.'},
+ {img:'b-h212',msg:"Merci pour l'invitation",name:'Merci',bg:'#8a2c4b',d:'Boîte rose, gerberas fuchsia, dahlias pompons, lisianthus mauves et hortensia.'},
+ {img:'b-h123',msg:'Tu comptes pour moi',name:'Tendresse',bg:'#40584a',d:'Boîte crème, roses pêche et blanches, gerbera rose et œillets verts.'},
+ {img:'b-h213',msg:'Tu es exceptionnel·le',name:'Exception',bg:'#8e3f17',d:'Boîte kraft, chardons bleus, roses, hortensia rouge et chrysanthèmes verts.'},
+ {img:'x-2',msg:'Joyeux Noël',name:'Noël',bg:'#3a1416',d:'Bouquet rouge de fête : roses, ilex et boules.'},
+ {img:'g-84',msg:'Toutes nos condoléances',name:'Deuil',bg:'#2b2b2a',d:'Composition blanche sur rondin, réalisée sur mesure avec vous.'}
+];
+B.slice(0,4).forEach(b=>{const i=new Image();i.src='img/'+b.img+'.webp'});
+const root=document.documentElement,bq=document.getElementById('bq'),quote=document.getElementById('quote'),desc=document.getElementById('desc'),cardTxt=document.getElementById('cardTxt');
+let cur=0,busy=null;const pks=[...document.querySelectorAll('.pk')];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(k){
+ if(k===cur&&bq.dataset.k)return;cur=k;bq.dataset.k=k;const b=B[k];
+ root.style.setProperty('--scene',b.bg);
+ pks.forEach((p,i)=>{p.classList.toggle('on',i===k);p.setAttribute('aria-selected',i===k)});
+ quote.textContent='« '+b.msg+' »';desc.textContent=b.d;cardTxt.textContent=b.msg;
+ if(RM){bq.src='img/'+b.img+'.webp';return;}
+ busy&&busy.cancel();
+ // le bouquet posé descend et s'efface, le suivant se pose avec un léger rebond
+ busy=bq.animate([{transform:'translateY(0) scale(1)',opacity:1},{transform:'translateY(40px) scale(.94)',opacity:0}],{duration:260,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+ busy.onfinish=()=>{bq.src='img/'+b.img+'.webp';bq.decode?.().catch(()=>{}).finally(()=>{busy=bq.animate([{transform:'translateY(-70px) scale(1.04)',opacity:0},{transform:'translateY(6px) scale(.995)',opacity:1,offset:.7},{transform:'translateY(0) scale(1)',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});});};
+ document.querySelector('.card').animate([{transform:'rotate(4deg) translateY(0)'},{transform:'rotate(7deg) translateY(-8px)'},{transform:'rotate(4deg) translateY(0)'}],{duration:500,easing:'ease-out'});
+}
+pks.forEach((p,i)=>p.addEventListener('click',()=>show(i)));
+show(0);
+document.getElementById('pickThis').addEventListener('click',()=>{const r=document.querySelector('#optB input[value="'+cur+'"]');r.checked=true;document.getElementById('carte').value=B[cur].msg;sync();});
+
+/* rail Namur */
+const rail=document.getElementById('rail');let dn=false,sx=0,sl=0;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dn)rail.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{if(dn){dn=false;rail.classList.remove('drag')}});
+const sw=()=>rail.querySelector('figure').getBoundingClientRect().width+18;
+document.getElementById('next').onclick=()=>rail.scrollBy({left:sw(),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-sw(),behavior:'smooth'});
+
+/* horaires + statut en direct (heure de Bruxelles) */
+const H=[null,[9.5,18.5],[9.5,18.5],[9.5,18.5],[9.5,18.5],[9.5,19],[9,19]];const SUN=[10,13];
+const SPEC={'12-24':[8,18],'12-31':[8,18],'12-25':[10,17],'01-01':[10,17]};
+const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const fmt=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+'h'+(m?String(m).padStart(2,'0'):'')};
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'}));const dow=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+const key=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+document.querySelectorAll('.shop').forEach(s=>{const sun=s.dataset.sun==='1';
+ const rows=[1,2,3,4,5,6,0].map(d=>{const h=d===0?(sun?SUN:null):H[d];return '<div class="'+(d===dow?'today':'')+'"><span>'+days[d]+'</span><span>'+(h?fmt(h[0])+' – '+fmt(h[1]):'Fermé')+'</span></div>'}).join('');
+ s.querySelector('.hours').innerHTML=rows;
+ let h=SPEC[key]||(dow===0?(sun?SUN:null):H[dow]);const open=h&&hh>=h[0]&&hh<h[1];
+ const st=s.querySelector('.st');st.classList.toggle('open',!!open);
+ st.querySelector('span').textContent=open?'Ouvert jusqu\'à '+fmt(h[1]):(h&&hh<h[0]?'Ouvre à '+fmt(h[0]):'Fermé pour le moment');
+});
+
+/* commande (démo) */
+const f=document.getElementById('f'),carte=document.getElementById('carte'),cc=document.getElementById('cc');
+const dt=document.getElementById('dt');const t0=new Date();dt.min=t0.toISOString().slice(0,10);
+function sync(){const b=B[+f.b.value];root.style.setProperty('--scene',b.bg);
+ const ri=document.getElementById('rImg');if(!ri.src.endsWith(b.img+'.webp')){ri.animate([{opacity:1},{opacity:0}],{duration:150}).onfinish=()=>{ri.src='img/'+b.img+'.webp';ri.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+ document.getElementById('rB').textContent=b.name;document.getElementById('rT').textContent=f.t.value;
+ const liv=f.r.value==='Livraison';document.getElementById('fsShop').hidden=liv;document.getElementById('rowAdr').hidden=!liv;
+ document.getElementById('rR').textContent=liv?'Livraison':'Retrait à '+f.s.value;
+ document.getElementById('rCard').textContent=carte.value||'…';cc.textContent=carte.value.length;
+ document.getElementById('rD').textContent=dt.value?new Date(dt.value+'T12:00').toLocaleDateString('fr-BE',{weekday:'long',day:'numeric',month:'long'}):'À choisir';}
+f.addEventListener('input',sync);f.addEventListener('change',e=>{if(e.target.name==='b'){carte.value=B[+f.b.value].msg}sync()});sync();
+f.addEventListener('submit',e=>{e.preventDefault();if(f.site.value)return;const nm=f.querySelector('#nm'),em=f.querySelector('#em');
+ for(const x of [nm,em]){if(!x.value.trim()||(x===em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value))){x.focus();x.style.borderColor='#a33';return}x.style.borderColor=''}
+ const ok=document.getElementById('ok');const n='AR-'+String(Math.floor(Math.random()*9000+1000));
+ ok.innerHTML='<b>Commande '+n+' enregistrée (démonstration).</b><br>Sur le vrai site, la boutique recevrait votre commande par e-mail et vous confirmerait le retrait ou la livraison.';ok.classList.add('on');ok.scrollIntoView({behavior:'smooth',block:'center'})});
+const cb=document.getElementById('cb');new IntersectionObserver(es=>es.forEach(e=>cb.classList.toggle('hide',e.isIntersecting)),{threshold:.05}).observe(document.getElementById('commande'));
+})();
+</script>
+</body>
+</html>
