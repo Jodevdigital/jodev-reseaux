@@ -22,6 +22,7 @@ a{color:inherit}
 /* header like their sign */
 header{position:sticky;top:0;z-index:50;background:var(--sign);color:#fff;border-bottom:1px solid #000}
 .hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo img{display:block;height:26px;width:auto}
 .logo{display:flex;align-items:center;gap:.35em;font-family:'Oswald',sans-serif;font-weight:400;font-size:24px;letter-spacing:.06em;text-decoration:none;line-height:1}
 .logo i{font-style:normal;font-size:.42em;letter-spacing:.12em;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:2px 3px}
 nav{display:flex;gap:28px;font-size:12px}
@@ -36,7 +37,8 @@ nav a:hover{opacity:1}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 52%}
 .intro{background:var(--sign);color:#fff;padding:40px 0 46px}
 .intro .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
-.intro .tag{font-size:12px;color:#aaa}
+.biglogo{width:min(340px,80%);display:block}
+.intro .sub{margin-top:14px;color:#bbb;font-size:15px}
 .intro h1{font-family:'Oswald',sans-serif;font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.12;margin-top:10px}
 .intro .meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:#ccc}
 .intro .meta span{display:flex;align-items:center;gap:8px}
@@ -181,7 +183,7 @@ footer .logo{color:#fff;font-size:20px}
 
 <header>
  <div class="wrap hd">
-  <a class="logo" href="#top">LE <i>PETIT</i> BISTROT</a>
+  <a class="logo" href="#top"><img src="photos/logo-nom.png" alt="Le Petit Bistrot" height="26"></a>
   <nav class="cap"><a href="#ardoise">L'ardoise</a><a href="#indien">Le samedi indien</a><a href="#carte">Café & carte</a><a href="#lieu">Le lieu</a><a href="#resa">Réserver</a></nav>
   <div class="st"><span class="dot" id="dot"></span><span class="t" id="st">…</span></div>
  </div>
@@ -193,14 +195,14 @@ footer .logo{color:#fff;font-size:20px}
 <div class="intro">
  <div class="wrap in">
   <div>
-   <div class="cap tag">Café · Brasserie · Gourmandises</div>
-   <h1>Le café-brasserie de la place Max Lejeune, à Abbeville</h1>
+   <h1><img class="biglogo" src="photos/logo.png" alt="Le Petit Bistrot · boire, lire, manger"></h1>
+   <p class="sub">Café, brasserie et gourmandises, 15 place Max Lejeune à Abbeville.</p>
   </div>
   <div>
    <div class="meta">
-    <span><span class="stars">★★★★★</span> 4,5 · 383 avis Google</span>
+    <span>4,5 sur 5 · 383 avis Google</span>
     <span>Mardi → samedi, 8h30 – 19h</span>
-    <span>Boire · Lire · Manger</span>
+    <span>03 22 24 24 13</span>
    </div>
    <div class="ctas"><a class="btn" href="#ardoise">Voir l'ardoise de la semaine</a><a class="btn ghost" href="#resa">Réserver le midi</a></div>
   </div>
@@ -211,9 +213,8 @@ footer .logo{color:#fff;font-size:20px}
  <div class="wrap">
   <div class="ahead">
    <div>
-    <div class="kick cap">Plats du jour · uniquement le midi</div>
-    <h2>Passez l'éponge sur l'ardoise</h2>
-    <p class="lead">Chaque semaine, le patron réécrit l'ardoise à la main. Frottez-la (souris ou doigt) : la semaine s'efface et la suivante apparaît, exactement comme sur le vrai tableau de la salle.</p>
+    <h2>Les plats du jour</h2>
+    <p class="lead">Uniquement le midi, du mardi au samedi. L'ardoise de la salle est réécrite chaque semaine : frottez-la avec l'éponge pour voir la semaine suivante.</p>
    </div>
   </div>
   <div class="frame">
@@ -243,9 +244,8 @@ footer .logo{color:#fff;font-size:20px}
    <img class="d" src="photos/indien-1.webp" alt="Plat indien et papadum" loading="lazy">
   </div>
   <div>
-   <div class="kick cap">Le samedi midi</div>
-   <h2>Le samedi,<br>le plat est indien.</h2>
-   <p class="lead">Le samedi, l'ardoise change de continent. Les habitués le disent dans leurs avis : « on voyage en mangeant ». Quelques plats indiens déjà passés sur l'ardoise :</p>
+   <h2>Le samedi midi : plat indien</h2>
+   <p class="lead">Le samedi, le plat du jour est un plat indien. Quelques-uns déjà passés sur l'ardoise :</p>
    <ul class="list">
     <li>Poulet Madras <em>samedi 2 déc.</em></li>
     <li>Poulet Korma <em>samedi 12 août</em></li>
@@ -259,9 +259,8 @@ footer .logo{color:#fff;font-size:20px}
 
 <section id="carte">
  <div class="wrap">
-  <div class="kick cap">Café · brasserie · gourmandises</div>
-  <h2>De 8h30 à 19h, toujours quelque chose</h2>
-  <p class="lead">Le café du matin, le plat du jour à midi, une gaufre à 16h, une Tripel Karmeliet en terrasse avant de rentrer.</p>
+  <h2>Café, brasserie, gourmandises</h2>
+  <p class="lead">Ouvert du mardi au samedi, de 8h30 à 19h. Plat du jour le midi, sur place ou à emporter.</p>
   <div class="tabs" role="tablist">
    <button role="tab" aria-selected="true" data-p="p1">Brasserie</button>
    <button role="tab" aria-selected="false" data-p="p2">Gourmandises</button>
@@ -293,30 +292,24 @@ footer .logo{color:#fff;font-size:20px}
 
 <section id="lieu">
  <div class="wrap">
-  <div class="kick cap">Le lieu</div>
-  <h2>Une salle, une véranda, la place devant</h2>
-  <p class="lead">Au cœur d'Abbeville, place Max Lejeune. Une petite salle chaleureuse, une véranda chauffée face à la place, et la terrasse quand le soleil s'y met.</p>
+  <h2>La salle et la véranda</h2>
+  <p class="lead">Place Max Lejeune, en plein centre d'Abbeville : la salle, la véranda sur la place et la terrasse aux beaux jours.</p>
   <div class="lieu" style="margin-top:32px">
    <img src="photos/veranda.webp" alt="La véranda face à la place" loading="lazy">
    <div class="r"><img src="photos/salle.webp" alt="La salle" loading="lazy"><img src="photos/set-table.webp" alt="Le set de table du Petit Bistrot" loading="lazy"></div>
   </div>
-  <div class="badge">
-   <div><b>4,5 / 5</b>383 avis Google</div>
-   <div><b>2022</b>Tripadvisor Travellers' Choice</div>
-   <div><b>Midi</b>plat du jour, sur place ou à emporter</div>
-  </div>
+  <p class="lead" style="margin-top:22px">Tripadvisor Travellers' Choice 2022.</p>
  </div>
 </section>
 
 <section id="avis">
  <div class="wrap">
-  <div class="kick cap">Ils en parlent</div>
-  <h2>Ce que disent les clients</h2>
+  <h2>Avis Google</h2><p style="color:#aaa">4,5 sur 5, 383 avis</p>
   <div class="av">
-   <blockquote><span class="stars">★★★★★</span><br>Les plats indiens sont délicieux, tout comme le risotto au poulet et aux champignons.<cite>Eugénie · Google</cite></blockquote>
-   <blockquote><span class="stars">★★★★★</span><br>Un seul plat du jour, le fish and chips. Je me suis laissé tenter malgré de mauvaises expériences anglaises… Ici il était délicieux.<cite>Denise · Google</cite></blockquote>
-   <blockquote><span class="stars">★★★★★</span><br>Les plats étaient délicieux, préparés avec soin et servis généreusement. Une excellente adresse où l'on se sent bien.<cite>Thom · Google</cite></blockquote>
-   <blockquote><span class="stars">★★★★★</span><br>Endroit agréable, on voyage en mangeant. Les patrons sont très à l'écoute de leurs clients.<cite>Raymond · Google</cite></blockquote>
+   <blockquote>Les plats indiens sont délicieux, tout comme le risotto au poulet et aux champignons.<cite>Eugénie · Google</cite></blockquote>
+   <blockquote>Un seul plat du jour, le fish and chips. Je me suis laissé tenter malgré de mauvaises expériences anglaises… Ici il était délicieux.<cite>Denise · Google</cite></blockquote>
+   <blockquote>Les plats étaient délicieux, préparés avec soin et servis généreusement. Une excellente adresse où l'on se sent bien.<cite>Thom · Google</cite></blockquote>
+   <blockquote>Endroit agréable, on voyage en mangeant. Les patrons sont très à l'écoute de leurs clients.<cite>Raymond · Google</cite></blockquote>
   </div>
  </div>
 </section>
@@ -324,9 +317,8 @@ footer .logo{color:#fff;font-size:20px}
 <section id="resa">
  <div class="wrap rs">
   <div>
-   <div class="kick cap">Le midi, du mardi au samedi</div>
-   <h2>Gardez-vous une table</h2>
-   <p class="lead">Le plat du jour part vite, surtout le samedi. Demandez votre table, on vous confirme par retour.</p>
+   <h2>Réserver une table le midi</h2>
+   <p class="lead">Du mardi au samedi, service du midi. Le Petit Bistrot vous confirme la réservation par e-mail.</p>
    <div class="info">
     <dl>
      <dt>Adresse</dt><dd>15 place Max Lejeune<br>80100 Abbeville</dd>
@@ -350,7 +342,7 @@ footer .logo{color:#fff;font-size:20px}
 
 <footer>
  <div class="wrap ft">
-  <div><a class="logo" href="#top">LE <i>PETIT</i> BISTROT</a><div class="cap" style="font-size:11px;margin-top:8px">Boire · Lire · Manger</div></div>
+  <div><img src="photos/logo.png" alt="Le Petit Bistrot" style="width:150px"></div>
   <div>15 place Max Lejeune, Abbeville · 03 22 24 24 13</div>
   <div>Maquette JoDev Digital</div>
  </div>

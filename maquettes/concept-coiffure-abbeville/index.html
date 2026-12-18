@@ -120,6 +120,18 @@ form .btn{width:100%;justify-content:center;margin-top:22px}
 .hrs .now{font-weight:600}
 .coll{margin-top:28px;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;font-size:15px;color:#444}
 .coll img{width:120px;height:120px;object-fit:cover}
+.logo img{height:30px;width:auto;display:block}
+nav{white-space:nowrap;gap:20px!important}
+.info{margin-top:22px;font-size:15px;color:#555;border-top:1px solid var(--line);padding-top:14px}
+#tarifs{background:#1d1f20;color:#fff}
+#tarifs .lead{color:#aaa}
+.vit{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin-top:30px}
+.glass{position:relative;padding:34px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(255,255,255,.05));border:6px solid #e9e9e6;box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+.glass h3{font-family:'Barlow Condensed';font-weight:600;font-size:34px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.glass .l{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-family:'Barlow Condensed';font-weight:500;font-size:19px;letter-spacing:.02em}
+.glass .l b{font-weight:600;white-space:nowrap}
+.glass .n{font-size:14px;color:#bbb;margin-top:12px}
+@media (max-width:900px){.vit{grid-template-columns:1fr}.glass{padding:22px}.logo img{height:26px}}
 footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
 .ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 
@@ -148,8 +160,8 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
 <body>
 <div class="demo"><b>Maquette de démonstration</b> réalisée par JoDev Digital pour Concept Coiffure · aucune donnée n'est envoyée</div>
 <header><div class="wrap hd">
- <a class="logo" href="#top">CONC<b>E</b>PT COIFFUR<b>E</b></a>
- <nav class="cn"><a href="#top">Le salon</a><a href="#atelier">L'atelier</a><a href="#enfants">Les enfants</a><a href="#boutique">La boutique</a><a href="#rdv">Rendez-vous</a></nav>
+ <a class="logo" href="#top"><img src="photos/logo.png" alt="Concept Coiffure"></a>
+ <nav class="cn"><a href="#top">Le salon</a><a href="#tarifs">Tarifs</a><a href="#atelier">L'atelier</a><a href="#boutique">La boutique</a><a href="#rdv">Rendez-vous</a></nav>
  <div class="open"><span class="dot" id="dot"></span><span class="t" id="st">…</span></div>
 </div></header>
 
@@ -164,11 +176,11 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
    <img src="photos/masculin.webp" alt="L'espace masculin, fauteuils de barbier et engrenages sur la vitrine">
    <div class="panel">
     <div class="cn" style="font-size:13px;opacity:.8">Porte de gauche</div>
-    <h2>Côté <b>masculin</b></h2>
+    <h2>Côté masculin</h2>
     <ul>
      <li>Shampooing, coupe, coiffage</li>
      <li>Barbier à l'ancienne <small>· taille et entretien de barbe</small></li>
-     <li>Coupe aux ciseaux <small>· comme le disent vos clients, « chose rare de nos jours »</small></li>
+     <li>Coupe homme aux ciseaux</li>
      <li>Coupe enfant</li>
     </ul>
     <div class="row"><a class="btn" href="#rdv" data-goto="m">Prendre rendez-vous</a><button class="btn line back" type="button">← Revenir sur le parvis</button></div>
@@ -178,7 +190,7 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
    <img src="photos/feminin.webp" alt="L'espace féminin et ses bacs à shampooing">
    <div class="panel">
     <div class="cn" style="font-size:13px;opacity:.8">Porte de droite</div>
-    <h2>Côté <b>féminin</b></h2>
+    <h2>Côté féminin</h2>
     <ul>
      <li>Shampooing, coupe, coiffage</li>
      <li>Couleur et soin <small>· mèches, couleurs franches</small></li>
@@ -189,11 +201,32 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
    </div>
   </div>
   <div class="hint">
-   <div><h1>Le salon du parvis Saint-Vulfran</h1><p>Deux vitrines, deux portes. Choisissez la vôtre.</p></div>
+   <div><h1>Concept Coiffure, salon de coiffure à Abbeville</h1><p>24 parvis Saint-Vulfran · masculin, féminin, barbier · avec ou sans rendez-vous</p></div>
    <div class="pick"><button data-s="m" type="button">Masculin</button><button data-s="f" type="button">Féminin</button></div>
   </div>
  </div>
 </div>
+
+<section id="tarifs">
+ <div class="wrap">
+  <h2 class="t">Tarifs</h2>
+  <p class="lead">Les tarifs affichés sur les vitrines du salon.</p>
+  <div class="vit">
+   <div class="glass"><h3>Masculin</h3>
+    <div class="l"><span>Shampooing + coupe + coiffage</span><b>20 €</b></div>
+    <h3 style="margin-top:26px">Barbier</h3><p class="n">à l'ancienne</p>
+   </div>
+   <div class="glass"><h3>Féminin</h3>
+    <div class="l"><span>Shampooing + coupe + coiffage</span><b>30 €*</b></div>
+    <div class="l"><span>Couleur + soin + shampooing + coupe + coiffage</span><b>58 €</b></div>
+    <div class="l"><span>Permanente + soin + shampooing + coupe + coiffage</span><b>58 €</b></div>
+    <div class="l"><span>Shampooing + coiffage</span><b>18 €</b></div>
+    <div class="l"><span>Couleur + soin + shampooing + coiffage</span><b>46 €</b></div>
+    <p class="n">Devis gratuit sur simple demande · * cheveux courts, supplément cheveux longs</p>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section id="atelier">
  <div class="wrap atel">
@@ -203,37 +236,29 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
    <img src="photos/enseigne-fer.webp" alt="L'enseigne Concept Coiffure en fer forgé" loading="lazy">
   </div>
   <div>
-   <div class="kick cn">L'atelier</div>
-   <h2 class="t">Bois brut, métal<br>et <b>engrenages</b></h2>
-   <p class="lead">Des meubles en bois de palette, une enseigne en fer découpé, des engrenages jusque sur les vitrines : chez Concept Coiffure, le décor a été fait comme un atelier. Et on vous y sert un petit café pendant la coupe.</p>
-   <div class="facts">
-    <div><b>4,6 / 5</b>101 avis Google</div>
-    <div><b>Avec ou sans</b>rendez-vous</div>
-    <div><b>Label Qualité</b>Toute-Belle</div>
-    <div><b>Devis gratuit</b>sur simple demande</div>
-   </div>
+   <h2 class="t">Le salon</h2>
+   <p class="lead">Bois de palette, enseigne en fer découpé, engrenages sur les vitrines et un coin barbier. Un café vous est proposé pendant la coupe.</p>
+   <p class="info">Label Qualité Toute-Belle · Devis gratuit sur simple demande · Café offert</p>
   </div>
  </div>
 </section>
 
 <section id="enfants">
  <div class="wrap">
-  <div class="kick cn">Les petits clients</div>
-  <h2 class="t">Même les enfants<br>qui ont <b>peur</b> en ressortent fiers</h2>
-  <p class="lead">C'est ce qui revient le plus souvent dans vos avis : la patience avec les enfants.</p>
+  <h2 class="t">Les enfants</h2>
+  <p class="lead">Coupes enfants, garçons et filles, avec le temps qu'il faut.</p>
   <div class="kids">
-   <blockquote><span class="stars">★★★★★</span><br>Un grand merci pour votre patience, votre douceur et votre sympathie avec mon fils aujourd'hui. Il était très paniqué à l'idée de se faire couper les cheveux…<cite>Élodie · Google</cite></blockquote>
-   <blockquote><span class="stars">★★★★★</span><br>J'y suis allée pour mes petits-enfants : un véritable cocon, des coiffeuses géniales avec les enfants et super professionnelles.<cite>Carole · Google</cite></blockquote>
-   <blockquote><span class="stars">★★★★★</span><br>Venue au salon pour ma petite puce de 5 ans et demi, rouquine aux yeux bleus et cheveux bouclés. Elle est juste magnifique.<cite>Émilie · Google</cite></blockquote>
+   <blockquote>Un grand merci pour votre patience, votre douceur et votre sympathie avec mon fils aujourd'hui. Il était très paniqué à l'idée de se faire couper les cheveux…<cite>Élodie · Google</cite></blockquote>
+   <blockquote>J'y suis allée pour mes petits-enfants : un véritable cocon, des coiffeuses géniales avec les enfants et super professionnelles.<cite>Carole · Google</cite></blockquote>
+   <blockquote>Venue au salon pour ma petite puce de 5 ans et demi, rouquine aux yeux bleus et cheveux bouclés. Elle est juste magnifique.<cite>Émilie · Google</cite></blockquote>
   </div>
  </div>
 </section>
 
 <section id="boutique">
  <div class="wrap">
-  <div class="kick cn">La boutique du salon</div>
-  <h2 class="t">On vient pour une coupe,<br>on repart avec <b>un sac</b></h2>
-  <p class="lead">Sacs, pochettes, boucles d'oreilles, pinces à chignon, porte-clés et les soins Sweo : une vraie petite boutique, à côté des fauteuils.</p>
+  <h2 class="t">La boutique</h2>
+  <p class="lead">Sacs, pochettes, boucles d'oreilles, pinces à chignon, porte-clés et soins Sweo, en vente au salon.</p>
   <div class="bq">
    <figure class="big"><img src="photos/boutique-meuble.webp" alt="" loading="lazy"><figcaption>Le meuble boutique</figcaption></figure>
    <figure class="tall"><img src="photos/sac-vert.webp" alt="" loading="lazy"><figcaption>Sacs</figcaption></figure>
@@ -248,8 +273,7 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
 
 <section id="avis">
  <div class="wrap">
-  <div class="kick cn">Ils en parlent</div>
-  <h2 class="t">« Mon <b>nouveau</b> salon »</h2>
+  <h2 class="t">Avis Google</h2><p class="lead">4,6 sur 5, 101 avis</p>
   <div class="av">
    <blockquote>Super salon, un accueil chaleureux et agréable. La coupe homme se fait aux ciseaux, chose rare de nos jours.<cite>Kevin · Google</cite></blockquote>
    <blockquote>Salon au top, les coiffeuses super sympa et très compétentes, de vraies artistes. Je recommande aussi bien femme qu'homme.<cite>Francine · Google</cite></blockquote>
@@ -262,9 +286,8 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
 <section id="rdv">
  <div class="wrap rs">
   <div>
-   <div class="kick cn">Avec ou sans rendez-vous</div>
-   <h2 class="t">Réservez <b>votre</b> fauteuil</h2>
-   <p class="lead">Choisissez votre côté, votre prestation et votre créneau. Le salon vous confirme par retour.</p>
+   <h2 class="t">Horaires et rendez-vous</h2>
+   <p class="lead">Avec ou sans rendez-vous. Pour réserver, choisissez votre côté, la prestation et le créneau : le salon vous confirme par e-mail.</p>
    <div class="hrs" id="hrs" style="margin-top:26px"></div>
    <div class="coll"><img src="photos/collegiale.webp" alt="La collégiale Saint-Vulfran, en face du salon" loading="lazy"><div><b>24 parvis Saint-Vulfran, Abbeville</b><br>Juste en face de la collégiale.<br>03 22 24 83 25</div></div>
   </div>
@@ -281,7 +304,7 @@ footer{background:#121212;color:#8a8a8a;padding:44px 0 70px;font-size:13px}
 </section>
 
 <footer><div class="wrap ft">
- <a class="logo" href="#top">CONC<b>E</b>PT COIFFUR<b>E</b></a>
+ <a class="logo" href="#top"><img src="photos/logo.png" alt="Concept Coiffure"></a>
  <div>24 parvis Saint-Vulfran, 80100 Abbeville · 03 22 24 83 25</div>
  <div>Maquette JoDev Digital</div>
 </div></footer>
