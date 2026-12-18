@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>L'essentiel de l'auto · Nettoyage & esthétique automobile · Chauny</title>
+<meta name="description" content="Centre de nettoyage et d'esthétique automobile à Chauny depuis 2018 : intérieur, extérieur, polissage, traitement céramique, cuirs, pressing des sièges.">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0e0e0f;--asphalte:#1a1b1d;--gris:#8d8f94;--clair:#f3f2ef;--rouge:#e1251b;--trait:#ffffff1f;--cond:'Barlow Condensed',sans-serif;--txt:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--noir);color:var(--clair);font:400 1rem/1.6 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.k{font:700 .8rem/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--rouge)}
+h2{font:italic 900 clamp(2.4rem,5.4vw,4.6rem)/.92 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--rouge)}
+
+/* en-tête */
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:.9rem 4vw;background:linear-gradient(#0e0e0fee,#0e0e0f00)}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.logo b{display:grid;place-items:center;width:2.1rem;height:2.4rem;background:var(--rouge);font:italic 900 1.9rem/1 var(--cond);color:#fff;transform:skewX(-8deg)}
+.logo span{font:italic 800 1.25rem/.9 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.logo small{display:block;font:500 .62rem/1.3 var(--txt);letter-spacing:.2em;color:var(--gris);font-style:normal}
+nav.menu{display:flex;gap:1.8rem;font:500 .9rem var(--txt)}
+nav.menu a{text-decoration:none;color:#d8d6d2}
+nav.menu a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--rouge);color:#fff;border:0;border-radius:2px;padding:.75rem 1.2rem;font:700 .95rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s, background .2s}
+.btn:hover{background:#c71d14}.btn:active{transform:scale(.97)}
+
+/* sortie d'atelier */
+#sortie{position:relative;height:600vh}
+.scene{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4vw;padding:5.5rem 4vw 2rem;overflow:hidden}
+.scene .gauche{max-width:560px}
+.scene h1{font:italic 900 clamp(3rem,6.6vw,6.4rem)/.86 var(--cond);text-transform:uppercase;letter-spacing:-.015em;margin:.9rem 0 1.2rem}
+.scene h1 em{color:var(--rouge);font-style:italic}
+.scene .intro{color:#cfccc6;max-width:34em}
+.notes{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.3rem 0 1.8rem}
+.notes span{border:1px solid var(--trait);padding:.38rem .75rem;font-size:.85rem;color:#e6e3de}
+.notes b{color:#fff}
+.fiche{border-top:1px solid var(--trait);padding-top:1.1rem}
+.fiche .lbl{font:600 .72rem/1 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.fiche .voit{display:flex;align-items:baseline;gap:1rem;margin:.45rem 0 1rem}
+.fiche .voit strong{font:italic 800 clamp(1.7rem,2.6vw,2.3rem)/1 var(--cond);text-transform:uppercase}
+.fiche .voit .num{font:700 1rem var(--cond);color:var(--gris);letter-spacing:.08em}
+.puces{display:flex;gap:.4rem;flex-wrap:wrap}
+.puces button{width:46px;height:34px;border:1px solid var(--trait);background:none;cursor:pointer;position:relative;overflow:hidden;padding:0}
+.puces button img{width:100%;height:100%;object-fit:cover;opacity:.45;transition:opacity .25s}
+.puces button[aria-current=true]{border-color:var(--rouge)}
+.puces button[aria-current=true] img,.puces button:hover img{opacity:1}
+.indice{margin-top:1rem;font-size:.82rem;color:var(--gris)}
+.cadre{position:relative;height:calc(100svh - 7.5rem);aspect-ratio:1000/1488;max-width:46vw;background:#000;box-shadow:0 30px 80px #000a}
+.cadre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity}
+.cadre img:first-child{opacity:1}
+.cadre .src{position:absolute;right:.6rem;bottom:.6rem;z-index:3;font-size:.7rem;color:#fff;background:#0009;padding:.2rem .5rem}
+.cadre .barre{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:#ffffff22}
+.cadre .barre i{display:block;height:100%;width:0;background:var(--rouge)}
+
+/* prestations */
+section{padding:7rem 0}
+.presta-tete{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
+.presta-tete p{color:#c9c6c0}
+.prestas{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}
+.presta{position:relative;aspect-ratio:3/4.6;overflow:hidden;background:#000}
+.presta img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.presta:hover img{transform:scale(1.05)}
+.presta div{position:absolute;inset:auto 0 0 0;padding:1.1rem;background:linear-gradient(#0000,#000d 45%)}
+.presta h3{font:italic 800 1.5rem/1 var(--cond);text-transform:uppercase}
+.presta p{font-size:.86rem;color:#d6d3cd;margin-top:.35rem}
+.presta .n{position:absolute;top:.8rem;left:.9rem;font:700 .8rem var(--cond);letter-spacing:.14em;color:#fff;background:var(--rouge);padding:.2rem .45rem}
+.enseigne{margin-top:2.2rem;display:flex;gap:2.4rem;flex-wrap:wrap;color:#bdbab4;font-size:.95rem}
+.enseigne b{color:#fff;font-weight:600}
+
+/* avant après */
+.clair{background:var(--clair);color:var(--noir)}
+.clair .k{color:var(--rouge)}
+.av-tete{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+.av-tete p{max-width:30em;color:#4b4a47}
+.avgrille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.av{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-touch-callout:none}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.av .avant{clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.av.on .avant{clip-path:inset(0 0 0 0)}
+.av .tag{position:absolute;top:.8rem;left:.8rem;z-index:2;font:700 .78rem/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:.42rem .6rem;background:#fff;color:var(--noir);transition:background .3s,color .3s}
+.av.on .tag{background:var(--noir);color:#fff}
+.av .leg{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1rem;background:linear-gradient(#0000,#000c);color:#fff;font-size:.88rem;display:flex;justify-content:space-between;gap:1rem;align-items:end}
+.av .leg b{font:italic 800 1.15rem/1 var(--cond);text-transform:uppercase;display:block}
+.av .leg small{opacity:.8;white-space:nowrap}
+
+/* atelier */
+.atelier{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:.8rem;align-items:stretch}
+.atelier figure{position:relative;overflow:hidden;background:#000}
+.atelier img{width:100%;height:100%;object-fit:cover}
+.atelier figcaption{position:absolute;left:.7rem;bottom:.6rem;font-size:.76rem;background:#000a;padding:.2rem .5rem}
+.atelier .txt{padding:1rem 0 1rem 1.6rem;display:flex;flex-direction:column;justify-content:center}
+.atelier .txt p{color:#c9c6c0;margin-top:1rem}
+.atelier .txt ul{list-style:none;margin-top:1.2rem;display:grid;gap:.5rem}
+.atelier .txt li{padding-left:1.2rem;position:relative;color:#e2dfd9}
+.atelier .txt li:before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:2px;background:var(--rouge)}
+
+/* avis */
+.avis{display:grid;grid-template-columns:.8fr 2fr;gap:4rem}
+.note-g{font:italic 900 7rem/.8 var(--cond)}
+.note-g small{display:block;font:400 .95rem/1.4 var(--txt);font-style:normal;color:var(--gris);margin-top:1rem}
+.etoiles{color:var(--rouge);letter-spacing:.15em;margin-top:.8rem}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.carte{border:1px solid var(--trait);padding:1.4rem}
+.carte p{color:#e2dfd9}
+.carte cite{display:block;margin-top:.9rem;font:600 .78rem var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-style:normal}
+
+/* infos + dépôt */
+.infos{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:start}
+.horaires{margin-top:1.6rem;border-top:1px solid var(--trait)}
+.horaires div{display:flex;justify-content:space-between;padding:.62rem 0;border-bottom:1px solid var(--trait);font-size:.95rem}
+.horaires div.auj{color:#fff;font-weight:600}
+.horaires div.auj span:first-child:before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--rouge);margin-right:.5rem;vertical-align:.1em}
+.horaires span:last-child{color:#cfccc6}
+.contact{margin-top:1.6rem;display:grid;gap:.4rem}
+.contact a{text-decoration:none;border-bottom:1px solid var(--trait);width:max-content}
+.depot{background:var(--asphalte);padding:2rem;border-top:4px solid var(--rouge)}
+.depot h3{font:italic 900 2.2rem/1 var(--cond);text-transform:uppercase}
+.depot .sub{color:var(--gris);font-size:.9rem;margin:.4rem 0 1.4rem}
+.depot fieldset{border:0;margin-bottom:1.1rem}
+.depot legend,.depot label>span{display:block;font:600 .72rem/1 var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:.55rem}
+.choix{display:flex;flex-wrap:wrap;gap:.4rem}
+.choix label{cursor:pointer}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix span{display:block;border:1px solid #ffffff2e;padding:.5rem .8rem;font-size:.9rem;transition:background .2s,border-color .2s}
+.choix input:checked+span{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.choix input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
+.depot input[type=text],.depot input[type=tel],.depot input[type=date],.depot select,.depot textarea{width:100%;background:#0e0e0f;border:1px solid #ffffff2e;color:#fff;padding:.7rem .75rem;font:400 1rem var(--txt);border-radius:0;color-scheme:dark}
+.depot textarea{min-height:70px;resize:vertical}
+.depot .err{color:#ff8a80;font-size:.85rem;min-height:1.2em;margin:.3rem 0 .6rem}
+.depot .demo{font-size:.78rem;color:var(--gris);margin-top:.8rem}
+.bon{display:none;background:#f6f4ef;color:#141414;padding:1.6rem 1.6rem 1.3rem;position:relative;font-size:.95rem}
+.bon.vu{display:block;animation:pose .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pose{from{transform:translateY(14px) rotate(-1.2deg);opacity:0}to{transform:none;opacity:1}}
+.bon .entete{display:flex;justify-content:space-between;align-items:start;border-bottom:2px solid #141414;padding-bottom:.8rem;margin-bottom:1rem}
+.bon .entete b{font:italic 900 1.6rem/1 var(--cond);text-transform:uppercase}
+.bon .entete small{font:700 .8rem var(--cond);letter-spacing:.1em}
+.bon dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem}
+.bon dt{font-weight:600;color:#555;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;padding-top:.1rem}
+.bon .tampon{position:absolute;right:1.4rem;top:4.6rem;border:3px solid var(--rouge);color:var(--rouge);font:italic 900 1.1rem/1 var(--cond);text-transform:uppercase;padding:.4rem .6rem;transform:rotate(-9deg);opacity:.85}
+.bon .pied{margin-top:1.2rem;font-size:.8rem;color:#666;border-top:1px dashed #999;padding-top:.7rem}
+.bon button{margin-top:1rem;background:none;border:1px solid #141414;padding:.5rem .9rem;font:700 .85rem var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+
+footer.bas{border-top:1px solid var(--trait);padding:2rem 0;color:var(--gris);font-size:.84rem}
+footer.bas .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:980px){
+  nav.menu{display:none}
+  #sortie{height:520vh}
+  .scene{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:1rem;padding:4.4rem 0 1rem}
+  .cadre{order:-1;height:56svh;max-width:none;width:100%;aspect-ratio:auto;box-shadow:none}
+  .scene .gauche{padding:0 5vw;max-width:none}
+  .scene h1{font-size:2.5rem;margin:.5rem 0 .6rem}
+  .scene .intro,.notes{display:none}
+  .fiche{padding-top:.7rem}
+  .fiche .voit{margin:.3rem 0 .7rem}
+  .indice{display:none}
+  section{padding:4.5rem 0}
+  .presta-tete,.avis,.infos{grid-template-columns:1fr;gap:1.6rem}
+  .prestas{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
+  .presta{scroll-snap-align:start}
+  .avgrille{grid-template-columns:1fr 1fr}
+  .atelier{grid-template-columns:1fr 1fr}
+  .atelier .txt{grid-column:1/-1;padding:1rem 0 0}
+  .atelier figure{aspect-ratio:3/4}
+  .cartes{grid-template-columns:1fr}
+  .note-g{font-size:5rem}
+}
+@media (max-width:560px){
+  .avgrille{grid-template-columns:1fr}
+  .ch{grid-template-columns:1fr}
+  .depot{padding:1.4rem}
+  header.top{background:#0e0e0f;padding:.7rem 4vw}
+  header.top .btn{padding:.6rem .8rem;font-size:.85rem}
+  header.top .long{display:none}
+  .logo span{font-size:1.05rem}
+  .logo b{width:1.8rem;height:2rem;font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#sortie" aria-label="L'essentiel de l'auto, accueil"><b>E</b><span>L'essentiel de l'auto<small>CHAUNY</small></span></a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#prestations">Prestations</a><a href="#avant-apres">Avant / après</a><a href="#atelier">L'atelier</a><a href="#avis">Avis</a><a href="#infos">Infos</a>
+  </nav>
+  <a class="btn" href="#depot"><span class="long">Prendre </span>rendez-vous</a>
+</header>
+
+<main>
+<section id="sortie" aria-label="Les voitures à la sortie de l'atelier" style="padding:0">
+  <div class="scene">
+    <div class="gauche">
+      <p class="k">Nettoyage & esthétique automobile · Chauny · depuis 2018</p>
+      <h1>Elle repart d'ici <em>comme neuve.</em></h1>
+      <p class="intro">Intérieur, extérieur, polissage, traitement céramique, cuirs et pressing des sièges : chaque voiture est préparée à la main dans notre atelier du 36 rue Locarno.</p>
+      <div class="notes"><span><b>4,9 ★</b> · 51 avis Google</span><span><b>100 %</b> recommandent · Facebook</span></div>
+      <div class="fiche">
+        <div class="lbl">Sortie d'atelier</div>
+        <div class="voit"><strong id="nomVoit">DS 4</strong><span class="num" id="numVoit">01 / 06</span></div>
+        <div class="puces" id="puces" role="tablist" aria-label="Choisir une voiture"></div>
+        <p class="indice">Faites défiler : la façade ne bouge pas, ce sont les voitures qui sortent.</p>
+      </div>
+    </div>
+    <div class="cadre" id="cadre">
+      <span class="src">Photos : page Facebook de L'essentiel de l'auto</span>
+      <span class="barre"><i id="barre"></i></span>
+    </div>
+  </div>
+</section>
+
+<section id="prestations">
+  <div class="wrap">
+    <div class="presta-tete">
+      <div><p class="k">Nos prestations</p><h2>Du tapis de sol <em>au vernis.</em></h2></div>
+      <p>Une voiture prêtée, un chien qui perd ses poils, six ans de trajets : on reprend tout, de l'aspiration jusqu'à la protection céramique de la carrosserie.</p>
+    </div>
+    <div class="prestas">
+      <article class="presta"><span class="n">01</span><img src="photos/av-tapis-apres.webp" alt="Habitacle nettoyé, tapis de sol à neuf" loading="lazy"><div><h3>Intérieur complet</h3><p>Aspiration, plastiques, vitres, tapis et coffre.</p></div></article>
+      <article class="presta"><span class="n">02</span><img src="photos/av-siege-apres.webp" alt="Siège clair après pressing" loading="lazy"><div><h3>Pressing des sièges</h3><p>Taches, poils incrustés, odeurs : les tissus retrouvent leur couleur.</p></div></article>
+      <article class="presta"><span class="n">03</span><img src="photos/cuir-jaguar.webp" alt="Sièges cuir beige d'une Jaguar" loading="lazy"><div><h3>Traitement des cuirs</h3><p>Nettoyage doux et nourrissant pour les cuirs clairs comme foncés.</p></div></article>
+      <article class="presta"><span class="n">04</span><img src="photos/lampe.webp" alt="Carrosserie noire inspectée à la lampe" loading="lazy"><div><h3>Polissage</h3><p>Micro-rayures et voile terne effacés, contrôlés à la lampe.</p></div></article>
+      <article class="presta"><span class="n">05</span><img src="photos/perlant.webp" alt="Gouttes d'eau qui perlent sur une carrosserie traitée" loading="lazy"><div><h3>Traitement céramique</h3><p>L'eau perle, la saleté accroche moins, la brillance dure.</p></div></article>
+    </div>
+    <div class="enseigne"><span><b>Centre de nettoyage</b> de véhicules</span><span><b>Revalorisation</b> et esthétique</span><span><b>Boutique</b> entretien et pneumatiques</span></div>
+  </div>
+</section>
+
+<section id="avant-apres" class="clair">
+  <div class="wrap">
+    <div class="av-tete">
+      <div><p class="k">Avant / après</p><h2>Les vraies voitures <em>de nos clients.</em></h2></div>
+      <p>Chaque photo vient de l'atelier. Appuyez (ou restez appuyé sur téléphone) sur une photo pour voir l'état de la voiture à son arrivée.</p>
+    </div>
+    <div class="avgrille" id="avgrille">
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-tapis-apres.webp" alt="Peugeot, tapis conducteur après nettoyage" loading="lazy"><img class="avant" src="photos/av-tapis-avant.webp" alt="Peugeot, tapis conducteur avant nettoyage" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Peugeot</b>Plancher conducteur</span><small>Appuyez</small></div></div>
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-siege-apres.webp" alt="Siège clair après pressing" loading="lazy"><img class="avant" src="photos/av-siege-avant.webp" alt="Siège clair taché avant pressing" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Siège tissu clair</b>Pressing et détachage</span><small>Appuyez</small></div></div>
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-audi-apres.webp" alt="Audi A3, habitacle après nettoyage" loading="lazy"><img class="avant" src="photos/av-audi-avant.webp" alt="Audi A3, habitacle avant nettoyage" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Audi A3</b>Intérieur complet</span><small>Appuyez</small></div></div>
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-peugeot-apres.webp" alt="Peugeot 2008, habitacle après nettoyage" loading="lazy"><img class="avant" src="photos/av-peugeot-avant.webp" alt="Peugeot 2008, habitacle avant nettoyage" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Peugeot 2008</b>Tapis et moquettes</span><small>Appuyez</small></div></div>
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-phare-apres.webp" alt="Optique de phare rénovée" loading="lazy"><img class="avant" src="photos/av-phare-avant.webp" alt="Optique de phare jaunie avant rénovation" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Optique de phare</b>Rénovation</span><small>Appuyez</small></div></div>
+      <div class="av" tabindex="0" role="button" aria-pressed="false"><img src="photos/av-cuir-apres.webp" alt="Hyundai Tucson, sièges avant après nettoyage" loading="lazy"><img class="avant" src="photos/av-cuir-avant.webp" alt="Hyundai Tucson, sièges arrière encombrés avant nettoyage" loading="lazy"><span class="tag">Après</span><div class="leg"><span><b>Hyundai Tucson</b>Sièges et habitacle</span><small>Appuyez</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap atelier">
+    <figure><img src="photos/atelier-porsche.webp" alt="Porsche noire dans l'atelier" loading="lazy"><figcaption>L'atelier, rue Locarno</figcaption></figure>
+    <figure><img src="photos/atelier-fiat.webp" alt="Fiat 500 bleue dans l'atelier" loading="lazy"><figcaption>Fiat 500, sortie d'atelier</figcaption></figure>
+    <figure><img src="photos/moto-2.webp" alt="Moto custom noire préparée" loading="lazy"><figcaption>Les motos aussi</figcaption></figure>
+    <div class="txt">
+      <p class="k">L'atelier</p>
+      <h2>Citadine, SUV, <em>moto ou collection.</em></h2>
+      <p>De la petite citadine au SUV familial, de la Jaguar de collection à la moto custom : chaque véhicule passe à l'intérieur, à l'abri, entre les mains de la même équipe.</p>
+      <ul><li>Lavage intérieur ou extérieur</li><li>Polissage et traitement céramique</li><li>Traitement des cuirs, pressing des sièges</li><li>Revalorisation avant une revente</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="avis" style="border-top:1px solid var(--trait)">
+  <div class="wrap avis">
+    <div>
+      <p class="k">Avis clients</p>
+      <div class="note-g" style="margin-top:1rem">4,9<small>sur 5 · 51 avis Google<br>100 % de recommandations sur Facebook (31 avis)</small></div>
+      <div class="etoiles" aria-hidden="true">★★★★★</div>
+    </div>
+    <div class="cartes">
+      <blockquote class="carte"><p>« Ma voiture est comme neuve malgré ses 6 ans. L'intérieur est nickel malgré les poils de mon chien. Le gérant est très sympa et conseille parfaitement. »</p><cite>Laura B. · Google</cite></blockquote>
+      <blockquote class="carte"><p>« Travail exceptionnel alors qu'il y avait des poils de chiens très incrustés. J'ai retrouvé ma voiture comme neuve rapidement. »</p><cite>Justine B. · Google</cite></blockquote>
+      <blockquote class="carte"><p>« Superbe prestation sur ma C4 Citroën de 5 ans. Cela lui a redonné une deuxième jeunesse. Très professionnel. »</p><cite>Bob M. · Google</cite></blockquote>
+      <blockquote class="carte"><p>« Ma voiture est un peu âgée et je retrouve mon intérieur comme neuf. Rapport qualité prix, je recommande vivement. »</p><cite>Laurie S. · Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="background:#121214">
+  <div class="wrap infos">
+    <div>
+      <p class="k">Infos pratiques</p>
+      <h2>36 rue Locarno, <em>Chauny.</em></h2>
+      <div class="horaires" id="horaires">
+        <div data-j="1"><span>Lundi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="2"><span>Mardi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="3"><span>Mercredi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="4"><span>Jeudi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="5"><span>Vendredi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="6"><span>Samedi</span><span>9h – 12h · 14h – 18h</span></div>
+        <div data-j="0"><span>Dimanche</span><span>Fermé</span></div>
+      </div>
+      <div class="contact">
+        <a href="tel:+33640590900">06 40 59 09 00</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=L%27Essentiel+de+l%27Auto+36+Rue+Locarno+02300+Chauny" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+      </div>
+    </div>
+
+    <div id="depot">
+      <form class="depot" id="form" novalidate>
+        <h3>Prendre rendez-vous</h3>
+        <p class="sub">Choisissez votre véhicule et ce qu'il lui faut : on vous confirme le créneau.</p>
+        <fieldset><legend>Véhicule</legend>
+          <div class="choix">
+            <label><input type="radio" name="veh" value="Citadine" checked><span>Citadine</span></label>
+            <label><input type="radio" name="veh" value="Berline / break"><span>Berline / break</span></label>
+            <label><input type="radio" name="veh" value="SUV / monospace"><span>SUV / monospace</span></label>
+            <label><input type="radio" name="veh" value="Utilitaire"><span>Utilitaire</span></label>
+            <label><input type="radio" name="veh" value="Moto"><span>Moto</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Prestations</legend>
+          <div class="choix" id="prest">
+            <label><input type="checkbox" value="Intérieur complet" checked><span>Intérieur complet</span></label>
+            <label><input type="checkbox" value="Lavage extérieur"><span>Lavage extérieur</span></label>
+            <label><input type="checkbox" value="Pressing des sièges"><span>Pressing des sièges</span></label>
+            <label><input type="checkbox" value="Cuirs"><span>Cuirs</span></label>
+            <label><input type="checkbox" value="Polissage"><span>Polissage</span></label>
+            <label><input type="checkbox" value="Traitement céramique"><span>Traitement céramique</span></label>
+            <label><input type="checkbox" value="Rénovation des phares"><span>Phares</span></label>
+          </div>
+        </fieldset>
+        <div class="ch">
+          <label><span>Jour de dépôt</span><input type="date" id="date" required></label>
+          <label><span>Créneau</span><select id="creneau"><option>Matin (9h – 12h)</option><option>Après-midi (14h – 18h)</option></select></label>
+        </div>
+        <div class="ch">
+          <label><span>Nom</span><input type="text" id="nom" autocomplete="name" required></label>
+          <label><span>Téléphone</span><input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <label><span>Un détail à signaler ? (facultatif)</span><textarea id="msg" placeholder="Poils d'animaux, tache sur un siège, odeur…"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Envoyer la demande</button>
+        <p class="demo">Démonstration : aucune donnée n'est envoyée depuis cette page.</p>
+      </form>
+      <div class="bon" id="bon" aria-live="polite">
+        <div class="entete"><b>Bon de dépôt</b><small id="bonNum">N° 0000</small></div>
+        <dl id="bonDl"></dl>
+        <span class="tampon">Demande reçue</span>
+        <p class="pied">L'essentiel de l'auto · 36 rue Locarno, 02300 Chauny · démonstration, rien n'a été envoyé.</p>
+        <button type="button" id="encore">Nouvelle demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bas"><div class="wrap"><span>L'essentiel de l'auto · Nettoyage et esthétique automobile · Chauny</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+
+<script>
+/* ---------- sortie d'atelier : la façade reste, les voitures changent ---------- */
+const voitures=[
+  ['sortie-ds4','DS 4'],['sortie-clio-rs','Clio R.S. jaune'],['sortie-mercedes','Mercedes break'],
+  ['sortie-clio','Renault Clio'],['sortie-tesla','Tesla Model Y'],['sortie-bmw','BMW Hot Wheels']];
+const cadre=document.getElementById('cadre'),puces=document.getElementById('puces'),nom=document.getElementById('nomVoit'),num=document.getElementById('numVoit'),barre=document.getElementById('barre'),sortie=document.getElementById('sortie');
+const ref=cadre.querySelector('.src');
+const imgs=voitures.map(([f,n],i)=>{const im=new Image();im.src='photos/'+f+'.webp';im.alt=n+' devant l\'atelier, après son passage';im.decoding='async';im.style.opacity=i?0:1;cadre.insertBefore(im,ref);return im});
+voitures.forEach(([f,n],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',n);b.innerHTML=`<img src="photos/${f}.webp" alt="">`;
+  b.addEventListener('click',()=>{const r=sortie.offsetTop,max=sortie.offsetHeight-innerHeight;scrollTo({top:r+max*(i/(voitures.length-1)),behavior:'smooth'})});puces.appendChild(b)});
+const btns=[...puces.children];let cur=-1;
+function maj(){const r=sortie.getBoundingClientRect(),max=sortie.offsetHeight-innerHeight;
+  const t=Math.min(1,Math.max(0,-r.top/max)),p=t*(voitures.length-1);
+  /* la voiture i apparaît en fondu au-dessus des précédentes : la façade, alignée, ne bouge pas */
+  imgs.forEach((im,i)=>{if(i===0)return;const a=Math.min(1,Math.max(0,(p-(i-0.5))/0.42));im.style.opacity=a.toFixed(3)});
+  barre.style.width=(t*100)+'%';
+  const k=Math.min(voitures.length-1,Math.floor(p+0.29));if(k!==cur){cur=k;nom.textContent=voitures[k][1];num.textContent=String(k+1).padStart(2,'0')+' / '+String(voitures.length).padStart(2,'0');btns.forEach((b,j)=>b.setAttribute('aria-current',j===k))}}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{maj();tick=false})}},{passive:true});addEventListener('resize',maj);maj();
+
+/* ---------- avant / après : appuyer pour voir l'arrivée ---------- */
+document.querySelectorAll('.av').forEach(c=>{const tag=c.querySelector('.tag');
+  const on=()=>{c.classList.add('on');tag.textContent='Avant';c.setAttribute('aria-pressed','true')},off=()=>{c.classList.remove('on');tag.textContent='Après';c.setAttribute('aria-pressed','false')};
+  c.addEventListener('pointerdown',e=>{on();c.setPointerCapture&&c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointerup',off);c.addEventListener('pointercancel',off);c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
+  c.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();c.classList.contains('on')?off():on()}});
+  c.addEventListener('contextmenu',e=>e.preventDefault());});
+
+/* ---------- horaires : jour courant ---------- */
+const j=new Date().getDay();document.querySelector(`#horaires [data-j="${j}"]`)?.classList.add('auj');
+
+/* ---------- prise de rendez-vous (démo) ---------- */
+const f=document.getElementById('form'),bon=document.getElementById('bon'),err=document.getElementById('err'),dI=document.getElementById('date');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let d0=new Date();d0.setDate(d0.getDate()+1);if(d0.getDay()===0)d0.setDate(d0.getDate()+1);dI.min=iso(new Date());dI.value=iso(d0);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  const n=f.nom.value.trim(),t=f.tel.value.replace(/\s/g,''),ps=[...document.querySelectorAll('#prest input:checked')].map(i=>i.value);
+  if(!n){err.textContent='Indiquez votre nom.';return}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(t)){err.textContent='Indiquez un numéro de téléphone valide.';return}
+  if(!ps.length){err.textContent='Choisissez au moins une prestation.';return}
+  if(!dI.value){err.textContent='Choisissez un jour.';return}
+  const dd=new Date(dI.value+'T12:00');if(dd.getDay()===0){err.textContent='L\'atelier est fermé le dimanche : choisissez un autre jour.';return}
+  const jour=dd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const veh=f.querySelector('input[name=veh]:checked').value,m=f.msg.value.trim();
+  document.getElementById('bonNum').textContent='N° '+String(Math.floor(1000+Math.random()*8999));
+  document.getElementById('bonDl').innerHTML=`<dt>Client</dt><dd>${esc(n)}</dd><dt>Véhicule</dt><dd>${esc(veh)}</dd><dt>Dépôt</dt><dd>${esc(jour)}, ${esc(f.creneau.value.toLowerCase())}</dd><dt>Travaux</dt><dd>${ps.map(esc).join(', ')}</dd>${m?`<dt>Note</dt><dd>${esc(m.slice(0,160))}</dd>`:''}`;
+  f.style.display='none';bon.classList.add('vu');bon.scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('encore').addEventListener('click',()=>{bon.classList.remove('vu');f.reset();dI.value=iso(d0);f.style.display=''});
+</script>
+</body>
+</html>
