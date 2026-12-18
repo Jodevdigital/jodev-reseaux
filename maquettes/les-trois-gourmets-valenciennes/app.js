@@ -13,15 +13,15 @@ status();setInterval(status,60000);
 const sec=document.querySelector('#signature');const hd=$('#hd'),mbar=$('#mbar'),resa=$('#resa');
 addEventListener('scroll',()=>{hd.classList.toggle('is-solid',scrollY>40);const r=resa.getBoundingClientRect(),g=sec.getBoundingClientRect();mbar.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0)&&!(g.top<10&&g.bottom>innerHeight))},{passive:true});
 // signature plate
-const ids=['183','187','185','152','181','056','017'];const plate=$('#plate');
+const ids=['183','187','185','152','181','056'];const plate=$('#plate');
 const imgs=ids.map((id,i)=>{const im=new Image();im.src='img/rig/'+id+'.webp';im.alt='';im.decoding='async';if(i>1)im.loading='lazy';plate.appendChild(im);return im});
 $('#sigT').textContent=ids.length;
 let tgt=0,cur=0;
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function prog(){const r=sec.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
-function draw(p){const f=p*(ids.length-1),i=Math.floor(f),t=f-i;const hold=.45;const e=t<hold?0:(t-hold)/(1-hold);const ee=e*e*(3-2*e);
- imgs.forEach((im,k)=>{let o=0;if(k===i)o=1;else if(k===i+1)o=ee;im.style.opacity=o;im.style.zIndex=k===i+1?2:1;
-  im.style.transform=red?'none':`rotate(${(p*36-18+k*7).toFixed(2)}deg) scale(${(1+ (k===i?ee*.04:(1-ee)*.04)).toFixed(3)})`});
+function draw(p){const f=p*(ids.length-1),i=Math.min(ids.length-1,Math.floor(f)),t=f-i;const hold=.4;const e=t<hold?0:(t-hold)/(1-hold);const ee=e*e*(3-2*e);
+ imgs.forEach((im,k)=>{let o=0,r=0,s=1;if(k===i){o=1;r=p*20;}else if(k===i+1){o=ee;r=p*20-(1-ee)*28;s=1+(1-ee)*.05;}
+  im.style.opacity=o;im.style.zIndex=k===i+1?2:1;im.style.transform=red?'none':`rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`});
  $('#sigN').textContent=Math.min(ids.length,Math.round(f)+1);}
 function tick(){tgt=prog();cur+= (tgt-cur)*.12;if(Math.abs(tgt-cur)<.0005)cur=tgt;draw(cur);requestAnimationFrame(tick)}
 draw(0);requestAnimationFrame(tick);
