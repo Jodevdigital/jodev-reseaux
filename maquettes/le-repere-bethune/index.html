@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Repère · Restaurant face au beffroi, Grand-Place de Béthune</title>
+<meta name="description" content="Le Repère, estaminet au 20 Grand-Place de Béthune, face au beffroi. Cuisine maison, frites fraîches au gras de bœuf, midi et soir.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d110f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/vue.jpg">
+<link rel="preload" as="image" href="img/vue-cadre.webp">
+<style>
+:root{--night:#0d110f;--green:#1d3a2b;--deep:#14251c;--gold:#d9b45a;--gold2:#ecd9a4;--cream:#f4eee2;--paper:#faf7f0;--ink:#191a17;--mute:#6b665c;--line:#e3dac8;--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.08}
+.h2{font-size:clamp(30px,4vw,46px)}
+.lead{color:var(--mute);font-size:17px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease,background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#17140c}
+.btn-gold:hover{background:#e6c46c}
+.btn-line{border:1px solid rgba(236,217,164,.45);color:var(--gold2)}
+.btn-line:hover{border-color:var(--gold2)}
+.btn-dark{background:var(--deep);color:var(--cream)}
+.btn-dark:hover{background:var(--green)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;height:68px;display:flex;align-items:center;transition:background .3s ease,box-shadow .3s ease;background:linear-gradient(180deg,rgba(13,17,15,.72),rgba(13,17,15,0))}
+.top.solid{background:rgba(13,17,15,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(236,217,164,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top .logo{height:30px;width:auto;opacity:0;transition:opacity .3s ease}
+.top.solid .logo{opacity:1}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a{color:var(--cream);text-decoration:none;font-size:14px;opacity:.85}
+.top nav a:hover{opacity:1}
+.top .btn{height:40px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;background:var(--night);color:var(--cream);min-height:100svh;display:grid;grid-template-columns:1fr auto;overflow:hidden}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:110px 56px 60px max(24px,calc((100vw - 1180px)/2));max-width:720px;position:relative;z-index:2}
+.hero-txt .logo-big{width:min(330px,72%);height:auto;margin-bottom:38px}
+.hero h1{font-size:clamp(36px,4.1vw,58px);margin-bottom:20px;max-width:15ch}
+.hero p{color:rgba(244,238,226,.78);font-size:18px;max-width:40ch;margin-bottom:32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:38px;font-size:14px;color:rgba(244,238,226,.66)}
+.facts b{color:var(--gold2);font-weight:500}
+.window{position:relative;height:100svh;aspect-ratio:4/5;overflow:hidden}
+.window .bg,.window .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.window .bg{transform:scale(1.08)}
+.window::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,var(--night),rgba(13,17,15,0));z-index:3;pointer-events:none}
+.window .cap{position:absolute;right:18px;bottom:16px;z-index:4;font-size:12px;color:rgba(244,238,226,.7);background:rgba(13,17,15,.45);padding:5px 10px;border-radius:3px;backdrop-filter:blur(6px)}
+
+/* strip */
+.strip{background:var(--deep);color:var(--gold2);font-size:14px;letter-spacing:.02em}
+.strip .wrap{display:flex;justify-content:space-between;gap:18px;padding:16px 0;flex-wrap:wrap}
+.strip span{display:flex;align-items:center;gap:10px}
+.strip span::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+
+/* suggestion */
+.sugg{padding:96px 0 90px;background:var(--paper)}
+.sugg .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
+.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2b;margin-bottom:14px}
+.plat{border-top:2px solid var(--ink);padding-top:26px;margin-top:30px}
+.plat h3{font-size:clamp(34px,4vw,50px)}
+.plat .desc{color:var(--mute);font-size:18px;margin-top:6px}
+.plat .price{display:flex;align-items:baseline;gap:16px;margin-top:22px;flex-wrap:wrap}
+.plat .price b{font-family:var(--serif);font-size:54px;font-weight:500;line-height:1}
+.plat .price small{color:var(--mute);font-size:15px}
+.douceur{margin-top:26px;background:var(--cream);border-left:3px solid var(--gold);padding:16px 20px;font-size:15px}
+.douceur b{font-weight:600}
+.sugg .ctas{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.past{background:#fff;border:1px solid var(--line);border-radius:4px}
+.past h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:18px 22px;border-bottom:1px solid var(--line)}
+.past li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.past li:last-child{border-bottom:0}
+.past li span{color:var(--mute);font-size:13px;display:block}
+.past li em{font-style:normal;font-weight:600;white-space:nowrap}
+
+/* showcase */
+.show{background:var(--night);color:var(--cream);position:relative}
+.show-in{position:relative;height:calc(var(--n) * 85svh + 100svh)}
+.show-sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.show-list{display:flex;flex-direction:column;justify-content:center;padding:90px 56px 50px max(24px,calc((100vw - 1180px)/2))}
+.show-list .label{color:var(--gold)}
+.show-list h2{margin-bottom:34px}
+.dish{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding:16px 0;border-top:1px solid rgba(236,217,164,.14);opacity:.42;transition:opacity .4s ease;text-align:left;width:100%}
+.dish:last-of-type{border-bottom:1px solid rgba(236,217,164,.14)}
+.dish .no{font-size:13px;color:var(--gold);padding-top:6px;font-variant-numeric:tabular-nums}
+.dish h3{font-size:clamp(22px,2.2vw,29px)}
+.dish p{grid-column:2;font-size:14.5px;color:rgba(244,238,226,.7);max-height:0;overflow:hidden;transition:max-height .45s ease}
+.dish.on{opacity:1}
+.dish.on p{max-height:80px}
+.show-note{margin-top:26px;font-size:14px;color:rgba(244,238,226,.6)}
+.show-pics{position:relative;overflow:hidden;background:#000}
+.show-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.show-pics img.on{opacity:1;transform:scale(1)}
+.show-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:3}
+.show-bar i{display:block;height:100%;width:0;background:var(--gold)}
+
+/* lieu */
+.lieu{padding:100px 0;background:var(--cream)}
+.lieu .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:12px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.03)}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,17,15,.72);color:var(--cream);font-size:13px;padding:6px 10px;border-radius:3px}
+.mosaic .a{grid-row:1/3}
+.mosaic .d{grid-column:2/4}
+.beers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.beer{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px 20px;display:flex;justify-content:space-between;align-items:baseline}
+.beer b{font-family:var(--serif);font-size:22px;font-weight:500}
+.beer span{color:var(--mute);font-size:14px}
+
+/* reservation */
+.resa{padding:100px 0;background:var(--paper)}
+.resa .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.step{margin-bottom:24px}
+.step>span{display:block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days button{border:1px solid var(--line);border-radius:4px;padding:9px 0;text-align:center;font-size:13px;line-height:1.2;transition:all .15s ease}
+.days button b{display:block;font-size:18px;font-family:var(--serif);font-weight:500}
+.days button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.days button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid var(--line);border-radius:4px;padding:12px;font-size:15px;text-align:left}
+.seg button small{display:block;color:var(--mute);font-size:12.5px}
+.seg button[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);background:#f3f6f3}
+.count{display:flex;align-items:center;gap:16px}
+.count button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:20px}
+.count output{font-family:var(--serif);font-size:30px;min-width:2ch;text-align:center}
+.field{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field input{height:48px;border:1px solid var(--line);border-radius:4px;padding:0 14px;font:inherit;font-size:16px;background:var(--paper)}
+.field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.recap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.recap p{font-size:15px}
+.recap p b{font-weight:600}
+.fetes{margin-top:28px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.fetes li{list-style:none;display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.fetes li:last-child{border-bottom:0}
+.fetes li b{font-weight:600}
+
+/* cadeau */
+.gift{background:var(--deep);color:var(--cream);padding:100px 0;overflow:hidden}
+.gift .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.gift .pic{border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.gift .pic img{width:100%;height:100%;object-fit:cover}
+.gift .label{color:var(--gold)}
+.gift p.lead{color:rgba(244,238,226,.75)}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
+.amounts button{height:46px;min-width:76px;padding:0 16px;border:1px solid rgba(236,217,164,.35);border-radius:4px;color:var(--gold2);font-size:16px;font-weight:500}
+.amounts button[aria-pressed=true]{background:var(--gold);color:#17140c;border-color:var(--gold)}
+.gift input{width:100%;max-width:420px;height:48px;border-radius:4px;border:1px solid rgba(236,217,164,.35);background:rgba(255,255,255,.04);color:var(--cream);padding:0 14px;font:inherit;font-size:16px}
+.gift input::placeholder{color:rgba(244,238,226,.45)}
+.ticket{margin:22px 0 26px;max-width:420px;border:1px solid rgba(236,217,164,.5);border-radius:6px;padding:18px 20px;background:linear-gradient(135deg,#1f3d2d,#173022);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket small{display:block;color:rgba(236,217,164,.75);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ticket strong{font-family:var(--serif);font-size:22px;font-weight:500}
+.ticket em{font-style:normal;font-family:var(--serif);font-size:34px;color:var(--gold)}
+
+/* infos */
+.infos{padding:90px 0 120px;background:var(--paper)}
+.infos .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+.infos h3{font-size:24px;margin-bottom:12px}
+.infos p,.infos li{font-size:16px;color:#3c3a34;list-style:none}
+.infos li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+.infos a{font-weight:600}
+footer{background:var(--night);color:rgba(244,238,226,.6);font-size:13px;padding:34px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:34px;width:auto}
+
+/* toast + mobile bar */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;border-radius:6px;font-size:14.5px;max-width:min(520px,calc(100% - 32px));z-index:60;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+
+@media (max-width:980px){
+  .top nav a:not(.btn){display:none}
+  .top .logo{opacity:1;height:26px}
+  .top{background:rgba(13,17,15,.94)}
+  .hero{display:block;min-height:0}
+  .hero-txt{padding:96px 22px 30px;max-width:none}
+  .hero-txt .logo-big{display:none}
+  .hero h1{font-size:34px}
+  .hero p{font-size:16.5px;margin-bottom:22px}
+  .facts{margin-top:22px;font-size:13px}
+  .window{height:auto;width:100%;aspect-ratio:4/5}
+  .window::before{display:none}
+  .strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px}
+  .sugg{padding:64px 0}
+  .sugg .grid,.resa .grid,.gift .grid{grid-template-columns:1fr;gap:36px}
+  .plat .price b{font-size:44px}
+  .show-in{height:auto}
+  .show-sticky{position:relative;height:auto;display:block}
+  .show-list{padding:64px 22px 10px}
+  .dish{opacity:1}
+  .dish p{max-height:none}
+  .dish .ph{grid-column:1/3;margin:10px 0 6px;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+  .dish .ph img{width:100%;height:100%;object-fit:cover}
+  .show-pics{display:none}
+  .lieu,.resa,.gift{padding:64px 0}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px 200px}
+  .mosaic .a{grid-row:auto;grid-column:1/3}
+  .mosaic .d{grid-column:1/3}
+  .beers{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .field{grid-template-columns:1fr}
+  .infos .grid{grid-template-columns:1fr;gap:30px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,17,15,.96);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s ease}
+  .mbar.on{transform:none}
+  .mbar .btn{justify-content:center;height:48px}
+  .toast{bottom:86px}
+  footer{padding-bottom:100px}
+}
+@media (min-width:981px){.dish .ph{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" aria-label="Le Repère, accueil"><img class="logo" src="img/logo.webp" alt="Le Repère" width="939" height="296"></a>
+    <nav>
+      <a href="#suggestion">Cette semaine</a>
+      <a href="#assiettes">La carte</a>
+      <a href="#lieu">Le lieu</a>
+      <a href="#cadeau">Carte cadeau</a>
+      <a href="#infos">Infos</a>
+      <a class="btn btn-gold" href="#reserver">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Le Repère">
+  <div class="hero-txt">
+    <img class="logo-big" src="img/logo.webp" alt="Le Repère, estaminet à Béthune" width="939" height="296">
+    <h1>Une table face au beffroi de Béthune</h1>
+    <p>Cuisine maison, frites fraîches au gras de bœuf et bières pression belges, au 20 Grand-Place. Midi et soir.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#reserver">Réserver une table</a>
+      <a class="btn btn-line" href="tel:+33321528233">03 21 52 82 33</a>
+    </div>
+    <div class="facts">
+      <span><b>Midi</b> 12h – 14h</span>
+      <span><b>Soir</b> 19h – 22h</span>
+      <span><b>Dimanche</b> midi</span>
+    </div>
+  </div>
+  <div class="window" id="win">
+    <img class="bg" id="winbg" src="img/vue.jpg" alt="" aria-hidden="true">
+    <img class="fg" id="winfg" src="img/vue-cadre.webp" alt="La vue depuis la fenêtre du Repère : le beffroi de Béthune et la Grand-Place">
+    <span class="cap">La vue depuis notre salle</span>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">
+  <span>Face au beffroi</span><span>Fait maison</span><span>Frites fraîches au gras de bœuf</span><span>Bières belges à la pression</span>
+</div></div>
+
+<section class="sugg" id="suggestion">
+  <div class="wrap grid">
+    <div>
+      <div class="label">Le midi, du mardi au vendredi</div>
+      <h2 class="h2">La suggestion de la semaine</h2>
+      <div class="plat">
+        <h3>Tartiflette</h3>
+        <p class="desc">au reblochon gratiné</p>
+        <div class="price"><b>16,90 €</b><small>uniquement le midi, du mardi au vendredi</small></div>
+        <div class="douceur">Ajoutez le <b>Café Douceur</b>, un café et 3 mignardises sucrées : <b>19,90 € au total</b>.</div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#reserver" data-service="midi">Réserver pour ce midi</a>
+      </div>
+    </div>
+    <div class="past">
+      <h4>Les semaines précédentes</h4>
+      <ul>
+        <li><div>Blanquette de veau<span>accompagnée de riz</span></div><em>16,90 €</em></li>
+        <li><div>Roll chicken<span>sauce paprika, frites et salade</span></div><em>16,90 €</em></li>
+        <li><div>Boudin blanc<span>compote de pomme, frites fraîches au gras de bœuf</span></div><em>16,90 €</em></li>
+        <li><div>Le couscous<span>3 viandes du Repère</span></div><em>16,90 €</em></li>
+        <li><div>Boudin noir<span>de la Boucherie Deguillemont, Vaudricourt</span></div><em>16,90 €</em></li>
+        <li><div>Pressé de volaille<span>sauce champignons, frites fraîches</span></div><em>16,90 €</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="assiettes">
+  <div class="show-in" id="showIn" style="--n:5">
+    <div class="show-sticky">
+      <div class="show-list">
+        <div class="label">Dans les assiettes</div>
+        <h2 class="h2">Ce qui sort de la cuisine</h2>
+        <button class="dish on" data-i="0"><span class="no">01</span><h3>Le boudin noir et sa purée</h3><p>Boudin de la Boucherie Deguillemont à Vaudricourt, purée maison, oignons nouveaux.</p><div class="ph"><img src="img/boudin.jpg" alt="Boudin noir et purée servis au Repère" ></div></button>
+        <button class="dish" data-i="1"><span class="no">02</span><h3>Le mijoté et sa Brugse Zot</h3><p>Viande longuement mijotée, frites fraîches, une Brugse Zot à la pression à côté.</p><div class="ph"><img src="img/mijote.jpg" alt="Plat mijoté, frites et Brugse Zot pression" ></div></button>
+        <button class="dish" data-i="2"><span class="no">03</span><h3>Le gratiné, œuf au plat</h3><p>Fromage gratiné au four, œuf au plat, frites fraîches et salade.</p><div class="ph"><img src="img/gratine.jpg" alt="Plat gratiné avec œuf au plat, frites et salade" ></div></button>
+        <button class="dish" data-i="3"><span class="no">04</span><h3>La pièce de bœuf sur planche</h3><p>Frites fraîches au gras de bœuf, sauce maison, et un verre de rouge.</p><div class="ph"><img src="img/boeuf.jpg" alt="Pièce de bœuf sur planche avec frites" ></div></button>
+        <button class="dish" data-i="4"><span class="no">05</span><h3>Le poisson du moment</h3><p>Dressé à l'assiette, sauce onctueuse et légumes.</p><div class="ph"><img src="img/poisson.jpg" alt="Assiette de poisson du Repère" ></div></button>
+        <p class="show-note">Toutes les photos ont été prises au Repère.</p>
+      </div>
+      <div class="show-pics" id="pics">
+        <img class="on" src="img/boudin.jpg" alt="" style="object-position:50% 55%">
+        <img src="img/mijote.jpg" alt="" style="object-position:50% 60%">
+        <img src="img/gratine.jpg" alt="" style="object-position:50% 50%">
+        <img src="img/boeuf.jpg" alt="" style="object-position:40% 60%">
+        <img src="img/poisson.jpg" alt="" style="object-position:50% 50%">
+        <div class="show-bar"><i id="bar"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lieu" id="lieu">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="label">20 Grand-Place</div>
+        <h2 class="h2">Un estaminet, une équipe</h2>
+      </div>
+      <p class="lead">Lustre, banquette capitonnée, mur de briques et vue sur la place : la salle se prête aussi bien au déjeuner rapide qu'aux grandes tablées.</p>
+    </div>
+    <div class="mosaic">
+      <figure class="a"><img src="img/salle.jpg" alt="La salle du Repère avec son lustre et sa longue banquette"  style="object-position:50% 40%"><figcaption>La salle</figcaption></figure>
+      <figure><img src="img/lune.jpg" alt="Applique en forme de lune dorée" ><figcaption>Les détails</figcaption></figure>
+      <figure><img src="img/cuisine.jpg" alt="Casseroles en cuisine"  style="object-position:50% 60%"><figcaption>En cuisine</figcaption></figure>
+      <figure class="d"><img src="img/equipe.jpg" alt="L'équipe du Repère"  style="object-position:50% 45%"><figcaption>L'équipe du Repère</figcaption></figure>
+    </div>
+    <div class="beers">
+      <div class="beer"><b>Brugse Zot</b><span>6° · pression</span></div>
+      <div class="beer"><b>Queue de Charrue</b><span>6,6° · pression</span></div>
+      <div class="beer"><b>Bon Secours</b><span>8° · pression</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="wrap grid">
+    <div>
+      <div class="label">Réservation</div>
+      <h2 class="h2">Votre table en trente secondes</h2>
+      <p class="lead" style="margin-top:14px">Choisissez le jour, le service et le nombre de couverts. Précisez si vous souhaitez une table près des fenêtres, face au beffroi.</p>
+      <ul class="fetes" aria-label="Horaires des fêtes">
+        <li><span>24 décembre</span><b>Ouvert le midi</b></li>
+        <li><span>25 décembre</span><b>Fermé</b></li>
+        <li><span>1er janvier</span><b>Midi et soir</b></li>
+        <li><span>Pendant les fêtes</span><b>Toute la carte habituelle</b></li>
+      </ul>
+    </div>
+    <form class="panel" id="resa" novalidate>
+      <div class="step"><span>Jour</span><div class="days" id="days"></div></div>
+      <div class="step"><span>Service</span>
+        <div class="seg" id="svc">
+          <button type="button" data-v="midi" aria-pressed="true">Le midi<small>12h – 14h</small></button>
+          <button type="button" data-v="soir" aria-pressed="false">Le soir<small>19h – 22h</small></button>
+        </div>
+      </div>
+      <div class="step"><span>Couverts</span>
+        <div class="count"><button type="button" id="minus" aria-label="Retirer un couvert">−</button><output id="cov">2</output><button type="button" id="plus" aria-label="Ajouter un couvert">+</button></div>
+      </div>
+      <div class="step"><span>Vos coordonnées</span>
+        <div class="field"><input id="nom" autocomplete="name" placeholder="Nom" aria-label="Nom"><input id="tel" type="tel" autocomplete="tel" placeholder="Téléphone" aria-label="Téléphone"></div>
+      </div>
+      <div class="recap"><p id="recap">—</p><button class="btn btn-gold" type="submit">Demander la table</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="gift" id="cadeau">
+  <div class="wrap grid">
+    <div class="pic"><img src="img/carte-cadeau.jpg" alt="La carte cadeau du Repère, verte et dorée, avec ses nœuds"  style="object-position:50% 60%"></div>
+    <div>
+      <div class="label">À glisser sous le sapin</div>
+      <h2 class="h2">La carte cadeau du Repère</h2>
+      <p class="lead" style="margin-top:14px">Un repas face au beffroi, à offrir. Choisissez le montant et le prénom : la carte vous attend au Repère.</p>
+      <div class="amounts" id="amts">
+        <button type="button" data-v="30" aria-pressed="false">30 €</button>
+        <button type="button" data-v="50" aria-pressed="true">50 €</button>
+        <button type="button" data-v="80" aria-pressed="false">80 €</button>
+        <button type="button" data-v="100" aria-pressed="false">100 €</button>
+      </div>
+      <input id="pour" maxlength="28" placeholder="Pour qui ? (prénom)" aria-label="Prénom de la personne">
+      <div class="ticket" aria-live="polite"><div><small>Le Repère · carte cadeau</small><strong id="tName">Pour …</strong></div><em id="tAmt">50 €</em></div>
+      <button class="btn btn-gold" id="giftBtn" type="button">Commander la carte</button>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="label">Infos pratiques</div>
+    <h2 class="h2">Au 20 Grand-Place, au pied du beffroi</h2>
+    <div class="grid">
+      <div><h3>Adresse</h3><p>Le Repère<br>20 Grand-Place<br>62400 Béthune</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=Le+Rep%C3%A8re+20+Grand-Place+B%C3%A9thune" target="_blank" rel="noopener">Itinéraire</a></p></div>
+      <div><h3>Service</h3><ul><li><span>Le midi</span><span>12h – 14h</span></li><li><span>Le soir</span><span>19h – 22h</span></li><li><span>Le dimanche</span><span>midi</span></li></ul></div>
+      <div><h3>Contact</h3><p><a href="tel:+33321528233">03 21 52 82 33</a></p><p style="margin-top:8px;color:var(--mute)">Réservation par téléphone ou directement ici.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="img/logo.webp" alt="Le Repère" width="939" height="296"><span>Maquette réalisée par JoDev Digital. Démonstration : rien n'est envoyé depuis cette page.</span></div></footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-line" href="tel:+33321528233">Appeler</a><a class="btn btn-gold" href="#reserver">Réserver</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4200)};
+
+/* header + mobile bar */
+const top=$('#top'),mbar=$('#mbar');
+const onS=()=>{const y=scrollY;top.classList.toggle('solid',y>innerHeight*.55);mbar.classList.toggle('on',y>innerHeight*.7)};
+addEventListener('scroll',onS,{passive:true});onS();
+
+/* window parallax: the town moves behind the window frame */
+const win=$('#win'),bg=$('#winbg'),fg=$('#winfg');
+let tx=0,ty=0,cx=0,cy=0,t0=performance.now();
+if(!reduce){
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
+  const loop=(now)=>{
+    const r=win.getBoundingClientRect();
+    const p=Math.min(Math.max(-r.top/(r.height||1),0),1);
+    const idle=(now-t0)/1000;
+    const ix=Math.sin(idle*.55)*.35,iy=Math.cos(idle*.4)*.2; // slow drift so it lives on phones too
+    cx+=((tx||ix)-cx)*.06;cy+=((ty||iy)-cy)*.06;
+    const s=1.08+p*.1;
+    bg.style.transform=`translate3d(${cx*-26}px,${cy*-16+p*40}px,0) scale(${s})`;
+    fg.style.transform=`translate3d(${cx*6}px,${cy*4+p*-10}px,0) scale(${1+p*.03})`;
+    requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
+
+/* dish showcase driven by scroll (desktop) */
+const showIn=$('#showIn'),dishes=$$('.dish'),pics=$$('#pics img'),bar=$('#bar');
+let cur=0;const set=i=>{if(i===cur)return;cur=i;dishes.forEach((d,k)=>d.classList.toggle('on',k===i));pics.forEach((p,k)=>p.classList.toggle('on',k===i))};
+const desk=matchMedia('(min-width:981px)');
+const onShow=()=>{if(!desk.matches)return;const r=showIn.getBoundingClientRect();const tot=r.height-innerHeight;const p=Math.min(Math.max(-r.top/tot,0),.999);set(Math.floor(p*dishes.length));bar.style.width=(p*100)+'%'};
+addEventListener('scroll',onShow,{passive:true});onShow();
+dishes.forEach((d,i)=>d.addEventListener('click',()=>{if(!desk.matches)return;const r=showIn.getBoundingClientRect();const tot=r.height-innerHeight;scrollTo({top:scrollY+r.top+tot*(i+.5)/dishes.length,behavior:reduce?'auto':'smooth'})}));
+
+/* reservation demo */
+const fmtD=new Intl.DateTimeFormat('fr-FR',{weekday:'short'}),fmtL=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const days=$('#days');let day=null,svc='midi',cov=2;
+const closed=d=>d.getMonth()===11&&d.getDate()===25;
+for(let k=0;k<7;k++){const d=new Date();d.setDate(d.getDate()+k);const b=document.createElement('button');b.type='button';b.innerHTML=`${k===0?'Auj.':fmtD.format(d).replace('.','')}<b>${d.getDate()}</b>`;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',fmtL.format(d));if(closed(d)){b.disabled=true;b.title='Fermé le 25 décembre'}b.onclick=()=>{day=d;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};days.appendChild(b);if(day===null&&!closed(d)){day=d;b.setAttribute('aria-pressed','true')}}
+const evening24=()=>day&&day.getMonth()===11&&day.getDate()===24;
+$$('#svc button').forEach(b=>b.onclick=()=>{svc=b.dataset.v;$$('#svc button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+$('#minus').onclick=()=>{cov=Math.max(1,cov-1);upd()};$('#plus').onclick=()=>{cov=Math.min(20,cov+1);upd()};
+function upd(){$('#cov').textContent=cov;let msg=`<b>${fmtL.format(day)}</b>, ${svc==='midi'?'le midi':'le soir'}, ${cov} couvert${cov>1?'s':''}`;if(svc==='soir'&&evening24())msg+=' · le 24, ouvert le midi seulement';$('#recap').innerHTML=msg}
+upd();
+$$('[data-service]').forEach(a=>a.addEventListener('click',()=>{const b=$('#svc button[data-v=midi]');b.click()}));
+$('#resa').addEventListener('submit',e=>{e.preventDefault();if(svc==='soir'&&evening24()){toast('Le 24 décembre, Le Repère est ouvert le midi seulement.');return}if(!$('#nom').value.trim()){$('#nom').focus();toast('Indiquez votre nom pour la réservation.');return}toast('Démo : rien n’est envoyé. Sur votre vrai site, la demande arrive directement au Repère.')});
+
+/* gift card demo */
+let amt=50;$$('#amts button').forEach(b=>b.onclick=()=>{amt=+b.dataset.v;$$('#amts button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#tAmt').textContent=amt+' €'});
+$('#pour').addEventListener('input',e=>{const v=e.target.value.trim();$('#tName').textContent=v?'Pour '+v:'Pour …'});
+$('#giftBtn').onclick=()=>toast('Démo : rien n’est envoyé. Sur votre vrai site, la commande de carte cadeau arrive au Repère.');
+})();
+</script>
+</body>
+</html>
