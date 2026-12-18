@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Cantina · Bar à tapas & restaurant basque · Chauny</title>
+<meta name="description" content="La Cantina, bar à tapas et restaurant basque au 3 impasse Fouquet à Chauny : planches, pintxos, Cantina Dip's, sangria, mojitos, rhums et vins du monde, terrasse et soirées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Special+Elite&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nuit:#141211; --nuit-2:#1f1b19; --brique:#2a2220; --creme:#f4ede3; --piment:#d0202f; --piment-2:#a8141f;
+  --vert:#1f7a3e; --gris:#a59d94; --trait:rgba(244,237,227,.14);
+  --brush:"Kaushan Script", cursive; --type:"Special Elite", "Courier New", monospace; --sans:"DM Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--nuit);color:var(--creme);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.tag{font:400 .9rem/1 var(--type);color:var(--piment);letter-spacing:.04em}
+h2{font:700 clamp(2rem,4.4vw,3.4rem)/1.02 var(--sans);letter-spacing:-.02em;margin:.7rem 0 1rem}
+h2 i{font:400 1.08em/1 var(--brush);color:var(--piment);font-style:normal;letter-spacing:0}
+.lead{color:#d6cdc2;max-width:33em;font-size:1.04rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:700 .85rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:1rem 1.4rem;border-radius:999px;background:var(--piment);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--piment-2)}
+.btn:active{transform:scale(.97)}
+
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s}
+header.top.plein{background:rgba(20,18,17,.92);backdrop-filter:blur(8px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+header.top img{height:52px;width:auto}
+nav.menu{display:flex;gap:1.7rem;font-size:.88rem}
+nav.menu a{text-decoration:none;opacity:.8}
+nav.menu a:hover{opacity:1}
+
+/* HÉROS : la salle et ses lumières */
+.hero{display:grid;grid-template-columns:minmax(360px,.85fr) 1.15fr;min-height:100svh}
+.hero .texte{display:flex;flex-direction:column;justify-content:center;padding:110px clamp(1.4rem,4vw,4rem) 3rem;background:radial-gradient(120% 80% at 0% 100%,rgba(208,32,47,.18),transparent 60%),var(--nuit)}
+.hero h1{font:400 clamp(3.4rem,7vw,6rem)/.9 var(--brush);margin:.9rem 0 .4rem}
+.hero .sous{font:400 1.06rem/1.5 var(--type);color:#d9cfc3}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem}
+.chip{font-size:.8rem;padding:.5rem .8rem;border:1px solid var(--trait);border-radius:999px;color:#e6ddd2}
+.chip b{color:#fff}
+.chip.etat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7d7570;margin-right:.45rem;vertical-align:1px}
+.chip.etat.ouvert::before{background:#5fd07a;box-shadow:0 0 8px #5fd07a}
+
+.variateur{border-top:1px solid var(--trait);padding-top:1.4rem}
+.variateur p{font:400 .95rem/1.4 var(--type);margin-bottom:.9rem}
+.variateur p small{display:block;font:400 .8rem/1.5 var(--sans);color:var(--gris);margin-top:.2rem}
+.leds{display:flex;gap:.7rem;flex-wrap:wrap}
+.led{position:relative;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#222;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);transition:transform .2s}
+.led::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 2px var(--c);opacity:.55;transition:opacity .25s,box-shadow .25s}
+.led[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+.led[aria-pressed=true]::before{opacity:1;box-shadow:0 0 26px 6px var(--c)}
+.led:hover{transform:translateY(-2px)}
+.led span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:.4rem;font-size:.7rem;color:var(--gris);white-space:nowrap}
+.dimmer{display:flex;align-items:center;gap:.9rem;margin-top:2.3rem;font-size:.78rem;color:var(--gris)}
+.dimmer input{flex:1;accent-color:var(--piment)}
+.hero .scene{position:relative;overflow:hidden;background:#000}
+.hero canvas,.hero .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero .scene img{z-index:0}
+.hero .scene::after{content:"";position:absolute;inset:0 0 auto 0;height:110px;background:linear-gradient(#141211e6,#14121100);z-index:2;pointer-events:none}
+.hero canvas{z-index:1}
+.hero .credit{position:absolute;right:1rem;bottom:1rem;z-index:2;font:400 .74rem var(--type);color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);padding:.35rem .6rem;border-radius:4px}
+
+section.bloc{padding:clamp(4.5rem,9vw,7.5rem) 0}
+
+/* à partager */
+.partage{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.carte{background:var(--nuit-2);border:1px solid var(--trait);padding:clamp(1.4rem,3vw,2.2rem);border-radius:4px}
+.carte h3{font:400 1.7rem/1 var(--brush);color:var(--piment);margin-bottom:.9rem}
+.carte ul{list-style:none}
+.carte li{font:400 .98rem/1.35 var(--type);padding:.55rem 0;border-bottom:1px dashed rgba(244,237,227,.16);display:flex;gap:.6rem;align-items:baseline;cursor:default}
+.carte li em{font-style:normal;color:var(--gris);font-size:.8rem;margin-left:auto;white-space:nowrap}
+.carte li[data-photo]{cursor:pointer}
+.carte li[data-photo]::after{content:"photo";font:700 .6rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--piment);border:1px solid currentColor;border-radius:99px;padding:.25rem .4rem;margin-left:.4rem}
+.carte li.actif{color:#fff}
+.carte .note{margin-top:1rem;font-size:.8rem;color:var(--gris)}
+.vue{position:sticky;top:96px}
+.vue figure{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#000}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.vue img.cache{opacity:0;transform:scale(1.04)}
+.vue figcaption{margin-top:.7rem;font:400 .85rem var(--type);color:var(--gris)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2.2rem}
+.mini img{aspect-ratio:1;object-fit:cover;border-radius:3px}
+
+/* bar */
+.bar{background:var(--brique)}
+.bar-grille{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:auto auto;gap:12px;margin-top:2.4rem}
+.bar-grille figure{position:relative;overflow:hidden;border-radius:4px}
+.bar-grille img{width:100%;height:100%;object-fit:cover}
+.bar-grille figcaption{position:absolute;left:.8rem;bottom:.7rem;font:400 .85rem var(--type);background:rgba(0,0,0,.55);padding:.3rem .55rem;border-radius:3px}
+.b1{grid-row:1/3;aspect-ratio:3/4}
+.b2,.b3,.b4,.b5{aspect-ratio:1}
+
+/* terrasse */
+.saisons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.4rem}
+.saisons figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.saisons figcaption{padding:.8rem 0 0}
+.saisons figcaption b{display:block;font:400 1.5rem/1 var(--brush);color:var(--piment);margin-bottom:.3rem}
+.saisons figcaption span{font-size:.9rem;color:#d0c7bc}
+
+/* soirées */
+.soirees{position:relative;overflow:hidden}
+.soirees .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.collage img:nth-child(2){margin-top:2.5rem}
+.rdv{list-style:none;margin-top:1.4rem;border-top:1px solid var(--trait)}
+.rdv li{padding:.85rem 0;border-bottom:1px solid var(--trait);display:grid;grid-template-columns:7.5rem 1fr;gap:1rem}
+.rdv b{font:400 1rem var(--type);color:var(--piment)}
+
+/* avis */
+.avis{background:var(--creme);color:var(--nuit)}
+.avis .tag{color:var(--piment-2)}
+.avis-tete{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.score{font:700 4.5rem/1 var(--sans);letter-spacing:-.03em}
+.score small{display:block;font:400 .9rem/1.4 var(--sans);color:#5c544d;letter-spacing:0}
+.avis-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.avis-grille blockquote{background:#fff;padding:1.4rem;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.avis-grille p{font-size:1.02rem;line-height:1.5}
+.avis-grille footer{margin-top:.9rem;font:400 .82rem var(--type);color:#6b625a}
+.etoiles{color:#e3a51c;letter-spacing:.12em;font-size:.85rem;margin-bottom:.5rem}
+
+/* infos */
+.infos{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,4.5rem)}
+table.h{width:100%;border-collapse:collapse;margin:1.4rem 0 1.8rem;font:400 .95rem var(--type)}
+table.h td{padding:.6rem 0;border-bottom:1px dashed rgba(244,237,227,.16)}
+table.h td:last-child{text-align:right}
+table.h tr.auj td{color:#fff}
+table.h tr.auj td:first-child::before{content:"● ";color:var(--piment)}
+table.h tr.ferme td:last-child{color:var(--gris)}
+.coord{display:grid;gap:.45rem}
+.coord a{text-decoration:none;border-bottom:1px solid var(--trait);width:fit-content}
+.facade{margin-top:2rem;display:flex;gap:1rem;align-items:center}
+.facade img{width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.facade p{font-size:.86rem;color:var(--gris)}
+
+form.resa{background:var(--nuit-2);border:1px solid var(--trait);border-radius:4px;padding:clamp(1.5rem,3.5vw,2.4rem);position:relative;overflow:hidden}
+form.resa h3{font:400 2.2rem/1 var(--brush)}
+form.resa .sub{color:var(--gris);font-size:.9rem;margin:.4rem 0 1.4rem}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ch label{display:flex;flex-direction:column;gap:.35rem;font:400 .8rem var(--type);color:#d6cdc2}
+.ch .plein{grid-column:1/-1}
+input,select{font:400 1rem var(--sans);padding:.8rem .85rem;background:#120f0e;border:1px solid rgba(244,237,227,.2);color:var(--creme);border-radius:4px;width:100%}
+input:focus,select:focus{outline:2px solid var(--piment);outline-offset:1px}
+.occas{display:flex;flex-wrap:wrap;gap:.45rem}
+.occas button{font:500 .85rem var(--sans);padding:.55rem .85rem;border-radius:99px;border:1px solid rgba(244,237,227,.22);background:none;color:var(--creme);cursor:pointer}
+.occas button[aria-pressed=true]{background:var(--creme);color:var(--nuit)}
+.msg{min-height:1.3em;font-size:.86rem;color:#ff8a8f;margin-top:.8rem}
+form.resa .btn{width:100%;justify-content:center;margin-top:.5rem}
+.demo{font-size:.76rem;color:var(--gris);text-align:center;margin-top:.8rem}
+.ticket{position:absolute;inset:0;background:var(--nuit-2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .35s}
+.ticket.on{opacity:1;pointer-events:auto}
+.ticket img{width:150px;margin-bottom:1rem}
+.ticket h4{font:400 2.4rem/1 var(--brush);color:var(--piment)}
+.ticket p{margin-top:.7rem;color:#e2d9ce;max-width:24em}
+.ticket .pastille{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.05em;margin:0 .2em;box-shadow:0 0 10px currentColor;background:currentColor}
+
+footer.bas{border-top:1px solid var(--trait);padding:2.4rem 0;font-size:.84rem;color:var(--gris)}
+footer.bas .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer.bas img{height:46px}
+
+@media (max-width:960px){
+  nav.menu{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero .scene{min-height:0;height:56svh;order:-1;position:sticky;top:0;z-index:3}
+  .hero .texte{padding-top:2.2rem}
+  .partage,.soirees .wrap,.infos{grid-template-columns:1fr}
+  .vue{position:relative;top:0}
+  .bar-grille{grid-template-columns:1fr 1fr}
+  .b1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/3}
+  .saisons{grid-template-columns:1fr 1fr}
+  .saisons figure:first-child{grid-column:1/-1}
+  .saisons figure:first-child img{aspect-ratio:4/3}
+  .avis-grille{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .ch{grid-template-columns:1fr}
+  .led{width:46px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vue img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#"><img src="photos/logo.png" alt="La Cantina"></a>
+    <nav class="menu"><a href="#partager">À partager</a><a href="#bar">Le bar</a><a href="#terrasse">La terrasse</a><a href="#soirees">Soirées</a><a href="#infos">Infos</a></nav>
+    <a class="btn" href="#infos">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="texte">
+    <span class="tag">Bar à tapas · Restaurant basque · Chauny</span>
+    <h1>La Cantina</h1>
+    <p class="sous">Planches à partager, spécialités basques, rhums et vins du monde, dans un décor de briques et de bois.</p>
+    <div class="chips">
+      <span class="chip"><b>4,4</b> ★ · 417 avis Google</span>
+      <span class="chip"><b>96 %</b> recommandent · Facebook</span>
+      <span class="chip etat" id="etat">Du mardi au samedi</span>
+    </div>
+    <div class="variateur">
+      <p>Allumez la salle.<small>Les projecteurs de la Cantina changent de couleur selon les soirées : essayez sur la vraie photo de la salle.</small></p>
+      <div class="leds" id="leds">
+        <button class="led" style="--c:#ff1f3d" data-d="0" data-w="0" data-nom="rouge" aria-pressed="true"><span>Rouge</span></button>
+        <button class="led" style="--c:#ff2fb4" data-d="-32" data-w="0" data-nom="fuchsia" aria-pressed="false"><span>Fuchsia</span></button>
+        <button class="led" style="--c:#9b3bff" data-d="-72" data-w="0" data-nom="violet" aria-pressed="false"><span>Violet</span></button>
+        <button class="led" style="--c:#2f6bff" data-d="-122" data-w="0" data-nom="bleu nuit" aria-pressed="false"><span>Bleu nuit</span></button>
+      </div>
+      <label class="dimmer">Intensité <input type="range" id="dim" min="35" max="100" value="100" aria-label="Intensité des projecteurs"></label>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <img src="photos/salle-led.webp" alt="La salle de La Cantina, briques, poutres et arbre en fleurs éclairés en rouge" id="salleImg">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <span class="credit">Photo de la salle · page Facebook de La Cantina</span>
+  </div>
+</section>
+
+<section class="bloc" id="partager">
+  <div class="wrap partage">
+    <div>
+      <span class="tag">À partager</span>
+      <h2>Une planche, une sangria <i>et on refait le monde.</i></h2>
+      <p class="lead">Charcuterie ibérique, fromages basques, pintxos, Cantina Dip's à 10 ou 25 pièces : ici on commande pour la table, et on picore.</p>
+      <div class="carte" style="margin-top:1.8rem">
+        <h3>Tapas & planches</h3>
+        <ul id="carte">
+          <li data-photo="planche" data-leg="Planche à partager">Assiette de charcuterie ibérique</li>
+          <li>Assiette de fromages basques</li>
+          <li>Assiette mixte charcuterie-fromage</li>
+          <li>Assiette de jambon serrano</li>
+          <li>Pain à l'ail & à la tomate <em>10 ou 20 pcs</em></li>
+          <li data-photo="pintxos" data-leg="Assortiment de tapas">Assortiment tapas <em>x10 ou x20</em></li>
+          <li data-photo="cazuela" data-leg="Cantina Dip's">Cantina Dip's <em>10 ou 25 pcs</em></li>
+          <li data-photo="chorizo" data-leg="Chorizo et sauce maison">Chorizo & sauce maison</li>
+          <li>Friture de poissons</li>
+          <li data-photo="tarte-citron" data-leg="Tarte au citron meringuée maison">Tartes maison <em>du moment</em></li>
+        </ul>
+        <p class="note">Extrait de leur carte publiée sur Facebook. Dans la version finale : votre carte du moment, avec vos prix.</p>
+      </div>
+    </div>
+    <div class="vue">
+      <figure id="vue">
+        <img src="photos/planche.webp" alt="Planche à partager de La Cantina" id="v1">
+        <img src="photos/pintxos.webp" alt="" class="cache" id="v2">
+      </figure>
+      <figcaption id="vueLeg">Planche à partager</figcaption>
+      <div class="mini">
+        <img src="photos/planche-geante.webp" alt="Grand plateau de tapas" loading="lazy">
+        <img src="photos/axoa.webp" alt="Plat basque mijoté" loading="lazy">
+        <img src="photos/burrata.webp" alt="Burrata et tomates" loading="lazy">
+        <img src="photos/tarte-pommes.webp" alt="Tarte aux pommes maison" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc bar" id="bar">
+  <div class="wrap">
+    <span class="tag">Le bar</span>
+    <h2>Rhums, vins du monde <i>et bières basques.</i></h2>
+    <p class="lead">Une étagère de rhums arrangés et de bouteilles du monde, du txakoli, des bières Balea de la côte basque, la sangria et les mojitos que les habitués viennent chercher.</p>
+    <div class="bar-grille">
+      <figure class="b1"><img src="photos/rhums.webp" alt="L'étagère des rhums" loading="lazy"><figcaption>L'étagère des rhums</figcaption></figure>
+      <figure class="b2"><img src="photos/balea.webp" alt="Bières basques Balea" loading="lazy" style="object-position:50% 70%"><figcaption>Bières Balea</figcaption></figure>
+      <figure class="b3"><img src="photos/txakoli.webp" alt="Bouteille de txakoli" loading="lazy"><figcaption>Txakoli</figcaption></figure>
+      <figure class="b4"><img src="photos/vins.webp" alt="Vins et chips de pain" loading="lazy"><figcaption>Vins du monde</figcaption></figure>
+      <figure class="b5"><img src="photos/salle-jour.webp" alt="La salle de jour, briques et bois" loading="lazy"><figcaption>La salle, de jour</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="terrasse">
+  <div class="wrap">
+    <span class="tag">La terrasse</span>
+    <h2>Dehors, <i>toute l'année.</i></h2>
+    <p class="lead">Un jardin de gazon et de parasols rouges en été, une pergola en bois fermée et chauffée quand il fait frais.</p>
+    <div class="saisons">
+      <figure><img src="photos/terrasse-ete.webp" alt="La terrasse aux parasols rouges en été" loading="lazy"><figcaption><b>L'été</b><span>Parasols rouges, gazon et plantes.</span></figcaption></figure>
+      <figure><img src="photos/pergola-chauffee.webp" alt="La pergola chauffée" loading="lazy"><figcaption><b>La pergola</b><span>Plancher en bois, rideaux et chauffage.</span></figcaption></figure>
+      <figure><img src="photos/terrasse-neige.webp" alt="La terrasse sous la neige" loading="lazy"><figcaption><b>L'hiver</b><span>La terrasse sous la neige, vue depuis la salle.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloc soirees" id="soirees">
+  <div class="wrap">
+    <div class="collage">
+      <img src="photos/concert-rose.webp" alt="Concert sur la terrasse" loading="lazy">
+      <img src="photos/guitare.webp" alt="Guitariste dans la salle éclairée en rouge" loading="lazy">
+    </div>
+    <div>
+      <span class="tag">Soirées</span>
+      <h2>Concerts, DJ <i>et soirées mojito.</i></h2>
+      <p class="lead">Scène sur la terrasse l'été, guitare-voix dans la salle sous l'arbre en fleurs, soirées mojito avec DJ et bar extérieur : la Cantina sait faire la fête.</p>
+      <ul class="rdv">
+        <li><b>Soirées mojito</b><span>DJ, bar extérieur et tapas, de 19h30 à 2h.</span></li>
+        <li><b>Concerts</b><span>Musique live en salle et sur la terrasse.</span></li>
+        <li><b>Saint-Valentin</b><span>Menu spécial en musique.</span></li>
+        <li><b>Beaujolais</b><span>Formule assiette basque + bouteille.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bloc avis" id="avis">
+  <div class="wrap">
+    <div class="avis-tete">
+      <div><span class="tag">Avis</span><h2 style="color:var(--nuit)">« Notre QG <i>des soirées mojito.</i> »</h2></div>
+      <div class="score">4,4<small>sur 5 · 417 avis Google<br>96 % de recommandations sur Facebook</small></div>
+    </div>
+    <div class="avis-grille">
+      <blockquote><div class="etoiles">★★★★★</div><p>« Tout est parfait : les planches, la sangria et les mojitos font partie du rendez-vous ! L'accueil est chaleureux et sympathique. »</p><footer>Mathilde · Google</footer></blockquote>
+      <blockquote><div class="etoiles">★★★★★</div><p>« Très belle décoration, un lieu plein de charme. Nous avons choisi les Cantina Dip's en 25-30 pièces, ils sont excellents. »</p><footer>Sylvain A. · Google</footer></blockquote>
+      <blockquote><div class="etoiles">★★★★★</div><p>« Si vous cherchez des spécialités basques, c'est le seul lieu du secteur où vous serez heureux. »</p><footer>Sébastien B. · Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="infos">
+  <div class="wrap infos">
+    <div>
+      <span class="tag">Infos pratiques</span>
+      <h2>3 impasse Fouquet, <i>Chauny.</i></h2>
+      <table class="h" id="h"></table>
+      <div class="coord">
+        <a href="tel:+33364145596">03 64 14 55 96</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=La+Cantina+3+Impasse+Fouquet+02300+Chauny" target="_blank" rel="noopener">Itinéraire Google Maps</a>
+      </div>
+      <div class="facade">
+        <img src="photos/facade-nuit.webp" alt="L'entrée de La Cantina le soir" loading="lazy">
+        <p>L'entrée en briques, au fond de l'impasse Fouquet. Fermé le dimanche et le lundi.</p>
+      </div>
+    </div>
+    <form class="resa" id="resa" novalidate>
+      <h3>Réserver une table</h3>
+      <p class="sub">Un apéro tapas, un dîner, un anniversaire : dites-nous tout.</p>
+      <div class="ch">
+        <label>Date<input type="date" id="date"></label>
+        <label>Heure<select id="heure"></select></label>
+        <label>Personnes<input type="number" id="nb" min="1" max="60" value="4"></label>
+        <label>Nom<input type="text" id="nom" autocomplete="name"></label>
+        <label class="plein">Téléphone<input type="tel" id="tel" autocomplete="tel"></label>
+        <div class="plein"><label style="margin-bottom:.4rem">Occasion</label>
+          <div class="occas" id="occas"><button type="button" aria-pressed="true">Entre amis</button><button type="button" aria-pressed="false">Anniversaire</button><button type="button" aria-pressed="false">En couple</button><button type="button" aria-pressed="false">Groupe / entreprise</button></div>
+        </div>
+      </div>
+      <p class="msg" id="msg" role="alert"></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="demo">Maquette de démonstration : aucune demande n'est réellement envoyée.</p>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <img src="photos/logo.png" alt="">
+        <h4>¡ Hasta pronto !</h4>
+        <p id="recap"></p>
+        <button type="button" class="btn" id="encore" style="margin-top:1.2rem">Nouvelle demande</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="bas">
+  <div class="wrap">
+    <img src="photos/logo.png" alt="La Cantina">
+    <span>3 impasse Fouquet · 02300 Chauny · 03 64 14 55 96</span>
+    <span style="opacity:.7">Maquette réalisée par JoDev Digital</span>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const top=document.getElementById('top');
+addEventListener('scroll',()=>top.classList.toggle('plein',scrollY>40),{passive:true});
+
+/* ---------- variateur : les projecteurs de la vraie photo changent de couleur ---------- */
+const cv=document.getElementById('gl'),scene=document.getElementById('scene'),img=document.getElementById('salleImg');
+const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
+let etat={d:0,w:0,k:1},cible={d:0,w:0,k:1},pret=false,uD,uW,uK,uS,uC;
+if(gl){
+  const vs=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}`;
+  const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float D,W,K;uniform vec2 S,C;
+  vec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
+  vec3 hsv2rgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}
+  void main(){vec2 uv=(v-.5)*S+C;vec3 c=texture2D(t,uv).rgb;vec3 h=rgb2hsv(c);
+    float deg=h.x*360.;float d=abs(mod(deg-345.+180.,360.)-180.);
+    float w=clamp(1.-(d-35.)/40.,0.,1.)*clamp((h.y-.15)/.3,0.,1.);
+    float hh=fract((deg+D*w)/360.);
+    float s=mix(h.y,.42,w*W);hh=mix(hh,34./360.,w*W);
+    float val=h.z*(1.-(1.-K)*w*.75)*(1.-.12*w*W);
+    gl_FragColor=vec4(hsv2rgb(vec3(hh,s,val)),1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  uD=gl.getUniformLocation(pr,'D');uW=gl.getUniformLocation(pr,'W');uK=gl.getUniformLocation(pr,'K');uS=gl.getUniformLocation(pr,'S');uC=gl.getUniformLocation(pr,'C');
+  const tex=gl.createTexture();
+  const charge=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);pret=true;taille();};
+  img.complete&&img.naturalWidth?charge():img.addEventListener('load',charge);
+}
+function taille(){if(!gl)return;const r=scene.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);gl.viewport(0,0,cv.width,cv.height);
+  const ia=img.naturalWidth/img.naturalHeight,ca=r.width/r.height;let sx=1,sy=1;if(ca>ia)sy=ia/ca;else sx=ca/ia;
+  gl.uniform2f(uS,sx,sy);gl.uniform2f(uC,.5,ca>ia?.47:.5);}
+addEventListener('resize',taille);
+function boucle(){if(pret){for(const k of ['d','w','k'])etat[k]+=(cible[k]-etat[k])*.09;
+  gl.uniform1f(uD,etat.d);gl.uniform1f(uW,etat.w);gl.uniform1f(uK,etat.k);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+  requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+const leds=[...document.querySelectorAll('.led')];let couleur=leds[0];
+leds.forEach(l=>l.addEventListener('click',()=>{leds.forEach(x=>x.setAttribute('aria-pressed',x===l));couleur=l;
+  const d=+l.dataset.d,w=+l.dataset.w;
+  if(w&&!cible.w){cible.d=0}
+  cible.d=d;cible.w=w;}));
+document.getElementById('dim').addEventListener('input',e=>{cible.k=e.target.value/100});
+
+/* ---------- carte : la photo du plat ---------- */
+const v1=document.getElementById('v1'),v2=document.getElementById('v2'),leg=document.getElementById('vueLeg');let devant=v1,derriere=v2;
+function montre(li){const src='photos/'+li.dataset.photo+'.webp';if(devant.getAttribute('src')===src)return;
+  derriere.onload=()=>{derriere.classList.remove('cache');devant.classList.add('cache');[devant,derriere]=[derriere,devant];};
+  derriere.alt=li.dataset.leg;derriere.src=src;leg.textContent=li.dataset.leg;
+  document.querySelectorAll('#carte li').forEach(x=>x.classList.toggle('actif',x===li));}
+document.querySelectorAll('#carte li[data-photo]').forEach(li=>{li.addEventListener('mouseenter',()=>montre(li));li.addEventListener('click',()=>montre(li))});
+
+/* ---------- horaires (heure de Paris) ---------- */
+const H={2:[[10,0,14,0],[18,0,23,0]],3:[[10,0,14,0],[18,0,23,0]],4:[[10,0,14,0],[18,0,23,0]],5:[[10,0,14,0],[18,0,24,0]],6:[[18,0,24,0]],0:null,1:null};
+const noms=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const paris=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));const j=paris.getDay(),mn=paris.getHours()*60+paris.getMinutes();
+const f=(h,m)=>(h===24?'minuit':h+'h'+(m?String(m).padStart(2,'0'):''));
+const tb=document.getElementById('h');
+[2,3,4,5,6,0,1].forEach(d=>{const tr=document.createElement('tr'),v=H[d];tr.innerHTML=`<td>${noms[d]}</td><td>${v?v.map(x=>f(x[0],x[1])+' – '+f(x[2],x[3])).join(' · '):'Fermé'}</td>`;if(!v)tr.className='ferme';if(d===j)tr.classList.add('auj');tb.appendChild(tr)});
+const ouvert=H[j]&&H[j].some(x=>mn>=x[0]*60+x[1]&&mn<x[2]*60+x[3]);
+const e=document.getElementById('etat');e.textContent=ouvert?'Ouvert en ce moment':'Fermé en ce moment · du mardi au samedi';e.classList.toggle('ouvert',!!ouvert);
+
+/* ---------- réservation (démo) ---------- */
+const date=document.getElementById('date'),heure=document.getElementById('heure'),msg=document.getElementById('msg');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let d0=new Date(paris);while(!H[d0.getDay()])d0.setDate(d0.getDate()+1);date.min=iso(paris);date.value=iso(d0);
+function creneaux(){const d=new Date(date.value+'T12:00'),v=H[d.getDay()];heure.innerHTML='';msg.textContent='';
+  if(!v){msg.textContent='La Cantina est fermée le dimanche et le lundi.';return}
+  v.forEach(x=>{for(let t=Math.max(x[0]*60+x[1],x[0]>=18?19*60:12*60);t<=x[2]*60+x[3]-90;t+=30){const o=document.createElement('option');o.textContent=f(Math.floor(t/60),t%60);heure.appendChild(o)}});}
+date.addEventListener('change',creneaux);creneaux();
+let occasion='Entre amis';const ob=[...document.querySelectorAll('#occas button')];
+ob.forEach(b=>b.onclick=()=>{ob.forEach(x=>x.setAttribute('aria-pressed',x===b));occasion=b.textContent});
+const form=document.getElementById('resa'),tk=document.getElementById('ticket');
+form.addEventListener('submit',ev=>{ev.preventDefault();
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.trim(),nb=+document.getElementById('nb').value;
+  if(!heure.value){msg.textContent='Choisissez un jour d\'ouverture.';return}
+  if(nom.length<2){msg.textContent='Indiquez votre nom.';return}
+  if(tel.replace(/\D/g,'').length<10){msg.textContent='Indiquez un numéro de téléphone valide.';return}
+  const d=new Date(date.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const c=getComputedStyle(couleur).getPropertyValue('--c');
+  document.getElementById('recap').innerHTML=`${nom}, votre demande pour ${nb} ${nb>1?'personnes':'personne'} le ${d} à ${heure.value} (${occasion.toLowerCase()}) est bien notée. Ambiance choisie : <span class="pastille" style="color:${c}"></span>${couleur.dataset.nom}. <br><small>(démonstration)</small>`;
+  tk.classList.add('on')});
+document.getElementById('encore').onclick=()=>{tk.classList.remove('on');form.reset();date.value=iso(d0);creneaux()};
+})();
+</script>
+</body>
+</html>
