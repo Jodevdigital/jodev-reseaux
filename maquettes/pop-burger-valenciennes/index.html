@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pop Burger · Burgers, poulet frit et wraps à Valenciennes</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Pop Burger, place du Hainaut à Valenciennes : smash burgers, Big Pop, poulet frit, wraps et milkshakes. Sur place, à emporter ou en livraison.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="mark" href="#accueil" aria-label="Pop Burger, accueil"><span>POP</span><span>BURGER</span></a>
+  <nav class="nav" aria-label="Menu principal">
+    <a href="#cuisine">En cuisine</a>
+    <a href="#carte">La carte</a>
+    <a href="#commander">Commander</a>
+    <a href="#infos">Horaires</a>
+  </nav>
+  <a class="btn btn--red btn--sm" href="#commander">Commander</a>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="hero__photo"><img src="img/hero.webp" alt="Smash burger double steak et cheddar fondu de Pop Burger" width="1080" height="1350" fetchpriority="high"></div>
+    <div class="hero__text">
+      <p class="kicker">Valenciennes · Place du Hainaut<span class="k10"> · 10 ans cette année</span></p>
+      <h1>Fast-food,<br>mais on fait<br>les choses <em>bien.</em></h1>
+      <p class="hero__sub">Smash burgers, poulet frit, wraps et milkshakes. Sur place, à emporter ou livré chez toi.</p>
+      <div class="hero__meta">
+        <p class="status" id="status"><span class="dot"></span><span id="statusText">Horaires</span></p>
+        <p class="rating"><b>4,4/5</b> · 2 530 avis Google</p>
+      </div>
+      <div class="hero__btns">
+        <a class="btn btn--red" href="#commander">Commander à emporter</a>
+        <a class="btn btn--ghost" href="#carte">Voir la carte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE : la cuisine en 5 images -->
+  <section class="film" id="cuisine" aria-label="En cuisine chez Pop Burger">
+    <div class="film__sticky">
+      <div class="film__text">
+        <p class="kicker">En cuisine</p>
+        <p class="film__count"><span id="fNo">01</span> / 05</p>
+        <ol class="film__caps" id="caps">
+          <li class="is-on"><h2>Le pain, toasté minute.</h2><p>« Le pain avant, c'est bien. Mais toasté, c'est la folie ! »</p></li>
+          <li><h2>Le poulet sort de la friture.</h2><p>Doré, croustillant, servi en bucket, en tenders ou en wings.</p></li>
+          <li><h2>Le wrap, roulé à la commande.</h2><p>Poulet frit, salade et tomates fraîches dans une tortilla toastée.</p></li>
+          <li><h2>Le smash, écrasé sur la plaque.</h2><p>Du steak goûteux, du fromage qui coule et un pain bien moelleux.</p></li>
+          <li><h2>Et la première bouchée.</h2><p>« Un premier croc pour moi… Un deuxième… Toujours pour moi ! »</p></li>
+        </ol>
+        <div class="film__bar"><span id="fBar"></span></div>
+      </div>
+      <div class="film__frame" id="frame">
+        <img src="img/k-pain.webp" alt="Pains à burger toastés sur la plaque" width="1080" height="1350" class="is-on">
+        <img src="img/k-poulet.webp" alt="Poulet frit qui sort du panier de friture" width="1080" height="1350" loading="lazy">
+        <img src="img/k-wrap.webp" alt="Wrap emballé dans la cuisine" width="960" height="1201" loading="lazy">
+        <img src="img/k-smash.webp" alt="Smash burger double steak et cheddar" width="1080" height="1350" loading="lazy">
+        <img src="img/k-bouchee.webp" alt="Burger croqué tenu à la main" width="1080" height="1350" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="carte" id="carte">
+    <div class="carte__head">
+      <p class="kicker">La carte</p>
+      <h2 class="big">Petit menu ou <span>GROS</span> menu&nbsp;?</h2>
+      <div class="tabs" role="tablist" aria-label="Familles de la carte">
+        <button role="tab" aria-selected="true" data-f="burgers">Burgers</button>
+        <button role="tab" aria-selected="false" data-f="poulet">Poulet frit</button>
+        <button role="tab" aria-selected="false" data-f="wraps">Wraps</button>
+        <button role="tab" aria-selected="false" data-f="salades">Salades</button>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <!-- MILKSHAKES -->
+  <section class="shake" id="shakes">
+    <div class="shake__photo" id="shakePhoto">
+      <img src="img/shakes.webp" alt="Deux milkshakes chantilly, coulis caramel et coulis fraise" width="1080" height="1350" loading="lazy">
+      <img src="img/shakes.webp" alt="" aria-hidden="true" class="shake__dim" width="1080" height="1350" loading="lazy">
+    </div>
+    <div class="shake__text">
+      <p class="kicker">Milkshakes</p>
+      <h2 class="big">Fraise<br>ou caramel&nbsp;?</h2>
+      <p>« Peu importe quel parfum vous choisissez, on est sûrs que vous allez revenir le goûter. »</p>
+      <div class="pick" role="radiogroup" aria-label="Choisir un coulis">
+        <button role="radio" aria-checked="true" data-s="caramel">Coulis caramel</button>
+        <button role="radio" aria-checked="false" data-s="fraise">Coulis fraise</button>
+      </div>
+      <p class="shake__note" id="shakeNote">Chantilly, coulis caramel sur la paroi du gobelet.</p>
+    </div>
+  </section>
+
+  <!-- COMMANDER -->
+  <section class="order" id="commander">
+    <div class="order__side">
+      <p class="kicker">À emporter</p>
+      <h2 class="big">Comme à la borne,<br>mais depuis ton canapé.</h2>
+      <p>Tu choisis, tu passes à l'heure dite, c'est prêt. Tu préfères être livré&nbsp;? On livre aussi avec Uber Eats et Deliveroo.</p>
+      <figure class="order__borne"><img src="img/borne.webp" alt="Un client commande à la borne de Pop Burger" width="1080" height="1350" loading="lazy"></figure>
+    </div>
+    <form class="kiosk" id="order" novalidate>
+      <p class="kiosk__demo">Démonstration : ce formulaire n'envoie rien.</p>
+      <fieldset>
+        <legend><b>1</b> Ton choix</legend>
+        <select name="plat" id="plat" aria-label="Ton choix"></select>
+      </fieldset>
+      <fieldset class="seg" id="size">
+        <legend><b>2</b> La formule</legend>
+        <label><input type="radio" name="size" value="seul"><span>Seul</span></label>
+        <label><input type="radio" name="size" value="petit menu" checked><span>Petit menu</span></label>
+        <label><input type="radio" name="size" value="GROS menu"><span>GROS menu</span></label>
+      </fieldset>
+      <fieldset class="seg" id="extra">
+        <legend><b>3</b> Un milkshake avec&nbsp;?</legend>
+        <label><input type="radio" name="shake" value="" checked><span>Non merci</span></label>
+        <label><input type="radio" name="shake" value="milkshake caramel"><span>Caramel</span></label>
+        <label><input type="radio" name="shake" value="milkshake fraise"><span>Fraise</span></label>
+      </fieldset>
+      <fieldset class="slots" id="slots">
+        <legend><b>4</b> Heure de passage</legend>
+      </fieldset>
+      <label class="field"><span>Ton prénom</span><input type="text" name="prenom" autocomplete="given-name" maxlength="30" required></label>
+      <label class="hp" aria-hidden="true">Ne pas remplir<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn--red btn--full" type="submit">Valider la commande</button>
+      <p class="kiosk__err" id="err" role="alert"></p>
+      <div class="ticket" id="ticket" hidden>
+        <p class="ticket__brand">POP BURGER</p>
+        <p class="ticket__no">N° <span id="tno">000</span></p>
+        <p class="ticket__line" id="tline"></p>
+        <p class="ticket__foot">Commande de démonstration. Sur le vrai site, elle s'affiche en cuisine.</p>
+        <button class="btn btn--line btn--sm" type="button" id="again">Nouvelle commande</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- INFOS -->
+  <section class="infos" id="infos">
+    <div>
+      <p class="kicker">Nous trouver</p>
+      <h2 class="big">11 place du Hainaut<br>Valenciennes</h2>
+      <p class="infos__sub">En plein centre, sur place ou à emporter.</p>
+      <div class="hero__btns">
+        <a class="btn btn--red" href="https://www.google.com/maps/search/?api=1&query=Pop+Burger+11+Place+du+Hainaut+59300+Valenciennes" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn--ghost" href="tel:+33951921605">09 51 92 16 05</a>
+      </div>
+    </div>
+    <table class="hours" id="hours">
+      <caption>Horaires</caption>
+      <tbody>
+        <tr data-d="1"><th>Lundi</th><td>11h30 – 15h · 18h – 23h</td></tr>
+        <tr data-d="2"><th>Mardi</th><td>11h30 – 15h · 18h – 23h</td></tr>
+        <tr data-d="3"><th>Mercredi</th><td>11h30 – 15h · 18h – 23h</td></tr>
+        <tr data-d="4"><th>Jeudi</th><td>11h30 – 15h · 18h – 23h</td></tr>
+        <tr data-d="5"><th>Vendredi</th><td>11h30 – 15h · 18h – minuit</td></tr>
+        <tr data-d="6"><th>Samedi</th><td>11h30 – 15h · 18h – minuit</td></tr>
+        <tr data-d="0"><th>Dimanche</th><td>Fermé</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="mark mark--foot"><span>POP</span><span>BURGER</span></p>
+  <p>11 place du Hainaut, 59300 Valenciennes · 09 51 92 16 05</p>
+  <p class="foot__demo">Maquette de démonstration réalisée par JoDev Digital, avec les photos publiées par Pop Burger.</p>
+</footer>
+
+<a class="mbar" id="mbar" href="#commander">Commander à emporter</a>
+<script src="app.js"></script>
+</body>
+</html>
