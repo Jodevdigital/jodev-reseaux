@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Le Bistrot d’en face · Restaurant à Valenciennes, 7 jours sur 7</title>
+<meta name="description" content="Le Bistrot d’en face, 5 avenue d’Amsterdam à Valenciennes. Cuisine maison, ouvert 7 jours sur 7 midi et soir, grande terrasse.">
+<meta name="theme-color" content="#1c3a37">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Zilla+Slab:wght@600;700&family=Kalam:wght@300;400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="hd" id="hd">
+  <a href="#top" class="hd__logo" aria-label="Le Bistrot d’en face, accueil"><img src="img/logo.png" alt="Le Bistrot d’En Face" width="276" height="167"></a>
+  <nav class="hd__nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#assiettes">Les assiettes</a><a href="#infos">Horaires et accès</a></nav>
+  <a class="btn btn--pink hd__cta" href="#resa">Réserver</a>
+</header>
+
+<main id="top">
+<section class="visit" id="visit" aria-label="Visite à 360 degrés du restaurant">
+  <canvas id="pano" aria-hidden="true"></canvas>
+  <img class="visit__fallback" id="fallback" src="img/p035.webp" alt="La façade du Bistrot d’en face, avenue d’Amsterdam" hidden>
+  <div class="visit__shade"></div>
+  <div class="visit__txt" id="vtxt">
+    <h1>Le Bistrot d’en face</h1>
+    <p>5 avenue d’Amsterdam, Valenciennes. Ouvert 7 jours sur 7, midi et soir. Faites glisser pour regarder autour de vous, puis poussez la porte.</p>
+    <p class="visit__meta"><span id="status" class="status">…</span><span>4,4 sur Google · 1 361 avis</span></p>
+  </div>
+  <div class="spots" id="spots"></div>
+  <nav class="rooms" id="rooms" aria-label="Pièces du restaurant">
+    <button data-r="0" aria-pressed="true">La terrasse</button>
+    <button data-r="1" aria-pressed="false">L’entrée</button>
+    <button data-r="2" aria-pressed="false">La salle</button>
+    <button data-r="3" aria-pressed="false">Le bar</button>
+  </nav>
+  <p class="visit__hint" id="hint">Glissez pour tourner</p>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="carte__top">
+      <h2 class="tag tag--blue">La carte</h2>
+      <p class="carte__ed"><span class="blob blob--y">édition Automne/Hiver</span> Tout est fait maison. Frites et salade à volonté avec les plats incontournables.</p>
+    </div>
+
+    <div class="cgrid">
+      <div class="cblock">
+        <h3 class="tag tag--pink">À partager</h3>
+        <div class="row"><b>Planche charcut’ &amp; fromages</b><span class="pp"><i>2 p.</i> 16 € <i>4 p.</i> 32 € <i>6 p.</i> 48 €</span></div>
+        <div class="row"><b>Toasts de Maroilles</b><span class="pp"><i>2 p.</i> 6 € <i>4 p.</i> 12 € <i>6 p.</i> 18 €</span></div>
+        <h3 class="tag tag--blue">Les entrées</h3>
+        <div class="row"><b>Œuf cocotte</b><em>Crème de Maroilles, croûtons</em><span class="pr">6,90 €</span></div>
+        <div class="row"><b>Haricots verts</b><em>Champignons frais persillés</em><span class="pr">6,90 €</span></div>
+        <div class="row"><b>Os à moelle</b><em>Gros sel, pain</em><span class="pr">8,90 €</span></div>
+        <div class="row"><b>Escargots</b><em>Beurre maître d’hôtel</em><span class="pr">8 € par 6 · 15 € par 12</span></div>
+        <img class="ill ill--serveur" src="img/serveur.png" alt="" width="255" height="488" loading="lazy">
+      </div>
+
+      <div class="cblock">
+        <h3 class="tag tag--blue">Les plats incontournables <span class="blob blob--y">15,90 €</span></h3>
+        <p class="cnote">Frites et salade à volonté</p>
+        <div class="two">
+          <div class="row"><b>Poire de bœuf</b><em>Sauce au choix : poivre, Maroilles, échalotes</em></div>
+          <div class="row"><b>Tartare de bœuf</b><em>Bœuf, cornichons, câpres, échalotes, ciboulette</em></div>
+          <div class="row"><b>Escalope de volaille</b><em>Sauce champignons</em></div>
+          <div class="row"><b>Poêlée de rognons</b><em>Champignons, sauce Porto</em></div>
+          <div class="row"><b>Carbonade flamande</b><em>Paleron braisé, bière des Pachas, pain d’épices</em></div>
+          <div class="row"><b>Welsh complet</b><em>Cheddar Galloway, jambon, bière des Pachas, œuf</em></div>
+          <div class="row"><b>Rigatoni</b><em>Pomodoro, stracciatella</em></div>
+          <div class="row"><b>Tartare de saumon</b><em>Pommes, saumon, aneth, jus de citron, échalote</em></div>
+          <div class="row"><b>Moules</b><em>Marinières, Maroilles ou crème</em></div>
+          <div class="row"><b>Saumon rôti</b><em>Sauce ciboulette</em></div>
+          <div class="row"><b>Fish &amp; chips</b><em>Dos de lieu, frites, sauce tartare</em></div>
+        </div>
+        <h3 class="tag tag--pink">Les plats signatures</h3>
+        <div class="row"><b>Cabillaud</b><em>Crème au chorizo, purée de pommes de terre</em><span class="pr">24,90 €</span></div>
+        <div class="row"><b>Magret de canard</b><em>Miel et romarin, purée de pommes de terre</em><span class="pr">25,90 €</span></div>
+        <div class="row"><b>Entrecôte de bœuf</b><em>Beurre maître d’hôtel</em><span class="pr">29,90 €</span></div>
+        <img class="ill ill--chef" src="img/chef.png" alt="" width="357" height="369" loading="lazy">
+      </div>
+
+      <div class="cblock">
+        <h3 class="tag tag--blue">Burgers &amp; salades <span class="blob blob--y">15,90 €</span></h3>
+        <p class="cnote">Servis avec frites maison et salade</p>
+        <div class="row"><b>Le Coco</b><em>Buns maison, volaille panée, gouda, salade, tomates, oignons grillés, mayonnaise au curry</em></div>
+        <div class="row"><b>Le Gaston</b><em>Buns maison, steak haché minute, oignons grillés, salade, tomates, cheddar, pickles, sauce cocktail</em></div>
+        <div class="row"><b>Le Brooklyn</b><em>Buns maison, steak haché minute, lard grillé, oignons confits, cheddar, pickles, sauce BBQ</em></div>
+        <div class="row"><b>La César</b><em>Romaine, poulet pané, tomates cerises, œufs durs, oignons, sauce César, lard grillé, croûtons</em></div>
+        <p class="cnote">Supplément steak haché +5 € · fromage ou lard +2 €</p>
+        <div class="kids">
+          <h3><span class="blob blob--y">11,90 €</span> Formule kids</h3>
+          <p>Moins de 10 ans. Plat au choix (nuggets de volaille, fish and chips ou burger), dessert au choix, boisson au choix.</p>
+          <p class="kids__star">Tous les mardis soirs, un menu enfant offert pour l’achat d’un plat à la carte.</p>
+        </div>
+        <p class="cnote">Accompagnements supplémentaires 3 € : frites maison, rigatoni, riz pilaf, salade, purée, légumes de saison. Sauces 1 €.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plates" id="assiettes">
+  <div class="wrap plates__head"><h2 class="tag tag--pink">Les assiettes</h2><p>Photos prises par nos clients et publiées sur Google.</p></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photos des plats, faites défiler">
+    <figure><img src="img/p016.webp" alt="Moules et frites" loading="lazy"><figcaption>Les moules</figcaption></figure>
+    <figure><img src="img/p077.webp" alt="Burger maison" loading="lazy"><figcaption>Burger, buns maison</figcaption></figure>
+    <figure><img src="img/p025.webp" alt="Tartare de bœuf et frites" loading="lazy"><figcaption>Tartare de bœuf</figcaption></figure>
+    <figure><img src="img/p320.webp" alt="Œuf cocotte" loading="lazy"><figcaption>Œuf cocotte au Maroilles</figcaption></figure>
+    <figure><img src="img/p182.webp" alt="Os à moelle" loading="lazy"><figcaption>Os à moelle</figcaption></figure>
+    <figure><img src="img/p119.webp" alt="Planche à partager" loading="lazy"><figcaption>Planche à partager</figcaption></figure>
+    <figure><img src="img/p015.webp" alt="Dessert" loading="lazy"><figcaption>Côté dessert</figcaption></figure>
+    <figure><img src="img/p488.webp" alt="Pièce de bœuf et frites" loading="lazy"><figcaption>Pièce de bœuf</figcaption></figure>
+    <figure><img src="img/p084.webp" alt="Crème brûlée" loading="lazy"><figcaption>Crème brûlée</figcaption></figure>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap infos__grid">
+    <div>
+      <h2 class="tag tag--blue">Horaires</h2>
+      <p class="infos__big">Ouvert 7 jours sur 7, midi et soir</p>
+      <table class="hours" id="hours">
+        <tr data-d="1"><th>Lundi</th><td>12h – 14h · 19h – 22h</td></tr>
+        <tr data-d="2"><th>Mardi</th><td>12h – 14h · 19h – 22h</td></tr>
+        <tr data-d="3"><th>Mercredi</th><td>12h – 14h · 19h – 22h</td></tr>
+        <tr data-d="4"><th>Jeudi</th><td>12h – 14h · 19h – 22h</td></tr>
+        <tr data-d="5"><th>Vendredi</th><td>12h – 14h30 · 19h – 22h30</td></tr>
+        <tr data-d="6"><th>Samedi</th><td>12h – 14h30 · 19h – 22h30</td></tr>
+        <tr data-d="0"><th>Dimanche</th><td>12h – 14h30 · 19h – 22h</td></tr>
+      </table>
+      <p class="small">Horaires des fêtes susceptibles de changer.</p>
+    </div>
+    <div>
+      <h2 class="tag tag--pink">Venir</h2>
+      <p class="infos__big">5 avenue d’Amsterdam<br>59300 Valenciennes</p>
+      <p><a class="lnk" href="tel:+33683069308">06 83 06 93 08</a></p>
+      <p class="small">Sur place, à emporter et en livraison. Grande terrasse sur l’avenue.</p>
+      <img class="infos__img" src="img/p035.webp" alt="La façade bleue du Bistrot d’en face" loading="lazy">
+    </div>
+    <div id="resa">
+      <h2 class="tag tag--blue">Réserver</h2>
+      <form class="resa" id="resaForm" novalidate>
+        <label>Date<input type="date" id="rDate" name="date" required></label>
+        <fieldset class="seg"><legend>Service</legend>
+          <label><input type="radio" name="svc" value="midi" checked><span>Midi</span></label>
+          <label><input type="radio" name="svc" value="soir"><span>Soir</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Où ?</legend>
+          <label><input type="radio" name="ou" value="salle" checked><span>En salle</span></label>
+          <label><input type="radio" name="ou" value="terrasse"><span>En terrasse</span></label>
+        </fieldset>
+        <label>Couverts<select id="rN" name="n"></select></label>
+        <label>Nom<input name="nom" autocomplete="name" maxlength="60" required></label>
+        <label>Téléphone ou e-mail<input name="contact" maxlength="80" required></label>
+        <label class="hp" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+        <p class="resa__msg" id="rMsg" role="status"></p>
+        <button class="btn btn--pink" type="submit">Envoyer la demande</button>
+        <p class="small">Démonstration : ce formulaire n’envoie rien.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft">
+  <img src="img/logo.png" alt="" width="276" height="167" loading="lazy">
+  <p>5 avenue d’Amsterdam, Valenciennes · 06 83 06 93 08 · Ouvert 7 jours sur 7</p>
+  <p class="small">Maquette de démonstration réalisée par JoDev Digital à partir des informations publiques du restaurant. Visite 360° : photos publiées sur Google.</p>
+</footer>
+<a class="mbar btn btn--pink" id="mbar" href="#resa">Réserver une table</a>
+<script src="app.js?v=1"></script>
+</body>
+</html>
