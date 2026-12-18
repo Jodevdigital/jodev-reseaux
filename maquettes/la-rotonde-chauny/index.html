@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Rotonde · Brasserie · Place de l'Hôtel de Ville · Chauny</title>
+<meta name="description" content="La Rotonde, brasserie place de l'Hôtel de Ville à Chauny : plat du jour, burgers maison, moules frites, terrasse, soirées. Sur place, à emporter, en livraison.">
+<meta name="theme-color" content="#7a1d2a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Anton&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bdx:#7a1d2a;--creme:#f5ecdc;--encre:#1d1414;--gris:#6f6460;--script:'Yellowtail',cursive;--titre:'Anton',sans-serif;--txt:'Work Sans',system-ui,sans-serif;--fond:#b4232c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}body{background:var(--creme);color:var(--encre);font:400 1rem/1.6 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+.k{font:600 .78rem/1 var(--txt);letter-spacing:.2em;text-transform:uppercase;color:var(--bdx);margin-bottom:.7rem}
+h2{font:400 clamp(2.4rem,5vw,4.2rem)/.95 var(--titre);text-transform:uppercase;letter-spacing:.005em}
+h2 .s{font:400 1.15em/1 var(--script);text-transform:none;color:var(--bdx);letter-spacing:0}
+
+header.top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:.8rem 4vw;color:#fff;transition:background .3s,color .3s}
+header.top.plein{background:var(--creme);color:var(--encre);box-shadow:0 1px 0 #0000001a}
+.logo{font:400 2rem/1 var(--script);text-decoration:none}
+nav.menu{display:flex;gap:1.6rem;font:500 .92rem var(--txt)}
+nav.menu a{text-decoration:none;opacity:.88}
+nav.menu a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--encre);color:#fff;border:0;border-radius:99px;padding:.72rem 1.25rem;font:600 .9rem/1 var(--txt);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+header.top:not(.plein) .btn{background:#fff;color:var(--encre)}
+
+/* scène burger du mois */
+#burgers{position:relative;min-height:100vh;min-height:100svh;background:var(--fond);color:#fff;overflow:hidden;transition:background .6s cubic-bezier(.4,0,.2,1)}
+.fond-mot{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font:400 clamp(9rem,27vw,26rem)/.8 var(--titre);text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #ffffff2e;white-space:nowrap;pointer-events:none;transition:opacity .35s}
+.scene{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-columns:minmax(280px,.9fr) 1.4fr;align-items:center;gap:2vw;padding:6rem 5vw 9.5rem}
+.info .lieu{font:600 .78rem/1.4 var(--txt);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.info h1{font:400 clamp(4rem,8vw,7.4rem)/.9 var(--script);margin:.6rem 0 1.4rem}
+.info .lbl{font:600 .72rem/1 var(--txt);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.info h3{font:400 clamp(2.2rem,4vw,3.4rem)/.95 var(--titre);text-transform:uppercase;margin:.5rem 0 .7rem;min-height:2em}
+.info p.desc{max-width:24em;opacity:.92;min-height:3.2em}
+.info .compo{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.info .compo span{border:1px solid #ffffff55;border-radius:99px;padding:.28rem .7rem;font-size:.82rem}
+.info .acts{display:flex;gap:.6rem;margin-top:1.6rem;flex-wrap:wrap}
+.info .acts .btn{background:#fff;color:var(--encre)}
+.info .acts .btn.ghost{background:none;color:#fff;border:1px solid #ffffff88}
+.plateau{position:relative;height:min(64vh,620px);display:grid;place-items:center}
+.plateau img{position:absolute;max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 40px 40px #0006);will-change:transform,opacity}
+.ombre{position:absolute;bottom:4%;left:50%;width:58%;height:7%;transform:translateX(-50%);background:radial-gradient(#0000004d,#0000 70%);border-radius:50%}
+.selecteur{position:absolute;z-index:3;left:0;right:0;bottom:1.4rem;display:flex;justify-content:center;align-items:end;gap:.6rem;padding:0 4vw}
+.selecteur button{width:92px;height:74px;border:0;background:#ffffff14;border-radius:14px;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s;padding:.35rem}
+.selecteur button img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .3s}
+.selecteur button:hover img{transform:scale(1.08)}
+.selecteur button[aria-pressed=true]{background:#ffffff38;transform:translateY(-6px)}
+.fleches{position:absolute;z-index:3;right:5vw;top:50%;display:flex;flex-direction:column;gap:.5rem;transform:translateY(-50%)}
+.fleches button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff77;background:none;color:#fff;font-size:1.2rem;cursor:pointer}
+.fleches button:hover{background:#ffffff22}
+.num{position:absolute;z-index:3;left:5vw;bottom:2.2rem;font:400 1rem var(--titre);letter-spacing:.1em;opacity:.8}
+
+/* ardoise du jour */
+section{padding:6.5rem 0}
+.jour{display:grid;grid-template-columns:1fr 1.25fr;gap:4rem;align-items:center}
+.jour p{color:#4b403c;margin-top:1rem;max-width:30em}
+.ardoises{position:relative;height:520px}
+.ardoises img{position:absolute;width:46%;border:10px solid #5a3a26;border-radius:4px;box-shadow:0 20px 40px #0000004d;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ardoises img:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+.ardoises img:nth-child(2){left:27%;top:0;transform:rotate(2deg);z-index:2}
+.ardoises img:nth-child(3){right:0;top:40px;transform:rotate(7deg)}
+.ardoises img:hover{transform:rotate(0) scale(1.04);z-index:5}
+.formules{display:flex;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+.formules div{background:#fff;border-radius:12px;padding:1rem 1.2rem;min-width:190px}
+.formules b{display:block;font:400 1.4rem/1 var(--titre);text-transform:uppercase}
+.formules span{font-size:.88rem;color:var(--gris)}
+
+/* carte en photos */
+.carte{background:var(--encre);color:var(--creme)}
+.carte .k{color:#e89a7f}
+.carte h2 .s{color:#e89a7f}
+.carte-tete{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.carte-tete p{max-width:28em;color:#cbbfb4}
+.mosaique{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:.7rem;grid-auto-flow:dense}
+.mosaique img[src*="salade"],.mosaique img[src*="planche"]{object-position:50% 85%}
+.mosaique figure{position:relative;overflow:hidden;border-radius:10px;background:#000}
+.mosaique img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mosaique figure:hover img{transform:scale(1.05)}
+.mosaique figcaption{position:absolute;left:.7rem;bottom:.6rem;background:#000000a8;color:#fff;font-size:.8rem;padding:.25rem .6rem;border-radius:99px}
+.m-l{grid-column:span 2;grid-row:span 2}
+.m-h{grid-row:span 2}.m-w{grid-column:span 2}
+
+/* salle */
+.salle{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.salle .photos{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.salle .photos img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.salle .photos img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.salle ul{list-style:none;margin-top:1.4rem;display:grid;gap:.6rem}
+.salle li{display:flex;gap:.8rem;align-items:baseline;border-bottom:1px solid #0000001a;padding-bottom:.6rem}
+.salle li b{font:400 1.2rem/1 var(--titre);text-transform:uppercase;min-width:7.5em}
+
+/* soirées */
+.soirees{background:var(--bdx);color:#fff}
+.soirees .k{color:#f5c9b6}
+.soirees h2 .s{color:#f5c9b6}
+.soir-grille{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.7rem;margin-top:2.2rem}
+.soir-grille img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.soir-liste{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:2rem}
+.soir-liste div{border-top:1px solid #ffffff4d;padding-top:.8rem}
+.soir-liste b{font:400 1.3rem/1.1 var(--titre);text-transform:uppercase;display:block}
+.soir-liste span{font-size:.9rem;opacity:.85}
+
+/* avis */
+.avis{display:grid;grid-template-columns:.7fr 2fr;gap:3.5rem}
+.note{font:400 6.5rem/.85 var(--titre)}
+.note small{display:block;font:400 .95rem/1.4 var(--txt);color:var(--gris);margin-top:.8rem}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cartes blockquote{background:#fff;border-radius:14px;padding:1.4rem}
+.cartes cite{display:block;margin-top:.8rem;font:600 .78rem var(--txt);letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-style:normal}
+
+/* infos + résa */
+.infos{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:start}
+.facade{border-radius:12px;width:100%;aspect-ratio:1/1;object-fit:cover;margin-top:1.6rem}
+.horaires{margin-top:1.4rem}
+.horaires div{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid #0000001a;font-size:.95rem}
+.horaires div.auj{font-weight:600;color:var(--bdx)}
+.services{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+.services span{background:#fff;border-radius:99px;padding:.35rem .8rem;font-size:.85rem}
+.resa{background:#fff;border-radius:18px;padding:2rem;box-shadow:0 20px 50px #3a1a1a14}
+.resa h3{font:400 2.6rem/1 var(--script);color:var(--bdx)}
+.resa .sub{color:var(--gris);font-size:.92rem;margin:.3rem 0 1.4rem}
+.onglets{display:flex;background:#f1e8da;border-radius:99px;padding:.25rem;margin-bottom:1.2rem}
+.onglets label{flex:1;text-align:center;cursor:pointer}
+.onglets label{position:relative}.onglets input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.onglets span{display:block;border-radius:99px;padding:.55rem .4rem;font-size:.9rem;font-weight:500;transition:background .25s,color .25s}
+.onglets input:checked+span{background:var(--bdx);color:#fff}
+.onglets input:focus-visible+span{outline:2px solid var(--encre)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.9rem}
+.resa label>span{display:block;font:600 .72rem/1 var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin-bottom:.45rem}
+.resa input,.resa select,.resa textarea{width:100%;border:1px solid #d9cdbd;border-radius:10px;background:#fffdf9;padding:.7rem .75rem;font:400 1rem var(--txt);color:var(--encre)}
+.resa textarea{min-height:64px;resize:vertical}
+.resa .err{color:#b3261e;font-size:.86rem;min-height:1.2em;margin:.4rem 0 .6rem}
+.resa .demo{font-size:.78rem;color:var(--gris);margin-top:.8rem}
+.ticket{display:none;background:#fff;border-radius:18px;padding:2rem;box-shadow:0 20px 50px #3a1a1a14;text-align:center}
+.ticket.vu{display:block;animation:pose .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pose{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.ticket .t{font:400 2.8rem/1 var(--script);color:var(--bdx)}
+.ticket p{margin-top:.8rem;color:#4b403c}
+.ticket img{width:180px;margin:1rem auto 0}
+.ticket button{margin-top:1.2rem}
+
+footer.bas{background:var(--encre);color:#cbbfb4;padding:2rem 0;font-size:.85rem}
+footer.bas .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer.bas .logo{color:#fff;font-size:1.8rem}
+
+@media (max-width:980px){
+  nav.menu{display:none}
+  .scene{grid-template-columns:1fr;padding:5.2rem 6vw 8.2rem;gap:0;align-content:start}
+  .plateau{order:-1;height:38svh}
+  .info h1{font-size:3.6rem;margin:.2rem 0 .6rem}
+  .info h3{min-height:0;font-size:2rem}
+  .info p.desc{min-height:0;font-size:.95rem}
+  .info .acts{display:none}
+  .fleches{display:none}
+  .num{display:none}
+  .selecteur{gap:.4rem;bottom:1rem}
+  .selecteur button{width:62px;height:54px}
+  .jour,.salle,.avis,.infos{grid-template-columns:1fr;gap:2rem}
+  .ardoises{height:400px}
+  .mosaique{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .soir-grille{grid-template-columns:1fr 1fr}
+  .soir-liste{grid-template-columns:1fr 1fr}
+  .cartes{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ch{grid-template-columns:1fr}
+  .ardoises{height:300px}
+  .resa{padding:1.4rem}
+  .fond-mot{font-size:9rem;top:30%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#burgers">La Rotonde</a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#jour">Le plat du jour</a><a href="#carte">La carte</a><a href="#salle">La brasserie</a><a href="#soirees">Soirées</a><a href="#infos">Infos</a>
+  </nav>
+  <a class="btn" href="#resa">Réserver</a>
+</header>
+
+<main>
+<section id="burgers" aria-label="Les burgers de La Rotonde" style="padding:0">
+  <div class="fond-mot" id="mot" aria-hidden="true">Rouge</div>
+  <div class="scene">
+    <div class="info">
+      <p class="lieu">Brasserie · Place de l'Hôtel de Ville · Chauny</p>
+      <h1>La Rotonde</h1>
+      <div class="lbl">Nos burgers maison</div>
+      <h3 id="bNom">Le pain rouge</h3>
+      <p class="desc" id="bDesc">Galette croustillante, cheddar, carotte, concombre, oignons rouges et salade, avec son seau de frites.</p>
+      <div class="compo" id="bCompo"></div>
+      <div class="acts"><a class="btn" href="#resa">Réserver une table</a><a class="btn ghost" href="#resa" data-emporter>À emporter</a></div>
+    </div>
+    <div class="plateau" id="plateau"><span class="ombre"></span></div>
+  </div>
+  <div class="fleches"><button type="button" id="prec" aria-label="Burger précédent">↑</button><button type="button" id="suiv" aria-label="Burger suivant">↓</button></div>
+  <div class="num" id="num">01 / 05</div>
+  <div class="selecteur" id="sel" aria-label="Choisir un burger"></div>
+</section>
+
+<section id="jour">
+  <div class="wrap jour">
+    <div>
+      <p class="k">Tous les midis</p>
+      <h2>L'ardoise <span class="s">du jour</span></h2>
+      <p>Entrée, plat, dessert : chaque matin, l'ardoise change devant la porte. Terrine du chef, œuf mayonnaise, carbonade flamande, hachis parmentier, joues de porc à l'échalote, mousse au chocolat, île flottante… une cuisine maison, comme à la maison.</p>
+      <div class="formules">
+        <div><b>Entrée + plat</b><span>ou plat + dessert</span></div>
+        <div><b>Entrée + plat + dessert</b><span>la formule complète</span></div>
+      </div>
+    </div>
+    <div class="ardoises" aria-label="Quelques ardoises de La Rotonde">
+      <img src="photos/ardoise-1.webp" alt="Ardoise : terrine du chef, œuf mayonnaise, carbonade flamande" loading="lazy">
+      <img src="photos/ardoise-5.webp" alt="Ardoise : daube de bœuf à l'orange, joues de porc à l'échalote" loading="lazy">
+      <img src="photos/ardoise-2.webp" alt="Ardoise : émincé de poulet au curry, parmentier de canard" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="carte" class="carte">
+  <div class="wrap">
+    <div class="carte-tete">
+      <div><p class="k">La carte</p><h2>Généreux, <span class="s">fait maison</span></h2></div>
+      <p>Pièce de bœuf et ses frites, moules marinières, planches, grandes salades, burgers du mois et gaufres gourmandes : tout ce qui sort de la cuisine, en photo.</p>
+    </div>
+    <div class="mosaique">
+      <figure class="m-l"><img src="photos/moules.webp" alt="Cocotte de moules et frites" loading="lazy"><figcaption>Moules frites</figcaption></figure>
+      <figure class="m-h"><img src="photos/planche.webp" alt="Planche de charcuterie et pomme de terre au four" loading="lazy"><figcaption>Planche à partager</figcaption></figure>
+      <figure><img src="photos/piece-boeuf.webp" alt="Pièce de bœuf, sauce et frites" loading="lazy"><figcaption>Pièce de bœuf</figcaption></figure>
+      <figure><img src="photos/carbonara.webp" alt="Pâtes carbonara avec jaune d'œuf" loading="lazy"><figcaption>Carbonara</figcaption></figure>
+      <figure class="m-h"><img src="photos/salade.webp" alt="Grande salade composée" loading="lazy"><figcaption>Grandes salades</figcaption></figure>
+      <figure><img src="photos/poulet-grenailles.webp" alt="Poulet et pommes grenailles" loading="lazy"><figcaption>Plat du jour</figcaption></figure>
+      <figure><img src="photos/gaufre.webp" alt="Gaufre au chocolat et bonbons" loading="lazy"><figcaption>Gaufres</figcaption></figure>
+      <figure class="m-w"><img src="photos/bar-vins.webp" alt="Comptoir avec bouteilles de vin, fromage et jambon" loading="lazy"><figcaption>Le comptoir, les vins</figcaption></figure>
+      <figure><img src="photos/biere-rotonde.webp" alt="Bouteille de bière La Rotonde" loading="lazy"><figcaption>Large choix de bières</figcaption></figure>
+      <figure><img src="photos/boissons.webp" alt="Boissons fraîches en bocaux" loading="lazy"><figcaption>Boissons fraîches</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="salle">
+  <div class="wrap salle">
+    <div class="photos">
+      <img src="photos/terrasse-place.webp" alt="Terrasse sur la place de l'Hôtel de Ville" loading="lazy">
+      <img src="photos/salle-banquettes.webp" alt="Salle avec banquettes" loading="lazy">
+      <img src="photos/salle-etage.webp" alt="Salle pour les groupes" loading="lazy">
+    </div>
+    <div>
+      <p class="k">La brasserie</p>
+      <h2>Au cœur <span class="s">de Chauny</span></h2>
+      <ul>
+        <li><b>Le café</b><span>Ouvert dès 7 h en semaine, pour le café du matin.</span></li>
+        <li><b>La terrasse</b><span>Sur la place de l'Hôtel de Ville, et la véranda quand il fait frais.</span></li>
+        <li><b>La salle</b><span>Banquettes, fauteuils et une salle pour les groupes et les repas de famille.</span></li>
+        <li><b>À emporter</b><span>Vos plats et burgers à emporter, ou livrés à domicile.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="soirees" class="soirees">
+  <div class="wrap">
+    <p class="k">Soirées</p>
+    <h2>Ici, ça chante <span class="s">aussi</span></h2>
+    <div class="soir-grille">
+      <img src="photos/concert-rouge.webp" alt="Concert rock dans la salle" loading="lazy">
+      <img src="photos/concert-salle.webp" alt="Salle pleine pendant un concert" loading="lazy">
+      <img src="photos/concert-vert.webp" alt="Groupe sur scène sous lumière verte" loading="lazy">
+      <img src="photos/concert-duo.webp" alt="Duo guitare et chant" loading="lazy">
+    </div>
+    <div class="soir-liste">
+      <div><b>Concerts</b><span>Groupes rock et duos acoustiques dans la salle.</span></div>
+      <div><b>Raclette & karaoké</b><span>Les vendredis soir à thème, dès 20 h.</span></div>
+      <div><b>Beaujolais nouveau</b><span>Animation musicale et planche apéro.</span></div>
+      <div><b>Braderie, Paris-Chauny</b><span>La Rotonde vit au rythme de la ville.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap avis">
+    <div>
+      <p class="k">Avis clients</p>
+      <div class="note" style="margin-top:1rem">4,5<small>sur 5 · 345 avis Google<br>92 % de recommandations sur Facebook</small></div>
+    </div>
+    <div class="cartes">
+      <blockquote><p>« Beaucoup d'habitués viennent manger dans cette brasserie et on comprend pourquoi. Plats généreux, frites délicieuses et très bien servies. »</p><cite>Emily T. · Google</cite></blockquote>
+      <blockquote><p>« Excellent rapport qualité prix. Plats faits maison et frais, service rapide. Il est conseillé de réserver car de nombreux habitués y mangent ! »</p><cite>Victoire P. · Google</cite></blockquote>
+      <blockquote><p>« Le service hyper sympa, à peine arrivé on est comme à la maison. Très grand choix de bières, des plats délicieux. »</p><cite>Loic L. · Google</cite></blockquote>
+      <blockquote><p>« Nous sommes venus à 5, 2 adultes et 3 enfants, nous avons bien mangé. Personnel agréable, bonne ambiance. »</p><cite>Fanny T. · Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="background:#efe4d2">
+  <div class="wrap infos">
+    <div>
+      <p class="k">Infos pratiques</p>
+      <h2>23 place de l'Hôtel <span class="s">de Ville</span></h2>
+      <div class="horaires" id="horaires">
+        <div data-j="1"><span>Lundi</span><span>7h – 20h</span></div>
+        <div data-j="2"><span>Mardi</span><span>7h – 20h</span></div>
+        <div data-j="3"><span>Mercredi</span><span>7h – 20h</span></div>
+        <div data-j="4"><span>Jeudi</span><span>7h – 20h</span></div>
+        <div data-j="5"><span>Vendredi</span><span>7h – 20h</span></div>
+        <div data-j="6"><span>Samedi</span><span>8h – 20h</span></div>
+        <div data-j="0"><span>Dimanche</span><span>Fermé</span></div>
+      </div>
+      <div class="services"><span>Sur place</span><span>À emporter</span><span>Livraison</span><span>Terrasse</span><span>03 23 52 00 58</span></div>
+      <img class="facade" src="photos/facade.webp" alt="La façade bordeaux de La Rotonde" loading="lazy">
+    </div>
+
+    <div id="resa">
+      <form class="resa" id="form" novalidate>
+        <h3>Une table, un panier ?</h3>
+        <p class="sub">Réservez une table ou préparez une commande à emporter.</p>
+        <div class="onglets" role="radiogroup" aria-label="Type de demande">
+          <label><input type="radio" name="type" value="table" checked><span>Table</span></label>
+          <label><input type="radio" name="type" value="emporter"><span>À emporter</span></label>
+        </div>
+        <div class="ch">
+          <label><span>Jour</span><input type="date" id="date" required></label>
+          <label><span>Heure</span><select id="heure"></select></label>
+        </div>
+        <div class="ch" id="ligneNb">
+          <label><span>Couverts</span><select id="nb"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 et plus</option></select></label>
+          <label><span>Burger choisi</span><select id="choixB"></select></label>
+        </div>
+        <div class="ch">
+          <label><span>Nom</span><input type="text" id="nom" autocomplete="name" required></label>
+          <label><span>Téléphone</span><input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <label><span>Un mot pour la cuisine ? (facultatif)</span><textarea id="msg" placeholder="Anniversaire, chaise bébé, sans oignons…"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" style="background:var(--bdx)">Envoyer la demande</button>
+        <p class="demo">Démonstration : aucune donnée n'est envoyée depuis cette page.</p>
+      </form>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div class="t">À tout à l'heure !</div>
+        <p id="recap"></p>
+        <img id="ticketImg" alt="">
+        <p style="font-size:.8rem;color:var(--gris)">(démonstration, rien n'a été envoyé)</p>
+        <button class="btn" type="button" id="encore">Nouvelle demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bas"><div class="wrap"><span class="logo">La Rotonde</span><span>Brasserie · 23 place de l'Hôtel de Ville, 02300 Chauny · photos de leur page Facebook</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+
+<script>
+/* ---------- les burgers : chaque burger change toute la scène ---------- */
+const B=[
+ {f:'burger-rouge',nom:'Le pain rouge',mot:'Rouge',fond:'#b4232c',desc:'Galette croustillante, cheddar, carotte, concombre, oignons rouges et salade, avec son seau de frites.',compo:['Pain rouge','Galette panée','Cheddar','Crudités']},
+ {f:'burger-noir',nom:'Le pain noir',mot:'Noir',fond:'#24201f',desc:'Steak haché, fromage fondu, tomate et belle salade entre deux pains noirs au sésame. Frites maison à côté.',compo:['Pain noir','Steak','Fromage','Salade']},
+ {f:'burger-cheddar',nom:'Le double cheddar',mot:'Cheddar',fond:'#c9811c',desc:'Deux steaks, cheddar fondant, sauce maison, tomate, oignons rouges et frisée.',compo:['Double steak','Cheddar','Sauce maison']},
+ {f:'burger-jambon',nom:'Jambon & fromage fondu',mot:'Fondu',fond:'#5a6b3a',desc:'Steak, fromage fondu, jambon, tomate et sauce à la moutarde à l\'ancienne. Le seau de frites, évidemment.',compo:['Steak','Jambon','Fromage fondu','Moutarde à l\'ancienne']},
+ {f:'burger-oignons',nom:'Effiloché aux oignons',mot:'Oignons',fond:'#7a1d2a',desc:'Viande effilochée, oignons confits, oignons frits croustillants, tomate et salade.',compo:['Viande effilochée','Oignons confits','Oignons frits']}
+];
+const plateau=document.getElementById('plateau'),sel=document.getElementById('sel'),scene=document.getElementById('burgers'),mot=document.getElementById('mot');
+const nomE=document.getElementById('bNom'),descE=document.getElementById('bDesc'),compoE=document.getElementById('bCompo'),numE=document.getElementById('num');
+B.forEach(b=>{const i=new Image();i.src='photos/'+b.f+'.webp'});
+let cur=0,img=null,occupe=false;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function montre(i,dir=1){if(occupe&&img)return;const b=B[i];cur=i;
+  scene.style.background=b.fond;document.querySelector('meta[name=theme-color]').content=b.fond;
+  mot.style.opacity=0;setTimeout(()=>{mot.textContent=b.mot;mot.style.opacity=1},250);
+  nomE.textContent=b.nom;descE.textContent=b.desc;compoE.innerHTML=b.compo.map(c=>`<span>${c}</span>`).join('');
+  numE.textContent=String(i+1).padStart(2,'0')+' / '+String(B.length).padStart(2,'0');
+  [...sel.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
+  const n=new Image();n.src='photos/'+b.f+'.webp';n.alt=b.nom+', burger maison de La Rotonde';plateau.appendChild(n);
+  if(reduit){img&&img.remove();img=n;return}
+  occupe=true;
+  n.animate([{transform:`translateX(${dir*60}%) rotate(${dir*14}deg) scale(.86)`,opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.9,.25,1.15)'});
+  const v=img;if(v){v.animate([{transform:'none',opacity:1},{transform:`translateX(${-dir*60}%) rotate(${-dir*14}deg) scale(.86)`,opacity:0}],{duration:450,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=()=>v.remove()}
+  img=n;setTimeout(()=>occupe=false,460);}
+B.forEach((b,i)=>{const bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',b.nom);bt.innerHTML=`<img src="photos/${b.f}.webp" alt="">`;bt.addEventListener('click',()=>{if(i!==cur)montre(i,i>cur?1:-1)});sel.appendChild(bt)});
+document.getElementById('suiv').onclick=()=>montre((cur+1)%B.length,1);
+document.getElementById('prec').onclick=()=>montre((cur+B.length-1)%B.length,-1);
+let x0=null;plateau.addEventListener('pointerdown',e=>{x0=e.clientX});plateau.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)montre(dx<0?(cur+1)%B.length:(cur+B.length-1)%B.length,dx<0?1:-1)});
+plateau.style.touchAction='pan-y';
+addEventListener('keydown',e=>{const r=scene.getBoundingClientRect();if(r.bottom<100||r.top>innerHeight/2)return;if(e.key==='ArrowRight')montre((cur+1)%B.length,1);if(e.key==='ArrowLeft')montre((cur+B.length-1)%B.length,-1)});
+montre(0);
+
+/* en-tête : passe en crème après la scène */
+const hdr=document.getElementById('top');addEventListener('scroll',()=>hdr.classList.toggle('plein',scrollY>scene.offsetHeight-70),{passive:true});
+
+/* horaires : jour courant */
+const jj=new Date().getDay();document.querySelector(`#horaires [data-j="${jj}"]`)?.classList.add('auj');
+
+/* ---------- réservation / à emporter (démo) ---------- */
+const f=document.getElementById('form'),err=document.getElementById('err'),dI=document.getElementById('date'),hS=document.getElementById('heure'),choixB=document.getElementById('choixB');
+choixB.innerHTML='<option value="">Aucun</option>'+B.map((b,i)=>`<option value="${i}">${b.nom}</option>`).join('');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let d0=new Date();if(d0.getDay()===0)d0.setDate(d0.getDate()+1);dI.min=iso(new Date());dI.value=iso(d0);
+function heures(){const d=new Date(dI.value+'T12:00'),ouv=d.getDay()===6?8:7;const h=[];for(let t=Math.max(ouv,11)*60+30;t<=19*60+30;t+=15){if(t>14*60&&t<18*60)continue;h.push(pad(Math.floor(t/60))+'h'+pad(t%60))}hS.innerHTML=h.map(x=>`<option${x==='12h15'?' selected':''}>${x}</option>`).join('')}
+dI.addEventListener('change',heures);heures();
+document.querySelectorAll('[data-emporter]').forEach(a=>a.addEventListener('click',()=>{f.querySelector('input[value=emporter]').checked=true;majType()}));
+function majType(){const emp=f.querySelector('input[name=type]:checked').value==='emporter';document.querySelector('#ligneNb label:first-child span').textContent=emp?'Personnes':'Couverts'}
+f.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',majType));
+choixB.addEventListener('change',()=>{if(choixB.value!=='')montre(+choixB.value,+choixB.value>cur?1:-1)});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.addEventListener('submit',e=>{e.preventDefault();err.textContent='';
+  const n=f.nom.value.trim(),t=f.tel.value.replace(/\s/g,'');
+  if(!n){err.textContent='Indiquez votre nom.';return}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(t)){err.textContent='Indiquez un numéro de téléphone valide.';return}
+  const d=new Date(dI.value+'T12:00');if(!dI.value||d.getDay()===0){err.textContent='La Rotonde est fermée le dimanche : choisissez un autre jour.';return}
+  const emp=f.querySelector('input[name=type]:checked').value==='emporter',jour=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const b=choixB.value!==''?B[+choixB.value]:null;
+  document.getElementById('recap').innerHTML=emp?`${esc(n)}, votre commande pour ${esc(f.nb.value)} personne(s) sera prête ${esc(jour)} à ${esc(hS.value)}.`:`${esc(n)}, une table pour ${esc(f.nb.value)} ${esc(jour)} à ${esc(hS.value)}, place de l'Hôtel de Ville.`;
+  const ti=document.getElementById('ticketImg');if(b){ti.src='photos/'+b.f+'.webp';ti.alt=b.nom;ti.style.display=''}else ti.style.display='none';
+  f.style.display='none';const tk=document.getElementById('ticket');tk.classList.add('vu');tk.scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('encore').addEventListener('click',()=>{document.getElementById('ticket').classList.remove('vu');f.reset();dI.value=iso(d0);heures();majType();f.style.display=''});
+</script>
+</body>
+</html>
