@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Place Ô Saveurs · Salon de thé et restaurant à Valenciennes</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Place Ô Saveurs, salon de thé et restaurant au 1 avenue d'Amsterdam à Valenciennes : pâtisseries maison, suggestions du midi, brunch, cafés et boissons gourmandes.">
+<meta name="theme-color" content="#f7efe3">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="#accueil"><span class="logo__name">Place <i>Ô</i> Saveurs</span><span class="logo__sub">Salon de thé · Restaurant</span></a>
+  <nav class="nav" aria-label="Menu principal">
+    <a href="#vitrine">La vitrine</a>
+    <a href="#midi">Le midi</a>
+    <a href="#brunch">Brunch de Noël</a>
+    <a href="#infos">Horaires</a>
+  </nav>
+  <a class="btn btn--green btn--sm" href="#brunch">Réserver</a>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="hero__text">
+      <p class="eyebrow">Valenciennes · 1 avenue d'Amsterdam</p>
+      <h1>De frais<br>et du goût,<br><em>c’est nous.</em></h1>
+      <p class="hero__sub">Un salon de thé tout en couleurs : pâtisseries de la vitrine, suggestions du midi, brunch et boissons gourmandes, à déguster sur place ou à emporter.</p>
+      <div class="hero__meta">
+        <p class="status" id="status"><span class="dot"></span><span id="statusText">Horaires</span></p>
+        <p class="rating"><b>4,7/5</b> sur Google · 393 avis</p>
+      </div>
+      <div class="hero__btns">
+        <a class="btn btn--green" href="#vitrine">Voir la vitrine</a>
+        <a class="btn btn--line" href="#brunch">Réserver le brunch</a>
+      </div>
+    </div>
+    <figure class="hero__photo"><img src="img/salle.webp" alt="La salle de Place Ô Saveurs : papier peint tropical, chaises rouges et moutarde, table en marbre" width="1200" height="1600" fetchpriority="high"></figure>
+  </section>
+
+  <!-- SIGNATURE : la loupe sur la vraie vitrine -->
+  <section class="vitrine" id="vitrine">
+    <div class="vitrine__text">
+      <p class="eyebrow">La vitrine</p>
+      <h2>Approchez-vous<br><em>de la vitrine.</em></h2>
+      <p>Promenez la loupe sur notre vitrine (au doigt sur téléphone) : chaque gourmandise s'affiche de près, avec son nom.</p>
+      <ul class="chips" id="chips" aria-label="Gourmandises de la vitrine"></ul>
+      <p class="vitrine__now" id="now" aria-live="polite">Promenez la loupe sur la vitrine</p>
+    </div>
+    <div class="stage" id="stage">
+      <img src="img/vitrine.webp" alt="La vitrine de Place Ô Saveurs : cookies matcha, flan, cakes, éclairs au chocolat, moelleux Nutella" width="1200" height="1600" id="vitImg">
+      <p class="stage__cap" id="cap" aria-hidden="true"></p>
+      <div class="loupe" id="loupe" aria-hidden="true"><span class="loupe__glint"></span></div>
+    </div>
+  </section>
+
+  <!-- MIDI -->
+  <section class="midi" id="midi">
+    <div class="midi__head">
+      <p class="eyebrow">Le midi</p>
+      <h2>Les suggestions<br><em>changent chaque jour.</em></h2>
+      <p>Plats du jour, salades et bagels, en formule avec boisson et dessert de la vitrine. Voici l'ardoise d'un jour de la semaine :</p>
+    </div>
+    <div class="midi__board">
+      <figure class="ardoise"><img src="img/ardoise.webp" alt="L'ardoise « Nos suggestions » de Place Ô Saveurs" width="900" height="1200" loading="lazy"></figure>
+      <ol class="sugg">
+        <li><b>Lasagnes végétariennes</b><span>Légumes grillés, sauce tomate</span></li>
+        <li><b>Penne saumon</b><span>Petits pois et crème de Boursin</span></li>
+        <li><b>Crêpes gratinées</b><span>Poulet, champignons, riz</span></li>
+        <li><b>Bagel italien</b><span>Et sa burrata</span></li>
+        <li class="sugg__f"><b>En formule</b><span>Avec boisson et dessert, au choix parmi tous les desserts de la vitrine</span></li>
+      </ol>
+    </div>
+    <ul class="strip" aria-label="Plats du midi">
+      <li><img src="img/plats-jour.webp" alt="Plats du jour en bol" width="800" height="1047" loading="lazy"><span>Plats du jour</span></li>
+      <li><img src="img/salade-falafel.webp" alt="Salade aux falafels, tomates et feta" width="800" height="1027" loading="lazy"><span>Salades</span></li>
+      <li><img src="img/bagels.webp" alt="Bagels garnis sur une planche" width="800" height="1067" loading="lazy"><span>Bagels</span></li>
+      <li><img src="img/tagliatelles-jambon.webp" alt="Tagliatelles au jambon cru et tomates" width="800" height="1051" loading="lazy"><span>Pâtes fraîches</span></li>
+    </ul>
+  </section>
+
+  <!-- SUCRÉ & BOISSONS -->
+  <section class="sucre" id="sucre">
+    <div class="sucre__head">
+      <p class="eyebrow">Salon de thé</p>
+      <h2>Le sucré, <em>et de quoi l'accompagner.</em></h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="patisseries">Pâtisseries</button>
+        <button role="tab" aria-selected="false" data-t="boissons">Boissons</button>
+      </div>
+    </div>
+    <ul class="mosaic" id="mosaic"></ul>
+  </section>
+
+  <!-- BRUNCH -->
+  <section class="brunch" id="brunch">
+    <figure class="brunch__photo"><img src="img/salle-noel.webp" alt="La salle décorée pour Noël : sapin, guirlandes et casse-noisettes" width="1600" height="600" loading="lazy"></figure>
+    <div class="brunch__grid">
+      <div class="brunch__menu">
+        <p class="eyebrow">Brunch de Noël</p>
+        <h2>Le dimanche,<br><em>à partir de 10h30.</em></h2>
+        <ul class="menu">
+          <li>Une boisson chaude au choix <small>(matcha ou chaï en supplément)</small></li>
+          <li>Un jus de fruits frais</li>
+          <li>Fromage blanc, granola et fruits rouges</li>
+          <li class="menu__or"><b>Au choix</b> toast saumon, avocat, cream cheese et œuf sur le plat <i>ou</i> toast végétarien aux légumes grillés, pesto vert et burratina</li>
+          <li>Bagel bacon, omelette, cream cheese et tomates</li>
+          <li>Une pâtisserie au choix</li>
+        </ul>
+      </div>
+      <form class="resa" id="resa" novalidate>
+        <p class="resa__demo">Démonstration : ce formulaire n'envoie rien.</p>
+        <h3>Réserver sa table</h3>
+        <fieldset class="opts" id="sundays"><legend>Quel dimanche&nbsp;?</legend></fieldset>
+        <div class="count">
+          <span>Nombre de personnes</span>
+          <div class="stepper"><button type="button" id="minus" aria-label="Une personne de moins">−</button><output id="pers">2</output><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
+        </div>
+        <div class="toasts" id="toasts"></div>
+        <label class="field"><span>Nom</span><input name="nom" autocomplete="family-name" maxlength="40" required></label>
+        <label class="hp" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn--green btn--full" type="submit">Demander la réservation</button>
+        <p class="resa__err" id="err" role="alert"></p>
+        <div class="card-ok" id="ok" hidden>
+          <p class="card-ok__t">Demande envoyée</p>
+          <p id="okLine"></p>
+          <p class="card-ok__f">Démonstration : sur le vrai site, la demande arrive chez Place Ô Saveurs, qui la confirme.</p>
+          <button type="button" class="btn btn--line btn--sm" id="again">Nouvelle demande</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- INFOS -->
+  <section class="infos" id="infos">
+    <div>
+      <p class="eyebrow">Nous trouver</p>
+      <h2>1 avenue d'Amsterdam<br><em>Valenciennes</em></h2>
+      <div class="hero__btns">
+        <a class="btn btn--green" href="https://www.google.com/maps/search/?api=1&query=Place+%C3%94+Saveurs+1+Avenue+d%27Amsterdam+59300+Valenciennes" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn--line" href="tel:+33966810597">09 66 81 05 97</a>
+      </div>
+      <blockquote class="quote">« Lieu chaleureux, les pâtisseries, les menus, les boissons sont excellents. »<cite>Avis Facebook, recommandé à 98 %</cite></blockquote>
+    </div>
+    <table class="hours" id="hours">
+      <caption>Horaires · salon de thé et restaurant</caption>
+      <tbody>
+        <tr data-d="1"><th>Lundi</th><td>8h30 – 14h30</td></tr>
+        <tr data-d="2"><th>Mardi</th><td>8h30 – 18h30</td></tr>
+        <tr data-d="3"><th>Mercredi</th><td>8h30 – 18h30</td></tr>
+        <tr data-d="4"><th>Jeudi</th><td>8h30 – 18h30</td></tr>
+        <tr data-d="5"><th>Vendredi</th><td>8h30 – 18h30</td></tr>
+        <tr data-d="6"><th>Samedi</th><td>9h – 19h</td></tr>
+        <tr data-d="0"><th>Dimanche</th><td>Fermé (sauf brunch)</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="logo logo--foot"><span class="logo__name">Place <i>Ô</i> Saveurs</span></p>
+  <p>Salon de thé · Restaurant · 1 avenue d'Amsterdam, 59300 Valenciennes · 09 66 81 05 97</p>
+  <p class="foot__demo">Maquette de démonstration réalisée par JoDev Digital, avec les photos publiées par Place Ô Saveurs.</p>
+</footer>
+<a class="mbar" id="mbar" href="#brunch">Réserver le brunch</a>
+<script src="app.js"></script>
+</body>
+</html>
