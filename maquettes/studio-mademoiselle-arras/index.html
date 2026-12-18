@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio Mademoiselle · Coiffure femme à Arras</title>
+<meta name="description" content="Studio Mademoiselle, salon de coiffure femme au 3 rue Paul Doumer à Arras : balayage, coloration, coupe, soins Kydra.">
+<meta name="theme-color" content="#1d1714">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/len-00-900.jpg">
+<style>
+:root{--ink:#1d1714;--cream:#f4ede2;--paper:#faf7f1;--gold:#b28b52;--gold2:#d8bd8a;--mute:#6f655c;--line:#e3d8c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 Jost,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.serif{font-family:"Libre Baskerville",Georgia,serif}
+
+/* header */
+.top{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;color:#fff}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.brand b{font:700 20px/1 "Libre Baskerville",serif;letter-spacing:.01em}
+.brand b span{font-size:1.32em}
+.brand small{font:500 10.5px/1 Jost;letter-spacing:.24em;text-transform:uppercase;opacity:.8;margin-top:7px}
+.top nav{display:flex;gap:26px;font-size:14px;margin-left:56px;margin-right:auto}
+.top nav a{text-decoration:none;opacity:.88}
+.top nav a:hover{opacity:1}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:4px;background:var(--cream);color:var(--ink);font-weight:500;font-size:14px;text-decoration:none}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1d1714;color:#fff;display:grid;grid-template-columns:1fr auto}
+.amb{position:absolute;inset:-60px;z-index:0}
+.amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(46px) saturate(1.15) brightness(.5);transform:scale(1.15);opacity:0;transition:opacity .7s ease}
+.amb img.on{opacity:1}
+.copy{position:relative;z-index:2;align-self:end;padding:0 56px 64px;max-width:620px}
+.copy .kick{font-size:13px;letter-spacing:.06em;opacity:.8;margin-bottom:14px}
+
+.copy h1{text-wrap:balance;font:700 clamp(30px,3.3vw,46px)/1.14 "Libre Baskerville",serif;letter-spacing:-.01em;margin-bottom:16px}
+.copy p.lead{font-size:16.5px;opacity:.86;max-width:470px}
+.price{margin-top:30px;border-top:1px solid rgba(255,255,255,.22);max-width:470px}
+.price .row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.price .row b{font:700 19px/1 "Libre Baskerville",serif;font-variant-numeric:tabular-nums}
+.price .row em{font-style:normal;font-size:12px;opacity:.6;margin-left:8px}
+.price .note{font-size:12.5px;opacity:.62;margin-top:10px}
+.copy .acts{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.ghost{display:inline-flex;align-items:center;padding:11px 18px;border-radius:4px;border:1px solid rgba(255,255,255,.4);font-size:14px;text-decoration:none;color:#fff}
+
+.stage{position:relative;z-index:1;height:100%;aspect-ratio:3/4;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+.stage .ph.on{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,23,20,.35),transparent 18%);pointer-events:none}
+/* tip line */
+.tip{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tip::before{content:"";position:absolute;left:44px;right:0;top:0;border-top:1.5px dashed rgba(255,244,222,.95);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tip .chip{position:absolute;right:16px;top:-15px;background:var(--cream);color:var(--ink);font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:3px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tip .chip b{font-weight:600}
+/* tape */
+.tape{position:absolute;left:0;top:0;bottom:0;width:44px;z-index:4;background:linear-gradient(90deg,#e9d6ab,#d9bd84 60%,#c9a66a);box-shadow:2px 0 10px rgba(0,0,0,.3);cursor:ns-resize}
+.tape i{position:absolute;left:0;height:1px;background:rgba(60,40,15,.55)}
+.tape i.cm{width:9px}.tape i.c5{width:15px}.tape i.c10{width:22px;background:rgba(60,40,15,.8)}
+.tape .tk{position:absolute;left:0;width:44px;height:30px;margin-top:-15px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;font:600 10.5px/1 Jost;color:#4a3414;letter-spacing:.02em}
+.tape .tk::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1.5px;background:#4a3414}
+.tape .tk.on{color:#fff}
+.tape .tk.on::after{content:"";position:absolute;inset:3px 2px;background:var(--ink);border-radius:3px;z-index:-1}
+.tape .tk{z-index:1}
+.hint{position:absolute;left:54px;bottom:18px;z-index:4;font-size:12px;background:rgba(29,23,20,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 10px;border-radius:3px;transition:opacity .5s}
+.hint.off{opacity:0}
+
+/* sections */
+section{padding:96px 56px}
+.wrap{max-width:1180px;margin:0 auto}
+.h2{font:700 clamp(26px,2.6vw,36px)/1.18 "Libre Baskerville",serif;margin-bottom:12px}
+.sub{color:var(--mute);max-width:620px}
+.lens{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:30px 0 8px;background:#fff}
+.lens button{padding:10px 18px;font-weight:500;font-size:14px;border-right:1px solid var(--line);min-width:58px}
+.lens button:last-child{border-right:0}
+.lens button.on{background:var(--ink);color:#fff}
+.tarifs{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:22px}
+.list .it{display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.list .it .n{flex:1}
+.list .it .n small{display:block;color:var(--mute);font-size:13px}
+.list .it .p{font:700 18px/1 "Libre Baskerville",serif;font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.list .it.na .p{color:#b9ada0;font:400 13px Jost}
+.list h3{font:600 12px/1 Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:30px 0 4px}
+.list h3:first-child{margin-top:0}
+.side{position:sticky;top:30px;align-self:start}
+.side .pic{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:#ddd}
+.side .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.side .pic img.on{opacity:1}
+.side .cap{font-size:13px;color:var(--mute);margin-top:10px}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px}
+.gal figure{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#e7dfd3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:rgba(255,255,255,.66)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:34px}
+.f label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:22px 0 9px}
+.f label:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 14px;border:1px solid rgba(255,255,255,.22);border-radius:4px;font-size:14px}
+.chips button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.chips button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.recap{border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:26px}
+.recap .l{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.recap .l span:first-child{opacity:.6}
+.recap .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.recap .tot b{font:700 28px/1 "Libre Baskerville",serif}
+.recap .go{margin-top:22px;width:100%;padding:14px;border-radius:4px;background:var(--cream);color:var(--ink);font-weight:600}
+.recap small{display:block;margin-top:10px;font-size:12.5px;opacity:.55}
+
+.salon{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start;margin-top:34px}
+.salon .fac{border-radius:4px;overflow:hidden}
+.salon .fac img{width:100%}
+.hours .d{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours .d.now{font-weight:600}
+.hours .d.now span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.hours .x{color:var(--mute)}
+.hours h4{font:600 12px/1 Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:26px 0 6px}
+.addr{margin-top:22px;font-size:15px;line-height:1.7}
+.addr a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.team{margin-top:16px;color:var(--mute);font-size:14.5px}
+
+footer{padding:40px 56px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,calc(100% + 40px));opacity:0;background:var(--ink);color:#fff;padding:14px 18px;border-radius:4px;font-size:14px;max-width:min(92vw,520px);box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1000px){
+  .top{padding:14px 16px;background:linear-gradient(rgba(29,23,20,.55),transparent)}
+  .top nav{display:none}
+  .cta{padding:9px 13px;font-size:13px;white-space:nowrap}
+  .top{padding-left:58px}
+  .brand b{font-size:16px;white-space:nowrap}
+  .brand small{font-size:9.5px;letter-spacing:.2em}
+  .copy .price.note{display:none}
+  .hero{display:flex;flex-direction:column;height:100svh}
+  .amb{display:none}
+  .stage{order:-1;position:relative;flex:1;height:auto;aspect-ratio:auto;min-height:0}
+  .stage::after{background:linear-gradient(180deg,rgba(29,23,20,.45),transparent 16%)}
+  .tip .chip{right:12px}
+  .copy{position:relative;padding:16px 18px 18px;max-width:none;align-self:stretch}
+  .copy .kick,.copy p.lead,.copy .acts,.price .note{display:none}
+  .copy h1{font-size:21px;margin-bottom:4px}
+  .price{margin-top:4px;border-top:0}
+  .price .row:last-child{border-bottom:0}
+  .price .row{padding:6px 0;font-size:13.5px}
+  .price .row b{font-size:15px}
+  .hint{bottom:auto;top:76px}
+  section{padding:68px 18px}
+  .tarifs,.book,.salon{grid-template-columns:1fr;gap:34px}
+  .side{position:static;order:-1}
+  .side .pic{aspect-ratio:4/3}
+  .gal{grid-template-columns:repeat(2,1fr);gap:6px}
+  .lens{display:flex;width:100%}
+  .lens button{flex:1;min-width:0;padding:10px 0}
+  footer{padding:28px 18px}
+}
+.mb{display:none}
+@media (max-width:1000px){.dk{display:none}.mb{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><b class="serif">Studio <span>M</span>ademoiselle</b><small>Coiffure · Femme · Arras</small></a>
+  <nav><a href="#tarifs">Tarifs</a><a href="#realisations">Réalisations</a><a href="#salon">Le salon</a></nav>
+  <a class="cta" href="#rdv"><span class="dk">Prendre rendez-vous</span><span class="mb">Rendez-vous</span></a>
+</header>
+
+<section class="hero" id="hero" aria-label="Guide des longueurs" style="padding:0">
+  <div class="amb" id="amb"></div>
+  <div class="copy">
+    <div class="kick">3 rue Paul Doumer, Arras · 5,0 sur 493 avis Planity</div>
+    <h1 id="h1">Votre longueur, votre prix.</h1>
+    <p class="lead">Chez Studio Mademoiselle, le tarif suit la longueur de vos cheveux. Faites glisser le mètre sur la photo : la cliente change, les prix aussi.</p>
+    <div class="price" id="price" aria-live="polite"></div>
+    <div class="price note" style="border:0">Tarifs affichés sur Planity, à partir de la longueur choisie.</div>
+    <div class="acts"><a class="cta" href="#rdv">Réserver avec cette longueur</a><a class="ghost" href="#tarifs">Tous les tarifs</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="tape" id="tape" role="slider" tabindex="0" aria-label="Longueur des cheveux" aria-valuemin="0" aria-valuemax="4"></div>
+    <div class="tip" id="tip"><span class="chip" id="chip"></span></div>
+    <div class="hint" id="hint">Glissez le mètre ↕</div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <h2 class="h2">Les tarifs, longueur par longueur</h2>
+    <p class="sub">Les prix de leurs forfaits sur Planity. Choisissez une longueur : toute la carte se met à jour.</p>
+    <div class="lens" id="lens"></div>
+    <div class="tarifs">
+      <div class="list" id="list"></div>
+      <div class="side">
+        <div class="pic" id="sidepic"></div>
+        <div class="cap" id="sidecap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" style="background:var(--cream)">
+  <div class="wrap">
+    <h2 class="h2">Sorties de fauteuil</h2>
+    <p class="sub">Des clientes du salon, photographiées de dos, juste après leur rendez-vous.</p>
+    <div class="gal">
+      <figure><img src="img/g-23.jpg" alt="Balayage blond sur cheveux longs"></figure>
+      <figure><img src="img/g-31.jpg" alt="Brun chocolat ondulé"></figure>
+      <figure><img src="img/g-37.jpg" alt="Blond polaire ondulé"></figure>
+      <figure><img src="img/g-44.jpg" alt="Châtain ondulé"></figure>
+      <figure><img src="img/g-40.jpg" alt="Blond sur cheveux mi-longs"></figure>
+      <figure><img src="img/g-47.jpg" alt="Blond ondulé"></figure>
+      <figure><img src="img/g-16.jpg" alt="Deux clientes, blond et brun"></figure>
+      <figure><img src="img/g-39.jpg" alt="Blond lumineux ondulé"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rdv" class="dark">
+  <div class="wrap">
+    <h2 class="h2">Prendre rendez-vous</h2>
+    <p class="sub">Choisissez la prestation et la longueur, le prix s'affiche tout de suite.</p>
+    <div class="book">
+      <div class="f">
+        <label>Prestation</label><div class="chips" id="bServ"></div>
+        <label>Longueur</label><div class="chips" id="bLen"></div>
+        <label>Avec</label><div class="chips" id="bWho"></div>
+        <label>Jour</label><div class="chips" id="bDay"></div>
+      </div>
+      <div class="recap">
+        <div class="l"><span>Prestation</span><span id="rS"></span></div>
+        <div class="l"><span>Longueur</span><span id="rL"></span></div>
+        <div class="l"><span>Avec</span><span id="rW"></span></div>
+        <div class="l"><span>Jour</span><span id="rD"></span></div>
+        <div class="tot"><span>À partir de</span><b id="rP"></b></div>
+        <button class="go" id="go">Demander ce rendez-vous</button>
+        <small>Sur le vrai site, ce bouton ouvrira votre agenda Planity.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="salon">
+  <div class="wrap">
+    <h2 class="h2">Le salon</h2>
+    <p class="sub">Coiffure d'un côté, boutique de l'autre, au 3 rue Paul Doumer.</p>
+    <div class="salon">
+      <div class="fac"><img src="img/facade.jpg" alt="La façade du salon Studio Mademoiselle, rue Paul Doumer à Arras"></div>
+      <div>
+        <div class="hours" id="hours"></div>
+        <div class="addr">3 rue Paul Doumer, 62000 Arras<br><a href="tel:+33361119149">03 61 11 91 49</a></div>
+        <div class="team">L'équipe : Johanna, Emilie, Lily et Salomé.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><span>© Studio Mademoiselle · Arras</span><span>Maquette réalisée par JoDev Digital</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const L=[
+ {k:'S',img:'42',tip:.70},
+ {k:'M',img:'06',tip:.775},
+ {k:'L',img:'00',tip:.82},
+ {k:'XL',img:'03',tip:.865},
+ {k:'XXL',img:'33',tip:.93}
+];
+// Planity prices by length S,M,L,XL,XXL (null = not offered)
+const P={
+ 'Balayage intense':[139,159,189,219,259],
+ 'Balayage partiel':[null,null,149,189,229],
+ 'Coloration':[72,87,102,119,139],
+ 'Coupe + brushing':[39,46,53,60,67]
+};
+const FIX=[
+ ['Autres prestations'],
+ ['Balayage signature','',300],
+ ['Coiffure','à partir de',40],
+ ['Consultation','',20],
+ ['Extensions Great Lengths','',null],
+ ['Soins Kydra'],
+ ['Rituel Prestige','',65],
+ ['Rituel Sublime','',35],
+ ['Rituel Découverte','',20],
+ ['Gommage','',15],
+ ['Élixir','à partir de',8]
+];
+let cur=1;
+const $=s=>document.querySelector(s);
+const eur=n=>n==null?'—':n+' €';
+
+// build hero images
+const stage=$('#stage'),amb=$('#amb'),tape=$('#tape');
+const mob=matchMedia('(max-width:1000px)');
+L.forEach((l,i)=>{
+  const im=new Image();im.className='ph';im.alt='Cliente du salon, longueur '+l.k;
+  im.src='img/len-'+l.img+'-900.jpg';im.srcset='img/len-'+l.img+'-900.jpg 900w, img/len-'+l.img+'.jpg 1500w';
+  im.sizes='(max-width:1000px) 100vw, 75vh';stage.insertBefore(im,tape);l.el=im;
+  const a=new Image();a.alt='';a.src='img/len-'+l.img+'-900.jpg';a.loading=i===1?'eager':'lazy';amb.appendChild(a);l.amb=a;
+});
+// tape graduations
+function drawTape(){
+  tape.querySelectorAll('i,.tk').forEach(e=>e.remove());
+  const h=tape.clientHeight,step=h/100;
+  for(let c=0;c<=100;c++){const i=document.createElement('i');i.className=c%10==0?'c10':c%5==0?'c5':'cm';i.style.top=(c*step)+'px';tape.appendChild(i)}
+  L.forEach((l,k)=>{const t=document.createElement('button');t.className='tk';t.textContent=l.k;t.style.top=(geom().y0+l.tip*geom().h)+'px';t.setAttribute('aria-label','Longueur '+l.k);t.onclick=e=>{e.stopPropagation();set(k)};tape.appendChild(t);l.tk=t});
+}
+// image geometry: object-fit cover; vertical fraction mapping
+function geom(){
+  const W=stage.clientWidth,H=stage.clientHeight,ar=3/4;
+  if(W/H>ar){const h=W/ar;return{y0:(H-h)/2,h}} // wider container: crop top/bottom
+  return{y0:0,h:H};
+}
+function set(i,quiet){
+  cur=Math.max(0,Math.min(4,i));const l=L[cur],g=geom();
+  L.forEach((x,k)=>{x.el.classList.toggle('on',k===cur);x.amb.classList.toggle('on',k===cur);x.tk&&x.tk.classList.toggle('on',k===cur)});
+  $('#tip').style.transform='translateY('+(g.y0+l.tip*g.h)+'px)';
+  $('#chip').innerHTML='Longueur <b>'+l.k+'</b>';
+  tape.setAttribute('aria-valuenow',cur);tape.setAttribute('aria-valuetext','Longueur '+l.k);
+  $('#price').innerHTML=['Balayage intense','Coloration','Coupe + brushing'].map(n=>'<div class="row"><span>'+n+'</span><b>'+eur(P[n][cur])+'</b></div>').join('');
+  renderList();renderSide();bk.len=cur;renderBook();
+  document.querySelectorAll('#lens button').forEach((b,k)=>b.classList.toggle('on',k===cur));
+  if(!quiet)$('#hint').classList.add('off');
+}
+// drag on the tape or the photo
+let drag=false;
+function fromY(y){const r=stage.getBoundingClientRect(),g=geom();const f=(y-r.top-g.y0)/g.h;let best=0,d=9;L.forEach((l,k)=>{const dd=Math.abs(l.tip-f);if(dd<d){d=dd;best=k}});return best}
+tape.addEventListener('pointerdown',e=>{drag=true;tape.setPointerCapture(e.pointerId);set(fromY(e.clientY))});
+tape.addEventListener('pointermove',e=>{if(drag){const k=fromY(e.clientY);if(k!==cur)set(k)}});
+tape.addEventListener('pointerup',()=>drag=false);tape.addEventListener('pointercancel',()=>drag=false);
+tape.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){set(cur+1);e.preventDefault()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){set(cur-1);e.preventDefault()}});
+// swipe on the photo (mobile): vertical swipe changes length
+let sy=null;
+stage.addEventListener('pointerdown',e=>{if(e.target===tape||tape.contains(e.target))return;sy=e.clientY});
+stage.addEventListener('pointerup',e=>{if(sy==null)return;const dy=e.clientY-sy;sy=null;if(Math.abs(dy)>40)set(cur+(dy>0?1:-1));else{set(fromY(e.clientY))}});
+stage.style.touchAction='pan-x';
+
+// tarifs list
+const lens=$('#lens');L.forEach((l,k)=>{const b=document.createElement('button');b.textContent=l.k;b.onclick=()=>set(k);lens.appendChild(b)});
+function renderList(){
+  let h='<h3>Couleur et coupe · longueur '+L[cur].k+'</h3>';
+  Object.keys(P).forEach(n=>{const v=P[n][cur];h+='<div class="it'+(v==null?' na':'')+'"><div class="n">'+n+(v==null?'<small>proposé à partir de la longueur L</small>':'')+'</div><div class="p">'+(v==null?'non proposé':v+' €')+'</div></div>'});
+  FIX.forEach(f=>{if(f.length===1){h+='<h3>'+f[0]+'</h3>';return}h+='<div class="it"><div class="n">'+f[0]+(f[1]?'<small>'+f[1]+'</small>':'')+'</div><div class="p">'+(f[2]==null?'<span style="font:400 13px Jost">sur devis</span>':f[2]+' €')+'</div></div>'});
+  $('#list').innerHTML=h;
+}
+const side=$('#sidepic');L.forEach(l=>{const i=new Image();i.src='img/len-'+l.img+'-900.jpg';i.alt='Longueur '+l.k;i.loading='lazy';side.appendChild(i);l.side=i});
+function renderSide(){L.forEach((l,k)=>l.side.classList.toggle('on',k===cur));$('#sidecap').textContent='Longueur '+L[cur].k+' : une cliente du salon, juste après son rendez-vous.'}
+
+// booking demo
+const bk={serv:'Balayage intense',len:1,who:'Peu importe',day:null};
+const SV=Object.keys(P).concat(['Balayage signature']);
+const WHO=['Peu importe','Johanna','Emilie','Lily','Salomé'];
+// opening days: Mon Tue Thu Fri Sat (Wed + Sun closed)
+const FETES={'2026-12-18':'9h – 20h','2026-12-19':'9h – 20h','2026-12-21':'9h – 20h','2026-12-22':'9h – 20h','2026-12-23':'9h – 20h','2026-12-24':'9h – 17h'};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const days=[];{const d=new Date();d.setHours(12);while(days.length<6){d.setDate(d.getDate()+1);const w=d.getDay();if(((w!==0&&w!==3)||FETES[iso(d)])&&!['12-25','01-01'].includes(iso(d).slice(5)))days.push(new Date(d))}}
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+bk.day=0;
+function chips(id,arr,isOn,onPick,dis){const el=$(id);el.innerHTML='';arr.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.className=isOn(k,t)?'on':'';if(dis&&dis(k))b.disabled=true;b.onclick=()=>{onPick(k,t)};el.appendChild(b)})}
+function price(){if(bk.serv==='Balayage signature')return 300;return P[bk.serv][bk.len]}
+function renderBook(){
+  if(bk.serv!=='Balayage signature'&&P[bk.serv][bk.len]==null)bk.len=2;
+  chips('#bServ',SV,(k,t)=>t===bk.serv,(k,t)=>{bk.serv=t;renderBook()});
+  chips('#bLen',L.map(l=>l.k),k=>k===bk.len,k=>{bk.len=k;renderBook()},k=>bk.serv!=='Balayage signature'&&P[bk.serv][k]==null);
+  chips('#bWho',WHO,(k,t)=>t===bk.who,(k,t)=>{bk.who=t;renderBook()});
+  chips('#bDay',days.map(fmt),k=>k===bk.day,k=>{bk.day=k;renderBook()});
+  $('#rS').textContent=bk.serv;$('#rL').textContent=L[bk.len].k;$('#rW').textContent=bk.who;$('#rD').textContent=fmt(days[bk.day]);
+  const p=price();$('#rP').textContent=p==null?'—':p+' €';
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
+$('#go').onclick=()=>toast('Ce n\'est qu\'une démo : rien n\'est envoyé. Sur le vrai site, ce bouton ouvrira votre agenda Planity.');
+
+// hours: regular + holiday hours from their December poster
+const REG=[['Lundi','9h – 19h'],['Mardi','9h – 19h'],['Mercredi',null],['Jeudi','9h – 19h'],['Vendredi','9h – 19h'],['Samedi','9h – 18h'],['Dimanche',null]];
+function renderHours(){
+  const now=new Date(),wi=(now.getDay()+6)%7;
+  let h='';REG.forEach((r,k)=>{h+='<div class="d'+(k===wi?' now':'')+'"><span>'+r[0]+'</span><span'+(r[1]?'':' class="x"')+'>'+(r[1]||'Fermé')+'</span></div>'});
+  const today=iso(now);const up=Object.keys(FETES).filter(k=>k>=today);
+  if(up.length){h='<h4 style="margin-top:0">Horaires des fêtes</h4>'+up.map(k=>{const d=new Date(k+'T12:00');return'<div class="d'+(k===today?' now':'')+'"><span>'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</span><span>'+FETES[k]+'</span></div>'}).join('')+'<h4>Le reste de l\'année</h4>'+h}
+  $('#hours').innerHTML=h;
+}
+renderHours();
+drawTape();set(1,true);
+addEventListener('resize',()=>{drawTape();set(cur,true)});
+})();
+</script>
+</body>
+</html>
