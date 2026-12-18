@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laouna · Traiteur libanais à Liège, boulevard Saucy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Laouna, traiteur libanais fait maison à Liège (Outremeuse) : mezzés, assiettes, menus à partager, traiteur pour vos événements.">
+<meta name="theme-color" content="#c8171f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
+<style>
+:root{--red:#c8171f;--red2:#a5121a;--gold:#f3cf7a;--ink:#151110;--paper:#f8f2e9;--line:rgba(21,17,16,.12);--mut:#6d625c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+.k{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.demo{background:#000;color:#ddd;font-size:12px;text-align:center;padding:6px 12px}
+.demo b{color:#fff;font-weight:600}.dl-s{display:none}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--red);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo img{height:50px;width:auto}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hd-r{display:flex;align-items:center;gap:14px}
+.bag{position:relative;display:flex;align-items:center;gap:8px;background:#fff;color:var(--red);font-weight:600;font-size:14px;padding:10px 16px;border-radius:4px}
+.bag i{font-style:normal;background:var(--red);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.bag.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.08)}}
+/* hero */
+.hero{position:relative;height:calc(100svh - 98px);min-height:560px;color:#fff;overflow:hidden;background:#2a1a14}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,8,6,.86) 0,rgba(15,8,6,.35) 48%,rgba(15,8,6,.1) 100%)}
+.hero .w{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero h1{font-size:clamp(46px,6vw,92px);max-width:15ch}
+.hero p{max-width:46ch;margin-top:16px;color:#f1e6dc;font-size:17px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;font-weight:600;font-size:15px;border-radius:4px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.98)}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--red2)}
+.b-line{border:1.5px solid rgba(255,255,255,.7);color:#fff}.b-line:hover{background:rgba(255,255,255,.1)}
+.now{background:rgba(255,255,255,.96);color:var(--ink);padding:18px 20px;border-radius:6px;min-width:280px;font-size:14px}
+.now .st{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.18)}
+.dot.off{background:#c8171f;box-shadow:0 0 0 4px rgba(200,23,31,.15)}
+.now div.r{display:flex;justify-content:space-between;gap:16px;padding:3px 0;color:var(--mut)}
+.now div.r.t{color:var(--ink);font-weight:600}
+/* sections */
+section{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:48px}
+.sh h2{font-size:clamp(38px,4.6vw,66px)}
+.sh p{max-width:46ch;color:var(--mut)}
+.k.red{color:var(--red);margin-bottom:14px}
+/* signature */
+.sig{background:#161110;color:#fff}
+.sig .k.red{color:var(--gold)}
+.sig .sh p{color:#bfb3a9}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{padding:10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:99px;font-size:14px;color:#e9ddd2}
+.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1b1310;font-weight:600}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.stage{position:sticky;top:96px;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#000}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{pointer-events:none}
+.tag{position:absolute;z-index:3;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s,left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
+.tag.on{opacity:1}
+.dl{list-style:none;border-top:1px solid rgba(255,255,255,.14)}
+.dl li{border-bottom:1px solid rgba(255,255,255,.14)}
+.dl button{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:20px 4px;transition:padding .25s,color .25s;color:#d8cdc4}
+.dl button b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em;text-transform:uppercase;color:#fff;opacity:.55;transition:opacity .25s}
+.dl button span{grid-column:1;font-size:14px;color:#a99d94}
+.dl button em{grid-row:1/3;grid-column:2;font-style:normal;align-self:center;font-weight:600;color:var(--gold)}
+.dl li.on button{padding-left:14px}
+.dl li.on button b{opacity:1}
+.dl .gone b{text-decoration:line-through;text-decoration-thickness:1px}
+.mnote{font-size:13px;color:#9b8f86;margin-top:18px}
+.mtot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding:18px 20px;background:var(--red);border-radius:6px}
+.mtot strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px}
+/* carte */
+.carte .ctabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.ctab{padding:14px 20px;font-weight:600;font-size:15px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ctab[aria-selected=true]{color:var(--red);border-color:var(--red)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.it h4{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.it p{grid-column:1;font-size:14px;color:var(--mut)}
+.it .pr{grid-row:1/3;grid-column:2;font-weight:600;font-variant-numeric:tabular-nums}
+.add{grid-row:1/3;grid-column:3;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-size:20px;line-height:1;display:grid;place-items:center;transition:background .2s,color .2s}
+.add:hover{background:var(--red);color:#fff}
+.vg{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1f7a45;border:1px solid #1f7a45;border-radius:99px;padding:2px 7px}
+.vg.v{color:#5c7a1f;border-color:#5c7a1f}
+.cpane[hidden]{display:none}
+.fly{position:fixed;z-index:60;width:16px;height:16px;border-radius:50%;background:var(--red);pointer-events:none}
+/* salle / adresses */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ad figure{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#ddd}
+.ad figure img{width:100%;height:100%;object-fit:cover}
+.ad h3{font-size:30px;margin:20px 0 6px}
+.ad p{color:var(--mut)}
+.ad .st{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-top:12px}
+.hrs{margin-top:44px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.hrs div{padding:14px 12px;border-right:1px solid var(--line);font-size:13px}
+.hrs div:last-child{border-right:0}
+.hrs b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.hrs .td{background:var(--red);color:#fff}
+.hrs .cl{color:var(--mut)}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px}
+.gal figure{overflow:hidden;border-radius:4px;background:#ddd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal .t2{grid-row:span 2}.gal .w2{grid-column:span 2}
+/* avis */
+.avis{background:var(--red);color:#fff}
+.av{display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}
+.score{font-family:Anton,Impact,sans-serif;font-size:120px;line-height:1}
+.score small{display:block;font-family:Inter,sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px;opacity:.85}
+blockquote{font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:500}
+cite{display:block;margin-top:16px;font-style:normal;font-size:14px;opacity:.85}
+/* traiteur */
+.tr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.tr-ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tr-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.tr-ph img:last-child{margin-top:48px}
+form{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid #d6ccc4;border-radius:4px;background:#fdfbf8;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.ok{display:none;margin-top:14px;padding:14px 16px;background:#eef8f1;color:#1d5f38;border-radius:4px;font-size:14px}
+.ok.show{display:block}
+/* panier */
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:28px;overflow:auto;display:flex;flex-direction:column;gap:14px;animation:sl .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateX(30px);opacity:0}}
+.pn h3{font-size:34px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #cbbfb6}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;padding-top:6px}
+.x{position:absolute;right:18px;top:18px;font-size:26px}
+footer{background:#120d0c;color:#bdb2a9;padding:64px 0 120px;font-size:14px}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+footer img{height:64px;width:auto;margin-bottom:16px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+.mbar{display:none}
+@media (max-width:900px){
+ nav{display:none}
+ .w{width:calc(100% - 36px)}
+ header .w{height:60px}
+ .logo img{height:42px}
+ .hero{height:auto;min-height:0;background:#160e0b}
+ .hero>img{position:relative;height:52svh;min-height:320px}
+ .hero:after{inset:auto 0 auto 0;top:calc(52svh - 140px);height:141px;background:linear-gradient(180deg,rgba(22,14,11,0),#160e0b)}
+ .hero .w{position:relative;flex-direction:column;align-items:stretch;gap:24px;padding:0 0 32px;margin-top:-40px}
+ .hero h1{font-size:44px}
+ .dl-l{display:none}.dl-s{display:inline}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 20px;padding:0 18px;scrollbar-width:none}
+ .tab{white-space:nowrap;flex:none}
+ .hero p{font-size:16px}
+ .now{min-width:0}
+ section{padding:72px 0}
+ .sh{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:32px}
+ .sg{grid-template-columns:minmax(0,1fr);gap:0}
+ .stage{top:60px;z-index:2;margin:0 -18px;border-radius:0;aspect-ratio:1}
+ .stage img{object-fit:cover}
+ .dl{margin-top:8px}
+ .dl button{padding:18px 2px}
+ .dl button b{font-size:21px}
+ .cg{grid-template-columns:minmax(0,1fr)}
+ .duo,.tr,.av{grid-template-columns:minmax(0,1fr);gap:28px}
+ .hrs{grid-template-columns:minmax(0,1fr)}
+ .hrs div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+ .hrs b{margin:0}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}
+ .gal .w2{grid-column:span 2}
+ .score{font-size:84px}
+ .f2{grid-template-columns:minmax(0,1fr)}
+ form{padding:20px}
+ footer .w{grid-template-columns:minmax(0,1fr)}
+ .hd-r .bag span{display:none}
+ .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(248,242,233,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+ .mbar .btn{padding:13px 10px;font-size:14px}
+ .mbar .b-line{border-color:var(--ink);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span class="dl-l">Maquette de démonstration réalisée par </span><b>JoDev Digital</b><span class="dl-l"> pour Laouna · aucune commande ni demande n'est réellement envoyée</span><span class="dl-s"> · démonstration</span></div>
+<header>
+ <div class="w">
+  <a class="logo" href="#top" aria-label="Laouna, accueil"><img src="img/logo.png" alt="Laouna" width="600" height="535"></a>
+  <nav aria-label="Navigation principale"><a href="#assiette">Votre assiette</a><a href="#carte">La carte</a><a href="#traiteur">Traiteur</a><a href="#adresses">Nos adresses</a></nav>
+  <div class="hd-r"><button class="bag" id="bag" aria-label="Voir ma commande à emporter"><span>À emporter</span><i id="bagN">0</i></button></div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img src="img/hero.webp" alt="Le salon libanais de Laouna : banquettes rouges, tentures et lanternes" width="1207" height="905" fetchpriority="high">
+ <div class="w">
+  <div>
+   <div class="k" style="color:var(--gold)">Traiteur libanais · Outremeuse, Liège</div>
+   <h1 class="d" style="margin-top:14px">Chez Laouna, c'est toujours fait maison</h1>
+   <p>Mezzés, falafels, grillades et riz à la cannelle, sur place dans notre salon libanais ou à emporter, boulevard Saucy.</p>
+   <div class="acts"><a class="btn b-red" href="#carte">Voir la carte</a><a class="btn b-line" href="#traiteur">Traiteur pour vos événements</a></div>
+  </div>
+  <aside class="now" aria-live="polite">
+   <div class="st"><span class="dot" id="hdot"></span><span id="hst">…</span></div>
+   <div class="r t"><span>Aujourd'hui</span><span id="htd"></span></div>
+   <div class="r"><span>Lundi à vendredi</span><span>11h30-15h · 18h-22h</span></div>
+   <div class="r"><span>Samedi et dimanche</span><span>11h30-22h</span></div>
+   <div class="r"><span>Mercredi</span><span>Fermé</span></div>
+  </aside>
+ </div>
+</section>
+
+<section class="sig" id="assiette">
+ <div class="w">
+  <div class="sh">
+   <div><div class="k red">Ce qu'il y a dans votre assiette</div><h2 class="d">Un menu, sept plats faits maison</h2></div>
+   <p>Choisissez un menu : chaque plat compris s'allume sur la vraie assiette, servie chez Laouna. Touchez un plat pour le retrouver.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Menus">
+   <button class="tab" role="tab" data-m="veg" aria-selected="true">Végétarien · 7 plats</button>
+   <button class="tab" role="tab" data-m="dec" aria-selected="false">Découverte · 7 plats</button>
+   <button class="tab" role="tab" data-m="fes" aria-selected="false">Festif · 9 plats</button>
+   <button class="tab" role="tab" data-m="gou" aria-selected="false">Gourmet · 12 plats et un dessert</button>
+  </div>
+  <div class="sg">
+   <div class="stage" id="stage">
+    <img src="img/plateau.webp" alt="Assiette de mezzés Laouna vue du dessus : moutabal, houmous, feuilles de vigne, falafels, salade de lentilles" width="1400" height="1400" loading="lazy">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="tag" id="tag"></div>
+   </div>
+   <div>
+    <ul class="dl" id="dl"></ul>
+    <div class="mtot"><div><div class="k" style="opacity:.85">Prix du menu, par personne</div><strong id="mp">21 €</strong></div><button class="btn" style="background:#fff;color:var(--red)" id="madd">Ajouter à emporter</button></div>
+    <p class="mnote" id="mnote"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="carte" id="carte">
+ <div class="w">
+  <div class="sh">
+   <div><div class="k red">La carte</div><h2 class="d">Mezzés, assiettes et menus</h2></div>
+   <p>La carte affichée en salle, reprise ligne par ligne. Ajoutez vos plats, choisissez l'heure de retrait.</p>
+  </div>
+  <div class="ctabs" role="tablist">
+   <button class="ctab" role="tab" aria-selected="true" data-c="mez">Mezzés</button>
+   <button class="ctab" role="tab" aria-selected="false" data-c="ass">Assiettes et menus</button>
+   <button class="ctab" role="tab" aria-selected="false" data-c="des">Desserts et boissons</button>
+  </div>
+  <div class="cpane" id="c-mez"><div class="cg" id="g-mez"></div></div>
+  <div class="cpane" id="c-ass" hidden><div class="cg" id="g-ass"></div></div>
+  <div class="cpane" id="c-des" hidden><div class="cg" id="g-des"></div></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="w">
+  <div class="gal">
+   <figure class="t2"><img src="img/p-039.webp" alt="Plateau de mezzés sur cuivre" loading="lazy" width="1000" height="1333"></figure>
+   <figure class="w2"><img src="img/p-006.webp" alt="Assiettes de grillades, fattouche et houmous" loading="lazy" width="1000" height="750"></figure>
+   <figure class="t2"><img src="img/p-085.webp" alt="Assiette de brochettes et riz" loading="lazy" width="1000" height="1333"></figure>
+   <figure><img src="img/p-045.webp" alt="Thé et dessert" loading="lazy" width="1000" height="750"></figure>
+   <figure><img src="img/p-025.webp" alt="Moutabal et fattouche" loading="lazy" width="1000" height="562"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="avis">
+ <div class="w av">
+  <div class="score">4,6<small>sur 5 · 400 avis Google</small></div>
+  <div>
+   <blockquote>« Délicieux, saveurs variées et personnel super accueillant ! Vivement recommandé. »</blockquote>
+   <cite>Laura, sur la page Facebook de Laouna · recommandé par 96 % des avis Facebook</cite>
+  </div>
+ </div>
+</section>
+
+<section id="traiteur">
+ <div class="w tr">
+  <div class="tr-ph">
+   <img src="img/traiteur.webp" alt="Plateaux traiteur de houmous et moutabal décorés" loading="lazy" width="1100" height="1466">
+   <img src="img/buffet.webp" alt="Buffet libanais Laouna lors d'un événement" loading="lazy" width="1000" height="1133">
+  </div>
+  <div>
+   <div class="k red">Traiteur</div>
+   <h2 class="d" style="font-size:clamp(38px,4.6vw,66px)">Un buffet libanais pour vos événements</h2>
+   <p style="color:var(--mut);margin:16px 0 28px;max-width:52ch">Anniversaires, réunions d'entreprise, fêtes de famille : plateaux de mezzés, brochettes et desserts préparés à Outremeuse. Dites-nous la date et le nombre d'invités, nous revenons vers vous avec une proposition.</p>
+   <form id="tf" novalidate>
+    <div class="f2">
+     <label>Date de l'événement<input type="date" name="d" required></label>
+     <label>Nombre de personnes<input type="number" name="n" min="5" value="20" required></label>
+    </div>
+    <label>Formule<select name="f"><option>Plateaux de mezzés froids</option><option>Mezzés et brochettes</option><option>Buffet complet avec desserts</option><option>Menu végétarien</option></select></label>
+    <div class="f2">
+     <label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+     <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
+    </div>
+    <label>Précisions (allergies, retrait ou livraison…)<textarea name="m"></textarea></label>
+    <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn b-red" type="submit">Demander une proposition</button>
+    <div class="ok" id="tok" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="adresses" style="background:#fff">
+ <div class="w">
+  <div class="sh">
+   <div><div class="k red">Nos adresses</div><h2 class="d">Deux portes, boulevard Saucy</h2></div>
+   <p>Le salon libanais au numéro 3, le comptoir Laouna 2 au numéro 11, à deux pas de la Meuse.</p>
+  </div>
+  <div class="duo">
+   <div class="ad">
+    <figure><img src="img/hero.webp" alt="Le salon libanais au 3 boulevard Saucy" loading="lazy" width="1207" height="905"></figure>
+    <h3 class="d">La Ouna · n° 3</h3>
+    <p>Boulevard Saucy 3, 4020 Liège · salon, sur place et à emporter</p>
+    <div class="st"><span class="dot st-dot"></span><span class="st-txt"></span></div>
+   </div>
+   <div class="ad">
+    <figure><img src="img/facade.webp" alt="La devanture de Laouna 2 au 11 boulevard Saucy" loading="lazy" width="1400" height="1050"></figure>
+    <h3 class="d">Laouna 2 · n° 11</h3>
+    <p>Boulevard Saucy 11, 4020 Liège · falafels et sandwichs</p>
+    <div class="st"><span class="dot st-dot"></span><span class="st-txt"></span></div>
+   </div>
+  </div>
+  <div class="hrs" id="hrs"></div>
+  <p style="color:var(--mut);font-size:14px;margin-top:14px">Téléphone et WhatsApp : +32 492 48 25 82 · Les horaires des fêtes peuvent changer.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div><img src="img/logo.png" alt="Laouna" width="600" height="535"><p>Traiteur libanais fait maison à Liège.<br>LAOUNA SRL · BCE 1003.752.436</p></div>
+  <div><b>Adresses</b>Boulevard Saucy 3 et 11<br>4020 Liège (Outremeuse)<br>+32 492 48 25 82</div>
+  <div><b>Horaires</b>Lundi à vendredi 11h30-15h et 18h-22h<br>Samedi et dimanche 11h30-22h<br>Fermé le mercredi</div>
+ </div>
+</footer>
+
+<div class="mbar"><a class="btn b-line" href="#adresses">Nos adresses</a><a class="btn b-red" href="#carte">Commander</a></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Commande à emporter">
+ <div class="bd" data-close></div>
+ <div class="pn">
+  <button class="x" data-close aria-label="Fermer">×</button>
+  <h3 class="d">À emporter</h3>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+  <label>Retrait au<select id="where"><option>Salon · boulevard Saucy 3</option><option>Laouna 2 · boulevard Saucy 11</option></select></label>
+  <label>Heure de retrait<select id="slot"></select></label>
+  <label>Prénom<input type="text" id="pn" autocomplete="given-name"></label>
+  <button class="btn b-red" id="send">Valider la commande</button>
+  <div class="ok" id="sok" role="status"></div>
+ </div>
+</div>
+
+<script>
+const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+/* ---- horaires (heure de Bruxelles) ---- */
+const H={1:[[690,900],[1080,1320]],2:[[690,900],[1080,1320]],3:[],4:[[690,900],[1080,1320]],5:[[690,900],[1080,1320]],6:[[690,1320]],0:[[690,1320]]};
+const DN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const fmt=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+function bxl(){const p=new Intl.DateTimeFormat('fr-BE',{timeZone:'Europe/Brussels',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type==t).value;const wd=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'].indexOf(g('weekday'));return{d:wd<0?new Date().getDay():wd,m:+g('hour')%24*60+ +g('minute')}}
+function status(){const {d,m}=bxl();const sl=H[d];for(const [a,b] of sl){if(m>=a&&m<b)return{open:1,t:'Ouvert jusqu\'à '+fmt(b)}}
+ for(const [a] of sl){if(m<a)return{open:0,t:'Fermé · ouvre à '+fmt(a)}}
+ for(let i=1;i<8;i++){const dd=(d+i)%7;if(H[dd].length)return{open:0,t:'Fermé · ouvre '+(i==1?'demain':DN[dd])+' à '+fmt(H[dd][0][0])}}}
+function today(){const {d}=bxl();return H[d].length?H[d].map(([a,b])=>fmt(a)+'-'+fmt(b)).join(' · '):'Fermé'}
+function paint(){const s=status();document.getElementById('hst').textContent=s.t;document.getElementById('hdot').classList.toggle('off',!s.open);document.getElementById('htd').textContent=today();
+ document.querySelectorAll('.st-txt').forEach(e=>e.textContent=s.t);document.querySelectorAll('.st-dot').forEach(e=>e.classList.toggle('off',!s.open));
+ const {d}=bxl();document.getElementById('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i==d?'td':''} ${H[i].length?'':'cl'}"><b>${DN[i]}</b>${H[i].length?H[i].map(([a,b])=>fmt(a)+'-'+fmt(b)).join('<br>'):'Fermé'}</div>`).join('')}
+paint();setInterval(paint,60000);
+
+/* ---- carte (reprise de leur carte imprimée) ---- */
+const C={
+mez:[['Houmous','Purée de pois chiches, crème de sésame et citron',6.5,'vegan'],['Moutabbal','Purée d\'aubergines grillées, crème de sésame',6.5,'végétarien'],['Baba ganouge','Aubergines grillées avec des légumes',6.5,'vegan'],['Taboulé','Persil, blé concassé, tomate, menthe et oignon',7,'vegan'],['Fattouche','Crudités fraîches, sauce maison, pain grillé',6.5,'vegan'],['Labné','Fromage blanc égoutté, relevé à l\'ail et à la menthe',6.5,''],['Salade de lentilles','Lentilles et riz à l\'huile d\'olive, oignons croustillants',6.5,'vegan'],['Riz à l\'orientale','Parfumé à la cannelle, amandes et noix de cajou',6.5,'vegan'],['Feuille de vigne (pièce)','Farcie de riz, tomate, persil, menthe, citron',1.5,'vegan'],['Falafel (pièce)','Pois chiches et légumes',1,'vegan'],['Sambousek (pièce)','Chausson à la viande ou au fromage, oignon, persil',2.5,''],['Fatayer (pièce)','Chausson aux épinards, oignons, sumac et citron',2.5,'vegan'],['Kebbé (pièce)','Blé concassé farci à la viande hachée et aux épices',2.5,''],['Maghmour','Aubergine, pois chiches, tomate, menthe, huile d\'olive',6.5,'vegan'],['Boulghour','Blé concassé aromatisé, tomate et oignon',6.5,'vegan'],['Houmous à la viande','Houmous, viande et persil',8,''],['Frites','Petite ou grande portion',2.5,'vegan']],
+ass:[['Assiette sambousek','3 pièces au choix, houmous, moutabal et fattouche',14,''],['Côte d\'agneau','Avec houmous, moutabal, fattouche et riz à la cannelle',22,''],['Menu découverte · 7 plats','Houmous, taboulé, sambousek, kebbé, fatayer, chichtaouk, riz oriental · par personne',21,''],['Menu végétarien · 7 plats','Houmous, taboulé, fatayer, sambousek, moutabal, feuilles de vigne, falafel, lentilles · par personne',21,'végétarien'],['Menu festif · 9 plats','Avec kefta et baba ganouge · par personne',24,''],['Menu gourmet · 12 plats et un dessert','Avec brochette de bœuf, feuilles de vigne et dessert au choix · par personne',30,''],['Menu 3 personnes','3 brochettes de bœuf, 3 de poulet, 3 de kefta, salade, houmous, moutabal et riz',55,''],['Menu enfant','4 nuggets, frites, sauce et boisson',10,'']],
+des:[['Baklawa (pièce)','Noix, eau de fleur d\'oranger',2,''],['Maamoul datte (pièce)','Sablé farci à la datte',1.5,''],['Maamoul pistache (pièce)','Sablé farci à la pistache',2,''],['Café libanais à la cardamome','',2,''],['Thé à la menthe','',2,''],['Mojito sans alcool','Menthe, citron et glaçons',4.5,''],['Ayran','',2,''],['Softs et eaux','Coca-Cola, Fanta, Ice Tea, Sprite, Spa',2,'']]};
+for(const k in C){document.getElementById('g-'+k).innerHTML=C[k].map(([n,d,p,v],i)=>`<div class="it"><h4>${n}${v?`<span class="vg ${v=='végétarien'?'v':''}">${v}</span>`:''}</h4>${d?`<p>${d}</p>`:'<p></p>'}<span class="pr">${eur(p)}</span><button class="add" data-k="${k}" data-i="${i}" aria-label="Ajouter ${n}">+</button></div>`).join('')}
+document.querySelectorAll('.ctab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ctab').forEach(x=>x.setAttribute('aria-selected',x==b));document.querySelectorAll('.cpane').forEach(p=>p.hidden=p.id!='c-'+b.dataset.c)});
+
+/* ---- panier ---- */
+const cart=new Map();
+function add(name,price,from){cart.set(name,{p:price,q:(cart.get(name)?.q||0)+1});renderCart();
+ const bag=document.getElementById('bag');if(from&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const a=from.getBoundingClientRect(),b=bag.getBoundingClientRect();const f=document.createElement('div');f.className='fly';document.body.appendChild(f);
+ const x0=a.left+a.width/2-8,y0=a.top+a.height/2-8,x1=b.left+b.width-18,y1=b.top+b.height/2-8;
+ f.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-80}px) scale(1.2)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.6)`}],{duration:650,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=()=>{f.remove();bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump')}}}
+function renderCart(){let n=0,t=0;document.getElementById('lines').innerHTML=[...cart].map(([k,v])=>{n+=v.q;t+=v.q*v.p;return `<div class="ln"><span>${k}</span><span class="qty"><button data-m="${k}" aria-label="Retirer">−</button>${v.q}<button data-p="${k}" aria-label="Ajouter">+</button></span></div>`}).join('')||'<p style="color:var(--mut)">Votre commande est vide.</p>';
+ document.getElementById('bagN').textContent=n;document.getElementById('tot').textContent=eur(t)}
+document.addEventListener('click',e=>{const a=e.target.closest('.add');if(a){const it=C[a.dataset.k][a.dataset.i];add(it[0],it[2],a)}
+ const m=e.target.closest('[data-m]');if(m&&cart.has(m.dataset.m)){const v=cart.get(m.dataset.m);v.q--;if(!v.q)cart.delete(m.dataset.m);renderCart()}
+ const p=e.target.closest('[data-p]');if(p&&cart.has(p.dataset.p)){cart.get(p.dataset.p).q++;renderCart()}
+ if(e.target.closest('[data-close]'))document.getElementById('sheet').classList.remove('open')});
+document.getElementById('bag').onclick=()=>{fillSlots();document.getElementById('sheet').classList.add('open')};
+function fillSlots(){const {d,m}=bxl();const o=[];for(let k=0;k<2;k++){const dd=(d+k)%7;for(const [a,b] of H[dd])for(let t=a+15;t<=b-15;t+=15){if(k==0&&t<m+20)continue;o.push(`<option>${k?'Demain':'Aujourd\'hui'} ${fmt(t)}</option>`)}}document.getElementById('slot').innerHTML=o.slice(0,40).join('')||'<option>Prochain créneau d\'ouverture</option>'}
+document.getElementById('send').onclick=()=>{const ok=document.getElementById('sok');if(!cart.size){ok.textContent='Ajoutez au moins un plat.';ok.classList.add('show');return}
+ ok.textContent='Démonstration : sur le vrai site, Laouna recevrait votre commande (retrait '+document.getElementById('slot').value.toLowerCase()+'). Rien n\'a été envoyé.';ok.classList.add('show')};
+renderCart();
+document.getElementById('tf').onsubmit=e=>{e.preventDefault();const f=e.target;const ok=document.getElementById('tok');if(f.site.value)return;if(!f.checkValidity()){ok.textContent='Merci de compléter la date, le nombre de personnes, votre nom et votre e-mail.';ok.classList.add('show');return}
+ ok.textContent='Démonstration : sur le vrai site, Laouna recevrait votre demande pour '+f.n.value+' personnes. Rien n\'a été envoyé.';ok.classList.add('show')};
+
+/* ---- signature : les plats s'allument sur la vraie assiette ---- */
+const D={ // positions mesurées sur la photo (0-1)
+ lent:{n:'Salade de lentilles',d:'Lentilles et riz, oignons croustillants',x:.49,y:.11,r:.17},
+ mout:{n:'Moutabbal',d:'Aubergines grillées, crème de sésame',x:.18,y:.35,r:.2},
+ houm:{n:'Houmous',d:'Pois chiches, sésame, citron, huile d\'olive',x:.79,y:.40,r:.2},
+ vign:{n:'Feuilles de vigne',d:'Farcies de riz, tomate, persil et menthe',x:.47,y:.33,r:.15},
+ fal1:{n:'Falafels',d:'Pois chiches et légumes, frits minute',x:.10,y:.68,r:.13,also:'fal2'},
+ fal2:{n:'Falafels',x:.85,y:.70,r:.13,hide:1},
+ sal:{n:'Crudités au sumac',d:'Tomate, poivron, concombre, menthe fraîche',x:.48,y:.76,r:.24}};
+const NP={taboule:'Taboulé',fatayer:'Fatayer',samb:'Sambousek',kebbe:'Kebbé',chich:'Chichtaouk',riz:'Riz oriental à la cannelle',kefta:'Kefta',baba:'Baba ganouge',bro:'Brochette de bœuf',dess:'Dessert au choix'};
+const M={veg:{p:21,l:['houm','mout','vign','fal1','lent','taboule','fatayer','samb']},
+ dec:{p:21,l:['houm','taboule','samb','kebbe','fatayer','chich','riz']},
+ fes:{p:24,l:['houm','taboule','fatayer','samb','kebbe','chich','kefta','baba','riz']},
+ gou:{p:30,l:['houm','taboule','fatayer','samb','kebbe','vign','mout','bro','chich','baba','riz','dess']}};
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),stage=document.getElementById('stage'),tag=document.getElementById('tag'),dl=document.getElementById('dl');
+let cur='veg',act=null,spots=[],anim=[];
+function size(){const r=stage.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);cv.width=r.width*dp;cv.height=r.height*dp;cx.setTransform(dp,0,0,dp,0,0)}
+// conversion des coordonnées photo -> zone affichée (object-fit:cover)
+function map(x,y){const r=stage.getBoundingClientRect();const s=Math.max(r.width,r.height);const ox=(r.width-s)/2,oy=(r.height-s)/2;return[ox+x*s,oy+y*s,s]}
+function build(){const m=M[cur];dl.innerHTML='';spots=[];
+ m.l.forEach(k=>{const d=D[k];const li=document.createElement('li');const onPlate=!!d;
+  li.innerHTML=`<button data-k="${k}"><b>${d?d.n:NP[k]}</b><span>${d?d.d:'Compris dans le menu, servi à part'}</span><em>${onPlate?'sur la photo':''}</em></button>`;dl.appendChild(li);
+  if(d){spots.push(k);if(d.also)spots.push(d.also)}});
+ document.getElementById('mp').textContent=m.p+' €';
+ const on=m.l.filter(k=>D[k]).length;document.getElementById('mnote').textContent=on+' des plats de ce menu sont sur cette assiette. Les autres sont servis à côté.';
+ anim=Object.keys(D).map(k=>({k,a:anim.find(o=>o.k==k)?.a||0,t:spots.includes(k)?1:0}));act=null;tag.classList.remove('on')}
+function setAct(k){act=k;dl.querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.firstChild.dataset.k==k));const d=D[k];
+ if(d){const [x,y,s]=map(d.x,d.y);tag.style.left=x+'px';tag.style.top=(y-d.r*s-18)+'px';tag.textContent=d.n;tag.classList.add('on')}else tag.classList.remove('on')}
+function frame(){const r=stage.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);
+ cx.fillStyle='rgba(10,7,5,.84)';cx.fillRect(0,0,r.width,r.height);
+ cx.globalCompositeOperation='destination-out';
+ anim.forEach(o=>{const tgt=act&&D[act]?(o.k==act||D[act].also==o.k?1:(spots.includes(o.k)?.12:0)):(act?o.t*.4:o.t);o.a+=(tgt-o.a)*.12;if(o.a<.01)return;const d=D[o.k];const [x,y,s]=map(d.x,d.y);const R=d.r*s*(.9+.1*o.a);
+  const g=cx.createRadialGradient(x,y,R*.78,x,y,R*1.08);g.addColorStop(0,`rgba(0,0,0,${o.a})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R*1.08,0,7);cx.fill()});
+ cx.globalCompositeOperation='source-over';requestAnimationFrame(frame)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x==b));cur=b.dataset.m;build()});
+dl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAct(act==b.dataset.k?null:b.dataset.k)});
+dl.addEventListener('mouseover',e=>{if(matchMedia('(hover:hover)').matches){const b=e.target.closest('button');if(b)setAct(b.dataset.k)}});
+dl.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches){act=null;dl.querySelectorAll('li').forEach(li=>li.classList.remove('on'));tag.classList.remove('on')}});
+// mobile : le plat visible dans la liste s'allume au défilement
+if(!matchMedia('(hover:hover)').matches){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const k=en.target.firstChild.dataset.k;if(D[k])setAct(k)}})},{rootMargin:'-62% 0px -30% 0px'});new MutationObserver(()=>dl.querySelectorAll('li').forEach(li=>io.observe(li))).observe(dl,{childList:true})}
+document.getElementById('madd').onclick=e=>{const t=document.querySelector('.tab[aria-selected=true]').textContent.split(' · ')[0];add('Menu '+t.toLowerCase(),M[cur].p,e.currentTarget)};
+// lecture automatique tant que le visiteur n'a pas touché la liste
+let user=0,ai=0;['pointerdown','mouseover','keydown'].forEach(ev=>dl.addEventListener(ev,()=>user=1,{once:true}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ai=0}));
+let vis=0;new IntersectionObserver(es=>vis=es[0].isIntersecting,{threshold:.35}).observe(stage);
+setInterval(()=>{if(user||!vis||!matchMedia('(hover:hover)').matches)return;const ks=M[cur].l.filter(k=>D[k]);setAct(ks[ai%ks.length]);ai++},2300);
+size();build();frame();addEventListener('resize',()=>{size();if(act)setAct(act)});
+</script>
+</body>
+</html>
