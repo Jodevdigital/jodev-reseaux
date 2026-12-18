@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Fournil de Chauny · Boulangerie-pâtisserie · 114 rue de la Chaussée</title>
+<meta name="description" content="Le Fournil de Chauny, boulangerie-pâtisserie artisanale rue de la Chaussée : pains, viennoiseries, sandwichs, entremets, fraisiers, pièces montées sur commande. Ouvert 7 jours sur 7.">
+<meta name="theme-color" content="#20262b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ardoise:#20262b;--ardoise2:#2b3238;--kraft:#cdb48f;--kraft2:#e9dcc6;--papier:#f6f0e6;--encre:#1b1f22;--gris:#6c6a66;--fraise:#c8202b;--serif:'Libre Caslon Text',Georgia,serif;--txt:'Work Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--papier);color:var(--encre);font:400 1rem/1.6 var(--txt);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+.k{font:600 .75rem/1 var(--txt);letter-spacing:.2em;text-transform:uppercase;color:#8a6a3c;margin-bottom:.8rem}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h2 em,h1 em{font-weight:400;font-style:italic}
+
+/* en-tête */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.plein{background:#20262bf0;backdrop-filter:blur(8px);box-shadow:0 1px 0 #ffffff14}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.marque{display:flex;flex-direction:column;line-height:1.05;text-decoration:none;color:var(--kraft2)}
+.marque b{font:700 1.15rem var(--serif);letter-spacing:.06em;text-transform:uppercase}
+.marque span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--kraft)}
+nav{display:flex;gap:1.6rem}
+nav a{color:#e9dcc6cc;text-decoration:none;font-size:.9rem}
+nav a:hover{color:#fff}
+.cta{background:var(--kraft);color:var(--ardoise);border:0;border-radius:99px;padding:.6rem 1.1rem;font-weight:600;font-size:.88rem;text-decoration:none;white-space:nowrap}
+.cta:hover{background:var(--kraft2)}
+.cta .sm{display:none}@media (max-width:520px){.cta .lg{display:none}.cta .sm{display:inline}}
+
+/* héros : le fraisier et ses parts */
+#parts{background:var(--ardoise);color:var(--kraft2);padding:104px 0 70px;position:relative;overflow:hidden}
+#parts::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 75% 45%,#3a3128 0%,transparent 70%);pointer-events:none}
+.heros{display:grid;grid-template-columns:1fr 1.05fr;gap:3.5rem;align-items:center;position:relative}
+.heros .k{color:var(--kraft)}
+.heros h1{font-size:clamp(2.4rem,5vw,4.3rem);color:#f4ead9}
+.heros p.lead{margin:1.2rem 0 2rem;color:#e9dcc6bb;max-width:30rem}
+.choix-t{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--kraft);margin-bottom:.8rem}
+.nb{display:flex;flex-wrap:wrap;gap:.5rem}
+.nb button{min-width:3.4rem;padding:.65rem .8rem;border-radius:12px;border:1px solid #e9dcc633;background:transparent;color:#f4ead9;font-weight:600;transition:background .2s,border-color .2s,transform .15s}
+.nb button:hover{border-color:var(--kraft)}
+.nb button:active{transform:scale(.95)}
+.nb button[aria-pressed=true]{background:var(--kraft);color:var(--ardoise);border-color:var(--kraft)}
+.res{margin-top:1.6rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.res strong{font:700 clamp(2.4rem,4vw,3.2rem)/1 var(--serif);color:#fff}
+.res span{color:#e9dcc6aa;font-size:.92rem}
+.heros .act{display:flex;gap:.7rem;margin-top:2rem;flex-wrap:wrap}
+.btn2{border:1px solid #e9dcc655;color:#f4ead9;border-radius:99px;padding:.6rem 1.1rem;text-decoration:none;font-size:.88rem}
+.btn2:hover{border-color:var(--kraft2)}
+.gateau{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px #000c;aspect-ratio:1050/1060;background:#111}
+.gateau svg{width:100%;height:100%;display:block}
+.morceau{transition:transform .55s cubic-bezier(.2,.9,.25,1.05),filter .3s;cursor:pointer}
+.morceau.leve{filter:drop-shadow(0 10px 8px #0009) brightness(1.06)}
+.gateau .leg{position:absolute;left:1rem;bottom:1rem;background:#000000a6;color:#fff;font-size:.78rem;padding:.3rem .7rem;border-radius:99px}
+
+/* vitrine */
+section{padding:96px 0;scroll-margin-top:60px}
+.tete{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem;flex-wrap:wrap}
+.tete p{max-width:32rem;color:var(--gris)}
+.vitrine{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:.8rem;grid-auto-flow:dense}
+.vitrine figure{position:relative;border-radius:12px;overflow:hidden;background:#ddd}
+.vitrine img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.vitrine figure:hover img{transform:scale(1.04)}
+.vitrine figcaption{position:absolute;left:.7rem;bottom:.7rem;background:#1b1f22c4;color:#fff;font-size:.8rem;padding:.28rem .7rem;border-radius:99px}
+.v-g{grid-column:span 2;grid-row:span 2}.v-h{grid-row:span 2}
+
+/* grandes occasions */
+.occasions{background:var(--kraft2)}
+.occ{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:start}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pm img{border-radius:12px;width:100%;height:100%;object-fit:cover}
+.pm .l{grid-column:span 2;aspect-ratio:3/2}
+.pm .c{aspect-ratio:3/4}
+.calc{background:var(--papier);border-radius:18px;padding:1.8rem;margin-top:1.6rem;box-shadow:0 20px 40px -30px #0006}
+.calc label{display:block;font-size:.85rem;color:var(--gris);margin-bottom:.4rem}
+.calc input[type=range]{width:100%;accent-color:var(--ardoise)}
+.calc .out{display:flex;gap:1.6rem;margin-top:1rem;flex-wrap:wrap}
+.calc .out div{min-width:7rem}
+.calc .out b{display:block;font:700 2rem/1.1 var(--serif)}
+.calc .out small{color:var(--gris);font-size:.8rem}
+.calc .note{font-size:.78rem;color:var(--gris);margin-top:1rem}
+blockquote{margin-top:1.6rem;font:italic 400 1.15rem/1.5 var(--serif);border-left:3px solid var(--kraft);padding-left:1rem}
+blockquote cite{display:block;font:500 .8rem var(--txt);color:var(--gris);margin-top:.4rem;font-style:normal}
+.autres{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:3rem}
+.autres figure{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4}
+.autres img{width:100%;height:100%;object-fit:cover}
+.autres figcaption{position:absolute;left:.7rem;bottom:.7rem;background:#1b1f22c4;color:#fff;font-size:.8rem;padding:.28rem .7rem;border-radius:99px}
+
+/* fournil */
+.fournil{background:var(--ardoise);color:var(--kraft2)}
+.fournil .k{color:var(--kraft)}
+.fournil h2{color:#f4ead9}
+.f-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:start}
+.f-liste{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e9dcc622;border-radius:14px;overflow:hidden}
+.f-liste div{background:var(--ardoise2);padding:1.3rem}
+.f-liste b{font:700 1.1rem var(--serif);color:#f4ead9;display:block;margin-bottom:.3rem}
+.f-liste p{font-size:.9rem;color:#e9dcc6aa}
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.avis div{border:1px solid #e9dcc622;border-radius:14px;padding:1.3rem;font-size:.93rem;color:#e9dcc6dd}
+.avis cite{display:block;margin-top:.7rem;font-style:normal;font-size:.78rem;color:var(--kraft)}
+
+/* infos + commande */
+.infos{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:start}
+#horaires{margin:1.4rem 0;width:100%;border-collapse:collapse}
+#horaires td{padding:.55rem 0;border-bottom:1px solid #1b1f2214;font-size:.95rem}
+#horaires td:last-child{text-align:right}
+#horaires tr.auj td{font-weight:600;color:#8a3a10}
+.puces{display:flex;flex-wrap:wrap;gap:.5rem}
+.puces span{border:1px solid #1b1f2226;border-radius:99px;padding:.3rem .8rem;font-size:.82rem}
+.carte-plan{margin-top:1.4rem;border-radius:14px;overflow:hidden;background:var(--kraft2);padding:1.2rem 1.3rem;font-size:.92rem}
+.carte-plan b{font-family:var(--serif)}
+.cmd{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 30px 60px -40px #0007}
+.cmd h3{font:400 italic 1.8rem var(--serif)}
+.cmd .sous{color:var(--gris);font-size:.9rem;margin:.3rem 0 1.3rem}
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1rem}
+.types label{position:relative;border:1px solid #1b1f2222;border-radius:12px;padding:.7rem .8rem;font-size:.88rem;cursor:pointer;display:flex;gap:.6rem;align-items:center}
+.types img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.types input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.types label:has(input:checked){border-color:var(--ardoise);box-shadow:inset 0 0 0 1px var(--ardoise);background:#f6f0e6}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ch label{display:flex;flex-direction:column;gap:.3rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.ch .w{grid-column:span 2}
+.ch input,.ch select{font:400 1rem var(--txt);color:var(--encre);border:1px solid #1b1f2226;border-radius:10px;padding:.65rem .7rem;background:#fff;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+.ch input:focus,.ch select:focus{outline:2px solid var(--kraft);outline-offset:1px}
+.envoyer{margin-top:1.2rem;background:var(--ardoise);color:#fff;border:0;border-radius:99px;padding:.8rem 1.4rem;font-weight:600}
+.demo{font-size:.76rem;color:var(--gris);margin-top:.8rem}
+#err{color:#a3241c;font-size:.85rem;margin-top:.6rem;min-height:1.2em}
+.bon{display:none;text-align:center}
+.bon.on{display:block;animation:pose .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pose{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.bon .ticket{border:1px dashed #1b1f2240;border-radius:14px;padding:1.4rem;margin:1rem 0;text-align:left;background:var(--papier)}
+.bon .ticket img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:1rem}
+.bon dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.92rem}
+.bon dt{color:var(--gris)}
+.bon .plaque{margin-top:1rem;font:italic 1.2rem var(--serif);text-align:center;background:#fff;border-radius:99px;padding:.5rem 1rem;box-shadow:inset 0 0 0 1px #1b1f2214}
+footer{background:var(--ardoise);color:#e9dcc6aa;padding:2.4rem 0;font-size:.85rem}
+footer b{font:700 1.05rem var(--serif);color:var(--kraft2);letter-spacing:.06em;text-transform:uppercase}
+
+@media (max-width:900px){
+  nav{display:none}
+  .marque b{font-size:.92rem;letter-spacing:.04em}.marque span{font-size:.6rem;letter-spacing:.18em}
+  .cta{padding:.5rem .85rem;font-size:.8rem}
+  .bar .cta{max-width:none}
+  #parts{padding:88px 0 56px}
+  .heros{grid-template-columns:1fr;gap:2rem}
+  .gateau{order:-1;aspect-ratio:1050/1000}
+  .heros .k{margin-top:.2rem}
+  section{padding:68px 0}
+  .vitrine{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .occ,.f-grid,.infos{grid-template-columns:1fr;gap:2rem}
+  .autres{grid-template-columns:1fr 1fr}
+  .autres figure:last-child{grid-column:span 2;aspect-ratio:16/10}
+  .avis{grid-template-columns:1fr}
+  .f-liste{grid-template-columns:1fr}
+  .cmd{padding:1.4rem}
+  .types{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="marque" href="#parts"><b>Le Fournil de Chauny</b><span>Boulangerie · Pâtisserie</span></a>
+    <nav><a href="#vitrine">La vitrine</a><a href="#occasions">Grandes occasions</a><a href="#fournil">Le fournil</a><a href="#infos">Horaires</a></nav>
+    <a class="cta" href="#commande"><span class="lg">Commander un gâteau</span><span class="sm">Commander</span></a>
+  </div>
+</header>
+
+<section id="parts">
+  <div class="wrap heros">
+    <div>
+      <p class="k">Boulangerie-pâtisserie · 114 rue de la Chaussée, Chauny</p>
+      <h1>Vos grands gâteaux, <em>coupés à la part près.</em></h1>
+      <p class="lead">Fraisiers, framboisiers, entremets et pièces montées faits dans notre laboratoire. Dites-nous combien vous serez : on vous montre le découpage, et on prépare la bonne taille.</p>
+      <p class="choix-t">Combien de parts ?</p>
+      <div class="nb" id="nb" role="group" aria-label="Nombre de parts"></div>
+      <div class="res"><strong id="nbParts">24 parts</strong><span id="grille">4 rangées de 6</span></div>
+      <div class="act"><a class="cta" href="#commande" id="vers-cmd">Commander ce fraisier</a><a class="btn2" href="#vitrine">Voir la vitrine</a></div>
+    </div>
+    <div class="gateau">
+      <svg id="svg" viewBox="40 80 1020 1030" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fraisier rectangulaire du Fournil de Chauny, découpé en parts">
+        <defs><filter id="ombre"><feColorMatrix type="matrix" values=".22 0 0 0 0  0 .16 0 0 0  0 0 .14 0 0  0 0 0 1 0"/></filter></defs>
+        <image href="photos/fraisier.webp" x="0" y="0" width="1050" height="1400"/>
+        <g id="fente"></g>
+        <g id="morceaux"></g>
+      </svg>
+      <span class="leg">Fraisier aux fruits rouges, photo du laboratoire</span>
+    </div>
+  </div>
+</section>
+
+<section id="vitrine">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="k">La vitrine</p><h2>Tous les jours, <em>du frais.</em></h2></div>
+      <p>Entremets, éclairs, choux, tartelettes et grands gâteaux à partager : la vitrine change avec les saisons. Tout ce que vous voyez ici sort de notre laboratoire.</p>
+    </div>
+    <div class="vitrine">
+      <figure class="v-g"><img src="photos/entremets.webp" alt="Plateau d'entremets individuels : fruits rouges, chocolat, vanille" loading="lazy"><figcaption>Entremets individuels</figcaption></figure>
+      <figure class="v-h"><img src="photos/eclairs-choux.webp" alt="Vitrine d'éclairs, choux et tartelettes" loading="lazy"><figcaption>Éclairs & choux</figcaption></figure>
+      <figure class="v-h"><img src="photos/chou-creme.webp" alt="Grand chou garni de crème" loading="lazy"><figcaption>Le chou garni</figcaption></figure>
+      <figure class="v-h"><img src="photos/vitrine-entremets.webp" alt="Entremets au chocolat et au praliné dans la vitrine réfrigérée" loading="lazy"><figcaption>Entremets à partager</figcaption></figure>
+      <figure class="v-h"><img src="photos/framboisier.webp" alt="Grand framboisier rectangulaire" loading="lazy"><figcaption>Framboisier</figcaption></figure>
+      <figure class="v-h"><img src="photos/fraisier-kiwi.webp" alt="Grand gâteau aux fraises, kiwis, framboises et mûres" loading="lazy"><figcaption>Fruits de saison</figcaption></figure>
+      <figure class="v-h"><img src="photos/vitrine-entremets-2.webp" alt="Entremets chocolat et vanille dans la vitrine" loading="lazy"><figcaption>Chocolat, vanille, praliné</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="occasions" class="occasions">
+  <div class="wrap">
+    <div class="occ">
+      <div class="pm">
+        <img class="l" src="photos/piece-montee-bapteme.webp" alt="Pièce montée en choux préparée pour un baptême" loading="lazy">
+        <img class="c" src="photos/piece-montee-nougatine.webp" alt="Pièce montée sur socle de nougatine" loading="lazy">
+        <img class="c" src="photos/gateau-etages.webp" alt="Gâteau à étages dans la vitrine" loading="lazy">
+      </div>
+      <div>
+        <p class="k">Grandes occasions</p>
+        <h2>Baptêmes, anniversaires, <em>grandes fêtes.</em></h2>
+        <p style="margin-top:1rem;color:var(--gris)">Pièces montées en choux caramélisés sur nougatine, gâteaux à étages, gâteaux en chiffres et plaques personnalisées. Indiquez le nombre d'invités, on s'occupe du reste.</p>
+        <div class="calc">
+          <label for="inv">Nombre d'invités : <b id="invV">40</b></label>
+          <input type="range" id="inv" min="10" max="150" step="5" value="40">
+          <div class="out">
+            <div><b id="choux">120</b><small>choux pour la pièce montée</small></div>
+            <div><b id="etages">3</b><small>étages conseillés</small></div>
+          </div>
+          <p class="note">Repère courant de 3 choux par invité. Le nombre exact se décide avec vous à la commande.</p>
+        </div>
+        <blockquote>« J'ai commandé une pièce montée pour le baptême de ma fille. Nous sommes ravis. Aussi beau que bon. »<cite>Marlene L., avis Google</cite></blockquote>
+      </div>
+    </div>
+    <div class="autres">
+      <figure><img src="photos/gateau-chiffres.webp" alt="Gâteau en forme de chiffres, décor chocolat et feuilles dorées" loading="lazy"><figcaption>Gâteaux en chiffres</figcaption></figure>
+      <figure><img src="photos/plaque-anniversaire.webp" alt="Gâteau d'anniversaire avec plaque écrite et roses" loading="lazy"><figcaption>Votre message sur la plaque</figcaption></figure>
+      <figure><img src="photos/piece-montee-salle.webp" alt="Pièce montée prête au départ, avec coupes" loading="lazy"><figcaption>Prête pour la fête</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="fournil" class="fournil">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <p class="k">Le fournil</p>
+        <h2>Le pain du matin, <em>dès 5 h 30.</em></h2>
+        <p style="margin-top:1rem;color:#e9dcc6aa">Ouvert 7 jours sur 7, rue de la Chaussée. Une belle diversité de pains, des viennoiseries du jour et des sandwichs garnis pour le midi.</p>
+      </div>
+      <div class="f-liste">
+        <div><b>Pains</b><p>Une belle diversité de pains, du classique au spécial, et un vrai goût de pain d'autrefois.</p></div>
+        <div><b>Viennoiseries</b><p>Les viennoiseries du jour, prêtes dès l'ouverture pour le petit-déjeuner.</p></div>
+        <div><b>Le midi</b><p>Sandwichs, pains bagnat bien garnis et formule avec boisson et dessert.</p></div>
+        <div><b>Sur commande</b><p>Grands gâteaux, entremets, pièces montées et gâteaux en chiffres.</p></div>
+      </div>
+    </div>
+    <div class="avis">
+      <div>« J'ai retrouvé le goût du pain de mon enfance. Accueil chaleureux, personnel très serviable, diversité de pains très appréciable. »<cite>Sandrine C., avis Google</cite></div>
+      <div>« Pâtisserie vraiment au top du top. Très bon rapport qualité prix, que ce soit en pâtisserie ou en sandwichs. Le pain est excellent. »<cite>Kassandra D., avis Google</cite></div>
+      <div>« Super accueil, vendeuse et patron très souriants, boutique très propre, des pâtisseries excellentes tout comme le pain et les viennoiseries. »<cite>Deborah L., avis Google</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap infos">
+    <div>
+      <p class="k">Infos pratiques</p>
+      <h2>114 rue de la Chaussée, <em>Chauny.</em></h2>
+      <table id="horaires">
+        <tr data-j="1"><td>Lundi</td><td>5h30 – 20h</td></tr>
+        <tr data-j="2"><td>Mardi</td><td>5h30 – 20h</td></tr>
+        <tr data-j="3"><td>Mercredi</td><td>5h30 – 20h</td></tr>
+        <tr data-j="4"><td>Jeudi</td><td>5h30 – 20h</td></tr>
+        <tr data-j="5"><td>Vendredi</td><td>5h30 – 20h</td></tr>
+        <tr data-j="6"><td>Samedi</td><td>6h – 20h</td></tr>
+        <tr data-j="0"><td>Dimanche</td><td>6h – 20h</td></tr>
+      </table>
+      <div class="puces"><span>Ouvert 7 j / 7</span><span>Commandes de gâteaux</span><span>Formule midi</span><span>09 56 89 59 76</span></div>
+      <div class="carte-plan"><b>Pour nous trouver :</b> 114 rue de la Chaussée, dans le centre de Chauny. Pain chaud dès l'ouverture, gâteaux sur commande à retirer en boutique.</div>
+    </div>
+
+    <div class="cmd" id="commande">
+      <form id="form" novalidate>
+        <h3>Commander un gâteau</h3>
+        <p class="sous">Choisissez, indiquez la date de retrait : on vous rappelle pour confirmer.</p>
+        <div class="types" id="types">
+          <label><input type="radio" name="g" value="0" checked><img src="photos/fraisier.webp" alt="">Fraisier rectangle</label>
+          <label><input type="radio" name="g" value="1"><img src="photos/framboisier.webp" alt="">Framboisier rectangle</label>
+          <label><input type="radio" name="g" value="2"><img src="photos/piece-montee-bapteme.webp" alt="">Pièce montée</label>
+          <label><input type="radio" name="g" value="3"><img src="photos/gateau-chiffres.webp" alt="">Gâteau en chiffres</label>
+        </div>
+        <div class="ch">
+          <label>Parts<select id="cParts"></select></label>
+          <label>Retrait le<input type="date" id="date" required></label>
+          <label class="w">Message sur la plaque (facultatif)<input type="text" id="msg" maxlength="40" placeholder="Joyeux anniversaire Léa"></label>
+          <label>Nom<input type="text" id="nom" autocomplete="name" required></label>
+          <label>Téléphone<input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <p id="err" role="alert"></p>
+        <button class="envoyer" type="submit">Envoyer la commande</button>
+        <p class="demo">Démonstration : aucune donnée n'est envoyée depuis cette page.</p>
+      </form>
+      <div class="bon" id="bon" aria-live="polite">
+        <h3>Bon de commande</h3>
+        <div class="ticket">
+          <img id="bImg" src="" alt="">
+          <dl>
+            <dt>Gâteau</dt><dd id="bG"></dd>
+            <dt>Parts</dt><dd id="bP"></dd>
+            <dt>Retrait</dt><dd id="bD"></dd>
+            <dt>Au nom de</dt><dd id="bN"></dd>
+          </dl>
+          <div class="plaque" id="bM"></div>
+        </div>
+        <p class="demo">(démonstration, rien n'a été envoyé)</p>
+        <button class="envoyer" type="button" id="encore">Nouvelle commande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>Le Fournil de Chauny</b><br>Boulangerie-pâtisserie · 114 rue de la Chaussée, 02300 Chauny · photos de leur fiche Google</div>
+</footer>
+
+<script>
+/* ---------- en-tête ---------- */
+const hdr=document.getElementById('hdr');
+const onS=()=>hdr.classList.toggle('plein',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+/* ---------- découpe du fraisier : les parts de la vraie photo s'écartent ----------
+   coins du dessus du gâteau repérés sur la photo, homographie carré -> photo */
+const Q=[[200,177],[742,154],[1132,950],[97,998]];
+function homog(q){
+  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q;
+  const dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3;
+  const den=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
+  const a=x1-x0+g*x1,b=x3-x0+h*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+h*y3,f=y0;
+  return (u,v)=>{const w=g*u+h*v+1;return [(a*u+b*v+c)/w,(d*u+e*v+f)/w]};
+}
+const H=homog(Q);
+const OPTS=[[10,2,5],[12,2,6],[16,4,4],[20,4,5],[24,4,6],[30,5,6],[40,5,8]];
+const nb=document.getElementById('nb'),fente=document.getElementById('fente'),morc=document.getElementById('morceaux');
+nb.innerHTML=OPTS.map(o=>`<button type="button" data-n="${o[0]}" aria-pressed="${o[0]===24}">${o[0]}</button>`).join('');
+const NS='http://www.w3.org/2000/svg',pt=p=>p.map(n=>n.toFixed(1)).join(',');
+const ECART=.0045; // écart entre les parts, en fraction du gâteau
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=24,uid=0;
+function bord(u0,v0,u1,v1){const P=[];const n=6;for(let k=0;k<n;k++)P.push(H(u0+(u1-u0)*k/n,v0));for(let k=0;k<n;k++)P.push(H(u1,v0+(v1-v0)*k/n));for(let k=0;k<n;k++)P.push(H(u1-(u1-u0)*k/n,v1));for(let k=0;k<n;k++)P.push(H(u0,v1-(v1-v0)*k/n));return P.map(pt).join(' ')}
+function dessiner(n){
+  const [,cols,rows]=OPTS.find(x=>x[0]===n);cur=n;
+  document.getElementById('nbParts').textContent=n+' parts';
+  document.getElementById('grille').textContent=`${cols} bandes × ${rows} rangées`;
+  [...nb.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+  fente.innerHTML='';morc.innerHTML='';
+  /* fond assombri : c'est lui qu'on voit dans les fentes */
+  const id='c'+(++uid);const els=[];
+  const cf=document.createElementNS(NS,'clipPath');cf.id=id+'-f';const pf=document.createElementNS(NS,'polygon');pf.setAttribute('points',bord(-.004,-.004,1.004,1.004));cf.appendChild(pf);
+  const gf=document.createElementNS(NS,'g');gf.setAttribute('clip-path',`url(#${cf.id})`);const imf=document.createElementNS(NS,'image');imf.setAttribute('href','photos/fraisier.webp');imf.setAttribute('width',1050);imf.setAttribute('height',1400);imf.setAttribute('filter','url(#ombre)');
+  gf.appendChild(cf);gf.appendChild(imf);fente.appendChild(gf);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const u0=i/cols,u1=(i+1)/cols,v0=j/rows,v1=(j+1)/rows,uc=(u0+u1)/2,vc=(v0+v1)/2;
+    const cp=document.createElementNS(NS,'clipPath');cp.id=id+'-'+i+'-'+j;
+    const pg=document.createElementNS(NS,'polygon');pg.setAttribute('points',bord(u0,v0,u1,v1));cp.appendChild(pg);
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','morceau');
+    const gi=document.createElementNS(NS,'g');gi.setAttribute('clip-path',`url(#${cp.id})`);
+    const im=document.createElementNS(NS,'image');im.setAttribute('href','photos/fraisier.webp');im.setAttribute('width',1050);im.setAttribute('height',1400);
+    gi.appendChild(cp);gi.appendChild(im);g.appendChild(gi);morc.appendChild(g);
+    const du=(i-(cols-1)/2)*ECART,dv=(j-(rows-1)/2)*ECART*1.15;
+    const c0=H(uc,vc),c1=H(uc+du,vc+dv);
+    g.dataset.t=`translate(${(c1[0]-c0[0]).toFixed(1)}px,${(c1[1]-c0[1]).toFixed(1)}px)`;
+    g.dataset.l=`translate(${(c1[0]-c0[0]).toFixed(1)}px,${(c1[1]-c0[1]-14).toFixed(1)}px)`;
+    g.style.transform='translate(0,0)';
+    g.addEventListener('pointerenter',()=>{g.style.transform=g.dataset.l;g.classList.add('leve');morc.appendChild(g)});
+    g.addEventListener('pointerleave',()=>{g.style.transform=g.dataset.t;g.classList.remove('leve')});
+    els.push([g,i+j]);
+  }
+  /* le couteau passe, puis les parts s'écartent */
+  const go=()=>els.forEach(([g,k])=>{g.style.transitionDelay=(reduit?0:k*35)+'ms';g.style.transform=g.dataset.t;setTimeout(()=>g.style.transitionDelay='0ms',700+k*35)});
+  reduit?go():requestAnimationFrame(()=>requestAnimationFrame(go));
+  const sel=document.getElementById('cParts');if(sel&&[...sel.options].some(o=>+o.value===n))sel.value=String(n);
+}
+nb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)dessiner(+b.dataset.n)});
+document.getElementById('vers-cmd').addEventListener('click',()=>{document.querySelector('#types input[value="0"]').checked=true;majParts()});
+
+/* ---------- pièce montée : choux par invité ---------- */
+const inv=document.getElementById('inv');
+function calc(){const n=+inv.value;document.getElementById('invV').textContent=n;document.getElementById('choux').textContent=n*3;document.getElementById('etages').textContent=n<=25?2:n<=60?3:n<=100?4:5}
+inv.addEventListener('input',calc);calc();
+
+/* ---------- horaires : jour courant ---------- */
+document.querySelector(`#horaires [data-j="${new Date().getDay()}"]`)?.classList.add('auj');
+
+/* ---------- commande (démo) ---------- */
+const G=[{n:'Fraisier rectangle',img:'photos/fraisier.webp',p:OPTS.map(o=>o[0])},{n:'Framboisier rectangle',img:'photos/framboisier.webp',p:OPTS.map(o=>o[0])},{n:'Pièce montée',img:'photos/piece-montee-bapteme.webp',p:[20,30,40,50,60,80,100,120]},{n:'Gâteau en chiffres',img:'photos/gateau-chiffres.webp',p:[10,12,16,20,24,30]}];
+const f=document.getElementById('form'),bon=document.getElementById('bon'),err=document.getElementById('err'),selP=document.getElementById('cParts'),dI=document.getElementById('date');
+const gi=()=>+f.querySelector('input[name=g]:checked').value;
+function majParts(){const g=G[gi()];const avant=+selP.value||cur;selP.innerHTML=g.p.map(n=>`<option value="${n}">${n} parts</option>`).join('');selP.value=String(g.p.includes(avant)?avant:g.p.includes(cur)?cur:g.p[Math.floor(g.p.length/2)])}
+document.getElementById('types').addEventListener('change',majParts);
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const d0=new Date();d0.setDate(d0.getDate()+3);dI.min=iso(new Date(Date.now()+864e5*2));dI.value=iso(d0);
+f.addEventListener('submit',e=>{
+  e.preventDefault();err.textContent='';
+  const nom=document.getElementById('nom').value.trim(),tel=document.getElementById('tel').value.replace(/\s/g,'');
+  if(!nom){err.textContent='Indiquez votre nom.';return}
+  if(!/^(\+33|0)[1-9]\d{8}$/.test(tel)){err.textContent='Indiquez un numéro de téléphone valide.';return}
+  if(!dI.value||dI.value<dI.min){err.textContent='Prévoyez au moins 48 h pour un gâteau sur commande.';return}
+  const g=G[gi()],d=new Date(dI.value+'T12:00');
+  document.getElementById('bImg').src=g.img;document.getElementById('bImg').alt=g.n;
+  document.getElementById('bG').textContent=g.n;document.getElementById('bP').textContent=selP.value+' parts';
+  document.getElementById('bD').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('bN').textContent=nom;
+  const m=document.getElementById('msg').value.trim();const bM=document.getElementById('bM');bM.textContent=m?'« '+m+' »':'';bM.style.display=m?'block':'none';
+  f.style.display='none';bon.classList.add('on');
+});
+document.getElementById('encore').addEventListener('click',()=>{bon.classList.remove('on');f.reset();f.style.display='';dI.value=iso(d0);majParts()});
+
+majParts();dessiner(24);
+</script>
+</body>
+</html>
