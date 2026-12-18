@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aux Fleurs Lensoises · Artisan fleuriste à Lens, ouvert 7 j/7</title>
+<meta name="theme-color" content="#121110">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121110;--red:#c41f2e;--gold:#d6a24a;--paper:#f7f3ee;--mute:#6d6660}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;overflow-x:clip}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#000;color:#ccc;font-size:12px;text-align:center;padding:6px 10px}.demo b{color:#fff}
+
+/* HERO : le mur de fleurs */
+.hero{position:relative;height:calc(100svh - 30px);min-height:560px;background:var(--ink);color:#fff;overflow:hidden}
+.wall{position:absolute;inset:0;display:flex}
+.strip{position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;border:0;padding:0;background:#000;transition:flex-grow .75s cubic-bezier(.2,.8,.2,1)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.9) brightness(.78)}
+.strip.on{flex-grow:5.2}
+.strip.on img{transform:scale(1);filter:none}
+.strip+.strip{box-shadow:-1px 0 0 rgba(0,0,0,.6)}
+.strip .nm{position:absolute;left:0;right:0;top:110px;text-align:center;font:600 13px Manrope;letter-spacing:.16em;text-transform:uppercase;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;width:20px;height:auto;transition:opacity .3s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.strip.on .nm{opacity:0}
+.hero .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,9,8,.86) 0,rgba(10,9,8,.35) 34%,rgba(10,9,8,0) 55%),linear-gradient(180deg,rgba(10,9,8,.6) 0,rgba(10,9,8,0) 20%)}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,52px);z-index:3}
+.brand{font:600 22px "Playfair Display";letter-spacing:.01em}
+.brand small{display:block;font:500 10px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.top a.tel{font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:9px 14px;border-radius:999px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.htxt{position:absolute;left:clamp(18px,4vw,52px);right:clamp(18px,4vw,52px);bottom:clamp(24px,6vh,56px);z-index:3;display:flex;justify-content:space-between;align-items:end;gap:24px;pointer-events:none}
+.htxt h1{font-size:clamp(34px,4.6vw,64px);max-width:720px}
+.htxt p{margin-top:12px;color:#e7e0d8;max-width:520px}
+.now{pointer-events:auto;text-align:right;min-width:220px}
+.now .k{font:700 11px Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.now .v{font:600 26px "Playfair Display";margin-top:4px}
+.now .d{font-size:13px;color:#d8d0c6;margin-top:2px}
+
+.band{background:var(--red);color:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;padding:14px 18px;font-size:14px;font-weight:500}
+.band b{font-weight:700}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(56px,9vw,110px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sh h2{font-size:clamp(30px,4vw,48px)}
+.sh p{max-width:470px;color:var(--mute)}
+
+/* En ce moment : onglets par saison */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:700 14px Manrope;background:none;border:1px solid #d7cfc5;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid figure{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:3px;background:#ddd;cursor:zoom-in}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-size:13px;font-weight:500;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+.grid figure[hidden]{display:none}
+.grid figure.in{animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+/* Commande : la carte du bouquet */
+.order{background:var(--ink);color:#fff}
+.olay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.ophoto{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden}
+.ophoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.card{position:absolute;right:7%;bottom:8%;width:min(56%,280px);background:#fffdf8;color:#2a2520;padding:18px 18px 16px;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-4deg);transform-origin:70% 0;animation:sway 6s ease-in-out infinite}
+.card:before{content:"";position:absolute;left:50%;top:-34px;width:2px;height:40px;background:linear-gradient(#5a6b3a,#8a7a52);transform:translateX(-50%)}
+.card .to{font:600 11px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.card .msg{font:500 italic 19px/1.3 "Playfair Display";margin-top:8px;min-height:50px;word-wrap:break-word}
+.card .sig{font-size:12px;color:#7a716a;margin-top:8px;text-align:right}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-2deg)}}
+.order h2{font-size:clamp(30px,4vw,46px)}
+.order .lead{color:#cfc6bc;margin:12px 0 24px}
+.f{display:grid;gap:12px}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font:700 11px Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:500 15px Manrope;color:#fff;background:#1d1b19;border:1px solid #3a3531;border-radius:3px;padding:12px 13px}
+.f textarea{resize:vertical;min-height:84px}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{width:52px;height:52px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;background-size:cover;background-position:center;box-shadow:0 0 0 1px #3a3531;transition:transform .2s}
+.pal button[aria-pressed=true]{border-color:var(--gold);transform:scale(1.08)}
+.pal small{display:block;font-size:12px;color:#cfc6bc;margin-top:6px}
+.f .go{font:700 16px Manrope;background:var(--red);color:#fff;border:0;border-radius:999px;padding:15px 22px;cursor:pointer;justify-self:start}
+.note{font-size:12px;color:#a59c92}
+
+/* Deuil */
+.deuil{background:#ece6de}
+.dlay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.dlay img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:3px}
+
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.reviews blockquote{border-top:1px solid #d7cfc5;padding-top:18px;font:500 20px/1.4 "Playfair Display"}
+.reviews cite{display:block;font:500 13px Manrope;font-style:normal;color:var(--mute);margin-top:10px}
+
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.visit img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.visit h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.visit dt{font-weight:700}
+footer{background:var(--ink);color:#bdb4aa;padding:28px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:60;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:88vh;border-radius:3px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,calc(100% + 40px));opacity:0;background:#000;color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;transition:transform .3s,opacity .3s;z-index:70;max-width:92vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:900px){
+  .wall{flex-direction:column;bottom:40%;top:84px}
+  .top{background:var(--ink);padding:16px 18px}
+  .brand{font-size:18px}
+  .htxt h1{font-size:30px}
+  .htxt p{font-size:14px}
+  .strip .nm{writing-mode:horizontal-tb;transform:none;width:auto;bottom:auto;top:50%;margin-top:-9px}
+  .strip+.strip{box-shadow:0 -1px 0 rgba(0,0,0,.6)}
+  .strip.on{flex-grow:6}
+  .htxt{flex-direction:column;align-items:flex-start}
+  .now{text-align:left}
+  .hero .shade{background:linear-gradient(0deg,var(--ink) 0,var(--ink) 40%,rgba(18,17,16,0) 52%),linear-gradient(180deg,rgba(10,9,8,.6) 0,rgba(10,9,8,0) 16%)}
+  .htxt{gap:14px}
+  .grid,.dlay{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .olay,.visit,.reviews{grid-template-columns:minmax(0,1fr)}
+  .f .row{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Maquette de démonstration</b> par JoDev Digital · aucune donnée n'est envoyée depuis cette page</div>
+
+<header class="hero">
+  <div class="wall" id="wall">
+    <button class="strip on" data-n="Poinsettias" data-d="La fleur de Noël, en boutique en décembre"><img src="img/poinsettias.jpg" alt="Poinsettias rouges en boutique"><span class="nm">Poinsettias</span></button>
+    <button class="strip" data-n="Roses bleues" data-d="Teintées, en botte"><img src="img/roses-bleues.jpg" alt="Roses bleues"><span class="nm">Roses bleues</span></button>
+    <button class="strip" data-n="Gerberas" data-d="Roses et saumon, en seau"><img src="img/gerberas.jpg" alt="Gerberas roses"><span class="nm">Gerberas</span></button>
+    <button class="strip" data-n="Roses givrées" data-d="Pétales bordés de blanc"><img src="img/roses-givrees.jpg" alt="Roses aux bords givrés"><span class="nm">Roses givrées</span></button>
+    <button class="strip" data-n="Chrysanthèmes" data-d="Toutes les couleurs, à la Toussaint"><img src="img/chrysanthemes.jpg" alt="Chrysanthèmes de toutes les couleurs"><span class="nm">Chrysanthèmes</span></button>
+    <button class="strip" data-n="Roses blanches" data-d="Bouquet rond, eucalyptus et gypsophile"><img src="img/roses-blanches.jpg" alt="Bouquet de roses blanches"><span class="nm">Roses blanches</span></button>
+  </div>
+  <div class="shade"></div>
+  <div class="top"><div class="brand">Aux Fleurs Lensoises<small>Artisan fleuriste</small></div><a class="tel" href="tel:+33366779656">03 66 77 96 56</a></div>
+  <div class="htxt">
+    <div><h1>Fleuriste artisan à Lens, ouvert 7 jours sur 7</h1><p>Bouquets, plantes et compositions faits en boutique, rue René Lanoy. Livraison à Lens et alentours.</p></div>
+    <div class="now" aria-live="polite"><div class="k">En boutique</div><div class="v" id="nv">Poinsettias</div><div class="d" id="nd">La fleur de Noël, en boutique en décembre</div></div>
+  </div>
+</header>
+
+<div class="band"><span>98 rue René Lanoy, <b>Lens</b></span><span><b>Ouvert 7 j/7</b></span><span>Livraison Lens &amp; alentours</span><span>Recommandé à <b>100 %</b> sur Facebook</span></div>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>En ce moment en boutique</h2><p>Les photos publiées sur la page, rangées par saison. Touchez une photo pour l'agrandir.</p></div>
+    <div class="tabs" role="group" aria-label="Saisons">
+      <button aria-pressed="true" data-t="noel">Noël</button><button aria-pressed="false" data-t="fleurs">Fleurs coupées</button><button aria-pressed="false" data-t="bouquets">Bouquets</button><button aria-pressed="false" data-t="plantes">Plantes &amp; boutique</button>
+    </div>
+    <div class="grid" id="grid">
+      <figure data-t="noel"><img src="img/noel-compo.jpg" alt=""><figcaption>Compositions de Noël, pommes de pin et œillets</figcaption></figure>
+      <figure data-t="noel"><img src="img/noel-traineau.jpg" alt=""><figcaption>Traîneau garni, sapin floqué et jacinthe</figcaption></figure>
+      <figure data-t="noel"><img src="img/noel-jacinthe.jpg" alt=""><figcaption>Jacinthe « Merry Christmas »</figcaption></figure>
+      <figure data-t="noel"><img src="img/sapin-poinsettia.jpg" alt=""><figcaption>Sapin et poinsettias</figcaption></figure>
+      <figure data-t="noel"><img src="img/jacinthes-pots.jpg" alt=""><figcaption>Jacinthes en pots dorés</figcaption></figure>
+      <figure data-t="noel"><img src="img/noel-ourson.jpg" alt=""><figcaption>Composition et son ourson</figcaption></figure>
+      <figure data-t="noel"><img src="img/sapin-floque.jpg" alt=""><figcaption>Sapin floqué</figcaption></figure>
+      <figure data-t="noel"><img src="img/sapins-floques.jpg" alt=""><figcaption>Petits sapins enneigés</figcaption></figure>
+      <figure data-t="fleurs" hidden><img src="img/roses-bleues.jpg" alt=""><figcaption>Roses bleues</figcaption></figure>
+      <figure data-t="fleurs" hidden><img src="img/gerberas.jpg" alt=""><figcaption>Gerberas</figcaption></figure>
+      <figure data-t="fleurs" hidden><img src="img/oeillets.jpg" alt=""><figcaption>Œillets bicolores</figcaption></figure>
+      <figure data-t="fleurs" hidden><img src="img/lisianthus.jpg" alt=""><figcaption>Lisianthus</figcaption></figure>
+      <figure data-t="bouquets" hidden><img src="img/bouquet-35.jpg" alt=""><figcaption>Bouquet d'anniversaire en roses</figcaption></figure>
+      <figure data-t="bouquets" hidden><img src="img/bouquets-roses.jpg" alt=""><figcaption>Bouquets de roses</figcaption></figure>
+      <figure data-t="bouquets" hidden><img src="img/mariee.jpg" alt=""><figcaption>Roses blanches et eucalyptus</figcaption></figure>
+      <figure data-t="bouquets" hidden><img src="img/roses-blanches.jpg" alt=""><figcaption>Bouquet rond</figcaption></figure>
+      <figure data-t="plantes" hidden><img src="img/boutique.jpg" alt=""><figcaption>Plantes fleuries en boutique</figcaption></figure>
+      <figure data-t="plantes" hidden><img src="img/boutique-etagere.jpg" alt=""><figcaption>L'étagère des petites compositions</figcaption></figure>
+      <figure data-t="plantes" hidden><img src="img/vitrine.jpg" alt=""><figcaption>Devant la vitrine</figcaption></figure>
+      <figure data-t="plantes" hidden><img src="img/chrysanthemes.jpg" alt=""><figcaption>Chrysanthèmes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="order">
+  <div class="wrap olay">
+    <div class="ophoto">
+      <img src="img/bouquet-rouge.jpg" alt="Bouquet de roses rouges" id="ophoto">
+      <div class="card" aria-hidden="true"><div class="to" id="cto">Pour Maman</div><div class="msg" id="cmsg">Joyeux Noël, avec tout notre amour</div><div class="sig" id="csig">Aux Fleurs Lensoises · Lens</div></div>
+    </div>
+    <div>
+      <h2>Commandez votre bouquet</h2>
+      <p class="lead">Choisissez la teinte, écrivez le message de la carte : on le prépare en boutique et on le livre à Lens et alentours.</p>
+      <form class="f" id="f" novalidate>
+        <div><label>La teinte du bouquet</label>
+          <div class="pal" role="group" aria-label="Teinte">
+            <button type="button" aria-pressed="true" aria-label="Rouge" data-img="img/bouquet-rouge.jpg" style="background-image:url(img/bouquet-rouge.jpg)"></button>
+            <button type="button" aria-pressed="false" aria-label="Blanc" data-img="img/mariee.jpg" style="background-image:url(img/mariee.jpg)"></button>
+            <button type="button" aria-pressed="false" aria-label="Rose" data-img="img/bouquets-roses.jpg" style="background-image:url(img/bouquets-roses.jpg)"></button>
+            <button type="button" aria-pressed="false" aria-label="Couleurs de Noël" data-img="img/noel-compo.jpg" style="background-image:url(img/noel-compo.jpg)"></button>
+          </div><small id="palname">Rouge</small></div>
+        <div class="row"><div><label for="to">Pour</label><input id="to" maxlength="30" value="Maman"></div><div><label for="day">Le</label><input id="day" type="date"></div></div>
+        <div><label for="msg">Le message de la carte</label><textarea id="msg" maxlength="90">Joyeux Noël, avec tout notre amour</textarea></div>
+        <div class="row"><div><label for="mode">Retrait ou livraison</label><select id="mode"><option>Retrait en boutique</option><option>Livraison à Lens et alentours</option></select></div><div><label for="nom">Votre nom</label><input id="nom" maxlength="40" autocomplete="off"></div></div>
+        <button class="go">Envoyer ma demande</button>
+        <p class="note">Démo : rien n'est envoyé depuis cette page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="deuil">
+  <div class="wrap">
+    <div class="sh"><h2>Hommages et deuil</h2><p>Gerbes, cœurs, couronnes et croix, préparés avec délicatesse et livrés où il le faut.</p></div>
+    <div class="dlay"><img src="img/deuil-gerbe.jpg" alt="Gerbe aux tons mauves"><img src="img/deuil-coeur.jpg" alt="Cœur d'orchidées et de fleurs blanches"><img src="img/deuil-couronne.jpg" alt="Couronne jaune et orange"><img src="img/deuil-croix.jpg" alt="Composition blanche avec glaïeuls"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>Ce qu'en disent les clients</h2><p>Recommandé à 100 % sur Facebook.</p></div>
+    <div class="reviews">
+      <blockquote>« Personne au top, super gentille, super bon accueil. Réalisation d'une composition RCL pour mon papa, elle est magnifique. »<cite>Hamélye, sur Facebook</cite></blockquote>
+      <blockquote>« Superbe fleuriste, avec de magnifiques choses à proposer, je recommande totalement ! »<cite>Ana, sur Facebook</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap visit">
+    <img src="img/boutique-etagere.jpg" alt="Intérieur de la boutique">
+    <div><h2>Venir à la boutique</h2>
+      <dl><dt>Adresse</dt><dd>98 rue René Lanoy, 62300 Lens</dd><dt>Ouverture</dt><dd>7 jours sur 7</dd><dt>Téléphone</dt><dd><a href="tel:+33366779656">03 66 77 96 56</a></dd><dt>Livraison</dt><dd>Lens et alentours</dd></dl></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Aux Fleurs Lensoises · artisan fleuriste · 98 rue René Lanoy, Lens</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+/* mur de fleurs */
+const st=$$('.strip');
+const open=s=>{if(s.classList.contains('on'))return;st.forEach(x=>x.classList.toggle('on',x===s));$('#nv').textContent=s.dataset.n;$('#nd').textContent=s.dataset.d};
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+st.forEach(s=>{s.addEventListener('click',()=>open(s));if(fine)s.addEventListener('mouseenter',()=>open(s))});
+/* saisons */
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $$('#grid figure').forEach(f=>{const on=f.dataset.t===b.dataset.t;f.hidden=!on;f.classList.remove('in');if(on){void f.offsetWidth;f.classList.add('in')}})});
+/* agrandir */
+const lb=$('#lb');$$('#grid figure').forEach(f=>f.onclick=()=>{lb.querySelector('img').src=f.querySelector('img').src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+/* carte du bouquet */
+const pal=$$('.pal button'),ph=$('#ophoto');
+pal.forEach(b=>b.onclick=()=>{pal.forEach(x=>x.setAttribute('aria-pressed',x===b));ph.style.opacity=0;setTimeout(()=>{ph.src=b.dataset.img;ph.style.opacity=1},250);$('#palname').textContent=b.getAttribute('aria-label')});
+const sync=()=>{$('#cto').textContent='Pour '+($('#to').value.trim()||'…');$('#cmsg').textContent=$('#msg').value.trim()||'Votre message ici';$('#csig').textContent=$('#nom').value.trim()?$('#nom').value.trim():'Aux Fleurs Lensoises · Lens'};
+['#to','#msg','#nom'].forEach(s=>$(s).addEventListener('input',sync));
+const d=new Date();d.setDate(d.getDate()+1);$('#day').value=d.toISOString().slice(0,10);
+$('#f').onsubmit=e=>{e.preventDefault();if(!$('#nom').value.trim()){$('#nom').focus();toast('Indiquez votre nom pour la demande.');return}
+ toast('Démo : la demande de '+$('#nom').value.trim().slice(0,30)+' n\u2019est envoyée nulle part.')};
+})();
+</script>
+</body>
+</html>
