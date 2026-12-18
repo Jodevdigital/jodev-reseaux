@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Khun Ya · Restaurant thaï &amp; sushi à Valenciennes</title>
+<meta name="description" content="Khun Ya, restaurant thaï et sushi au 11 rue de la Poste à Valenciennes. Pad thaï, currys, soupes, sushis et chirashi. Ouvert du lundi au samedi, midi et soir.">
+<meta name="theme-color" content="#f6efd6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Prompt:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="top__logo" href="#accueil" aria-label="Khun Ya, accueil"><img src="img/logo.webp" alt="Khun Ya restaurant" width="520" height="168"></a>
+  <nav class="top__nav" aria-label="Navigation">
+    <a href="#carte">La carte</a><a href="#sushis">Sushis</a><a href="#salle">La salle</a><a href="#infos">Horaires et accès</a>
+  </nav>
+  <a class="btn btn--gold top__cta" href="#reserver">Réserver</a>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="hero__room">
+    <img src="img/salle.webp" alt="La salle de Khun Ya, comptoir en bois et suspensions en bambou" width="1600" height="900" fetchpriority="high">
+    <div class="hero__txt">
+      <h1>Khun Ya, restaurant thaï et sushi</h1>
+      <p>11 rue de la Poste, à Valenciennes. Cuisine thaïlandaise et sushis, du lundi au samedi, midi et soir.</p>
+      <p class="hero__meta"><span class="dot" id="statusDot"></span><span id="status">…</span><span class="sep">·</span>4,8 sur Google · 74 avis</p>
+    </div>
+  </div>
+
+  <div class="table" id="table" aria-label="Les plats de Khun Ya">
+    <div class="table__stage" id="stage">
+      <img class="plate" id="plateA" alt="" draggable="false">
+      <img class="plate" id="plateB" alt="" draggable="false">
+    </div>
+    <div class="table__info" aria-live="polite">
+      <p class="table__cat" id="dCat"></p>
+      <h2 class="table__name" id="dName"></h2>
+      <p class="table__thai" id="dThai"></p>
+      <p class="table__desc" id="dDesc"></p>
+      <p class="table__price" id="dPrice"></p>
+    </div>
+    <div class="table__nav">
+      <button class="arrow" id="prev" type="button" aria-label="Plat précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="table__thumbs" id="thumbs" role="tablist" aria-label="Choisir un plat"></div>
+      <button class="arrow" id="next" type="button" aria-label="Plat suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="carte paper" id="carte">
+  <div class="wrap">
+    <div class="carte__head">
+      <h2 class="script">La carte</h2>
+      <p>Les prix sont ceux de la carte du restaurant. Remise de 10 % sur les commandes à emporter.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="sheets" id="sheets"></div>
+  </div>
+</section>
+
+<section class="sushis" id="sushis">
+  <div class="wrap sushis__grid">
+    <div class="sushis__img"><img src="img/p-sushis.webp" alt="Plateau de makis, californias, nigiris et crispy rolls de Khun Ya" loading="lazy" width="720" height="577"></div>
+    <div class="sushis__txt">
+      <h2 class="script">La Box Khun Ya</h2>
+      <p class="box-price">39,90 €</p>
+      <ul class="box-list">
+        <li><b>2</b> sushis saumon</li><li><b>2</b> sushis thon</li><li><b>2</b> sushis crevettes</li><li><b>8</b> spécialités teriyaki rolls</li><li><b>6</b> california veggie</li><li><b>6</b> spring rolls poulet tempura spicy</li><li><b>6</b> california saumon avocat</li><li><b>6</b> california saumon façon thaï</li><li><b>3</b> maki fromage</li><li><b>3</b> maki avocat</li>
+      </ul>
+      <p class="muted">44 pièces à partager, sur place ou à emporter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="salle" id="salle">
+  <div class="wrap">
+    <h2 class="script">La salle</h2>
+    <div class="salle__grid">
+      <figure class="salle__a"><img src="img/salle2.webp" alt="Les tables et le comptoir en bois de Khun Ya" loading="lazy" width="1290" height="726"></figure>
+      <figure class="salle__b"><img src="img/facade.webp" alt="La façade de Khun Ya, 11 rue de la Poste à Valenciennes" loading="lazy" width="825" height="1100"></figure>
+      <figure class="salle__c"><img src="img/salle3.webp" alt="La salle de Khun Ya et ses suspensions en bambou" loading="lazy" width="825" height="1100"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="infos paper" id="infos">
+  <div class="wrap infos__grid">
+    <div>
+      <h2 class="caps">Horaires</h2>
+      <table class="hours" id="hours"></table>
+      <p class="muted">Horaires de Google. Ils peuvent changer pendant les fêtes.</p>
+    </div>
+    <div>
+      <h2 class="caps">Nous trouver</h2>
+      <p class="addr">11 rue de la Poste<br>59300 Valenciennes</p>
+      <p><a class="tel" href="tel:+33961311065">09 61 31 10 65</a></p>
+      <p class="muted">Sur place, à emporter (−10 %) ou en livraison avec Uber Eats.</p>
+      <p class="muted">Instagram : khunya_restaurant</p>
+    </div>
+    <div id="reserver">
+      <h2 class="caps">Réserver une table</h2>
+      <form class="resa" id="resa" novalidate>
+        <label>Date<input type="date" name="date" id="rDate" required></label>
+        <fieldset class="seg"><legend>Service</legend>
+          <label><input type="radio" name="svc" value="midi" checked><span>Midi</span></label>
+          <label><input type="radio" name="svc" value="soir"><span>Soir</span></label>
+        </fieldset>
+        <label>Couverts<select name="pers"><option>1 personne</option><option selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes et plus</option></select></label>
+        <label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+        <label>Téléphone ou e-mail<input type="text" name="contact" required></label>
+        <div class="hp" aria-hidden="true"><label>Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn--gold" type="submit">Envoyer la demande</button>
+        <p class="form-msg" id="resaMsg" role="status">Démonstration : ce formulaire n'envoie rien.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="img/logo.webp" alt="" width="260" height="84" loading="lazy">
+  <p>Khun Ya · 11 rue de la Poste, 59300 Valenciennes · 09 61 31 10 65</p>
+  <p class="muted">Maquette de démonstration réalisée par JoDev Digital, photos et carte du restaurant.</p>
+</footer>
+<a class="mbar btn btn--gold" href="#reserver">Réserver une table</a>
+<script src="app.js?v=1"></script>
+</body>
+</html>
