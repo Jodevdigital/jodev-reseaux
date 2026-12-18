@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>L'Authentique · Friterie sur place ou à emporter à Cambrai</title>
+<meta name="description" content="L'Authentique, friterie place Robert Leroy à Cambrai : frites fraîches d'un producteur local, pain de boulangerie locale, hamburgers, sandwichs, pains pizza et assiettes.">
+<meta name="theme-color" content="#325446">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#accueil" aria-label="L'Authentique, accueil">L'AUTHENTIQUE</a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#avent">Calendrier de l'Avent</a>
+    <a href="#carte">La carte</a>
+    <a href="#emporter">À emporter</a>
+    <a href="#infos">Horaires</a>
+  </nav>
+  <a class="top__cta" href="#emporter">Commander</a>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="hero__text">
+      <p class="hero__kicker">Friterie sur place ou à emporter · Cambrai</p>
+      <h1 class="hero__title">L'AUTHENTIQUE</h1>
+      <p class="hero__brush">Frites fraîches, pain de boulangerie locale.</p>
+      <ul class="hero__facts">
+        <li><b>Les frites</b> issues d'un producteur local</li>
+        <li><b>Le pain</b> d'une boulangerie locale</li>
+        <li><b>Le steak</b> haché 100 % pur bœuf</li>
+      </ul>
+      <p class="status" id="status"><span class="dot"></span><span id="statusText">Horaires</span></p>
+      <div class="hero__btns">
+        <a class="btn btn--red" href="#avent">Ouvrir le calendrier</a>
+        <a class="btn btn--line" href="#carte">Voir la carte</a>
+      </div>
+    </div>
+    <figure class="hero__photo">
+      <img src="img/salle.webp" alt="Un cornet de frites fraîches dans la salle de L'Authentique" width="900" height="1200" fetchpriority="high">
+    </figure>
+  </section>
+
+  <!-- CALENDRIER DE L'AVENT -->
+  <section class="avent" id="avent">
+    <div class="avent__head">
+      <p class="eyebrow">Calendrier de l'Avent</p>
+      <h2 class="brush">Décembre</h2>
+      <p class="avent__intro">Chaque jour de décembre, une saveur se dévoile. Touchez une boule pour l'ouvrir&nbsp;: les jours passés sont ouverts, celui d'aujourd'hui se découvre en boutique, les suivants restent une surprise.</p>
+    </div>
+    <ol class="balls" id="balls" aria-label="Les 24 jours du calendrier"></ol>
+    <p class="avent__hint" id="hint" aria-live="polite"></p>
+
+    <div class="reveal" id="reveal" hidden>
+      <div class="reveal__card" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+        <button class="reveal__close" id="rvClose" aria-label="Fermer">×</button>
+        <div class="reveal__img"><img id="rvImg" src="" alt=""></div>
+        <div class="reveal__body">
+          <p class="reveal__day" id="rvDay">1 décembre</p>
+          <h3 class="brush" id="rvTitle">Hamburger</h3>
+          <p class="reveal__flavor" id="rvFlavor">Saveur cheeseburger</p>
+          <ul class="reveal__list" id="rvList"></ul>
+          <div class="reveal__nav">
+            <button class="btn btn--line btn--sm" id="rvPrev">← Jour précédent</button>
+            <button class="btn btn--line btn--sm" id="rvNext">Jour suivant →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section class="carte" id="carte">
+    <div class="carte__head">
+      <p class="eyebrow eyebrow--dark">La carte</p>
+      <h2>Quatre familles, une même exigence.</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Familles de la carte">
+      <button role="tab" aria-selected="true" data-f="Hamburger">Hamburgers</button>
+      <button role="tab" aria-selected="false" data-f="Sandwich">Sandwichs</button>
+      <button role="tab" aria-selected="false" data-f="Pain pizza">Pains pizza</button>
+      <button role="tab" aria-selected="false" data-f="Assiette">Assiettes</button>
+    </div>
+    <p class="carte__base" id="base"></p>
+    <ul class="menu" id="menu"></ul>
+    <p class="carte__more">Et aussi : frites seules en cornet, desserts et glaces, menu étudiant.</p>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="gallery" aria-label="Photos">
+    <figure class="g1"><img src="img/burger-frites.webp" alt="Hamburger et frites sur ardoise" loading="lazy" width="828" height="1100"></figure>
+    <figure class="g2"><img src="img/assiette.webp" alt="Assiette brochette, frites et crudités" loading="lazy" width="1100" height="820"></figure>
+    <figure class="g3"><img src="img/burger-brique.webp" alt="Hamburger devant le mur de briques de la salle" loading="lazy" width="619" height="1100"></figure>
+    <figure class="g4"><img src="img/facade-nuit.webp" alt="La terrasse de L'Authentique, place Robert Leroy, à la tombée de la nuit" loading="lazy" width="900" height="1600"></figure>
+  </section>
+
+  <!-- A EMPORTER -->
+  <section class="emporter" id="emporter">
+    <div class="emporter__head">
+      <p class="eyebrow">À emporter</p>
+      <h2 class="brush">Commandez, on prépare.</h2>
+      <p>Choisissez votre saveur et l'heure de passage : votre commande est prête quand vous arrivez. Livraison aussi possible avec Uber Eats.</p>
+      <a class="link" href="https://www.ubereats.com/fr/store/lauthentique/-mC9hyUIR8O8zSUyTeyI9Q" target="_blank" rel="noopener">Nous trouver sur Uber Eats →</a>
+    </div>
+    <form class="order" id="order" novalidate>
+      <p class="order__demo">Démonstration : ce formulaire n'envoie rien.</p>
+      <label class="field"><span>Votre choix</span><select name="plat" id="plat"></select></label>
+      <fieldset class="chips" id="slots"><legend>Heure de passage</legend></fieldset>
+      <label class="field"><span>Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+      <label class="hp" aria-hidden="true">Ne pas remplir<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn--red" type="submit">Valider ma commande</button>
+      <p class="order__err" id="err" role="alert"></p>
+      <div class="ticket" id="ticket" hidden>
+        <p class="ticket__logo">L'AUTHENTIQUE</p>
+        <p class="ticket__no" id="tno">Commande n° 000</p>
+        <p class="ticket__line" id="tline"></p>
+        <p class="ticket__foot">Commande de démonstration. Sur le vrai site, elle arrive en cuisine.</p>
+        <button class="btn btn--line btn--sm" type="button" id="again">Nouvelle commande</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- INFOS -->
+  <section class="infos" id="infos">
+    <div>
+      <p class="eyebrow eyebrow--dark">Nous trouver</p>
+      <h2>4 place Robert Leroy<br>59400 Cambrai</h2>
+      <p class="infos__sub">Salle de restauration et terrasse sur la place.</p>
+      <div class="hero__btns">
+        <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&query=L%27Authentique+4+Place+Robert+Leroy+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+        <a class="btn btn--line-dark" href="tel:+33327703952">03 27 70 39 52</a>
+      </div>
+      <div class="rating">
+        <p><strong>4,3/5</strong> sur Google, 116 avis</p>
+        <blockquote>« C'est une friterie de cette qualité qu'il nous manquait à Cambrai ! »<cite>Avis Google</cite></blockquote>
+      </div>
+    </div>
+    <div>
+      <table class="hours" id="hours">
+        <caption>Horaires</caption>
+        <tbody>
+          <tr data-d="1"><th>Lundi</th><td>11h30 – 14h15 · 18h30 – 21h15</td></tr>
+          <tr data-d="2"><th>Mardi</th><td>11h30 – 14h00 · 18h30 – 21h15</td></tr>
+          <tr data-d="3"><th>Mercredi</th><td>11h30 – 14h15 · 18h30 – 21h30</td></tr>
+          <tr data-d="4"><th>Jeudi</th><td>11h30 – 14h15 · 18h30 – 21h30</td></tr>
+          <tr data-d="5"><th>Vendredi</th><td>11h30 – 14h15 · 18h30 – 22h15</td></tr>
+          <tr data-d="6"><th>Samedi</th><td>11h00 – 14h30 · 18h30 – 22h15</td></tr>
+          <tr data-d="0"><th>Dimanche</th><td>11h00 – 14h30 · 18h30 – 21h30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="logo">L'AUTHENTIQUE</p>
+  <p>Friterie sur place ou à emporter · 4 place Robert Leroy, 59400 Cambrai · 03 27 70 39 52</p>
+  <p class="foot__demo">Maquette de démonstration réalisée par JoDev Digital, avec les photos et les visuels publiés par L'Authentique.</p>
+</footer>
+
+<a class="mbar" id="mbar" href="#emporter">Commander à emporter</a>
+<script src="app.js"></script>
+</body>
+</html>
