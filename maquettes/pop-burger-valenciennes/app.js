@@ -13,7 +13,7 @@
     return { wd, min: (+p.hour % 24) * 60 + +p.minute };
   }
   const W = [[690, 900], [1080, 1380]], WE = [[690, 900], [1080, 1440]];
-  const H = { 0: [], 1: W, 2: W, 3: W, 4: W, 5: WE, 6: WE };
+  const H = { 0: [], 1: W, 2: W, 3: W, 4: WE, 5: WE, 6: WE };
   const hm = m => m >= 1440 ? 'minuit' : `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
   function nextOpen(t) {
     for (let k = 0; k < 7; k++) {
