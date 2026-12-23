@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>NBM Entretien Plus · Déneigement et entretien extérieur · Gatineau, Hull, Buckingham</title>
+<meta name="description" content="NBM Entretien Plus : déneigement manuel, toitures, stationnements, épandage de sel et de sable l'hiver ; lavage à basse pression, gouttières et vitres l'été. Hull, Gatineau et certains secteurs de Buckingham.">
+<meta name="theme-color" content="#173a8c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="hiver">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 120 84">
+      <!-- bulles -->
+      <circle cx="30" cy="22" r="4.2" fill="#2b58b0"/><circle cx="37" cy="14" r="2.8" fill="#2b58b0"/><circle cx="25" cy="13" r="2" fill="#2b58b0"/>
+      <!-- immeubles verts -->
+      <path d="M40 58V18l14-9v49z" fill="#5fb446"/>
+      <path d="M57 58V6l10 7v45z" fill="#3e9b35"/>
+      <path d="M70 46V16l9 5v25z" fill="#5fb446"/>
+      <!-- étincelle -->
+      <path d="M48 27l1.4 4.2 4.2 1.4-4.2 1.4L48 38.2l-1.4-4.2-4.2-1.4 4.2-1.4z" fill="#fff"/>
+      <!-- maison -->
+      <path d="M50 60L78 33l30 27" fill="none" stroke="#1f4aa8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="73.5" y="44" width="11" height="11" rx="1" fill="#1f4aa8"/>
+      <path d="M79 44v11M73.5 49.5h11" stroke="#fff" stroke-width="1.6"/>
+      <path d="M97 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#1f4aa8"/>
+      <!-- vague -->
+      <path d="M6 52c4 16 40 26 74 22 22-3 34-10 36-18-8 8-30 14-56 14C34 70 12 64 6 52z" fill="#1f4aa8"/>
+      <path d="M14 60c14 12 52 16 78 9 10-3 16-7 18-11-10 7-30 11-52 11-18 0-34-3-44-9z" fill="#5fb446"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="NBM Entretien Plus, accueil">
+    <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <span class="brand-name">NBM <b>Entretien</b> Plus</span>
+  </a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="#services">Services</a>
+    <a href="#meteo">Météo neige</a>
+    <a href="#secteurs">Secteurs</a>
+    <a href="#soumission">Soumission gratuite</a>
+  </nav>
+  <a class="tel" href="tel:+16136062030">613-606-2030</a>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="L'affiche du nouveau service d'hiver, couverte de neige">
+  <div class="hero-frame">
+    <img class="fond" src="img/affiche-800.webp" alt="" aria-hidden="true">
+    <picture class="affiche-box">
+      <source media="(max-width:700px)" srcset="img/affiche-800.webp">
+      <img class="affiche" src="img/affiche.webp" alt="Affiche NBM Entretien Plus : nouveau service d'hiver. Déneigement manuel, des toitures, des stationnements, pelletage des entrées et des marches, épandage de sel et de sable, sablage des surfaces glissantes. 613-606-2030, Hull, Gatineau, certains secteurs de Buckingham." width="1170" height="780" fetchpriority="high">
+    </picture>
+    <canvas class="neige" id="neige" aria-hidden="true"></canvas>
+  </div>
+  <div class="hero-bar">
+    <p class="hint" id="hint"><span class="pelle" aria-hidden="true"></span>Passez la pelle : glissez sur l'affiche pour la déneiger.</p>
+    <div class="jauge" aria-live="polite"><span class="jauge-l">Déneigé</span><span class="jauge-track"><span class="jauge-fill" id="jaugeFill"></span></span><b id="jaugeVal">0 %</b></div>
+    <div class="hero-tools">
+      <button type="button" class="outil" id="tempete">Faire neiger</button>
+      <button type="button" class="outil" id="son" aria-pressed="false">Son : non</button>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="intro-in">
+    <h1>Déneigement et entretien extérieur à Gatineau, Hull et Buckingham</h1>
+    <div class="intro-txt">
+      <p class="lead">Salut à vous, chers voisins. Moi c'est Nicholas, de NBM Entretien Plus. L'hiver, je déneige vos entrées, vos marches, vos toitures et vos stationnements, et j'épands le sel et le sable pour que personne ne glisse. Le reste de l'année, je lave à basse pression, je vide les gouttières et je fais les vitres, dedans comme dehors.</p>
+      <p class="devise">Propre. Rapide. Fiable.</p>
+      <p class="intro-cta"><a class="btn" href="#soumission">Demander une soumission gratuite</a> <span>Places limitées durant les tempêtes : réservez votre service dès maintenant.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="meteo" id="meteo" aria-labelledby="meteo-t">
+  <div class="meteo-head">
+    <h2 id="meteo-t">La neige prévue cette semaine à Gatineau</h2>
+    <p class="meteo-src" id="meteoSrc">Prévisions en direct, mises à jour à chaque visite.</p>
+  </div>
+  <ol class="jours" id="jours">
+    <li class="jour vide">Chargement des prévisions…</li>
+  </ol>
+  <p class="meteo-msg" id="meteoMsg"></p>
+</section>
+
+<section class="services" id="services" aria-labelledby="services-t">
+  <div class="services-head">
+    <h2 id="services-t">Ce que je fais, saison par saison</h2>
+    <div class="saison" role="tablist" aria-label="Saison">
+      <button type="button" role="tab" id="tab-hiver" aria-selected="true" aria-controls="liste-hiver" data-saison="hiver">Hiver</button>
+      <button type="button" role="tab" id="tab-ete" aria-selected="false" aria-controls="liste-ete" data-saison="ete">Printemps · été · automne</button>
+      <span class="saison-curseur" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <ul class="liste" id="liste-hiver" role="tabpanel" aria-labelledby="tab-hiver">
+    <li><h3>Déneigement manuel</h3><p>À la pelle, là où la machine ne passe pas : abords de la maison, allées étroites, coins de clôture.</p></li>
+    <li><h3>Déneigement des stationnements</h3><p>Stationnements résidentiels et commerciaux dégagés avant l'arrivée de vos clients ou de vos locataires.</p></li>
+    <li><h3>Déneigement des toitures</h3><p>On retire le surplus de neige du toit pour éviter les surcharges, les barrages de glace et les infiltrations.</p></li>
+    <li><h3>Épandage de sel et de sable</h3><p>Après le passage, on traite les surfaces pour que ça ne regèle pas pendant la nuit.</p></li>
+    <li><h3>Pelletage des entrées et des marches</h3><p>Entrée, perron, marches et galerie dégagés jusqu'à la porte, pour sortir sans se battre avec la pelle.</p></li>
+    <li><h3>Sablage et sécurisation des surfaces glissantes</h3><p>Trottoirs, rampes et sorties sécurisés : un client qui glisse devant votre commerce, ça ne doit pas arriver.</p></li>
+  </ul>
+
+  <ul class="liste" id="liste-ete" role="tabpanel" aria-labelledby="tab-ete" hidden>
+    <li><h3>Lavage à basse pression</h3><p>Revêtement, galerie, patio, clôture : la basse pression nettoie sans abîmer le bois, le vinyle ni les joints.</p></li>
+    <li><h3>Nettoyage de gouttières</h3><p>Intérieur et extérieur : feuilles, mousse et dépôts retirés, descentes vérifiées avant la pluie et le gel.</p></li>
+    <li><h3>Lavage de vitres, intérieur et extérieur</h3><p>Vos fenêtres auront besoin d'un bon nettoyage au printemps : vitres, cadres et moustiquaires.</p></li>
+    <li><h3>Nettoyage de stationnement</h3><p>Votre stationnement est rempli de gravelle et de poussière après l'hiver ? On le remet au propre.</p></li>
+    <li><h3>Entretien extérieur</h3><p>Les petits travaux d'entretien autour de la maison ou du commerce, sur demande et sur soumission.</p></li>
+  </ul>
+</section>
+
+<section class="secteurs" id="secteurs" aria-labelledby="secteurs-t">
+  <h2 id="secteurs-t">Les secteurs desservis</h2>
+  <div class="secteurs-in">
+    <ul class="villes">
+      <li><b>Hull</b><span>Tous les secteurs</span></li>
+      <li><b>Gatineau</b><span>Résidentiel et commercial</span></li>
+      <li><b>Buckingham</b><span>Certains secteurs, demandez-nous</span></li>
+    </ul>
+    <div>
+      <div class="carte"><iframe title="Carte de Hull, Gatineau et Buckingham" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-75.86%2C45.40%2C-75.38%2C45.62&amp;layer=mapnik"></iframe></div>
+      <p class="secteurs-note">Pas sûr d'être dans le secteur ? Écrivez votre adresse dans la soumission, on vous répond rapidement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soumission" id="soumission" aria-labelledby="soum-t">
+  <div class="soum-head">
+    <h2 id="soum-t">Soumission gratuite</h2>
+    <p>Remplissez le bon, il se met à jour à droite. On vous revient avec un prix, sans engagement.</p>
+  </div>
+  <div class="soum-in">
+    <form class="bon-form" id="bonForm" novalidate>
+      <fieldset>
+        <legend>Les services</legend>
+        <div class="choix" id="choix"></div>
+      </fieldset>
+      <fieldset class="duo">
+        <legend>Le lieu</legend>
+        <label>Type<select name="type" id="fType"><option>Maison</option><option>Duplex / triplex</option><option>Commerce</option><option>Immeuble à logements</option></select></label>
+        <label>Secteur<select name="secteur" id="fSecteur"><option>Hull</option><option>Gatineau</option><option>Buckingham</option><option>Autre (à préciser)</option></select></label>
+        <label class="large">Adresse<input name="adresse" id="fAdresse" autocomplete="street-address" placeholder="Numéro et rue"></label>
+        <label class="large">Fréquence<select name="frequence" id="fFreq"><option>Après chaque chute de neige</option><option>Contrat pour la saison</option><option>Une seule fois</option></select></label>
+      </fieldset>
+      <fieldset class="duo">
+        <legend>Pour vous répondre</legend>
+        <label>Nom<input name="nom" id="fNom" autocomplete="name" required></label>
+        <label>Courriel<input name="courriel" id="fMail" type="email" autocomplete="email" required></label>
+        <label class="large">Précisions<textarea name="notes" id="fNotes" rows="3" placeholder="Longueur de l'entrée, nombre de marches, accès au toit…"></textarea></label>
+      </fieldset>
+      <p class="demo">Démonstration : ce formulaire n'envoie rien.</p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+    </form>
+
+    <aside class="bon" aria-label="Aperçu du bon de soumission">
+      <div class="bon-papier" id="bonPapier">
+        <div class="bon-top">
+          <svg class="bon-logo" aria-hidden="true"><use href="#logo"/></svg>
+          <div><b>NBM Entretien Plus</b><span>613-606-2030 · nbm.entretien.plus@gmail.com</span></div>
+          <p class="bon-no">Bon de soumission<br><b id="bNo">N° —</b></p>
+        </div>
+        <dl class="bon-lignes">
+          <div><dt>Date</dt><dd id="bDate"></dd></div>
+          <div><dt>Client</dt><dd id="bNom" class="vide">—</dd></div>
+          <div><dt>Lieu</dt><dd id="bLieu"></dd></div>
+          <div><dt>Adresse</dt><dd id="bAdr" class="vide">—</dd></div>
+          <div><dt>Fréquence</dt><dd id="bFreq"></dd></div>
+        </dl>
+        <p class="bon-t">Travaux demandés</p>
+        <ol class="bon-travaux" id="bTravaux"><li class="vide">Cochez au moins un service</li></ol>
+        <p class="bon-notes" id="bNotes"></p>
+        <div class="bon-bas"><span>Prix</span><b>sur soumission, gratuite</b></div>
+        <div class="tampon" id="tampon" aria-hidden="true">Reçu<small>on vous revient</small></div>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="pied-in">
+    <div class="pied-brand">
+      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <p><b>NBM Entretien Plus</b><br>Propre. Rapide. Fiable.</p>
+    </div>
+    <ul class="pied-contact">
+      <li><a href="tel:+16136062030">613-606-2030</a></li>
+      <li><a href="mailto:nbm.entretien.plus@gmail.com">nbm.entretien.plus@gmail.com</a></li>
+      <li><a href="https://www.facebook.com/p/NBM-ENTRETIEN-PLUs-61561600377522/" rel="noopener" target="_blank">Page Facebook</a></li>
+    </ul>
+    <p class="pied-zones">Hull · Gatineau · certains secteurs de Buckingham</p>
+  </div>
+  <p class="credit">Maquette réalisée par JoDev Digital · prévisions météo : Open-Meteo</p>
+</footer>
+
+<script src="neige.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
