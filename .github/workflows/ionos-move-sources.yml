@@ -1,0 +1,22 @@
+name: IONOS - retirer les fichiers de code source publics
+on:
+  push:
+    branches: [claude/project-thread-78vayx]
+    paths: ['.github/workflows/ionos-move-sources.yml']
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déplacer hors du site (aucune suppression)
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=20 su2107526@access-5019180324.webspace-host.com '
+            mkdir -p prive-code-source && chmod 700 prive-code-source
+            for f in Administration.cs Chiffrement.cs SDynBoutique.cpp; do
+              if [ -f "public/$f" ]; then mv "public/$f" prive-code-source/ && echo "deplace: $f"; fi
+            done
+            echo "--- prive-code-source :"; ls -la prive-code-source
+            echo "--- reste dans public :"; ls public | grep -E "\.(cs|cpp|h|sql|zip|bak|env)$" || echo "aucun"
+          '
