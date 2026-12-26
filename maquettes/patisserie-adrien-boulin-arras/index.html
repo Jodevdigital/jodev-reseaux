@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f0e8">
+<title>Pâtisserie Adrien Boulin · Duployez · Arras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f0e8;--paper:#fbf8f3;--ink:#2a1c16;--mut:#7a6559;--dim:#a08c7f;--gold:#a8834a;--cocoa:#2a1c16;--line:rgba(42,28,22,.14);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+.pf{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--cocoa);color:var(--paper);font-weight:600;font-size:15px;transition:transform .15s,background .3s}
+.pill:active{transform:scale(.97)}
+.pill.light{background:var(--paper);color:var(--cocoa)}
+.pill.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+h2.pf{font-size:clamp(34px,3.7vw,56px);line-height:1.04;margin-top:14px}
+
+header{position:fixed;inset:0 0 auto;z-index:40;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;transition:background .4s,height .4s,box-shadow .4s,color .4s;color:#fff}
+header.on{background:rgba(246,240,232,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:68px;box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.brand img{height:54px;width:auto;filter:brightness(0) invert(1);transition:filter .4s,height .4s}
+header.on .brand img{filter:none;height:46px}
+nav{display:flex;align-items:center;gap:32px;font-size:14px}
+nav a:not(.pill){opacity:.8;transition:opacity .2s}nav a:not(.pill):hover{opacity:1}
+nav .pill{height:40px;padding:0 18px;font-size:14px;background:#fff;color:var(--cocoa)}
+header.on nav .pill{background:var(--cocoa);color:var(--paper)}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#1a110d;display:grid;grid-template-columns:1fr 1fr 1fr}
+.hero figure{position:relative;overflow:hidden}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
+.hero.go figure img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,17,13,.88) 0%,rgba(26,17,13,.35) 40%,rgba(26,17,13,0) 65%),linear-gradient(180deg,rgba(26,17,13,.5),transparent 20%);pointer-events:none}
+.hero .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1320px;margin:0 auto;padding:0 40px 60px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero .lab{color:#e3c99a}
+.hero h1{font-size:clamp(44px,5.2vw,80px);line-height:1;margin:18px 0 18px}
+.hero p{color:#eadfd4;max-width:44ch;font-size:17px}
+.hero .act{display:flex;gap:12px;margin-top:28px}
+.today{text-align:right;font-size:14px;color:#d9cbbf;line-height:1.75}
+.today b{display:flex;justify-content:flex-end;align-items:center;gap:9px;color:#fff;font-weight:500;font-size:15px}
+.today i{width:7px;height:7px;border-radius:50%;background:#86d49a;box-shadow:0 0 0 4px rgba(134,212,154,.18)}
+.today i.off{background:#e3796d}
+
+.intro{padding:150px 0 120px}
+.intro .g{display:grid;grid-template-columns:4fr 8fr;gap:40px}
+.intro h2{font-size:clamp(30px,3vw,44px);line-height:1.2;max-width:26ch}
+.intro h2 span{color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--line)}
+.facts div{padding:26px 28px 0 0}
+.facts b{display:block;font-family:"Playfair Display";font-weight:400;font-size:42px;line-height:1.05}
+.facts span{display:block;color:var(--mut);font-size:14.5px;margin-top:10px;max-width:28ch}
+
+/* vitrine de saison */
+.vit{position:relative;height:calc(var(--n)*90vh + 100vh);background:var(--tint,#efe6dc);transition:background 1s var(--ease)}
+.vit .stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:5fr 7fr;overflow:hidden}
+.vit .txt{padding:120px 60px 60px 40px;max-width:640px;justify-self:end;width:100%;display:flex;flex-direction:column}
+.vit .cnt{font-size:13px;color:var(--mut);margin-top:16px;letter-spacing:.06em}
+.vit .nm{position:relative;margin-top:30px;min-height:160px}
+.vit .nm h3{font-size:clamp(38px,4vw,62px);line-height:1;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.vit .nm .when{display:block;font-size:14px;color:var(--mut);margin-top:16px}
+.vit ol{list-style:none;margin-top:26px;border-top:1px solid var(--line);counter-reset:c}
+.vit ol li{counter-increment:c;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.vit ol li:before{content:counter(c,decimal-leading-zero);font-size:12px;color:var(--gold);padding-top:3px}
+.vit ol.on li{opacity:1;transform:none}
+.vit .nav{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:30px;font-size:13.5px}
+.vit .nav button{color:var(--dim);transition:color .3s}
+.vit .nav button.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.vit .ph{position:relative;margin:0}
+.vit .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+.vit .ph img.on{opacity:1;transform:none}
+.vit .ph .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 47%,rgba(255,255,255,.05) 52%,transparent 64%);transform:translateX(-110%)}
+.vit .ph .sheen.go{animation:sh 1.3s var(--ease)}
+@keyframes sh{to{transform:translateX(110%)}}
+.vit .ph:after{content:"";position:absolute;left:0;top:0;bottom:0;width:90px;background:linear-gradient(90deg,var(--tint,#efe6dc),transparent);transition:background 1s;pointer-events:none}
+
+/* maison */
+.mai{padding:140px 0}
+.mai .g{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:56px}
+.mai figure img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.mai figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.mai .a{grid-column:1/6;grid-row:span 2}.mai .a img{aspect-ratio:4/5}
+.mai .b{grid-column:6/10}.mai .b img{aspect-ratio:4/5}
+.mai .c{grid-column:10/13}.mai .c img{aspect-ratio:3/4}
+.mai .t{grid-column:6/13;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.mai .t b{display:block;font-family:"Playfair Display";font-weight:400;font-size:22px;color:var(--ink);margin-bottom:6px}
+
+/* chocolats */
+.cho{background:var(--cocoa);color:var(--paper);padding:130px 0}
+.cho .lab{color:#d7b67f}
+.cho .g{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:center}
+.cho p{color:#cdbcae;max-width:46ch;margin-top:18px}
+.cho .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cho .pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.cho .pics img:last-child{margin-top:60px}
+
+/* événements */
+.evt{padding:140px 0}
+.evt .head{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:end}
+.evt .head p{color:var(--mut);max-width:50ch}
+.evt .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.evt .row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.evt .row figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.req{margin-top:70px;display:grid;grid-template-columns:4fr 8fr;gap:40px;padding-top:34px;border-top:1px solid var(--ink)}
+.req h3{font-size:30px;line-height:1.1}
+.req form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.req .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.req .chips button{height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;transition:background .3s,color .3s}
+.req .chips button.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.req input{height:52px;padding:0 16px;border-radius:3px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:16px;color:var(--ink)}
+.req .pill{grid-column:1/-1;height:54px;margin-top:4px}
+.note{font-size:12.5px;color:var(--dim);margin-top:10px;grid-column:1/-1}
+
+/* rendez-vous */
+.rdv{background:#efe5da;padding:130px 0}
+.rdv .g{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:50px}
+.rdv article{border-top:1px solid var(--ink);padding-top:26px}
+.rdv .date{font-size:13px;color:var(--mut);letter-spacing:.06em}
+.rdv h3{font-size:36px;line-height:1.05;margin:10px 0 20px}
+.rdv ul{list-style:none}
+.rdv li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rdv li span:last-child{color:var(--mut);text-align:right}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.sv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.rdv .pill{margin-top:26px}
+
+footer{background:var(--cocoa);color:var(--paper);padding:100px 0 40px}
+footer .g{display:grid;grid-template-columns:4fr 3fr 3fr 3fr;gap:40px}
+footer .lg{height:96px;width:auto;filter:brightness(0) invert(1)}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d7b67f;font-weight:600;margin-bottom:14px}
+footer p,footer li{color:#cdbcae;font-size:15px;list-style:none;line-height:1.85}
+footer .legal{margin-top:80px;font-size:12.5px;color:#9c8778;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-160%);z-index:80;visibility:hidden;background:var(--cocoa);color:var(--paper);padding:14px 20px;border-radius:999px;font-size:14.5px;max-width:min(92vw,560px);text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);transition:transform .5s var(--ease),visibility .5s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+
+@media (max-width:960px){
+ .wrap{padding:0 20px}
+ header{padding:0 18px;height:66px}header.on{height:60px}
+ nav a:not(.pill){display:none}
+ .brand img{height:42px}header.on .brand img{height:38px}
+ .hero{grid-template-columns:1fr}
+ .hero figure:not(:first-child){display:none}
+ .hero:after{background:linear-gradient(0deg,rgba(26,17,13,.95) 0%,rgba(26,17,13,.6) 42%,rgba(26,17,13,0) 70%),linear-gradient(180deg,rgba(26,17,13,.5),transparent 18%)}
+ .hero .tx{grid-template-columns:1fr;padding:0 20px 104px;gap:22px}
+ .hero h1{font-size:44px}
+ .hero .act{display:none}
+ .today{text-align:left}.today b{justify-content:flex-start}
+ .intro{padding:96px 0 80px}.intro .g{grid-template-columns:1fr;gap:18px}.intro h2{font-size:27px}
+ .facts{grid-template-columns:1fr;margin-top:50px}.facts div{padding:22px 0;border-bottom:1px solid var(--line)}.facts b{font-size:34px}
+ .vit{height:calc(var(--n)*80vh + 100svh)}
+ .vit .stick{grid-template-columns:1fr;grid-template-rows:52svh 1fr;height:100svh}
+ .vit .ph{grid-row:1}.vit .ph:after{display:none}
+ .vit .txt{grid-row:2;padding:22px 20px 20px;justify-self:stretch}
+ .vit .lab,.vit .cnt{display:none}
+ .vit .nm{margin-top:0;min-height:0}
+ .vit .nm h3{font-size:32px}.vit .nm .when{margin-top:8px;font-size:13px}
+ .vit ol{margin-top:14px}.vit ol li{padding:7px 0;font-size:14px;grid-template-columns:28px 1fr}
+ .vit .nav{display:none}
+ .mai{padding:90px 0}.mai .g{grid-template-columns:1fr 1fr;gap:12px}
+ .mai .a{grid-column:1/-1;grid-row:auto}.mai .b{grid-column:1}.mai .c{grid-column:2}.mai .c img{aspect-ratio:4/5}
+ .mai .t{grid-column:1/-1;grid-template-columns:1fr;gap:20px}
+ .cho{padding:90px 0}.cho .g{grid-template-columns:1fr;gap:40px}.cho .pics img:last-child{margin-top:30px}
+ .evt{padding:90px 0}.evt .head{grid-template-columns:1fr;gap:18px}.evt .row{grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+ .req{grid-template-columns:1fr;gap:20px}.req form{grid-template-columns:1fr}
+ .rdv{padding:90px 0}.rdv .g{grid-template-columns:1fr;gap:50px}
+ footer{padding:70px 0 120px}footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:42;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,240,232,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+ .mbar a{height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(42,28,22,.35)}
+ .mbar a.c{background:var(--cocoa);color:var(--paper);box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="brand" href="#top"><img src="img/logo.png" alt="Adrien Boulin, pâtissier, chocolatier, glacier, Arras"></a>
+ <nav><a href="#vitrine">La vitrine</a><a href="#maison">La maison</a><a href="#evenements">Événements</a><a href="#infos">Infos</a><a class="pill" href="#evenements">Commander un gâteau</a></nav>
+</header>
+
+<section class="hero" id="top">
+ <figure><img src="img/mont-blanc.webp" alt="Mont Blanc de la pâtisserie, crème de marron et feuille d'or"></figure>
+ <figure><img src="img/fleur-de-vie.webp" alt="Fleur de Vie, rose posée sur des framboises et des litchis"></figure>
+ <figure><img src="img/figues.webp" alt="Tartes aux figues fraîches"></figure>
+ <div class="tx">
+  <div>
+   <div class="lab">Pâtissier · Chocolatier · Glacier · Salon de thé</div>
+   <h1 class="pf">Pâtisserie<br>Adrien Boulin</h1>
+   <p>Anciennement Duployez. Une pâtisserie artisanale au cœur d'Arras, au pied du beffroi, depuis 1983.</p>
+   <div class="act"><a class="pill light" href="#vitrine">Voir la vitrine</a><a class="pill line" href="#evenements">Commander un gâteau</a></div>
+  </div>
+  <div class="today" id="today"></div>
+ </div>
+</section>
+
+<section class="intro">
+ <div class="wrap">
+  <div class="g rv">
+   <div class="lab">Coucou les Raffinés</div>
+   <h2 class="pf">Derrière chaque création, il y a le laboratoire et une attention portée à chaque détail. <span>Les matières premières sont choisies avec soin, en privilégiant autant que possible les produits et les producteurs locaux.</span></h2>
+  </div>
+  <div class="facts rv">
+   <div><b>Depuis 1983</b><span>au cœur d'Arras, au pied du beffroi</span></div>
+   <div><b>Salon de thé</b><span>cafés gourmands, thés, petit déjeuner, à savourer sur place ou à emporter</span></div>
+   <div><b>Sur mesure</b><span>gâteaux d'anniversaire, de mariage et événementiel</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="vit" id="vitrine">
+ <div class="stick">
+  <div class="txt">
+   <div class="lab">La vitrine de saison</div>
+   <div class="cnt" id="cnt"></div>
+   <div class="nm"><h3 class="pf" id="vn"></h3><span class="when" id="vw"></span></div>
+   <ol id="vl"></ol>
+   <div class="nav" id="vnav"></div>
+  </div>
+  <figure class="ph" id="vph"><div class="sheen" id="sheen"></div></figure>
+ </div>
+</section>
+
+<section class="mai" id="maison">
+ <div class="wrap">
+  <div class="rv"><div class="lab">La maison</div><h2 class="pf">La boutique et le salon de thé</h2></div>
+  <div class="g">
+   <figure class="a rv"><img src="img/boutique.webp" alt="La boutique : comptoir, vitrine réfrigérée et étagères"><figcaption>La boutique, 5 rue Désiré Delansorne</figcaption></figure>
+   <figure class="b rv"><img src="img/vitrine-tartes.webp" alt="Tartelettes et pâtisseries individuelles en vitrine"><figcaption>La vitrine du jour</figcaption></figure>
+   <figure class="c rv"><img src="img/vitrine-entremets.webp" alt="Entremets glacés en vitrine"></figure>
+   <div class="t rv"><div><b>Au pied du beffroi</b>Une pause au cœur d'Arras : un café, une douceur, un petit déjeuner, avec le beffroi qui s'invite.</div><div><b>Du croissant à la pièce montée</b>Viennoiseries le matin, créations de saison en vitrine, et grands gâteaux à réserver au 03 21 51 77 18.</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="cho">
+ <div class="wrap g">
+  <div class="rv">
+   <div class="lab">Chocolats</div>
+   <h2 class="pf">La maison Cluizel en vitrine, à côté des créations de la maison</h2>
+   <p>Une place faite dans la vitrine à la maison Cluizel, admirée depuis longtemps pour la finesse de son travail sur la fève. Ses chocolats signent aussi plusieurs mousses de la carte.</p>
+  </div>
+  <div class="pics rv"><img src="img/choco1.webp" alt="Chocolats en vitrine"><img src="img/choco3.webp" alt="Bouchées au chocolat alignées sur plateau"></div>
+ </div>
+</section>
+
+<section class="evt" id="evenements">
+ <div class="wrap">
+  <div class="head rv"><div><div class="lab">Événementiel</div><h2 class="pf">Gâteaux sur mesure et plateaux pour vos fêtes</h2></div><p>Anniversaires, mariages et autres belles occasions : pièces montées, gâteaux chiffres et plateaux de mignardises. Aujourd'hui, la demande se fait en boutique ou par téléphone. Ici, elle arrive complète.</p></div>
+  <div class="row rv">
+   <figure><img src="img/piece-montee.webp" alt="Pièce montée de choux et gâteau étagé"><figcaption>Pièce montée</figcaption></figure>
+   <figure><img src="img/gateau-fleurs.webp" alt="Gâteau en forme de chiffre décoré de fleurs"><figcaption>Gâteau chiffre</figcaption></figure>
+   <figure><img src="img/plateaux.webp" alt="Plateaux de mignardises et corbeille de fruits"><figcaption>Plateaux de mignardises</figcaption></figure>
+   <figure><img src="img/framboisier.webp" alt="Grand framboisier à partager"><figcaption>Framboisier à partager</figcaption></figure>
+  </div>
+  <div class="req rv">
+   <h3 class="pf">Demander un devis pour un gâteau</h3>
+   <form id="freq">
+    <div class="chips" id="occ"><button type="button" class="on">Anniversaire</button><button type="button">Mariage</button><button type="button">Baptême</button><button type="button">Entreprise</button><button type="button">Autre</button></div>
+    <input type="date" required aria-label="Date de l'événement" id="dt">
+    <input type="number" min="4" max="300" required placeholder="Nombre de parts" aria-label="Nombre de parts">
+    <input type="tel" required placeholder="Téléphone" autocomplete="tel">
+    <button class="pill" type="submit">Envoyer la demande</button>
+    <p class="note">Démonstration : aucune demande n'est envoyée depuis cette page.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="rdv">
+ <div class="wrap">
+  <div class="rv"><div class="lab">Les prochains rendez-vous</div><h2 class="pf">À réserver en ligne, avant tout le monde</h2></div>
+  <div class="g">
+   <article class="rv">
+    <div class="date">Janvier · L'Épiphanie</div>
+    <h3 class="pf">Les galettes des rois</h3>
+    <ul><li><span>Galette frangipane</span><span></span></li><li><span>Galette pomme</span><span></span></li><li><span>Galette crème de frangipane</span><span></span></li></ul>
+    <button class="pill" type="button" data-t="la galette">Réserver une galette</button>
+   </article>
+   <article class="rv">
+    <div class="date">13 et 14 février · La Saint-Valentin</div>
+    <h3 class="pf">Six créations, en quantités limitées</h3>
+    <div class="sv"><img src="img/sv1.webp" alt="Création de Saint-Valentin en forme de cœur"><img src="img/sv3.webp" alt="Création de Saint-Valentin en forme de lèvres"><img src="img/sv4.webp" alt="Création de Saint-Valentin en forme de rose"></div>
+    <ul><li><span>Bulle d'amour</span><span>champagne, cassis</span></li><li><span>Croustillant</span><span>chocolat au lait 41 %, praliné</span></li><li><span>La Rose</span><span>vanille de Madagascar, framboise</span></li><li><span>Cheesecake</span><span>fromage blanc, citron vert</span></li><li><span>La Lèvre</span><span>chocolat blanc 29 % Cluizel, cerise noire amarena</span></li><li><span>Vanille et cacahuète</span><span>vanille de Madagascar, cacahuète Valrhona</span></li></ul>
+    <button class="pill" type="button" data-t="la Saint-Valentin">Précommander</button>
+   </article>
+  </div>
+ </div>
+</section>
+
+<footer id="infos">
+ <div class="wrap">
+  <div class="g">
+   <div><img class="lg" src="img/logo.png" alt="Logo Adrien Boulin"></div>
+   <div><h4>Adresse</h4><p>5 rue Désiré Delansorne<br>62000 Arras</p></div>
+   <div><h4>Contact</h4><p><a href="tel:0321517718">03 21 51 77 18</a><br>En boutique ou par téléphone</p></div>
+   <div><h4>Ouverture</h4><ul><li>Du mercredi au lundi</li><li>En décembre : 7 j/7, de 8h à 19h en continu</li></ul></div>
+  </div>
+  <div class="legal"><span>Pâtisserie Adrien Boulin – Duployez · Arras</span><span>Maquette réalisée par JoDev Digital avec les photos et les textes de votre page Facebook</span></div>
+ </div>
+</footer>
+<div class="mbar"><a href="tel:0321517718">Appeler</a><a class="c" href="#evenements">Commander un gâteau</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hd=$('#hd');const onS=()=>hd.classList.toggle('on',scrollY>innerHeight*.75);addEventListener('scroll',onS,{passive:true});onS();
+requestAnimationFrame(()=>$('.hero').classList.add('go'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+const toast=$('#toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+{const dec=now.getMonth()===11,o=dec||now.getDay()!==2;
+ $('#today').innerHTML=o?`<b><i></i>Ouvert aujourd'hui${dec?', de 8h à 19h':''}</b>${dec?'En décembre, 7 j/7 et en continu':'Du mercredi au lundi'}<br><a href="tel:0321517718">03 21 51 77 18</a>`:`<b><i class="off"></i>Fermé le mardi</b>Ouvert du mercredi au lundi<br><a href="tel:0321517718">03 21 51 77 18</a>`}
+
+/* ---------- la vitrine de saison (textes de leurs publications) ---------- */
+const V=[
+ ['mont-blanc','Mont Blanc',"L'automne, avec les premières châtaignes",['Sablé breton fondant et beurré','Compote de mûre','Meringue croquante','Chantilly vanille','Crème de marron'],'#e9dfd6'],
+ ['ecorse',"L'Écorse Gourmande","Cinq textures, une seule bouchée",['Biscuit noisette moelleux','Croustillant praliné','Crème brûlée','Crémeux caramel','Mousse chocolat au lait 39 % Cluizel'],'#e8e2dc'],
+ ['pom-epices',"Pom' d'Épices","L'automne",['Biscuit madeleine','Croustillant spéculoos','Compotée de pomme à la vanille de Madagascar','Mousse spéculoos'],'#e3d9cc'],
+ ['citrouille',"La citrouille d'Halloween","Du vendredi au dimanche, à retirer en boutique",['Biscuit noisette','Croustillant praliné','Crémeux potiron','Mousse praliné'],'#ecdcd2'],
+ ['fleur-de-vie','Fleur de Vie',"Octobre rose",['Sablé breton généreusement beurré','Crémeux framboise, rose et litchi','Mousse légère à la vanille de Madagascar','Petit ruban rouge en son cœur'],'#efdcdc'],
+ ['papy-gourmand','Papy Gourmand',"Pour la fête des grands-pères",['Pâte à choux craquelin','Croustillant praliné','Ganache montée chocolat au lait 39 %','Praliné amandes et noisettes coulant'],'#e2d6cc'],
+ ['figues','La tarte aux figues',"La saison est courte",['Pâte sablée','Mousseline à la vanille','Compotée de figues','Figues fraîches'],'#e9e6e3'],
+ ['tarte-pommes','La tarte aux pommes',"Un grand classique, travaillé avec précision",['Pâte brisée délicatement croustillante','Compotée de pommes fondante','Crème pâtissière douce','Pommes fraîches disposées avec soin'],'#ebe6e1'],
+ ['paris-brest','Le Paris-Brest',"Un classique revisité",['Pâte à choux ultra moelleuse','Praliné amandes et noisettes 50 % coulant','Crème généreuse au praliné','Amandes torréfiées'],'#e5ddd2'],
+ ['framboisier','Le framboisier',"En format individuel ou à partager",['Génoise imbibée à la vanille et à la framboise','Crème légère à la vanille','Framboises fraîches','Pochage Saint-Honoré à la chantilly'],'#eee2dc']
+];
+const vit=$('#vitrine'),ph=$('#vph'),sheen=$('#sheen');vit.style.setProperty('--n',V.length);
+const imgs=V.map(v=>{const i=new Image();i.src=`img/${v[0]}.webp`;i.alt=v[1];i.decoding='async';ph.insertBefore(i,sheen);return i});
+$('#vnav').innerHTML=V.map((v,i)=>`<button type="button" data-i="${i}">${v[1]}</button>`).join('');
+let cur=-1;
+function show(i){if(i===cur)return;cur=i;const v=V[i];
+ imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+ vit.style.setProperty('--tint',v[4]);
+ $('#cnt').textContent=String(i+1).padStart(2,'0')+' / '+String(V.length).padStart(2,'0');
+ $('#vn').textContent=v[1];$('#vw').textContent=v[2];
+ const ol=$('#vl');ol.classList.remove('on');ol.innerHTML=v[3].map(x=>`<li>${x}</li>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>ol.classList.add('on')));
+ $$('#vnav button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ sheen.classList.remove('go');void sheen.offsetWidth;sheen.classList.add('go')}
+function onScroll(){const r=vit.getBoundingClientRect(),tot=vit.offsetHeight-innerHeight;const p=Math.min(.9999,Math.max(0,-r.top/tot));show(Math.floor(p*V.length))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);show(0);onScroll();
+$('#vnav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,tot=vit.offsetHeight-innerHeight;scrollTo({top:vit.offsetTop+tot*(i+.5)/V.length,behavior:'smooth'})};
+
+/* ---------- demande de gâteau ---------- */
+$('#occ').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#occ button').forEach(x=>x.classList.toggle('on',x===b))};
+{const d=new Date(now);d.setDate(d.getDate()+3);$('#dt').min=d.toISOString().slice(0,10)}
+$('#freq').onsubmit=e=>{e.preventDefault();say('Démonstration : la demande arriverait chez vous avec l\'occasion, la date et le nombre de parts.')};
+$$('.rdv .pill').forEach(b=>b.onclick=()=>say(`Démonstration : la réservation pour ${b.dataset.t} arriverait chez vous, avec le jour de retrait.`));
+})();
+</script>
+</body>
+</html>
