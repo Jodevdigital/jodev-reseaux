@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#222c36">
+<title>Chez Jeff · Boulangerie, viennoiserie, 72 rue Albert 1er à Béthune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#222c36;--navy2:#2c3845;--gold:#d9b45a;--cream:#f5efe4;--paper:#fbf7ef;--brick:#a4523a;--ink:#1d1a16;--mut:#6f665b;--line:rgba(29,26,22,.13);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+.ds{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700;font-size:15px;transition:transform .15s}
+.pill:active{transform:scale(.97)}
+.pill.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+h2.ds{font-size:clamp(36px,4vw,60px);line-height:1.03;margin-top:14px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+
+header{position:fixed;inset:0 0 auto;z-index:40;height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:#fff;transition:background .4s,height .4s}
+header.on{background:rgba(34,44,54,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:64px}
+.wm{font-family:"DM Serif Display";font-size:26px;line-height:1;color:var(--gold);white-space:nowrap}
+.wm small{display:block;font-family:Manrope;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#e7dfd1;margin-top:5px;font-weight:600}
+nav{display:flex;gap:30px;align-items:center;font-size:14px}nav a:not(.pill){opacity:.85}
+nav .pill{height:42px;padding:0 20px;font-size:14px}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#1c160f}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.04 + var(--hs,0)*.1))}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,24,30,.9),rgba(20,24,30,.15) 55%,rgba(20,24,30,.4))}
+.hero .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1320px;margin:0 auto;padding:0 40px 60px;color:#fff;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero .lab{color:var(--gold)}
+.hero h1{font-size:clamp(64px,8vw,128px);line-height:.92;margin:14px 0 18px;color:#fff}
+.hero p{max-width:44ch;color:#e6ddcf;font-size:17px}
+.hero .act{display:flex;gap:12px;margin-top:28px}
+.now{text-align:right;font-size:14px;color:#ddd3c4;line-height:1.75}
+.now b{display:flex;justify-content:flex-end;align-items:center;gap:9px;color:#fff;font-weight:600;font-size:15px}
+.now i{width:7px;height:7px;border-radius:50%;background:#86d49a;box-shadow:0 0 0 4px rgba(134,212,154,.2)}.now i.off{background:#e3796d;box-shadow:0 0 0 4px rgba(227,121,109,.2)}
+.now .g{font-family:"DM Serif Display";font-size:30px;color:var(--gold);display:block;line-height:1;margin-bottom:4px}
+
+/* au fournil : scène épinglée */
+.four{position:relative;height:calc(7*85vh + 100vh);background:var(--tint,#222c36);color:var(--cream);transition:background 1s var(--ease)}
+.four .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:11fr 9fr}
+.four .ph{position:relative;overflow:hidden}
+.four .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.four .ph img.on,.four .ph img.past{clip-path:inset(0 0 0 0)}
+.four .tx{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 max(40px,calc(50vw - 660px)) 0 70px}
+.four .big{position:absolute;right:-.06em;bottom:-.12em;font-family:"DM Serif Display";font-size:min(19vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(245,239,228,.16);white-space:nowrap;pointer-events:none}
+.four .n{font-family:"DM Serif Display";font-size:18px;color:var(--acc,#d9b45a);transition:color .8s}
+.four h3{font-family:"DM Serif Display";font-weight:400;font-size:clamp(42px,4.4vw,70px);line-height:1;margin:18px 0 20px}
+.four h3 span{display:block;color:var(--acc,#d9b45a);transition:color .8s}
+.four p{color:rgba(245,239,228,.78);max-width:34ch}
+.four .dots{display:flex;gap:8px;margin-top:40px}
+.four .dots i{width:26px;height:2px;background:rgba(245,239,228,.22);transition:background .4s,width .4s var(--ease)}.four .dots i.on{background:var(--acc,#d9b45a);width:54px}
+.four .cap{position:absolute;left:24px;bottom:22px;color:#fff;font-size:12.5px;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+/* le matin en terrasse */
+.mat{padding:150px 0;background:var(--paper)}
+.mat .g{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:center}
+.mat p.l{color:var(--mut);max-width:44ch;margin:18px 0 34px}
+.opt{margin-bottom:26px}
+.opt h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:12px}
+.seg{display:inline-flex;background:#ece4d6;border-radius:999px;padding:5px;gap:4px;flex-wrap:wrap}
+.seg button{height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;color:var(--mut);transition:background .3s,color .3s}
+.seg button.on{background:var(--navy);color:#fff}
+.mat .fr{position:relative;aspect-ratio:3/4;max-height:86vh;margin-left:auto;width:100%;overflow:hidden;border-radius:4px;background:#ddd}
+.mat .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.mat .fr img.on{opacity:1}
+.mat .fr .tag{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(34,44,54,.9);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600}
+.mat .note{font-size:12.5px;color:#9a9085}
+
+/* boutique */
+.bt{padding:140px 0}
+.bt .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.bt .head p{max-width:44ch;color:var(--mut)}
+.btg{display:grid;grid-template-columns:5fr 4fr 3fr;grid-template-rows:300px 300px;gap:14px}
+.btg img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.btg .a{grid-row:span 2}.btg .d{grid-column:2/4}
+.hrs{display:grid;grid-template-columns:repeat(7,1fr);margin-top:60px;border-top:1px solid var(--ink)}
+.hrs div{padding:18px 0;border-right:1px solid var(--line);text-align:center;font-size:14px;color:var(--mut)}
+.hrs div:last-child{border-right:0}.hrs b{display:block;font-family:"DM Serif Display";font-weight:400;font-size:20px;color:var(--ink);margin-bottom:4px}
+.hrs .td{background:var(--navy);color:#fff}.hrs .td b{color:var(--gold)}
+
+footer{background:var(--navy);color:var(--cream);padding:100px 0 40px;overflow:hidden}
+footer .g{display:grid;grid-template-columns:4fr 3fr 3fr 3fr;gap:40px}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+footer p{color:#c6c2b8;font-size:15px;line-height:1.85}
+.brandxl{font-family:"DM Serif Display";font-size:min(24vw,360px);line-height:.8;letter-spacing:-.02em;color:#2e3a47;margin-top:80px;white-space:nowrap;text-align:center}
+footer .legal{margin-top:30px;font-size:12.5px;color:#8c949c;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mbar{display:none}
+
+@media(max-width:960px){
+ .wrap{padding:0 20px}header{padding:0 16px;height:64px}header.on{height:58px}nav{display:none}.wm{font-size:22px}
+ .hero .tx{grid-template-columns:1fr;padding:0 20px 104px;gap:22px}.hero h1{font-size:68px}.hero .act{display:none}
+ .now{text-align:left}.now b{justify-content:flex-start}
+ .four{height:calc(7*75vh + 100svh)}
+ .four .stick{height:100svh;grid-template-columns:1fr;grid-template-rows:48svh 1fr}
+ .four .tx{padding:24px 20px calc(84px + env(safe-area-inset-bottom));justify-content:flex-start}
+ .four h3{font-size:38px;margin:10px 0 12px}.four p{font-size:15px}.four .dots{margin-top:22px}.four .big{font-size:30vw}
+ .mat{padding:90px 0}.mat .g{grid-template-columns:1fr;gap:34px}.mat .fr{aspect-ratio:4/5}
+ .seg button{height:42px;padding:0 15px;font-size:14px}
+ .bt{padding:90px 0}.bt .head{display:block}.bt .head p{margin-top:14px}
+ .btg{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px}.btg .a{grid-column:1/-1;grid-row:auto}.btg .d{grid-column:1/-1}
+ .hrs{grid-template-columns:repeat(4,1fr)}.hrs div{border-bottom:1px solid var(--line)}
+ footer{padding:70px 0 120px}footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:42;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(245,239,228,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+ .mbar a{height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1px rgba(29,26,22,.3)}
+ .mbar a.c{background:var(--navy);color:#fff;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="wm" href="#top">Chez Jeff<small>Boulangerie · Viennoiserie</small></a>
+ <nav><a href="#fournil">Le fournil</a><a href="#matin">Le matin</a><a href="#boutique">La boutique</a><a class="pill" href="tel:0321010375">03 21 01 03 75</a></nav>
+</header>
+
+<section class="hero" id="top">
+ <img src="img/rayon.webp" alt="Les pains de la boulangerie Chez Jeff alignés sur les étagères en bois">
+ <div class="tx">
+  <div>
+   <div class="lab">Boulangerie · Viennoiserie · by Éric</div>
+   <h1 class="ds">Chez Jeff</h1>
+   <p>Pains, viennoiseries et douceurs du jour, au 72 rue Albert 1er à Béthune. Six jours sur sept, dès 7 heures.</p>
+   <div class="act"><a class="pill" href="#fournil">Voir le fournil</a><a class="pill line" href="#boutique">Horaires et adresse</a></div>
+  </div>
+  <div class="now"><span class="g">4,3 / 5</span>87 avis Google<br><span id="now"></span></div>
+ </div>
+</section>
+
+<section class="four" id="fournil">
+ <div class="stick">
+  <figure class="ph" id="fph"><div class="cap" id="fcap"></div></figure>
+  <div class="tx">
+   <div class="big" id="fbig"></div>
+   <div class="n" id="fn"></div>
+   <h3 id="fh"></h3>
+   <p id="fd"></p>
+   <div class="dots" id="fdots"></div>
+  </div>
+ </div>
+</section>
+
+<section class="mat" id="matin">
+ <div class="wrap g">
+  <div class="rv">
+   <div class="lab">Le matin</div>
+   <h2 class="ds">Un petit-déjeuner<br>en terrasse</h2>
+   <p class="l">Une viennoiserie ou une tartine, un café, et un jus si l'envie vous prend : à emporter, ou sur la terrasse devant la boutique.</p>
+   <div class="opt"><h4>Pour accompagner le café</h4><div class="seg" id="sv"><button type="button" class="on" data-v="pac">Pain au chocolat</button><button type="button" data-v="crois">Croissant</button><button type="button" data-v="tart">Tartine</button></div></div>
+   <div class="opt"><h4>Et avec ça</h4><div class="seg" id="sj"><button type="button" class="on" data-j="">Café seul</button><button type="button" data-j="-jus">Avec un jus</button></div></div>
+   <p class="note">Photos prises sur leur terrasse. Démonstration : rien n'est commandé depuis cette page.</p>
+  </div>
+  <figure class="fr rv" id="mfr">
+   <img src="img/m-pac.webp" data-k="pac" alt="Pain au chocolat et café sur la terrasse">
+   <img src="img/m-pac-jus.webp" data-k="pac-jus" alt="Pain au chocolat, café et jus">
+   <img src="img/m-crois.webp" data-k="crois" alt="Croissant et café">
+   <img src="img/m-crois-jus.webp" data-k="crois-jus" alt="Croissant, café et jus">
+   <img src="img/m-tart.webp" data-k="tart" alt="Tartine beurre et confiture avec un café">
+   <img src="img/m-tart-jus.webp" data-k="tart-jus" alt="Tartine, café et jus">
+   <div class="tag" id="mtag"></div>
+  </figure>
+ </div>
+</section>
+
+<section class="bt" id="boutique">
+ <div class="wrap">
+  <div class="head rv"><div><div class="lab">La boutique</div><h2 class="ds">72 rue Albert 1er,<br>au cœur de Béthune</h2></div><p>Une façade bleu nuit décorée au fil des saisons, une vitrine qui change à chaque fête, et une terrasse pour prendre le temps.</p></div>
+  <div class="btg rv">
+   <img class="a" src="img/facade.webp" alt="La façade Chez Jeff décorée pour Noël" loading="lazy">
+   <img src="img/terrasse.webp" alt="La terrasse et ses fanions" loading="lazy">
+   <img src="img/miche.webp" alt="Une miche sur un présentoir en verre" loading="lazy">
+   <img class="d" src="img/terrasse2.webp" alt="Tables de la terrasse sur le gazon" loading="lazy">
+  </div>
+  <div class="hrs rv" id="hrs"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><div class="wm" style="font-size:34px">Chez Jeff<small>Boulangerie · Viennoiserie · by Éric</small></div></div>
+   <div><h4>Adresse</h4><p>72 rue Albert 1er<br>62400 Béthune</p></div>
+   <div><h4>Contact</h4><p><a href="tel:0321010375">03 21 01 03 75</a><br>boulangerie.dendi72@gmail.com</p></div>
+   <div><h4>Horaires</h4><p>Du lundi au samedi<br>7h – 19h · fermé le dimanche</p></div>
+  </div>
+  <div class="brandxl" aria-hidden="true">Chez Jeff</div>
+  <div class="legal"><span>Boulangerie Chez Jeff · Béthune</span><span>Maquette réalisée par JoDev Digital avec les photos de votre page Facebook</span></div>
+ </div>
+</footer>
+<div class="mbar"><a href="tel:0321010375">Appeler</a><a class="c" href="#boutique">Horaires</a></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+/* horaires (fiche Google) : lun-sam 7h-19h */
+const J=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];const op=d=>d!==0;
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));const dd=now.getDay(),t=now.getHours()*60+now.getMinutes();
+const isOpen=op(dd)&&t>=420&&t<1140;
+let nx='';if(!isOpen){for(let k=0;k<8;k++){const d=(dd+k)%7;if(!op(d))continue;if(k===0&&t>=420)continue;nx=(k===0?"aujourd'hui":k===1?'demain':['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d])+' à 7h';break}}
+$('#now').innerHTML=isOpen?'<b><i></i>Ouvert jusqu\'à 19h</b>':`<b><i class="off"></i>Fermé en ce moment</b>Réouverture ${nx}`;
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===dd?'td':''}"><b>${J[d]}</b>${op(d)?'7h – 19h':'Fermé'}</div>`).join('');
+
+/* fournil */
+const F=[['graines','Les pains','aux graines','Graines','Dorés, couverts de graines, posés sur le lin à la sortie du four.','#2a2418','#e2b766'],
+ ['rayon2','Les pains','de la journée','Rayon','Grignes bien ouvertes et croûte foncée, rangés sur les étagères de la boutique.','#1f2730','#d9b45a'],
+ ['cereales','Les pains','aux céréales','Céréales','Une fournée entière, alignée dans la panière.','#2b2013','#d7a35a'],
+ ['brioches','Les brioches','de la plaque','Brioches','Bien dorées, alignées sur le papier de cuisson.','#2e1d12','#e9a766'],
+ ['boules','Les petits pains','à partager','Fournée','Graines de sésame, de pavot et de lin, sur la grille du fournil.','#232a21','#c9c27a'],
+ ['pizzas','Le salé','pizzas et ficelles','Salé','Pizzas en plaque et ficelles gratinées, au comptoir.','#2c1814','#e48a63'],
+ ['tarte1','La tarte','aux fraises','Fraises','Des fraises entières, serrées sur la crème.','#2d1216','#ef7d86']];
+const ph=$('#fph');F.forEach(f=>{const i=new Image();i.src=`img/${f[0]}.webp`;i.alt=f[1]+' '+f[2];ph.insertBefore(i,$('#fcap'))});
+$('#fdots').innerHTML=F.map(()=>'<i></i>').join('');
+const sec=$('#fournil');let cur=-1;
+function show(k){if(k===cur)return;cur=k;const f=F[k];$$('#fph img').forEach((x,j)=>{x.classList.toggle('on',j===k);x.classList.toggle('past',j<k);x.style.zIndex=j===k?2:j<k?1:0});
+ $('#fh').innerHTML=`${f[1]}<span>${f[2]}</span>`;$('#fd').textContent=f[4];$('#fbig').textContent=f[3];$('#fn').textContent=String(k+1).padStart(2,'0')+' / '+String(F.length).padStart(2,'0');
+ sec.style.setProperty('--tint',f[5]);sec.style.setProperty('--acc',f[6]);$$('#fdots i').forEach((d,j)=>d.classList.toggle('on',j===k));$('#fcap').textContent='Photo publiée sur leur page'}
+show(0);
+const hd=$('#hd');let raf=0;
+function frame(){raf=0;hd.classList.toggle('on',scrollY>innerHeight*.7);$('.hero').style.setProperty('--hs',Math.min(1,scrollY/innerHeight).toFixed(3));
+ const b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;const p=Math.min(.9999,Math.max(0,-b.top/tot));show(Math.floor(p*F.length))}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});frame();
+
+/* matin */
+let v='pac',j='';const L={pac:'Pain au chocolat',crois:'Croissant',tart:'Tartine beurre et confiture'};
+function mat(){const k=v+j;$$('#mfr img').forEach(i=>i.classList.toggle('on',i.dataset.k===k));$('#mtag').textContent=L[v]+(j?', café et jus':' et café')}
+$('#sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=b.dataset.v;$$('#sv button').forEach(x=>x.classList.toggle('on',x===b));mat()};
+$('#sj').onclick=e=>{const b=e.target.closest('button');if(!b)return;j=b.dataset.j;$$('#sj button').forEach(x=>x.classList.toggle('on',x===b));mat()};
+mat();
+})();
+</script>
+</body>
+</html>
