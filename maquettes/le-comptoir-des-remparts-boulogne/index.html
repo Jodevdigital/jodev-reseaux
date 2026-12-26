@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10261f">
+<title>Le Comptoir des Remparts · Restaurant bar dans la Haute-Ville de Boulogne-sur-Mer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#10261f;--g2:#17352b;--g3:#1f4a3a;--cream:#efe6d6;--paper:#f6f0e4;--red:#c8362f;--gold:#d9b779;--mut:#a9b8ad;--ink:#14110e;--line:rgba(239,230,214,.16);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--g);color:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation}
+.gl{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.005em}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:15px;transition:transform .15s,background .3s}
+.pill:active{transform:scale(.97)}
+.pill.ghost{background:transparent;box-shadow:inset 0 0 0 1px rgba(239,230,214,.5)}
+h2.gl{font-size:clamp(36px,4vw,62px);line-height:1.02;margin-top:14px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+
+header{position:fixed;inset:0 0 auto;z-index:40;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;transition:background .4s,height .4s,box-shadow .4s}
+header.on{background:rgba(16,38,31,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);height:66px;box-shadow:0 1px 0 var(--line)}
+.wm{font-family:Gloock;font-size:21px;line-height:1;white-space:nowrap}.wm b{font-weight:400;color:var(--red)}
+.wm small{display:block;font-family:"Bricolage Grotesque";font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+nav{display:flex;gap:30px;align-items:center;font-size:14px}nav a:not(.pill){opacity:.8}
+nav .pill{height:42px;padding:0 20px;font-size:14px}
+
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(calc(1.06 + var(--hs,0)*.08));transition:transform .1s linear}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,24,19,.92),rgba(10,24,19,.2) 50%,rgba(10,24,19,.35))}
+.hero .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1320px;margin:0 auto;padding:0 40px 60px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.hero h1{font-size:clamp(52px,6.4vw,100px);line-height:.96;margin:16px 0 18px}.hero h1 b{font-weight:400;color:var(--red)}
+.hero p{max-width:44ch;color:#d9d2c4;font-size:17px}
+.hero .act{display:flex;gap:12px;margin-top:28px}
+.facts{display:grid;gap:14px;text-align:right;font-size:14px;color:#cfc7b8}
+.facts b{display:block;font-family:Gloock;font-weight:400;font-size:20px;color:var(--cream)}
+
+/* histoire mot à mot */
+.story{position:relative;height:280vh}
+.story .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.story p{font-family:Gloock;font-size:clamp(30px,3.6vw,56px);line-height:1.22;max-width:1180px;margin:0 auto;padding:0 40px}
+.story .w{color:rgba(239,230,214,.16);transition:color .35s}.story .w.on{color:var(--cream)}.story .w.r.on{color:var(--red)}
+.story .pic{display:inline-block;width:1.7em;height:1em;border-radius:999px;overflow:hidden;vertical-align:-.12em;margin:0 .08em;opacity:.25;transform:scale(.8);transition:opacity .5s,transform .6s var(--ease)}
+.story .pic.on{opacity:1;transform:none}.story .pic img{width:100%;height:100%;object-fit:cover}
+
+/* la carte en scène */
+.stage{position:relative;height:calc(6*90vh + 100vh);background:var(--bgc,#10261f);transition:background 1s var(--ease)}
+.stage .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(320px,520px) 1fr;align-items:center;gap:40px;padding:0 max(40px,calc(50vw - 660px))}
+.stage .ghost{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:Gloock;font-size:min(23vw,360px);line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(239,230,214,.16);pointer-events:none;transition:opacity .5s}
+.stage .plate{position:relative;aspect-ratio:4/5;border-radius:260px 260px 18px 18px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);z-index:2}
+.stage .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) rotate(-2deg);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.stage .plate img.on{opacity:1;transform:none}
+.stage .l{position:relative;z-index:2}
+.stage .num{font-family:Gloock;font-size:15px;color:var(--acc,#d9b779);transition:color .8s}
+.stage h3{font-family:Gloock;font-weight:400;font-size:clamp(40px,4.2vw,66px);line-height:1;margin:16px 0 20px}
+.stage h3 span{display:block;color:var(--acc,#d9b779);transition:color .8s}
+.stage .l p{color:#cdd5cc;max-width:32ch}
+.stage .r{position:relative;z-index:2;justify-self:end}
+.stage .ix{list-style:none;display:grid;gap:10px;text-align:right;font-size:14px}
+.stage .ix li{color:rgba(239,230,214,.35);transition:color .4s;cursor:pointer;display:flex;justify-content:flex-end;gap:12px;align-items:center}
+.stage .ix li i{display:block;width:16px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+.stage .ix li.on{color:var(--cream)}.stage .ix li.on i{width:42px;background:var(--acc)}
+.stage .note{position:absolute;left:max(40px,calc(50vw - 660px));bottom:34px;font-size:12.5px;color:rgba(239,230,214,.5);z-index:2}
+
+/* planches */
+.pl{background:var(--paper);color:var(--ink);padding:140px 0}
+.pl .lab{color:var(--red)}
+.pl .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+.pl .head p{max-width:42ch;color:#5a5149}
+.plg{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:14px}
+.plg figure{position:relative;overflow:hidden;border-radius:6px}
+.plg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media(hover:hover){.plg figure:hover img{transform:scale(1.05)}}
+.plg figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.plg .a{grid-column:span 5;grid-row:span 5}.plg .b{grid-column:span 4;grid-row:span 3}.plg .c{grid-column:span 3;grid-row:span 3}.plg .d{grid-column:span 3;grid-row:span 2}.plg .e{grid-column:span 4;grid-row:span 2}
+
+/* tablée */
+.tb{padding:140px 0}
+.tb .g{display:grid;grid-template-columns:7fr 5fr;gap:70px;align-items:center}
+.tb .ph{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#0a1813}
+.tb .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease),transform 1.6s var(--ease);transform:scale(1.05)}
+.tb .ph img.on{opacity:1;transform:none}
+.tb .ph .cnt{position:absolute;right:20px;top:18px;z-index:2;font-family:Gloock;font-size:64px;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.tb .ph .cnt small{display:block;font-family:"Bricolage Grotesque";font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:right;color:var(--gold)}
+.tb p.l{color:#cdd5cc;margin:18px 0 34px;max-width:44ch}
+.tb label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.tb input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.occ button{height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;transition:background .3s}
+.occ button.on{background:var(--cream);color:var(--g);box-shadow:none}
+.tb .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tb input[type=date],.tb input[type=email]{width:100%;height:52px;padding:0 14px;border-radius:6px;background:rgba(239,230,214,.06);border:1px solid var(--line);color-scheme:dark;font-size:16px}
+.tb .pill{width:100%;height:56px}
+.tb .note{font-size:12.5px;color:rgba(239,230,214,.5);margin-top:12px}
+
+/* réveillon */
+.rev{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden}
+.rev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.rev:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,19,.92),rgba(10,24,19,.35) 60%,rgba(10,24,19,.1))}
+.rev .tx{position:relative;z-index:2;padding:0 max(40px,calc(50vw - 660px)) 80px;max-width:760px}
+.rev h2{font-size:clamp(40px,5vw,78px)}
+.rev p{color:#d9d2c4;margin:18px 0 28px;max-width:44ch}
+
+/* bar */
+.bar{padding:130px 0}
+.bar .g{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:center}
+.bar .pics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.bar .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.bar .pics img:nth-child(2){transform:translateY(50px)}
+.bar p{color:#cdd5cc;margin-top:18px;max-width:44ch}
+
+footer{background:#0a1813;padding:100px 0 40px;overflow:hidden}
+footer .g{display:grid;grid-template-columns:4fr 3fr 3fr 3fr;gap:40px}
+footer h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+footer p{color:#b9c2b8;font-size:15px;line-height:1.85}
+.brandxl{font-family:Gloock;font-size:min(8.3vw,122px);line-height:.9;letter-spacing:-.02em;color:#173a2e;margin-top:90px;white-space:nowrap}.brandxl b{font-weight:400;color:#5a1e1a}
+footer .legal{margin-top:30px;font-size:12.5px;color:#7e8c82;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-160%);visibility:hidden;z-index:80;background:var(--cream);color:var(--g);padding:14px 20px;border-radius:999px;font-size:14.5px;max-width:min(92vw,560px);text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transition:transform .5s var(--ease),visibility .5s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+
+@media(max-width:960px){
+ .wrap{padding:0 20px}header{padding:0 16px;height:66px}header.on{height:60px}nav{display:none}
+ .wm{font-size:18px}
+ .hero .tx{grid-template-columns:1fr;padding:0 20px 104px;gap:24px}.hero h1{font-size:50px}.hero .act{display:none}
+ .facts{grid-template-columns:1fr 1fr;text-align:left}
+ .story{height:240vh}.story p{font-size:29px;padding:0 20px}
+ .stage{height:calc(6*80vh + 100svh)}
+ .stage .stick{height:100svh;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:20px;padding:70px 20px calc(84px + env(safe-area-inset-bottom))}
+ .stage .plate{width:min(68vw,330px);margin:0 auto;grid-row:1}
+ .stage .l{grid-row:2;text-align:center}.stage h3{font-size:36px;margin:8px 0 10px}.stage .l p{margin:0 auto;font-size:14.5px}
+ .stage .r,.stage .note{display:none}.stage .ghost{top:34%;font-size:34vw}
+ .pl{padding:90px 0}.pl .head{display:block}.pl .head p{margin-top:14px}
+ .plg{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}
+ .plg .a{grid-column:span 2;grid-row:span 2}.plg .b,.plg .c,.plg .d,.plg .e{grid-column:span 1;grid-row:span 1}
+ .tb{padding:90px 0}.tb .g{grid-template-columns:1fr;gap:30px}.tb .ph{aspect-ratio:4/3}
+ .rev .tx{padding:0 20px 70px}
+ .bar{padding:90px 0}.bar .g{grid-template-columns:1fr;gap:40px}
+ footer{padding:70px 0 120px}footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}
+ .brandxl{font-size:8.4vw;margin-top:60px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:42;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(16,38,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+ .mbar a{height:48px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(239,230,214,.4)}
+ .mbar a.c{background:var(--red);color:#fff;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="wm" href="#top">Le Comptoir des <b>Remparts</b><small>Restaurant · Bar</small></a>
+ <nav><a href="#carte">La carte</a><a href="#planches">Les planches</a><a href="#groupes">Groupes</a><a href="#reveillon">Réveillon</a><a class="pill" href="#groupes">Réserver une table</a></nav>
+</header>
+
+<section class="hero" id="top">
+ <img src="img/salle.webp" alt="La salle du Comptoir des Remparts, murs vert profond, cheminée et grand portrait">
+ <div class="tx">
+  <div>
+   <div class="lab">Haute-Ville · Boulogne-sur-Mer</div>
+   <h1 class="gl">Le Comptoir<br>des <b>Remparts</b></h1>
+   <p>Restaurant et bar au 2 rue du Château, dans les murs de la vieille ville. Planches à partager, assiettes généreuses et grandes tablées.</p>
+   <div class="act"><a class="pill" href="#groupes">Réserver une table</a><a class="pill ghost" href="#carte">Voir la carte</a></div>
+  </div>
+  <div class="facts"><div><b>100 %</b>recommandent sur Facebook</div><div><b>2 rue du Château</b>62200 Boulogne-sur-Mer</div></div>
+ </div>
+</section>
+
+<section class="story" id="maison">
+ <div class="stick"><p id="sp"></p></div>
+</section>
+
+<section class="stage" id="carte">
+ <div class="stick">
+  <div class="ghost" id="gw">Poulet</div>
+  <div class="l"><div class="num" id="snum">01 / 06</div><h3 id="sh"></h3><p id="sd"></p></div>
+  <div class="plate" id="splate"></div>
+  <div class="r"><ul class="ix" id="six"></ul></div>
+  <div class="note">Photos de leurs assiettes, publiées sur leur page</div>
+ </div>
+</section>
+
+<section class="pl" id="planches">
+ <div class="wrap">
+  <div class="head rv"><div><div class="lab">À partager</div><h2 class="gl">Les planches<br>du Comptoir</h2></div><p>Fromages, charcuterie, fruits, beignets et samoussas : des planches dressées pour l'apéro, les anniversaires et les soirées entre amis.</p></div>
+  <div class="plg rv">
+   <figure class="a"><img src="img/pl-charcut.webp" alt="Planche de charcuterie, fromages et fruits" loading="lazy"><figcaption>Charcuterie et fromages</figcaption></figure>
+   <figure class="b"><img src="img/pl-fromage.webp" alt="Planche de fromages et fruits" loading="lazy"><figcaption>Fromages et fruits</figcaption></figure>
+   <figure class="c"><img src="img/samoussas.webp" alt="Samoussas, beignets et fruits" loading="lazy"><figcaption>Samoussas et beignets</figcaption></figure>
+   <figure class="d"><img src="img/pl-2.webp" alt="Planche apéritive" loading="lazy"><figcaption>Planche apéro</figcaption></figure>
+   <figure class="e"><img src="img/saumon.webp" alt="Plateau de saumon et fruits" loading="lazy"><figcaption>Saumon et fruits frais</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="tb" id="groupes">
+ <div class="wrap g">
+  <figure class="ph rv" id="tph">
+   <img src="img/tab4.webp" alt="Une table pour quatre dans la salle verte">
+   <img src="img/tab8.webp" alt="Une table dressée pour un petit groupe">
+   <img src="img/tab16.webp" alt="Une longue table dressée">
+   <img src="img/tab30.webp" alt="La grande tablée sous les fenêtres">
+   <div class="cnt"><span id="tcn">4</span><small>convives</small></div>
+  </figure>
+  <div class="rv">
+   <div class="lab">Tables et groupes</div>
+   <h2 class="gl">À deux,<br>ou à toute la tablée</h2>
+   <p class="l">Anniversaires, communions, journées de formation ou repas d'équipe : la salle se dresse en grandes tables. Choisissez le nombre de convives, la table se met en place.</p>
+   <form id="fres">
+    <label for="nb">Nombre de convives</label>
+    <input type="range" id="nb" min="2" max="40" value="4">
+    <div class="occ" id="occ"><button type="button" class="on">Un repas</button><button type="button">Anniversaire</button><button type="button">Communion</button><button type="button">Journée pro</button></div>
+    <div class="row"><input type="date" id="dt" required aria-label="Date"><input type="email" required placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="email"></div>
+    <button class="pill" type="submit">Demander la table</button>
+    <p class="note">Démonstration : aucune demande n'est envoyée depuis cette page.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="rev" id="reveillon">
+ <img src="img/nuit.webp" alt="La basilique Notre-Dame de Boulogne illuminée, de nuit" loading="lazy">
+ <div class="tx rv">
+  <div class="lab">Jeudi 31 décembre · dès 19h</div>
+  <h2 class="gl">Le réveillon<br>au Comptoir</h2>
+  <p>Une soirée gourmande et festive pour terminer l'année dans la Haute-Ville. Les places sont limitées : pensez à réserver votre table.</p>
+  <a class="pill" href="tel:0764395246">Réserver au 07 64 39 52 46</a>
+ </div>
+</section>
+
+<section class="bar">
+ <div class="wrap g">
+  <div class="rv"><div class="lab">Côté bar</div><h2 class="gl">Un verre<br>sous les remparts</h2><p>Cocktails servis au comptoir, coin musique avec guitare et djembé, et une salle vert profond pensée pour rester un peu plus longtemps.</p></div>
+  <div class="pics rv"><img src="img/cocktails.webp" alt="Cocktails orangés alignés sur le comptoir" loading="lazy"><img src="img/coin.webp" alt="Le coin musique, guitare et djembé" loading="lazy"><img src="img/salle2.webp" alt="Tables de la salle" loading="lazy"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><div class="wm" style="font-size:26px">Le Comptoir des <b>Remparts</b><small>Restaurant · Bar</small></div></div>
+   <div><h4>Adresse</h4><p>2 rue du Château<br>62200 Boulogne-sur-Mer</p></div>
+   <div><h4>Contact</h4><p><a href="tel:0671169461">06 71 16 94 61</a><br>lecomptoir.desremparts62@gmail.com</p></div>
+   <div><h4>Suivre</h4><p>Facebook : Le Comptoir des Remparts<br>Instagram : lecomptoirdesremparts62</p></div>
+  </div>
+  <div class="brandxl" aria-hidden="true">Le Comptoir des <b>Remparts</b></div>
+  <div class="legal"><span>Le Comptoir des Remparts · Boulogne-sur-Mer</span><span>Maquette réalisée par JoDev Digital avec les photos de votre page Facebook</span></div>
+ </div>
+</footer>
+<div class="mbar"><a href="tel:0671169461">Appeler</a><a class="c" href="#groupes">Réserver</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hd=$('#hd');let raf=0;
+const toast=$('#toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+const prog=el=>{const b=el.getBoundingClientRect(),t=el.offsetHeight-innerHeight;return Math.min(.9999,Math.max(0,-b.top/t))};
+
+/* histoire mot à mot */
+const S='Dans la Haute-Ville de Boulogne [basilique], à deux pas du château, une salle aux murs vert profond [salle] où l\'on partage des planches généreuses [pl-fromage], des beignets et des samoussas [samoussas], des burgers [burger2] et de grandes tablées [tab30] entre amis, en famille ou en équipe. *Bienvenue *au *Comptoir.';
+$('#sp').innerHTML=S.split(' ').map(w=>{const m=w.match(/^\[(.+?)\](.*)$/);if(m)return `<span class="pic"><img src="img/${m[1]}.webp" alt=""></span>`+(m[2]?`<span class="w">${m[2]}</span>`:'');const r=w[0]==='*';return `<span class="w${r?' r':''}">${r?w.slice(1):w}</span>`}).join(' ');
+const sw=$$('#sp .w, #sp .pic');
+
+/* carte en scène */
+const D=[['poulet','Le poulet','rôti','Poulet','Frites, crudités, bananes plantain et oignons fondants.','#1d1a10','#e0a54a'],
+ ['burger','Le burger','cheddar fondu','Burger','Servi avec une montagne de frites.','#1e120d','#e66a3c'],
+ ['crevettes','Les crevettes','et leur purée','Crevettes','Avec salade et sauce à part.','#20100f','#ec7a66'],
+ ['beignets','Les beignets','et leur sauce','Beignets','Avec quelques fruits frais pour accompagner.','#1a1509','#d9b04a'],
+ ['omelette','L\'omelette','et sa salade','Omelette','Salade verte, tomates et vinaigrette.','#0f2219','#9cc98a'],
+ ['pl-charcut','La planche','à partager','Planche','Charcuterie, fromages et fruits, pour toute la table.','#151d1a','#d9b779']];
+const pl=$('#splate');D.forEach(d=>{const i=new Image();i.src=`img/${d[0]}.webp`;i.alt=d[1]+' '+d[2];pl.appendChild(i)});
+$('#six').innerHTML=D.map((d,k)=>`<li data-k="${k}">${d[3]}<i></i></li>`).join('');
+let cur=-1;const stg=$('#carte');
+function show(k){if(k===cur)return;cur=k;const d=D[k];$$('#splate img').forEach((x,j)=>x.classList.toggle('on',j===k));$('#sh').innerHTML=`${d[1]}<span>${d[2]}</span>`;$('#sd').textContent=d[4];$('#gw').textContent=d[3];$('#snum').textContent=String(k+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0');stg.style.setProperty('--bgc',d[5]);stg.style.setProperty('--acc',d[6]);$$('#six li').forEach((l,j)=>l.classList.toggle('on',j===k))}
+$('#six').onclick=e=>{const l=e.target.closest('li');if(!l)return;const k=+l.dataset.k;const t=stg.offsetTop+(stg.offsetHeight-innerHeight)*((k+.5)/D.length);scrollTo({top:t,behavior:'smooth'})};
+show(0);
+
+function frame(){raf=0;hd.classList.toggle('on',scrollY>innerHeight*.7);
+ $('.hero').style.setProperty('--hs',Math.min(1,scrollY/innerHeight).toFixed(3));
+ const ps=prog($('#maison'));const n=Math.floor(ps*1.15*sw.length);sw.forEach((w,i)=>w.classList.toggle('on',i<n));
+ show(Math.floor(prog(stg)*D.length))}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});addEventListener('resize',frame);frame();
+
+/* tablée */
+const ti=$$('#tph img'),th=[2,6,14,24];
+function tab(){const n=+$('#nb').value;$('#tcn').textContent=n;let k=0;th.forEach((t,j)=>{if(n>=t)k=j});ti.forEach((x,j)=>x.classList.toggle('on',j===k))}
+$('#nb').oninput=tab;tab();
+$('#occ').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#occ button').forEach(x=>x.classList.toggle('on',x===b))};
+{const d=new Date();d.setDate(d.getDate()+1);$('#dt').min=d.toISOString().slice(0,10)}
+$('#fres').onsubmit=e=>{e.preventDefault();say(`Démonstration : la demande pour ${$('#nb').value} convives arriverait chez vous par e-mail.`)};
+})();
+</script>
+</body>
+</html>
