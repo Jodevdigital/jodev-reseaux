@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>KDO Fleurs · Fleuriste à Denain, rue de Villars</title>
+<meta name="description" content="KDO Fleurs, fleuriste au 21 rue de Villars à Denain : bouquets, compositions de deuil, roses éternelles sous cloche, plantes. Commande et livraison.">
+<meta name="theme-color" content="#fbf8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-occ="amour">
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital · aucune commande n'est envoyée</div>
+
+<header class="top">
+  <a class="logo" href="#"><span class="k">Kdo</span><span class="f">Fleurs</span></a>
+  <p class="where">21 rue de Villars · Denain</p>
+  <a class="tel" href="tel:+33327319898">03 27 31 98 98</a>
+</header>
+
+<main>
+<!-- l'idée centrale : une phrase qui est à la fois le menu et la commande -->
+<section class="ask" id="ask">
+  <div class="sentence" id="sentence">
+    <p>Je voudrais des fleurs pour
+      <span class="slot" data-k="occ"><button type="button" aria-haspopup="listbox"><b></b></button>,<span class="menu" role="listbox"></span></span>
+      <span class="slot" data-k="who"><button type="button" aria-haspopup="listbox"><b></b></button>,<span class="menu" role="listbox"></span></span>
+      <span class="slot" data-k="how"><button type="button" aria-haspopup="listbox"><b></b></button><span class="menu" role="listbox"></span></span>
+      <span class="slot" data-k="day"><button type="button" aria-haspopup="listbox"><b></b></button>.<span class="menu" role="listbox"></span></span>
+    </p>
+    <p class="hint" id="hint"></p>
+  </div>
+  <div class="bouquet" id="bouquet" aria-live="polite">
+    <img class="b1" alt=""><img class="b2" alt=""><img class="b3" alt="">
+    <p class="cap" id="cap"></p>
+  </div>
+</section>
+
+<section class="pick" id="pick">
+  <div class="pick-h">
+    <h2 id="pickTitle">Ce que nous composons pour dire je t'aime</h2>
+    <p id="pickSub">Touchez la composition qui vous plaît, nous la réalisons à votre budget.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="card-sec" id="carte">
+  <div class="card-wrap">
+    <div class="chosen"><img id="chosenImg" alt=""><p id="chosenTxt">Choisissez une composition ci-dessus</p></div>
+    <form class="order" id="order" novalidate>
+      <p class="recap" id="recap"></p>
+      <label>Le mot qui accompagne vos fleurs
+        <textarea id="msg" name="msg" rows="3" maxlength="160" placeholder="Écrivez votre message, nous l'écrivons à la main sur la carte"></textarea></label>
+      <div class="ticket" aria-hidden="true"><p id="ticket">Votre message apparaîtra ici.</p><span id="sig">KdoFleurs · Denain</span></div>
+      <div class="row">
+        <label>Budget <select id="budget"><option>30 €</option><option selected>40 €</option><option>50 €</option><option>70 €</option><option>100 € et plus</option></select></label>
+        <label>Votre téléphone <input id="tel" type="tel" autocomplete="tel" pattern="[0-9 +.]{10,}"></label>
+      </div>
+      <label>Votre nom <input id="nom" autocomplete="name"></label>
+      <label class="hp" aria-hidden="true">Site <input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="res" id="res" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="shop-txt">
+    <h2>La boutique</h2>
+    <p>Rue de Villars, des étagères du sol au plafond : bouquets prêts à partir, compositions, roses sous cloche, plantes et petits cadeaux. On vous guide dans votre choix, et on compose à la demande.</p>
+    <p class="st" id="status"><i></i><span>…</span></p>
+  </div>
+  <div class="shelves">
+    <img src="img/k166.webp" alt="Les étagères de la boutique KDO Fleurs" loading="lazy">
+    <img src="img/k168.webp" alt="Compositions emballées en boutique" loading="lazy">
+    <img src="img/k165.webp" alt="Bouquets et cadeaux en boutique" loading="lazy">
+  </div>
+</section>
+
+<section class="cloche">
+  <h2>Sous cloche, pour longtemps</h2>
+  <p>Des roses éternelles et des fleurs séchées, posées sous verre : elles se gardent des mois sans eau.</p>
+  <div class="row-c">
+    <figure><img src="img/k072-s.webp" alt="Rose blanche éternelle sous cloche" loading="lazy"><figcaption>Rose blanche</figcaption></figure>
+    <figure><img src="img/k074-s.webp" alt="Rose rose éternelle sous cloche" loading="lazy"><figcaption>Rose poudrée</figcaption></figure>
+    <figure><img src="img/k075-s.webp" alt="Rose noire éternelle et baies rouges" loading="lazy"><figcaption>Rose noire</figcaption></figure>
+    <figure><img src="img/k184-s.webp" alt="Rose rouge sous verre" loading="lazy"><figcaption>Rose rouge</figcaption></figure>
+    <figure><img src="img/k077-s.webp" alt="Fleurs séchées roses sous cloche" loading="lazy"><figcaption>Fleurs séchées</figcaption></figure>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="score"><b>5,0</b><span>sur 5<br>13 avis Google</span></div>
+  <blockquote>« J'ai appelé pour me faire livrer un bouquet au CHU de Denain pour la Saint-Valentin, ils ont accepté immédiatement et livré en moins de 2 h ! »<cite>Bastien B.</cite></blockquote>
+  <blockquote>« Très belle boutique, excellent choix. Très bon accueil, une dame avec expérience qui nous guide dans nos choix avec amabilité et humour. »<cite>Martine C.</cite></blockquote>
+  <blockquote>« Boutique agréable avec un personnel à la hauteur de vos demandes. Je suis très satisfait du bouquet réalisé. »<cite>Frédéric H.</cite></blockquote>
+</section>
+
+<section class="infos">
+  <div>
+    <h2>Horaires</h2>
+    <table id="week">
+      <tr data-d="1"><th>Lundi</th><td>9 h – 12 h · 14 h – 18 h</td></tr>
+      <tr data-d="2"><th>Mardi</th><td>9 h – 12 h · 14 h – 18 h</td></tr>
+      <tr data-d="3"><th>Mercredi</th><td>Fermé</td></tr>
+      <tr data-d="4"><th>Jeudi</th><td>9 h – 12 h · 14 h – 18 h</td></tr>
+      <tr data-d="5"><th>Vendredi</th><td>9 h – 12 h · 14 h – 18 h</td></tr>
+      <tr data-d="6"><th>Samedi</th><td>9 h – 12 h</td></tr>
+      <tr data-d="0"><th>Dimanche</th><td>Fermé</td></tr>
+    </table>
+  </div>
+  <div class="addr">
+    <h2>Nous trouver</h2>
+    <p>21 rue de Villars<br>59220 Denain</p>
+    <p><a href="tel:+33327319898">03 27 31 98 98</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=KDO+FLEURS+Rue+de+Villars+59220+Denain" target="_blank" rel="noopener">Itinéraire</a></p>
+  </div>
+</section>
+</main>
+
+<footer><p class="logo"><span class="k">Kdo</span><span class="f">Fleurs</span></p><p class="fine">Fleuriste · 21 rue de Villars, Denain · Maquette JoDev Digital, non officielle</p></footer>
+
+<script type="application/json" id="hours">{"1":[["09:00","12:00"],["14:00","18:00"]],"2":[["09:00","12:00"],["14:00","18:00"]],"4":[["09:00","12:00"],["14:00","18:00"]],"5":[["09:00","12:00"],["14:00","18:00"]],"6":[["09:00","12:00"]]}</script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
