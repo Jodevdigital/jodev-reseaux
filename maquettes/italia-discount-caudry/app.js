@@ -1,25 +1,7 @@
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
-
-/* ---------- Peinture du drapeau sur l'enseigne (pixels réels de la photo) ---------- */
-var paint=$('#paint');
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function startPaint(){
-  if(reduce){paint.style.setProperty('--p','140%');paint.classList.add('done');return}
-  var t0=null,D=1700;
-  function step(t){
-    if(!t0)t0=t;
-    var k=Math.min(1,(t-t0)/D);
-    var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    paint.style.setProperty('--p',(20+e*74).toFixed(2)+'%');
-    if(k<1)requestAnimationFrame(step);else paint.classList.add('done');
-  }
-  requestAnimationFrame(step);
-}
-var imgs=paint.querySelectorAll('img'),n=0;
-function ready(){if(++n===imgs.length)setTimeout(startPaint,450)}
-imgs.forEach(function(i){if(i.complete&&i.naturalWidth)ready();else{i.addEventListener('load',ready);i.addEventListener('error',ready)}});
 
 /* ---------- Horaires et statut en direct ---------- */
 var H={1:[[11,0],[18,0]],2:[[10,0],[19,30]],3:[[10,0],[19,0]],4:[[10,0],[19,30]],5:[[9,0],[20,0]],6:[[9,0],[20,0]],0:[[11,0],[19,0]]};
@@ -41,27 +23,34 @@ function status(){
 status();setInterval(status,60000);
 
 /* ---------- En-tête ---------- */
-var top=$('#top');function hd(){top.classList.toggle('solid',scrollY>innerHeight*.75)}
-addEventListener('scroll',hd,{passive:true});hd();
+var top=$('#top'),show=$('#rayon');
+function hd(){top.classList.toggle('solid',scrollY>show.offsetHeight-innerHeight*1.2)}
 
-/* ---------- Prix vedettes : un produit par palier ---------- */
-var V=JSON.parse($('#ved').textContent),ved=$('#vedettes'),vpin=ved.querySelector('.ved-pin'),gp=$('#gp'),vb=[].slice.call(document.querySelectorAll('#vrail button')),vi=-1;
+/* ---------- En rayon : un produit par palier de défilement ---------- */
+var D=JSON.parse($('#items').textContent),pin=$('#pin'),word=$('#word'),frame=$('#frame'),tag=$('#tag'),
+    ph=[].slice.call(frame.querySelectorAll('.ph')),rb=[].slice.call(document.querySelectorAll('#rail button')),cur=0;
 function p2(n){return (n<10?'0':'')+n}
-function setV(i){
-  if(i===vi)return;vi=i;var d=V[i];
-  vpin.style.setProperty('--a',d.a);
-  $('#vn').textContent=p2(i+1);$('#vc').textContent=d.c;
-  $('#vname').innerHTML=d.n1+' <em>'+d.n2+'</em>';$('#vf').textContent=d.f;$('#vp').textContent=d.p+'\u00a0€';$('#vo').textContent=d.o;
-  gp.textContent=d.p;
-  ['#vname','#vf','#vp','#vo'].forEach(function(s){var e=$(s);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
-  vb.forEach(function(b,k){b.classList.toggle('on',k===i)});
+function anim(e){e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')}
+function setI(i){
+  if(i===cur)return;var d=D[i];
+  ph.forEach(function(im,k){im.classList.toggle('out',k===cur);im.classList.toggle('on',k===i);if(k!==i&&k!==cur)im.classList.remove('out')});
+  cur=i;
+  pin.style.setProperty('--a',d.a);
+  word.textContent=d.w;
+  $('#sn').textContent=p2(i+1);$('#sc').textContent=d.c;
+  $('#sname').innerHTML=d.n1+' <em>'+d.n2+'</em>';$('#sdesc').textContent=d.f;
+  $('#sp').textContent=d.p+'\u00a0€';$('#su').textContent=d.u;$('#so').textContent=d.o;
+  ['#sname','#sdesc'].forEach(function(s){anim($(s))});anim(tag);
+  rb.forEach(function(b,k){b.classList.toggle('on',k===i)});
 }
-function onVed(){
-  var r=ved.getBoundingClientRect(),span=ved.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span)),f=p*V.length,i=Math.min(V.length-1,Math.floor(f));
-  setV(i);if(!reduce)gp.style.setProperty('--gx',((.5-(f-i))*14).toFixed(2)+'vw');
+function onShow(){
+  var r=show.getBoundingClientRect(),span=show.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span)),f=p*D.length,i=Math.min(D.length-1,Math.floor(f));
+  setI(i);
+  if(!reduce){var k=f-i;word.style.setProperty('--gx',((.5-k)*16).toFixed(2)+'vw');frame.style.setProperty('--r',((k-.5)*10).toFixed(2)+'deg')}
 }
-vb.forEach(function(b,k){b.addEventListener('click',function(){var span=ved.offsetHeight-innerHeight;scrollTo({top:ved.offsetTop+span*(k+.5)/V.length,behavior:reduce?'auto':'smooth'})})});
-setV(0);
+rb.forEach(function(b,k){b.addEventListener('click',function(){var span=show.offsetHeight-innerHeight;scrollTo({top:show.offsetTop+span*(k+.5)/D.length,behavior:reduce?'auto':'smooth'})})});
+rb[0].classList.add('on');
+ph.forEach(function(im,k){if(k>0){var i=new Image();i.src=im.src}});
 
 /* ---------- Récit mot par mot ---------- */
 var story=$('#story'),parts=[];
@@ -69,9 +58,22 @@ var story=$('#story'),parts=[];
   if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t));return}var sp=document.createElement('span');sp.className='w';sp.textContent=t;fr.appendChild(sp);parts.push(sp)});n.parentNode.replaceChild(fr,n)}
   else parts.push(n);
 });
-function onStory(){var r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(r.height+innerHeight*.25))),n=reduce?parts.length:Math.round(p*parts.length);parts.forEach(function(e,k){e.classList.toggle('lit',k<n)})}
-var tk=0;function sc(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;onVed();onStory()})}
-addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);onVed();onStory();
+function onStory(){var r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.2))),n=reduce?parts.length:Math.round(p*parts.length);parts.forEach(function(e,k){e.classList.toggle('lit',k<n)})}
 
+/* ---------- Façade plein écran : léger parallaxe ---------- */
+var fbg=$('.fbg'),fimg=$('#fbg'),fl=[].slice.call(document.querySelectorAll('.fl'));
+function onFbg(){if(reduce)return;var r=fbg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;fimg.style.setProperty('--py',(p*-60).toFixed(1)+'px');fl.forEach(function(e,k){e.style.setProperty('--fy',(p*(90+k*50)).toFixed(1)+'px')})}
 
+/* ---------- Liste des prix : aperçu photo au survol ---------- */
+var peek=$('#peek');
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  [].slice.call(document.querySelectorAll('#listino li[data-img]')).forEach(function(li){
+    li.addEventListener('mouseenter',function(){peek.src=li.getAttribute('data-img');peek.classList.add('on')});
+    li.addEventListener('mouseleave',function(){peek.classList.remove('on')});
+  });
+  addEventListener('mousemove',function(e){peek.style.left=(e.clientX+150)+'px';peek.style.top=e.clientY+'px'},{passive:true});
+}
+
+var tk=0;function sc(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;onShow();onStory();onFbg();hd()})}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
 })();
