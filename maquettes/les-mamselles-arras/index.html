@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Les Mams'Elles · Salon de coiffure à Arras</title>
+<meta name="description" content="Salon de coiffure femme, homme, enfant au 56 avenue John F. Kennedy à Arras. Choisissez votre coiffure sur les réalisations du salon.">
+<meta name="theme-color" content="#2e2e30">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+:root{--ch:#2e2e30;--ch2:#232325;--gold:#c3a561;--yel:#f2c200;--paper:#f4f0ea;--ink:#1d1d1f;--mute:#6f6b66;--line:#d9d2c7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wide{font-stretch:125%}.narrow{font-stretch:70%}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:10px clamp(16px,3vw,40px);background:rgba(46,46,48,.92);backdrop-filter:blur(10px);color:#f4efe6}
+.top .logo{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:none}
+.top nav{display:flex;gap:26px;font-size:14px;margin-left:auto}
+.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+.status{font-size:13px;display:flex;align-items:center;gap:8px;opacity:.9}
+.status i{width:8px;height:8px;border-radius:50%;background:#8a8a8a}.status.on i{background:#7bd88f;box-shadow:0 0 0 4px rgba(123,216,143,.18)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#1d1d1f;font-weight:650;font-size:14px;padding:12px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;background:var(--ch2);overflow:hidden;color:#fff}
+.row{position:absolute;inset:0;display:flex;gap:4px;will-change:transform}
+.row img{height:100%;width:auto;aspect-ratio:4/5;object-fit:cover;flex:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,22,.35) 0,rgba(20,20,22,0) 22%,rgba(20,20,22,0) 45%,rgba(20,20,22,.88) 100%);pointer-events:none}
+.hero .txt{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}
+.hero h1{font-weight:700;font-stretch:118%;font-size:clamp(40px,6.4vw,104px);line-height:.92;letter-spacing:-.02em;max-width:13ch}
+.hero p{margin-top:18px;font-size:clamp(15px,1.3vw,18px);max-width:52ch;opacity:.88;line-height:1.45}
+.hero .cta{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.ghostbtn{color:#fff;border:1px solid rgba(255,255,255,.45);padding:12px 18px;border-radius:999px;font-size:14px;text-decoration:none}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ch);color:#ece6da}
+.facts div{padding:22px clamp(16px,3vw,40px);border-right:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.35}
+.facts b{display:block;font-size:22px;font-weight:650;font-stretch:115%;color:#fff;margin-bottom:4px}
+.facts b em{font-style:normal;color:var(--gold)}
+/* mur */
+section{padding:clamp(64px,9vw,128px) clamp(16px,4vw,56px)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:36px}
+h2{font-weight:700;font-stretch:115%;font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.02em}
+.lead{font-size:17px;line-height:1.55;color:#3b3935;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;position:sticky;top:76px;z-index:5;padding:10px 0;background:linear-gradient(var(--paper) 75%,rgba(244,240,234,0))}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
+.chip[aria-pressed=true]{background:var(--ch);color:#fff;border-color:var(--ch)}
+.chip span{opacity:.55;margin-left:4px;font-size:12px}
+.mur{columns:4 260px;column-gap:10px}
+.tile{break-inside:avoid;margin-bottom:10px;position:relative;border-radius:6px;overflow:hidden;background:#ddd;cursor:pointer;display:block;width:100%}
+.tile img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.035)}
+.tile .lab{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tile .lab b{font-weight:600}
+.tile .plus{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d1d1f;display:grid;place-items:center;font-size:20px;text-shadow:none;flex:none}
+.tile.in .plus{background:var(--yel)}
+.tile.hide{display:none}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,20,22,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--paper);z-index:90;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:auto}
+.drawer.on{transform:none}
+.drawer .ph{position:relative;aspect-ratio:4/4.3;background:#222;flex:none;overflow:hidden}
+.drawer .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drawer .ph .aft{clip-path:inset(0 0 0 50%)}
+.drawer .ph .rng{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.drawer .ph .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.drawer .ph .bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#1d1d1f;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.drawer .ph .tag{position:absolute;top:14px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:999px}
+.x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);z-index:3;font-size:20px}
+.dbody{padding:26px 28px 32px}
+.dbody h3{font-weight:700;font-stretch:115%;font-size:32px;letter-spacing:-.01em}
+.dbody .sub{color:var(--mute);font-size:14px;margin-top:6px}
+.lens{display:flex;gap:6px;margin:22px 0 8px}
+.lens button{flex:1;padding:12px 0;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.lens button small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.lens button[aria-pressed=true]{background:var(--ch);color:#fff;border-color:var(--ch)}
+.lens button[aria-pressed=true] small{color:#cfc9bf}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:16px 0;margin-top:14px;font-size:15px}
+.price b{font-size:30px;font-weight:650;font-stretch:110%}
+.note{font-size:12.5px;color:var(--mute);line-height:1.45}
+.add{margin-top:18px;width:100%;justify-content:center;font-size:15px;padding:16px}
+/* fiche */
+.fiche{position:fixed;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:60;background:#fffdf7;border:1px solid #e4dccd;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.16);width:300px;transform:translateY(calc(100% + 160px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.fiche.on{transform:none;visibility:visible}
+.fiche .fh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:repeating-linear-gradient(#fffdf7 0 27px,#eee6d6 27px 28px);font-size:14px}
+.fiche .fh b{font-weight:650}
+.fiche .fh .n{background:var(--yel);border-radius:999px;padding:2px 9px;font-weight:700;font-size:13px}
+.fiche ul{list-style:none;max-height:0;overflow:auto;transition:max-height .35s}
+.fiche.open ul{max-height:260px}
+.fiche li{display:flex;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid #efe7d8;font-size:13px}
+.fiche li img{width:40px;height:48px;object-fit:cover;border-radius:4px}
+.fiche li div{flex:1}.fiche li small{display:block;color:var(--mute)}
+.fiche li button{opacity:.5;font-size:16px}
+.fiche .go{display:none;margin:10px 14px 14px;text-align:center}
+.fiche.open .go{display:block}
+.fiche .fh:after{content:"Voir ▴";font-size:12px;color:var(--mute);margin-left:8px}.fiche.open .fh:after{content:"▾"}
+.fiche .fh .n{margin-left:auto}
+/* bijoux */
+.bij{background:#26324d;color:#f2efe9;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}
+.bij .stage{position:relative;aspect-ratio:2/3;max-height:100svh;width:100%;overflow:hidden;background:#1e2a44}
+.bij .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.bij .stage img.on{opacity:1}
+.bij .side{padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.bij h2{color:#fff}
+.bij .lead{color:#d7d3cb}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:#d7d3cb}
+.sw button i{width:46px;height:46px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 3px #26324d}
+.sw button[aria-pressed=true] i{border-color:#fff}
+.sw button[aria-pressed=true]{color:#fff}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mini img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:4px}
+/* jour J */
+.jourj{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:20px}
+.steps div{padding:24px 24px 24px 0;border-right:1px solid var(--line);margin-right:24px}
+.steps div:last-child{border:0}
+.steps b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:10px}
+.steps h4{font-size:22px;font-weight:650;font-stretch:110%;margin-bottom:8px}
+.steps p{font-size:14.5px;line-height:1.5;color:#45413c}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px calc(-1*clamp(16px,4vw,56px)) 0;padding:0 clamp(16px,4vw,56px) 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{height:min(62vh,520px);width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;scroll-snap-align:start;flex:none}
+.jprix{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+.jprix span b{font-weight:650}
+/* tarifs */
+.tarifs{background:var(--paper)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th,td{padding:14px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:12.5px;font-weight:500;color:var(--mute);vertical-align:bottom}
+
+tbody tr:hover{background:#ece6dc}
+td.cat{padding-top:34px;font-weight:700;font-stretch:115%;font-size:18px;border-bottom:1px solid var(--ink)}
+.col-on{background:rgba(242,194,0,.18)}
+.lenpick{display:flex;gap:6px;margin:0 0 18px}
+.lenpick button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px}
+.lenpick button[aria-pressed=true]{background:var(--yel);border-color:var(--yel)}
+.marques{margin-top:28px;font-size:14px;color:var(--mute)}
+.marques b{color:var(--ink);font-weight:600}
+/* résa */
+.resa{background:var(--ch);color:#f1ece3}
+.resa h2{color:#fff}.resa .lead{color:#cfc9bf}
+.rg>div{min-width:0}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:10px}
+.lab2{font-size:12.5px;color:#a9a399;margin:22px 0 10px}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.days button{flex:none;width:64px;padding:10px 0;border-radius:10px;border:1px solid rgba(255,255,255,.14);text-align:center;font-size:12px;color:#cfc9bf}
+.days button b{display:block;font-size:20px;color:#fff;font-weight:600;margin-top:2px}
+.days button[disabled]{opacity:.3;cursor:not-allowed}
+.days button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1d1d1f}.days button[aria-pressed=true] b{color:#1d1d1f}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.slots button{padding:10px 0;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-size:14px}
+.slots button[aria-pressed=true]{background:#fff;color:#1d1d1f}
+.who{display:flex;gap:6px;flex-wrap:wrap}
+.who button{padding:10px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:14px}
+.who button[aria-pressed=true]{background:#fff;color:#1d1d1f}
+.recap{background:#fffdf7;color:var(--ink);border-radius:12px;padding:22px;align-self:start;position:sticky;top:96px}
+.recap h4{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:12px}
+.recap .env{display:flex;gap:8px;flex-wrap:wrap;min-height:20px}
+.recap .env img{width:54px;height:66px;object-fit:cover;border-radius:4px}
+.recap .empty{font-size:13.5px;color:var(--mute);line-height:1.45}
+.recap dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin:18px 0;border-top:1px solid #eee6d6;padding-top:16px}
+.recap dt{color:var(--mute)}
+.recap input{width:100%;padding:13px 12px;border:1px solid #e1d9ca;border-radius:8px;font:inherit;font-size:16px;margin-bottom:8px;background:#fff}
+.recap .pill{width:100%;justify-content:center;padding:16px;font-size:15px;margin-top:6px}
+.recap .note{margin-top:10px}
+/* infos */
+.infos{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.infos .fac{border-radius:6px;width:100%;aspect-ratio:960/416;object-fit:cover}
+.hours{width:100%;font-size:15px;margin-top:6px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.hours div.today{font-weight:650}
+.hours div.today span:first-child:after{content:" · aujourd'hui";font-weight:400;color:var(--mute);font-size:13px}
+.addr{font-size:17px;line-height:1.55;margin-top:20px}
+.team{margin-top:22px;font-size:14.5px;color:#45413c;line-height:1.5}
+footer{background:var(--ch2);color:#cfc9bf;padding:60px clamp(16px,4vw,56px) 40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+footer .logo{width:120px;height:120px;border-radius:50%;overflow:hidden}
+footer .demo{font-size:12.5px;max-width:60ch;line-height:1.5;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:#1d1d1f;color:#fff;padding:14px 20px;border-radius:12px;font-size:14px;z-index:120;transition:transform .35s;max-width:calc(100% - 32px);visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+@media (max-width:900px){
+ .top{gap:12px;padding:8px 14px}.top nav{display:none}.top .logo{width:44px;height:44px}.status{margin-left:auto;font-size:12px}
+ .top .pill{padding:10px 14px;font-size:13px}
+ .hero{height:86svh}
+ .hero .txt{grid-template-columns:1fr}.hero .cta{align-items:flex-start;flex-direction:row}
+ .facts{grid-template-columns:1fr 1fr}.facts div{border-bottom:1px solid rgba(255,255,255,.08)}
+ .head{grid-template-columns:1fr;gap:16px}
+ .chips{top:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 20px;padding:10px 16px}
+ .chip{flex:none}
+ .mur{columns:2;column-gap:6px}.tile{margin-bottom:6px}
+ .tile .lab{font-size:12px;left:8px;right:8px;bottom:8px}.tile .lab b{display:none}.tile .plus{width:30px;height:30px;margin-left:auto}
+ .drawer{top:auto;height:92svh;width:100%;border-radius:16px 16px 0 0;transform:translateY(102%)}
+ .drawer .ph{aspect-ratio:1/1}
+ .bij{grid-template-columns:1fr}.bij .stage{aspect-ratio:4/5}
+ .steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:20px 0}
+ .rg{grid-template-columns:1fr}.recap{position:static}
+ .infos{grid-template-columns:1fr}
+ .fiche{display:none}
+ table{min-width:0}.p:not(.col-on){display:none}.col-on{background:none}
+ .facts b{font-stretch:100%;font-size:16px}
+ .lenpick{flex-wrap:wrap}.lenpick button small{display:none}
+ .toast{bottom:86px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(46,46,48,.96)}
+ .mbar a{flex:1;justify-content:center;text-align:center}
+ .mbar .ghostbtn{padding:12px}
+ footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a href="#" class="logo" aria-label="Les Mams'Elles"><img src="img/logo.webp" alt="Logo Les Mams'Elles" width="54" height="54"></a>
+ <nav><a href="#mur">Les réalisations</a><a href="#tarifs">Tarifs</a><a href="#jourj">Mariage</a><a href="#bijoux">Bijoux</a><a href="#infos">Le salon</a></nav>
+ <div class="status" id="st"><i></i><span>…</span></div>
+ <a class="pill" href="#resa">Prendre rendez-vous</a>
+</header>
+
+<section class="hero" style="padding:0" aria-label="Réalisations du salon">
+ <div class="row" id="row"></div>
+ <div class="txt">
+  <div>
+   <h1>Choisissez votre coiffure sur nos clientes.</h1>
+   <p>Les Mams'Elles, salon de coiffure femme, homme et enfant au 56 avenue John F. Kennedy à Arras. Toutes les photos de ce site sont des réalisations du salon.</p>
+  </div>
+  <div class="cta"><a class="pill" href="#mur">Voir le mur des envies ↓</a><a class="ghostbtn" href="tel:+33321234736">03 21 23 47 36</a></div>
+ </div>
+</section>
+
+<div class="facts">
+ <div><b><em>5,0</em> / 5</b>240 avis sur Planity</div>
+ <div><b>Avec ou sans RDV</b>comme sur votre carte de visite</div>
+ <div><b>Femme · Homme · Enfant</b>coupe, couleur, balayage, chignon</div>
+ <div><b>Lothmann · Tahé</b>et la coloration végétale Terre de couleur</div>
+</div>
+
+<section id="mur">
+ <div class="head">
+  <h2>Le mur des envies</h2>
+  <p class="lead">Touchez une coiffure qui vous plaît : vous voyez le soin qui s'en approche et son tarif selon votre longueur. Ajoutez-la à votre fiche, elle suivra votre demande de rendez-vous.</p>
+ </div>
+ <div class="chips" id="chips" role="toolbar" aria-label="Filtrer"></div>
+ <div class="mur" id="wall"></div>
+</section>
+
+<section class="tarifs" id="tarifs">
+ <div class="head">
+  <h2>Les tarifs, selon votre longueur</h2>
+  <p class="lead">Les prix du salon sur Planity. Choisissez votre longueur, la colonne s'allume.</p>
+ </div>
+ <div class="lenpick" id="lp"></div>
+ <div class="tw"><table id="tt"></table></div>
+ <p class="marques">Au salon : <b>Lothmann</b>, <b>Tahé</b> (soin oléo) et <b>Terre de couleur</b> (coloration végétale). Prix indicatifs, confirmés au salon selon votre chevelure.</p>
+</section>
+
+<section class="jourj" id="jourj">
+ <div class="head">
+  <h2>Le jour J, préparé deux fois</h2>
+  <p class="lead">Le forfait mariée du salon : deux essais, un brushing la veille et le chignon le jour du mariage.</p>
+ </div>
+ <div class="steps">
+  <div><b>Avant</b><h4>Deux essais</h4><p>On cherche ensemble le chignon, l'attache ou le volume qui ira avec la robe et la coiffe.</p></div>
+  <div><b>La veille</b><h4>Le brushing</h4><p>La chevelure est préparée la veille pour une tenue parfaite le lendemain.</p></div>
+  <div><b>Le jour J</b><h4>Le chignon</h4><p>Celui choisi aux essais. Un acompte de 30 % est demandé à la réservation.</p></div>
+ </div>
+ <div class="strip" id="strip"></div>
+ <div class="jprix"><span>Forfait mariée <b>182 €</b></span><span>Chignon mariée <b>71 €</b></span><span>Chignon <b>52 €</b></span><span>Attache rapide <b>37 €</b></span><span>Tresses festival <b>6 € / 11 €</b></span></div>
+</section>
+
+<section class="bij" id="bijoux">
+ <div class="stage" id="stage"></div>
+ <div class="side">
+  <h2>En sortant, un collier assorti ?</h2>
+  <p class="lead">Le salon vend aussi des bijoux et accessoires. Ce collier maille existe en plusieurs couleurs : essayez-les.</p>
+  <div class="sw" id="sw"></div>
+  <div class="mini" id="mini"></div>
+ </div>
+</section>
+
+<section class="resa" id="resa">
+ <div class="head">
+  <h2>Votre rendez-vous</h2>
+  <p class="lead">Selon les horaires du salon. Vos envies du mur sont jointes à la demande, pour que votre coiffeuse sache déjà ce que vous aimez.</p>
+ </div>
+ <div class="rg">
+  <div>
+   <div class="lab2">Le jour</div><div class="days" id="days"></div>
+   <div class="lab2">L'heure</div><div class="slots" id="slots"></div>
+   <div class="lab2">Avec</div>
+   <div class="who" id="who"></div>
+  </div>
+  <form class="recap" id="rf" novalidate>
+   <h4>Vos envies</h4>
+   <div class="env" id="env"></div>
+   <dl><dt>Jour</dt><dd id="rd">–</dd><dt>Heure</dt><dd id="rh">–</dd><dt>Avec</dt><dd id="rw">Peu importe</dd></dl>
+   <input placeholder="Prénom" autocomplete="given-name" aria-label="Prénom">
+   <input placeholder="Téléphone" inputmode="tel" autocomplete="tel" aria-label="Téléphone">
+   <button class="pill" type="submit">Demander ce rendez-vous</button>
+   <p class="note">Démonstration : rien n'est envoyé depuis cette page.</p>
+  </form>
+ </div>
+</section>
+
+<section id="infos">
+ <div class="infos">
+  <div>
+   <img class="fac" src="img/m000.webp" alt="La façade du salon Les Mams'Elles, avenue Kennedy à Arras" loading="lazy">
+   <p class="addr">56 avenue John F. Kennedy, 62000 Arras<br><a href="tel:+33321234736">03 21 23 47 36</a></p>
+   <p class="team">L'équipe : Anne-Laure, Fanny et Julie.</p>
+  </div>
+  <div>
+   <h2 style="font-size:clamp(28px,3vw,44px)">Horaires</h2>
+   <div class="hours" id="hrs"></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo"><img src="img/logo.webp" alt="Les Mams'Elles, salon de coiffure" width="120" height="120" loading="lazy"></div>
+ <div>Les Mams'Elles · Salon de coiffure · Arras</div>
+ <p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos publiques du salon. Les formulaires ne transmettent aucune donnée.</p>
+</footer>
+
+<div class="mbar"><a class="ghostbtn" href="tel:+33321234736">Appeler</a><a class="pill" href="#resa" id="mb">Rendez-vous</a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="dr" aria-hidden="true" role="dialog" aria-label="Détail de la coiffure">
+ <button class="x" id="dx" aria-label="Fermer">✕</button>
+ <div class="ph" id="dph"></div>
+ <div class="dbody">
+  <h3 id="dt"></h3>
+  <p class="sub" id="ds"></p>
+  <div class="lens" id="dl"></div>
+  <div class="price"><span id="dpn"></span><b id="dp"></b></div>
+  <p class="note" id="dn"></p>
+  <button class="pill add" id="da">Ajouter à ma fiche</button>
+ </div>
+</aside>
+
+<div class="fiche" id="fi">
+ <button class="fh" id="fh" style="width:100%"><b>Ma fiche</b><span class="n" id="fn">0</span></button>
+ <ul id="fl"></ul>
+ <a class="pill go" href="#resa">Réserver avec ma fiche</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const S={
+ bal:{n:'Balayage + brushing',p:{S:73,M:94,L:109,XL:114}},
+ sol:{n:'Effet soleil + brushing',p:{S:59,M:66,L:88,XL:93}},
+ col:{n:'Couleur + brushing',p:{S:54,M:60,L:74,XL:80}},
+ coupe:{n:'Coupe + brushing',p:{XS:34,S:39,M:45,L:49,XL:55}},
+ deco:{n:'Décoloration + patine',p:{S:93,M:103,L:114},sub:'décoloration 73 / 78 / 83 € + patine 20 / 25 / 31 €'},
+ lis:{n:'Soin lissant kératine',range:'140 à 204 €'},
+ chig:{n:'Chignon',fix:52,sub:'chignon mariée 71 €, forfait mariée 182 €'}
+};
+const LN={XS:'Très court',S:'Court',M:'Mi-long',L:'Long',XL:'Très long'};
+const C={roux:'Cuivré & roux',blond:'Blond',brun:'Brun & châtain',court:'Carré & court',chig:'Chignons'};
+const P=[
+['m093','Balayage long','blond','bal','XL'],['m006','Rouge intense','roux','col','L'],['m014','Carré caramel','court','bal','S'],
+['m088','Blond doré ondulé','blond','sol','L'],['m009','Brun lissé','brun','lis','XL'],['m072','Court cuivré','court','coupe','XS'],
+['m052','Chignon bohème','chig','chig'],['m008_0','Cuivré ondulé','roux','bal','L'],['m069','Carré brun','court','coupe','M'],
+['m075','Blond ondulé','blond','sol','M'],['m017','Brun méché','brun','bal','L'],['m019_1','Blond polaire','blond','deco','L','m019_0'],
+['m101','Mèches cuivrées','roux','bal','L'],['m046','Chignon roses','chig','chig'],['m092','Carré dégradé','court','bal','S'],
+['m028','Châtain ondulé','brun','bal','L'],['m129','Cuivré lumineux','roux','col','L'],['m013','Carré prune','court','col','S'],
+['m089','Blond doré','blond','sol','L'],['m053','Chignon tressé','chig','chig'],['m086','Ombré brun','brun','bal','M'],
+['m074','Châtain cuivré','roux','col','L'],['m031','Blond méché','blond','bal','L'],['m026','Carré lisse','court','coupe','S'],
+['m096','Brun ombré','brun','bal','L'],['m048','Chignon volume','chig','chig'],['m067','Balayage mi-long','brun','bal','M'],
+['m071','Court roux','court','coupe','XS'],['m091','Brun lissé','brun','lis','L'],['m068','Effet soleil mi-long','blond','sol','M'],
+['m029','Châtain lumineux','brun','sol','L'],['m049','Chignon bas','chig','chig'],['m050','Chignon brun','chig','chig'],['m054','Chignon blond','chig','chig']
+];
+const fiche=[];
+/* hero row */
+const row=$('#row');const H=['m093','m006','m088','m014','m101','m075','m069','m129','m031','m072','m089','m096'];
+row.innerHTML=[...H,...H].map((k,i)=>`<img src="img/${k}${i<4?'':'-s'}.webp" alt="" ${i<4?'fetchpriority="high"':'loading="lazy"'}>`).join('');
+let tx=0,cx=0;const hero=row.parentElement;
+function rowLoop(){const r=hero.getBoundingClientRect();if(r.bottom>0){tx=-(scrollY*.55)-(performance.now()*0.006)%1e9;const half=row.scrollWidth/2;let t=tx%half;cx+=(t-cx)*.12;if(Math.abs(t-cx)>half/2)cx=t;row.style.transform=`translate3d(${cx}px,0,0)`}requestAnimationFrame(rowLoop)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(rowLoop);
+/* status + hours */
+const HR={1:[[11,0,18,30]],2:[[9,0,18,30]],3:[[9,0,18,30]],4:[[9,0,18,30]],5:[[8,0,19,0]],6:[[8,0,17,0]],0:[]};
+const DN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const f2=(h,m)=>h+'h'+(m?String(m).padStart(2,'0'):'');
+(function(){const d=new Date(),wd=d.getDay(),mn=d.getHours()*60+d.getMinutes();const t=HR[wd];let on=false,txt='';
+ for(const [a,b,c,e] of t){if(mn>=a*60+b&&mn<c*60+e){on=true;txt='Ouvert jusqu\'à '+f2(c,e)}}
+ if(!on){for(let i=0;i<8;i++){const w=(wd+i)%7,s=HR[w][0];if(!s)continue;if(i===0&&mn>=s[0]*60+s[1])continue;txt='Ouvre '+(i===0?'à ':i===1?'demain à ':DN[w].toLowerCase()+' à ')+f2(s[0],s[1]);break}}
+ $('#st').classList.toggle('on',on);$('#st span').textContent=txt;
+ $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(w=>`<div class="${w===wd?'today':''}"><span>${DN[w]}</span><span>${HR[w].length?HR[w].map(([a,b,c,e])=>f2(a,b)+' – '+f2(c,e)).join(', '):'Fermé'}</span></div>`).join('');
+})();
+/* wall */
+const wall=$('#wall');
+wall.innerHTML=P.map((p,i)=>`<button class="tile" data-i="${i}" data-c="${p[2]}" aria-label="${p[1]}"><img src="img/${p[0]}-s.webp" alt="${p[1]}, réalisation du salon" loading="lazy" width="640" height="800"><span class="lab"><b>${p[1]}</b><span class="plus">+</span></span></button>`).join('');
+const cats=[['all','Toutes',P.length],...Object.entries(C).map(([k,v])=>[k,v,P.filter(p=>p[2]===k).length])];
+$('#chips').innerHTML=cats.map(([k,v,n],i)=>`<button class="chip" data-k="${k}" aria-pressed="${i===0}">${v}<span>${n}</span></button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const k=b.dataset.k;document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hide',k!=='all'&&t.dataset.c!==k))};
+/* drawer */
+let cur=null,curLen=null;const dr=$('#dr'),scrim=$('#scrim');
+function priceOf(s,l){const sv=S[s];if(sv.fix)return sv.fix+' €';if(sv.range)return sv.range;return sv.p[l]!=null?sv.p[l]+' €':'–'}
+function renderPrice(){const p=P[cur],sv=S[p[3]];$('#dpn').textContent=sv.n+(curLen&&sv.p?' · '+LN[curLen].toLowerCase():'');$('#dp').textContent=priceOf(p[3],curLen);
+ $('#dn').textContent=(sv.sub?sv.sub[0].toUpperCase()+sv.sub.slice(1)+'. ':'')+'Tarif Planity indicatif, confirmé au salon.';
+ document.querySelectorAll('#dl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===curLen))}
+function openD(i){cur=i;const p=P[i],sv=S[p[3]];curLen=p[4]||null;
+ $('#dph').innerHTML=p[5]?`<img src="img/${p[5]}.webp" alt="Avant"><img class="aft" src="img/${p[0]}.webp" alt="Après"><span class="tag" style="left:14px">Avant</span><span class="tag" style="right:64px">Après</span><span class="bar"></span><input class="rng" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">`:`<img src="img/${p[0]}.webp" alt="${p[1]}">`;
+ const r=$('#dph .rng');if(r)r.oninput=()=>{$('#dph .aft').style.clipPath=`inset(0 0 0 ${r.value}%)`;$('#dph .bar').style.left=r.value+'%'};
+ $('#dt').textContent=p[1];$('#ds').textContent=C[p[2]]+(p[4]?' · '+LN[p[4]].toLowerCase()+' sur la photo':'')+' · réalisation du salon';
+ $('#dl').innerHTML=sv.p?Object.keys(sv.p).map(l=>`<button data-l="${l}">${l}<small>${LN[l]}</small></button>`).join(''):'';
+ $('#dl').style.display=sv.p?'flex':'none';
+ renderPrice();const inF=fiche.some(f=>f.i===i);$('#da').textContent=inF?'Retirer de ma fiche':'Ajouter à ma fiche';
+ dr.classList.add('on');scrim.classList.add('on');dr.setAttribute('aria-hidden','false');$('#dx').focus({preventScroll:true})}
+function closeD(){dr.classList.remove('on');scrim.classList.remove('on');dr.setAttribute('aria-hidden','true')}
+wall.onclick=e=>{const t=e.target.closest('.tile');if(t)openD(+t.dataset.i)};
+$('#dl').onclick=e=>{const b=e.target.closest('button');if(b){curLen=b.dataset.l;renderPrice()}};
+$('#dx').onclick=closeD;scrim.onclick=closeD;addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+$('#da').onclick=()=>{const k=fiche.findIndex(f=>f.i===cur);if(k>=0)fiche.splice(k,1);else fiche.push({i:cur,l:curLen});renderFiche();closeD();if(k<0)toast('Ajoutée à votre fiche')};
+function renderFiche(){const fi=$('#fi');$('#mb').textContent=fiche.length?'Rendez-vous · '+fiche.length+(fiche.length>1?' envies':' envie'):'Rendez-vous';fi.classList.toggle('on',fiche.length>0);$('#fn').textContent=fiche.length;
+ $('#fl').innerHTML=fiche.map((f,j)=>{const p=P[f.i];return `<li><img src="img/${p[0]}-s.webp" alt=""><div>${p[1]}<small>${S[p[3]].n}${f.l?' · '+priceOf(p[3],f.l):''}</small></div><button data-j="${j}" aria-label="Retirer">✕</button></li>`}).join('');
+ document.querySelectorAll('.tile').forEach(t=>{const inF=fiche.some(f=>f.i===+t.dataset.i);t.classList.toggle('in',inF);t.querySelector('.plus').textContent=inF?'✓':'+'});
+ $('#env').innerHTML=fiche.length?fiche.map(f=>`<img src="img/${P[f.i][0]}-s.webp" alt="${P[f.i][1]}" title="${P[f.i][1]}">`).join(''):'<p class="empty">Aucune envie pour l\'instant. Touchez « + » sur le mur des envies pour en ajouter.</p>'}
+$('#fh').onclick=()=>$('#fi').classList.toggle('open');
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(b){fiche.splice(+b.dataset.j,1);renderFiche()}};
+renderFiche();
+/* tarifs */
+const LS=['XS','S','M','L','XL'];let tl='L';
+const T=[['Coupes et brushing',[['Brushing',{S:25,M:30,L:35,XL:39}],['Coupe + brushing',S.coupe.p],['Abonnement brushing cheveux longs (4 shampoings + brushing)',{L:119}],['Homme classique · dégradé · ado','24 € · 26 € · 21 €']]],
+['Couleur',[['Couleur + brushing',S.col.p],['Balayage + brushing',S.bal.p],['Effet soleil + brushing',S.sol.p],['Décoloration',{S:73,M:78,L:83}],['Patine',{S:20,M:25,L:31,XL:36}],['Coloration végétale Terre de couleur','94 € · 120 € · 142 €']]],
+['Soins',[['Soin lissant kératine','140 € · 172 € · 204 €'],['Soin oléo Tahé','42 € · 63 € · 84 €'],['Soin infusion','de 16 à 32 €'],['Soin Lothmann','37 €'],['Curly care','de 42 à 99 €']]],
+['Chignons et tresses',[['Chignon','52 €'],['Chignon mariée','71 €'],['Forfait mariée (2 essais, brushing la veille, chignon le jour J)','182 €'],['Attache rapide','37 €'],['Tresses festival','6 € · 11 €'],['Tresses travaillées','dès 15 €']]]];
+$('#lp').innerHTML=LS.map(l=>`<button data-l="${l}">${l}<small> · ${LN[l]}</small></button>`).join('');
+function renderT(){document.querySelectorAll('#lp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===tl));
+ const hh=[4,7,10,14,18];
+ $('#tt').innerHTML='<thead><tr><th></th>'+LS.map((l,i)=>`<th class="p ${l===tl?'col-on':''}">${l}<br>${LN[l]}</th>`).join('')+'</tr></thead><tbody>'+
+ T.map(([c,rows])=>`<tr><td class="cat" colspan="6">${c}</td></tr>`+rows.map(([n,v])=>`<tr><td>${n}</td>`+(typeof v==='string'?`<td colspan="5">${v}</td>`:LS.map(l=>`<td class="p ${l===tl?'col-on':''}">${v[l]!=null?v[l]+' €':'–'}</td>`).join(''))+'</tr>').join('')).join('')+'</tbody>'}
+$('#lp').onclick=e=>{const b=e.target.closest('button');if(b){tl=b.dataset.l;renderT()}};renderT();
+/* strip */
+$('#strip').innerHTML=['m046','m052','m048','m053','m049','m050','m054'].map(k=>`<img src="img/${k}-s.webp" alt="Chignon réalisé au salon" loading="lazy">`).join('');
+/* bijoux */
+const N=[['m113_0','Crème','#e9d6b4'],['m113_1','Fuchsia','#e0306f'],['m113_2','Turquoise','#4bb4dc'],['m113_3','Corail','#f0704f'],['m113_4','Noir','#1c1d22']];
+$('#stage').innerHTML=N.map((n,i)=>`<img src="img/${n[0]}.webp" alt="Collier maille ${n[1].toLowerCase()} vendu au salon" class="${i?'':'on'}" loading="lazy">`).join('');
+$('#sw').innerHTML=N.map((n,i)=>`<button data-i="${i}" aria-pressed="${!i}"><i style="background:${n[2]}"></i>${n[1]}</button>`).join('');
+$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#stage img').forEach((im,j)=>im.classList.toggle('on',j===i))};
+$('#mini').innerHTML=['m114_0','m114_2','m116_0','m116_1','m126_0','m126_1','m114_1','m116_2'].map(k=>`<img src="img/${k}-s.webp" alt="Bijou vendu au salon" loading="lazy">`).join('');
+/* résa */
+const days=[];const now=new Date();for(let i=0;i<14&&days.length<9;i++){const d=new Date(now);d.setDate(now.getDate()+i);days.push(d)}
+let sd=null,sh=null;
+$('#days').innerHTML=days.map((d,i)=>{const op=HR[d.getDay()].length>0;return `<button data-i="${i}" ${op?'':'disabled'}>${DN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
+function slots(){const d=days[sd];const t=HR[d.getDay()];let out=[];const nowm=new Date().getHours()*60+new Date().getMinutes();const today=d.toDateString()===new Date().toDateString();
+ for(const [a,b,c,e] of t){for(let m=a*60+b;m<=c*60+e-60;m+=30){if(today&&m<nowm+60)continue;out.push(m)}}
+ $('#slots').innerHTML=out.length?out.map(m=>`<button data-m="${m}">${f2(Math.floor(m/60),m%60)}</button>`).join(''):'<p class="note" style="color:#a9a399">Plus de créneau ce jour-là.</p>'}
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sd=+b.dataset.i;sh=null;document.querySelectorAll('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=days[sd];$('#rd').textContent=DN[d.getDay()]+' '+d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0');$('#rh').textContent='–';slots()};
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;sh=+b.dataset.m;document.querySelectorAll('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rh').textContent=b.textContent};
+$('#who').innerHTML=['Peu importe','Anne-Laure','Fanny','Julie'].map((n,i)=>`<button aria-pressed="${!i}">${n}</button>`).join('');
+$('#who').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#who button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rw').textContent=b.textContent};
+for(const b of document.querySelectorAll('#days button:not([disabled])')){b.click();if(document.querySelector('#slots button'))break}
+$('#rf').onsubmit=e=>{e.preventDefault();if(sh==null){toast('Choisissez d\'abord une heure');return}toast('Démonstration : votre demande n\'est envoyée nulle part')};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+})();
+</script>
+</body>
+</html>
