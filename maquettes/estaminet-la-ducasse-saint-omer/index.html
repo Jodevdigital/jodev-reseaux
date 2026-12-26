@@ -166,6 +166,52 @@ nav .pill{height:40px;padding:0 18px;font-size:14px}
 .recap{margin-top:18px;font-size:14.5px;color:var(--mut)}
 .resa .note{color:var(--dim)}
 
+
+/* palmarès en scène */
+.pal{position:relative;height:calc(4*100vh + 100vh);background:#0a0706}
+.pal .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.pal .ph{position:relative;overflow:hidden}
+.pal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s var(--ease),transform 6s linear}
+.pal .ph img.on{opacity:1;transform:scale(1)}
+.pal .ph img.fit{object-fit:contain;background:#000;padding:8%}
+.pal .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#0a0706);pointer-events:none}
+.pal .tx{position:relative;padding:0 max(40px,calc(50vw - 640px)) 0 70px;display:flex;flex-direction:column;justify-content:center}
+.pal .yr{font-family:Fraunces,serif;font-weight:300;font-size:min(15vw,220px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(229,104,44,.55);letter-spacing:-.04em}
+.pal .sw{transition:opacity .4s var(--ease),transform .6s var(--ease)}.pal .sw.out{opacity:0;transform:translateY(14px)}
+.pal .rank{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);font-weight:600;margin-top:34px}
+.pal h3{font-family:Fraunces,serif;font-weight:300;font-size:clamp(40px,4vw,64px);line-height:1.02;margin-top:12px}
+.pal p.w{color:var(--mut);margin-top:16px;max-width:40ch}
+.pal ol{list-style:none;margin-top:46px;border-top:1px solid var(--line)}
+.pal ol li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--dim);transition:color .4s}
+.pal ol li.on{color:var(--paper)}
+.pal ol li i{font-style:normal;color:var(--ember);opacity:0;transition:opacity .4s}.pal ol li.on i{opacity:1}
+.pal .top{position:absolute;left:70px;top:104px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);font-weight:600}
+/* récit */
+.story{padding:150px 0 70px}
+.story p{font-family:Fraunces,serif;font-weight:300;font-size:clamp(30px,3.4vw,54px);line-height:1.2;max-width:24ch;letter-spacing:-.01em}
+.story .w{color:rgba(243,235,223,.16);transition:color .5s}.story .w.lit{color:var(--paper)}
+.story .pic{display:inline-block;width:1.7em;height:1.05em;vertical-align:-.16em;margin:0 .08em;border-radius:999px;overflow:hidden;background:#2a1d17;transform:scale(.6);opacity:.3;transition:transform .7s var(--ease),opacity .7s}
+.story .pic.lit{transform:none;opacity:1}.story .pic img{width:100%;height:100%;object-fit:cover}
+/* bandeau */
+.bandw{overflow:hidden;padding:50px 0}
+.band{overflow:hidden;padding:30px 0;transform:rotate(-2.2deg);margin:0 -3vw;background:var(--ember);color:#1a0d07}
+.band .tr{display:flex;gap:28px;width:max-content;animation:mq 46s linear infinite;align-items:center}
+.band span{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,3vw,46px);white-space:nowrap}
+.band img{width:96px;height:64px;object-fit:cover;border-radius:999px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.brandxl{font-family:Fraunces,serif;font-weight:300;font-size:min(17vw,250px);line-height:.85;letter-spacing:-.04em;color:#2c1f19;margin-top:80px;white-space:nowrap}
+@media (max-width:960px){
+ .pal{height:calc(4*90vh + 100svh)}
+ .pal .stick{height:100svh;grid-template-columns:1fr;grid-template-rows:46svh 1fr}
+ .pal .ph:after{background:linear-gradient(0deg,#0a0706,transparent 40%)}
+ .pal .tx{padding:0 20px calc(90px + env(safe-area-inset-bottom));justify-content:flex-start}
+ .pal .yr{font-size:84px;margin-top:-30px;position:relative}
+ .pal .rank{margin-top:14px}.pal h3{font-size:31px}.pal p.w{font-size:14.5px;margin-top:10px}
+ .pal ol{display:none}.pal .top{left:20px;top:80px;z-index:2;color:#fff}
+ .story{padding:96px 0 40px}.story p{font-size:29px}
+ .band{padding:20px 0}.band img{width:70px;height:46px}
+ .brandxl{font-size:18vw;margin-top:50px}
+}
 footer{border-top:1px solid var(--line);padding:90px 0 40px}
 footer .g{display:grid;grid-template-columns:4fr 3fr 3fr 4fr;gap:40px}
 footer .logo{background:var(--paper);border-radius:3px;padding:14px;width:200px}
@@ -233,12 +279,10 @@ footer .legal{margin-top:80px;font-size:12.5px;color:var(--dim);display:flex;jus
  </div>
 </section>
 
-<section class="intro">
+<section class="intro story">
  <div class="wrap">
-  <div class="g rv">
-   <div class="lab">La maison</div>
-   <h2 class="fr">Christophe Douette-Leroy tient l'estaminet de la place de la Ghière. <span>Une cheminée où grillent les viandes, des terrines primées, et une salle pleine d'objets et de souvenirs.</span></h2>
-  </div>
+  <div class="lab" style="margin-bottom:30px">La maison</div>
+  <p id="story">Place de la Ghière, [feu] Christophe Douette-Leroy fait griller les viandes au feu de bois, prépare des terrines [rillettes] que les jurys ont primées, sert le Picon [picon] dans une salle pleine d'objets chinés [salle] au bord du canal du Haut-Pont. [terrasse]</p>
   <div class="facts rv">
    <div><b>98 %</b><span>de recommandations sur Facebook, pour 202 avis</span></div>
    <div><b>90</b><span>couverts, et une salle de séminaire</span></div>
@@ -248,18 +292,15 @@ footer .legal{margin-top:80px;font-size:12.5px;color:var(--dim);display:flex;jus
  </div>
 </section>
 
-<section class="prix" id="prix">
- <div class="wrap g">
-  <figure class="rv"><img src="img/rillettes.jpg" alt="Les rillettes de La Ducasse posées devant la cheminée"><figcaption>Les rillettes de la Ducasse, devant la cheminée</figcaption></figure>
-  <div>
-   <div class="lab">Fait maison, et primé</div>
-   <h2 class="fr">Des terrines que les jurys ont remarquées</h2>
-   <p class="lead">Grillades au feu de bois, plats régionaux, plats végétariens, carte des vins et Picon. Et des charcuteries faites à l'estaminet.</p>
-   <div class="aw rv"><b>2025</b><h3>Rillettes · 1er Grand Prix d'Excellence</h3><p>Concours des rillettes, CMA d'Arras, 21 novembre 2025</p></div>
-   <div class="aw rv"><b>2025</b><h3>Pâté à la bière · Prix d'Excellence</h3><p>Festival international de la bière artisanale, Hazebrouck, 28 septembre 2025</p></div>
-   <div class="aw rv"><b>2025</b><h3>Pâté de foie · Grand Prix d'Honneur</h3><p>Foire agricole, artisanale et commerciale, Hazebrouck, 14 septembre 2025</p></div>
-   <div class="aw rv"><b>2026</b><h3>Pâté croûte · Prix d'excellence</h3><p>À la carte de Noël à emporter</p></div>
+<section class="pal" id="prix">
+ <div class="stick">
+  <div class="ph" id="pph"></div>
+  <div class="tx">
+   <div class="yr" id="pyr">2025</div>
+   <div class="sw" id="psw"><div class="rank" id="prk"></div><h3 id="pn"></h3><p class="w" id="pw"></p></div>
+   <ol id="pol"></ol>
   </div>
+  <div class="top">Fait maison, et primé</div>
  </div>
 </section>
 
@@ -273,6 +314,8 @@ footer .legal{margin-top:80px;font-size:12.5px;color:var(--dim);display:flex;jus
   </div>
  </div>
 </section>
+
+<div class="bandw"><div class="band" aria-hidden="true"><div class="tr" id="band"></div></div></div>
 
 <section class="est" id="estaminet">
  <div class="wrap head rv"><div><div class="lab">L'estaminet</div><h2 class="fr">Rideaux à carreaux, poutres<br>et objets chinés</h2></div><p>Faites glisser pour entrer : la salle, la vitrine et son cheval de manège, le coin du Racing Club de Lens, et la vitrine de Noël.</p><div class="ctl"><button type="button" id="gp" aria-label="Photos précédentes">←</button><button type="button" id="gn" aria-label="Photos suivantes">→</button></div></div>
@@ -337,6 +380,7 @@ footer .legal{margin-top:80px;font-size:12.5px;color:var(--dim);display:flex;jus
    <div><h4>Contact</h4><p><a href="tel:0391923308">03 91 92 33 08</a><br>laducasse62500@gmail.com</p></div>
    <div><h4>Horaires</h4><ul id="hours"></ul></div>
   </div>
+  <div class="brandxl" aria-hidden="true">La Ducasse</div>
   <div class="legal"><span>Estaminet La Ducasse · Saint-Omer</span><span>Maquette réalisée par JoDev Digital avec les photos et les informations de votre page Facebook</span></div>
  </div>
 </footer>
@@ -459,6 +503,30 @@ slots();
 $('#retrait').innerHTML=days.slice(0,4).map(x=>`<option>Retrait ${JL[x.getDay()]} ${x.getDate()} ${Mo[x.getMonth()]}</option>`).join('');
 $('#fresa').onsubmit=e=>{e.preventDefault();if(!ss){say('Choisissez une heure pour la table.');return}say('Démonstration : la demande de table arriverait chez vous.')};
 })();
+
+/* ---------- palmarès ---------- */
+{const A=[['2025',"1er Grand Prix d'Excellence",'Les rillettes',"Concours des rillettes, CMA d'Arras, 21 novembre 2025",'rillettes.jpg',''],
+ ['2025',"Prix d'Excellence",'Le pâté à la bière',"Festival international de la bière artisanale, Hazebrouck, 28 septembre 2025",'pate-biere.jpg',''],
+ ['2025',"Grand Prix d'Honneur",'Le pâté de foie',"Foire agricole, artisanale et commerciale, Hazebrouck, 14 septembre 2025",'diplome-foie.jpg','fit'],
+ ['2026',"Prix d'excellence",'Le pâté croûte',"À la carte de Noël à emporter",'diplome-croute.jpg','']];
+ const sec=document.querySelector('#prix'),ph=document.querySelector('#pph'),sw=document.querySelector('#psw'),ol=document.querySelector('#pol');
+ const im=A.map(a=>{const i=new Image();i.src='img/'+a[4];i.alt=a[2]+', '+a[1];if(a[5])i.className=a[5];ph.appendChild(i);return i});
+ ol.innerHTML=A.map(a=>`<li><span>${a[2]}</span><i>${a[0]}</i></li>`).join('');const li=[...ol.children];
+ let c=-1,t;const show=i=>{if(i===c)return;const pv=c;c=i;const a=A[i];im.forEach((x,k)=>x.classList.toggle('on',k===i));li.forEach((x,k)=>x.classList.toggle('on',k===i));
+  const f=()=>{document.querySelector('#pyr').textContent=a[0];document.querySelector('#prk').textContent=a[1];document.querySelector('#pn').textContent=a[2];document.querySelector('#pw').textContent=a[3];sw.classList.remove('out')};
+  if(pv<0)return f();sw.classList.add('out');clearTimeout(t);t=setTimeout(f,360)};
+ let r=0;const on=()=>{if(r)return;r=requestAnimationFrame(()=>{r=0;const b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;const p=Math.min(.9999,Math.max(0,-b.top/tot));show(Math.floor(p*A.length))})};
+ addEventListener('scroll',on,{passive:true});show(0);on()}
+/* ---------- récit mot par mot ---------- */
+{const st=document.querySelector('#story');
+ st.innerHTML=st.textContent.split(/(\[[a-z-]+\])/).map(part=>{const m=part.match(/^\[([a-z-]+)\]$/);if(m)return `<span class="pic"><img src="img/${m[1]}.jpg" alt="" loading="lazy"></span>`;
+  return part.split(/(\s+)/).map(w=>w.trim()?`<span class="w">${w}</span>`:w).join('')}).join('');
+ const ws=[...st.querySelectorAll('.w,.pic')];let r2=0;
+ const lit=()=>{r2=0;const r=st.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h*.82-r.top)/(r.height+h*.25)));const n=Math.round(p*ws.length);ws.forEach((w,k)=>w.classList.toggle('lit',k<n))};
+ addEventListener('scroll',()=>{if(!r2)r2=requestAnimationFrame(lit)},{passive:true});lit()}
+/* ---------- bandeau ---------- */
+{const W=[['Carbonnade à la flamande','salle'],['Potjevleesch maison','feu'],['Camembert rôti au feu de bois','vitrine'],['Tarte au chuque','plafond'],['Suprême de poulet fermier de Licques au maroilles','salle-pleine'],['Picon','picon']];
+ const one=W.map(w=>`<span>${w[0]}</span><img src="img/${w[1]}.jpg" alt="" loading="lazy">`).join('');document.querySelector('#band').innerHTML=one+one}
 </script>
 </body>
 </html>
