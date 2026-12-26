@@ -9,8 +9,8 @@
 <meta name="description" content="A&M Restaurant à Douai : cuisine maison, frites fraîches, burgers, espace fléchettes connectées et jeux. 9 rue de la Massue. Réservation conseillée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Cormorant+SC:wght@500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -25,49 +25,41 @@
   <a class="btn btn-gold sm" href="#reserver">Réserver</a>
 </header>
 
-<section class="hero" aria-label="La salle">
-  <picture>
-    <source media="(max-width:760px)" srcset="img/salle-m.webp">
-    <img src="img/salle.webp" alt="La salle d'A&amp;M Restaurant : tables en bois, miroirs ronds en corde, suspensions dorées" width="1448" height="1086" fetchpriority="high">
-  </picture>
-  <div class="hero-txt">
-    <p class="addr">9 rue de la Massue · Douai</p>
-    <h1>A&amp;M Restaurant</h1>
-    <p class="fbg">Food <i></i> Beer <i></i> Game</p>
-    <p class="status" id="status" aria-live="polite">&nbsp;</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="#reserver">Réserver une table</a>
-      <a class="btn btn-line" href="#carte">Voir la carte</a>
+<section class="show" id="plats" aria-label="Nos plats">
+  <div class="show-pin">
+    <p class="word" id="word" aria-hidden="true">PLANCHE</p>
+    <div class="show-txt">
+      <h1 class="kick">A&amp;M Restaurant <span>· 9 rue de la Massue, Douai</span></h1>
+      <p class="status" id="status" aria-live="polite">&nbsp;</p>
+      <p class="num"><b id="sn">01</b> / 06</p>
+      <h2 class="dname" id="sname">Planche <em>mixte</em></h2>
+      <p class="ddesc" id="sdesc">Charcuteries et fromages, à partager à deux.</p>
+      <p class="dprice"><b id="sprice">18,90 €</b><span>Frites fraîches maison et salade avec chaque plat</span></p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#reserver">Réserver une table</a>
+        <a class="btn btn-line" href="#carte">Toute la carte</a>
+      </div>
     </div>
+    <div class="plate-wrap" id="plate"><img class="plate on" src="img/d-a103.webp" srcset="img/d-a103-m.webp 560w, img/d-a103.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900"><img class="plate" src="img/d-a102.webp" srcset="img/d-a102-m.webp 560w, img/d-a102.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900"><img class="plate" src="img/d-a106.webp" srcset="img/d-a106-m.webp 560w, img/d-a106.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900" loading="lazy"><img class="plate" src="img/d-a105.webp" srcset="img/d-a105-m.webp 560w, img/d-a105.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900" loading="lazy"><img class="plate" src="img/d-a060.webp" srcset="img/d-a060-m.webp 560w, img/d-a060.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900" loading="lazy"><img class="plate" src="img/d-a109.webp" srcset="img/d-a109-m.webp 560w, img/d-a109.webp 900w" sizes="(max-width:760px) 86vw, 64vh" alt="" width="900" height="900" loading="lazy"></div>
+    <ol class="rail" id="rail"><li><button type="button" data-i="0"><span>01</span>Planche mixte</button></li><li><button type="button" data-i="1"><span>02</span>Camembert rôti aux herbes</button></li><li><button type="button" data-i="2"><span>03</span>Burrata et légumes frais</button></li><li><button type="button" data-i="3"><span>04</span>Tournedos de filet de bœuf</button></li><li><button type="button" data-i="4"><span>05</span>A&M Signature</button></li><li><button type="button" data-i="5"><span>06</span>Panna cotta du verger</button></li></ol>
+    <a class="rating" href="#avis"><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>172 avis Google</span></a>
   </div>
-  <a class="rating" href="#avis"><b>5,0</b><span class="stars" aria-hidden="true"><svg viewBox="0 0 100 20"><use href="#st" x="0" width="20" height="20"/><use href="#st" x="20" width="20" height="20"/><use href="#st" x="40" width="20" height="20"/><use href="#st" x="60" width="20" height="20"/><use href="#st" x="80" width="20" height="20"/></svg></span><span>172 avis Google</span></a>
+  <script type="application/json" id="dishes">[{"img": "a103", "n1": "Planche", "n2": "mixte", "d": "Charcuteries et fromages, à partager à deux.", "p": "18,90", "c": "#d9a52b", "w": "PLANCHE"}, {"img": "a102", "n1": "Camembert", "n2": "rôti aux herbes", "d": "Au four, avec son pain grillé à l'ail, à tremper.", "p": "11,90", "c": "#e2b55a", "w": "CAMEMBERT"}, {"img": "a106", "n1": "Burrata", "n2": "et légumes frais", "d": "Pesto, pignons et légumes rôtis.", "p": "13,90", "c": "#8fb46a", "w": "BURRATA"}, {"img": "a105", "n1": "Tournedos", "n2": "de filet de bœuf", "d": "Beurre maître d'hôtel maison, frites fraîches et salade.", "p": "22,90", "c": "#d9873a", "w": "TOURNEDOS"}, {"img": "a060", "n1": "A&amp;M", "n2": "Signature", "d": "Buns frais, haché de bœuf, fromage aux poivres, lard (halal ou non), pickles d'oignons rouges, sauce poivre maison.", "p": "17,90", "c": "#d8463f", "w": "SIGNATURE"}, {"img": "a109", "n1": "Panna cotta", "n2": "du verger", "d": "Coulis et framboises fraîches. Desserts faits maison.", "p": "7,00", "c": "#e26b8a", "w": "DESSERT"}]</script>
 </section>
 
-<section class="table" id="table" aria-label="La table : nos plats en photo">
-  <div class="table-pin">
-    <div class="table-head">
-      <h2>À table</h2>
-      <p>Tout est fait maison, avec des frites fraîches et une salade à chaque assiette.</p>
-    </div>
-    <div class="track" id="track">
-      <figure class="dish" data-cat="Entrée à partager"><img src="img/t-a104.webp" alt="Houmous maison et pain grillé" width="749" height="1000"><figcaption><b>Houmous maison</b><span>Pain grillé, huile d'olive, paprika</span><em>7,90 €</em></figcaption></figure>
-      <figure class="dish wide" data-cat="Entrée à partager"><img src="img/t-a059.webp" alt="Guacamole maison et chips de maïs" width="1333" height="1000"><figcaption><b>Guacamole maison</b><span>Et sa corbeille de chips de maïs</span><em>8,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="Entrée à partager"><img src="img/t-a102.webp" alt="Camembert rôti aux herbes et tranches de pain" width="750" height="1000"><figcaption><b>Camembert rôti aux herbes</b><span>À tremper, pain grillé à l'ail</span><em>11,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="Entrée à partager"><img src="img/t-a103.webp" alt="Planche mixte de charcuteries et fromages" width="750" height="1000"><figcaption><b>Planche mixte</b><span>Charcuteries et fromages, pour 2</span><em>18,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="À l'assiette"><img src="img/t-a106.webp" alt="Burrata et ses légumes frais" width="750" height="1000"><figcaption><b>Burrata et ses légumes frais</b><span>Pesto, pignons, légumes rôtis</span><em>13,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="À l'assiette"><img src="img/t-a067.webp" alt="Salade César au poulet pané" width="750" height="1000"><figcaption><b>Salade César</b><span>Poulet pané maison, copeaux de parmesan</span><em>11,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="Viande"><img src="img/t-a105.webp" alt="Pièce de bœuf, beurre maître d'hôtel et frites fraîches" width="750" height="1000"><figcaption><b>Tournedos de filet de bœuf</b><span>Beurre maître d'hôtel maison, frites fraîches</span><em>22,90 €</em></figcaption></figure>
-      <figure class="dish sq" data-cat="Burger"><img src="img/t-a060.webp" alt="Burger maison au lard et fromage fondu" width="1000" height="1000"><figcaption><b>Les burgers maison</b><span>Signature, Gourmand ou Veggie Martino</span><em>dès 15,90 €</em></figcaption></figure>
-      <figure class="dish" data-cat="Dessert maison"><img src="img/t-a109.webp" alt="Panna cotta aux fruits rouges en verrine" width="750" height="1000"><figcaption><b>Panna cotta du verger</b><span>Coulis et framboises fraîches</span><em>7,00 €</em></figcaption></figure>
-      <figure class="dish" data-cat="Au bar"><img src="img/t-a061.webp" alt="Cocktail rose en coupe" width="750" height="1000"><figcaption><b>Les cocktails</b><span>Et les bières, côté Beer</span><em>au bar</em></figcaption></figure>
-    </div>
-    <div class="table-foot">
-      <span id="cat">Entrée à partager</span>
-      <span class="bar"><i id="prog"></i></span>
-      <span id="count">01 / 10</span>
-    </div>
-  </div>
+<section class="fbg-band" aria-label="La salle">
+  <img class="bg" src="img/salle.webp" srcset="img/salle-m.webp 1086w, img/salle.webp 1448w" sizes="100vw" alt="La salle d'A&amp;M Restaurant : tables en bois, miroirs ronds en corde, suspensions dorées" width="1448" height="1086" loading="lazy">
+  <h2 class="fbg-title"><span>Food.</span> <span>Beer.</span> <span>Game.</span></h2>
+  <img class="fl f1" src="img/r-a105.webp" alt="" width="240" height="240" loading="lazy">
+  <img class="fl f2" src="img/r-a061.webp" alt="" width="240" height="240" loading="lazy">
+  <img class="fl f3" src="img/r-a005.webp" alt="" width="240" height="240" loading="lazy">
 </section>
+
+<section class="story" aria-label="L'esprit A&amp;M">
+  <p class="wrap story-txt" id="story">Ici, tout est fait maison, des frites fraîches <img src="img/r-a105.webp" alt="" width="240" height="240" loading="lazy"> jusqu'aux desserts. Cuisine locale, produits frais. Contre le mur de briques, trois cibles de fléchettes connectées <img src="img/r-a005.webp" alt="" width="240" height="240" loading="lazy"> attendent la revanche. Un cocktail <img src="img/r-a061.webp" alt="" width="240" height="240" loading="lazy"> au bar, et une ambiance fun et conviviale, le midi comme le soir.</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>Food · Beer · Game · 9 rue de la Massue · Douai · Fait maison · </span><span>Food · Beer · Game · 9 rue de la Massue · Douai · Fait maison · </span></div></div>
 
 <section class="carte" id="carte">
   <div class="wrap">
@@ -79,20 +71,20 @@
       <div class="grp">
         <h3>Entrées <small>seul ou à partager</small></h3>
         <ul>
-          <li><span>Houmous maison</span><b>7,90</b></li>
-          <li><span>Guacamole maison</span><b>8,90</b></li>
-          <li><span>Camembert rôti aux herbes</span><b>11,90</b></li>
-          <li><span>Planche mixte <small>pour 2 personnes</small></span><b>18,90</b></li>
+          <li data-img="img/t-a104-m.webp"><span>Houmous maison</span><b>7,90</b></li>
+          <li data-img="img/t-a059-m.webp"><span>Guacamole maison</span><b>8,90</b></li>
+          <li data-img="img/t-a102-m.webp"><span>Camembert rôti aux herbes</span><b>11,90</b></li>
+          <li data-img="img/t-a103-m.webp"><span>Planche mixte <small>pour 2 personnes</small></span><b>18,90</b></li>
         </ul>
         <h3>À l'assiette</h3>
         <ul>
-          <li><span>Burrata et ses légumes frais</span><b>13,90</b></li>
+          <li data-img="img/t-a106-m.webp"><span>Burrata et ses légumes frais</span><b>13,90</b></li>
           <li><span>Avocat gourmand au thon</span><b>12,90</b></li>
-          <li><span>Salade César</span><b>11,90</b></li>
+          <li data-img="img/t-a067-m.webp"><span>Salade César</span><b>11,90</b></li>
         </ul>
         <h3>Viandes</h3>
         <ul>
-          <li><span>Tournedos de filet de bœuf <small>beurre maître d'hôtel maison</small></span><b>22,90</b></li>
+          <li data-img="img/t-a105-m.webp"><span>Tournedos de filet de bœuf <small>beurre maître d'hôtel maison</small></span><b>22,90</b></li>
           <li><span>Bavette de bœuf</span><b>18,90</b></li>
           <li><span>Escalope forestière</span><b>16,90</b></li>
         </ul>
@@ -105,7 +97,7 @@
       <div class="grp">
         <h3>Burgers</h3>
         <ul>
-          <li><span>A&amp;M Signature <small>buns frais, haché de bœuf, fromage aux poivres, lard (halal ou non), salade, pickles d'oignons rouges maison, sauce poivre maison</small></span><b>17,90</b></li>
+          <li data-img="img/t-a060-m.webp"><span>A&amp;M Signature <small>buns frais, haché de bœuf, fromage aux poivres, lard (halal ou non), salade, pickles d'oignons rouges maison, sauce poivre maison</small></span><b>17,90</b></li>
           <li><span>Le Gourmand <small>buns sésame, filet de poulet pané maison, guacamole maison, fromage au pesto rouge, salade, oignons frits, pickles de poivrons maison</small></span><b>16,90</b></li>
           <li><span>Le Veggie Martino <small>crème ciboulette, salade, tomate, pickles d'oignons rouges, halloumi grillé, miel</small></span><b>15,90</b></li>
         </ul>
@@ -113,7 +105,7 @@
         <ul>
           <li><span>Délice pistache framboise</span><b>8,00</b></li>
           <li><span>Crème brûlée vanille</span><b>6,00</b></li>
-          <li><span>Panna cotta du verger</span><b>7,00</b></li>
+          <li data-img="img/t-a109-m.webp"><span>Panna cotta du verger</span><b>7,00</b></li>
           <li><span>Dame blanche</span><b>8,90</b></li>
           <li><span>Banana Philip</span><b>9,90</b></li>
         </ul>
@@ -228,14 +220,15 @@
 </section>
 
 <footer class="foot">
+  <p class="giant" aria-hidden="true">A&amp;M</p>
   <img src="img/logo.png" alt="" width="600" height="600" loading="lazy">
   <p>A&amp;M Restaurant · Food, Beer, Game · 9 rue de la Massue, 59500 Douai</p>
   <p class="demo">Maquette de démonstration réalisée par JoDev Digital avec les photos et les informations publiques du restaurant. Le formulaire n'envoie rien.</p>
 </footer>
 
+<img class="peek" id="peek" alt="" width="300" height="400">
 <a class="mbar" id="mbar" href="#reserver">Réserver une table</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z" fill="currentColor"/></symbol></svg>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

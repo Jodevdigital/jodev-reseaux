@@ -63,67 +63,100 @@
   const top = $('#top');
   const onHead = () => top.classList.toggle('solid', scrollY > innerHeight * .6);
 
-  /* ---------- La table : travelling horizontal ---------- */
-  const sec = $('#table'), track = $('#track'), dishes = [...track.children];
-  const head = sec.querySelector('.table-head');
-  const cat = $('#cat'), count = $('#count'), prog = $('#prog');
-  let D = 0, x0 = 0, cur = 0, tgt = 0, secTop = 0, raf = 0, active = -1;
-
-  function layout() {
-    const W = innerWidth;
-    const f = dishes[0].getBoundingClientRect().width, l = dishes[dishes.length - 1].getBoundingClientRect().width;
-    const startC = W < 760 ? W * .5 : W * .62;
-    track.style.paddingLeft = (startC - f / 2) + 'px';
-    track.style.paddingRight = (W / 2 - l / 2) + 'px';
-    D = Math.max(0, track.scrollWidth - W);
-    sec.style.setProperty('--h', (D + innerHeight) + 'px');
-    secTop = sec.getBoundingClientRect().top + scrollY;
-    tgt = target(); cur = tgt; paint();
+  /* ---------- Vitrine des plats : un plat par palier de défilement ---------- */
+  const show = $('#plats'), D = JSON.parse($('#dishes').textContent);
+  const plates = [...document.querySelectorAll('.plate')], railB = [...document.querySelectorAll('#rail button')];
+  const word = $('#word'), sn = $('#sn'), sname = $('#sname'), sdesc = $('#sdesc'), sprice = $('#sprice');
+  let cur = 0;
+  function setDish(i) {
+    if (i === cur) return;
+    const prev = cur; cur = i;
+    plates[prev].classList.remove('on'); plates[prev].classList.add('out');
+    setTimeout(() => plates[prev].classList.remove('out'), 900);
+    plates[i].classList.add('on');
+    const d = D[i];
+    show.style.setProperty('--acc', d.c);
+    sn.textContent = pad(i + 1);
+    sname.innerHTML = `${d.n1} <em>${d.n2}</em>`;
+    sdesc.textContent = d.d;
+    sprice.textContent = d.p + ' €';
+    word.textContent = d.w;
+    [sname, sdesc, sprice].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+    railB.forEach((b, k) => b.classList.toggle('on', k === i));
   }
-  const target = () => -Math.min(D, Math.max(0, scrollY - secTop));
-
-  function paint() {
-    track.style.transform = `translate3d(${cur.toFixed(1)}px,0,0)`;
-    const W = innerWidth, mid = W / 2;
-    let best = 0, bd = 1e9;
-    dishes.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const c = r.left + r.width / 2;
-      const d = Math.abs(c - mid) / W;
-      if (d < bd) { bd = d; best = i; }
-      const k = Math.min(d / .55, 1);
-      el.style.setProperty('--s', (1 - k * .16).toFixed(3));
-      el.style.setProperty('--b', (1 - k * .6).toFixed(3));
-      el.style.setProperty('--o', Math.max(0, Math.min(1, (.2 - d) / .08)).toFixed(2));
-    });
-    head.style.opacity = Math.max(0, 1 - (-cur) / (innerWidth * .35)).toFixed(2);
-    prog.style.width = (D ? (-cur / D) * 100 : 0) + '%';
-    if (best !== active) {
-      active = best;
-      cat.textContent = dishes[best].dataset.cat;
-      count.textContent = `${pad(best + 1)} / ${pad(dishes.length)}`;
+  show.style.setProperty('--acc', D[0].c); railB[0].classList.add('on');
+  function onShow() {
+    const r = show.getBoundingClientRect(), span = show.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    const f = p * D.length, i = Math.min(D.length - 1, Math.floor(f));
+    setDish(i);
+    const local = f - i;
+    if (!RM) {
+      word.style.setProperty('--wx', ((0.5 - local) * 18).toFixed(2) + 'vw');
+      plates[cur].style.setProperty('--r', ((local - .5) * 40).toFixed(1) + 'deg');
     }
   }
-  function loop() {
-    cur += (tgt - cur) * (RM ? 1 : .12);
-    if (Math.abs(tgt - cur) < .3) cur = tgt;
-    paint();
-    raf = cur !== tgt ? requestAnimationFrame(loop) : 0;
+  railB.forEach((b, k) => b.addEventListener('click', () => {
+    const span = show.offsetHeight - innerHeight;
+    scrollTo({ top: show.offsetTop + span * (k + .5) / D.length, behavior: RM ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- Salle : léger parallaxe ---------- */
+  const band = $('.fbg-band'), bg = band.querySelector('.bg'), fls = [...band.querySelectorAll('.fl')];
+  function onBand() {
+    if (RM) return;
+    const r = band.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+    bg.style.setProperty('--py', (k * -40).toFixed(1) + 'px');
+    fls.forEach((f, j) => f.style.setProperty('--fy', (k * (90 + j * 60)).toFixed(1) + 'px'));
   }
+
+  /* ---------- Récit qui s'allume mot par mot ---------- */
+  const story = $('#story');
+  const parts = [];
+  [...story.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+        const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; frag.appendChild(sp); parts.push(sp);
+      });
+      n.replaceWith(frag);
+    } else parts.push(n);
+  });
+  function onStory() {
+    const r = story.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .78 - r.top) / (r.height + innerHeight * .25)));
+    const n = RM ? parts.length : Math.round(p * parts.length);
+    parts.forEach((el, k) => el.classList.toggle('lit', k < n));
+  }
+
+  /* ---------- Carte : aperçu photo au survol ---------- */
+  const peek = $('#peek');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.grp li[data-img]').forEach(li => {
+      li.addEventListener('mouseenter', () => { peek.src = li.dataset.img; peek.classList.add('on'); });
+      li.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    });
+    let lx = 0;
+    addEventListener('mousemove', e => {
+      peek.style.setProperty('--x', (e.clientX + 24) + 'px');
+      peek.style.setProperty('--y', (e.clientY - 140) + 'px');
+      peek.style.setProperty('--rt', Math.max(-8, Math.min(8, (e.clientX - lx) * .4)).toFixed(1) + 'deg');
+      lx = e.clientX;
+    }, { passive: true });
+  }
+
+  let tick = 0;
   function onScroll() {
-    onHead();
-    tgt = target();
-    if (!raf) raf = requestAnimationFrame(loop);
+    if (tick) return;
+    tick = requestAnimationFrame(() => { tick = 0; onHead(); onShow(); onBand(); onStory(); });
   }
   addEventListener('scroll', onScroll, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  let loaded = 0;
-  dishes.forEach(el => {
-    const img = el.querySelector('img');
-    if (img.complete) loaded++; else img.addEventListener('load', () => { if (++loaded === dishes.length) layout(); }, { once: true });
-  });
-  layout(); onHead();
-  addEventListener('load', layout);
+  addEventListener('resize', onScroll);
+  onHead(); onShow(); onBand(); onStory();
 
   /* ---------- Réservation (démo, rien n'est envoyé) ---------- */
   const rd = $('#rd'), svc = $('#svc'), rh = $('#rh'), msg = $('#msg');
@@ -188,5 +221,5 @@
     es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
     mbar.classList.toggle('hide', seen.size > 0);
   }, { threshold: .15 });
-  io.observe($('.hero')); io.observe($('#reserver'));
+  io.observe($('.show-pin')); io.observe($('#reserver'));
 })();
