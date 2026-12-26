@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Signature · Restaurant sous les voûtes · Arras</title>
+<meta name="description" content="La Signature, restaurant de cuisine française dans une cave voûtée en briques, rue des Rapporteurs à Arras. Carte Brasserie le midi, viandes maturées selon arrivage.">
+<meta name="theme-color" content="#15110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#15110d;--cave:#1f1914;--brique:#b4613b;--brique2:#d98a5c;--creme:#f0e4ce;--ardoise:#343f43;--gris:#a89a86;--w:min(1240px,92vw)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--nuit);color:var(--creme);font:400 17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.wrap{width:var(--w);margin:0 auto}
+.lab{font:600 12px/1 "Work Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--brique2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:3px;font:600 15px "Work Sans";text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--creme);color:var(--nuit)}
+.btn.p:hover{background:#fff}
+.btn.g{border-color:rgba(240,228,206,.45);color:var(--creme);background:transparent}
+.btn.g:hover{background:rgba(240,228,206,.1)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;transition:background .3s}
+header.sc{background:rgba(21,17,13,.86);backdrop-filter:blur(10px)}
+header .lg{height:44px;width:auto}
+header nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+header nav a{text-decoration:none;opacity:.85}
+header nav a:hover{opacity:1}
+header .tel{font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(240,228,206,.4);padding:9px 14px;border-radius:3px}
+
+/* hero: la cave à la lampe */
+#hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+#hero .ph{position:absolute;inset:0;background:url(img/cave3.webp) center 58%/cover}
+#hero .dark{filter:brightness(.34) saturate(.8)}
+#hero .lit{filter:brightness(1.06) saturate(1.05);-webkit-mask-image:radial-gradient(circle var(--r,340px) at var(--x,62%) var(--y,46%),#000 0,rgba(0,0,0,.75) 35%,transparent 100%);mask-image:radial-gradient(circle var(--r,340px) at var(--x,62%) var(--y,46%),#000 0,rgba(0,0,0,.75) 35%,transparent 100%)}
+#hero .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,13,.55) 0,transparent 26%,transparent 50%,rgba(21,17,13,.92) 100%)}
+#hero .in{position:absolute;left:0;right:0;bottom:0;padding:0 4vw 6vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:4vw}
+#hero .bigl{width:min(340px,70vw);height:auto;margin-bottom:18px;filter:drop-shadow(0 4px 30px rgba(0,0,0,.6))}
+#hero h1{font-size:clamp(30px,3.6vw,54px);max-width:16ch}
+#hero .sub{margin-top:14px;color:#d9ccb6;max-width:46ch}
+#hero .side{justify-self:end;text-align:right}
+#hero .st{display:inline-flex;align-items:center;gap:9px;font-size:14px;background:rgba(21,17,13,.6);border:1px solid rgba(240,228,206,.22);padding:9px 14px;border-radius:40px;margin-bottom:18px}
+#hero .st i{width:8px;height:8px;border-radius:50%;background:#8a8a8a}
+#hero .st.on i{background:#6fd38a;box-shadow:0 0 0 4px rgba(111,211,138,.18)}
+#hero .cta{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+#hero .note{margin-top:16px;font-size:13px;color:#cdbfa8}
+#hero .hint{position:absolute;top:50%;right:4vw;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,228,206,.55);writing-mode:vertical-rl}
+
+/* histoire mot à mot */
+#histoire{padding:22vh 0 18vh}
+#histoire .lab{margin-bottom:34px}
+#histoire p.big{font-family:"Bodoni Moda",serif;font-size:clamp(30px,4.4vw,66px);line-height:1.14;max-width:20ch}
+#histoire .w{color:rgba(240,228,206,.16);transition:color .35s}
+#histoire .w.on{color:var(--creme)}
+#histoire .pic{display:inline-block;width:1.5em;height:.95em;border-radius:.5em;vertical-align:-.1em;background:center/cover;margin:0 .12em;opacity:.25;transition:opacity .4s}
+#histoire .pic.on{opacity:1}
+
+/* scène des assiettes */
+#assiettes{position:relative;height:640vh}
+#assiettes .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;background:var(--bg,#1f1914);transition:background .8s}
+#assiettes .ghost{position:absolute;left:-1vw;bottom:-4vh;font-family:"Bodoni Moda",serif;font-weight:600;font-size:clamp(110px,19vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:1.2px rgba(240,228,206,.22);white-space:nowrap;pointer-events:none;transition:opacity .5s}
+#assiettes .txt{position:relative;z-index:2;padding:0 4vw 0 6vw}
+#assiettes .num{font:500 14px "Work Sans";letter-spacing:.2em;color:var(--ac,#d98a5c)}
+#assiettes h3{font-size:clamp(34px,4.2vw,64px);margin:16px 0 18px;max-width:13ch}
+#assiettes .d{color:#d8cbb4;max-width:40ch}
+#assiettes .src{margin-top:18px;font-size:13px;color:var(--gris)}
+#assiettes .idx{display:flex;gap:8px;margin-top:38px}
+#assiettes .idx button{width:38px;height:4px;border:0;background:rgba(240,228,206,.2);cursor:pointer;padding:0;border-radius:2px;transition:background .3s}
+#assiettes .idx button.on{background:var(--ac,#d98a5c)}
+#assiettes .plate{position:relative;height:78svh;margin-right:4vw}
+#assiettes .plate figure{position:absolute;inset:0;border-radius:4px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+#assiettes .plate figure.on{clip-path:inset(0 0 0 0)}
+#assiettes .plate figure.out{clip-path:inset(0 0 100% 0)}
+#assiettes .plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+#assiettes .plate figure.on img{transform:scale(1)}
+
+/* marquee */
+.bandw{overflow:hidden;padding:7vh 0;background:var(--nuit)}
+.band{transform:rotate(-3deg);background:var(--brique);color:var(--nuit);padding:18px 0;margin:0 -4vw;white-space:nowrap}
+.bt{display:inline-flex;align-items:center;gap:28px;animation:mq 34s linear infinite;font:500 clamp(24px,3vw,40px) "Bodoni Moda",serif}
+.bt span{display:inline-flex;align-items:center;gap:28px}
+.bt b{width:9px;height:9px;border-radius:50%;background:var(--nuit);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* carte */
+#carte{padding:16vh 0 12vh}
+#carte .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+#carte h2{font-size:clamp(40px,5vw,76px)}
+#carte .tabs{display:flex;gap:6px;background:#241d17;padding:5px;border-radius:4px}
+#carte .tabs button{border:0;background:transparent;color:var(--creme);font:500 15px "Work Sans";padding:11px 18px;border-radius:3px;cursor:pointer}
+#carte .tabs button.on{background:var(--creme);color:var(--nuit)}
+#carte .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5vw}
+#carte .pane{display:none}
+#carte .pane.on{display:grid}
+#carte h4{font:600 12px "Work Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--brique2);padding-bottom:14px;border-bottom:1px solid rgba(240,228,206,.16);margin-bottom:10px}
+#carte li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(240,228,206,.1);font-size:16px}
+#carte li em{font-style:normal;white-space:nowrap;color:var(--creme);font-weight:600}
+#carte li span{color:#e2d6c1}
+#carte .foot{margin-top:34px;color:var(--gris);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#carte .foot a{color:var(--brique2)}
+
+/* la cave */
+#cave{padding:10vh 0 14vh}
+#cave .top{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:46px}
+#cave h2{font-size:clamp(40px,5vw,76px)}
+#cave .top p{color:#d8cbb4;max-width:44ch}
+#cave .gal{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:34vw 22vw;gap:12px}
+#cave .gal div{background:center/cover;border-radius:3px}
+#cave .gal .a{grid-row:span 2}
+#cave .gal .d{grid-column:span 2}
+
+/* réservation démo */
+#resa{padding:14vh 0;background:var(--ardoise)}
+#resa .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:start}
+#resa h2{font-size:clamp(40px,5vw,72px)}
+#resa .grid>div>p{color:#d7dcdc;margin-top:18px;max-width:40ch}
+#resa .hrs{margin-top:34px;border-top:1px solid rgba(240,228,206,.18)}
+#resa .hrs div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(240,228,206,.12);font-size:15px}
+#resa .hrs div.today{color:#fff;font-weight:600}
+#resa .hrs div span:last-child{color:#dfe4e4}
+#resa form{display:grid;gap:22px}
+#resa .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#resa label{display:block;font:600 12px "Work Sans";letter-spacing:.14em;text-transform:uppercase;color:#c8d0d0;margin-bottom:9px}
+#resa input,#resa select{width:100%;font:500 16px "Work Sans";color:var(--creme);background:rgba(0,0,0,.18);border:1px solid rgba(240,228,206,.25);border-radius:3px;padding:14px;appearance:none;-webkit-appearance:none}
+#resa input:focus,#resa select:focus{outline:2px solid var(--brique2);outline-offset:1px}
+#resa .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#resa .days button{border:1px solid rgba(240,228,206,.25);background:transparent;color:var(--creme);border-radius:3px;padding:10px 0;font:500 13px "Work Sans";cursor:pointer;line-height:1.3}
+#resa .days button b{display:block;font:600 18px "Work Sans"}
+#resa .days button.on{background:var(--creme);color:var(--nuit);border-color:var(--creme)}
+#resa .days button:disabled{opacity:.3;cursor:not-allowed}
+#resa .slots{display:flex;flex-wrap:wrap;gap:8px}
+#resa .slots button{border:1px solid rgba(240,228,206,.25);background:transparent;color:var(--creme);border-radius:30px;padding:9px 15px;font:500 14px "Work Sans";cursor:pointer}
+#resa .slots button.on{background:var(--brique);border-color:var(--brique);color:#fff}
+#resa .slots .gp{width:100%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c8d0d0;margin-top:4px}
+#resa .cnt{display:flex;align-items:center;gap:14px}
+#resa .cnt button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(240,228,206,.35);background:transparent;color:var(--creme);font-size:22px;cursor:pointer}
+#resa .cnt output{font:600 24px "Work Sans";min-width:3ch;text-align:center}
+#resa .sum{font-size:15px;color:#e3e7e7;min-height:1.6em}
+#resa .demo{font-size:13px;color:#b8c2c2}
+
+/* infos + footer */
+#infos{padding:14vh 0 8vh}
+#infos .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
+#infos h4{font:600 12px "Work Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--brique2);margin-bottom:14px}
+#infos p{color:#ddd0ba}
+#infos .rv{font-family:"Bodoni Moda",serif;font-size:42px;line-height:1;color:var(--creme)}
+footer{padding:4vh 0 3vh;overflow:hidden}
+footer .brandxl{font-family:"Bodoni Moda",serif;font-weight:500;font-size:min(15.5vw,236px);line-height:.85;letter-spacing:-.03em;color:#2a221b;white-space:nowrap;text-align:center}
+footer .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8f8270;font-size:13px;margin-top:3vh}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);visibility:hidden;background:var(--creme);color:var(--nuit);padding:15px 20px;border-radius:4px;font-size:15px;max-width:92vw;box-shadow:0 12px 40px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:99}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+.fx{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.fx.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+ body{font-size:16px}
+ header nav{display:none}
+ header .lg{height:36px}
+ #hero .ph{background-image:url(img/cave1.webp);background-position:center 40%}
+ #hero .in{grid-template-columns:1fr;gap:18px;padding-bottom:5vh}
+ #hero .side{justify-self:start;text-align:left}
+ #hero .cta{justify-content:flex-start}
+ #hero .hint{display:none}
+ #hero .bigl{width:min(250px,62vw);margin-bottom:10px}
+ #assiettes{height:600vh}
+ #assiettes .stick{grid-template-columns:1fr;grid-template-rows:52svh auto;align-content:start}
+ #assiettes .plate{order:-1;height:52svh;margin:0}
+ #assiettes .plate figure{border-radius:0}
+ #assiettes .txt{padding:26px 6vw 0}
+ #assiettes h3{font-size:34px;margin:10px 0 10px}
+ #assiettes .d{font-size:15px}
+ #assiettes .idx{margin-top:20px}
+ #assiettes .ghost{font-size:30vw;bottom:2vh}
+ #carte .grid,#infos .grid{grid-template-columns:1fr;gap:40px}
+ #cave .top,#resa .grid{grid-template-columns:1fr;gap:26px}
+ #cave .gal{grid-template-columns:1fr 1fr;grid-template-rows:70vw 44vw 44vw}
+ #cave .gal .a{grid-column:span 2;grid-row:auto}
+ #cave .gal .d{grid-column:span 2}
+ #resa .days button{font-size:11px;padding:8px 0}
+ #resa .days button b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+ <a href="#hero" aria-label="La Signature, accueil"><img class="lg" src="img/logo-creme.png" alt="La Signature restaurant"></a>
+ <nav><a href="#histoire">La maison</a><a href="#assiettes">Assiettes</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#resa">Réserver</a></nav>
+ <a class="tel" href="tel:+33391209948">03 91 20 99 48</a>
+</header>
+
+<section id="hero" aria-label="La salle voûtée">
+ <div class="ph dark"></div>
+ <div class="ph lit" id="lit"></div>
+ <div class="grad"></div>
+ <div class="in">
+  <div>
+   <img class="bigl" src="img/logo-creme.png" alt="La Signature restaurant">
+   <h1>Cuisine française sous les voûtes, à Arras.</h1>
+   <p class="sub">Une salle en briques, rue des Rapporteurs. La carte « Brasserie » le midi, et la carte de la maison avec ses viandes maturées selon arrivage.</p>
+  </div>
+  <div class="side">
+   <div class="st" id="st"><i></i><span id="stt">Horaires</span></div>
+   <div class="cta"><a class="btn p" href="#resa">Réserver une table</a><a class="btn g" href="#carte">Voir la carte</a></div>
+   <p class="note">4,7 sur 5 · 308 avis Google · recommandé par 96 % sur Facebook</p>
+  </div>
+ </div>
+</section>
+
+<section id="histoire">
+ <div class="wrap">
+  <p class="lab">La maison</p>
+  <p class="big" id="story">Une cave [cave2] voûtée en briques, rue des Rapporteurs, à Arras. Le midi, la carte « Brasserie » : œufs mimosa, andouillette d'Arras ou welsh complet. Et toujours la carte de la maison, ses assiettes dressées [entree] et ses viandes maturées [cote] selon arrivage.</p>
+ </div>
+</section>
+
+<section id="assiettes" aria-label="Les assiettes">
+ <div class="stick" id="stk">
+  <div class="ghost" id="ghost">Risotto</div>
+  <div class="txt">
+   <p class="num" id="num">01 / 06</p>
+   <h3 id="tt">Risotto de gambas façon paëlla</h3>
+   <p class="d" id="dd"></p>
+   <p class="src" id="sr"></p>
+   <div class="idx" id="idx"></div>
+  </div>
+  <div class="plate" id="plate"></div>
+ </div>
+</section>
+
+<div class="bandw"><div class="band"><div class="bt" id="bt"></div></div></div>
+
+<section id="carte">
+ <div class="wrap">
+  <div class="hd">
+   <div><p class="lab">À table</p><h2>La carte</h2></div>
+   <div class="tabs" role="tablist">
+    <button class="on" data-p="p1" role="tab">Brasserie, le midi</button>
+    <button data-p="p2" role="tab">La carte de la maison</button>
+   </div>
+  </div>
+  <div class="grid pane on" id="p1">
+   <div><h4>Entrées</h4><ul>
+    <li><span>Œufs mimosa</span><em>7,50 €</em></li>
+    <li><span>Poireaux vinaigrette de curry et agrumes, anchois frais</span><em>8,00 €</em></li>
+    <li><span>Soupe à l'oignon gratinée au Comté</span><em>8,00 €</em></li>
+    <li><span>Terrine « Maison » aux fruits secs</span><em>10,00 €</em></li>
+   </ul></div>
+   <div><h4>Plats</h4><ul>
+    <li><span>Escalope de veau panée, sauce napolitaine, tagliatelles fraîches</span><em>18,00 €</em></li>
+    <li><span>Joue de cochon confite façon carbonnade, écrasé de pommes de terre</span><em>18,00 €</em></li>
+    <li><span>Steak tartare façon « Signature »</span><em>16,00 €</em></li>
+    <li><span>Filet de poulet au Maroilles</span><em>17,50 €</em></li>
+    <li><span>Andouillette d'Arras à la moutarde</span><em>17,00 €</em></li>
+    <li><span>Welsh complet « lardons et œuf »</span><em>18,00 €</em></li>
+    <li><span>Filet de bœuf, sauce béarnaise</span><em>25,00 €</em></li>
+    <li><span>Dos de saumon aux moules, risotto crémeux</span><em>18,50 €</em></li>
+    <li><span>Cassolette de poissons gratinée</span><em>18,00 €</em></li>
+   </ul></div>
+   <div><h4>Desserts</h4><ul>
+    <li><span>Tarte poires / frangipane</span><em>7,50 €</em></li>
+    <li><span>Mousse au chocolat au lait, fleur de sel</span><em>8,50 €</em></li>
+    <li><span>Crème brûlée vanille</span><em>8,00 €</em></li>
+    <li><span>Charlotte à la passion, coulis de fruits rouges</span><em>8,00 €</em></li>
+    <li><span>Assiette de fromages et son mesclun</span><em>8,00 €</em></li>
+   </ul></div>
+  </div>
+  <div class="grid pane" id="p2">
+   <div><h4>Entrées</h4><ul>
+    <li><span>Œuf mollet en croûte de riz et son velouté de harengs</span><em>15,00 €</em></li>
+    <li><span>Asperges vertes et sa mousseline à la truffe</span><em>16,00 €</em></li>
+    <li><span>Tataki de canard aux baies roses, vinaigrette balsamique</span><em>15,50 €</em></li>
+    <li><span>Crémeux de lard de Colonnata, artichauts marinés</span><em></em></li>
+   </ul><h4 style="margin-top:34px">Viandes maturées, selon arrivage</h4><ul>
+    <li><span>Rumsteak, environ 200 g</span><em>29,00 €</em></li>
+    <li><span>Faux-filet, environ 250 g</span><em>29,00 €</em></li>
+    <li><span>Entrecôte, environ 300 g</span><em>32,00 €</em></li>
+    <li><span>Côte à l'os, environ 1,1 kg (2 pers.)</span><em>90,00 €</em></li>
+   </ul></div>
+   <div><h4>Plats</h4><ul>
+    <li><span>Blanquette de sot-l'y-laisse de poulet, cromesquis de riz basmati</span><em></em></li>
+    <li><span>Brochette d'onglet de bœuf Angus et son jus, blinis de pommes de terre</span><em></em></li>
+    <li><span>Joue de cochon laquée sauce wok, lentilles corail et jeunes carottes</span><em></em></li>
+    <li><span>Paleron de veau confit à la Stout Impérial Page24, gâteau de polenta</span><em></em></li>
+    <li><span>Risotto façon paëlla aux gambas et pesto à l'ail des ours</span><em></em></li>
+    <li><span>Ballotine de flétan et haddock, bisque de homard</span><em></em></li>
+   </ul></div>
+   <div><h4>Desserts et fromages</h4><ul>
+    <li><span>La Signature « 18e version »</span><em>10,00 €</em></li>
+    <li><span>Crème brûlée au caramel beurre salé</span><em>9,00 €</em></li>
+    <li><span>Baba au « rhum arrangé » fraise / basilic</span><em>9,50 €</em></li>
+    <li><span>Café ou thé gourmand et ses mignardises</span><em>9,50 €</em></li>
+    <li><span>Assiette de fromages et son mesclun</span><em>9,00 €</em></li>
+    <li><span>Brie de Meaux à la truffe et son mesclun</span><em>10,00 €</em></li>
+   </ul></div>
+  </div>
+  <div class="foot"><span id="cnote">La carte « Brasserie » est servie uniquement le midi.</span><a href="#resa">Réserver une table →</a></div>
+ </div>
+</section>
+
+<section id="cave">
+ <div class="wrap">
+  <div class="top fx">
+   <div><p class="lab">La salle</p><h2>Sous les voûtes</h2></div>
+   <p>Briques apparentes, piliers de pierre, parquet clair et chaises rouges ou cognac : la salle se trouve dans une cave voûtée. On y vient pour un déjeuner rapide le midi comme pour une soirée le vendredi ou le samedi.</p>
+  </div>
+  <div class="gal fx">
+   <div class="a" style="background-image:url(img/cave1.webp)" role="img" aria-label="La salle voûtée"></div>
+   <div style="background-image:url(img/champagne.webp);background-position:center 30%" role="img" aria-label="La carte posée contre la brique"></div>
+   <div style="background-image:url(img/cave3.webp)" role="img" aria-label="Les piliers de pierre"></div>
+   <div class="d" style="background-image:url(img/cave4.webp);background-position:center 45%" role="img" aria-label="La salle dressée"></div>
+  </div>
+ </div>
+</section>
+
+<section id="resa">
+ <div class="wrap grid">
+  <div>
+   <p class="lab" style="color:#e9b28f">Réservation</p>
+   <h2>Réserver une table</h2>
+   <p>Choisissez le jour, le service et le nombre de couverts. Les créneaux suivent les horaires du restaurant.</p>
+   <div class="hrs" id="hrs"></div>
+  </div>
+  <form id="rf" novalidate>
+   <div><label>Jour</label><div class="days" id="days"></div></div>
+   <div><label>Heure</label><div class="slots" id="slots"></div></div>
+   <div class="row">
+    <div><label>Couverts</label><div class="cnt"><button type="button" id="mn" aria-label="Moins">−</button><output id="nb">2</output><button type="button" id="pl" aria-label="Plus">+</button></div></div>
+    <div><label for="nm">Nom</label><input id="nm" autocomplete="name" placeholder="Votre nom"></div>
+   </div>
+   <div><label for="ml">Email ou téléphone</label><input id="ml" placeholder="Pour confirmer la table"></div>
+   <p class="sum" id="sum"></p>
+   <div><button class="btn p" type="submit">Demander la table</button></div>
+   <p class="demo">Ce n'est qu'une démo : rien n'est envoyé depuis cette page.</p>
+  </form>
+ </div>
+</section>
+
+<section id="infos">
+ <div class="wrap grid">
+  <div><h4>Adresse</h4><p>La Signature<br>Rue des Rapporteurs<br>62000 Arras</p></div>
+  <div><h4>Contact</h4><p><a href="tel:+33391209948">03 91 20 99 48</a><br>la-signature@orange.fr</p></div>
+  <div><h4>Ils en parlent</h4><p class="rv">4,7 / 5</p><p>308 avis Google · recommandé par 96 % des avis Facebook</p></div>
+ </div>
+</section>
+
+<footer>
+ <div class="brandxl">La Signature</div>
+ <div class="wrap meta"><span>Restaurant La Signature · Arras</span><span>Maquette réalisée par JoDev Digital</span></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>60),{passive:true});
+
+/* horaires (Google) : 0=dim */
+const H={0:[],1:[[12,0,14,0]],2:[[12,0,14,0]],3:[[12,0,14,0]],4:[[12,0,14,0]],5:[[12,0,14,0],[19,0,22,30]],6:[[12,0,14,0],[19,0,22,30]]};
+const JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const fmt=(h,m)=>h+'h'+(m?String(m).padStart(2,'0'):'');
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+(()=>{const d=now.getDay(),t=now.getHours()*60+now.getMinutes();let txt='Fermé aujourd\'hui',on=false;
+ for(const [a,b,c,e] of H[d]){if(t>=a*60+b&&t<c*60+e){on=true;txt='Ouvert, jusqu\'à '+fmt(c,e);break}if(t<a*60+b){txt='Ouvre à '+fmt(a,b);break}}
+ if(!on&&H[d].length&&t>=H[d].at(-1)[2]*60+H[d].at(-1)[3])txt='Fermé pour aujourd\'hui';
+ $('#st').classList.toggle('on',on);$('#stt').textContent=txt;
+ $('#hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===d?'today':''}"><span>${JN[i]}</span><span>${H[i].length?H[i].map(x=>fmt(x[0],x[1])+' – '+fmt(x[2],x[3])).join(' · '):'Fermé'}</span></div>`).join('');})();
+
+/* lampe dans la cave */
+const lit=$('#lit'),hero=$('#hero');let tx=.62,ty=.46,cx=tx,cy=ty,user=false,t0=performance.now();
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;user=true});
+(function loop(t){if(!user||matchMedia('(hover:none)').matches){const k=(t-t0)/1000;tx=.5+.22*Math.sin(k*.35);ty=.42+.08*Math.sin(k*.5+1)}
+ cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;const fl=1+Math.sin(t/90)*.012+Math.sin(t/37)*.008;
+ lit.style.setProperty('--x',(cx*100)+'%');lit.style.setProperty('--y',(cy*100)+'%');lit.style.setProperty('--r',(Math.max(innerWidth,innerHeight)*.27*fl)+'px');
+ if(hero.getBoundingClientRect().bottom>0)requestAnimationFrame(loop);else{const ob=new IntersectionObserver(es=>{if(es[0].isIntersecting){ob.disconnect();requestAnimationFrame(loop)}});ob.observe(hero)}})(t0);
+
+/* histoire mot à mot */
+const st=$('#story'),P={cave2:'cave2',entree:'entree',cote:'cote'};
+st.innerHTML=st.textContent.split(/\s+/).map(w=>{const m=w.match(/^\[(.+?)\](.*)$/);return m?`<span class="pic" style="background-image:url(img/${P[m[1]]}.webp)"></span>${m[2]?'<span class="w">'+m[2]+'</span>':''}`:`<span class="w">${w}</span>`}).join(' ');
+const ws=$$('#story .w,#story .pic');
+function sto(){const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.82-r.top)/(r.height+innerHeight*.3)));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
+
+/* assiettes */
+const D=[
+ {img:'risotto',t:'Risotto de gambas façon paëlla',g:'Risotto',d:'Gambas, écrevisse, moules et légumes croquants sur un risotto. Il figure à la carte de la maison avec un pesto à l\'ail des ours.',s:'Photo de la page Facebook du restaurant',bg:'#2a1a12',ac:'#e3a15f'},
+ {img:'cote',t:'Côte à l\'os maturée',g:'Maturée',d:'Les viandes maturées arrivent selon les arrivages : rumsteak, faux-filet, entrecôte, et la côte à l\'os d\'environ 1,1 kg pour deux.',s:'Carte de la maison, viandes selon arrivage',bg:'#200f0e',ac:'#d0574a'},
+ {img:'entree',t:'L\'entrée, fleurs et agrumes',g:'Entrée',d:'Une assiette dressée comme un tableau : agrumes, lamelles de betterave, jeunes pousses, fleur comestible et un coulis rouge vif.',s:'Photo de la page Facebook du restaurant',bg:'#1d1a1f',ac:'#b59ad8'},
+ {img:'burger',t:'Le burger au pain noir',g:'Burger',d:'Pain noir au sésame doré, fromage fondu, sauce brune et pousses d\'épinard, servi devant le mur de bouchons.',s:'Photo de la page Facebook du restaurant',bg:'#1b1712',ac:'#e8c35a'},
+ {img:'choco',t:'Le chocolat, éclats et physalis',g:'Chocolat',d:'Biscuit au chocolat, crème légère, éclats de chocolat, graines torréfiées, groseilles et physalis, dans une assiette nappée de crème.',s:'Photo de la page Facebook du restaurant',bg:'#1c1611',ac:'#d79a52'},
+ {img:'panier',t:'Le panier en chocolat',g:'Dessert',d:'Un panier de chocolat travaillé en losanges, des copeaux en spirale, des fruits rouges et des fruits frais.',s:'Photo de la page Facebook du restaurant',bg:'#2a120d',ac:'#ef7b4f'}];
+const plate=$('#plate'),idx=$('#idx');
+plate.innerHTML=D.map((x,i)=>`<figure data-i="${i}"><img src="img/${x.img}.webp" alt="${x.t}" ${i>1?'loading="lazy"':''}></figure>`).join('');
+idx.innerHTML=D.map((x,i)=>`<button aria-label="${x.t}" data-i="${i}"></button>`).join('');
+const figs=$$('#plate figure'),bts=$$('#idx button'),sec=$('#assiettes'),stk=$('#stk');let cur=-1;
+function show(i){if(i===cur)return;const x=D[i];figs.forEach((f,k)=>{f.classList.toggle('on',k===i);f.classList.toggle('out',k<i)});bts.forEach((b,k)=>b.classList.toggle('on',k===i));
+ $('#num').textContent=String(i+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0');$('#tt').textContent=x.t;$('#dd').textContent=x.d;$('#sr').textContent=x.s;$('#ghost').textContent=x.g;
+ stk.style.setProperty('--bg',x.bg);stk.style.setProperty('--ac',x.ac);cur=i}
+bts.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*(i+.5)/D.length,behavior:'smooth'})});
+function ass(){const r=sec.getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));show(Math.floor(p*D.length))}
+show(0);
+
+/* bandeau */
+const it=['Cave voûtée','Rue des Rapporteurs','Carte « Brasserie » le midi','Viandes maturées selon arrivage','Andouillette d\'Arras','Filet de poulet au Maroilles','Terrine « Maison »'];
+const one='<span>'+it.map(x=>x+' <b></b>').join(' ')+'</span>';$('#bt').innerHTML=one+one;
+
+/* onglets carte */
+$$('#carte .tabs button').forEach(b=>b.onclick=()=>{$$('#carte .tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#carte .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+ $('#cnote').textContent=b.dataset.p==='p1'?'La carte « Brasserie » est servie uniquement le midi.':'Un exemple de la carte de la maison : elle évolue avec les saisons. Prix des plats sur place.'});
+
+/* réservation démo */
+let sel={d:null,s:null,n:2};const days=$('#days'),slots=$('#slots');
+const list=[];for(let k=0;k<7;k++){const d=new Date(now);d.setDate(now.getDate()+k);list.push(d)}
+days.innerHTML=list.map((d,k)=>`<button type="button" data-k="${k}" ${H[d.getDay()].length?'':'disabled'}>${JN[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`).join('');
+function mkSlots(){const d=list[sel.d],out=[];H[d.getDay()].forEach(([a,b,c,e])=>{const g=[];for(let m=a*60+b;m<=c*60+e-60;m+=30){const isPast=sel.d===0&&m<=now.getHours()*60+now.getMinutes()+30;if(!isPast)g.push(`<button type="button" data-m="${m}">${fmt(Math.floor(m/60),m%60)}</button>`)}if(g.length)out.push(`<span class="gp">${a<15?'Midi':'Soir'}</span>`,...g)});
+ slots.innerHTML=out.join('')||'<span class="gp">Plus de créneau aujourd\'hui</span>';sel.s=null;$$('#slots button').forEach(b=>b.onclick=()=>{$$('#slots button').forEach(x=>x.classList.toggle('on',x===b));sel.s=+b.dataset.m;sum()})}
+$$('#days button').forEach(b=>b.onclick=()=>{$$('#days button').forEach(x=>x.classList.toggle('on',x===b));sel.d=+b.dataset.k;mkSlots();sum()});
+(()=>{const f=$$('#days button').find(b=>!b.disabled);f&&f.click()})();
+$('#mn').onclick=()=>{sel.n=Math.max(1,sel.n-1);$('#nb').textContent=sel.n;sum()};$('#pl').onclick=()=>{sel.n=Math.min(20,sel.n+1);$('#nb').textContent=sel.n;sum()};
+function sum(){$('#sum').textContent=sel.d!=null&&sel.s!=null?`${JN[list[sel.d].getDay()]} ${list[sel.d].getDate()} à ${fmt(Math.floor(sel.s/60),sel.s%60)}, ${sel.n} couvert${sel.n>1?'s':''}.`:'Choisissez une heure.'}
+const toast=$('#toast');let tt;function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),4200)}
+$('#rf').onsubmit=e=>{e.preventDefault();if(sel.s==null)return say('Choisissez d\'abord une heure.');say('Démo : votre demande serait transmise au restaurant. Rien n\'est envoyé depuis cette page.')};
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.fx').forEach(e=>io.observe(e));
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{sto();ass();tk=false})}},{passive:true});addEventListener('resize',()=>{sto();ass()});sto();ass();
+})();
+</script>
+</body>
+</html>
