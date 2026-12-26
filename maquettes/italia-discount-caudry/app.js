@@ -44,4 +44,34 @@ status();setInterval(status,60000);
 var top=$('#top');function hd(){top.classList.toggle('solid',scrollY>innerHeight*.75)}
 addEventListener('scroll',hd,{passive:true});hd();
 
+/* ---------- Prix vedettes : un produit par palier ---------- */
+var V=JSON.parse($('#ved').textContent),ved=$('#vedettes'),vpin=ved.querySelector('.ved-pin'),gp=$('#gp'),vb=[].slice.call(document.querySelectorAll('#vrail button')),vi=-1;
+function p2(n){return (n<10?'0':'')+n}
+function setV(i){
+  if(i===vi)return;vi=i;var d=V[i];
+  vpin.style.setProperty('--a',d.a);
+  $('#vn').textContent=p2(i+1);$('#vc').textContent=d.c;
+  $('#vname').innerHTML=d.n1+' <em>'+d.n2+'</em>';$('#vf').textContent=d.f;$('#vp').textContent=d.p+'\u00a0€';$('#vo').textContent=d.o;
+  gp.textContent=d.p;
+  ['#vname','#vf','#vp','#vo'].forEach(function(s){var e=$(s);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
+  vb.forEach(function(b,k){b.classList.toggle('on',k===i)});
+}
+function onVed(){
+  var r=ved.getBoundingClientRect(),span=ved.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span)),f=p*V.length,i=Math.min(V.length-1,Math.floor(f));
+  setV(i);if(!reduce)gp.style.setProperty('--gx',((.5-(f-i))*14).toFixed(2)+'vw');
+}
+vb.forEach(function(b,k){b.addEventListener('click',function(){var span=ved.offsetHeight-innerHeight;scrollTo({top:ved.offsetTop+span*(k+.5)/V.length,behavior:reduce?'auto':'smooth'})})});
+setV(0);
+
+/* ---------- Récit mot par mot ---------- */
+var story=$('#story'),parts=[];
+[].slice.call(story.childNodes).forEach(function(n){
+  if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){fr.appendChild(document.createTextNode(t));return}var sp=document.createElement('span');sp.className='w';sp.textContent=t;fr.appendChild(sp);parts.push(sp)});n.parentNode.replaceChild(fr,n)}
+  else parts.push(n);
+});
+function onStory(){var r=story.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.78-r.top)/(r.height+innerHeight*.25))),n=reduce?parts.length:Math.round(p*parts.length);parts.forEach(function(e,k){e.classList.toggle('lit',k<n)})}
+var tk=0;function sc(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;onVed();onStory()})}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);onVed();onStory();
+
+
 })();
