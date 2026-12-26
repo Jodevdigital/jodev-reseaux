@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Maison Schimowski · Charcuterie polonaise à Liévin depuis 1947</title>
+<meta name="description" content="Charcuterie et traiteur polonais au marché couvert de Liévin, 17 rue Faidherbe. Trois générations depuis 1947.">
+<meta name="theme-color" content="#a3141c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a3141c;--red2:#7d0f15;--paper:#f6f0e4;--paper2:#efe6d4;--ink:#1d1714;--mute:#71665b;--rule:#d8ccb6;--green:#2c5e3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.mono{font-family:"IBM Plex Mono",monospace}
+.top{position:sticky;top:0;z-index:40;background:var(--red);color:#fff6ea;display:flex;align-items:center;gap:24px;padding:12px clamp(16px,3vw,40px)}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.brand b{font-family:"Source Serif 4",serif;font-weight:700;font-size:21px;letter-spacing:.04em}
+.brand small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.top nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.st{font-size:13px;display:flex;gap:8px;align-items:center}
+.st i{width:8px;height:8px;border-radius:50%;background:#e9b9b9}.st.on i{background:#9be7a6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff6ea;color:var(--red2);font-weight:600;font-size:14px;padding:11px 16px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.btn.r{background:var(--red);color:#fff}
+/* hero */
+.hero{position:relative;height:calc(100svh - 64px);min-height:520px;overflow:hidden;background:#2a1a17;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,12,10,0) 40%,rgba(25,12,10,.86) 100%)}
+.hero .t{position:absolute;z-index:2;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:clamp(26px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hero h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(38px,5.6vw,88px);line-height:1;letter-spacing:-.015em;max-width:15ch}
+.hero p{font-size:clamp(15px,1.25vw,18px);line-height:1.5;max-width:46ch;margin-top:16px;opacity:.9}
+.hero .since{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;border:1px solid rgba(255,255,255,.4);padding:10px 14px;border-radius:3px}
+/* lexique */
+.lex{padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px)}
+.runhead{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:34px;letter-spacing:.04em}
+.lex h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.01em}
+.lex .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+.lex .intro p{font-size:17px;line-height:1.6;color:#3d342d;max-width:54ch}
+.lex .intro q{font-style:normal}
+.alpha{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:18px;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.alpha button{width:30px;height:30px;border-radius:3px;color:var(--mute)}
+.alpha button.has{color:var(--ink);font-weight:500}
+.alpha button.has:hover{background:var(--paper2)}
+.alpha button:disabled{opacity:.3;cursor:default}
+.book{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start}
+.list{border-top:1px solid var(--rule)}
+.ent{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--rule);cursor:pointer;width:100%;text-align:left;position:relative}
+.ent .w{font-family:"Source Serif 4",serif;font-weight:600;font-size:24px}
+.ent .ph{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute);align-self:center}
+.ent .d{grid-column:1/-1;font-size:14.5px;color:#4a4038;line-height:1.45}
+.ent[aria-current=true]{background:var(--paper2)}
+.ent[aria-current=true]:before{content:"";position:absolute;left:-14px;top:18px;bottom:18px;width:3px;background:var(--red)}
+.card{position:sticky;top:88px;background:#fffaf1;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.card .pic{position:relative;aspect-ratio:4/3;background:#2a1a17;overflow:hidden}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.card .pic figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:3px}
+.card .in{padding:24px 26px 28px}
+.card .hw{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.card .hw b{font-family:"Source Serif 4",serif;font-weight:700;font-size:clamp(40px,4vw,60px);line-height:1;color:var(--red2)}
+.card .hw span{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--mute)}
+.card .gram{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);margin-top:10px;letter-spacing:.03em}
+.card .def{font-family:"Source Serif 4",serif;font-size:20px;line-height:1.45;margin-top:16px}
+.card .ask{margin-top:18px;padding:14px 16px;background:var(--paper);border-left:3px solid var(--red);font-size:15px;line-height:1.45}
+.card .ask b{font-family:"Source Serif 4",serif;font-size:18px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px;flex-wrap:wrap}
+.card .pr{font-size:14px;color:var(--mute)}.card .pr b{color:var(--ink);font-size:18px}
+.say{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:9px 14px;border-radius:999px;font-size:14px}
+.say svg{width:16px;height:16px}
+.say.on{background:var(--ink);color:#fff}
+/* fêtes */
+.fetes{background:var(--red);color:#fff6ea;padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px)}
+.fetes .runhead{color:#f0c9c2;border-color:#f0c9c2}
+.fetes h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(34px,4.4vw,64px);line-height:1}
+.fetes .lead{font-size:17px;line-height:1.55;max-width:56ch;margin-top:16px;color:#f7dcd6}
+.fg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.menu25{border:1px solid rgba(255,246,234,.35);padding:22px 24px;border-radius:4px;margin-bottom:28px}
+.menu25 h3{font-family:"Source Serif 4",serif;font-size:26px;font-weight:600;display:flex;justify-content:space-between}
+.menu25 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px;font-size:14px;line-height:1.5}
+.menu25 .cols b{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;font-weight:500;color:#f0c9c2;margin-bottom:6px;text-transform:uppercase}
+.menu25 .add{margin-top:16px}
+.grp h4{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f0c9c2;font-weight:500;margin:26px 0 6px}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,246,234,.18);font-size:15px}
+.it .p{font-family:"IBM Plex Mono",monospace;font-size:13.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;border:1px solid rgba(255,246,234,.4);border-radius:999px}
+.qty button{width:32px;height:32px;font-size:18px}
+.qty span{min-width:46px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.bon{position:sticky;top:88px;background:#fffaf1;color:var(--ink);border-radius:3px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);background-image:repeating-linear-gradient(#fffaf1 0 31px,#efe3cc 31px 32px);font-size:14.5px}
+.bon h4{font-family:"Source Serif 4",serif;font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.bon h4 small{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--mute);font-weight:400}
+.bon ul{list-style:none;margin:12px 0;min-height:64px}
+.bon li{display:flex;justify-content:space-between;gap:10px;line-height:32px}
+.bon li span:last-child{font-family:"IBM Plex Mono",monospace}
+.bon .tot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:8px;font-weight:600;font-size:16px}
+.bon .empty{color:var(--mute);line-height:32px}
+.bon label{display:block;font-size:12.5px;color:var(--mute);margin:14px 0 6px}
+.bon select,.bon input{width:100%;padding:11px;border:1px solid var(--rule);border-radius:3px;font:inherit;font-size:16px;background:#fff;margin-bottom:6px}
+.bon .btn{width:100%;margin-top:10px;padding:14px}
+.bon .note{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45}
+/* maison */
+.maison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--paper2)}
+.maison .tx{padding:clamp(48px,7vw,104px) clamp(18px,5vw,72px)}
+.maison h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(32px,3.8vw,56px);line-height:1.02}
+.maison p{font-size:17px;line-height:1.65;color:#3d342d;margin-top:18px;max-width:52ch}
+.years{display:flex;gap:0;margin-top:34px;border-top:1px solid var(--ink)}
+.years div{flex:1;padding:14px 14px 0 0}
+.years b{display:block;font-family:"Source Serif 4",serif;font-size:34px;font-weight:600;color:var(--red2)}
+.years span{font-size:13px;color:var(--mute)}
+.maison .ph{position:relative;min-height:520px}
+.maison .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* épicerie */
+.epi{padding:clamp(56px,8vw,112px) clamp(16px,4vw,56px)}
+.epi h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(32px,3.8vw,56px);line-height:1}
+.epi .lead{font-size:17px;line-height:1.55;color:#3d342d;max-width:56ch;margin:14px 0 34px}
+.shelf{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,200px);gap:8px}
+.shelf figure{position:relative;overflow:hidden;border-radius:3px;background:#ddd}
+.shelf img{width:100%;height:100%;object-fit:cover}
+.shelf figcaption{position:absolute;left:8px;bottom:8px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:3px 7px;border-radius:2px}
+/* infos */
+.infos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding:clamp(48px,6vw,88px) clamp(16px,4vw,56px);border-top:1px solid var(--ink)}
+.infos h3{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:14px}
+.infos p{font-size:16px;line-height:1.6}
+.hrs div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.hrs div.today{font-weight:600;color:var(--red2)}
+footer{background:var(--ink);color:#cbbfb0;padding:40px clamp(16px,4vw,56px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer b{color:#fff6ea;font-family:"Source Serif 4",serif;font-size:18px;letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;border-radius:8px;font-size:14px;z-index:90;transition:transform .35s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+@media (max-width:900px){
+ .top{gap:10px;padding:10px 14px}.top nav{display:none}.brand b{font-size:18px}.st{margin-left:auto;font-size:12px}.top .btn{display:none}
+ .hero{height:78svh}
+ .brand small{display:none}.runhead span:not(:first-child){display:none}
+ .lex .intro,.book,.fg,.maison{grid-template-columns:1fr}
+ .card{position:static;display:none}
+ .ent .in-m{grid-column:1/-1;display:none}
+ .ent[aria-current=true] .in-m{display:block}
+ .in-m img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;margin:12px 0 10px}
+ .in-m .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ .in-m .ask{margin:10px 0;padding:12px 14px;background:#fffaf1;border-left:3px solid var(--red);font-size:14.5px}
+ .ent[aria-current=true]:before{left:-8px}
+ .menu25 .cols{grid-template-columns:1fr 1fr}
+ .bon{position:static}
+ .maison .ph{min-height:300px;order:-1}
+ .shelf{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+ .shelf figure{grid-column:auto!important;grid-row:auto!important}
+ .infos{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--red)}
+ .mbar a{flex:1}
+ footer{padding-bottom:100px}
+ .toast{bottom:84px}
+}
+@media (min-width:901px){.in-m{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#"><b>MAISON SCHIMOWSKI</b><small>Charcuterie · Traiteur · Liévin</small></a>
+ <nav><a href="#lexique">Le lexique</a><a href="#fetes">Commandes des fêtes</a><a href="#maison">La maison</a><a href="#epicerie">L'épicerie</a><a href="#infos">Infos</a></nav>
+ <div class="st" id="st"><i></i><span>…</span></div>
+ <a class="btn" href="#fetes">Commander</a>
+</header>
+
+<section class="hero" aria-label="Le stand au marché couvert">
+ <img src="img/s144.webp" alt="Le stand Maison Schimowski, spécialités polonaises, sous la charpente du marché couvert de Liévin" fetchpriority="high">
+ <div class="t">
+  <div>
+   <h1>Kiełbasa, kabanos, krakowska… et le reste, on vous l'explique.</h1>
+   <p>La charcuterie polonaise de la famille Schimowski, faite maison et servie au marché couvert de Liévin, 17 rue Faidherbe.</p>
+  </div>
+  <span class="since">Depuis 1947 · 3 générations</span>
+ </div>
+</section>
+
+<section class="lex" id="lexique">
+ <div class="runhead"><span>Maison Schimowski</span><span>Petit lexique du comptoir</span><span>K – Ś</span></div>
+ <div class="intro">
+  <h2>Le petit lexique du comptoir</h2>
+  <p>Metka, kabanos, sossiski, kiełbasa, krakowska : l'office de tourisme de Lens-Liévin parle de ces charcuteries aux « noms imprononçables ». Voici comment les demander, ce que c'est, et le prix des fêtes 2026 quand il est affiché.</p>
+ </div>
+ <div class="alpha" id="alpha" aria-label="Index alphabétique"></div>
+ <div class="book">
+  <div class="list" id="list"></div>
+  <article class="card" id="card" aria-live="polite">
+   <figure class="pic" id="cpic"></figure>
+   <div class="in">
+    <div class="hw"><b id="cw"></b><span id="cp"></span></div>
+    <div class="gram" id="cg"></div>
+    <p class="def" id="cd"></p>
+    <div class="ask" id="ca"></div>
+    <div class="row"><span class="pr" id="cpr"></span><button class="say" id="say" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6"/></svg>Écouter</button></div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="fetes" id="fetes">
+ <div class="runhead"><span>Fêtes de fin d'année 2026</span><span>Bon de commande</span><span>Commande 7 jours à l'avance</span></div>
+ <h2>La carte des fêtes</h2>
+ <p class="lead">Reprise de votre affiche « Fêtes de fin d'année 2026 ». Ajoutez ce que vous voulez, le bon se remplit, et le retrait ne propose que les jours possibles : au moins 7 jours après la commande, comme demandé au comptoir.</p>
+ <div class="fg">
+  <div>
+   <div class="menu25">
+    <h3><span>Menu spécial fêtes</span><span class="mono" style="font-size:18px">25,00 €</span></h3>
+    <div class="cols">
+     <div><b>Entrée chaude</b>Bouchée de ris de veau<br>Coquille St Jacques</div>
+     <div><b>Plat</b>Haut de cuisse de chapon sauce foie gras<br>Fondant de veau sauce Rossini<br>Cuisse de canard aux cèpes</div>
+     <div><b>Garniture</b>Gratin dauphinois<br>Écrasé de pommes de terre à la tartufata<br>Gratin au foie gras et morilles</div>
+     <div><b>Légume</b>Chou rouge<br>Haricot vert<br>Petit pois carotte</div>
+    </div>
+    <div class="it add" style="border:0;padding:0"><span>Menu complet, par personne</span><span class="p">25,00 €</span><span class="qty" data-id="menu"></span></div>
+   </div>
+   <div id="carte"></div>
+  </div>
+  <aside class="bon" id="bon">
+   <h4>Bon de commande <small id="bdate"></small></h4>
+   <ul id="bl"></ul>
+   <div class="tot"><span>Total estimé</span><span class="mono" id="bt">0,00 €</span></div>
+   <label for="pick">Retrait au marché couvert</label>
+   <select id="pick"></select>
+   <input placeholder="Nom" aria-label="Nom" autocomplete="name">
+   <input placeholder="Téléphone" aria-label="Téléphone" inputmode="tel" autocomplete="tel">
+   <button class="btn r" id="send">Envoyer la commande</button>
+   <p class="note">Les produits au kilo sont estimés selon le poids choisi. Carte bancaire, chèques et tickets restaurant acceptés. Démonstration : rien n'est envoyé depuis cette page.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="maison" id="maison">
+ <div class="tx">
+  <div class="runhead" style="margin-bottom:26px"><span>La maison</span><span>1947</span></div>
+  <h2>Une charcuterie du bassin minier, à la polonaise</h2>
+  <p>La communauté polonaise est venue soutenir l'essor des mines, et elle a gardé ses traditions, à table comme pour les fêtes. La Maison Schimowski en fait partie depuis 1947 : trois générations de charcutiers qui fabriquent eux-mêmes leurs spécialités, aux arômes fumés pour la saucisse de cheminée ou à la marjolaine pour la saucisse de fête.</p>
+  <p>On les retrouve au marché couvert de Liévin, et sur les salons et marchés polonais de la région.</p>
+  <div class="years"><div><b>1947</b><span>fondation de la maison</span></div><div><b>3</b><span>générations de charcutiers</span></div><div><b>4,6</b><span>sur Google, 61 avis</span></div></div>
+ </div>
+ <div class="ph"><img src="img/s051.webp" alt="L'équipe Maison Schimowski en tenue de charcutier sur un salon" loading="lazy"></div>
+</section>
+
+<section class="epi" id="epicerie">
+ <div class="runhead"><span>L'épicerie</span><span>Arrivages de Pologne</span></div>
+ <h2>Et tout ce qui va avec</h2>
+ <p class="lead">Au stand, il n'y a pas que la charcuterie : cornichons, pâtés, krówki, gâteaux, et même les chaussons brodés pour l'hiver.</p>
+ <div class="shelf">
+  <figure style="grid-column:span 5;grid-row:span 2"><img src="img/s124-s.webp" alt="La vitrine de charcuterie" loading="lazy"><figcaption>La vitrine</figcaption></figure>
+  <figure style="grid-column:span 4"><img src="img/s114-s.webp" alt="Rayon des bocaux" loading="lazy"><figcaption>Les bocaux</figcaption></figure>
+  <figure style="grid-column:span 3"><img src="img/s112-s.webp" alt="Sachets de krówki" loading="lazy"><figcaption>Krówki</figcaption></figure>
+  <figure style="grid-column:span 3"><img src="img/s185-s.webp" alt="Rayon des pâtés et tartinables" loading="lazy"><figcaption>Pâtés et tartinables</figcaption></figure>
+  <figure style="grid-column:span 4"><img src="img/s181-s.webp" alt="Chaussons brodés" loading="lazy"><figcaption>Chaussons brodés</figcaption></figure>
+  <figure style="grid-column:span 6"><img src="img/s186-s.webp" alt="Les rayons de l'épicerie au marché couvert" loading="lazy"><figcaption>L'épicerie</figcaption></figure>
+  <figure style="grid-column:span 6"><img src="img/s199-s.webp" alt="Harengs Lisner au frais" loading="lazy"><figcaption>Au frais</figcaption></figure>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div><h3>Adresse</h3><p>Maison Schimowski<br>Marché couvert, 17 rue Faidherbe<br>62800 Liévin</p><p style="margin-top:12px"><a href="tel:+33321720298">03 21 72 02 98</a></p></div>
+ <div><h3>Horaires des fêtes · 21 déc. → 3 janv.</h3><div class="hrs" id="hrs"></div></div>
+ <div><h3>Paiement</h3><p>Carte bancaire, chèques et tickets restaurant. Pour les fêtes, merci de passer commande 7 jours à l'avance.</p></div>
+</section>
+
+<footer><b>MAISON SCHIMOWSKI</b><span>Maquette de démonstration réalisée par JoDev Digital avec les photos et affiches publiques de la maison. Aucun formulaire ne transmet de données.</span></footer>
+<div class="mbar"><a class="btn" href="tel:+33321720298">Appeler</a><a class="btn" href="#fetes" style="background:#fff">Commander</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const L=[
+{w:'Kabanos',p:'[ka-BA-nos]',g:'charcuterie sèche',d:'Une saucisse fine et longue, fumée et séchée, qui se grignote telle quelle.',img:'s141',cap:'La vitrine de saucisses'},
+{w:'Kaszanka',p:'[ka-CHAN-ka]',g:'charcuterie à cuire',d:'Le boudin polonais, préparé avec du gruau.',pr:'14,90 € / kg',img:'s141',cap:'La vitrine de saucisses'},
+{w:'Kiełbasa',p:'[kiou-BA-sa]',g:'mot de base',d:'« Saucisse », tout simplement. Fumée, à cuire ou de fête : c\'est le mot à connaître avant tous les autres.',img:'s208',cap:'Saucisses à l\'étiquette de la maison'},
+{w:'Kluski na parze',p:'[KLOUS-ki na PA-jè]',g:'traiteur polonais',d:'Des petits pains cuits à la vapeur, moelleux, pour accompagner les plats en sauce.',pr:'3,90 € le lot de 6'},
+{w:'Krakowska',p:'[kra-KOF-ska]',g:'charcuterie fumée',d:'La saucisse « de Cracovie » : une grosse pièce fumée que l\'on tranche.',img:'s124',cap:'La vitrine'},
+{w:'Krówki',p:'[KROUF-ki]',g:'confiserie',d:'Les « petites vaches » : des bonbons fondants au lait, dans leur papier à vache.',img:'s112',cap:'Au rayon épicerie'},
+{w:'Makowiec',p:'[ma-KO-viets]',g:'pâtisserie polonaise',d:'Le gâteau roulé à la graine de pavot. Le vôtre pèse plus d\'un kilo.',pr:'20,00 € pièce',img:'s192',cap:'Pâtisserie polonaise au comptoir'},
+{w:'Metka',p:'[MÈT-ka]',g:'charcuterie fumée',d:'Une charcuterie fumée qui se tartine, sur du pain de campagne.',pr:'17,90 € / kg · metka traditionnelle'},
+{w:'Ogórki',p:'[o-GOUR-ki]',g:'épicerie',d:'Les cornichons polonais : au sel, aigres-doux ou pimentés. Ils accompagnent toutes les charcuteries.',img:'s114',cap:'Au rayon des bocaux'},
+{w:'Pierogi',p:'[pié-RO-gui]',g:'traiteur',d:'Les raviolis polonais, farcis puis pochés ou poêlés.',img:'s039',cap:'Pierogi au comptoir'},
+{w:'Placek',p:'[PLA-tsek]',g:'pâtisserie polonaise',d:'Le gâteau maison : à la pomme, à l\'abricot ou nature.',pr:'16,00 € pièce',img:'s057',cap:'Pâtisserie polonaise'},
+{w:'Sernik',p:'[SÈR-nik]',g:'pâtisserie polonaise',d:'Le gâteau polonais au fromage blanc.',pr:'17,50 € / kg',img:'s056',cap:'Pâtisserie polonaise'},
+{w:'Sossiski',p:'[so-SSIS-ki]',g:'charcuterie',d:'De petites saucisses fines, à réchauffer.',pr:'15,90 € / kg',img:'s204',cap:'Saucisses de la maison'},
+{w:'Świąteczna',p:'[chfion-TÈTCH-na]',g:'charcuterie de fête',d:'La saucisse de fête, parfumée à la marjolaine. Celle qu\'on ne sort que pour les grandes occasions.',pr:'15,90 € / kg pour les fêtes',img:'s052',cap:'L\'ardoise du comptoir'}
+];
+const DEF={img:'s141',cap:'La vitrine de saucisses'};
+const list=$('#list');
+list.innerHTML=L.map((e,i)=>{const im=e.img||DEF.img;return `<button class="ent" data-i="${i}" aria-current="false"><span class="w">${e.w}</span><span class="ph">${e.p}</span><span class="d">${e.d.split('.')[0]}.</span><div class="in-m"><img src="img/${im}-s.webp" alt="" loading="lazy"><div class="ask">Au comptoir : « <b>${e.w}</b>, s'il vous plaît ! »</div><div class="row"><span class="pr">${e.pr?'Fêtes 2026 : <b>'+e.pr+'</b>':''}</span><span class="say m" data-w="${e.w}">Écouter</span></div></div></button>`}).join('');
+const AB='ABCDEFGHIJKLMNOPRSŚTUWZ'.split('');
+$('#alpha').innerHTML=AB.map(c=>{const j=L.findIndex(e=>e.w[0].toUpperCase()===c);return `<button ${j<0?'disabled':'class="has" data-i="'+j+'"'}>${c}</button>`}).join('');
+let cur=-1;
+function show(i,scroll){cur=i;const e=L[i],im=e.img||DEF.img,cap=e.img?e.cap:DEF.cap;
+ document.querySelectorAll('.ent').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ $('#cpic').innerHTML=`<img src="img/${im}.webp" alt="${cap}"><figcaption>${cap}</figcaption>`;
+ $('#cw').textContent=e.w;$('#cp').textContent=e.p;$('#cg').textContent=e.g;$('#cd').textContent=e.d;
+ $('#ca').innerHTML=`Au comptoir : « <b>${e.w}</b>, s'il vous plaît ! »`;
+ $('#cpr').innerHTML=e.pr?'Fêtes 2026 : <b>'+e.pr+'</b>':'Prix au comptoir';
+ if(scroll)document.querySelector(`.ent[data-i="${i}"]`).scrollIntoView({block:'nearest',behavior:'smooth'})}
+list.onclick=e=>{const s=e.target.closest('.say');if(s){e.stopPropagation();speak(s.dataset.w,s);return}const b=e.target.closest('.ent');if(b)show(+b.dataset.i)};
+$('#alpha').onclick=e=>{const b=e.target.closest('button.has');if(b)show(+b.dataset.i,true)};
+show(2);
+/* speech */
+let plv=null;const ss=window.speechSynthesis;
+function pickV(){if(!ss)return;const v=ss.getVoices();plv=v.find(x=>/^pl/i.test(x.lang))||null;$('#say').hidden=!plv;document.querySelectorAll('.say.m').forEach(x=>x.style.display=plv?'':'none')}
+if(ss){pickV();ss.onvoiceschanged=pickV}else document.querySelectorAll('.say.m').forEach(x=>x.style.display='none');
+function speak(w,btn){if(!plv)return;ss.cancel();const u=new SpeechSynthesisUtterance(w);u.voice=plv;u.lang=plv.lang;u.rate=.8;btn.classList.add('on');u.onend=()=>btn.classList.remove('on');ss.speak(u)}
+$('#say').onclick=()=>speak(L[cur].w,$('#say'));
+/* status + hours (fêtes 21/12/2026 → 03/01/2027) */
+const HR={0:[9,0,13,0],1:null,2:[9,0,19,0],3:[9,0,19,0],4:[9,0,15,0],5:null,6:[9,0,13,0]};
+const DN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const f2=(h,m)=>h+'h'+(m?String(m).padStart(2,'0'):'');
+const now=new Date(),wd=now.getDay(),mn=now.getHours()*60+now.getMinutes();
+$('#hrs').innerHTML=[1,2,3,4,5,6,0].map(w=>`<div class="${w===wd?'today':''}"><span>${DN[w]}</span><span>${HR[w]?f2(HR[w][0],HR[w][1])+' – '+f2(HR[w][2],HR[w][3]):'Fermé'}</span></div>`).join('');
+(function(){const h=HR[wd];let on=h&&mn>=h[0]*60+h[1]&&mn<h[2]*60+h[3],t='';
+ if(on)t='Ouvert jusqu\'à '+f2(h[2],h[3]);else{for(let i=0;i<8;i++){const w=(wd+i)%7,x=HR[w];if(!x)continue;if(i===0&&mn>=x[0]*60)continue;t='Ouvre '+(i===0?'à ':i===1?'demain à ':DN[w].toLowerCase()+' à ')+f2(x[0],x[1]);break}}
+ $('#st').classList.toggle('on',!!on);$('#st span').textContent=t})();
+/* carte des fêtes */
+const C=[['Entrées chaudes · viande',[['Bouchée à la reine au jambon',3.9,'pc'],['Bouchée au ris de veau',4.5,'pc'],['Cassolette de volaille au foie gras',5.4,'pc'],['Mini tourte au champignon',3.7,'pc']]],
+['Entrées chaudes · poisson',[['Bouchée de fruit de mer',3.9,'pc'],['Feuilleté de saumon et poireaux',3.9,'pc'],['Croustade de noix de Saint-Jacques',5.5,'pc'],['Crêpe salée aux noix de Saint-Jacques',4.5,'pc'],['Cassolette de Saint-Jacques aux petits légumes',5.4,'pc'],['Cassolette de saumon et écrevisses',5.4,'pc'],['Coquille Saint-Jacques',5.9,'pc'],['Escargots belle grosseur',6.9,'dz']]],
+['Spéciales charcuterie',[['Pâté en croûte classique',18.9,'kg'],['Pâté en croûte de saumon et légumes',21.9,'kg'],['Ballotine de volaille',17.5,'kg'],['Porcelet farci rôti au four au cognac',35.5,'kg'],['Świąteczna, saucisse de fête',15.9,'kg']]],
+['Charcuterie et traiteur polonais',[['Sossiski',15.9,'kg'],['Kaszanka',14.9,'kg'],['Metka traditionnelle',17.9,'kg'],['Chou rouge',9.9,'kg'],['Kluski na parze (lot de 6)',3.9,'pc']]],
+['Pâtisserie polonaise',[['Makowiec (plus d\'un kilo)',20,'pc'],['Placek (pomme, abricot, nature)',16,'pc'],['Sernik',17.5,'kg']]],
+['Plats uniques',[['Cuisse de canard aux cèpes',28.5,'kg'],['Cuisse de lapin à l\'échalote',26.9,'kg'],['Paupiette de saumon',24.9,'kg']]],
+['Promotions',[['Ficelle picarde',1.9,'pc'],['Boudin blanc nature',16.9,'kg']]]];
+const items={menu:{n:'Menu spécial fêtes',p:25,u:'pc'}};let k=0;
+$('#carte').innerHTML=C.map(([g,rs])=>`<div class="grp"><h4>${g}</h4>`+rs.map(([n,p,u])=>{const id='i'+(k++);items[id]={n,p,u};return `<div class="it"><span>${n}</span><span class="p">${p.toFixed(2).replace('.',',')} € ${u==='kg'?'/ kg':u==='dz'?'/ douz.':'pièce'}</span><span class="qty" data-id="${id}"></span></div>`}).join('')+'</div>').join('');
+const q={};const fmt=v=>v.toFixed(2).replace('.',',')+' €';
+const lab=(id)=>{const it=items[id],v=q[id]||0;return it.u==='kg'?(v?v*250+' g':'0'):v};
+function drawQ(){document.querySelectorAll('.qty').forEach(el=>{const id=el.dataset.id;el.innerHTML=`<button aria-label="Moins">−</button><span>${lab(id)}</span><button aria-label="Plus">+</button>`})}
+document.addEventListener('click',e=>{const b=e.target.closest('.qty button');if(!b)return;const id=b.parentElement.dataset.id;q[id]=Math.max(0,(q[id]||0)+(b.textContent==='+'?1:-1));b.parentElement.querySelector('span').textContent=lab(id);drawBon()});
+function drawBon(){let t=0;const rows=Object.entries(q).filter(([,v])=>v>0).map(([id,v])=>{const it=items[id];const c=it.u==='kg'?it.p*v*.25:it.p*v;t+=c;return `<li><span>${it.u==='kg'?v*250+' g':v+' ×'} ${it.n}</span><span>${fmt(c)}</span></li>`});
+ $('#bl').innerHTML=rows.length?rows.join(''):'<li class="empty">Votre bon est vide pour l\'instant.</li>';$('#bt').textContent=fmt(t)}
+drawQ();drawBon();
+/* retrait : ≥ 7 jours, jours ouverts, jusqu'au 3 janvier 2027 */
+const end=new Date(2027,0,3,23,59);const min=new Date();min.setHours(0,0,0,0);min.setDate(min.getDate()+7);
+const opts=[];for(let d=new Date(min);d<=end;d.setDate(d.getDate()+1)){if(HR[d.getDay()])opts.push(new Date(d))}
+$('#bdate').textContent='au '+now.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+$('#pick').innerHTML=opts.length?opts.map(d=>{const h=HR[d.getDay()];return `<option>${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · ${f2(h[0],h[1])} – ${f2(h[2],h[3])}</option>`}).join(''):'<option>Plus de retrait possible pour les fêtes 2026</option>';
+$('#send').onclick=()=>{if(!Object.values(q).some(v=>v>0)){toast('Ajoutez au moins un produit');return}toast('Démonstration : votre commande n\'est envoyée nulle part')};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+})();
+</script>
+</body>
+</html>
