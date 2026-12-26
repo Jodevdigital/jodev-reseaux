@@ -345,9 +345,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 const $=s=>document.querySelector(s);
 /* hero zoom */
 (()=>{const st=$('#stage'),im=$('#himg'),hero=$('#hero'),W=2000,H=1333,C=[1004,745],CW=380;let tgt=0,cur=0,vw,vh,s0,o0;
- const lay=()=>{vw=st.clientWidth;vh=st.clientHeight;s0=Math.max(vw/W,vh/H);o0=[(vw-W*s0)/2,(vh-H*s0)*(vw<700?.35:1)]};
+ const lay=()=>{vw=st.clientWidth||innerWidth;vh=st.clientHeight||innerHeight;s0=Math.max(vw/W,vh/H);o0=[(vw-W*s0)/2,(vh-H*s0)*(vw<700?.35:1)]};
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
- function frame(){cur+=(tgt-cur)*.14;const e=ease(Math.min(1,Math.max(0,cur)));const mob=vw<700;
+ function frame(){if(!vw||!vh)lay();cur+=(tgt-cur)*.14;const e=ease(Math.min(1,Math.max(0,cur)));const mob=vw<700;
   const s1=Math.min(mob?(vw*.9)/CW:(vw*.5)/CW,s0*(mob?2.9:3.2));const s=s0+(s1-s0)*e;
   const P0=[o0[0]+C[0]*s0,o0[1]+C[1]*s0],P1=mob?[vw/2,vh*.34]:[vw*.64,vh*.5];
   let ox=P0[0]+(P1[0]-P0[0])*e-C[0]*s,oy=P0[1]+(P1[1]-P0[1])*e-C[1]*s;
@@ -359,7 +359,7 @@ const $=s=>document.querySelector(s);
  let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  const onS=()=>{const r=hero.getBoundingClientRect();tgt=Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-st.clientHeight)));kick()};
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){lay();im.style.transform=`translate(${o0[0]}px,${o0[1]}px) scale(${s0})`;return}
- addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{lay();onS()});lay();onS();cur=tgt;frame()})();
+ addEventListener('scroll',onS,{passive:true});addEventListener('load',()=>{lay();cur=tgt-.001;kick()});document.addEventListener('visibilitychange',()=>{lay();cur=tgt-.001;kick()});addEventListener('resize',()=>{lay();onS()});lay();onS();cur=tgt;frame()})();
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 const P=[
 {y:'2026',t:'Grand Prix d\'Honneur',s:'Concours du saucisson à l\'ail · Hazebrouck, 13 septembre 2026',img:'c010'},
