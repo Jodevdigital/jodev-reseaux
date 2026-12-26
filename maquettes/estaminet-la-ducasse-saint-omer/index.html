@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Estaminet La Ducasse · Saint-Omer · maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--coal:#130d0a;--coal2:#1d1410;--cream:#f7f1e8;--paper:#fffaf3;--ink:#231a15;--muted:#6f6058;--teal:#4fa3ab;--pink:#d9707e;--ochre:#d39a4e;--brown:#7c5b4b;--ember:#f07a2c;--line:rgba(35,26,21,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.08}
+a{color:inherit}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;transition:background .3s,box-shadow .3s}
+header.on{background:rgba(19,13,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:92px;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.brand span{font-size:13px;line-height:1.25;opacity:.85}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.86}
+nav a:hover{opacity:1}
+nav .cta{background:var(--ember);color:#1a0d05;opacity:1;padding:9px 16px;border-radius:4px;font-weight:600}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;background:var(--coal);overflow:hidden;color:#fff}
+.hero canvas,.hero .still{position:absolute;inset:0;width:100%;height:100%}
+.hero .still{object-fit:cover;object-position:50% 50%}
+.hero canvas{opacity:0;transition:opacity .6s}
+.hero canvas.ready{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,9,6,.86) 0%,rgba(15,9,6,.62) 30%,rgba(15,9,6,.05) 58%,transparent 70%),linear-gradient(0deg,rgba(15,9,6,.75),transparent 30%);pointer-events:none}
+.hero-txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 28px 9vh;max-width:1240px;margin:0 auto}
+.hero-txt .k{font-size:14px;color:#f3c9a3;margin-bottom:16px}
+.hero h1{font-size:clamp(42px,5.4vw,76px);max-width:11ch}
+.hero p.lead{font-size:clamp(17px,1.45vw,20px);max-width:34ch;margin-top:18px;color:#f1e6dc}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:4px;font-weight:600;text-decoration:none;border:0;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.fire{background:var(--ember);color:#1a0d05}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#e4d6ca}
+.facts b{color:#fff;font-weight:600}
+.fire-note{position:absolute;z-index:2;right:28px;bottom:9vh;font-size:13px;color:#f6dcc4;opacity:.85;text-align:right}
+
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-size:14px;color:var(--brown);margin-bottom:10px;font-weight:500}
+h2{font-size:clamp(32px,3.6vw,48px);max-width:18ch}
+.sub{color:var(--muted);max-width:56ch;margin-top:14px;font-size:17px}
+
+/* menu week-end */
+.menu{background:var(--cream)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.when{display:flex;gap:10px}
+.when span{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--ink)}
+.col{padding:26px 28px 10px 0}
+.col+.col{padding-left:28px;border-left:1px solid var(--line)}
+.col h3{font-size:20px;margin-bottom:14px;color:var(--brown)}
+.col li{list-style:none;padding:11px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;font-size:16.5px}
+.col li em{font-style:normal;color:var(--pink);font-size:14px;white-space:nowrap;font-weight:600}
+.menu-foot{margin-top:26px;font-size:15px;color:var(--muted)}
+
+/* feu */
+.feu{background:var(--coal);color:#f6ede4}
+.feu .eyebrow{color:#f3b27f}
+.feu .sub{color:#cbb9ab}
+.feu-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.feu-photo{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/4}
+.feu-photo img{width:100%;height:100%;object-fit:cover}
+.feu-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);font-size:14px;color:#f3e6da}
+.prix{margin-top:34px;display:grid;gap:12px}
+.prix article{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center;padding:18px;border-radius:6px;background:linear-gradient(135deg,rgba(211,154,78,.14),rgba(211,154,78,.03));box-shadow:inset 0 0 0 1px rgba(211,154,78,.32);transition:transform .25s,box-shadow .25s}
+.prix article:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1px rgba(211,154,78,.7)}
+.prix .y{font-family:"Bricolage Grotesque";font-size:30px;color:#e8b86b;font-weight:600}
+.prix h3{font-size:18px;color:#fff}
+.prix p{font-size:14px;color:#c9b6a6;margin-top:3px}
+.feu-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.feu-list span{font-size:14px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.06);color:#eadbcd}
+
+/* salle */
+.salle h2{max-width:20ch}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:10px;margin-top:44px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:5px;background:#ddd}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,250,243,.94);font-size:13px;padding:5px 9px;border-radius:3px}
+.m1{grid-column:1/6;grid-row:span 4}.m2{grid-column:6/9;grid-row:span 2}.m3{grid-column:9/13;grid-row:span 2}.m4{grid-column:6/10;grid-row:span 2}.m5{grid-column:10/13;grid-row:span 2}
+.intro-quote{margin-top:30px;max-width:62ch;font-size:18px;padding-left:18px;border-left:3px solid var(--teal)}
+.intro-quote small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+
+/* haut-pont */
+.hp{background:var(--cream)}
+.hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.hp figure{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:4/3;background:#ccc}
+.hp img{width:100%;height:100%;object-fit:cover}
+.hp .old img{filter:sepia(.15) contrast(1.02)}
+.hp figcaption{position:absolute;left:12px;top:12px;background:var(--paper);font-size:13px;padding:6px 10px;border-radius:3px}
+.hp-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.hp-facts div{padding:18px 18px 0 0}
+.hp-facts b{display:block;font-family:"Bricolage Grotesque";font-size:26px;font-weight:600}
+.hp-facts span{color:var(--muted);font-size:14px}
+
+/* commande */
+.cmd-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;margin-top:44px;align-items:start}
+.cat h3{font-size:18px;color:var(--brown);margin:26px 0 6px}
+.cat h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:1fr auto 132px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{font-size:16px}
+.row .n small{display:block;color:var(--muted);font-size:13px}
+.row .p{font-size:15px;color:var(--muted);white-space:nowrap}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:4px;background:#fff}
+.step button{width:36px;height:36px;border:0;background:none;font-size:18px;color:var(--ink)}
+.step button:active{background:var(--cream)}
+.step output{font-size:14px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.row.on .n{font-weight:600}
+.ticket{position:sticky;top:90px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:0 14px 40px -20px rgba(60,35,20,.35)}
+.ticket .logo{width:100%;border-radius:4px;margin-bottom:16px}
+.ticket h3{font-size:19px}
+.lines{margin:14px 0;font-size:14.5px;min-height:40px;color:var(--muted)}
+.lines div{display:flex;justify-content:space-between;padding:5px 0;color:var(--ink)}
+.tot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:12px;font-weight:600;font-size:18px}
+.f{display:grid;gap:10px;margin-top:16px}
+.f input,.f select{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;background:var(--paper)}
+.f .btn{justify-content:center;width:100%}
+.btn.dark{background:var(--ink);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* réservation */
+.resa{background:var(--coal2);color:#f6ede4}
+.resa .eyebrow{color:#f3b27f}.resa .sub{color:#cbb9ab}
+.resa-box{margin-top:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.day{padding:14px 10px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#f6ede4;text-align:left}
+.day b{display:block;font-size:18px;font-family:"Bricolage Grotesque";font-weight:600}
+.day span{font-size:13px;opacity:.75}
+.day.sel{background:var(--ember);border-color:var(--ember);color:#1a0d05}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.slot{padding:10px 14px;border-radius:4px;border:1px solid rgba(255,255,255,.18);background:none;color:#f6ede4;font-size:15px}
+.slot.sel{background:#fff;color:var(--ink)}
+.slots h4{width:100%;font-size:13px;font-weight:500;opacity:.7;margin-top:6px}
+.cv{display:flex;align-items:center;gap:14px;margin-top:22px}
+.cv button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:20px}
+.cv output{font-size:26px;font-family:"Bricolage Grotesque";min-width:36px;text-align:center}
+.resa .f input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+.resa .f input::placeholder{color:#b9a597}
+.recap{font-size:15px;color:#e8d8ca;padding:16px;border-radius:5px;background:rgba(255,255,255,.05)}
+
+/* infos */
+.infos{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.infos h3{font-size:17px;margin-bottom:10px}
+.infos p,.infos li{font-size:15px;color:var(--muted);list-style:none}
+.infos li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+footer{padding:28px 0 110px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:14px 18px;border-radius:6px;font-size:15px;z-index:50;max-width:min(92vw,520px);box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+
+@media (max-width:900px){
+ nav a:not(.cta){display:none}
+ .brand img{width:76px}.brand span{display:none}
+ header{padding:12px 16px}
+ .wrap{padding:0 18px}
+ .hero .still{object-position:64% 50%}
+ .hero-txt .k{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+ .hero:after{background:linear-gradient(0deg,rgba(15,9,6,.94) 0%,rgba(15,9,6,.7) 45%,rgba(15,9,6,.15) 72%,rgba(15,9,6,.35) 100%)}
+ .hero-txt{padding:0 18px 92px}
+ .fire-note{display:none}
+ .facts{gap:12px 18px}
+ section{padding:70px 0}
+ .cols{grid-template-columns:1fr}
+ .col,.col+.col{padding:20px 0 4px;border-left:0}
+ .feu-grid,.cmd-grid,.resa-box,.hp-grid{grid-template-columns:1fr}
+ .feu-photo{aspect-ratio:4/5}
+ .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .mosaic figure{grid-column:auto!important;grid-row:span 1!important}
+ .mosaic .m1{grid-column:1/3!important;grid-row:span 2!important}
+ .hp-facts{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1fr 120px}
+ .row .p{grid-column:1;grid-row:2;margin-top:-8px}
+ .row .step{grid-column:2;grid-row:1/3}
+ .ticket{position:static}
+ .days{grid-template-columns:repeat(2,1fr)}
+ .infos{grid-template-columns:1fr 1fr}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(19,13,10,.94);backdrop-filter:blur(8px)}
+ .mbar a{text-align:center;padding:13px;border-radius:4px;font-weight:600;text-decoration:none;color:#fff;background:rgba(255,255,255,.1)}
+ .mbar a.fire{background:var(--ember);color:#1a0d05}
+ .toast{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+ <a class="brand" href="#top"><img src="img/logo.jpg" alt="Logo Estaminet La Ducasse, bouillon de comptoir"><span>Estaminet flamand<br>Saint-Omer · Haut-Pont</span></a>
+ <nav><a href="#menu">Le menu</a><a href="#feu">Le feu de bois</a><a href="#salle">L'estaminet</a><a href="#emporter">À emporter</a><a class="cta" href="#reserver">Réserver</a></nav>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+ <img class="still" src="img/feu.jpg" alt="Les viandes grillent au feu de bois dans la cheminée de La Ducasse">
+ <canvas id="gl"></canvas>
+ <div class="hero-txt">
+  <div class="k">Estaminet typique flamand · bouillon de comptoir</div>
+  <h1>Grillé au feu de bois, devant vous.</h1>
+  <p class="lead">Plats régionaux maison et produits locaux, au bord du canal du Haut-Pont à Saint-Omer.</p>
+  <div class="btns"><a class="btn fire" href="#reserver">Réserver une table</a><a class="btn ghost" href="#emporter">Commander à emporter</a></div>
+  <div class="facts"><span><b>98 %</b> recommandent (202 avis)</span><span><b>33</b>, place de la Ghière</span><span><b>03 91 92 33 08</b></span></div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="menu-head">
+   <div><div class="eyebrow">Ce week-end à l'estaminet</div><h2>Le menu du samedi 26 et du dimanche 27 décembre</h2></div>
+   <div class="when"><span>Midi</span><span>Soir</span></div>
+  </div>
+  <div class="cols">
+   <div class="col"><h3>Entrées</h3><ul>
+    <li>Saumon fumé maison</li><li>Assiette de charcuterie</li><li>Croquettes de camembert fermier</li><li>Foie gras de canard maison <em>+3 €</em></li></ul></div>
+   <div class="col"><h3>Plats</h3><ul>
+    <li>Carbonnade à la flamande</li><li>Suprême de poulet fermier de Licques au maroilles</li><li>Potjevleesch maison</li><li>Camembert rôti au feu de bois, mignon de porc fumé</li><li>Ris de veau, sauce aux cèpes, vol-au-vent de légumes d'hiver <em>+5 €</em></li></ul></div>
+   <div class="col"><h3>Desserts</h3><ul>
+    <li>Crème brûlée à la pistache</li><li>Moelleux au chocolat, boule de glace vanille</li><li>Tarte au chuque, caramel/spéculoos</li><li>Au choix des givrés du Cornet, sans alcool</li></ul></div>
+  </div>
+  <p class="menu-foot">Formule entrée/plat ou plat/dessert. Sur le vrai site, ce menu se met à jour en deux minutes, depuis votre téléphone.</p>
+ </div>
+</section>
+
+<section class="feu" id="feu">
+ <div class="wrap feu-grid">
+  <figure class="feu-photo"><img src="img/rillettes.jpg" alt="Les rillettes de La Ducasse posées devant la cheminée"><figcaption>Les rillettes de la Ducasse, devant la cheminée</figcaption></figure>
+  <div>
+   <div class="eyebrow">Fait maison, et primé</div>
+   <h2>Christophe Douette-Leroy et ses terrines médaillées</h2>
+   <p class="sub">Grillades au feu de bois, plats régionaux, plats végétariens, carte des vins et Picon. Et des charcuteries maison que les jurys du Pas-de-Calais ont remarquées.</p>
+   <div class="prix">
+    <article><div class="y">2025</div><div><h3>Concours Rillettes · 1er Grand Prix d'Excellence</h3><p>CMA d'Arras, 21 novembre 2025</p></div></article>
+    <article><div class="y">2025</div><div><h3>Concours Pâté à la Bière · Prix d'Excellence</h3><p>Festival international de la bière artisanale, Hazebrouck, 28 septembre 2025</p></div></article>
+    <article><div class="y">2025</div><div><h3>Concours Pâté de Foie · Grand Prix d'Honneur</h3><p>Foire agricole, artisanale et commerciale, Hazebrouck, 14 septembre 2025</p></div></article>
+    <article><div class="y">2026</div><div><h3>Pâté croûte · Prix d'excellence</h3><p>À la carte de Noël à emporter</p></div></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="salle" id="salle">
+ <div class="wrap">
+  <div class="eyebrow">L'estaminet</div>
+  <h2>Un estaminet plein d'objets, de rideaux à carreaux et de souvenirs</h2>
+  <div class="mosaic">
+   <figure class="m1"><img src="img/salle.jpg" alt="La salle de La Ducasse, poutres et chaises colorées"><figcaption>La salle</figcaption></figure>
+   <figure class="m2"><img src="img/vitrine.jpg" alt="La vitrine et son cheval de manège"><figcaption>La vitrine et son cheval de manège</figcaption></figure>
+   <figure class="m3"><img src="img/salle-rcl.jpg" alt="Le coin Racing Club de Lens"><figcaption>Le coin du RC Lens</figcaption></figure>
+   <figure class="m4"><img src="img/salle-pleine.jpg" alt="La salle pleine un soir de service"><figcaption>Un soir de service</figcaption></figure>
+   <figure class="m5"><img src="img/noel-vitrine.jpg" alt="La vitrine de Noël"><figcaption>La vitrine de Noël</figcaption></figure>
+  </div>
+  <p class="intro-quote">« Un lieu extraordinaire, une équipe adorable et une carte qui donne envie d'y retourner tous les jours ! »<small>Avis Facebook, J-e Cardin</small></p>
+ </div>
+</section>
+
+<section class="hp">
+ <div class="wrap">
+  <div class="eyebrow">Au bord du canal</div>
+  <h2>Le faubourg du Haut-Pont, hier et aujourd'hui</h2>
+  <div class="hp-grid">
+   <figure class="old"><img src="img/carte-postale.jpg" alt="Carte postale ancienne : Saint-Omer, le quai du faubourg du Haut-Pont"><figcaption>Saint-Omer, le quai du faubourg du Haut-Pont (carte postale ancienne)</figcaption></figure>
+   <figure><img src="img/terrasse.jpg" alt="La façade et la terrasse en bois de La Ducasse"><figcaption>La terrasse de La Ducasse, place de la Ghière</figcaption></figure>
+  </div>
+  <div class="hp-facts">
+   <div><b>90</b><span>couverts</span></div>
+   <div><b>Terrasse</b><span>en bois, côté rue</span></div>
+   <div><b>Parking</b><span>grand et gratuit</span></div>
+   <div><b>Jeux</b><span>traditionnels et salle de séminaire</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="emporter">
+ <div class="wrap">
+  <div class="eyebrow">À emporter</div>
+  <h2>Vos commandes à emporter, sans échanger dix mails</h2>
+  <p class="sub">Aujourd'hui, vos cartes à emporter se commandent par mail. Ici, le client choisit ses quantités, voit son total et choisit son créneau de retrait. Exemple avec votre carte de Noël.</p>
+  <div class="cmd-grid">
+   <div class="cat" id="cat"></div>
+   <aside class="ticket">
+    <img class="logo" src="img/logo.jpg" alt="">
+    <h3>Ma commande</h3>
+    <div class="lines" id="lines">Rien pour l'instant.</div>
+    <div class="tot"><span>Total</span><span id="tot">0,00 €</span></div>
+    <form class="f" id="fcmd">
+     <input required name="nom" placeholder="Nom" autocomplete="name">
+     <input required name="tel" type="tel" placeholder="Téléphone" autocomplete="tel">
+     <select name="retrait" id="retrait"></select>
+     <button class="btn dark" type="submit">Envoyer la commande</button>
+    </form>
+    <p class="hint">Démonstration : aucune commande n'est envoyée.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="resa" id="reserver">
+ <div class="wrap">
+  <div class="eyebrow">Réservation</div>
+  <h2>Une table au coin du feu</h2>
+  <p class="sub">Choisissez le jour, le service et le nombre de couverts. La demande arrive directement chez vous, prête à confirmer.</p>
+  <div class="resa-box">
+   <div>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+    <div class="cv"><button type="button" id="m">−</button><output id="n">2</output><button type="button" id="p">+</button><span>couverts</span></div>
+   </div>
+   <form class="f" id="fresa">
+    <div class="recap" id="recap"></div>
+    <input required placeholder="Nom" autocomplete="name">
+    <input required type="tel" placeholder="Téléphone" autocomplete="tel">
+    <button class="btn fire" type="submit">Demander la table</button>
+    <p class="hint" style="color:#b9a597">Démonstration : aucune réservation n'est envoyée.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap infos">
+  <div><h3>Adresse</h3><p>33, place de la Ghière<br>62500 Saint-Omer<br>Faubourg du Haut-Pont</p></div>
+  <div><h3>Contact</h3><p>03 91 92 33 08<br>laducasse62500@gmail.com<br>Instagram : estaminetladucassesaintomer</p></div>
+  <div><h3>Horaires</h3><ul id="hours"></ul></div>
+  <div><h3>Sur place</h3><p>Grillades au feu de bois, plats régionaux, plats végétariens, carte des vins et Picon. Terrasse, grand parking gratuit.</p></div>
+ </div>
+</section>
+
+<footer><div class="wrap">Estaminet La Ducasse, Saint-Omer · Maquette réalisée par JoDev Digital avec les photos et les informations de votre page Facebook.</div></footer>
+
+<div class="mbar"><a href="tel:0391923308">Appeler</a><a class="fire" href="#reserver">Réserver</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>40),{passive:true});
+const toast=$('#toast');let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)}
+
+/* ---------- feu de bois WebGL ---------- */
+const cv=$('#gl'),still=$('.hero .still');
+const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(gl){
+ const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+ const fs=`precision highp float;uniform sampler2D I,M;uniform float t;uniform vec2 R,S;uniform float ox;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+ void main(){
+  vec2 fc=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;
+  float ra=R.x/R.y,ia=S.x/S.y;vec2 sc=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);
+  vec2 p=vec2(ox,.5)*(1.-sc)+fc*sc;
+  vec4 m=texture2D(M,p);float fl=m.r,em=m.g,sm=m.b;
+  vec2 d=vec2(fb(vec2(p.x*16.,p.y*9.+t*1.9))-.5,fb(vec2(p.x*12.+3.,p.y*7.+t*2.6))-.5)*vec2(.010,.022)*fl;
+  vec3 c=texture2D(I,p+d).rgb;
+  float fk=.82+.36*fb(vec2(p.x*5.+t*.6,p.y*3.+t*2.4));
+  c*=mix(1.,fk,fl);
+  float eb=.78+.5*fb(p*vec2(46.,46.)+vec2(t*.5,-t*.3));
+  c=mix(c,c*eb+vec3(.07,.018,0.)*eb,em);
+  float dist=length((p-vec2(.70,.42))*vec2(1.4,1.));
+  float g=(fb(vec2(t*1.6,4.2))-.5)*.16*smoothstep(.95,.05,dist);
+  c*=1.+g;c.r*=1.+g*.25;
+  vec2 q=vec2(p.x*4.,p.y*3.5+t*.32);float s=fb(q+vec2(fb(q*1.7+t*.15)*1.4,0.));
+  c+=vec3(1.,.72,.48)*smoothstep(.48,.86,s)*sm*.11;
+  gl_FragColor=vec4(c,1.);
+ }`;
+ function sh(tp,src){const s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);return s}
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+  gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k);
+  function tex(u,unit){const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+   [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   return new Promise(r=>{const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);r(im)};im.src=u})}
+  Promise.all([tex('img/feu.jpg',0),tex('img/feu-mask.png',1)]).then(([im])=>{
+   gl.uniform1i(U('I'),0);gl.uniform1i(U('M'),1);gl.uniform2f(U('S'),im.width,im.height);
+   const uT=U('t'),uR=U('R'),uO=U('ox');let vis=true;
+   new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+   function size(){const dpr=Math.min(devicePixelRatio||1,1.75);cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uO,innerWidth<=900?.64:.5)}
+   size();addEventListener('resize',size);
+   const t0=performance.now();
+   function draw(now){if(vis){gl.uniform1f(uT,(now-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!reduce)requestAnimationFrame(draw)}
+   requestAnimationFrame(t=>{draw(t);cv.classList.add('ready')});
+  });
+ }
+}
+
+/* ---------- commande ---------- */
+const cat=[
+ ['Entrées',[
+  ['Pâté croûte','Prix d\'excellence 2026',30,'kg'],['Pâté croûte foie gras','',60,'kg'],['Foie gras','',110,'kg'],['Saumon fumé maison','',60,'kg'],
+  ['Rillettes de la Ducasse médaillées','',24,'kg'],['Terrine cèpes et cognac','',24,'kg'],['Langue de bœuf Lucullus','',100,'kg'],
+  ['Planche apéro','',6,'pers'],['Planche réveillon','foie gras…',10,'pers']]],
+ ['Plats principaux',[
+  ['Carbonnade à la flamande, façon Rossini','',18,'part'],['Chapon de Licques, cèpes, vin jaune','',18,'part'],['Mignon de porc, camembert et cidre fermiers du Wint','',14,'part']]],
+ ['Accompagnements',[['Millefeuille de légumes','',0,'part'],['Gratin dauphinois fondant','',0,'part']]]
+];
+const q={};const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const fmtQ=(v,u)=>u==='kg'?(v>=1?(v+'').replace('.',',')+' kg':Math.round(v*1000)+' g'):v+(u==='pers'?' pers.':'');
+let html='';
+cat.forEach(([h,items],ci)=>{html+=`<h3>${h}</h3>`;items.forEach((it,ii)=>{const id=ci+'-'+ii;q[id]=0;
+ const pr=it[2]?(eur(it[2]).replace(',00','')+(it[3]==='kg'?' / kg':it[3]==='pers'?' / pers.':'')):'accompagnement';
+ html+=`<div class="row" data-id="${id}"><div class="n">${it[0]}${it[1]?`<small>${it[1]}</small>`:''}</div><div class="p">${pr}</div><div class="step"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>`})});
+$('#cat').innerHTML=html;
+const find=id=>{const [a,b]=id.split('-');return cat[a][1][b]};
+$('#cat').addEventListener('click',e=>{const bt=e.target.closest('button[data-d]');if(!bt)return;const row=bt.closest('.row'),id=row.dataset.id,it=find(id);
+ const st=it[3]==='kg'?.25:1;q[id]=Math.max(0,Math.round((q[id]+st*bt.dataset.d)*100)/100);
+ row.querySelector('output').textContent=q[id]?fmtQ(q[id],it[3]):'0';row.classList.toggle('on',q[id]>0);render()});
+function render(){let t=0,l='';Object.keys(q).forEach(id=>{if(!q[id])return;const it=find(id);const v=q[id]*it[2];t+=v;l+=`<div><span>${fmtQ(q[id],it[3])} · ${it[0]}</span><span>${it[2]?eur(v):'—'}</span></div>`});
+ $('#lines').innerHTML=l||"Rien pour l'instant.";$('#tot').textContent=eur(t)}
+$('#fcmd').addEventListener('submit',e=>{e.preventDefault();if(!Object.values(q).some(Boolean)){say('Ajoutez au moins un produit à la commande.');return}say('Démonstration : la commande serait envoyée à La Ducasse avec le récapitulatif et le créneau de retrait.')});
+
+/* ---------- réservation ---------- */
+const H={4:[['Midi','12h00','12h30','13h00','13h30'],['Soir','19h00','19h30','20h00','20h30']],5:[['Midi','12h00','12h30','13h00','13h30'],['Soir','19h00','19h30','20h00','20h30','21h00','21h30']],6:[['Soir','19h00','19h30','20h00','20h30','21h00','21h30']],0:[['Midi','12h00','12h30','13h00','13h30','14h00'],['Soir','19h00','19h30','20h00','20h30']]};
+const J=['Dim.','Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.'],Mo=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const days=[];const d=new Date();d.setHours(12);while(days.length<8){if(H[d.getDay()])days.push(new Date(d));d.setDate(d.getDate()+1)}
+let sd=0,ss=null,nb=2;
+$('#days').innerHTML=days.map((x,i)=>`<button type="button" class="day${i?'':' sel'}" data-i="${i}"><b>${J[x.getDay()]} ${x.getDate()}</b><span>${Mo[x.getMonth()]}</span></button>`).join('');
+function slots(){const g=H[days[sd].getDay()];$('#slots').innerHTML=g.map(s=>`<h4>${s[0]}</h4>`+s.slice(1).map(h=>`<button type="button" class="slot${ss===h?' sel':''}">${h}</button>`).join('')).join('');recap()}
+function recap(){const x=days[sd];$('#recap').textContent=`${J[x.getDay()].replace('.','')} ${x.getDate()} ${Mo[x.getMonth()]}${ss?' à '+ss:', choisissez une heure'} · ${nb} couvert${nb>1?'s':''}`}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sd=+b.dataset.i;ss=null;slots()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;ss=b.textContent;slots()});
+$('#m').onclick=()=>{nb=Math.max(1,nb-1);$('#n').textContent=nb;recap()};$('#p').onclick=()=>{nb=Math.min(40,nb+1);$('#n').textContent=nb;recap()};
+slots();
+$('#retrait').innerHTML=days.slice(0,4).map(x=>`<option>Retrait ${J[x.getDay()].replace('.','').toLowerCase()} ${x.getDate()} ${Mo[x.getMonth()]}</option>`).join('');
+$('#fresa').addEventListener('submit',e=>{e.preventDefault();if(!ss){say('Choisissez une heure pour la table.');return}say('Démonstration : la demande de table serait envoyée à La Ducasse.')});
+
+/* horaires */
+$('#hours').innerHTML=[['Lun. – Mer.','Fermé'],['Jeudi','12h–13h30 · 19h–20h30'],['Vendredi','12h–13h30 · 19h–22h'],['Samedi','19h–22h'],['Dimanche','12h–14h · 19h–20h30']].map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
+})();
+</script>
+</body>
+</html>
