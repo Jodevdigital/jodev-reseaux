@@ -1,0 +1,180 @@
+:root{--ink:#262a2e;--cream:#f5efe5;--orange:#e5762a;--line:rgba(38,42,46,.14);--a:#c7741c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3,.name,.giant,.btn,.num,.kick{font-family:"Josefin Sans",system-ui,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:4px 26px 0;border:0;border-radius:2px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s}
+.btn:hover{background:var(--a)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:var(--cream);color:var(--ink)}
+.btn.light:hover{background:var(--orange);color:#fff}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:12px 32px;background:rgba(245,239,229,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.top.solid{background:rgba(245,239,229,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto}
+.brand span{font:700 19px/1 "Josefin Sans";letter-spacing:.02em;padding-top:4px}
+.brand small{display:block;font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:3px;opacity:.75}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{text-decoration:none;font:600 14px/1 "Josefin Sans";letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.nav a:hover{color:var(--orange)}
+.tel{text-decoration:none;font:700 15px/1 "Josefin Sans";letter-spacing:.04em;padding:12px 16px 9px;background:var(--orange);color:#fff;border-radius:2px}
+
+/* pinned showcase: full-height photo on the right, text panel on the left */
+.show{position:relative;height:calc(100svh * 8.4)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:color-mix(in srgb,var(--a) 8%,var(--cream));transition:background .7s}
+.media{position:relative;grid-column:2;grid-row:1;overflow:hidden;background:#2b2b2b}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.ph.on{opacity:1;transform:scale(var(--z,1.02))}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%)}
+.word{position:absolute;left:0;right:0;bottom:-.14em;z-index:2;font:700 clamp(110px,19vw,330px)/.8 "Josefin Sans";letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--a);opacity:.55;transform:translateX(var(--gx,0vw));pointer-events:none;user-select:none;padding-left:36px;transition:-webkit-text-stroke-color .7s}
+.txt{grid-column:1;grid-row:1;position:relative;z-index:3;align-self:center;padding:90px 56px 120px 48px}
+.kick{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.status{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:500;font-size:14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#999}
+.status.open i{background:#1d9a57;box-shadow:0 0 0 4px rgba(29,154,87,.18)}
+.status.closed i{background:#c2372d}
+.num{margin-top:44px;font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.num b{color:var(--a);transition:color .5s}
+.name{margin-top:14px;font-weight:700;font-size:clamp(48px,5.4vw,90px);line-height:.95;letter-spacing:-.01em}
+.name em{display:block;font-style:normal;font-weight:300;color:var(--a);transition:color .5s}
+.desc{margin-top:22px;max-width:34ch;font-size:18px;opacity:.86}
+.price{margin-top:14px;font:700 17px/1.2 "Josefin Sans";letter-spacing:.04em;color:var(--a)}
+.price:empty{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.swap{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.rail{list-style:none;position:absolute;z-index:3;right:28px;top:50%;transform:translateY(-50%);display:grid;gap:2px;padding:14px 18px;background:rgba(245,239,229,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rail button{display:flex;gap:10px;align-items:baseline;width:100%;padding:6px 0;border:0;background:none;font:500 14px/1.25 Inter;color:var(--ink);opacity:.5;text-align:left;cursor:pointer;transition:opacity .3s}
+.rail button span{font-size:11px;font-weight:700}
+.rail button.on{opacity:1;font-weight:600}
+.rail button.on span{color:var(--a)}
+.rail button:hover{opacity:1}
+
+/* orange checker band, like the line on their sign */
+.damier{height:16px;background:conic-gradient(var(--orange) 25%,transparent 0 50%,var(--orange) 0 75%,transparent 0) 0 0/16px 16px}
+
+/* story */
+.story{padding:150px 0 130px}
+.story-txt{font:700 clamp(30px,4.1vw,60px)/1.16 "Josefin Sans";letter-spacing:-.01em;max-width:1120px}
+.story-txt .w{color:rgba(38,42,46,.15);transition:color .35s}
+.story-txt .w.lit{color:var(--ink)}
+.story-txt img{display:inline-block;width:1.2em;height:1.2em;border-radius:50%;object-fit:cover;vertical-align:-.2em;margin:0 .06em;opacity:.25;transform:scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.story-txt img.lit{opacity:1;transform:none}
+
+/* marquee */
+.marquee{width:106vw;margin-left:-3vw;transform:rotate(-2.2deg);background:var(--ink);color:var(--cream);overflow:hidden;padding:22px 0 16px;box-shadow:0 7px 0 var(--orange)}
+.mq{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font:700 clamp(26px,3.3vw,44px)/1 "Josefin Sans";text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding-right:.4em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* façade */
+.fbg{position:relative;height:112svh;margin-top:110px;overflow:hidden;color:#fff}
+.fbg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.12) translateY(var(--py,0px))}
+.fbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 35%,rgba(0,0,0,.66))}
+.fbg-t{position:absolute;left:48px;right:48px;bottom:64px;z-index:2}
+.fbg-t p{font:600 15px/1.3 "Josefin Sans";letter-spacing:.14em;text-transform:uppercase}
+.fbg-t h2{font-weight:700;font-size:clamp(66px,11.5vw,200px);line-height:.88;letter-spacing:-.02em;margin-top:12px}
+.fbg-t h2 em{font-style:normal;font-weight:300;color:#ffb27a}
+.fl{position:absolute;z-index:2;width:clamp(90px,11vw,170px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--cream),0 24px 40px -16px rgba(0,0,0,.6);transform:translateY(var(--fy,0px))}
+.f1{top:12%;right:9%}.f2{top:38%;right:30%;width:clamp(70px,8vw,120px)}.f3{top:20%;left:7%}
+
+/* sur commande */
+.cmd{padding:130px 0 110px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.head h2,.avis h2,.hor h2{font-weight:700;font-size:clamp(50px,7vw,110px);line-height:.9;letter-spacing:-.01em}
+.head p{max-width:46ch;opacity:.85}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.cgrid figure{position:relative;overflow:hidden;aspect-ratio:4/5;background:#ddd}
+.cgrid img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cgrid figure:hover img{transform:scale(1.05)}
+.cgrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px;font-weight:500}
+.form{margin-top:56px;padding:36px;background:#fff;border:1px solid var(--line)}
+.demo{font-size:13px;font-weight:600;color:#a4472a;margin-bottom:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form input,.form select{width:100%;min-height:50px;padding:0 14px;border:1px solid rgba(38,42,46,.25);border-radius:2px;font:400 16px Inter;background:var(--cream);color:var(--ink)}
+.form input:focus,.form select:focus{outline:2px solid var(--orange);outline-offset:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ok{margin-top:14px;font-weight:600;color:#1d7a47}
+
+/* avis */
+.avis{padding:110px 0;background:#fff}
+.note{margin-top:14px;font-size:16px}
+.note b{font:700 22px "Josefin Sans";color:var(--orange)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:44px}
+.agrid blockquote{border-top:2px solid var(--ink);padding-top:22px}
+.agrid p{font:400 clamp(22px,2.3vw,32px)/1.3 "Josefin Sans"}
+.agrid cite{display:block;margin-top:16px;font-style:normal;font-size:14px;font-weight:600;opacity:.7}
+
+/* horaires */
+.hor{padding:110px 0;background:var(--ink);color:var(--cream)}
+.hor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px}
+.hor h2{margin-bottom:28px}
+.fetes h2{font-size:clamp(30px,3.3vw,46px);line-height:1}
+.tab{width:100%;border-collapse:collapse;font-size:18px}
+.tab th,.tab td{padding:13px 0;border-bottom:1px solid rgba(245,239,229,.18);text-align:left}
+.tab th{font-weight:500}
+.tab td{text-align:right;font-weight:600}
+.tab tr.today th,.tab tr.today td{color:#ffb27a}
+.fl2{list-style:none}
+.fl2 li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(245,239,229,.18)}
+.fl2 li b{white-space:nowrap}
+.fl2 li.x b{color:#ff9a7a}
+.fl2 li.today span,.fl2 li.today b{color:#ffb27a}
+.adr{margin-top:34px;font:700 26px/1.2 "Josefin Sans"}
+.tel2 a{display:block;margin:14px 0 20px;font:700 32px/1 "Josefin Sans";text-decoration:none}
+
+/* footer */
+.foot{padding:90px 24px 40px;text-align:center;overflow:hidden}
+.flogo{width:120px;margin:0 auto 10px}
+.giant{font:700 clamp(60px,17vw,300px)/.82 "Josefin Sans";letter-spacing:-.03em;white-space:nowrap}
+.foot p+p{margin-top:16px}
+.foot .small{font-size:13px;opacity:.6}
+
+@media (max-width:1100px){.rail{display:none}.txt{padding:90px 36px 110px 32px}}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .top{padding:8px 14px;gap:10px}
+  .nav{display:none}
+  .brand img{height:36px}.brand span{font-size:16px}.brand small{font-size:10px}
+  .tel{margin-left:auto;font-size:13px;padding:10px 12px 8px}
+  .show{height:calc(100svh * 7.6)}
+  .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:50svh minmax(0,1fr)}
+  .media{grid-column:1;grid-row:1}
+  .media::after{background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%)}
+  .txt{grid-row:2;align-self:start;padding:18px 18px 20px}
+  .word{bottom:auto;top:calc(50svh - .78em);font-size:24vw;padding-left:14px;-webkit-text-stroke:1.5px #fff;opacity:.85}
+  .kick{font-size:11px}
+  .status{font-size:13px;margin-top:6px}
+  .num{margin-top:10px;font-size:12px}
+  .name{font-size:clamp(34px,10.5vw,46px);margin-top:6px}
+  .desc{font-size:15px;margin-top:10px}
+  .price{font-size:15px;margin-top:8px}
+  .cta{margin-top:14px}
+  .cta .btn{min-height:44px;padding:4px 16px 0;font-size:13px}
+  .story{padding:100px 0 90px}
+  .fbg{height:88svh;margin-top:80px}
+  .fbg-img{object-position:42% 50%}
+  .fbg-t{left:18px;right:18px;bottom:40px}
+  .fbg-t h2{font-size:16vw}
+  .f1{top:9%;right:6%}.f2{top:30%;right:42%}.f3{top:17%;left:6%}
+  .cmd{padding:90px 0 70px}
+  .head{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .form{padding:22px 18px}
+  .row{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
+  .avis{padding:80px 0}
+  .agrid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .hor{padding:80px 0}
+  .hor-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+  .fl2 li{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
