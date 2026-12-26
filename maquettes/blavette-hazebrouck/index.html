@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Blavette · Boulangerie de caractère · Rue piétonne d'Hazebrouck</title>
+<meta name="description" content="Blavette, boulangerie-pâtisserie de caractère au 48 rue du Maréchal Leclerc à Hazebrouck. Tout est fait maison, levain naturel, ouvert du lundi au vendredi de 7h à 20h.">
+<meta name="theme-color" content="#f3ecd6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#" class="brand" aria-label="Blavette, accueil"><img src="img/logo-ink.webp" alt="Blavette" width="800" height="428"></a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="#journee">La journée</a>
+    <a href="#pain">Le pain</a>
+    <a href="#galettes">Galettes</a>
+    <a href="#infos">Infos</a>
+  </nav>
+  <p class="status" id="status"><i></i><span>…</span></p>
+</header>
+
+<main>
+
+<section class="hero" id="hero" aria-label="La boutique au fil de la journée">
+  <div class="scene">
+    <img class="ph ph-day" src="img/jour.webp" alt="La façade de Blavette en journée, rue piétonne, terrasse et store rayé" width="1370" height="1200">
+    <img class="ph dusk" id="dusk" src="img/soir.webp" alt="La même façade le soir, vitrines éclairées" width="1370" height="1200">
+    <div class="shade" id="shade"></div>
+  </div>
+
+  <div class="hero-txt">
+    <p class="where">48 rue du Maréchal Leclerc · rue piétonne · Hazebrouck</p>
+    <h1><span class="clock" id="clock">7 h 00</span><span class="now" id="now">La première fournée sort du four.</span></h1>
+    <div class="counter" id="counter" aria-live="polite"></div>
+    <button class="reset" id="reset" type="button">Revenir à l'heure actuelle</button>
+  </div>
+
+  <div class="ruler-wrap">
+    <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Choisir une heure de la journée" aria-valuemin="7" aria-valuemax="20" aria-valuenow="7" aria-valuetext="7 h 00">
+      <div class="stripes"></div>
+      <div class="knob" id="knob"><b id="knobT">7 h</b></div>
+    </div>
+    <div class="ticks" aria-hidden="true"><span>7h</span><span>9h</span><span>11h</span><span>13h</span><span>15h</span><span>17h</span><span>20h</span></div>
+  </div>
+</section>
+
+<section class="day" id="journee">
+  <div class="wrap">
+    <header class="sec-h">
+      <h2>Une journée au comptoir</h2>
+      <p>De 7h à 20h, la vitrine change cinq fois. Voici ce que vous trouvez, et à quelle heure.</p>
+    </header>
+    <ol class="board" id="board"></ol>
+  </div>
+</section>
+
+<section class="bread" id="pain">
+  <figure class="bread-ph"><img src="img/046.webp" alt="Mie alvéolée d'un pain au levain Blavette" loading="lazy" width="1100" height="1100"></figure>
+  <div class="bread-txt">
+    <h2>Le pain de caractère</h2>
+    <p class="lead">Boulanger et pâtissier depuis trois générations. Tout est fait maison.</p>
+    <ul class="facts">
+      <li><b>Farine</b><span>100 % française, sans additifs ni améliorant</span></li>
+      <li><b>Blés</b><span>Anciens</span></li>
+      <li><b>Levain</b><span>Naturel</span></li>
+    </ul>
+    <blockquote>
+      <p>« Pain au levain au top, et le pain au levain pomme/noisette, une tuerie. »</p>
+      <cite>Aurélien M., avis Google</cite>
+    </blockquote>
+    <div class="loaves">
+      <img src="img/041.webp" alt="Pains au levain coupés" loading="lazy" width="1100" height="1100">
+      <img src="img/050.webp" alt="Pain au levain grigné en épi" loading="lazy" width="1100" height="1100">
+      <img src="img/039.webp" alt="Une miche et un pain moulé tenus à la main" loading="lazy" width="1100" height="1100">
+    </div>
+  </div>
+</section>
+
+<section class="kings" id="galettes">
+  <div class="wrap kings-in">
+    <div class="kings-ph">
+      <img class="k1" src="img/066.webp" alt="Galette des rois dorée Blavette" loading="lazy" width="1100" height="825">
+      <img class="k2" src="img/063.webp" alt="Couronne et fèves en verre" loading="lazy" width="1100" height="1375">
+      <img class="k3" src="img/064.webp" alt="Galettes des rois et casse-noisette" loading="lazy" width="1100" height="1375">
+    </div>
+    <div class="kings-form">
+      <h2>Épiphanie : réservez votre galette</h2>
+      <p>Choisissez la taille et l'heure de passage, elle vous attend au comptoir.</p>
+      <form id="gform" novalidate>
+        <fieldset class="parts">
+          <legend>Nombre de parts</legend>
+          <label><input type="radio" name="parts" value="4"><span>4</span></label>
+          <label><input type="radio" name="parts" value="6" checked><span>6</span></label>
+          <label><input type="radio" name="parts" value="8"><span>8</span></label>
+          <label><input type="radio" name="parts" value="10"><span>10</span></label>
+        </fieldset>
+        <div class="row2">
+          <label class="f">Jour de retrait<select name="jour" id="gday" required></select></label>
+          <label class="f">Heure<select name="heure" id="ghour" required></select></label>
+        </div>
+        <div class="row2">
+          <label class="f">Nom<input name="nom" autocomplete="name" required maxlength="60"></label>
+          <label class="f">Téléphone<input name="tel" type="tel" autocomplete="tel" required maxlength="20" inputmode="tel"></label>
+        </div>
+        <label class="hp" aria-hidden="true">Site web<input name="site" tabindex="-1" autocomplete="off"></label>
+        <button type="submit">Réserver ma galette</button>
+        <p class="out" id="gout" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <p class="score"><b>4,8</b><span>sur 5 · 88 avis Google</span></p>
+    <div class="quotes">
+      <blockquote><p>« Un grand merci aussi pour les horaires tardifs, un vrai plus pour ceux qui terminent le travail tard. »</p><cite>Maxence L.</cite></blockquote>
+      <blockquote><p>« Une boulangerie qui donne envie. Une fois entrés, nous avions envie de tout goûter. »</p><cite>Camille M.</cite></blockquote>
+      <blockquote><p>« Mention spéciale pour le pain suisse : moelleux, généreux, parfaitement équilibré. »</p><cite>Ben V.</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <figure class="infos-ph"><img src="img/000.webp" alt="La façade de Blavette décorée pour Noël" loading="lazy" width="1100" height="825"></figure>
+  <div class="infos-txt">
+    <h2>Passer nous voir</h2>
+    <address>48 rue du Maréchal Leclerc<br>59190 Hazebrouck</address>
+    <p class="note">Rue piétonne, parking à proximité. Terrasse, salle, accès en fauteuil roulant.</p>
+    <table class="hours" id="hours">
+      <tr data-d="1"><th>Lundi</th><td>7h – 20h</td></tr>
+      <tr data-d="2"><th>Mardi</th><td>7h – 20h</td></tr>
+      <tr data-d="3"><th>Mercredi</th><td>7h – 20h</td></tr>
+      <tr data-d="4"><th>Jeudi</th><td>7h – 20h</td></tr>
+      <tr data-d="5"><th>Vendredi</th><td>7h – 20h</td></tr>
+      <tr data-d="6"><th>Samedi</th><td>Fermé</td></tr>
+      <tr data-d="0"><th>Dimanche</th><td>Fermé</td></tr>
+    </table>
+    <p class="note small">Ouvertures exceptionnelles annoncées sur notre page. Fermé les 31 décembre et 1er janvier.</p>
+    <div class="cta">
+      <a class="btn" href="tel:+33328402287">03 28 40 22 87</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Blavette+48+Rue+du+Mar%C3%A9chal+Leclerc+59190+Hazebrouck" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <p class="note small">Paniers anti-gaspi disponibles sur Too Good To Go.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="img/logo-cream.webp" alt="Blavette" width="800" height="428" loading="lazy">
+  <p>Boulangerie de caractère · Hazebrouck</p>
+  <p class="by">Maquette de démonstration réalisée par JoDev Digital. Le formulaire n'envoie rien.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
