@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Boucherie Au Charolais · Boucherie, charcuterie, traiteur à Bruay-la-Buissière</title>
+<meta name="description" content="Boucherie, charcuterie et traiteur au 81 rue Arthur Lamendin à Bruay-la-Buissière. Artisan en'Or, Grand Prix d'Honneur du saucisson à l'ail.">
+<meta name="theme-color" content="#e4512b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#e4512b;--or2:#c93f1b;--ink:#121110;--ink2:#1c1a18;--paper:#faf6f0;--paper2:#f0e9df;--mute:#7b7268;--line:#e3dace;--gold:#c9a45c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;font-size:16px;line-height:1.55}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.g{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,transform .2s}
+.btn.o{background:var(--or);color:#fff}.btn.o:hover{background:var(--or2)}
+.btn.k{background:var(--ink);color:#fff}.btn.w{background:#fff;color:var(--ink)}
+.btn.l{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(250,246,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font:800 23px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.logo small{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#d2232a;margin-top:5px}
+.top nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:14.5px}
+.top nav a:hover{color:var(--or)}
+.top .btn{height:44px;padding:0 18px;font-size:14px}
+/* hero : zoom dans le diplôme qu'ils tiennent */
+.hero{position:relative;height:240svh;color:#fff;padding:0!important}
+.stage{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;background:#1a0f0b}
+.stage img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,8,6,.78) 100%);pointer-events:none}
+.stage .shade2{position:absolute;inset:0;background:radial-gradient(ellipse at 62% 50%,rgba(0,0,0,0) 28%,rgba(12,8,6,.82) 70%);opacity:0;pointer-events:none}
+.hero .wrap{position:absolute;inset:0;z-index:2;max-width:1320px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(34px,6vh,70px)}
+.zoomtx{position:absolute;z-index:3;left:clamp(20px,4vw,56px);top:50%;transform:translateY(-50%);max-width:380px;opacity:0;pointer-events:none}
+.zoomtx .kick{color:var(--or)}
+.zoomtx b{display:block;font:800 clamp(30px,3.4vw,50px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:12px 0 14px}
+.zoomtx p{font-size:17px;color:rgba(255,255,255,.85)}
+.zoomtx .yrs{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.zoomtx .yrs span{padding:8px 13px;border-radius:10px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(44px,5vw,76px);line-height:.95;font-weight:800}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:26px}
+.hero p{font-size:18px;max-width:470px;color:rgba(255,255,255,.88)}
+.hero .ctas{display:flex;gap:12px}
+.badges{background:var(--ink);color:#fff}
+.badges .wrap{display:flex;gap:0;overflow:auto;scrollbar-width:none}
+.badges .wrap::-webkit-scrollbar{display:none}
+.badges div{flex:1;min-width:220px;padding:22px 26px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:3px}
+.badges div:first-child{border-left:0;padding-left:0}
+.badges b{font:700 19px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.badges span{font-size:13.5px;color:#a9a097}
+section{padding:clamp(80px,10vw,140px) 0}
+.h2{font-size:clamp(40px,5.4vw,78px);line-height:.95;font-weight:800;margin:14px 0 22px}
+.lead{font-size:18px;color:#4f4740;max-width:560px}
+/* palmarès */
+.pal{background:var(--or);color:#fff}
+.pal .lead{color:rgba(255,255,255,.88)}
+.px{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:60px;align-items:start;margin-top:40px}
+.board{border-top:2px solid rgba(255,255,255,.9)}
+.prize{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:22px;align-items:center;width:100%;text-align:left;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.35);transition:padding .3s}
+.prize .y{font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;opacity:.55;transition:opacity .3s}
+.prize .t b{display:block;font:700 25px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em}
+.prize .t span{font-size:14.5px;opacity:.85}
+.prize .a{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;transition:.3s}
+.prize[aria-current=true]{padding-left:14px}
+.prize[aria-current=true] .y{opacity:1}
+.prize[aria-current=true] .a{background:#fff;color:var(--or);border-color:#fff}
+.cert{position:sticky;top:100px;background:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.cert figure{aspect-ratio:4/3;position:relative;background:#000}
+.cert img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.cert img.on{opacity:1}
+.cert .cap{padding:20px 24px 22px;font-size:15px;color:#d8d0c6;min-height:90px}
+.cert .cap b{color:#fff;display:block;font:700 19px "Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.pm{display:none}
+/* atelier sticky story */
+.at{background:var(--ink);color:#fff;padding:0}
+.at .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.at .pics{position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden}
+.at .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.at .pics img.on{opacity:1;transform:scale(1)}
+.at .pics .n{position:absolute;left:28px;bottom:24px;z-index:2;font:800 120px/1 "Bricolage Grotesque",sans-serif;color:rgba(255,255,255,.9);letter-spacing:-.05em;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+.at .steps{padding:0 clamp(24px,5vw,80px)}
+.at .intro{padding:clamp(80px,10vw,140px) 0 20px}
+.at .intro .lead{color:#c7beb3}
+.st{min-height:78svh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.12);opacity:.35;transition:opacity .4s}
+.st.on{opacity:1}
+.st .kick{color:var(--or)}
+.st h3{font:800 clamp(32px,3.6vw,52px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:14px 0 16px}
+.st p{font-size:17.5px;color:#cfc6bb;max-width:460px}
+.st img{display:none}
+/* charcuterie */
+.ch{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:46px}
+.ch figure{position:relative;border-radius:18px;overflow:hidden;min-width:0;background:var(--paper2)}
+.ch img{width:100%;height:100%;object-fit:cover}
+.ch figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:8px 13px;border-radius:10px}
+.ch .txt{grid-column:span 4;background:var(--ink);color:#fff;border-radius:18px;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.ch .txt b{font:800 30px/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.ch .txt p{color:#c7beb3;font-size:15.5px;margin-top:12px}
+.ch .txt .med{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-weight:700;font-size:14px;color:var(--gold)}
+/* traiteur */
+.tr{background:var(--paper2)}
+.tx{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+.mas{columns:3;column-gap:14px}
+.mas figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden}
+.form{position:sticky;top:96px;background:#fff;border-radius:20px;padding:30px;box-shadow:0 20px 50px -30px rgba(70,40,10,.35)}
+.form h3{font:800 30px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.form .s{color:var(--mute);font-size:14.5px;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--or);background:#fdeee8;color:var(--or2)}
+.form label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 7px}
+.form input,.form select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--paper);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;height:50px;background:var(--paper)}
+.cnt button{width:50px;height:100%;font-size:20px}.cnt span{flex:1;text-align:center;font-weight:700}
+.form .btn{width:100%;margin-top:22px}
+.form .n{font-size:12.5px;color:var(--mute);margin-top:12px}
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.rev{background:#fff;border-radius:16px;padding:22px}
+.rev .st5{color:var(--or);letter-spacing:2px;font-size:14px}
+.rev p{font-size:15.5px;margin:8px 0 10px}
+.rev span{font-size:13.5px;color:var(--mute);font-weight:600}
+/* remorque */
+.rm{background:var(--ink);color:#fff}
+.rx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px;align-items:center}
+.rm .lead{color:#c7beb3}
+.uses{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.uses span{padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:600;font-size:14.5px}
+.cal{background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cal .hd b{font:700 20px "Bricolage Grotesque",sans-serif;text-transform:capitalize}
+.cal .hd button{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.grid7 .dn{font-size:12px;color:#8f867c;font-weight:700;padding-bottom:4px}
+.grid7 button{aspect-ratio:1;border-radius:10px;font-weight:600;font-size:14.5px}
+.grid7 button:disabled{color:#4d4741;cursor:default}
+.grid7 button.in{background:rgba(228,81,43,.28)}
+.grid7 button.ed{background:var(--or);color:#fff}
+.cal .sum{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:15px}
+.cal .sum .btn{height:46px}
+/* engagements */
+.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:60px;align-items:center}
+.eng img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.eng ul{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.eng li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px;font-weight:500}
+.eng li b{color:var(--or);font:800 16px "Bricolage Grotesque",sans-serif;min-width:26px}
+/* infos */
+.inf{background:var(--or);color:#fff}
+.ig{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:50px;align-items:end}
+.ig .h2{margin:0}
+.ig p{font-size:17px}
+.ig .tel{display:block;font:800 30px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+footer{background:var(--ink);color:#9d948a;font-size:13.5px;padding:30px 0 110px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;font-size:14.5px;transition:.3s;z-index:90;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1000px){
+ .top nav{display:none}.top .btn{margin-left:auto}
+ .hero .row{flex-direction:column;align-items:flex-start;gap:22px}
+ .px,.tx,.rx,.eng,.ig{grid-template-columns:1fr;gap:40px}
+ .cert{display:none}.pm{display:block;grid-column:1/-1;border-radius:14px;overflow:hidden;margin-top:6px;background:#000}
+ .pm img{width:100%;max-height:300px;object-fit:contain}
+ .pm[hidden]{display:none}
+ .prize{grid-template-columns:70px minmax(0,1fr) auto}
+ .at .in{display:block}.at .pics{display:none}
+ .st{min-height:0;opacity:1;padding:40px 0}
+ .st img{display:block;border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:22px}
+ .ch .txt{grid-column:1/-1}
+ .form{position:static}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .top .btn{display:none}.top .wrap{height:62px}.logo b{font-size:19px}.logo small{font-size:8.5px;letter-spacing:.08em;white-space:nowrap}
+ .stage{top:62px;height:calc(100svh - 62px)}
+ .zoomtx{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));transform:none;right:20px}
+ .zoomtx b{font-size:30px}.zoomtx p{font-size:15px}
+ .hero h1{font-size:38px}.hero p{font-size:16px}.hero .ctas{width:100%}.hero .ctas .btn{flex:1;padding:0 12px}
+ .badges div{min-width:200px;padding:18px 18px}
+ .prize{grid-template-columns:56px minmax(0,1fr) auto;gap:14px;padding:20px 0}
+ .prize .y{font-size:28px}.prize .t b{font-size:20px}
+ .ch{grid-template-columns:1fr 1fr}
+ .ch figure{grid-column:span 1!important;aspect-ratio:3/4}
+ .ch figure.w{grid-column:span 2!important;aspect-ratio:4/3}
+ .mas{columns:2;column-gap:10px}.mas figure{margin-bottom:10px}
+ .revs{grid-template-columns:1fr}
+ .form{padding:22px}
+ .cal{padding:18px}
+ .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:60;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,240,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .mbar .btn{flex:1;height:48px}
+ .toast{bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#"><b>Au Charolais</b><small>Boucherie - Charcuterie - Traiteur</small></a>
+ <nav><a href="#palmares">Palmarès</a><a href="#atelier">L'atelier</a><a href="#charcuterie">Charcuterie</a><a href="#traiteur">Traiteur</a><a href="#remorque">Remorque frigorifique</a><a href="#infos">Infos</a></nav>
+ <a class="btn o" href="#traiteur">Demander un devis</a>
+</div></header>
+
+<section class="hero" id="hero"><div class="stage" id="stage">
+ <img id="himg" src="img/c000.webp" width="2000" height="1333" alt="Gauthier Litrem et son équipe tiennent le diplôme du concours de saucisson à l'ail, devant le mur orange de la boucherie" fetchpriority="high"><div class="shade" id="sh1"></div><div class="shade2" id="sh2"></div>
+ <div class="zoomtx" id="ztx"><div class="kick">Ce qu'ils tiennent</div><b>Trois ans de suite primé</b><p>Le saucisson à l'ail de la maison, au concours de Hazebrouck organisé par Le Porc des Hauts Pays.</p><div class="yrs"><span>2024 · Excellence</span><span>2025 · Honneur</span><span>2026 · Honneur</span></div></div>
+ <div class="wrap" id="htx">
+  <h1 class="g">La boucherie primée de Bruay.</h1>
+  <div class="row">
+   <p>Viande, charcuterie maison et traiteur pour vos événements, au 81 rue Arthur Lamendin. Livraison à domicile.</p>
+   <div class="ctas"><a class="btn o" href="#traiteur">Un repas à prévoir ?</a><a class="btn l" href="#palmares">Le palmarès</a></div>
+  </div>
+ </div>
+</div></section>
+<div class="badges"><div class="wrap">
+ <div><b>Artisan en'Or</b><span>Spécialité boucherie</span></div>
+ <div><b>Saucisson à l'ail</b><span>Primé en 2024, 2025 et 2026</span></div>
+ <div><b>Grand Prix d'Excellence</b><span>Pâté de viande, 2026</span></div>
+ <div><b>100 % recommandé</b><span>47 avis Facebook</span></div>
+</div></div>
+
+<section class="pal" id="palmares">
+ <div class="wrap">
+  <div class="kick">Le palmarès</div>
+  <h2 class="h2 g">Jugé par des bouchers,<br>choisi par vos voisins</h2>
+  <p class="lead">Chaque année, Gauthier Litrem présente ses produits en concours. Voici ce que le jury en a pensé.</p>
+  <div class="px">
+   <div class="board" id="board"></div>
+   <aside class="cert"><figure id="cimgs"></figure><div class="cap" id="ccap"></div></aside>
+  </div>
+ </div>
+</section>
+
+<section class="at" id="atelier">
+ <div class="in">
+  <div class="pics" id="pics"><span class="n" id="pn">01</span></div>
+  <div class="steps">
+   <div class="intro"><div class="kick" style="color:var(--or)">L'atelier</div><h2 class="h2 g">Du crochet<br>à la vitrine</h2><p class="lead">Les pièces entières sont travaillées sur place, au couteau. Ce que vous achetez au comptoir, vous l'avez vu passer.</p></div>
+   <div class="st" data-i="0"><img src="img/c091-s.webp" alt="" loading="lazy"><div class="kick">01 · La pièce entière</div><h3>On commence par le quartier</h3><p>La viande arrive en pièces entières, accrochées dans la chambre froide, avant d'être préparée à la main.</p></div>
+   <div class="st" data-i="1"><img src="img/c080-s.webp" alt="" loading="lazy"><div class="kick">02 · La découpe</div><h3>Le geste du boucher</h3><p>Désosser, parer, détailler : chaque morceau est découpé à la demande ou pour la vitrine du jour.</p></div>
+   <div class="st" data-i="2"><img src="img/c078-s.webp" alt="" loading="lazy"><div class="kick">03 · Les pièces de choix</div><h3>Côtes, carrés, tomahawks</h3><p>Les belles pièces pour les grandes tablées, préparées et étiquetées à la maison.</p></div>
+   <div class="st" data-i="3"><img src="img/c072-s.webp" alt="" loading="lazy"><div class="kick">04 · La vitrine</div><h3>Prêt pour votre table</h3><p>Rôtis, steaks, ragoûts et volailles : la vitrine est garnie chaque matin, et l'on vous conseille sur la cuisson.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="charcuterie">
+ <div class="wrap">
+  <div class="kick" style="color:var(--or)">Charcuterie et fromages</div>
+  <h2 class="h2 g">Fait maison,<br>et ça se voit</h2>
+  <div class="ch">
+   <figure class="w" style="grid-column:span 5;grid-row:span 2"><img src="img/c071-s.webp" alt="" loading="lazy"><figcaption>Saucisses et saucissons</figcaption></figure>
+   <figure style="grid-column:span 3"><img src="img/c027-s.webp" alt="" loading="lazy"><figcaption>Jambon</figcaption></figure>
+   <div class="txt"><div><b>Le saucisson à l'ail du Charolais</b><p>Grand Prix d'Excellence en 2024, puis Grand Prix d'Honneur en 2025 et 2026 au concours de Hazebrouck. Celui qu'il faut goûter en premier.</p></div><span class="med">Primé trois années de suite</span></div>
+   <figure style="grid-column:span 3"><img src="img/c028-s.webp" alt="" loading="lazy"><figcaption>Rôti au four</figcaption></figure>
+   <figure style="grid-column:span 4"><img src="img/c069-s.webp" alt="" loading="lazy"><figcaption>Fromages à la coupe</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="tr" id="traiteur">
+ <div class="wrap">
+  <div class="kick" style="color:var(--or)">Traiteur</div>
+  <h2 class="h2 g">Vos fêtes, vos buffets,<br>vos grandes tablées</h2>
+  <p class="lead">Buffets froids, plateaux de charcuterie et de fromages, mignardises, rôtisserie : le Charolais est présent sur tous vos événements.</p>
+  <div class="tx">
+   <div>
+    <div class="mas">
+     <figure><img src="img/c038-s.webp" alt="Buffet de charcuterie" loading="lazy"></figure>
+     <figure><img src="img/c058-s.webp" alt="Plateau de fromages" loading="lazy"></figure>
+     <figure><img src="img/c066-s.webp" alt="Mignardises salées" loading="lazy"></figure>
+     <figure><img src="img/c007-s.webp" alt="Bouquet de charcuterie" loading="lazy"></figure>
+     <figure><img src="img/c084-s.webp" alt="Rôtisserie en extérieur" loading="lazy"></figure>
+     <figure><img src="img/c059-s.webp" alt="Desserts à l'assiette" loading="lazy"></figure>
+     <figure><img src="img/c035-s.webp" alt="Buffet" loading="lazy"></figure>
+     <figure><img src="img/c064-s.webp" alt="Pièce de mignardises sucrées" loading="lazy"></figure>
+    </div>
+    <div class="revs">
+     <div class="rev"><div class="st5">★★★★★</div><p>« Un grand merci pour votre repas traiteur, tout le monde s'est régalé ! Nous n'avons manqué de rien. »</p><span>Clarisse M., sur Facebook</span></div>
+     <div class="rev"><div class="st5">★★★★★</div><p>« Service au top. Les buffets étaient à la hauteur de nos attentes. »</p><span>Julie D., sur Facebook</span></div>
+    </div>
+   </div>
+   <aside class="form">
+    <h3>Votre événement</h3><p class="s">Dites-nous l'essentiel, on vous rappelle avec une proposition.</p>
+    <label>Ce qu'il vous faut</label>
+    <div class="chips" id="kind"><button aria-pressed="true">Buffet froid</button><button aria-pressed="false">Plateaux</button><button aria-pressed="false">Mignardises</button><button aria-pressed="false">Rôtisserie</button><button aria-pressed="false">Repas complet</button></div>
+    <div class="two"><div><label for="dt">Date</label><input type="date" id="dt"></div><div><label>Convives</label><div class="cnt"><button id="m" aria-label="Moins">−</button><span id="pp">30</span><button id="p" aria-label="Plus">+</button></div></div></div>
+    <label for="oc">Occasion</label><select id="oc"><option>Anniversaire</option><option>Mariage</option><option>Communion, baptême</option><option>Repas d'entreprise</option><option>Fêtes de fin d'année</option><option>Autre</option></select>
+    <label for="tl">Téléphone</label><input id="tl" inputmode="tel" autocomplete="off" placeholder="06 …">
+    <button class="btn o" id="sd">Envoyer ma demande</button>
+    <p class="n">Démonstration : cette demande n'est envoyée nulle part.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="rm" id="remorque">
+ <div class="wrap rx">
+  <div>
+   <div class="kick" style="color:var(--or)">Location</div>
+   <h2 class="h2 g">La remorque frigorifique</h2>
+   <p class="lead">Un mariage dans un jardin, une fête de quartier, une grande réunion de famille : gardez boissons et plats au froid sur place, avec la remorque du Charolais.</p>
+   <div class="uses"><span>Mariages</span><span>Fêtes de famille</span><span>Associations</span><span>Braderies</span><span>Repas d'entreprise</span></div>
+  </div>
+  <div class="cal">
+   <div class="hd"><button id="cp" aria-label="Mois précédent">←</button><b id="cm"></b><button id="cn" aria-label="Mois suivant">→</button></div>
+   <div class="grid7" id="g7"></div>
+   <div class="sum"><span id="cs">Choisissez le jour de retrait, puis le jour de retour.</span><button class="btn o" id="cr">Réserver</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="engagements">
+ <div class="wrap eng">
+  <img src="img/c030-s.webp" alt="Diplôme Artisan en'Or, spécialité boucherie, décerné au Charolais" loading="lazy">
+  <div>
+   <div class="kick" style="color:var(--or)">Artisan en'Or · Spécialité boucherie</div>
+   <h2 class="h2 g">Ce que le label engage</h2>
+   <p class="lead">Distinction de la Chambre de métiers et de l'artisanat Hauts-de-France, avec un contrôle régulier par un organisme indépendant.</p>
+   <ul><li><b>01</b>Des fournisseurs de la région Hauts-de-France</li><li><b>02</b>La traçabilité des produits</li><li><b>03</b>Des produits préparés par ses soins</li><li><b>04</b>Une hygiène et une chaîne du froid suivies chaque jour</li><li><b>05</b>Un accueil chaleureux et des conseils personnalisés</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="inf" id="infos">
+ <div class="wrap ig">
+  <h2 class="h2 g">À deux pas de l'Hôtel de Ville</h2>
+  <div><p>Boucherie Au Charolais</p><p>81 rue Arthur Lamendin</p><p>62700 Bruay-la-Buissière</p><p style="margin-top:12px;opacity:.85">Livraison à domicile</p></div>
+  <div><a class="tel" href="tel:+33321627104">03 21 62 71 04</a><a class="tel" href="tel:+33647371889">06 47 37 18 89</a></div>
+ </div>
+</section>
+<footer><div class="wrap"><span>© Boucherie Au Charolais · Bruay-la-Buissière</span><span>Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de la boucherie. Aucun formulaire ne transmet de données.</span></div></footer>
+<div class="mbar"><a class="btn k" href="tel:+33321627104">Appeler</a><a class="btn o" href="#traiteur">Devis traiteur</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+/* hero zoom */
+(()=>{const st=$('#stage'),im=$('#himg'),hero=$('#hero'),W=2000,H=1333,C=[1004,745],CW=380;let tgt=0,cur=0,vw,vh,s0,o0;
+ const lay=()=>{vw=st.clientWidth;vh=st.clientHeight;s0=Math.max(vw/W,vh/H);o0=[(vw-W*s0)/2,(vh-H*s0)*(vw<700?.35:1)]};
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ function frame(){cur+=(tgt-cur)*.14;const e=ease(Math.min(1,Math.max(0,cur)));const mob=vw<700;
+  const s1=Math.min(mob?(vw*.9)/CW:(vw*.5)/CW,s0*(mob?2.9:3.2));const s=s0+(s1-s0)*e;
+  const P0=[o0[0]+C[0]*s0,o0[1]+C[1]*s0],P1=mob?[vw/2,vh*.34]:[vw*.64,vh*.5];
+  let ox=P0[0]+(P1[0]-P0[0])*e-C[0]*s,oy=P0[1]+(P1[1]-P0[1])*e-C[1]*s;
+  ox=Math.min(0,Math.max(vw-W*s,ox));oy=Math.min(0,Math.max(vh-H*s,oy));
+  im.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;
+  const t1=Math.max(0,1-e*2.6);$('#htx').style.opacity=t1;$('#sh1').style.opacity=t1;$('#sh2').style.opacity=Math.min(1,Math.max(0,(e-.35)*2.2));
+  const z=Math.min(1,Math.max(0,(e-.6)*3));const zt=$('#ztx');zt.style.opacity=z;zt.style.pointerEvents=z>.5?'auto':'none';
+  if(Math.abs(tgt-cur)>.0005)requestAnimationFrame(frame);else raf=0}
+ let raf=0;const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ const onS=()=>{const r=hero.getBoundingClientRect();tgt=Math.min(1,Math.max(0,-r.top/(hero.offsetHeight-st.clientHeight)));kick()};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){lay();im.style.transform=`translate(${o0[0]}px,${o0[1]}px) scale(${s0})`;return}
+ addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{lay();onS()});lay();onS();cur=tgt;frame()})();
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const P=[
+{y:'2026',t:'Grand Prix d\'Honneur',s:'Concours du saucisson à l\'ail · Hazebrouck, 13 septembre 2026',img:'c010'},
+{y:'2026',t:'Grand Prix d\'Excellence',s:'Concours du pâté de viande · Hazebrouck, 13 septembre 2026',img:'c011'},
+{y:'2026',t:'Prix d\'Honneur',s:'Entrecôte d\'Or · Concours d\'animaux de haute qualité bouchère, Le Cateau-Cambrésis, octobre 2026',img:'c078'},
+{y:'2026',t:'Artisan en\'Or',s:'Spécialité boucherie · Chambre de métiers et de l\'artisanat Hauts-de-France',img:'c033'},
+{y:'2025',t:'Grand Prix d\'Honneur',s:'Concours du saucisson à l\'ail · Hazebrouck, 14 septembre 2025',img:'c085'},
+{y:'2024',t:'Grand Prix d\'Excellence',s:'Concours de saucisson à l\'ail · Hazebrouck, septembre 2024',img:'c000'}];
+$('#board').innerHTML=P.map((p,i)=>`<button class="prize" data-i="${i}" aria-current="${!i}"><span class="y">${p.y}</span><span class="t"><b>${p.t}</b><span>${p.s}</span></span><span class="a">→</span><div class="pm" hidden><img src="img/${p.img}-s.webp" alt="" loading="lazy"></div></button>`).join('');
+$('#cimgs').innerHTML=P.map((p,i)=>`<img src="img/${p.img}-s.webp" alt="${p.t}" class="${i?'':'on'}" loading="lazy">`).join('');
+const cap=i=>$('#ccap').innerHTML=`<b>${P[i].t}</b>${P[i].s}`;cap(0);
+const mob=matchMedia('(max-width:1000px)');
+function sel(i,tog){document.querySelectorAll('.prize').forEach((b,j)=>{b.setAttribute('aria-current',j===i);if(mob.matches)b.querySelector('.pm').hidden=!(j===i&&tog)});document.querySelectorAll('#cimgs img').forEach((m,j)=>m.classList.toggle('on',j===i));cap(i)}
+$('#board').addEventListener('mouseover',e=>{const b=e.target.closest('.prize');if(b&&!mob.matches)sel(+b.dataset.i)});
+$('#board').onclick=e=>{const b=e.target.closest('.prize');if(!b)return;const i=+b.dataset.i;const open=mob.matches&&!b.querySelector('.pm').hidden;sel(i,!open)};
+/* atelier */
+const AI=['c091','c080','c078','c072'];const pics=$('#pics');
+pics.insertAdjacentHTML('afterbegin',AI.map((n,i)=>`<img src="img/${n}.webp" alt="" class="${i?'':'on'}">`).join(''));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s===e.target));pics.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',j===i));$('#pn').textContent='0'+(i+1)}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.st').forEach(s=>io.observe(s));document.querySelector('.st').classList.add('on');
+/* traiteur */
+$('#kind').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+let n=30;$('#m').onclick=()=>{n=Math.max(5,n-5);$('#pp').textContent=n};$('#p').onclick=()=>{n=Math.min(500,n+5);$('#pp').textContent=n};
+const d0=new Date();d0.setDate(d0.getDate()+7);$('#dt').min=d0.toISOString().slice(0,10);
+$('#sd').onclick=()=>toast('Démonstration : votre demande n\'est envoyée nulle part');
+/* calendrier remorque */
+const today=new Date();today.setHours(0,0,0,0);let vm=new Date(today.getFullYear(),today.getMonth(),1),a=null,b=null;
+const fm=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+function draw(){$('#cm').textContent=vm.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const first=(vm.getDay()+6)%7,days=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();let h=['L','M','M','J','V','S','D'].map(x=>`<span class="dn">${x}</span>`).join('');
+ for(let i=0;i<first;i++)h+='<span></span>';
+ for(let d=1;d<=days;d++){const dt=new Date(vm.getFullYear(),vm.getMonth(),d),t=dt.getTime();let c='';if(a&&t===a.getTime()||b&&t===b.getTime())c='ed';else if(a&&b&&t>a&&t<b)c='in';h+=`<button data-t="${t}" class="${c}" ${dt<=today?'disabled':''}>${d}</button>`}
+ $('#g7').innerHTML=h;
+ $('#cs').textContent=a&&b?`Du ${fm(a)} au ${fm(b)} · ${Math.round((b-a)/864e5)+1} jours`:a?`Retrait le ${fm(a)} · choisissez le retour`:'Choisissez le jour de retrait, puis le jour de retour.'}
+$('#g7').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;const d=new Date(+x.dataset.t);if(!a||b||d<a){a=d;b=null}else b=d;draw()};
+$('#cp').onclick=()=>{const p=new Date(vm.getFullYear(),vm.getMonth()-1,1);if(p>=new Date(today.getFullYear(),today.getMonth(),1)){vm=p;draw()}};$('#cn').onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);draw()};
+$('#cr').onclick=()=>toast(a&&b?'Démonstration : la réservation n\'est envoyée nulle part':'Choisissez d\'abord vos dates');
+draw();
+})();
+</script>
+</body>
+</html>
