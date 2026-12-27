@@ -492,7 +492,7 @@ function draw(p){
  if(all>0)g2.push(`linear-gradient(rgba(0,0,0,${all}),rgba(0,0,0,${all}))`);
  lit.style.webkitMaskImage=lit.style.maskImage=g2.join(',');
  bulbs.forEach((b,i)=>b.style.opacity=Math.min(1,a[0]*(i<3?1:0)+a[1]*(i==3?1:0)+all*.6));
- zt.forEach((e,i)=>e.classList.toggle('on',a[i]>.6));
+ zt.forEach((e,i)=>e.classList.toggle('on',a[i]>.6&&!(i==2&&all>.3)));
  steps.forEach((e,i)=>e.classList.toggle('on',a[i]>.6));
  const m=Math.min(4,Math.floor(p*4/0.84));clk.textContent='08:5'+(6+Math.min(3,m));
  if(p>.8){clk.textContent='09:00';st.textContent='Ouvert';st.classList.add('open')}else{st.textContent='Avant l\'ouverture';st.classList.remove('open')}
