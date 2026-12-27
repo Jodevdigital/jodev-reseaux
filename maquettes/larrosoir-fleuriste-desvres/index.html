@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>L'Arrosoir · Artisan fleuriste à Desvres</title>
+<meta name="description" content="L'Arrosoir, artisan fleuriste au 60 rue des Potiers à Desvres : bouquets, mariages, deuil, plantes et décoration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14172a;--paper:#f5f2ec;--blue:#22409a;--blue2:#3a5bbf;--pink:#e7b3b6;--leaf:#4b5b3d;--line:rgba(20,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:'Bodoni Moda',serif;font-optical-sizing:auto;font-weight:500;letter-spacing:-.01em}
+.mono{font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:22px;padding:18px clamp(18px,4vw,48px);color:#fff;transition:background .3s,color .3s}
+header.solid{background:rgba(245,242,236,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:'Bodoni Moda',serif;font-weight:600;font-size:26px}
+.logo span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;opacity:.8}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:99px;padding:6px 12px;font-size:12px;white-space:nowrap;opacity:.9}
+.pill i{width:7px;height:7px;border-radius:50%;background:#9aa0a6}
+.pill.on i{background:#5fc47a;box-shadow:0 0 0 4px rgba(95,196,122,.25)}
+nav{margin-left:auto;display:flex;gap:26px;font-size:14px}
+nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.cta{background:var(--blue);color:#fff;text-decoration:none;border-radius:99px;padding:11px 20px;font-weight:600;font-size:14px;white-space:nowrap}
+.cta:hover{background:var(--blue2)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#111}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,24,.78) 0,rgba(8,10,24,.35) 45%,rgba(8,10,24,0) 70%),linear-gradient(0deg,rgba(8,10,24,.75) 0,rgba(8,10,24,0) 40%)}
+.hero .in{position:absolute;z-index:2;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:clamp(28px,6vh,64px)}
+.hero h1{font-size:clamp(52px,8.6vw,138px);line-height:.92;font-weight:500;max-width:9ch}
+.hero p.lead{font-size:clamp(16px,1.35vw,20px);line-height:1.5;max-width:40ch;margin:22px 0 34px;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.facts div{padding-right:34px;margin-right:34px;border-right:1px solid rgba(255,255,255,.25)}
+.facts div:last-child{border:0}
+.facts b{display:block;font-family:'Bodoni Moda',serif;font-size:28px;font-weight:500}
+.facts span{font-size:13px;opacity:.8}
+/* jour J */
+#jour{position:relative;height:100svh;min-height:640px;background:#0b0d18;color:#fff;overflow:hidden;user-select:none}
+#jour .ph{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+#jour .ph.on{opacity:1}
+#jour .ph img{width:100%;height:100%;object-fit:cover}
+#jour .ph.contain img{object-fit:contain;background:#0b0d18}
+#jour .ph.contain::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(40px) brightness(.55);z-index:-1}
+#jour .light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;transition:background .6s}
+#jour .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,24,.82) 0,rgba(8,10,24,.25) 48%,rgba(8,10,24,0) 70%),linear-gradient(0deg,rgba(8,10,24,.9) 0,rgba(8,10,24,0) 38%)}
+.jtop{position:absolute;left:clamp(18px,5vw,72px);top:clamp(90px,14vh,140px);z-index:3;max-width:560px}
+.jtop .mono{opacity:.7}
+.jtop h2{font-size:clamp(34px,4vw,58px);line-height:1;margin:14px 0 0;font-weight:500}
+.jnow{position:absolute;left:clamp(18px,5vw,72px);bottom:170px;z-index:3;max-width:520px}
+.jnow .t{font-family:'Bodoni Moda',serif;font-size:clamp(84px,11vw,170px);line-height:.85;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+.jnow h3{font-size:clamp(22px,2vw,30px);font-weight:600;margin:16px 0 8px}
+.jnow p{font-size:16px;line-height:1.5;opacity:.85;max-width:44ch}
+.ruler{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:44px;height:96px;z-index:4;cursor:grab;touch-action:pan-y}
+.ruler:active{cursor:grabbing}
+.sky{position:absolute;left:0;right:0;top:0;height:40px;border-top:1px dashed rgba(255,255,255,.22);border-radius:50%/100% 100% 0 0}
+.sun{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ffd58a;box-shadow:0 0 18px 6px rgba(255,200,110,.55);transition:background .5s,box-shadow .5s}
+.track{position:absolute;left:0;right:0;bottom:30px;height:22px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 1px,transparent 1px calc(100%/60))}
+.track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.5)}
+.hrs{position:absolute;left:0;right:0;bottom:4px;height:16px}
+.hrs span{position:absolute;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:10px;opacity:.6}
+.mk{position:absolute;bottom:30px;width:2px;height:40px;background:#fff;opacity:.55;transform:translateX(-1px);cursor:pointer}
+.mk::after{content:"";position:absolute;left:-5px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#0b0d18}
+.mk.on{opacity:1}.mk.on::after{background:var(--pink);border-color:var(--pink)}
+.knob{position:absolute;bottom:22px;width:2px;height:62px;background:var(--pink);transform:translateX(-1px);pointer-events:none}
+.knob::before{content:attr(data-t);position:absolute;bottom:66px;left:50%;transform:translateX(-50%);font-family:'Martian Mono',monospace;font-size:11px;background:var(--pink);color:var(--ink);padding:3px 7px;border-radius:4px;white-space:nowrap}
+.jnav{position:absolute;right:clamp(18px,5vw,72px);top:clamp(96px,15vh,150px);z-index:4;display:flex;gap:8px}
+.jnav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.2);color:#fff;font-size:18px;cursor:pointer}
+.jnav button:hover{background:rgba(255,255,255,.15)}
+.jhint{position:absolute;right:clamp(18px,5vw,72px);bottom:150px;z-index:3;font-size:13px;opacity:.65;text-align:right;max-width:24ch}
+/* sections */
+section.pad{padding:clamp(80px,11vw,150px) clamp(18px,5vw,72px)}
+.kick{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--blue)}
+.kick img{width:22px;height:22px}
+h2.big{font-size:clamp(38px,5vw,76px);line-height:1;font-weight:500;max-width:16ch}
+.lede{font-size:18px;line-height:1.6;max-width:52ch;color:#3b3f52;margin-top:22px}
+/* avis + résa */
+.mar{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.quotes{margin-top:44px;display:grid;gap:30px}
+.q{border-left:2px solid var(--pink);padding-left:22px}
+.q p{font-family:'Bodoni Moda',serif;font-size:clamp(20px,1.7vw,25px);line-height:1.35}
+.q small{display:block;margin-top:10px;font-size:13px;color:#5b5f70}
+form.resa{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,38px)}
+form.resa h3{font-family:'Bodoni Moda',serif;font-size:30px;font-weight:500}
+form.resa .sub{font-size:14px;color:#5b5f70;margin:8px 0 24px;line-height:1.5}
+.f{margin-bottom:18px}
+.f>label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#4a4e60}
+.f input[type=text],.f input[type=email],.f input[type=date]{width:100%;border:0;border-bottom:1px solid var(--line);padding:10px 0;font:inherit;font-size:16px;background:transparent;outline:0}
+.f input:focus{border-color:var(--blue)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;transition:.2s}
+.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+button.send{width:100%;margin-top:8px;border:0;background:var(--blue);color:#fff;font:600 15px 'Hanken Grotesk';padding:16px;border-radius:99px;cursor:pointer}
+button.send:hover{background:var(--blue2)}
+.note{font-size:12px;color:#6b6f80;margin-top:12px;text-align:center}
+/* hommage */
+.hom{background:#fbfaf7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.homg{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(40px,6vw,96px);align-items:end}
+.homp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.homp figure{aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.homp figure:nth-child(2){transform:translateY(-40px)}
+.homp img{width:100%;height:100%;object-fit:cover}
+.tel{display:inline-flex;margin-top:30px;font-family:'Bodoni Moda',serif;font-size:34px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+/* boutique */
+.shop{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,13vw,200px);gap:14px;margin-top:56px}
+.shop figure{position:relative;overflow:hidden;border-radius:4px;background:#ddd}
+.shop img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.shop figure:hover img{transform:scale(1.04)}
+.shop figcaption{position:absolute;left:12px;bottom:12px;background:rgba(245,242,236,.92);padding:6px 10px;border-radius:3px;font-size:13px;font-weight:500}
+.s1{grid-column:span 5;grid-row:span 3}.s2{grid-column:span 4;grid-row:span 2}.s3{grid-column:span 3;grid-row:span 2}.s4{grid-column:span 3;grid-row:span 2}.s5{grid-column:span 4;grid-row:span 2}.s6{grid-column:span 4;grid-row:span 2}.s7{grid-column:span 3;grid-row:span 2}
+/* prix */
+.prix{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.prix .tx{padding:clamp(60px,8vw,120px) clamp(18px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.prix .tx .kick{color:#cdd6ff}
+.prix h2{font-size:clamp(38px,4.6vw,70px);line-height:1;font-weight:500}
+.prix p{font-size:18px;line-height:1.6;opacity:.88;margin-top:22px;max-width:44ch}
+.prix .ph{position:relative;overflow:hidden}
+.prix .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prix .tile{position:absolute;right:8%;bottom:8%;width:min(46%,340px);box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-4deg);border-radius:4px;overflow:hidden}
+.prix .tile img{position:static;height:auto}
+/* infos */
+.infos{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:50px}
+.infos h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5b5f70;margin-bottom:14px}
+.infos p,.infos li{font-size:17px;line-height:1.7}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:6px 0}
+.hours li.today{font-weight:700;color:var(--blue)}
+.hours li span:last-child{text-align:right}
+footer{background:var(--ink);color:#fff;padding:70px clamp(18px,5vw,72px) 110px;overflow:hidden}
+footer .wm{font-family:'Bodoni Moda',serif;font-size:clamp(80px,17vw,280px);line-height:.85;font-weight:500;letter-spacing:-.03em}
+footer .bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:40px;font-size:13px;opacity:.65}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:8px;font-size:14px;opacity:0;visibility:hidden;transition:.35s;z-index:99;max-width:90vw;text-align:center}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#jour .ph{transition:none}}
+@media (max-width:900px){
+ nav,.hcta{display:none}
+ header{padding:14px 18px;gap:12px}
+ .logo b{font-size:22px}
+ .pill{margin-left:auto;font-size:11px;padding:5px 10px}
+ .hero img{object-position:42% 40%}
+ .hero .in{bottom:96px}
+ .hero::after{background:linear-gradient(0deg,rgba(8,10,24,.92) 0,rgba(8,10,24,.6) 45%,rgba(8,10,24,.1) 75%)}
+ .hero h1{font-size:50px}
+ .hero p.lead{font-size:15px;margin:16px 0 22px}
+ .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 18px}
+ .facts div{padding:0;margin:0;border:0}
+ .facts div:nth-child(4){display:none}
+ .facts b{font-size:22px}.facts span{font-size:11px}
+ .jtop{top:84px}
+ .jnow{bottom:222px}
+ .jnow .t{font-size:76px}
+ .jnow h3{margin:10px 0 6px}
+ .jnow p{font-size:15px}
+ .jnav{top:auto;bottom:350px;display:none}
+ .jhint{display:none}
+ .ruler{bottom:104px;height:80px}
+ .hrs span:nth-child(even){display:none}
+ .mar,.homg,.prix,.infos{grid-template-columns:1fr}
+ .prix .ph{min-height:70vh}
+ .homp figure:nth-child(2){transform:none}
+ .shop{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+ .shop figure{grid-column:span 1!important;grid-row:span 1!important}
+ .shop .s1{grid-column:span 2!important;grid-row:span 2!important}
+ .row2{grid-template-columns:1fr}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,23,42,.94);backdrop-filter:blur(8px)}
+ .mbar a{flex:1;text-align:center;text-decoration:none;padding:13px;border-radius:99px;font-weight:600;font-size:15px}
+ .mbar a:first-child{border:1px solid rgba(255,255,255,.5);color:#fff}
+ .mbar a:last-child{background:var(--blue);color:#fff}
+ footer{padding-bottom:130px}
+}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="logo" href="#top"><b>L'Arrosoir</b><span>Artisan fleuriste · Desvres</span></a>
+ <span class="pill" id="status"><i></i><em>…</em></span>
+ <nav><a href="#jour">Le jour J</a><a href="#hommage">Hommages</a><a href="#boutique">La boutique</a><a href="#infos">Venir</a></nav>
+ <a class="cta hcta" href="#mariage">Réserver une date</a>
+</header>
+
+<section class="hero" id="top">
+ <img src="img/facade-nuit.webp" alt="La façade illuminée de L'Arrosoir, rue des Potiers à Desvres" fetchpriority="high">
+ <div class="in">
+  <h1 class="disp">Fleuriste, rue des Potiers.</h1>
+  <p class="lead">Bouquets du jour, mariages, compositions de deuil, plantes et décoration. Tout est composé à la main dans la boutique de L'Arrosoir, à Desvres.</p>
+  <div class="facts">
+   <div><b>5,0 ★</b><span>16 avis Google</span></div>
+   <div><b>98 %</b><span>recommandent · 26 avis Facebook</span></div>
+   <div><b>1<sup>er</sup> prix</b><span>Illuminations de Noël 2025</span></div>
+   <div><b>1,9 K</b><span>abonnés Facebook</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="jour" aria-label="Le jour J, fleur par fleur">
+ <div id="stage"></div>
+ <div class="light" id="light"></div>
+ <div class="shade"></div>
+ <div class="jtop"><span class="mono">Mariages 2027 · réservez votre date</span><h2 class="disp">Le jour J,<br>fleur par fleur.</h2></div>
+ <div class="jnav"><button id="jp" aria-label="Moment précédent">←</button><button id="jn" aria-label="Moment suivant">→</button></div>
+ <div class="jnow" aria-live="polite"><div class="t" id="jt">09:00</div><h3 id="jh"></h3><p id="jd"></p></div>
+ <p class="jhint">Faites glisser la journée pour suivre les fleurs, du matin jusqu'au dîner. Exemple de journée, photos de mariages fleuris par L'Arrosoir.</p>
+ <div class="ruler" id="ruler" tabindex="0" role="slider" aria-label="Heure de la journée" aria-valuemin="8" aria-valuemax="23">
+  <div class="sky"><div class="sun" id="sun"></div></div>
+  <div class="track"></div><div class="hrs" id="hrs"></div><div id="mks"></div><div class="knob" id="knob" data-t="09:00"></div>
+ </div>
+</section>
+
+<section class="pad" id="mariage">
+ <div class="mar">
+  <div class="rv">
+   <div class="kick"><img src="img/motif.png" alt=""><span class="mono">Ils se sont dit oui avec L'Arrosoir</span></div>
+   <h2 class="big disp">À l'écoute, du premier rendez-vous au dernier pétale.</h2>
+   <div class="quotes">
+    <div class="q"><p>« Sandrine a accompagné notre mariage et a été parfaite du début à la fin. Elle a parfaitement compris nos attentes. »</p><small>Oli G. · avis Facebook</small></div>
+    <div class="q"><p>« Nous avons choisi L'Arrosoir pour notre mariage et aucun regret. Sandrine est à l'écoute. »</p><small>François L. · avis Facebook</small></div>
+   </div>
+  </div>
+  <form class="resa rv" id="resa" novalidate>
+   <h3>Réserver votre date 2027</h3>
+   <p class="sub">Racontez-nous votre mariage en quelques mots, Sandrine revient vers vous pour un premier rendez-vous en boutique.</p>
+   <div class="row2">
+    <div class="f"><label for="d">Date du mariage</label><input type="date" id="d" required></div>
+    <div class="f"><label for="lieu">Lieu de réception</label><input type="text" id="lieu" placeholder="Salle, domaine, commune…"></div>
+   </div>
+   <div class="f"><label>Votre style</label><div class="chips">
+    <label><input type="radio" name="st" value="Champêtre" checked><span>Champêtre</span></label>
+    <label><input type="radio" name="st" value="Romantique"><span>Romantique</span></label>
+    <label><input type="radio" name="st" value="Bohème séché"><span>Bohème séché</span></label>
+    <label><input type="radio" name="st" value="Coloré"><span>Coloré</span></label></div></div>
+   <div class="f"><label>Ce dont vous avez besoin</label><div class="chips">
+    <label><input type="checkbox" name="el" checked><span>Bouquet de mariée</span></label>
+    <label><input type="checkbox" name="el"><span>Boutonnières</span></label>
+    <label><input type="checkbox" name="el"><span>Voiture</span></label>
+    <label><input type="checkbox" name="el"><span>Arche</span></label>
+    <label><input type="checkbox" name="el"><span>Tables</span></label>
+    <label><input type="checkbox" name="el"><span>Église ou mairie</span></label></div></div>
+   <div class="row2">
+    <div class="f"><label for="nm">Vos prénoms</label><input type="text" id="nm" required autocomplete="name"></div>
+    <div class="f"><label for="em">E-mail</label><input type="email" id="em" required autocomplete="email"></div>
+   </div>
+   <button class="send" type="submit">Envoyer ma demande</button>
+   <p class="note">Maquette de démonstration : aucune donnée n'est envoyée.</p>
+  </form>
+ </div>
+</section>
+
+<section class="pad hom" id="hommage">
+ <div class="homg">
+  <div class="rv">
+   <div class="kick"><img src="img/motif.png" alt=""><span class="mono">Deuil</span></div>
+   <h2 class="big disp">Un dernier hommage, avec délicatesse.</h2>
+   <p class="lede">Gerbes, croix, coussins, compositions blanches ou colorées : chaque pièce est pensée avec vous, selon la personne et ce qu'elle aimait. Pour commander, passez en boutique ou appelez directement.</p>
+   <a class="tel" href="tel:+33984215874">09 84 21 58 74</a>
+  </div>
+  <div class="homp rv">
+   <figure><img src="img/d-blanc.webp" alt="Compositions de deuil blanches, lys et amaryllis" loading="lazy"></figure>
+   <figure><img src="img/d-croix.webp" alt="Croix de deuil en roses, gerberas et marguerites" loading="lazy"></figure>
+   <figure><img src="img/d-lys.webp" alt="Composition haute blanche, lys et roses" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<section class="pad" id="boutique">
+ <div class="rv">
+  <div class="kick"><img src="img/motif.png" alt=""><span class="mono">La boutique</span></div>
+  <h2 class="big disp">Fleurs du jour, plantes et objets à offrir.</h2>
+  <p class="lede">Roses en botte, hortensias, plantes vertes, vases et lampes : la boutique change avec les saisons. Pour un anniversaire, une naissance ou juste pour le plaisir.</p>
+ </div>
+ <div class="shop">
+  <figure class="s1 rv"><img src="img/b-plantes.webp" alt="Plantes vertes et fougères en boutique" loading="lazy"><figcaption>Plantes vertes</figcaption></figure>
+  <figure class="s2 rv"><img src="img/r-roses.webp" alt="Roses roses en botte" loading="lazy"><figcaption>Roses en botte</figcaption></figure>
+  <figure class="s3 rv"><img src="img/b-vases.webp" alt="Vases céramique à motifs" loading="lazy"><figcaption>Vases</figcaption></figure>
+  <figure class="s4 rv"><img src="img/r-hortensia.webp" alt="Hortensias verts" loading="lazy"><figcaption>Hortensias</figcaption></figure>
+  <figure class="s5 rv"><img src="img/b-lampes.webp" alt="Lampes et décoration en boutique" loading="lazy"><figcaption>Lampes et déco</figcaption></figure>
+  <figure class="s6 rv"><img src="img/c-gerbera.webp" alt="Bouquet coloré gerberas et œillets" loading="lazy"><figcaption>Bouquets du jour</figcaption></figure>
+  <figure class="s7 rv"><img src="img/b-automne.webp" alt="Compositions de saison en boutique" loading="lazy"><figcaption>De saison</figcaption></figure>
+ </div>
+</section>
+
+<section class="prix">
+ <div class="tx rv">
+  <div class="kick"><span class="mono">Desvres, cité de la faïence</span></div>
+  <h2 class="disp">1<sup>er</sup> prix des Illuminations de Noël.</h2>
+  <p>Édition 2025, catégorie Commerce : la vitrine de L'Arrosoir a remporté le concours de la ville. Le prix ? Un carreau de faïence de Desvres, peint à la main. On ne pouvait pas rêver plus local.</p>
+ </div>
+ <div class="ph">
+  <img src="img/n-noel.webp" alt="Compositions de Noël en boutique" loading="lazy">
+  <div class="tile"><img src="img/carreau.webp" alt="Carreau de faïence de Desvres : 1er prix du concours des Illuminations de Noël 2025, catégorie Commerce" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="pad" id="infos">
+ <div class="rv">
+  <div class="kick"><img src="img/motif.png" alt=""><span class="mono">Venir à la boutique</span></div>
+  <h2 class="big disp">60 rue des Potiers, Desvres.</h2>
+ </div>
+ <div class="infos">
+  <div><h4>Horaires</h4><ul class="hours" id="hours"></ul></div>
+  <div><h4>Adresse</h4><p>L'Arrosoir, artisan fleuriste<br>60 rue des Potiers<br>62240 Desvres</p><p style="margin-top:12px"><a href="https://www.google.com/maps/search/?api=1&query=L%27Arrosoir+60+rue+des+Potiers+Desvres" target="_blank" rel="noopener">Itinéraire Google Maps →</a></p></div>
+  <div><h4>Contact</h4><p><a href="tel:+33984215874">09 84 21 58 74</a><br><a href="mailto:larrosoir.desvres@gmail.com">larrosoir.desvres@gmail.com</a><br><a href="https://www.facebook.com/fleursdelarrosoir" target="_blank" rel="noopener">Facebook</a></p></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wm">L'Arrosoir</div>
+ <div class="bt"><span>© L'Arrosoir · Artisan fleuriste · Desvres</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div>
+</footer>
+<div class="mbar"><a href="tel:+33984215874">Appeler</a><a href="#mariage">Réserver une date</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+// horaires
+const H={0:[[10,0,12,45]],1:[],2:[[9,0,12,15],[14,30,19,0]],3:[[9,0,12,0],[14,30,17,30]],4:[[9,0,12,15],[14,30,19,0]],5:[[9,0,12,15],[14,30,19,0]],6:[[9,0,12,15],[14,30,19,0]]};
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const f=(h,m)=>h+' h'+(m?(' '+String(m).padStart(2,'0')):'');
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const d=now.getDay(),mn=now.getHours()*60+now.getMinutes();
+let open=null;for(const s of H[d]){if(mn>=s[0]*60+s[1]&&mn<s[2]*60+s[3])open=s}
+const st=document.getElementById('status');
+if(open){st.classList.add('on');st.querySelector('em').textContent='Ouvert · jusqu\'à '+f(open[2],open[3])}
+else{let txt='';for(let i=0;i<8&&!txt;i++){const dd=(d+i)%7;for(const s of H[dd]){if(i>0||s[0]*60+s[1]>mn){txt=(i===0?'aujourd\'hui ':i===1?'demain ':J[dd]+' ')+f(s[0],s[1]);break}}}st.querySelector('em').textContent='Fermé · '+txt}
+const ul=document.getElementById('hours');[2,3,4,5,6,0,1].forEach(k=>{const li=document.createElement('li');if(k===d)li.className='today';li.innerHTML='<span>'+J[k][0].toUpperCase()+J[k].slice(1)+'</span><span>'+(H[k].length?H[k].map(s=>f(s[0],s[1])+' – '+f(s[2],s[3])).join('<br>'):'Fermé')+'</span>';ul.appendChild(li)});
+// header
+const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('solid',scrollY>innerHeight*.85);addEventListener('scroll',sc,{passive:true});sc();
+// jour J
+const M=[
+ {t:9,img:'j-bouquet',h:'Le bouquet de la mariée',p:'Roses poudrées, eucalyptus et fleurs légères, monté à la main pour tenir toute la journée.'},
+ {t:10.5,img:'j-champetre',h:'Ou plus champêtre',p:'Pivoines, roses et touches de bleu et de jaune : un bouquet qui vous ressemble.',c:1},
+ {t:11.5,img:'j-boutonnieres',h:'Les boutonnières',p:'Fleurs séchées, lavande et ruban bleu pour le marié et les témoins.'},
+ {t:13.5,img:'j-voiture',h:'La voiture',p:'Palme séchée, blé et tulle sur la portière : la touche qu\'on voit sur toutes les photos.'},
+ {t:15,img:'j-arche',h:'L\'arche de cérémonie',p:'Pour un oui en plein air, une arche habillée de voile et de fleurs colorées.',c:1},
+ {t:18.5,img:'j-chemin',h:'Le chemin de table',p:'Roses, hortensias et eucalyptus déroulés tout le long de la grande table.'},
+ {t:20,img:'j-tables',h:'Les tables des invités',p:'Verdure, petites fleurs blanches et serviettes nouées : simple et élégant.',c:1},
+ {t:21.5,img:'j-honneur',h:'La table d\'honneur',p:'Vases blancs, branches et fleurs claires pour la table des mariés.'}
+];
+const T0=8,T1=23;
+const stage=document.getElementById('stage');
+M.forEach((m,i)=>{const d=document.createElement('div');d.className='ph'+(m.c?' contain':'');d.style.setProperty('--bg','url(img/'+m.img+'.webp)');d.innerHTML='<img src="img/'+m.img+'.webp" alt="'+m.h+'" '+(i?'loading="lazy"':'')+'>';stage.appendChild(d)});
+const phs=[...stage.children];
+const hrs=document.getElementById('hrs');for(let h=T0;h<=T1;h++){const s=document.createElement('span');s.style.left=((h-T0)/(T1-T0)*100)+'%';s.textContent=h+'h';hrs.appendChild(s)}
+const mks=document.getElementById('mks');M.forEach((m,i)=>{const b=document.createElement('div');b.className='mk';b.style.left=((m.t-T0)/(T1-T0)*100)+'%';b.title=m.h;b.addEventListener('click',e=>{e.stopPropagation();go(i)});mks.appendChild(b)});
+const mk=[...mks.children];
+const knob=document.getElementById('knob'),sun=document.getElementById('sun'),light=document.getElementById('light');
+const jt=document.getElementById('jt'),jh=document.getElementById('jh'),jd=document.getElementById('jd'),ruler=document.getElementById('ruler');
+const hm=t=>String(Math.floor(t)).padStart(2,'0')+':'+String(Math.round((t%1)*60)).padStart(2,'0');
+function lightAt(t){ // teinte de la lumière du jour
+ const k=[[8,[150,185,255,.35]],[12,[255,255,255,0]],[16,[255,230,190,.12]],[19,[255,150,70,.42]],[21,[70,80,170,.45]],[23,[30,40,120,.6]]];
+ for(let i=0;i<k.length-1;i++){const[a,A]=k[i],[b,B]=k[i+1];if(t<=b){const u=(t-a)/(b-a);const c=A.map((v,j)=>v+(B[j]-v)*u);return c}}return k[k.length-1][1]}
+let cur=-1,tNow=9;
+function setT(t,snap){t=Math.max(T0,Math.min(T1,t));tNow=t;const x=(t-T0)/(T1-T0);knob.style.left=(x*100)+'%';knob.dataset.t=hm(t);
+ const ang=Math.PI*(1-x);sun.style.left=(50+Math.cos(ang)*50)+'%';sun.style.top=(40-Math.sin(ang)*40)+'px';
+ const c=lightAt(t);light.style.background='rgba('+c.slice(0,3).map(Math.round).join(',')+','+c[3].toFixed(2)+')';
+ sun.style.background=t>20.5?'#dfe6ff':t>18?'#ffb070':'#ffd58a';
+ ruler.setAttribute('aria-valuenow',t.toFixed(1));ruler.setAttribute('aria-valuetext',hm(t));
+ let i=0,best=99;M.forEach((m,k)=>{const dd=Math.abs(m.t-t);if(dd<best){best=dd;i=k}});
+ if(i!==cur){cur=i;phs.forEach((p,k)=>p.classList.toggle('on',k===i));mk.forEach((p,k)=>p.classList.toggle('on',k===i));jh.textContent=M[i].h;jd.textContent=M[i].p}
+ jt.textContent=hm(snap?M[i].t:t)}
+function go(i){i=(i+M.length)%M.length;anim(M[i].t)}
+let raf;function anim(to){cancelAnimationFrame(raf);const from=tNow,t0=performance.now(),D=650;const st=n=>{const u=Math.min(1,(n-t0)/D),e=1-Math.pow(1-u,3);setT(from+(to-from)*e,u===1);if(u<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+const tx=e=>{const r=ruler.getBoundingClientRect();return T0+(e.clientX-r.left)/r.width*(T1-T0)};
+let drag=false,moved=false,sx=0;
+ruler.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;cancelAnimationFrame(raf);ruler.setPointerCapture(e.pointerId)});
+ruler.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-sx)>3)moved=true;if(moved)setT(tx(e))});
+const end=e=>{if(!drag)return;drag=false;const t=tx(e);let i=0,b=99;M.forEach((m,k)=>{const dd=Math.abs(m.t-t);if(dd<b){b=dd;i=k}});anim(M[i].t)};
+ruler.addEventListener('pointerup',end);ruler.addEventListener('pointercancel',()=>{drag=false;go(cur)});
+ruler.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+document.getElementById('jp').onclick=()=>go(cur-1);document.getElementById('jn').onclick=()=>go(cur+1);
+// glisser sur la photo (mobile)
+let tsx=null;const jr=document.getElementById('jour');
+jr.addEventListener('touchstart',e=>{if(e.target.closest('.ruler'))return;tsx=e.touches[0].clientX},{passive:true});
+jr.addEventListener('touchend',e=>{if(tsx==null)return;const dx=e.changedTouches[0].clientX-tsx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tsx=null},{passive:true});
+setT(9,true);
+// formulaire démo
+const toast=document.getElementById('toast');const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>toast.classList.remove('on'),4200)};
+const dIn=document.getElementById('d');const mn2=new Date();mn2.setDate(mn2.getDate()+30);dIn.min=mn2.toISOString().slice(0,10);
+document.getElementById('resa').addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim();
+ if(!dIn.value){show('Indiquez la date de votre mariage.');return}if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){show('Indiquez vos prénoms et un e-mail valide.');return}
+ const dt=new Date(dIn.value+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+ show('Merci '+nm+' ! Démo : votre demande pour le '+dt+' serait envoyée à L\'Arrosoir.');e.target.reset()});
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
