@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ô Gourmand · Boulangerie, pâtisserie et snack à Maubeuge</title>
+<meta name="description" content="Ô Gourmand, boulangerie, pâtisserie et snack route de Feignies à Maubeuge. Ouvert 7 jours sur 7 de 5h30 à 19h.">
+<meta name="theme-color" content="#2b1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playball&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour Ô Gourmand · aucune commande n'est transmise</div>
+
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="Ô Gourmand, accueil">Ôgourmand</a>
+  <nav class="nav" aria-label="Navigation">
+    <a href="#vitrine">La vitrine</a>
+    <a href="#gateau">Commander un gâteau</a>
+    <a href="#infos">Horaires &amp; accès</a>
+  </nav>
+  <p class="top-status" id="status"><i></i><span>…</span></p>
+</header>
+
+<main>
+<section class="hero" aria-label="La vitrine embuée">
+  <div class="glass" id="glass">
+    <div class="pane"><img src="img/hero.webp" alt="Le mur des trompe-l'œil : cacahuètes, citrons, mangues et framboises en pâtisserie" width="1050" height="1400"></div>
+    <div class="pane"><img src="img/p16.webp" alt="Éclairs pistache, chocolat et vanille dans la vitrine" width="1050" height="1400"></div>
+    <div class="pane"><img src="img/p29.webp" alt="Tartelettes aux framboises alignées sur leur plateau" width="899" height="1144"></div>
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <span class="post p1" aria-hidden="true"></span><span class="post p2" aria-hidden="true"></span>
+  </div>
+  <div class="plaque">
+    <p class="kicker">Boulangerie · Pâtisserie · Snack · Maubeuge</p>
+    <h1>Ô Gourmand</h1>
+    <p class="lead">À 5h30, la vitrine est encore embuée.<br>Passez la main sur la vitre pour voir ce qui vous attend.</p>
+    <div class="cta"><a class="btn gold" href="#vitrine">Voir la vitrine</a><a class="btn ghost" href="#gateau">Commander un gâteau</a></div>
+  </div>
+  <p class="hint" id="hint" aria-hidden="true"><span></span>Frottez la vitre</p>
+</section>
+
+<section class="hours-band">
+  <div class="wrap band-in">
+    <p><b>7 jours sur 7</b><span>de 5h30 à 19h, dimanche compris</span></p>
+    <p><b>4,6 / 5</b><span>avis Google</span></p>
+    <p><b>Fait maison</b><span>« la majorité de nos pâtisseries », dit la maison</span></p>
+  </div>
+</section>
+
+<section class="vitrine" id="vitrine">
+  <div class="wrap">
+    <header class="head">
+      <p class="kick">La vitrine, étage par étage</p>
+      <h2>Du pain de l'aube aux gâteaux du goûter.</h2>
+    </header>
+  </div>
+  <div id="etages"></div>
+</section>
+
+<section class="gateau" id="gateau">
+  <div class="wrap gateau-in">
+    <figure class="gateau-img"><img src="img/gateaux.webp" alt="Gâteaux entiers en vitrine avec leurs ardoises 15 € et 18 €" loading="lazy" width="1254" height="1248"></figure>
+    <div class="gateau-txt">
+      <p class="kick">Anniversaire, fête, repas de famille</p>
+      <h2>Votre gâteau, réservé à l'avance.</h2>
+      <p>Les gâteaux entiers de la vitrine commencent à 15 €. Dites-nous l'occasion, le nombre de parts et le jour : la pâtisserie vous le prépare.</p>
+      <form class="form" id="form" novalidate>
+        <div class="choice" role="radiogroup" aria-label="Occasion">
+          <label><input type="radio" name="occ" value="Anniversaire" checked><span>Anniversaire</span></label>
+          <label><input type="radio" name="occ" value="Fête"><span>Fête</span></label>
+          <label><input type="radio" name="occ" value="Repas de famille"><span>Repas de famille</span></label>
+        </div>
+        <div class="parts">
+          <span>Nombre de parts</span>
+          <button type="button" data-d="-2" aria-label="Moins de parts">−</button><output id="parts">8</output><button type="button" data-d="2" aria-label="Plus de parts">+</button>
+        </div>
+        <div class="row2">
+          <label>Jour du retrait<input type="date" name="date" id="date" required></label>
+          <label>Inscription sur le gâteau<input name="msg" maxlength="40" placeholder="Joyeux anniversaire…"></label>
+        </div>
+        <div class="row2">
+          <label>Nom<input name="nom" required autocomplete="name"></label>
+          <label>Téléphone<input name="tel" required inputmode="tel" autocomplete="tel"></label>
+        </div>
+        <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn gold full" type="submit">Envoyer ma demande</button>
+        <p class="note">Démonstration : rien n'est envoyé.</p>
+        <p class="ok" id="ok" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap avis-in">
+    <blockquote>« Endroit très propre et la nourriture est à tomber par terre, c'était très bon, je vous le recommande ! »<cite>Zineb, avis Google</cite></blockquote>
+    <blockquote>« Vraiment top niveau choix, pâtisserie rien à dire. Niveau qualité prix aussi top. »<cite>Avis Google</cite></blockquote>
+    <blockquote>« La galette pitta mixte au top. »<cite>Fab, avis Google</cite></blockquote>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap infos-in">
+    <div>
+      <p class="kick">Horaires &amp; accès</p>
+      <h2>170 route de Feignies, Maubeuge</h2>
+      <p class="sub">Tous les jours de 5h30 à 19h, sans exception.</p>
+      <ol class="week" id="week"></ol>
+      <div class="cta"><a class="btn gold" href="tel:+33619250241">06 19 25 02 41</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=O%27gourmand+170+route+de+Feignies+Maubeuge" target="_blank" rel="noopener">Itinéraire</a></div>
+    </div>
+    <figure class="infos-img"><img src="img/vit3.webp" alt="La vitrine des pains et viennoiseries" width="787" height="1400"></figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="logo small">Ôgourmand</p>
+  <p>Boulangerie · Pâtisserie · Snack · 170 route de Feignies, 59600 Maubeuge</p>
+  <p class="tiny">Maquette proposée par <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a>. Photos : page Facebook d'Ô Gourmand.</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
