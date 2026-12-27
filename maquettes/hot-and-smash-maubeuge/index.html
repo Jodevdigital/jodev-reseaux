@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hot &amp; Smash · Snack à Maubeuge · Smashs, hot-dogs, crêpes</title>
+<meta name="description" content="Hot & Smash, 92 rue de la Liberté à Maubeuge. Smashs, burgers, hot-dogs, corn dogs et crêpes, tous les soirs dès 18 h. Sur place, à emporter ou en livraison.">
+<meta name="theme-color" content="#1c1b19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">HOT <span>&amp;</span> SMASH</a>
+  <p class="status" id="status"><i></i><span>…</span></p>
+  <a class="top-cta" href="#comptoir">Commander</a>
+</header>
+
+<section class="hero">
+  <div class="hero-photos">
+    <img src="img/ligne.webp" alt="Smashs et hot-dog alignés sur le comptoir de Hot & Smash" width="647" height="1400">
+    <img src="img/frites-cheddar.webp" alt="Frites sauce cheddar et burger" width="1050" height="1400">
+    <img src="img/sortie.webp" alt="Burgers en boîte et hot-dogs en barquette prêts à partir" width="1050" height="1400">
+  </div>
+  <div class="hero-text">
+    <h1>Smashs, hot-dogs et crêpes.<br>Tous les soirs dès 18&nbsp;h.</h1>
+    <p>92 rue de la Liberté, Maubeuge · Sur place, à emporter ou en livraison</p>
+    <div class="hero-btns">
+      <a class="btn btn-y" href="#comptoir">Composer ma commande</a>
+      <a class="btn btn-o" href="tel:+33618267839">06 18 26 78 39</a>
+    </div>
+  </div>
+</section>
+
+<section class="comptoir" id="comptoir">
+  <div class="carte">
+    <div class="carte-head">
+      <h2>La carte</h2>
+      <p>Au comptoir, on commande par code. Ici aussi&nbsp;: touchez un plat, ou tapez son code au clavier (S3, H5…).</p>
+    </div>
+    <div id="carte"></div>
+  </div>
+
+  <aside class="caisse" id="caisse" aria-label="Votre ticket">
+    <div class="printer"><span>Votre ticket</span><em class="close">Fermer ✕</em><b id="count">0</b></div>
+    <div class="ticket-wrap">
+      <div class="ticket" id="ticket">
+        <div class="t-head">
+          <strong>HOT &amp; SMASH</strong>
+          <span>92 rue de la Liberté · 59600 Maubeuge</span>
+          <span id="t-date"></span>
+        </div>
+        <div class="t-sep"></div>
+        <ul class="t-lines" id="lines"><li class="t-empty">Le ticket est vide.<br>Touchez un plat à gauche.</li></ul>
+        <div class="t-sep"></div>
+        <div class="t-sauces">
+          <p>Sauces <small>0,50 € pièce</small></p>
+          <div id="sauces"></div>
+        </div>
+        <div class="t-sep"></div>
+        <div class="t-total"><span>TOTAL</span><b id="total">0,00 €</b></div>
+        <label class="t-slot">À retirer à
+          <select id="slot"></select>
+        </label>
+        <button class="t-go" id="go" disabled>Envoyer la commande</button>
+        <p class="t-demo">Démo : aucune commande n'est envoyée.</p>
+        <div class="t-done" id="done" hidden></div>
+      </div>
+    </div>
+  </aside>
+  <button class="mob-bar" id="mobbar" hidden><span id="mobcount">0 article</span><b id="mobtotal">0,00 €</b><em>Voir le ticket</em></button>
+</section>
+<div class="scrim" id="scrim"></div>
+
+<section class="sorti">
+  <div class="label"><h2>Sorti du comptoir</h2></div>
+  <div class="strip">
+    <figure><img src="img/planche.webp" alt="Corn dog, frites, burger et sauces sur planche" loading="lazy" width="1050" height="1400"><figcaption>Planche corn dog, burger, frites</figcaption></figure>
+    <figure><img src="img/comptoir.webp" alt="Le comptoir avec les commandes prêtes" loading="lazy" width="1050" height="1400"><figcaption>Le comptoir, un soir de service</figcaption></figure>
+    <figure><img src="img/hotdog.webp" alt="Hot-dog oignons frits ketchup moutarde en barquette" loading="lazy" width="1350" height="1080"><figcaption>Hot-dog, oignons frits</figcaption></figure>
+    <figure><img src="img/emporter.webp" alt="Burger bacon à emporter" loading="lazy" width="1050" height="1400"><figcaption>À emporter</figcaption></figure>
+    <figure><img src="img/barquettes.webp" alt="Trois hot-dogs en barquettes et frites" loading="lazy" width="1050" height="1400"><figcaption>La tournée de hot-dogs</figcaption></figure>
+  </div>
+</section>
+
+<section class="infos">
+  <div class="info-col">
+    <div class="label"><h2>Horaires</h2></div>
+    <table class="hours" id="hours"></table>
+    <p class="note">Horaires indiqués sur Google. Ils peuvent changer les jours fériés.</p>
+  </div>
+  <div class="info-col">
+    <div class="label"><h2>Nous trouver</h2></div>
+    <p class="big">92 rue de la Liberté<br>59600 Maubeuge</p>
+    <p>À côté du rond-point du boulevard Pasteur.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=Hot%20%26%20smash%2092%20Rue%20de%20la%20Libert%C3%A9%20Maubeuge" target="_blank" rel="noopener">Itinéraire Google Maps</a></p>
+    <p><a href="tel:+33618267839">06 18 26 78 39</a> · <a href="https://www.instagram.com/hot_et_smash/" target="_blank" rel="noopener">@hot_et_smash</a></p>
+  </div>
+  <div class="info-col">
+    <div class="label"><h2>Les avis</h2></div>
+    <p class="score">4,8<small>/5</small></p>
+    <p>96 avis Google, dont 90 à cinq étoiles.</p>
+    <blockquote>« Snack très qualitatif, ouvert toute la nuit. Les produits sont excellents et le gars de l'accueil très accueillant. »</blockquote>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><strong>HOT &amp; SMASH</strong> · 92 rue de la Liberté, Maubeuge · 7j/7 dès 18 h</p>
+  <p class="credit">Maquette proposée par JoDev Digital. Photos et carte : Hot &amp; Smash.</p>
+</footer>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
