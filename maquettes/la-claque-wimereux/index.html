@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Claque · Burgers 100 % local à Wimereux</title>
+<meta name="description" content="La Claque, burgers smashés, poutine d'agneau et frites de la ferme du Hove. Tomates et salades du jardin. 28 rue du Bon Air, Wimereux.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141312;--kraft:#e9ddc7;--paper:#f6f1e6;--steel:#1c1d1f;--steel2:#2a2c2f;--tomato:#d9341f;--leaf:#2f7a3b;--muted:#6d655a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:var(--kraft);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.disp{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:850;letter-spacing:-.025em;line-height:.9}
+.mono{font-family:'JetBrains Mono',monospace}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:16px;padding:14px clamp(16px,3vw,36px);color:#fff;transition:background .3s,color .3s}
+.top.solid{background:rgba(20,19,18,.92);backdrop-filter:blur(10px)}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Archivo';font-stretch:115%;font-weight:850;font-size:19px;letter-spacing:-.01em}
+.top .brand img{width:38px;height:38px;border-radius:50%}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#9a9a9a}
+.pill.open i{background:#4cd964;box-shadow:0 0 0 4px rgba(76,217,100,.25)}
+.top nav{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14.5px}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--tomato);color:#fff!important;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:4px;border:0;cursor:pointer;font-size:15px;opacity:1!important}
+.btn:hover{background:#b92a17}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#111}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
+.hero .in{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:clamp(26px,5vw,56px);z-index:2}
+.hero h1{font-size:clamp(76px,15vw,240px)}
+.hero h1 span{color:var(--tomato)}
+.hero p.lead{max-width:640px;font-size:clamp(17px,1.7vw,22px);line-height:1.4;margin:18px 0 26px;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
+.facts div{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.25);font-size:14px;line-height:1.35}
+.facts div:last-child{border:0}
+.facts b{display:block;font-family:'Archivo';font-stretch:110%;font-size:22px;font-weight:800}
+
+/* rail */
+.rail-sec{background:radial-gradient(120% 80% at 50% 0,#34373b 0,var(--steel) 60%);color:#f3eee4;padding:110px 0 90px;position:relative}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 clamp(18px,4vw,56px);margin-bottom:46px;flex-wrap:wrap}
+.rail-head h2{font-size:clamp(48px,7vw,104px)}
+.rail-head p{max-width:420px;color:#bdb6aa;line-height:1.5}
+.rail-wrap{position:relative}
+.bar{position:absolute;left:0;right:0;top:10px;height:22px;background:linear-gradient(180deg,#d9dcdf 0,#8f9499 35%,#5e6368 60%,#a8adb1 100%);box-shadow:0 6px 14px rgba(0,0,0,.5);z-index:3}
+.bar:after{content:"";position:absolute;inset:auto 0 -3px;height:3px;background:rgba(0,0,0,.35)}
+.tickets{position:relative;z-index:2;display:flex;gap:18px;padding:0 clamp(18px,4vw,56px) 40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tickets::-webkit-scrollbar{display:none}
+.tk{flex:0 0 200px;scroll-snap-align:start;background:var(--paper);color:#222;font-family:'JetBrains Mono';font-size:12px;line-height:1.45;padding:40px 16px 26px;text-align:left;border:0;cursor:pointer;position:relative;transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 10px 20px rgba(0,0,0,.35);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x}
+.tk:nth-child(odd){transform:rotate(-1.2deg)}.tk:nth-child(even){transform:rotate(1deg)}
+.tk:hover{transform:translateY(6px) rotate(0)}
+.tk.on{transform:translateY(26px) rotate(0);box-shadow:0 26px 40px rgba(0,0,0,.55)}
+.tk .no{display:flex;justify-content:space-between;color:#8a8275;font-size:10.5px;border-bottom:1px dashed #bbb2a2;padding-bottom:8px;margin-bottom:10px}
+.tk strong{display:block;font-family:'Archivo';font-stretch:108%;font-weight:850;font-size:21px;line-height:1;letter-spacing:-.01em;margin-bottom:8px;color:#111}
+.tk .tag{display:inline-block;border:1.5px solid currentColor;padding:2px 6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg);margin-bottom:10px}
+.tag.nouveau{color:var(--tomato)}.tag.retour{color:#1f5fa8}.tag.ephemere{color:#9a4fb0}.tag.classique{color:#111}.tag.ete{color:#c47b00}.tag.weekend{color:var(--leaf)}
+.tk .px{margin-top:12px;font-weight:600;color:#111}
+.stage{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);padding:30px clamp(18px,4vw,56px) 0;align-items:center}
+.pass{position:relative;aspect-ratio:4/4.3;overflow:hidden;border-radius:3px;background:#111}
+.pass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .6s}
+.pass img.out{transform:translateY(-6%);opacity:0;filter:blur(6px)}
+.pass img.in0{transform:translateY(12%);opacity:0;filter:blur(8px)}
+.pass .heat{position:absolute;left:14px;top:14px;z-index:2}
+.dish h3{font-size:clamp(46px,6vw,92px);margin:14px 0 18px}
+.dish .desc{font-size:18px;line-height:1.55;color:#e4ddd0;max-width:520px}
+.dish .desc mark{background:none;color:#8fd49a;border-bottom:2px solid #4caf5f;padding-bottom:1px}
+.dish .meta{display:flex;gap:26px;margin-top:26px;border-top:1px solid #45484c;padding-top:18px;flex-wrap:wrap}
+.dish .meta div{font-size:14px;color:#a9a294}
+.dish .meta b{display:block;font-family:'Archivo';font-stretch:110%;font-size:26px;color:#fff;font-weight:800}
+.dish .tag{font-family:'JetBrains Mono';font-size:12px}
+.rail-note{padding:40px clamp(18px,4vw,56px) 0;color:#8f887c;font-size:13px}
+.nav-k{display:flex;gap:10px;margin-top:26px}
+.nav-k button{width:46px;height:46px;border-radius:50%;border:1px solid #5a5d61;background:none;color:#fff;font-size:18px;cursor:pointer}
+.nav-k button:hover{background:#fff;color:#111}
+
+/* jardin */
+.jardin{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px);padding:120px clamp(18px,4vw,56px)}
+.jardin .stick{position:sticky;top:110px;align-self:start}
+.jardin h2{font-size:clamp(46px,6.2vw,96px)}
+.jardin h2 em{font-style:normal;color:var(--leaf)}
+.jardin .intro{font-size:19px;line-height:1.55;margin:26px 0 34px;max-width:480px;color:#3d372f}
+.track{position:relative;height:4px;background:#cdbfa5;max-width:480px;border-radius:4px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--leaf);border-radius:4px;transition:width .5s}
+.track b{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--tomato);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18);left:0;transition:left .5s}
+.track-l{display:flex;justify-content:space-between;max-width:480px;margin-top:12px}
+.step-now{margin-top:30px;font-family:'Archivo';font-stretch:110%;font-weight:800;font-size:clamp(28px,3vw,40px);min-height:1.2em}
+.steps{display:flex;flex-direction:column;gap:80px}
+.st figure{position:relative}
+.st img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.st figcaption{display:flex;gap:16px;margin-top:14px;font-size:16px;line-height:1.45;color:#3d372f}
+.st figcaption .lbl{color:var(--leaf);white-space:nowrap;padding-top:3px}
+.st:nth-child(even){margin-left:14%}
+.st:nth-child(odd){margin-right:10%}
+
+/* voisins */
+.voisins{background:var(--ink);color:#f1ebdf;padding:110px clamp(18px,4vw,56px)}
+.voisins h2{font-size:clamp(44px,6vw,90px);max-width:900px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.vg article img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.vg h3{font-family:'Archivo';font-stretch:110%;font-weight:800;font-size:28px;margin:18px 0 6px}
+.vg p{color:#b5ad9f;line-height:1.5}
+.vg .lbl{color:#e0a63a;margin-top:18px;display:block}
+
+/* poutine */
+.poutine{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;background:#2a1a10;color:#f6ecdc}
+.poutine .ph{position:relative;overflow:hidden}
+.poutine .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poutine .tx{padding:clamp(40px,7vw,110px) clamp(22px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.poutine h2{font-size:clamp(50px,6.5vw,104px)}
+.poutine p{font-size:19px;line-height:1.55;margin-top:24px;color:#e2d3bd;max-width:520px}
+.poutine .q{margin-top:40px;border-left:3px solid #e0a63a;padding-left:18px;font-size:18px;line-height:1.5}
+.poutine .q small{display:block;margin-top:8px;color:#b99f80;font-size:13px}
+
+/* avis */
+.avis{padding:120px clamp(18px,4vw,56px)}
+.avis blockquote{font-family:'Archivo';font-stretch:105%;font-weight:800;font-size:clamp(38px,5.6vw,86px);line-height:.98;letter-spacing:-.02em;max-width:1200px}
+.avis blockquote span{color:var(--tomato)}
+.avis .who{margin-top:22px;color:var(--muted)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:70px;border-top:1px solid #cbbd a3;border-top:1px solid #cbbda3;padding-top:34px}
+.ag p{font-size:17px;line-height:1.55}
+.ag small{display:block;margin-top:12px;color:var(--muted)}
+.score{display:flex;gap:46px;margin-top:60px;flex-wrap:wrap}
+.score b{font-family:'Archivo';font-stretch:115%;font-weight:900;font-size:64px;line-height:1;display:block}
+
+/* commande */
+.cmd{display:grid;grid-template-columns:1fr 1.15fr;background:var(--paper)}
+.cmd .ph{position:relative;min-height:640px}
+.cmd .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmd form{padding:clamp(36px,6vw,90px) clamp(20px,5vw,80px)}
+.cmd h2{font-size:clamp(44px,5.4vw,82px)}
+.cmd .sub{margin:16px 0 30px;color:#4a4339;line-height:1.5;max-width:520px}
+.lines{border-top:1px solid #d6cbb6}
+.line{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #d6cbb6}
+.line span{flex:1;font-weight:600}
+.line small{color:var(--muted);font-weight:400;margin-left:6px}
+.qty{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono'}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid #bfb39d;background:#fff;cursor:pointer;font-size:16px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.slots button{font-family:'JetBrains Mono';font-size:13px;padding:9px 12px;border:1px solid #bfb39d;background:#fff;border-radius:3px;cursor:pointer}
+.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row input{width:100%;padding:14px;border:1px solid #bfb39d;background:#fff;font:inherit;border-radius:3px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:16px;flex-wrap:wrap}
+.total b{font-family:'Archivo';font-stretch:110%;font-size:30px}
+.hint{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+footer{background:var(--ink);color:#cfc7b8;padding:70px clamp(18px,4vw,56px) 40px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8d8575;margin-bottom:12px;font-weight:400}
+footer p,footer a{line-height:1.7;font-size:15px;text-decoration:none}
+footer .wm{width:200px;border-radius:4px}
+.legal{margin-top:50px;padding-top:20px;border-top:1px solid #2f2d2a;font-size:12.5px;color:#7d766a;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);background:#111;color:#fff;padding:14px 20px;border-radius:6px;font-size:14.5px;z-index:99;transition:transform .4s;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.on{transform:translate(-50%,0)}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .top nav a:not(.btn){display:none}
+  .stage,.jardin,.poutine,.cmd{grid-template-columns:1fr}
+  .jardin .stick{position:relative;top:0}
+  .st:nth-child(n){margin:0}
+  .steps{gap:44px}
+  .vg,.ag{grid-template-columns:1fr}
+  .poutine .ph{min-height:70vh}
+  .cmd .ph{min-height:56vh}
+  .fg{grid-template-columns:1fr 1fr}
+  .facts div{padding-right:16px;margin-right:16px;margin-bottom:10px}
+  .tk{flex-basis:178px}
+}
+@media (max-width:600px){
+  .top{gap:10px;padding:12px 14px}
+  .top .brand span{display:none}
+  .pill{font-size:10px;padding:6px 10px}
+  .top nav{display:none}
+  .facts div:nth-child(4){display:none}
+  .hero .in{bottom:84px}
+  .hero img{object-position:58% 50%}
+  .facts div{border:0;padding:0;margin:0 22px 10px 0}
+  .facts b{font-size:19px}
+  .row{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .rail-sec{padding-top:80px}
+  body{padding-bottom:64px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .mbar a{flex:1;text-align:center;padding:12px;border-radius:4px;text-decoration:none;font-weight:600;color:#fff;border:1px solid #444}
+  .mbar a.r{background:var(--tomato);border-color:var(--tomato)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#"><img src="img/logo.webp" alt="Logo La Claque"><span>La Claque</span></a>
+  <span class="pill" id="status"><i></i><em style="font-style:normal">…</em></span>
+  <nav>
+    <a href="#carte">La carte</a>
+    <a href="#jardin">Le jardin</a>
+    <a href="#avis">Avis</a>
+    <a class="btn" href="#commander">Commander</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="img/hero.webp" alt="Burger La Claque : bœuf smashé, cheddar fondu, batavia du jardin" fetchpriority="high">
+  <div class="in">
+    <h1 class="disp">La Claque<span>.</span></h1>
+    <p class="lead">Burgers smashés, poutine d'agneau et frites de la ferme du Hove. Les tomates et les salades viennent de notre jardin. 100&nbsp;% local, à Wimereux.</p>
+    <div class="facts">
+      <div><b>5,0 ★</b>98 avis Google</div>
+      <div><b>100 %</b>recommandé sur Facebook</div>
+      <div><b>19 h – 21 h 30</b>samedi &amp; dimanche soir</div>
+      <div><b>28 rue du Bon Air</b>Wimereux · à emporter</div>
+    </div>
+  </div>
+</section>
+
+<section class="rail-sec" id="carte">
+  <div class="rail-head">
+    <h2 class="disp">Le rail<br>du week-end</h2>
+    <p>Chaque semaine, la carte bouge : des classiques, des retours, des éphémères. Tirez un ticket du rail pour voir ce qui sort de la cuisine.</p>
+  </div>
+  <div class="rail-wrap">
+    <div class="bar"></div>
+    <div class="tickets" id="tickets" role="tablist" aria-label="Carte du week-end"></div>
+  </div>
+  <div class="stage">
+    <div class="pass" id="pass"><span class="pill heat" id="heatTag" style="color:#fff;background:rgba(0,0,0,.45)"><i style="background:var(--tomato)"></i>Sur la plaque</span></div>
+    <div class="dish">
+      <span class="tag" id="dTag"></span>
+      <h3 class="disp" id="dName"></h3>
+      <p class="desc" id="dDesc"></p>
+      <div class="meta">
+        <div><b id="dPrice"></b>prix</div>
+        <div><b id="dLocal"></b>ingrédients du jardin</div>
+      </div>
+      <div class="nav-k"><button id="prev" aria-label="Ticket précédent">←</button><button id="next" aria-label="Ticket suivant">→</button></div>
+    </div>
+  </div>
+  <p class="rail-note">Recettes et prix repris de vos publications Facebook. La carte du week-end est annoncée chaque semaine.</p>
+</section>
+
+<section class="jardin" id="jardin">
+  <div class="stick">
+    <span class="lbl" style="color:var(--leaf)">Du jardin au pain</span>
+    <h2 class="disp" style="margin-top:14px">Avant le burger,<br>il y a <em>la serre.</em></h2>
+    <p class="intro">Batavia rouge, tomates anciennes, basilic : tout pousse au jardin, puis passe en cuisine. C'est ce qui fait le goût de chaque burger.</p>
+    <div class="track"><i id="trI"></i><b id="trB"></b></div>
+    <div class="track-l lbl"><span>Serre</span><span>Pain</span></div>
+    <div class="step-now" id="stepNow">La serre</div>
+  </div>
+  <div class="steps" id="steps">
+    <div class="st" data-t="La serre"><figure><img src="img/serre2.webp" alt="Allée de la serre, pieds de tomates" loading="lazy"><figcaption><span class="lbl">01</span>Les pieds de tomates poussent sous la serre.</figcaption></figure></div>
+    <div class="st" data-t="La tomate"><figure><img src="img/tomate.webp" alt="Tomate ancienne sur pied" loading="lazy"><figcaption><span class="lbl">02</span>Des tomates anciennes, de toutes les formes et de toutes les couleurs.</figcaption></figure></div>
+    <div class="st" data-t="La récolte"><figure><img src="img/recolte.webp" alt="Caisses de tomates récoltées" loading="lazy"><figcaption><span class="lbl">03</span>La récolte, caisse après caisse.</figcaption></figure></div>
+    <div class="st" data-t="Confites"><figure><img src="img/confites.webp" alt="Tomates confites en bac" loading="lazy"><figcaption><span class="lbl">04</span>Confites au four : ce sont les « tomates confites du jardin » de la carte.</figcaption></figure></div>
+    <div class="st" data-t="La batavia"><figure><img src="img/batavia.webp" alt="Batavia rouge du jardin" loading="lazy"><figcaption><span class="lbl">05</span>La batavia rouge, celle que vous retrouvez dans le pain.</figcaption></figure></div>
+    <div class="st" data-t="Dans le pain"><figure><img src="img/claque.webp" alt="Burgers La Claque prêts à partir" loading="lazy"><figcaption><span class="lbl">06</span>Et tout finit dans le Burger La Claque.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="voisins">
+  <span class="lbl" style="color:#e0a63a">Nos voisins</span>
+  <h2 class="disp" style="margin-top:14px">Ce qui ne pousse pas chez nous vient d'à côté.</h2>
+  <div class="vg">
+    <article><img src="img/frites.webp" alt="Frites de la ferme du Hove" loading="lazy"><span class="lbl">Les frites</span><h3>Ferme du Hove</h3><p>Les frites viennent de la ferme du Hove, à Wimereux. Elles accompagnent chaque burger.</p></article>
+    <article><img src="img/boeuf.webp" alt="Burger au bœuf smashé" loading="lazy"><span class="lbl">Le bœuf</span><h3>Ferme de Saint-Pô</h3><p>Steak de 150 g, smashé sur la plaque pour une croûte bien dorée.</p></article>
+    <article><img src="img/plants.webp" alt="Jeunes plants de salade au jardin" loading="lazy"><span class="lbl">Salades &amp; tomates</span><h3>Notre jardin</h3><p>Batavia rouge ou verte, tomates confites : tout ce qui est vert ou rouge dans le pain vient de chez nous.</p></article>
+  </div>
+</section>
+
+<section class="poutine">
+  <div class="ph"><img src="img/poutine.webp" alt="Fond d'agneau versé sur la poutine" loading="lazy"></div>
+  <div class="tx">
+    <span class="lbl" style="color:#e0a63a">Le plat dont tout le monde parle</span>
+    <h2 class="disp" style="margin-top:14px">L'incroyable poutine d'agneau</h2>
+    <p>Effiloché d'agneau cuit 7 heures, fond d'agneau maison corsé à l'ail, jeune cheddar blanc, sur les frites de la ferme du Hove. 16 €.</p>
+    <div class="q">« Ne quittez pas Wimereux sans goûter cette poutine (sur réservation) ! »<small>Hélène P. · avis Google</small></div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <span class="lbl" style="color:var(--tomato)">Ce qu'ils en disent</span>
+  <blockquote style="margin-top:20px">« Vous avez mis une vraie <span>claque</span> aux parisiens que nous sommes ! »</blockquote>
+  <p class="who">Christophe · avis Google</p>
+  <div class="ag">
+    <div><p>« Tout est frais, local et fait maison. On sent que ça vient du jardin. »</p><small>Christophe · Google</small></div>
+    <div><p>« La poutine est tout simplement délicieuse, pleine de saveurs et généreusement préparée. On sent immédiatement la qualité des produits. »</p><small>Emilie D. · Google</small></div>
+    <div><p>« Meilleur burger du monde 🍔 »</p><small>Caroline G. · Facebook</small></div>
+  </div>
+  <div class="score">
+    <div><b>5,0</b>sur 98 avis Google</div>
+    <div><b>100 %</b>de recommandations Facebook</div>
+    <div><b>150 g</b>de bœuf smashé par burger</div>
+  </div>
+</section>
+
+<section class="cmd" id="commander">
+  <div class="ph"><img src="img/smash.webp" alt="Burger smashé prêt à emporter" loading="lazy"></div>
+  <form id="order" novalidate>
+    <span class="lbl" style="color:var(--tomato)">À emporter</span>
+    <h2 class="disp" style="margin-top:14px">Commander pour ce soir</h2>
+    <p class="sub">Choisissez vos burgers et l'heure de retrait. Le service a lieu de 19 h à 21 h 30, et la poutine se réserve à l'avance.</p>
+    <div class="lines" id="lines"></div>
+    <div class="slots" id="slots"></div>
+    <div class="row">
+      <input id="fn" placeholder="Prénom" autocomplete="given-name">
+      <input id="ph" placeholder="Téléphone" inputmode="tel" autocomplete="tel">
+    </div>
+    <div class="total"><span>Total estimé <b id="tot">0 €</b></span><button class="btn" type="submit">Envoyer la commande</button></div>
+    <p class="hint">Ou par téléphone : appelez dès le milieu d'après-midi au <a href="tel:+33687173131"><b>06 87 17 31 31</b></a>.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="fg">
+    <div><img class="wm" src="img/wordmark.webp" alt="La Claque"><p style="margin-top:14px;max-width:300px">Burgers 100 % local, poutine et frites de la ferme. Wimereux.</p></div>
+    <div><h4>Adresse</h4><p>28 rue du Bon Air<br>62930 Wimereux</p></div>
+    <div><h4>Service</h4><p>Samedi &amp; dimanche<br>19 h – 21 h 30<br>Ouvertures annoncées chaque semaine</p></div>
+    <div><h4>Contact</h4><p><a href="tel:+33687173131">06 87 17 31 31</a><br><a href="mailto:laclaque62930@gmail.com">laclaque62930@gmail.com</a><br><a href="https://www.facebook.com/profile.php?id=61563437911248" target="_blank" rel="noopener">Facebook</a></p></div>
+  </div>
+  <div class="legal"><span>© La Claque · Wimereux</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div>
+</footer>
+
+<div class="mbar"><a href="tel:+33687173131">Appeler</a><a class="r" href="#commander">Commander</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const D=[
+ {id:'claque',n:'Burger La Claque',t:'classique',tl:'Classique',img:'claque',p:'15 €',d:'Émulsion miel et estragon, steak de bœuf smashé (150 g), cheddar, <mark>tomates confites du jardin</mark>, <mark>batavia rouge du jardin</mark>, lard fumé, oignons grillés.',l:2,price:15},
+ {id:'avocat',n:"L'Avocat",t:'retour',tl:'Le retour',img:'avocat',p:'15 €',d:'Farce de poulet maison enrobée de corn flakes, badigeonnée de caramel de miel, guacamole pimenté et citronné (une pointe de vrai wasabi), <mark>tomates confites du jardin</mark>, <mark>batavia rouge du jardin</mark>, lard fumé, cheddar.',l:2,price:15},
+ {id:'gallus',n:'Gallus',t:'retour',tl:'Le retour',img:'gallus',p:'15 €',d:'Farce de poulet maison enrobée de corn flakes, sauce aigre-douce maison et ses poivrons confits, mayonnaise légère, cheddar, <mark>salade verte</mark>.',l:1,price:15},
+ {id:'salmo',n:'Salmo salar',t:'retour',tl:'Le retour',img:'salmo',p:'15 €',d:'Galette maison aux deux saumons, frais et fumé maison, beurre blanc acidulé, comté, <mark>tomates confites et salade du jardin</mark>.',l:2,price:15},
+ {id:'chevre',n:'Le Chèvre',t:'ephemere',tl:'Éphémère',img:'chevre',p:'15 €',d:'Émulsion à la ciboulette, bœuf smashé (150 g), chèvre pané au caramel salé, <mark>tomates confites du jardin</mark>, <mark>batavia verte du jardin</mark>, oignons grillés, lard fumé.',l:2,price:15},
+ {id:'crispy',n:'Poulet Crispy',t:'nouveau',tl:'Nouveau',img:'crispy',p:'15 €',d:'Poulet maison enrobé de corn flakes, cheddar, émulsion sucrée aux épices.',l:0,price:15},
+ {id:'douceur',n:"Douceur d'été",t:'ete',tl:"Jeudis d'été",img:'douceur',p:'15 €',d:'Champignons de Paris rosés poêlés et déglacés au vinaigre de cidre, bœuf smashé (150 g), lard fumé, cantal, <mark>batavia rouge du jardin</mark>.',l:1,price:15},
+ {id:'poutine',n:"Poutine d'agneau",t:'weekend',tl:'Sur réservation',img:'poutine2',p:'16 €',d:"Effiloché d'agneau cuit 7 h, fond d'agneau maison corsé à l'ail, jeune cheddar blanc, frites de la ferme du Hove à Wimereux.",l:0,price:16},
+ {id:'nuggets',n:'Nuggets La Claque',t:'classique',tl:'Petits & grands',img:'nuggets',p:'Selon la quantité',d:'Farce de poulet et tempura en guise de panure. Pour les enfants comme pour les adultes.',l:0,price:0},
+ {id:'cesar',n:'César La Claque',t:'classique',tl:'Salade',img:'cesar',p:'Voir la carte',d:'La salade César de la maison, avec <mark>la salade du jardin</mark>.',l:1,price:0}
+];
+const T=document.getElementById('tickets'),pass=document.getElementById('pass');
+let cur=-1;
+D.forEach((x,i)=>{const b=document.createElement('button');b.className='tk';b.setAttribute('role','tab');
+ b.innerHTML=`<div class="no"><span>N° ${String(i+1).padStart(2,'0')}</span><span>SAM · DIM</span></div><strong>${x.n}</strong><span class="tag ${x.t}">${x.tl}</span><div>${x.d.replace(/<[^>]+>/g,'').split(',').slice(0,3).join(',')}…</div><div class="px">${x.p}</div>`;
+ b.onclick=()=>show(i,true);T.appendChild(b);});
+function show(i,scroll){if(i===cur)return;cur=(i+D.length)%D.length;const x=D[cur];
+ [...T.children].forEach((b,k)=>{b.classList.toggle('on',k===cur);b.setAttribute('aria-selected',k===cur)});
+ if(scroll){const b=T.children[cur];T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}
+ const old=pass.querySelector('img:not(.out)');if(old){old.classList.add('out');setTimeout(()=>old.remove(),700)}
+ const im=new Image();im.src='img/'+x.img+'.webp';im.alt=x.n;im.className='in0';pass.appendChild(im);
+ const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.remove('in0')));im.complete?go():im.onload=go;
+ const tg=document.getElementById('dTag');tg.className='tag '+x.t;tg.textContent=x.tl;
+ document.getElementById('dName').textContent=x.n;document.getElementById('dDesc').innerHTML=x.d;
+ document.getElementById('dPrice').textContent=x.p;document.getElementById('dLocal').textContent=x.l?x.l:'—';}
+show(0);
+document.getElementById('prev').onclick=()=>show(cur-1,true);
+document.getElementById('next').onclick=()=>show(cur+1,true);
+T.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1,true);T.children[cur].focus()}if(e.key==='ArrowLeft'){show(cur-1,true);T.children[cur].focus()}});
+
+// header + statut
+const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+(function(){const s=document.getElementById('status'),n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+ const we=d===6||d===0;let txt;
+ if(we&&m>=1140&&m<1290){s.classList.add('open');txt='Ouvert · → 21 h 30'}
+ else if(we&&m<1140){txt='Ce soir dès 19 h'}
+ else{const k=d===6?'demain':(d===0?'samedi':'samedi');txt='Fermé · '+k+' 19 h'}
+ s.querySelector('em').textContent=txt;})();
+
+// jardin
+const steps=[...document.querySelectorAll('.st')],trI=document.getElementById('trI'),trB=document.getElementById('trB'),sn=document.getElementById('stepNow');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=steps.indexOf(e.target),p=k/(steps.length-1)*100;trI.style.width=p+'%';trB.style.left=p+'%';sn.textContent=e.target.dataset.t}})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+
+// commande
+const L=document.getElementById('lines'),q={};
+D.filter(x=>x.price).forEach(x=>{q[x.id]=0;const r=document.createElement('div');r.className='line';r.innerHTML=`<span>${x.n}<small>${x.p}${x.id==='poutine'?' · sur réservation':' · frites &amp; sauce'}</small></span><div class="qty"><button type="button" aria-label="Retirer">−</button><b>0</b><button type="button" aria-label="Ajouter">+</button></div>`;
+ const [m,,p]=r.querySelectorAll('.qty > *');const v=r.querySelector('.qty b');
+ m.onclick=()=>{q[x.id]=Math.max(0,q[x.id]-1);v.textContent=q[x.id];tot()};p.onclick=()=>{q[x.id]=Math.min(20,q[x.id]+1);v.textContent=q[x.id];tot()};L.appendChild(r)});
+function tot(){let t=0;D.forEach(x=>t+=(q[x.id]||0)*x.price);document.getElementById('tot').textContent=t+' €'}
+const S=document.getElementById('slots');let slot=null;
+['19:00','19:15','19:30','19:45','20:00','20:15','20:30','20:45','21:00','21:15'].forEach(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.replace(':',' h ');b.onclick=()=>{slot=h;[...S.children].forEach(c=>c.classList.toggle('on',c===b))};S.appendChild(b)});
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4200)};
+document.getElementById('order').onsubmit=e=>{e.preventDefault();const n=Object.values(q).reduce((a,b)=>a+b,0);
+ if(!n)return toast('Ajoutez au moins un plat.');if(!slot)return toast('Choisissez une heure de retrait.');
+ if(!document.getElementById('fn').value.trim())return toast('Indiquez votre prénom.');
+ toast('Démo : votre commande ('+n+' plat'+(n>1?'s':'')+', retrait à '+slot.replace(':',' h ')+') serait envoyée à La Claque.');};
+})();
+</script>
+</body>
+</html>
