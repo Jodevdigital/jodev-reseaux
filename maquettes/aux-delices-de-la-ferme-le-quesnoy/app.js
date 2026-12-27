@@ -20,29 +20,35 @@ var now=paris();
 
 /* la semaine */
 var W={
- 1:{h:'La boutique est ferm\u00e9e.',t:'Rendez-vous mardi matin \u00e0 8h30.',p:[]},
- 2:{h:'Retour en vitrine.',t:'La boutique rouvre apr\u00e8s le lundi : la vitrine du boucher et le plat du jour.',p:[['h000','La vitrine du boucher, pr\u00e9sent\u00e9e au Troph\u00e9e Bouchers d\u2019Or 2025'],['h044','Plateaux de charcuterie et rosbif'],['h055','Plateau de charcuterie']]},
- 3:{h:'Mercredi, saucisses et buffets.',t:'La vitrine des saucisses maison, et les buffets qui se pr\u00e9parent.',p:[['h018','La vitrine des saucisses et brochettes'],['h020','Saucisse \u00e0 l\u2019oignon'],['h140','Mignardises pour un buffet'],['h141','Verrines sucr\u00e9es'],['h142','Brochettes ap\u00e9ritives'],['h145','Buffet du midi']]},
- 4:{h:'Jeudi, c\u00f4t\u00e9 billot.',t:'C\u00f4tes de b\u0153uf, saucisses et plateaux ap\u00e9ro.',p:[['h052','C\u00f4te de b\u0153uf'],['h053','C\u00f4tes de b\u0153uf, d\u00e9coupe du jour'],['h081','Les saucisses du comptoir'],['h084','Boudins et saucisses'],['h134','Plateau ap\u00e9ro et Mont d\u2019Or']]},
- 5:{h:'Vendredi, on pr\u00e9pare le week-end.',t:'Brochettes marin\u00e9es, faux-filet, fromages et commandes de buffets.',p:[['h077','Brochettes marin\u00e9es'],['h133','Faux-filet en vitrine'],['h024','Plateau de fromages'],['h155','Volailles pour un buffet'],['h156','Brochettes tomate-mozzarella']]},
- 6:{h:'Samedi, comptoir et broche.',t:'Le comptoir est plein, et le traiteur part en \u00e9v\u00e9nement.',p:[['h079','Le comptoir du samedi'],['h080','C\u00f4te \u00e0 l\u2019os'],['h025','Mini-burgers pour un buffet'],['h036','Grande planche charcuterie et fromage'],['h091','Jambons \u00e0 la broche'],['h040','Jambon \u00e0 la broche sur la braise']]},
- 0:{h:'Dimanche, le traiteur est chez vous.',t:'Boutique ferm\u00e9e : la cuisine est sur place, pour vos f\u00eates.',p:[['h049','Jambon \u00e0 la broche, chez les clients'],['h051','Planche avec camembert r\u00f4ti'],['h121','Planche charcuterie et fromages'],['h118','Buffet de mini-sandwichs']]}
+ 1:{h:'Le lundi, on se repose.',t:'Rendez-vous mardi à 8h30.',p:null},
+ 2:{h:'Retour en vitrine.',t:'La vitrine du boucher, présentée au Trophée Bouchers d’Or 2025.',p:'h000',fit:1},
+ 3:{h:'La vitrine des saucisses.',t:'Saucisses et brochettes maison, photographiées un mercredi.',p:'h018'},
+ 4:{h:'Côté billot.',t:'Une côte de bœuf sur le billot, un jeudi.',p:'h052'},
+ 5:{h:'On prépare le week-end.',t:'Un plateau de fromages pour un buffet, un vendredi.',p:'h024'},
+ 6:{h:'Le comptoir du samedi.',t:'Brochettes, saucisses et grillades, un samedi matin.',p:'h079'},
+ 0:{h:'Le traiteur est chez vous.',t:'Boutique fermée : jambon à la broche sur la braise, chez les clients.',p:'h049'}
 };
-var days=$('#days'),strip=$('#strip');
+var days=$('#days'),ph=$('#wkph'),cur=null;
 [1,2,3,4,5,6,0].forEach(function(d){
   var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.d=d;
   if(!H[d].length)b.className='off';
-  b.innerHTML=(d===now.d?'<em>Aujourd\u2019hui</em>':'')+'<b>'+J[d].toLowerCase()+'</b><small>'+(H[d].length?hm(H[d][0][0])+' \u2013 '+hm(H[d][H[d].length-1][1]):'Boutique ferm\u00e9e')+'</small>';
+  b.innerHTML='<b>'+J[d].toLowerCase()+(d===now.d?'<em>Aujourd\u2019hui</em>':'')+'</b><small>'+(H[d].length?hm(H[d][0][0])+' \u2013 '+hm(H[d][H[d].length-1][1]):'Boutique ferm\u00e9e')+'</small>';
   b.onclick=function(){show(d)};days.appendChild(b);
 });
 function show(d){
+  if(d===cur)return;cur=d;
   [].forEach.call(days.children,function(b){b.setAttribute('aria-selected',+b.dataset.d===d?'true':'false')});
   var w=W[d];$('#dpH').textContent=w.h;$('#dpT').textContent=w.t;
-  strip.innerHTML=w.p.length?w.p.map(function(p,i){return '<figure class="card" style="animation-delay:'+(i*60)+'ms"><img src="img/sem/'+p[0]+'.webp" alt="'+p[1].replace(/"/g,'')+'" width="720" height="1008"'+(i>2?' loading="lazy"':'')+'><p>'+p[1]+'</p></figure>'}).join(''):'<div class="empty">Le lundi, on se repose. La vitrine revient mardi.</div>';
-  strip.scrollLeft=0;
+  var old=ph.querySelectorAll('img,.closed');
+  [].forEach.call(old,function(o){o.classList.add('out');setTimeout(function(){o.remove()},500)});
+  if(w.p){var im=new Image();im.src='img/big/'+w.p+'.webp';im.alt=w.t;im.className='out'+(w.fit?' fit':'');im.width=1080;im.height=1620;
+    var put=function(){ph.appendChild(im);requestAnimationFrame(function(){requestAnimationFrame(function(){im.classList.remove('out')})})};
+    im.decode?im.decode().then(put,put):put();}
+  else{var c=document.createElement('div');c.className='closed out';c.textContent='ferm\u00e9';ph.appendChild(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.remove('out')})})}
   var sb=days.querySelector('[aria-selected=true]');if(sb&&days.scrollWidth>days.clientWidth)days.scrollLeft=Math.max(0,sb.offsetLeft-days.offsetLeft-60);
 }
-show(now.d);
+ph.innerHTML='';show(now.d);
+window.addEventListener('load',function(){[0,2,3,4,5,6].forEach(function(d){var i=new Image();i.src='img/big/'+W[d].p+'.webp'})});
 
 /* formulaire traiteur (d\u00e9mo) */
 var C=['Jambon \u00e0 la broche','Pa\u00eblla','Buffet froid','Planches ap\u00e9ro','Mini-burgers','Mignardises','Plat chaud'];
