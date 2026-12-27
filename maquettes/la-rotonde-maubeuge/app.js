@@ -24,19 +24,19 @@ var F=[
 ].filter(function(f){return now.ymd<=f.until})[0];
 if(F){$('#fetes').hidden=false;$('#feK').textContent=F.k;$('#feT').textContent=F.t;$('#feL').innerHTML=F.l.map(function(x){return '<li>'+x+'</li>'}).join('');$('#feP').innerHTML=F.p+'<small>'+F.ps+'</small>'}
 
-/* un verre, une assiette */
-var C=[59,58,49,56,53,51,48];
-var P=[[63,'Saint-Jacques en coquille'],[61,'Pi\u00e8ce de b\u0153uf, pur\u00e9e et jus'],[80,'Poisson, beurre aux c\u00e2pres'],[65,'Crevettes \u00e0 l\u2019ail et au persil'],[70,'Tartare de b\u0153uf'],[71,'Tartare de saumon'],[68,'Mijot\u00e9 en cocotte'],[67,'Poisson et pur\u00e9e de vitelotte']];
-var rc=$('#rc'),rp=$('#rp');
-function fill(el,list,side){list.forEach(function(it,i){var f=document.createElement('figure');var src=side==='c'?'img/c/'+it+'.webp':'img/p/'+it[0]+'.webp';
-  f.innerHTML='<img src="'+src+'" alt="'+(side==='c'?'Un cocktail du bar de La Rotonde':it[1])+'" width="1000" height="1250" '+(i>1?'loading="lazy"':'')+'><figcaption><b>'+(side==='c'?'Le bar':'La cuisine')+'</b><span>'+(side==='c'?'Cocktail '+(i+1)+' / '+list.length:it[1])+'</span></figcaption>';el.appendChild(f)})}
-fill(rc,C,'c');fill(rp,P,'p');
-function idx(el){return Math.round(el.scrollTop/el.clientHeight)}
-function upd(){var c=idx(rc)%C.length,p=idx(rp)%P.length;$('#combo').innerHTML='Ce soir : cocktail n\u00b0'+(c+1)+', puis <em>'+P[p][1]+'</em>.'}
-var t;[rc,rp].forEach(function(el){el.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,90)},{passive:true});
-  el.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();el.scrollTo({top:(idx(el)+(e.key==='ArrowDown'?1:-1))*el.clientHeight,behavior:'smooth'})}})});
-$('#spin').onclick=function(){[[rc,C.length],[rp,P.length]].forEach(function(a){var el=a[0],n=a[1],i=idx(el),j=i;while(j===i)j=Math.floor(Math.random()*n);el.scrollTo({top:j*el.clientHeight,behavior:'smooth'})})};
-upd();
+/* l'assiette tourne sur la table */
+var P=[[63,'Saint-Jacques en coquille','Noix snack\u00e9es, l\u00e9gumes glac\u00e9s'],[61,'Pi\u00e8ce de b\u0153uf','Sauce au jus, pur\u00e9e de patate douce'],[71,'Tartare de saumon','Cr\u00e8me fra\u00eeche, citron'],[80,'Poisson meuni\u00e8re','Beurre aux c\u00e2pres, galette de l\u00e9gumes'],[65,'Crevettes \u00e0 l\u2019ail','Persillade, huile verte'],[69,'Saumon fum\u00e9','Cr\u00e8me, citron, tuile'],[68,'Mijot\u00e9 en cocotte','Sauce brune, oignons nouveaux'],[67,'Poisson grill\u00e9','Pur\u00e9e de vitelotte et carotte']];
+var ol=$('#dishes'),plate=$('#plate'),A=$('#pA'),B=$('#pB'),front=A,back=B,cur=0;
+P.forEach(function(p,i){var li=document.createElement('li');li.dataset.i=i;li.innerHTML='<span class="t">'+p[1]+'</span>';ol.appendChild(li);var im=new Image();im.src='img/r/'+p[0]+'.webp'});
+A.alt=P[0][1];
+function show(i){if(i===cur)return;cur=i;back.src='img/r/'+P[i][0]+'.webp';back.alt=P[i][1];back.style.opacity=1;front.style.opacity=0;var t=front;front=back;back=t;
+  [].forEach.call(ol.children,function(li,k){li.classList.toggle('on',k===i)})}
+ol.children[0].classList.add('on');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+[].forEach.call(ol.children,function(li){io.observe(li)});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,tk=false;
+function rot(){tk=false;var r=$('#carte').getBoundingClientRect();var p=-r.top/Math.max(1,r.height);plate.style.transform='rotate('+(p*540).toFixed(1)+'deg)'}
+if(!rm)addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rot)}},{passive:true});rot();
 
 /* r\u00e9servation (d\u00e9mo) */
 var fD=$('#fD'),fS=$('#fS');
