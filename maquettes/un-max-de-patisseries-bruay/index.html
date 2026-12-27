@@ -4,354 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Un Max de Pâtisseries · Pâtisserie et plat traiteur à Bruay-la-Buissière</title>
-<meta name="description" content="Un Max de Pâtisseries : pâtisseries, pains, gâteaux sur commande et plat traiteur de la semaine. 340 rue Ernest Wéry, Bruay-la-Buissière.">
+<title>Un Max de Pâtisseries · Pâtisserie à Bruay-la-Buissière</title>
+<meta name="description" content="Un Max de Pâtisseries, 340 rue Ernest Wéry à Bruay-la-Buissière : pâtisseries, mignardises, pains, gâteaux sur commande et plat traiteur de la semaine.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,100&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--choc:#2e1c14;--cream:#fbf6ee;--kraft:#c8a274;--kraft2:#b48c5c;--rasp:#c2264b;--ink:#1d1410;--muted:#7a6656;--slate:#24272a}
+:root{--k:#0f0f10;--w:#f7f4ee;--oak:#d8bd93;--gold:#c9a45c;--rasp:#c4234a;--mute:#8d8a84;--line:rgba(15,15,16,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-.f{font-family:'Fraunces',serif;font-variation-settings:'SOFT' 100;font-weight:700;letter-spacing:-.02em;line-height:.95}
-.k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.chalk{font-family:'Caveat',cursive;font-weight:600}
-
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:18px;padding:16px clamp(16px,3vw,40px);color:#fff;transition:background .3s}
-.top.solid{background:rgba(46,28,20,.94);backdrop-filter:blur(10px)}
-.top .b{font-family:'Fraunces';font-variation-settings:'SOFT' 100;font-weight:700;font-size:21px;text-decoration:none;letter-spacing:-.01em}
-.top .b em{font-style:normal;color:#f4a3b6}
-.st{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;white-space:nowrap}
-.st i{width:8px;height:8px;border-radius:50%;background:#aaa}
-.st.open i{background:#5ad17a;box-shadow:0 0 0 4px rgba(90,209,122,.25)}
-.top nav{margin-left:auto;display:flex;gap:24px;align-items:center;font-size:14.5px;font-weight:500}
-.top nav a{text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rasp);color:#fff!important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:99px;border:0;cursor:pointer;font-size:15px;font-family:inherit}
-.btn:hover{background:#a51d3e}
-.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit!important}
-
-.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#222}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%,rgba(30,15,10,.35) 42%,rgba(30,15,10,.92) 100%)}
-.hero .in{position:absolute;z-index:2;left:clamp(18px,4vw,60px);right:clamp(18px,4vw,60px);bottom:clamp(28px,5vw,60px)}
-.hero h1{font-size:clamp(56px,8vw,124px);max-width:12ch}
-.hero h1 em{font-style:normal;color:#f4a3b6}
-.hero .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.45;max-width:600px;margin:20px 0 28px;opacity:.95}
-.facts{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
-.facts div{padding-right:26px;margin-right:26px;border-right:1px solid rgba(255,255,255,.25);font-size:14px;line-height:1.35}
-.facts div:last-child{border:0}
-.facts b{display:block;font-family:'Fraunces';font-weight:700;font-size:23px}
-
-/* éphéméride */
-.eph{background:var(--choc);color:#f6ead9;padding:120px clamp(18px,4vw,60px);display:grid;grid-template-columns:1fr minmax(320px,520px);gap:clamp(40px,6vw,100px);align-items:center;position:relative;overflow:hidden}
-.eph h2{font-size:clamp(46px,6vw,92px)}
-.eph h2 em{font-style:normal;color:#f4a3b6}
-.eph .txt p{font-size:18px;line-height:1.6;color:#dcc9b4;margin-top:24px;max-width:520px}
-.eph .rules{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
-.eph .rules div{font-size:14px;color:#c8b39c}
-.eph .rules b{display:block;font-family:'Fraunces';font-size:30px;color:#fff}
-.pad{position:relative;height:620px;perspective:1400px;user-select:none;touch-action:pan-y}
-.binder{position:absolute;left:-10px;right:-10px;top:0;height:46px;background:linear-gradient(180deg,#3a3d41,#17191b);border-radius:6px;z-index:40;box-shadow:0 8px 16px rgba(0,0,0,.45)}
-.binder:after{content:"UN MAX DE PÂTISSERIES · PLAT TRAITEUR";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.3em;color:#9a9ea3;font-weight:700}
-.page{position:absolute;left:0;right:0;top:36px;bottom:0;background:#d4b083;background-image:radial-gradient(rgba(90,60,30,.12) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.3px);background-size:7px 7px,11px 11px;background-position:0 0,3px 4px;color:#2a1a10;padding:46px 34px 30px;display:flex;flex-direction:column;transform-origin:50% 0;box-shadow:0 1px 0 rgba(0,0,0,.15),0 18px 30px rgba(0,0,0,.35);border-radius:0 0 4px 4px;will-change:transform}
-.page:before{content:"";position:absolute;left:0;right:0;top:10px;height:8px;background:radial-gradient(circle,#2e1c14 3px,transparent 3.5px) 0 0/18px 8px repeat-x;opacity:.55}
-.page .wk{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid rgba(42,26,16,.35);padding-bottom:12px}
-.page .wk span{font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
-.page .dates{font-family:'Fraunces';font-weight:800;font-size:clamp(64px,7vw,104px);line-height:.9;letter-spacing:-.04em;margin:26px 0 6px}
-.page .mo{font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.page h3{font-family:'Fraunces';font-variation-settings:'SOFT' 100;font-weight:700;font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin:auto 0 14px}
-.page .desc{font-size:15.5px;line-height:1.5;color:#4a3322}
-.page .px{display:flex;gap:26px;margin-top:22px;padding-top:16px;border-top:1.5px dashed rgba(42,26,16,.4)}
-.page .px div{font-size:13px;font-weight:600;color:#5b402b}
-.page .px b{display:block;font-family:'Fraunces';font-size:30px;color:#2a1a10}
-.page .stamp{position:absolute;right:26px;top:96px;transform:rotate(8deg);border:2.5px solid var(--rasp);color:var(--rasp);font-weight:800;font-size:12px;letter-spacing:.14em;padding:6px 10px;border-radius:4px;text-transform:uppercase;opacity:.85}
-.page.tear{transition:transform .75s cubic-bezier(.4,.1,.6,1),opacity .75s;opacity:0}
-.padnav{display:flex;align-items:center;gap:14px;margin-top:22px}
-.padnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:18px;cursor:pointer}
-.padnav button:hover{background:#fff;color:var(--choc)}
-.padnav small{color:#bba48c;font-size:13px}
-
-/* vitrine */
-.vit{padding:120px clamp(18px,4vw,60px)}
-.vit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.vit h2{font-size:clamp(46px,6vw,92px);max-width:13ch}
-.vit-head p{max-width:420px;line-height:1.6;color:var(--muted)}
-.vgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:56px}
-.vgrid figure{position:relative;overflow:hidden;border-radius:6px}
-.vgrid img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.vgrid figure:hover img{transform:scale(1.04)}
-.vgrid .a{grid-row:span 2}
-.vgrid figcaption{position:absolute;left:14px;bottom:12px;background:#151617;color:#f2f2f2;padding:6px 12px 4px;border-radius:4px;font-family:'Caveat';font-size:24px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.3)}
-.board{margin-top:60px;background:var(--slate);color:#efeeea;border-radius:8px;padding:clamp(26px,4vw,50px);display:grid;grid-template-columns:repeat(4,1fr);gap:18px 30px;border:10px solid #8a6a48;box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
-.board h3{grid-column:1/-1;font-family:'Caveat';font-size:44px;font-weight:600;color:#fff;margin-bottom:6px}
-.board div{font-family:'Caveat';font-size:27px;line-height:1.1;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:8px}
-.board div span:last-child{color:#f6b3c3}
-
-/* incontournables */
-.inc{background:#f2e7d8;padding:120px 0 120px clamp(18px,4vw,60px)}
-.inc h2{font-size:clamp(46px,6vw,92px)}
-.inc .row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:56px clamp(18px,4vw,60px) 20px 0;scrollbar-width:thin}
-.card{flex:0 0 min(360px,78vw);scroll-snap-align:start}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
-.card h3{font-family:'Fraunces';font-variation-settings:'SOFT' 100;font-size:28px;margin:18px 0 8px;font-weight:700}
-.card p{line-height:1.55;color:#5c4636;font-size:15.5px}
-.card .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;color:var(--rasp);letter-spacing:.08em;text-transform:uppercase}
-
-/* sur mesure + commande */
-.cmd{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
-.cmd .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:#111}
-.cmd .ph img{width:100%;height:100%;object-fit:cover}
-.cmd form{padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
-.cmd h2{font-size:clamp(44px,5.4vw,84px)}
-.cmd .sub{margin:18px 0 30px;line-height:1.6;color:var(--muted);max-width:520px}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.opts button{font:inherit;font-weight:600;font-size:14.5px;padding:11px 16px;border-radius:99px;border:1.5px solid #d8c6b0;background:#fff;cursor:pointer}
-.opts button.on{background:var(--choc);color:#fff;border-color:var(--choc)}
-.lab{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.row2 input,.row2 select{width:100%;padding:14px;border:1.5px solid #d8c6b0;border-radius:8px;font:inherit;background:#fff}
-.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap;border-top:1.5px solid #e6d8c6;padding-top:20px}
-.sum b{font-family:'Fraunces';font-size:34px}
-.hint{font-size:13.5px;color:var(--muted);margin-top:14px}
-
-.duo{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(30px,5vw,80px);padding:120px clamp(18px,4vw,60px)}
-.duo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.duo h2{font-size:clamp(42px,5vw,76px)}
-.duo p{font-size:18px;line-height:1.6;color:#4f3c2f;margin-top:22px;max-width:540px}
-.score{display:flex;gap:44px;margin-top:36px;flex-wrap:wrap}
-.score b{display:block;font-family:'Fraunces';font-size:54px;line-height:1}
-.score span{font-size:14px;color:var(--muted)}
-
-footer{background:var(--choc);color:#d9c7b2;padding:70px clamp(18px,4vw,60px) 40px}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
-footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a88f77;margin-bottom:12px}
-footer p,footer a{font-size:15px;line-height:1.75;text-decoration:none}
-footer .bn{font-family:'Fraunces';font-variation-settings:'SOFT' 100;font-weight:700;font-size:34px;color:#fff;line-height:1}
-footer .bn em{font-style:normal;color:#f4a3b6}
-.legal{margin-top:50px;padding-top:20px;border-top:1px solid #4a3328;font-size:12.5px;color:#9d8670;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,150%);visibility:hidden;background:var(--choc);color:#fff;padding:14px 20px;border-radius:10px;font-size:14.5px;z-index:99;transition:transform .4s;max-width:92vw}
-.toast.on{transform:translate(-50%,0);visibility:visible}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--w);color:var(--k);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.serif{font-family:'Prata',serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+/* rayures du comptoir */
+.stripes{height:46px;background:repeating-linear-gradient(90deg,#e9dcc6 0 15px,#151515 15px 21px)}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:16px clamp(18px,4vw,48px);color:var(--k);transition:background .3s,color .3s}
+header.solid{background:rgba(15,15,16,.92);backdrop-filter:blur(10px);color:#fff}
+header:not(.solid) .pill{border-color:rgba(15,15,16,.35)}
+.logo{font-family:'Prata',serif;font-size:22px;text-decoration:none;white-space:nowrap}
+.logo small{display:block;font-family:'Outfit';font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.7;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 12px;font-size:12px;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:#999}.pill.on i{background:#58c271;box-shadow:0 0 0 4px rgba(88,194,113,.25)}
+nav{margin-left:auto;display:flex;gap:26px;font-size:14px}nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--k);text-decoration:none;border:0;border-radius:2px;padding:13px 20px;font:600 14px 'Outfit';cursor:pointer;white-space:nowrap}
+.btn:hover{background:#d9b670}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:var(--k);background:#efe9df;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(244,239,230,.92) 0,rgba(244,239,230,.7) 34%,rgba(244,239,230,0) 56%)}
+.hero .in{position:absolute;z-index:2;left:clamp(18px,5vw,72px);top:clamp(110px,16vh,170px);max-width:620px}
+.hero h1{font-size:clamp(44px,5.4vw,88px);line-height:1;letter-spacing:-.01em}
+.hero p{font-size:17px;line-height:1.55;max-width:38ch;margin:22px 0 26px;color:#3a3833}
+.hero .facts{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(15,15,16,.9);color:#fff;padding:18px clamp(18px,5vw,72px)}
+.hero .facts b{font-family:'Prata';font-size:26px;font-weight:400;display:block}
+.hero .facts span{font-size:13px;opacity:.75}
+/* pop-caramel */
+#pop{background:var(--k);color:#fff;position:relative;overflow:hidden}
+.popg{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(30px,5vw,80px);padding:clamp(80px,10vw,130px) clamp(18px,5vw,72px)}
+.popt .mono{color:var(--gold)}
+.popt h2{font-size:clamp(40px,5vw,78px);line-height:1;margin:18px 0 22px}
+.popt p{font-size:17px;line-height:1.6;opacity:.82;max-width:42ch}
+.parts{display:flex;gap:10px;margin:34px 0 26px}
+.parts button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:500 20px 'Prata';cursor:pointer;transition:.2s}
+.parts button small{display:block;font:500 9px 'JetBrains Mono';letter-spacing:.1em;opacity:.7}
+.parts button.on{background:#fff;color:var(--k);border-color:#fff}
+.price{display:flex;align-items:baseline;gap:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px;margin-bottom:28px}
+.price b{font-family:'Prata';font-weight:400;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.price span{font-size:14px;opacity:.7;line-height:1.5}
+.stage{position:relative;aspect-ratio:1;max-width:680px;width:100%;justify-self:center;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:13px;opacity:.6;white-space:nowrap}
+.knife{position:absolute;right:2%;top:4%;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);text-align:right;line-height:1.7}
+/* comptoir */
+.sec{padding:clamp(80px,10vw,140px) clamp(18px,5vw,72px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:46px}
+.head h2{font-size:clamp(36px,4.4vw,66px);line-height:1.02;max-width:15ch}
+.head p{max-width:42ch;font-size:16px;line-height:1.6;color:#55534f}
+.head .mono{color:var(--rasp);display:block;margin-bottom:16px}
+.counter{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0;scrollbar-width:none;cursor:grab}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 clamp(220px,22vw,320px);scroll-snap-align:start;position:relative}
+.rail figure img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:2px}
+.rail figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px;font-weight:500}
+.rail figcaption em{font-style:normal;font-family:'JetBrains Mono';font-size:13px;color:var(--mute)}
+.counter .stripes{margin-top:22px;border-top:6px solid #151515}
+.rctl{display:flex;gap:8px}
+.rctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.labels{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.labels span{background:#141414;color:#f3efe6;padding:9px 14px;border-radius:3px;font-size:14px;border:2px solid #b89a6c}
+.labels span b{font-family:'JetBrains Mono';font-weight:500;color:var(--gold);margin-left:8px}
+/* plat traiteur */
+.plat{background:#ece4d6;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px)}
+.plat h2{font-size:clamp(36px,4.2vw,62px);line-height:1.02}
+.plat .mono{color:var(--rasp)}
+.plat p.l{font-size:17px;line-height:1.6;color:#4a4842;margin:22px 0;max-width:44ch}
+.tarif{display:flex;gap:40px;margin-top:10px}
+.tarif b{font-family:'Prata';font-weight:400;font-size:44px;display:block}
+.tarif span{font-size:13px;color:#5f5c55}
+.weeks{list-style:none;border-top:1px solid var(--line)}
+.weeks li{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.weeks li .d{font-family:'JetBrains Mono';font-size:12px;color:#6c6960}
+.weeks li .n{font-size:17px}
+.weeks li .p{font-family:'JetBrains Mono';font-size:13px}
+.weeks li:first-child .n{font-weight:600}
+.weeks li:first-child .d{color:var(--rasp)}
+/* pains */
+.pains{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:16px;margin-top:10px}
+.pains figure{position:relative;overflow:hidden;border-radius:2px}
+.pains img{width:100%;height:100%;object-fit:cover}
+.pains figure:first-child{grid-row:span 2}
+.pains figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 16px 14px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);font-size:15px;font-weight:500}
+/* commandes */
+.cmd{background:var(--k);color:#fff}
+.cmd .head p{color:rgba(255,255,255,.7)}
+.cmdg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cmdg figure img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:2px}
+.cmdg figcaption{margin-top:10px;font-size:15px}
+.cmdg figcaption small{display:block;color:rgba(255,255,255,.55);font-size:13px;margin-top:3px}
+form.order{margin-top:70px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px 22px;border-top:1px solid rgba(255,255,255,.18);padding-top:46px}
+form.order h3{grid-column:1/-1;font-family:'Prata';font-weight:400;font-size:34px}
+.fld{grid-column:span 2}.fld.w3{grid-column:span 3}
+.fld label{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.fld input,.fld select{width:100%;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.35);padding:10px 0;font:inherit;font-size:16px;outline:0;color-scheme:dark}
+.fld select option{color:#000}
+.fld input:focus,.fld select:focus{border-color:var(--gold)}
+.order .sub{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.order .sub small{color:rgba(255,255,255,.55);font-size:13px}
+/* maison */
+.maison{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.maison img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:2px}
+.maison h2{font-size:clamp(36px,4.2vw,62px);line-height:1.02}
+.maison p{font-size:17px;line-height:1.65;color:#4a4842;margin-top:22px;max-width:46ch}
+.score{display:flex;gap:44px;margin-top:34px}
+.score b{font-family:'Prata';font-weight:400;font-size:46px;display:block}
+.score span{font-size:13px;color:#6c6960}
+/* infos */
+.infos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:40px}
+.infos h4{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;font-weight:500}
+.infos p,.infos li{font-size:17px;line-height:1.7}
+.hours{list-style:none}.hours li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
+.hours li.today{font-weight:600;color:var(--rasp)}
+footer{background:var(--k);color:#fff;padding:60px clamp(18px,5vw,72px) 110px}
+footer .wm{font-family:'Prata';font-size:clamp(54px,10.5vw,170px);line-height:.95}
+footer .bt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:36px;font-size:13px;opacity:.6}
 .mbar{display:none}
-
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:#fff;color:var(--k);padding:14px 20px;border-radius:4px;font-size:14px;opacity:0;visibility:hidden;transition:.35s;z-index:99;box-shadow:0 10px 40px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media (max-width:900px){
-  .top nav a:not(.btn){display:none}
-  .eph,.cmd,.duo{grid-template-columns:1fr}
-  .pad{height:560px}
-  .vgrid{grid-template-columns:1fr 1fr}.vgrid .a{grid-column:1/-1;grid-row:auto}
-  .board{grid-template-columns:1fr 1fr}
-  .cmd .ph{min-height:70vh}
-  .fg{grid-template-columns:1fr 1fr}
+ nav,.hbtn{display:none}
+ header{padding:12px 16px;gap:10px}.logo{font-size:19px}.pill{margin-left:auto;font-size:11px;padding:5px 10px}
+ .hero>img{object-position:58% 80%}
+ .hero::after{background:linear-gradient(180deg,rgba(244,239,230,.95) 0,rgba(244,239,230,.85) 45%,rgba(244,239,230,0) 68%)}
+ .hero .in{top:84px;right:18px}
+ .hero h1{font-size:42px}.hero p{font-size:15px;margin:14px 0 18px}
+ .hero .facts{bottom:68px;padding:12px 18px}.hero .facts b{font-size:20px}.hero .facts span{font-size:11px}
+ .popg,.plat,.maison,.infos{grid-template-columns:1fr}
+ .popg{padding-top:80px}
+ .stage{order:-1;max-width:420px}
+ .knife{display:none}
+ .price b{font-size:50px}
+ .parts button{width:56px;height:56px}
+ .weeks li{grid-template-columns:92px 1fr auto;gap:10px}.weeks li .n{font-size:15px}
+ .pains{grid-template-columns:1fr 1fr}.pains figure:first-child{grid-column:1/-1;grid-row:auto}
+ .cmdg{grid-template-columns:1fr 1fr}
+ form.order{grid-template-columns:1fr}.fld,.fld.w3{grid-column:1/-1}
+ .rctl{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,15,16,.95)}
+ .mbar a{flex:1;text-align:center;text-decoration:none;padding:13px;border-radius:2px;font-weight:600;font-size:15px}
+ .mbar a:first-child{border:1px solid rgba(255,255,255,.45);color:#fff}.mbar a:last-child{background:var(--gold);color:var(--k)}
+ footer{padding-bottom:120px}
 }
-@media (max-width:600px){
-  .top{padding:12px 14px;gap:10px}.top nav{display:none}
-  .top .b{font-size:18px}
-  .hero .in{bottom:86px}
-  .hero h1{font-size:54px}
-  .hero img{object-position:60% 80%}
-  .facts div{border:0;padding:0;margin:0 22px 10px 0}.facts div:nth-child(4){display:none}
-  .page{padding:40px 22px 24px}
-  .board{grid-template-columns:1fr}
-  .row2{grid-template-columns:1fr}
-  .fg{grid-template-columns:1fr}
-  body{padding-bottom:66px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--choc);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
-  .mbar a{flex:1;text-align:center;padding:12px;border-radius:99px;text-decoration:none;font-weight:700;color:#fff;border:1px solid #6a5040}
-  .mbar a.r{background:var(--rasp);border-color:var(--rasp)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top" id="top">
-  <a class="b" href="#">Un Max <em>de Pâtisseries</em></a>
-  <span class="st" id="status"><i></i><em style="font-style:normal">…</em></span>
-  <nav><a href="#semaine">Plat de la semaine</a><a href="#vitrine">La vitrine</a><a href="#commande">Sur commande</a><a class="btn" href="#commande">Commander</a></nav>
+<header id="hd">
+ <a class="logo" href="#top">Un Max de Pâtisseries<small>Bruay-la-Buissière</small></a>
+ <span class="pill" id="status"><i></i><em>…</em></span>
+ <nav><a href="#pop">Pop-Caramel</a><a href="#comptoir">Le comptoir</a><a href="#plat">Plat de la semaine</a><a href="#commande">Sur commande</a></nav>
+ <a class="btn hbtn" href="#commande">Commander un gâteau</a>
 </header>
 
-<section class="hero">
-  <img src="img/hero.webp" alt="La vitrine d'Un Max de Pâtisseries : crème brûlée exotique, tropézienne, flan, tartelettes" fetchpriority="high">
-  <div class="in">
-    <h1 class="f">Un Max <em>de Pâtisseries</em></h1>
-    <p class="lead">Pâtisseries, pains, gâteaux sur commande et un plat traiteur différent chaque semaine. Tout est fait maison, rue Ernest Wéry à Bruay-la-Buissière.</p>
-    <div class="facts">
-      <div><b>4,8 ★</b>112 avis Google</div>
-      <div><b>2,9 K</b>abonnés Facebook</div>
-      <div><b>Mer → dim</b>fermé lundi et mardi</div>
-      <div><b>340 rue Ernest Wéry</b>Bruay-la-Buissière</div>
-    </div>
-  </div>
+<section class="hero" id="top">
+ <img src="img/hero.webp" alt="La vitrine d'Un Max de Pâtisseries, mignardises et ardoises écrites à la craie" fetchpriority="high">
+ <div class="in">
+  <h1 class="serif">Tout est fait maison, rue Ernest Wéry.</h1>
+  <p>Pâtisseries, mignardises, pains, gâteaux sur commande et un plat traiteur différent chaque semaine, à Bruay-la-Buissière.</p><a class="btn" href="#pop">Découvrir le Pop-Caramel ↓</a>
+ </div>
+ <div class="facts"><div><b>4,8 ★</b><span>112 avis Google</span></div><div><b>2,9 K</b><span>abonnés Facebook</span></div><div><b>Mer → dim</b><span>fermé lundi et mardi</span></div></div>
 </section>
 
-<section class="eph" id="semaine">
-  <div class="txt">
-    <span class="k" style="color:#f4a3b6">Le plat traiteur de la semaine</span>
-    <h2 class="f" style="margin-top:16px">Chaque semaine,<br>une page <em>se tourne.</em></h2>
-    <p>Du mercredi au vendredi, un plat cuisiné maison à emporter pour le midi. Arrachez la page pour remonter les semaines : potimarron, Maroilles, bolognaise, croissant montagnard…</p>
-    <div class="rules">
-      <div><b>9 – 10 €</b>le plat</div>
-      <div><b>+ 2 €</b>avec 2 mignardises</div>
-      <div><b>Mer → ven</b>pensez à réserver</div>
-    </div>
-    <div class="padnav"><button id="back" aria-label="Semaine suivante">↑</button><button id="tear" aria-label="Arracher la page">↓</button><small id="cnt"></small></div>
+<section id="pop">
+ <div class="popg">
+  <div class="popt">
+   <span class="mono">De retour pour l'automne et l'hiver</span>
+   <h2 class="serif">Le Pop-Caramel, à la part.</h2>
+   <p>Leur création autour du pop-corn et du caramel. Choisissez le nombre de parts, le gâteau se découpe sous vos yeux. Sur commande, 48 h à l'avance.</p>
+   <div class="parts" role="radiogroup" aria-label="Nombre de parts">
+    <button data-n="4" role="radio" aria-checked="false">4<small>PARTS</small></button>
+    <button data-n="6" class="on" role="radio" aria-checked="true">6<small>PARTS</small></button>
+    <button data-n="8" role="radio" aria-checked="false">8<small>PARTS</small></button>
+   </div>
+   <div class="price"><b id="pp">24 €</b><span>4 € la part<br>retrait en boutique, 48 h à l'avance</span></div>
+   <a class="btn" href="#commande" id="popgo">Commander ce Pop-Caramel</a>
   </div>
-  <div class="pad" id="pad"><div class="binder"></div></div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Le Pop-Caramel découpé en parts. Touchez une part pour la servir."></canvas><span class="knife" id="kn">6 parts<br>touchez une part</span></div>
+ </div>
+ <div class="stripes" aria-hidden="true"></div>
 </section>
 
-<section class="vit" id="vitrine">
-  <div class="vit-head">
-    <h2 class="f">La vitrine, ardoise par ardoise</h2>
-    <p>Choux, tartelettes, verrines, flan, Paris-Brest : chaque jour la vitrine se remplit, avec le nom de chaque pâtisserie écrit à la craie.</p>
+<section class="sec" id="comptoir">
+ <div class="head"><div><span class="mono">Le comptoir</span><h2 class="serif">Ce qui attend derrière la vitre.</h2></div><div><p>Tartelettes, choux, verrines, mignardises : le comptoir change avec les saisons et les nouveautés de la semaine.</p><div class="rctl" style="margin-top:18px"><button id="rp" aria-label="Précédent">←</button><button id="rn" aria-label="Suivant">→</button></div></div></div>
+ <div class="counter">
+  <div class="rail" id="rail">
+   <figure><img src="img/m2.webp" alt="Tartelettes aux fruits rouges" loading="lazy"><figcaption>Tartelettes fruits rouges</figcaption></figure>
+   <figure><img src="img/m4.webp" alt="Choux et tartelettes" loading="lazy"><figcaption>Choux</figcaption></figure>
+   <figure><img src="img/m3.webp" alt="Assortiment de mignardises" loading="lazy"><figcaption>Mignardises <em>1,80 €</em></figcaption></figure>
+   <figure><img src="img/m8.webp" alt="Tartelettes myrtille et fraise" loading="lazy"><figcaption>Tartelettes</figcaption></figure>
+   <figure><img src="img/m5.webp" alt="Mignardises aux fruits" loading="lazy"><figcaption>Petites douceurs</figcaption></figure>
+   <figure><img src="img/m1.webp" alt="Plateau de petits gâteaux" loading="lazy"><figcaption>Plateau du comptoir</figcaption></figure>
+   <figure><img src="img/m7.webp" alt="Choux garnis" loading="lazy"><figcaption>Choux garnis</figcaption></figure>
+   <figure><img src="img/m6.webp" alt="Petits gâteaux du comptoir" loading="lazy"><figcaption>Gâteaux individuels</figcaption></figure>
   </div>
-  <div class="vgrid">
-    <figure class="a"><img src="img/pb.webp" alt="Paris-Brest, tropézienne fleur d'oranger et choux vanille" loading="lazy"><figcaption>Paris-Brest</figcaption></figure>
-    <figure><img src="img/flan.webp" alt="Flan, rocher et citron meringué" loading="lazy"><figcaption>Flan</figcaption></figure>
-    <figure><img src="img/choux.webp" alt="Choux pistache et tartelettes framboise pistache" loading="lazy"><figcaption>Choux pistache</figcaption></figure>
-    <figure><img src="img/viennoiseries.webp" alt="Viennoiseries et pains sur le mur en bois" loading="lazy"><figcaption>Viennoiseries</figcaption></figure>
-    <figure><img src="img/pains.webp" alt="Baguettes tradition et pains de campagne" loading="lazy"><figcaption>Tradition française</figcaption></figure>
-  </div>
-  <div class="board">
-    <h3>Sur les ardoises</h3>
-    <div><span>Crème brûlée exotique</span></div>
-    <div><span>Tropézienne fleur d'oranger</span></div>
-    <div><span>Verrine cookie's</span></div>
-    <div><span>Tartelette framboise pistache</span></div>
-    <div><span>Tartelette myrtille</span></div>
-    <div><span>Choux framboise</span></div>
-    <div><span>Citron meringué</span></div>
-    <div><span>Verrine fraise chantilly</span></div>
-    <div><span>Mignardises</span><span>1,80 €</span></div>
-    <div><span>Barre chocolatée</span><span>2,40 €</span></div>
-    <div><span>Chocolats, de 1 à 9</span><span>0,95 €</span></div>
-    <div><span>Tradition française</span><span>1,30 €</span></div>
-  </div>
+  <div class="stripes" aria-hidden="true"></div>
+ </div>
+ <div class="labels" aria-label="Sur les ardoises de la vitrine">
+  <span>Crème brûlée exotique</span><span>Tropézienne fleur d'oranger</span><span>Verrine cookie's</span><span>Tartelette framboise pistache</span><span>Tartelette myrtille</span><span>Choux framboise</span><span>Choux pistache</span><span>Citron meringué</span><span>Flan</span><span>Rocher</span><span>Mignardises<b>1,80 €</b></span><span>Barre chocolatée<b>2,40 €</b></span><span>Chocolats<b>0,95 €</b></span>
+ </div>
 </section>
 
-<section class="inc">
-  <span class="k" style="color:var(--rasp)">Les incontournables</span>
-  <h2 class="f" style="margin-top:16px">Ceux qu'on vous réclame</h2>
-  <div class="row">
-    <article class="card"><img src="img/popcaramel.webp" alt="Le Pop-Caramel" loading="lazy"><h3>Le Pop-Caramel</h3><p>Une création autour du pop-corn et du caramel, pour toute la saison automne-hiver. En 4, 6 ou 8 parts.</p><span class="tag">Sur commande 48 h · 4 € la part</span></article>
-    <article class="card"><img src="img/parisbrest.webp" alt="Tarte façon Paris-Brest" loading="lazy"><h3>La tarte façon Paris-Brest</h3><p>Sablé breton, choux garnis d'un crémeux praliné et chantilly pralinée.</p><span class="tag">Le retour</span></article>
-    <article class="card"><img src="img/snyckers.webp" alt="Bûche Snyckers" loading="lazy"><h3>La Snyckers</h3><p>Croustillant cacahuète, mousse au chocolat au lait, biscuit moelleux et caramel aux cacahuètes. L'incontournable de Noël.</p><span class="tag">Bûche de Noël</span></article>
-    <article class="card"><img src="img/cakepassion.webp" alt="Cake Passion" loading="lazy"><h3>Le Cake Passion</h3><p>Cake moelleux, glaçage au chocolat blanc et amandes caramélisées.</p><span class="tag">De retour en boutique</span></article>
-    <article class="card"><img src="img/pistache.webp" alt="Tarte framboise pistache" loading="lazy"><h3>Framboise &amp; pistache</h3><p>Sablé amande, crème pâtissière montée à la vanille de Madagascar, chantilly pistache, éclats de pistache et framboises fraîches.</p><span class="tag">Classique de l'été</span></article>
-    <article class="card"><img src="img/oursons.webp" alt="Oursons guimauve" loading="lazy"><h3>Les oursons guimauve</h3><p>Guimauve moelleuse enrobée de chocolat.</p><span class="tag">Nouveauté</span></article>
-  </div>
+<section class="sec plat" id="plat">
+ <div>
+  <span class="mono">Du mercredi au vendredi</span>
+  <h2 class="serif" style="margin-top:16px">Le plat traiteur de la semaine.</h2>
+  <p class="l">Chaque semaine, un plat cuisiné maison à emporter pour le midi. Ajoutez deux mignardises pour finir sur une note sucrée.</p>
+  <div class="tarif"><div><b>9 – 10 €</b><span>le plat</span></div><div><b>+ 2 €</b><span>avec 2 mignardises</span></div></div>
+ </div>
+ <ul class="weeks">
+  <li><span class="d">02 – 04 déc.</span><span class="n">Pennes sauce potimarron, parmesan et noisettes</span><span class="p">9,50 €</span></li>
+  <li><span class="d">25 – 27 nov.</span><span class="n">Pilons de poulet, ratatouille et semoule</span><span class="p">10 €</span></li>
+  <li><span class="d">04 – 06 nov.</span><span class="n">Croissant montagnard</span><span class="p">5,50 €</span></li>
+  <li><span class="d">28 – 30 oct.</span><span class="n">Linguines sauce potimarron</span><span class="p">9,50 €</span></li>
+  <li><span class="d">21 – 23 oct.</span><span class="n">Escalope de poulet forestière</span><span class="p">10 €</span></li>
+  <li><span class="d">14 – 16 oct.</span><span class="n">Linguine bolognaise</span><span class="p">10 €</span></li>
+  <li><span class="d">30 sept. – 2 oct.</span><span class="n">Escalope de poulet sauce Maroilles</span><span class="p">10 €</span></li>
+ </ul>
 </section>
 
-<section class="cmd" id="commande">
-  <div class="ph">
-    <img src="img/num1.webp" alt="Number cake fraise pistache" loading="lazy">
-    <img src="img/fruits.webp" alt="Tarte aux fruits frais" loading="lazy">
-    <img src="img/framb.webp" alt="Entremets framboise" loading="lazy">
-    <img src="img/num8.webp" alt="Number cake chocolat" loading="lazy">
-  </div>
-  <form id="order" novalidate>
-    <span class="k" style="color:var(--rasp)">Gâteaux sur commande</span>
-    <h2 class="f" style="margin-top:16px">Un chiffre, une fête, un gâteau</h2>
-    <p class="sub">Number cakes, entremets, tartes aux fruits ou le Pop-Caramel : commandez en ligne, retirez en boutique. Pensez à commander au moins 48 h à l'avance.</p>
-    <div class="lab">Le gâteau</div>
-    <div class="opts" id="cake">
-      <button type="button" data-p="4" class="on">Pop-Caramel</button>
-      <button type="button" data-p="0">Number cake</button>
-      <button type="button" data-p="0">Tarte aux fruits</button>
-      <button type="button" data-p="0">Paris-Brest</button>
-    </div>
-    <div class="lab">Nombre de parts</div>
-    <div class="opts" id="parts"><button type="button" class="on">4</button><button type="button">6</button><button type="button">8</button></div>
-    <div class="row2">
-      <input type="date" id="d" aria-label="Date de retrait">
-      <input id="n" placeholder="Prénom et téléphone">
-    </div>
-    <div class="sum"><span>Estimation <b id="tot">16 €</b></span><button class="btn" type="submit">Envoyer la demande</button></div>
-    <p class="hint" id="h">Commande 48 h à l'avance. Boutique fermée le lundi et le mardi.</p>
-  </form>
+<section class="sec" id="pains">
+ <div class="head"><div><span class="mono">Boulangerie</span><h2 class="serif">Le pain du jour, aussi.</h2></div><p>Baguettes, pains de campagne, croissants et pains au chocolat, chaque matin en boutique. La tradition est à 1,30 €.</p></div>
+ <div class="pains">
+  <figure><img src="img/pain2.webp" alt="Pains sur les étagères en bois" loading="lazy"><figcaption>Les pains</figcaption></figure>
+  <figure><img src="img/baguettes.webp" alt="Pains et baguettes sur les étagères" loading="lazy"><figcaption>Tradition · 1,30 €</figcaption></figure>
+  <figure><img src="img/croissants.webp" alt="Croissants" loading="lazy"><figcaption>Croissants</figcaption></figure>
+  <figure><img src="img/pain1.webp" alt="Étagère à pains de la boutique" loading="lazy"><figcaption>Pains spéciaux</figcaption></figure>
+  <figure><img src="img/pains-choc.webp" alt="Pains au chocolat" loading="lazy"><figcaption>Pains au chocolat</figcaption></figure>
+ </div>
 </section>
 
-<section class="duo">
-  <img src="img/duo.webp" alt="Le couple derrière Un Max de Pâtisseries" loading="lazy">
+<section class="sec cmd" id="commande">
+ <div class="head"><div><span class="mono" style="color:var(--gold)">Sur commande</span><h2 class="serif">Un anniversaire, une fête, un gâteau.</h2></div><p>Number cakes, tartes aux fruits, cœurs, fraisiers de saison : commandez au moins 48 h à l'avance, retrait en boutique du mercredi au dimanche.</p></div>
+ <div class="cmdg">
+  <figure><img src="img/n8.webp" alt="Number cake en forme de 8" loading="lazy"><figcaption>Number cakes<small>le chiffre de votre choix</small></figcaption></figure>
+  <figure><img src="img/fruits.webp" alt="Tarte aux fruits frais" loading="lazy"><figcaption>Tarte aux fruits<small>fruits frais de saison</small></figcaption></figure>
+  <figure><img src="img/pistache.webp" alt="Tarte vanille pistache framboise" loading="lazy"><figcaption>Vanille, pistache, framboise<small>aussi en fraise et pistache</small></figcaption></figure>
+  <figure><img src="img/coeur.webp" alt="Gâteau en forme de cœur aux fruits rouges" loading="lazy"><figcaption>Le cœur<small>fruits frais et gourmandises</small></figcaption></figure>
+ </div>
+ <form class="order" id="order" novalidate>
+  <h3>Demander un gâteau</h3>
+  <div class="fld w3"><label for="g">Gâteau</label><select id="g"><option>Pop-Caramel</option><option>Number cake</option><option>Tarte aux fruits</option><option>Vanille, pistache, framboise</option><option>Le cœur</option><option>Tarte façon Paris-Brest</option><option>Autre (à préciser)</option></select></div>
+  <div class="fld w3"><label for="p">Nombre de parts</label><select id="p"><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>Plus de 12</option></select></div>
+  <div class="fld"><label for="dt">Date de retrait</label><input type="date" id="dt"></div>
+  <div class="fld"><label for="nm">Nom</label><input type="text" id="nm" autocomplete="name"></div>
+  <div class="fld"><label for="ct">Téléphone ou e-mail</label><input type="text" id="ct"></div>
+  <div class="sub"><small>Maquette de démonstration : rien n'est envoyé. Retrait du mercredi au dimanche, au moins 48 h à l'avance.</small><button class="btn" type="submit">Envoyer la demande</button></div>
+ </form>
+</section>
+
+<section class="sec">
+ <div class="maison">
+  <img src="img/duo.webp" alt="Le couple de pâtissiers d'Un Max de Pâtisseries" loading="lazy">
   <div>
-    <span class="k" style="color:var(--rasp)">La maison</span>
-    <h2 class="f" style="margin-top:16px">Une boutique de quartier, tout fait maison</h2>
-    <p>Pâtisseries, pains, mignardises, plats du midi : tout sort de notre atelier. Et quand il y a une fête, galette des rois, Noël, on ouvre les portes pour une soirée gourmande en boutique.</p>
-    <div class="score">
-      <div><b>4,8</b><span>sur 112 avis Google</span></div>
-      <div><b>2,9 K</b><span>abonnés Facebook</span></div>
-    </div>
+   <span class="mono" style="color:var(--rasp)">La maison</span>
+   <h2 class="serif" style="margin-top:16px">Une pâtisserie de quartier, tenue à deux.</h2>
+   <p>Une vitrine qui change chaque semaine, des gâteaux qui reviennent à la demande des clients, des soirées gourmandes à la boutique et un plat du midi pour les habitués. À Bruay, Un Max de Pâtisseries est devenu une adresse qu'on se recommande.</p>
+   <div class="score"><div><b>4,8</b><span>sur Google · 112 avis</span></div><div><b>2,9 K</b><span>abonnés Facebook</span></div></div>
   </div>
+ </div>
 </section>
 
-<footer>
-  <div class="fg">
-    <div><div class="bn">Un Max <em>de Pâtisseries</em></div><p style="margin-top:14px;max-width:320px">Pâtisserie, boulangerie et plat traiteur de la semaine.</p></div>
-    <div><h4>Adresse</h4><p>340 rue Ernest Wéry<br>62700 Bruay-la-Buissière</p></div>
-    <div><h4>Horaires</h4><p>Mer – ven : 9 h – 19 h<br>Sam – dim : 8 h – 18 h<br>Lundi, mardi : fermé</p></div>
-    <div><h4>Contact</h4><p><a href="tel:+33638806289">06 38 80 62 89</a><br><a href="mailto:unmaxdepatisseries@gmail.com">unmaxdepatisseries@gmail.com</a><br><a href="https://www.facebook.com/UnMaxDePatisseries" target="_blank" rel="noopener">Facebook</a></p></div>
-  </div>
-  <div class="legal"><span>© Un Max de Pâtisseries · Bruay-la-Buissière</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div>
-</footer>
-<div class="mbar"><a href="tel:+33638806289">Appeler</a><a class="r" href="#commande">Commander</a></div>
+<section class="sec" id="infos" style="padding-top:0">
+ <div class="infos">
+  <div><h4>Horaires</h4><ul class="hours" id="hours"></ul></div>
+  <div><h4>Adresse</h4><p>340 rue Ernest Wéry<br>62700 Bruay-la-Buissière</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Un+Max+de+P%C3%A2tisseries+Bruay-la-Buissi%C3%A8re" target="_blank" rel="noopener">Itinéraire →</a></p></div>
+  <div><h4>Contact</h4><p><a href="tel:+33638806289">06 38 80 62 89</a><br><a href="mailto:unmaxdepatisseries@gmail.com">unmaxdepatisseries@gmail.com</a><br><a href="https://www.facebook.com/UnMaxDePatisseries" target="_blank" rel="noopener">Facebook</a></p></div>
+ </div>
+</section>
+<div class="stripes" aria-hidden="true"></div>
+<footer><div class="wm">Un Max de Pâtisseries</div><div class="bt"><span>© Un Max de Pâtisseries · Bruay-la-Buissière</span><span>Maquette de démonstration réalisée par JoDev Digital</span></div></footer>
+<div class="mbar"><a href="tel:+33638806289">Appeler</a><a href="#commande">Commander</a></div>
 <div class="toast" id="toast"></div>
-
 <script>
 (()=>{
-const W=[
- {d:'02 → 04',m:'décembre 2026',n:'Pennes sauce potimarron, parmesan & noisettes',x:'Une recette de saison, généreuse et réconfortante.',p:'9,50 €',s:'Potimarron'},
- {d:'25 → 27',m:'novembre 2026',n:'Pilons de poulet rôtis, ratatouille maison',x:'Avec une semoule aux épices du monde. Un petit voyage aux saveurs du soleil.',p:'10 €',p2:'12 €'},
- {d:'04 → 06',m:'novembre 2026',n:'Croissant montagnard',x:'Fromage à raclette fondant, pommes de terre, oignons et jambon cru.',p:'5,50 €',s:'Montagne'},
- {d:'28 → 30',m:'octobre 2026',n:'Linguines sauce potimarron, noisettes & parmesan',x:'Une sauce onctueuse au potimarron, le croquant des noisettes.',p:'9,50 €'},
- {d:'21 → 23',m:'octobre 2026',n:'Escalope de poulet forestière',x:'Et ses pommes de terre grenailles rôties.',p:'10 €'},
- {d:'14 → 16',m:'octobre 2026',n:'Linguine à la bolognaise',x:'Un grand classique qui fait toujours plaisir.',p:'10 €'},
- {d:'30 → 02',m:'sept. → oct. 2026',n:'Escalope de poulet sauce Maroilles',x:'Accompagnée de riz basmati.',p:'10 €',s:'Ch\u2019ti'},
- {d:'23 → 25',m:'septembre 2026',n:'Farfalles sauce potimarron, parmesan & noisettes',x:'Une sauce crémeuse, le petit croquant des noisettes.',p:'9,50 €'},
- {d:'16 → 18',m:'septembre 2026',n:'Croissant jambon béchamel',x:'Un croissant bien croustillant, jambon et béchamel.',p:'9,50 €'},
- {d:'09 → 11',m:'septembre 2026',n:'Sauté de porc à la moutarde',x:'Carottes et riz.',p:'10 €'},
- {d:'02 → 04',m:'septembre 2026',n:'Croissant pesto, courgettes et chèvre',x:'Pour la rentrée.',p:'10 €',p2:'12 €'},
- {d:'06 → 07',m:'mai 2026',n:'Linguine à la carbonara',x:'',p:'10 €',p2:'12 €'},
- {d:'08 → 10',m:'avril 2026',n:'Salade César',x:'',p:'10 €',p2:'12 €'},
- {d:'04 → 06',m:'février 2026',n:'Chili con carne',x:'',p:'9 €',p2:'11 €'}
-];
-const pad=document.getElementById('pad');let i=0;
-function mk(k){const w=W[k];const e=document.createElement('div');e.className='page';
- e.innerHTML=`<div class="wk"><span>Semaine du mercredi au vendredi</span><span>${String(k+1).padStart(2,'0')}/${W.length}</span></div>
- <div class="dates">${w.d}</div><div class="mo">${w.m}</div>${w.s?`<div class="stamp">${w.s}</div>`:''}
- <h3>${w.n}</h3><p class="desc">${w.x}</p>
- <div class="px"><div><b>${w.p}</b>le plat</div>${w.p2?`<div><b>${w.p2}</b>plat + 2 mignardises</div>`:''}</div>`;return e}
-function render(){pad.querySelectorAll('.page').forEach(p=>p.remove());
- for(let k=Math.min(i+2,W.length-1);k>=i;k--){const e=mk(k);const off=k-i;e.style.transform=`translateY(${off*5}px) scale(${1-off*.012})`;e.style.zIndex=30-off;pad.appendChild(e)}
- document.getElementById('cnt').textContent=i===0?'Cette semaine : la dernière page publiée':'Il y a '+i+' semaine'+(i>1?'s':'')+' de plats';
- bind()}
-function tear(dir){if(i>=W.length-1){toast('Vous êtes arrivé à la première page du carnet.');return}
- const top=pad.querySelector('.page:last-child');top.classList.add('tear');top.style.transform=`translate(${dir*40}%,120%) rotate(${dir*14}deg)`;
- setTimeout(()=>{i++;render()},520)}
-function back(){if(i===0)return;i--;render();const top=pad.querySelector('.page:last-child');top.style.transition='none';top.style.transform='translateY(-30px)';top.style.opacity='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{top.style.transition='transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s';top.style.transform='';top.style.opacity='1'}))}
-function bind(){const top=pad.querySelector('.page:last-child');let sx=0,sy=0,dn=false;
- top.onpointerdown=e=>{dn=true;sx=e.clientX;sy=e.clientY;top.setPointerCapture(e.pointerId);top.style.transition='none'};
- top.onpointermove=e=>{if(!dn)return;const dx=e.clientX-sx,dy=Math.max(0,e.clientY-sy);top.style.transform=`translate(${dx*.4}px,${dy*.5}px) rotate(${dx*.03+dy*.02*(dx<0?-1:1)}deg)`};
- top.onpointerup=e=>{if(!dn)return;dn=false;const dx=e.clientX-sx,dy=e.clientY-sy;top.style.transition='';if(dy>90||Math.abs(dx)>140)tear(dx<0?-1:1);else top.style.transform=''}}
-render();
-document.getElementById('tear').onclick=()=>tear(1);document.getElementById('back').onclick=back;
-
-const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4200)};
-const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
-(function(){const s=document.getElementById('status'),n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
- const H={0:[480,1080],3:[540,1140],4:[540,1140],5:[540,1140],6:[480,1080]};let t;
- if(H[d]&&m>=H[d][0]&&m<H[d][1]){s.classList.add('open');t='Ouvert · jusqu’à '+(H[d][1]/60)+' h'}
- else{let k=d;for(let j=0;j<8;j++){k=(d+j)%7;if(H[k]&&(j>0||m<H[k][0]))break}
-  const nm=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];t='Fermé · '+(k===d?'aujourd’hui':(k===(d+1)%7?'demain':nm[k]))+' '+(H[k][0]/60)+' h'}
- s.querySelector('em').textContent=t})();
-
-// commande
-let cake=document.querySelector('#cake .on'),parts=4;
-const upd=()=>{const p=+cake.dataset.p;document.getElementById('tot').textContent=p?(p*parts)+' €':'sur devis'};
-document.querySelectorAll('#cake button').forEach(b=>b.onclick=()=>{cake=b;document.querySelectorAll('#cake button').forEach(x=>x.classList.toggle('on',x===b));upd()});
-document.querySelectorAll('#parts button').forEach(b=>b.onclick=()=>{parts=+b.textContent;document.querySelectorAll('#parts button').forEach(x=>x.classList.toggle('on',x===b));upd()});
-const dI=document.getElementById('d');const min=new Date(Date.now()+48*3600e3);dI.min=min.toISOString().slice(0,10);
-dI.onchange=()=>{const v=new Date(dI.value+'T12:00');const g=v.getDay();if(g===1||g===2){toast('La boutique est fermée le lundi et le mardi : choisissez un autre jour.');dI.value=''}};
-document.getElementById('order').onsubmit=e=>{e.preventDefault();if(!dI.value)return toast('Choisissez une date de retrait (48 h minimum).');if(!document.getElementById('n').value.trim())return toast('Indiquez votre prénom et votre téléphone.');
- toast('Démo : votre demande ('+cake.textContent+', '+parts+' parts) serait envoyée à Un Max de Pâtisseries.')};
+const H={0:[8,18],1:null,2:null,3:[9,19],4:[9,19],5:[9,19],6:[8,18]};
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+const st=document.getElementById('status');
+if(H[d]&&h>=H[d][0]&&h<H[d][1]){st.classList.add('on');st.querySelector('em').textContent='Ouvert · jusqu\'à '+H[d][1]+' h'}
+else{let t='';for(let i=0;i<8&&!t;i++){const k=(d+i)%7;if(H[k]&&(i>0||h<H[k][0]))t=(i===0?'aujourd\'hui':i===1?'demain':J[k])+' '+H[k][0]+' h'}st.querySelector('em').textContent='Fermé · '+t}
+const ul=document.getElementById('hours');[3,4,5,6,0,1,2].forEach(k=>{const li=document.createElement('li');if(k===d)li.className='today';li.innerHTML='<span>'+J[k][0].toUpperCase()+J[k].slice(1)+'</span><span>'+(H[k]?H[k][0]+' h – '+H[k][1]+' h':'Fermé')+'</span>';ul.appendChild(li)});
+const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('solid',scrollY>80);addEventListener('scroll',sc,{passive:true});sc();
+// ---- découpe du Pop-Caramel ----
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),stage=document.getElementById('stage');
+const img=new Image();img.src='img/pop.webp';
+const C={x:.5,y:.5,r:.419};let N=6,rot=-Math.PI/2,lift=-1,liftT=0,hov=-1,W=0;
+function size(){const r=stage.getBoundingClientRect();const dpr=Math.min(2,devicePixelRatio||1);W=r.width;cv.width=W*dpr;cv.height=W*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function wedge(i,ox,oy,R){const a0=rot+i*2*Math.PI/N,a1=a0+2*Math.PI/N;cx.beginPath();cx.moveTo(C.x*W+ox,C.y*W+oy);cx.arc(C.x*W+ox,C.y*W+oy,R,a0,a1);cx.closePath()}
+function draw(){if(!img.complete||!W)return;cx.clearRect(0,0,W,W);cx.drawImage(img,0,0,W,W);
+ const R=C.r*W*1.0,X=C.x*W,Y=C.y*W;
+ // lignes de coupe
+ cx.save();cx.beginPath();cx.arc(X,Y,R,0,Math.PI*2);cx.clip();
+ for(let i=0;i<N;i++){const a=rot+i*2*Math.PI/N;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+Math.cos(a)*R,Y+Math.sin(a)*R);cx.strokeStyle='rgba(20,12,6,.75)';cx.lineWidth=Math.max(2,W*.006);cx.stroke();cx.beginPath();cx.moveTo(X+1,Y+1);cx.lineTo(X+Math.cos(a)*R+1,Y+Math.sin(a)*R+1);cx.strokeStyle='rgba(255,240,210,.25)';cx.lineWidth=1;cx.stroke()}
+ cx.restore();
+ if(hov>=0&&hov!==lift){cx.save();wedge(hov,0,0,R);cx.fillStyle='rgba(255,230,170,.12)';cx.fill();cx.restore()}
+ if(lift>=0){const e=1-Math.pow(1-liftT,3);const am=rot+(lift+.5)*2*Math.PI/N;const dd=R*.085*e;const ox=Math.cos(am)*dd,oy=Math.sin(am)*dd;
+  // le vide laissé par la part
+  cx.save();wedge(lift,0,0,R);cx.fillStyle='#10161b';cx.fill();cx.clip();const g=cx.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(70,45,20,.55)');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,W);cx.restore();
+  // la part soulevée
+  cx.save();cx.shadowColor='rgba(0,0,0,.7)';cx.shadowBlur=W*.05*e;cx.shadowOffsetY=W*.02*e;wedge(lift,ox,oy,R);cx.fillStyle='#000';cx.fill();cx.restore();
+  cx.save();wedge(lift,ox,oy,R);cx.clip();cx.drawImage(img,ox,oy,W,W);cx.restore();
+}
+}
+img.onload=size;addEventListener('resize',size);
+function hit(e){const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)-C.x*W,y=(e.clientY-r.top)-C.y*W;if(Math.hypot(x,y)>C.r*W*1.08)return -1;let a=Math.atan2(y,x)-rot;a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);return Math.floor(a/(2*Math.PI/N))}
+let raf;function animLift(i){lift=i;liftT=0;cancelAnimationFrame(raf);const t0=performance.now();const s=n=>{liftT=Math.min(1,(n-t0)/520);draw();if(liftT<1)raf=requestAnimationFrame(s)};raf=requestAnimationFrame(s)}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const r=cv.getBoundingClientRect();drag={a:Math.atan2(e.clientY-r.top-C.y*W,e.clientX-r.left-C.x*W),r:rot,moved:false}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();if(drag){const a=Math.atan2(e.clientY-r.top-C.y*W,e.clientX-r.left-C.x*W);let da=a-drag.a;if(Math.abs(da)>.04)drag.moved=true;if(drag.moved){rot=drag.r+da;draw()}}else{const h=hit(e);if(h!==hov){hov=h;draw()}}});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const i=hit(e);if(i>=0)animLift(i===lift?-1:i)}drag=null});
+cv.addEventListener('pointerleave',()=>{hov=-1;draw()});
+const pp=document.getElementById('pp'),kn=document.getElementById('kn');
+document.querySelectorAll('.parts button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.parts button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});
+ const from=N;N=+b.dataset.n;pp.textContent=(N*4)+' €';kn.innerHTML=N+' parts<br>touchez une part';
+ // le couteau repasse : petite rotation
+ const r0=rot,t0=performance.now();lift=-1;cancelAnimationFrame(raf);const s=n=>{const u=Math.min(1,(n-t0)/600),e=1-Math.pow(1-u,3);rot=r0+(Math.PI*2/N)*.5*(1-e)*(from<N?1:-1)*0+(-Math.PI/2-r0)*e;draw();if(u<1)raf=requestAnimationFrame(s);else animLift(0)};raf=requestAnimationFrame(s)}));
+setTimeout(()=>animLift(0),900);
+document.getElementById('popgo').addEventListener('click',()=>{document.getElementById('g').value='Pop-Caramel';document.getElementById('p').value=String(N)});
+// rail
+const rail=document.getElementById('rail');const step=()=>rail.querySelector('figure').getBoundingClientRect().width+16;
+document.getElementById('rp').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});document.getElementById('rn').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+let rd=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;rd={x:e.clientX,s:rail.scrollLeft};rail.style.scrollSnapType='none'});addEventListener('pointermove',e=>{if(rd)rail.scrollLeft=rd.s-(e.clientX-rd.x)});addEventListener('pointerup',()=>{if(rd){rd=null;rail.style.scrollSnapType=''}});
+// commande démo
+const toast=document.getElementById('toast');const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(show.t);show.t=setTimeout(()=>toast.classList.remove('on'),4200)};
+const dt=document.getElementById('dt');const mn=new Date(now);mn.setDate(mn.getDate()+2);while(!H[mn.getDay()])mn.setDate(mn.getDate()+1);const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');dt.min=iso(mn);
+dt.addEventListener('change',()=>{if(!dt.value)return;const x=new Date(dt.value+'T12:00');if(!H[x.getDay()]){show('La boutique est fermée le lundi et le mardi : choisissez un autre jour.');dt.value=''}else if(dt.value<dt.min){show('Pensez à commander au moins 48 h à l\'avance.');dt.value=''}});
+document.getElementById('order').addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),ct=document.getElementById('ct').value.trim();if(!dt.value){show('Choisissez une date de retrait.');return}if(!nm||ct.length<6){show('Indiquez votre nom et un téléphone ou un e-mail.');return}
+ const x=new Date(dt.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});show('Merci '+nm+' ! Démo : votre '+document.getElementById('g').value+' ('+document.getElementById('p').value+' parts) pour '+x+' serait demandé à la boutique.');e.target.reset()});
 })();
 </script>
 </body>
