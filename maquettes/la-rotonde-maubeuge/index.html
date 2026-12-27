@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Rotonde · Brasserie · Maubeuge</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="La Rotonde, brasserie au 16 passage Albert 1er à Maubeuge : cuisine de brasserie, plat du jour, cocktails, menus de fêtes. Ouvert midi et soir.">
+<meta name="theme-color" content="#f6efe2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour La Rotonde</div>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="La Rotonde, accueil"><b>La Rotonde</b><small>Brasserie · Maubeuge</small></a>
+  <nav class="nav" aria-label="Menu"><a href="#duo">Le bar et la cuisine</a><a href="#salle">La salle</a><a href="#infos">Infos</a></nav>
+  <a class="btn-top" href="#reserver">Réserver</a>
+</header>
+
+<section class="hero">
+  <figure class="hero-ph"><img src="img/hero.webp" alt="La salle de La Rotonde un soir de décembre : banquette, lampe, guirlandes et ours polaires" width="1170" height="1560" fetchpriority="high"></figure>
+  <div class="hero-in">
+    <p class="status" id="status"><i></i><span>Horaires</span></p>
+    <h1>Brasserie à Maubeuge</h1>
+    <p class="sub">16 passage Albert 1er, en plein centre. Ouvert tous les midis, et le soir sauf le mercredi.</p>
+    <div class="cta"><a class="btn" href="#reserver">Réserver une table</a><a class="btn ghost" href="#duo">Un verre, une assiette</a></div>
+    <p class="rating"><b>4,5</b> sur 5 · 158 avis Google</p>
+  </div>
+</section>
+
+<section class="fetes" id="fetes" hidden>
+  <div class="fe-in">
+    <p class="kick" id="feK">Jeudi 31 décembre</p>
+    <h2 id="feT">Menu de la Saint-Sylvestre</h2>
+    <ol class="fe-list" id="feL"></ol>
+    <p class="fe-price" id="feP"></p>
+    <a class="btn" href="#reserver">Réserver pour ce soir-là</a>
+  </div>
+</section>
+
+<section class="duo" id="duo">
+  <div class="duo-head">
+    <p class="kick">Le bar et la cuisine</p>
+    <h2>Un verre, une assiette.</h2>
+    <p class="lead">Faites défiler chaque côté et composez votre soirée. Toutes les photos viennent de La Rotonde.</p>
+  </div>
+  <div class="reels">
+    <div class="reel" id="rc" tabindex="0" aria-label="Côté bar : faites défiler"></div>
+    <div class="reel" id="rp" tabindex="0" aria-label="Côté cuisine : faites défiler"></div>
+  </div>
+  <div class="duo-bar">
+    <p class="combo" id="combo" aria-live="polite"></p>
+    <button class="btn" type="button" id="spin">Au hasard</button>
+  </div>
+</section>
+
+<section class="salle" id="salle">
+  <figure class="sa-img"><img src="img/sapin.webp" alt="Le sapin de Noël de la salle, posé sur les carreaux de ciment" width="1170" height="1560" loading="lazy"></figure>
+  <div class="sa-txt">
+    <p class="kick">La salle</p>
+    <h2>Une déco qui change avec les saisons.</h2>
+    <p class="lead">Carreaux de ciment, banquettes et comptoir : une brasserie où l'on vient pour le plat du jour à 14,90 € le midi, pour un cocktail ou pour les soirées spéciales.</p>
+    <figure class="sa-small"><img src="img/comptoir.webp" alt="Les lutins de Noël sur la machine à café du comptoir" width="1170" height="1560" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <p class="kick">Avis Google</p>
+    <h2><span>4,5</span> sur 5, 158 avis</h2>
+    <div class="quotes">
+      <blockquote><p>« La nourriture est excellente, les plats sont délicieux et le service est au top, avec un personnel très agréable et attentionné. »</p><cite>Clarisse R.</cite></blockquote>
+      <blockquote><p>« Une magnifique surprise dans ce superbe restaurant, familial, très convivial, à la cuisine parfaite de l'entrée au dessert. »</p><cite>Laurent G.</cite></blockquote>
+      <blockquote><p>« Très beau restaurant, propre, personnel à l'écoute et agréable. À refaire sans aucun problème. »</p><cite>Michaella D.</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap two">
+    <div id="reserver">
+      <p class="kick">Réserver</p>
+      <h2>Une table pour…</h2>
+      <form class="form" id="resa" novalidate>
+        <div class="row"><label>Jour<input type="date" id="fD"></label><label>Service<select id="fS"></select></label></div>
+        <div class="row"><label>Couverts<input type="number" id="fC" min="1" max="40" value="2" inputmode="numeric"></label><label>Nom<input id="fN" autocomplete="name"></label></div>
+        <label>Téléphone<input id="fT" inputmode="tel" autocomplete="tel"></label>
+        <button class="btn" type="submit">Demander la réservation</button>
+        <p class="ok" id="ok" role="status" hidden></p>
+        <p class="note">Maquette : ce formulaire n'envoie rien.</p>
+      </form>
+    </div>
+    <div>
+      <p class="kick">Horaires</p>
+      <table class="hours"><tbody id="hours"></tbody></table>
+      <p class="kick">Adresse</p>
+      <p class="addr">16 passage Albert 1er<br>59600 Maubeuge</p>
+      <p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+la+Rotonde+16+passage+Albert+1er+59600+Maubeuge" target="_blank" rel="noopener">Itinéraire</a><a href="tel:+33698881698">06 98 88 16 98</a><a href="https://www.facebook.com/restaurantlarotondemaubeuge/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="fw">La Rotonde</p>
+  <p>Brasserie · Maubeuge</p>
+  <p class="small">Maquette réalisée par JoDev Digital. Photos : La Rotonde.</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
