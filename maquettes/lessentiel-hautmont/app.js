@@ -3,7 +3,6 @@
 
   /* ---------- horaires ---------- */
   const H = { 1: [540, 1080], 2: [540, 1080], 3: null, 4: [540, 1080], 5: [540, 1080], 6: [480, 840], 0: null };
-  // horaires des fêtes (fiche Google du salon)
   const X = { '2026-12-30': null, '2026-12-31': [540, 840], '2027-01-01': null, '2027-01-02': null };
   const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
   const hm = m => Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : '');
@@ -13,25 +12,25 @@
   const label = (d, i) => i === 0 ? "aujourd'hui" : i === 1 ? 'demain' : DAYS[d.getDay()].toLowerCase() + ' ' + d.getDate();
 
   function status() {
-    const m = now.getHours() * 60 + now.getMinutes(), s = slot(now);
+    const t = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
+    const m = t.getHours() * 60 + t.getMinutes(), s = slot(t);
     const pill = $('#pill'), ps = pill.querySelector('span');
     let v, n;
     if (s && m >= s[0] && m < s[1]) {
       pill.className = 'pill open'; ps.textContent = 'Ouvert, sans rendez-vous';
-      v = 'Ouvert jusqu\'à ' + hm(s[1]); n = 'Entrez directement, sans rendez-vous.';
+      v = "Ouvert jusqu'à " + hm(s[1]); n = 'Entrez directement, sans rendez-vous.';
     } else {
-      pill.className = 'pill closed';
+      pill.className = 'pill';
       let nx = null;
-      for (let i = 0; i < 10; i++) { const d = new Date(now); d.setDate(now.getDate() + i); const t = slot(d); if (t && (i > 0 || m < t[0])) { nx = [d, i, t]; break; } }
+      for (let i = 0; i < 10; i++) { const d = new Date(t); d.setDate(t.getDate() + i); const z = slot(d); if (z && (i > 0 || m < z[0])) { nx = [d, i, z]; break; } }
       ps.textContent = nx ? 'Fermé · ouvre ' + label(nx[0], nx[1]) + ' à ' + hm(nx[2][0]) : 'Fermé';
-      v = s ? (m < s[0] ? 'Ouvre à ' + hm(s[0]) : 'Fermé pour aujourd\'hui') : 'Fermé aujourd\'hui';
-      n = nx ? 'Prochaine ouverture : ' + label(nx[0], nx[1]) + ', ' + hm(nx[2][0]) + ' – ' + hm(nx[2][1]) + ', sans rendez-vous.' : '';
+      v = s ? (m < s[0] ? 'Ouvre à ' + hm(s[0]) : "Fermé pour aujourd'hui") : "Fermé aujourd'hui";
+      n = nx ? 'Prochaine ouverture : ' + label(nx[0], nx[1]) + ', ' + hm(nx[2][0]) + ' – ' + hm(nx[2][1]) + '.' : '';
     }
     $('#todayV').textContent = v; $('#todayN').textContent = n;
   }
   function hours() {
-    const order = [1, 2, 3, 4, 5, 6, 0];
-    $('#hours').innerHTML = order.map(d => `<tr class="${d === now.getDay() ? 'today' : ''} ${H[d] ? '' : 'x'}"><td>${DAYS[d]}</td><td>${H[d] ? hm(H[d][0]) + ' – ' + hm(H[d][1]) : 'Fermé'}</td></tr>`).join('');
+    $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr class="${d === now.getDay() ? 'now' : ''} ${H[d] ? '' : 'x'}"><td>${DAYS[d]}</td><td>${H[d] ? hm(H[d][0]) + ' – ' + hm(H[d][1]) : 'Fermé'}</td></tr>`).join('');
     const ks = Object.keys(X).filter(k => k >= key(now));
     if (ks.length) {
       const f = $('#fetesH'); f.hidden = false;
@@ -40,94 +39,81 @@
   }
   status(); hours(); setInterval(status, 60000);
 
-  /* ---------- le miroir ---------- */
-  const T = [
-    'Du blond cuivré au rouge', 'Un blond froid, coupé au carré', 'Des boucles au lisse', 'Une coupe courte',
-    'Du blond au cuivré, au carré', 'Boucles, coupe homme', 'Un balayage blond', 'Le gris naturel, en boucles',
-    'Un rouge intense', 'Un blond doré, ondulé'
-  ];
-  const stage = $('#stage'), mir = $('#mirror'), glass = $('#glass'), av = $('#stAv'), thumbs = $('#thumbs');
-  let cur = 0, full = false;
-  const P = { x: 0, y: 0 }, tgt = { x: 0, y: 0 };
-  let W = 0, Hh = 0, D = 0, pad = 12;
+  /* ---------- header ---------- */
+  const top = $('#top'), hero = $('.hero');
+  const onScroll = () => top.classList.toggle('fix', scrollY > hero.offsetTop + hero.offsetHeight - 90);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  thumbs.innerHTML = T.map((t, i) => `<button role="option" aria-selected="${i === 0}" aria-label="${t}" data-i="${i}"><img src="img/m${i}-ap.webp" alt="" loading="lazy" width="600" height="640"></button>`).join('');
-  T.forEach((_, i) => { const im = new Image(); im.src = `img/m${i}-av.webp`; });
+  /* ---------- qui s'assoit au fauteuil ---------- */
+  const P = {
+    hommes: {
+      t: 'Pour lui', imgs: ['lui1', 'lui2'], alts: ['Coupe homme dégradée, vue de profil', 'Dégradé court, vue de dos'],
+      l: [['Coupe homme', 'aux ciseaux et à la tondeuse'], ['Dégradé', 'net sur la nuque et les côtés'], ['Coiffage', 'conseils et produits pour la maison']],
+      q: ['Un super salon avec un bon accueil à chaque fois. Rapport qualité prix au top.', 'Yohan L.']
+    },
+    femmes: {
+      t: 'Pour elle', imgs: ['long', 'elle2', 'gris', 'elle4'], alts: ['Cheveux longs lissés', 'Carré plongeant blond polaire', 'Coupe courte sur cheveux gris', 'Boucles blond polaire'],
+      l: [['Coupe et brushing', 'courts, carrés, longs'], ['Couleur', 'coloration, patine, gris assumé'], ['Mèches et balayage', 'du plus naturel au plus lumineux'], ['Soins', 'Lothmann Paris, au bac']],
+      q: ['Elle maîtrise parfaitement les colorations, le résultat est toujours naturel et soigné. On se sent écoutée et en confiance.', 'Linda L.']
+    },
+    enfants: {
+      t: 'Pour les petits', imgs: ['tresses', 'tresses2', 'enf3'], alts: ['Tresses collées sur une petite fille', 'Tresses collées, vue de dos', 'Tresses avec perles'],
+      l: [['Première coupe', 'en douceur, à son rythme'], ['Coupe enfant', 'filles et garçons'], ['Tresses', 'collées, avec ou sans perles'], ['Soin anti-poux', 'préventif et curatif']],
+      q: ['Grande première pour mon petit garçon. Mon petit de 2 ans était bien content de sa toute nouvelle coiffure. Elle s’est montrée très douce et patiente.', 'Lucie']
+    },
+    jours: {
+      t: 'Pour les grands jours', imgs: ['mariee', 'chignon', 'jour3'], alts: ['Attache romantique fleurie', 'Chignon bouclé rouge avec fleurs', 'Boucles rouges et bijou de tête'],
+      l: [['Chignons', 'mariage, communion, cérémonie'], ['Attaches romantiques', 'boucles, bijoux et fleurs'], ['Tresses de fête', 'pour les petites'], ['Conseil', 'passez en parler quelques jours avant']],
+      q: ['Je recommande cette coiffeuse les yeux fermés ! Elle prend le temps de conseiller, respecte nos envies tout en apportant son regard d’experte.', 'Catherine D.']
+    }
+  };
+  const order = Object.keys(P);
+  const tabs = [...document.querySelectorAll('.band button')];
+  const main = $('#stMain'), mini = $('#stMini'), txt = $('#stTxt');
+  order.forEach(k => P[k].imgs.forEach(i => { const im = new Image(); im.src = `img/${i}.webp`; }));
+  let curK = null;
 
-  function measure() {
-    W = stage.clientWidth; Hh = stage.clientHeight;
-    if (!full && !stage.classList.contains('tog')) { D = mir.offsetWidth; pad = parseFloat(getComputedStyle(mir).paddingLeft) || 0; }
-    glass.style.backgroundSize = W + 'px ' + Hh + 'px';
+  function showImg(k, j) {
+    const p = P[k];
+    main.classList.add('out');
+    setTimeout(() => { main.src = `img/${p.imgs[j]}.webp`; main.alt = p.alts[j]; const done = () => main.classList.remove('out'); if (main.complete) done(); else main.onload = done; }, 200);
+    [...mini.children].forEach((b, i) => b.setAttribute('aria-current', i === j));
   }
-  function clamp() {
-    const r = D / 2;
-    tgt.x = Math.max(-r * .35, Math.min(W - r * 1.65, tgt.x));
-    tgt.y = Math.max(-r * .35, Math.min(Hh - r * 1.65, tgt.y));
+  function show(k, first) {
+    if (k === curK) return; curK = k;
+    const p = P[k], i = order.indexOf(k);
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+    const fill = () => {
+      $('#stN').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+      $('#stT').textContent = p.t;
+      $('#stL').innerHTML = p.l.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+      $('#stQ').innerHTML = `« ${p.q[0]} »<cite>${p.q[1]}, avis Google</cite>`;
+      mini.innerHTML = p.imgs.map((im, j) => `<button aria-label="${p.alts[j]}" data-j="${j}"><img src="img/${im}.webp" alt=""></button>`).join('');
+      txt.classList.remove('out');
+    };
+    if (first) { fill(); main.src = `img/${p.imgs[0]}.webp`; main.alt = p.alts[0]; mini.children[0].setAttribute('aria-current', true); return; }
+    txt.classList.add('out');
+    setTimeout(fill, 220);
+    setTimeout(() => showImg(k, 0), 0);
   }
-  function paint() {
-    if (full) { mir.style.transform = 'translate(0,0)'; glass.style.backgroundPosition = '0 0'; return; }
-    mir.style.transform = `translate(${P.x}px,${P.y}px)`;
-    glass.style.backgroundPosition = `${-(P.x + pad)}px ${-(P.y + pad)}px`;
-  }
-  let raf = 0;
-  function loop() {
-    P.x += (tgt.x - P.x) * .22; P.y += (tgt.y - P.y) * .22;
-    paint();
-    if (Math.abs(tgt.x - P.x) > .3 || Math.abs(tgt.y - P.y) > .3) raf = requestAnimationFrame(loop); else { P.x = tgt.x; P.y = tgt.y; paint(); raf = 0; }
-  }
-  const go = () => { if (!raf) raf = requestAnimationFrame(loop); };
-
-  function place(cx, cy, instant) {
-    tgt.x = cx - D / 2; tgt.y = cy - D / 2; clamp();
-    if (instant) { P.x = tgt.x; P.y = tgt.y; paint(); } else go();
-  }
-  function setPair(i) {
-    cur = i;
-    glass.style.backgroundImage = `url(img/m${i}-ap.webp)`;
-    av.style.opacity = .35;
-    setTimeout(() => { av.src = `img/m${i}-av.webp`; av.onload = () => { av.style.opacity = 1; }; }, 120);
-    [...thumbs.children].forEach((b, k) => b.setAttribute('aria-selected', k === i));
-    $('#cap').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> <span>${T[i]}</span>`;
-  }
-  av.style.transition = 'opacity .25s';
-
-  // glisser
-  let drag = false, off = { x: 0, y: 0 };
-  stage.addEventListener('pointerdown', e => {
-    if (e.target.closest('.open') || full) return;
-    const r = stage.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-    const onMirror = e.target.closest('.mirror');
-    off = onMirror ? { x: px - (P.x + D / 2), y: py - (P.y + D / 2) } : { x: 0, y: 0 };
-    drag = true; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId);
-    place(px - off.x, py - off.y);
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+  $('.band').addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    const i = (order.indexOf(curK) + d + order.length) % order.length; show(order[i]); tabs[i].focus();
   });
-  stage.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const r = stage.getBoundingClientRect();
-    place(e.clientX - r.left - off.x, e.clientY - r.top - off.y);
-  });
-  const end = () => { drag = false; stage.classList.remove('drag'); };
-  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-  // souris sans clic : le miroir suit doucement le pointeur (ordinateur uniquement)
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    stage.addEventListener('pointermove', e => { if (drag || full) return; const r = stage.getBoundingClientRect(); place(e.clientX - r.left, e.clientY - r.top); });
-  }
-  mir.addEventListener('keydown', e => {
-    const s = e.shiftKey ? 60 : 24, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
-    if (!m || full) return; e.preventDefault(); place(P.x + D / 2 + m[0], P.y + D / 2 + m[1]);
-  });
+  mini.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showImg(curK, +b.dataset.j); });
+  show('hommes', true);
 
-  thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPair(+b.dataset.i); });
-  $('#open').addEventListener('click', () => {
-    full = !full; stage.classList.add('tog'); stage.classList.toggle('full', full); setTimeout(() => stage.classList.remove('tog'), 620);
-    $('#open').textContent = full ? 'Reprendre le miroir' : 'Tout voir dans le miroir';
-    if (full) paint(); else { measure(); place(W * .5, Hh * .42, true); }
-    setTimeout(() => { measure(); if (!full) place(P.x + D / 2, P.y + D / 2, true); else paint(); }, 640);
-  });
-
-  function init() { measure(); place(W * .56, Hh * .4, true); }
-  setPair(0);
-  if (document.readyState === 'complete') init(); else addEventListener('load', init);
-  init();
-  addEventListener('resize', () => { const fx = (P.x + D / 2) / (W || 1), fy = (P.y + D / 2) / (Hh || 1); measure(); place(fx * W, fy * Hh, true); });
+  /* ---------- avant / après ---------- */
+  const N = 16, wall = $('#wall');
+  const SHOW = () => matchMedia('(max-width:600px)').matches ? 6 : 8;
+  wall.innerHTML = Array.from({ length: N }, (_, i) => `<button aria-label="Agrandir l'avant / après ${i + 1}"><img src="img/aa/a${String(i).padStart(2, '0')}.webp" alt="Avant et après, photo publiée par le salon" loading="lazy"></button>`).join('');
+  const lim = () => [...wall.children].forEach((b, i) => b.classList.toggle('hide', !wall.dataset.all && i >= SHOW()));
+  lim();
+  $('#more').addEventListener('click', e => { wall.dataset.all = 1; lim(); e.target.remove(); });
+  const lb = $('#lb'), lbi = $('#lbImg');
+  wall.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lbi.src = b.querySelector('img').src; lb.hidden = false; lb.querySelector('.lb-x').focus(); });
+  const close = () => { lb.hidden = true; };
+  lb.addEventListener('click', e => { if (e.target !== lbi) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
 })();
