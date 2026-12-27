@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Globe Popotte · Traiteur cuisine du monde à Dainville, près d'Arras</title>
+<meta name="description" content="Buffets, plateaux cocktails et plats cuisinés par Magali et Christophe. Traiteur cuisine du monde au 22 rue Jules Ferry, Dainville.">
+<meta name="theme-color" content="#0e3a2f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0e3a2f;--g2:#0a2c23;--g3:#164c3e;--gold:#d8b25a;--tq:#7fd0c6;--cream:#f6efe0;--ink:#13201b;--mute:#6c7a73;--line:#e3dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;font-size:17px;line-height:1.55}
+::selection{background:var(--tq);color:var(--g)}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--tq);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.disp{font-family:Caprasimo,Georgia,serif;font-weight:400;letter-spacing:-.005em;line-height:1.02}
+.lab{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:40px;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s,transform .2s}
+.btn.t{background:var(--tq);color:var(--g)}.btn.t:hover{background:#9fe0d7}
+.btn.o{border:1.5px solid rgba(246,239,224,.35);color:var(--cream)}.btn.o:hover{border-color:var(--cream)}
+.btn.g{background:var(--g);color:var(--cream)}.btn.g:hover{background:var(--g3)}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(14,58,47,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--cream);border-bottom:1px solid rgba(255,255,255,.08)}
+.hd .wrap{display:flex;align-items:center;gap:22px;height:74px}
+.hd .lg{display:flex;align-items:center;gap:12px}
+.hd .lg img{width:50px;height:50px}
+.hd .lg b{display:block;font-family:Caprasimo,serif;font-weight:400;font-size:22px;line-height:1}
+.hd .lg small{display:block;font-size:12.5px;opacity:.7;margin-top:4px;letter-spacing:.02em}
+.hd nav{margin-left:auto;display:flex;gap:26px;font-size:15px;font-weight:500}
+.hd nav a{opacity:.78}.hd nav a:hover{opacity:1}
+.hd .tel{height:42px;font-size:15px;padding:0 18px}
+/* hero */
+.hero{background:radial-gradient(1200px 700px at 72% 52%,#17503f 0%,var(--g) 55%,var(--g2) 100%);color:var(--cream);min-height:calc(100svh - 74px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px;align-items:center;min-height:calc(100svh - 74px);padding-top:30px;padding-bottom:30px}
+.hero .lab{color:var(--tq)}
+.hero h1{font-size:clamp(46px,5.4vw,84px);margin:18px 0 20px}
+.hero .ld{font-size:19px;opacity:.82;max-width:500px;font-weight:300}
+.odo{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);max-width:520px}
+.odo .k{display:flex;align-items:baseline;gap:12px}
+.odo .num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(40px,4.4vw,62px);letter-spacing:-.02em;display:flex;color:var(--gold)}
+.odo .num span{display:inline-block;width:.64em;height:1.1em;overflow:hidden;position:relative;text-align:center}
+.odo .num span i{display:block;font-style:normal;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.odo .num span i b{display:block;height:1.1em;line-height:1.1em;font-weight:700}
+.odo .num .sep{width:.3em}
+.odo .u{font-size:20px;font-weight:600;color:var(--gold)}
+.odo p{font-size:15px;opacity:.7;margin-top:4px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;min-height:36px}
+.stamps span{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:30px;border:1.5px dashed rgba(127,208,198,.55);color:var(--tq);font-size:14px;font-weight:600;animation:st .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes st{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.stamps .ph{border-color:rgba(255,255,255,.18);color:rgba(246,239,224,.45);animation:none}
+.stage{position:relative;aspect-ratio:1222/1077;width:100%;max-width:800px;justify-self:end;perspective:1400px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 50px 50px rgba(0,0,0,.45)) drop-shadow(0 12px 14px rgba(0,0,0,.3));user-select:none;-webkit-user-drag:none}
+.fl{position:absolute;transform:translate(-50%,-50%);width:clamp(54px,6.2vw,84px);height:clamp(44px,5vw,66px);border-radius:8px}
+.fl::before{content:"";position:absolute;inset:-6px;border-radius:12px;border:2px solid var(--tq);opacity:.0;transition:.25s}
+.fl::after{content:"";position:absolute;left:50%;top:100%;margin:2px 0 0 -10px;width:20px;height:20px;opacity:.92;border-radius:50%;background:var(--tq);box-shadow:0 0 0 5px rgba(127,208,198,.25);animation:pu 2.2s infinite}
+.fl:hover::before,.fl.on::before{opacity:1}
+.fl.done::after{background:var(--gold);animation:none;box-shadow:0 0 0 4px rgba(216,178,90,.3)}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 rgba(127,208,198,.6)}60%{box-shadow:0 0 0 12px rgba(127,208,198,0)}}
+.pop{position:absolute;z-index:5;width:250px;background:var(--cream);color:var(--ink);border-radius:14px;padding:16px 18px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);transform:translate(-50%,calc(-100% - 46px)) scale(.92);opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1)}
+.pop.on{opacity:1;transform:translate(-50%,calc(-100% - 46px));pointer-events:auto}
+.pop .lab{color:var(--g3);font-size:11.5px}
+.pop b{display:block;font-family:Caprasimo,serif;font-weight:400;font-size:25px;line-height:1.05;margin:4px 0 6px}
+.pop p{font-size:14.5px;color:#46534d;line-height:1.45}
+.pop .km{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--g);font-size:15px;margin-top:8px}
+/* sections */
+section{padding:clamp(80px,10vw,140px) 0}
+h2{font-size:clamp(38px,4.6vw,66px);margin:14px 0 18px}
+.lead{font-size:19px;color:#45524c;max-width:620px;font-weight:300}
+.lab.d{color:var(--g3)}
+/* plateaux cocktails */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.pc .ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.pc .ph img{width:100%;height:100%;object-fit:cover}
+.pc .ph small{position:absolute;left:18px;bottom:16px;background:rgba(14,58,47,.85);color:var(--cream);font-size:13px;padding:6px 12px;border-radius:30px}
+.ml{list-style:none;margin-top:30px;border-top:1.5px solid var(--ink)}
+.ml li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ml .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);padding-top:5px}
+.ml b{display:block;font-size:20px;font-weight:600}
+.ml span{color:#55625c;font-size:16px}
+.sign{font-family:Caprasimo,serif;font-size:24px;color:var(--g3);margin-top:26px}
+/* départs */
+.dep{background:var(--g2);color:var(--cream)}
+.dep .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.dep .lab{color:var(--tq)}
+.dep .lead{color:rgba(246,239,224,.72)}
+.board{margin-top:44px;background:#071f19;border-radius:16px;padding:10px clamp(10px,2vw,22px) 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.brow{display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) 150px 92px;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:default}
+.brow.hdr{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,239,224,.45);padding:12px 4px}
+.brow:not(.hdr):hover{background:rgba(127,208,198,.06)}
+.flap{display:flex;gap:3px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(14px,1.45vw,19px);text-transform:uppercase;flex-wrap:nowrap;overflow:hidden}
+.flap i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.18em;height:1.6em;background:#0f2c25;border-radius:3px;color:#f7e9b9;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.flap.sm{font-size:clamp(12px,1.1vw,15px)}
+.flap.sm i{color:var(--tq)}
+.brow .th{width:92px;height:62px;border-radius:8px;object-fit:cover}
+.brow .vol{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:700;font-size:15px}
+.note{font-size:13.5px;color:rgba(246,239,224,.5);margin-top:16px}
+/* plats */
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:46px}
+.pl figure{border-radius:18px;overflow:hidden;background:#fff;position:relative}
+.pl figure img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.pl figure:hover img{transform:scale(1.04)}
+.pl figcaption{padding:18px 20px 22px}
+.pl figcaption b{display:block;font-size:19px;font-weight:600;line-height:1.3}
+.pl figcaption span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.pl .tag{position:absolute;top:14px;left:14px;background:var(--g);color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:30px}
+/* événements */
+.ev{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(130px,13vw,190px);gap:14px;margin-top:46px}
+.ev figure{position:relative;border-radius:16px;overflow:hidden}
+.ev img{width:100%;height:100%;object-fit:cover}
+.ev figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-weight:600;font-size:16px;background:linear-gradient(to top,rgba(0,0,0,.6),transparent)}
+.e1{grid-column:span 5;grid-row:span 3}.e2{grid-column:span 4;grid-row:span 2}.e3{grid-column:span 3;grid-row:span 2}.e4{grid-column:span 3;grid-row:span 1}.e5{grid-column:span 4;grid-row:span 1}
+.e6{grid-column:span 4;grid-row:span 2}.e7{grid-column:span 4;grid-row:span 2}.e8{grid-column:span 4;grid-row:span 2}
+/* duo */
+.duo{background:var(--tq);color:var(--g)}
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
+.duo img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 40px 70px -40px rgba(0,40,30,.6)}
+.duo .lab{color:var(--g3)}
+.duo blockquote{font-size:22px;line-height:1.45;margin-top:28px;padding-left:22px;border-left:3px solid var(--g)}
+.duo cite{display:block;font-style:normal;font-size:15px;margin-top:10px;opacity:.75}
+.duo .sc{display:flex;gap:40px;margin-top:34px}
+.duo .sc b{display:block;font-family:Caprasimo,serif;font-weight:400;font-size:44px;line-height:1}
+.duo .sc span{font-size:14.5px;opacity:.8}
+/* devis */
+.dv{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,90px);align-items:start}
+.bon{background:#fff;border-radius:20px;padding:clamp(24px,3vw,40px);box-shadow:0 1px 0 var(--line),0 40px 80px -50px rgba(14,58,47,.5);position:relative}
+.bon::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:20px 20px 0 0;background:repeating-linear-gradient(90deg,var(--g) 0 26px,var(--tq) 26px 52px,var(--gold) 52px 78px)}
+.bon h3{font-family:Caprasimo,serif;font-weight:400;font-size:28px;margin:6px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{height:44px;padding:0 18px;border-radius:30px;border:1.5px solid var(--line);font-weight:500;font-size:15.5px}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--cream)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.fr label,.fl2{display:block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+.fr input,.fr select,.bon textarea{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;background:#fbf9f4}
+.bon textarea{height:96px;padding:12px 14px;resize:vertical;margin-top:0}
+.gs{display:flex;align-items:center;gap:14px}
+.gs input[type=range]{flex:1;accent-color:var(--g);height:auto;padding:0;border:0;background:none}
+.gs output{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:20px;min-width:64px;text-align:right}
+.bon .btn{width:100%;margin-top:22px}
+.bon .n{font-size:13px;color:var(--mute);margin-top:12px}
+.inf{margin-top:30px;border-top:1.5px solid var(--ink)}
+.inf div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.inf div span:first-child{color:var(--mute)}
+.inf a{font-weight:600}
+footer{background:var(--g2);color:var(--cream);padding:70px 0 120px;overflow:hidden}
+footer .big{font-family:Caprasimo,serif;font-size:clamp(70px,14vw,220px);line-height:.9;color:var(--g3);letter-spacing:-.02em;white-space:nowrap}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px;opacity:.7;margin-top:30px}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;border-radius:40px;font-weight:500;font-size:15px;transition:.3s;z-index:90;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1080px){
+ .hd nav{display:none}.hd .tel{margin-left:auto}
+ .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:28px}
+ .stage{justify-self:center;max-width:620px;width:104%;order:-1;margin:0 -2%}
+ .pc,.duo .wrap,.dv{grid-template-columns:1fr}
+ .pl{grid-template-columns:1fr 1fr}
+ .brow{grid-template-columns:70px minmax(0,1fr) 120px 80px}.brow .c3{display:none}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .hd .wrap{height:64px}.hd .lg img{width:42px;height:42px}.hd .lg b{font-size:19px}.hd .lg small{font-size:11.5px}.hd .tel{display:none}
+ .hero{min-height:auto}.hero .wrap{min-height:auto;padding-bottom:60px}
+ .hero h1{font-size:44px;margin:14px 0 14px}.hero .ld{font-size:17px}
+ .fl{width:46px;height:38px}.fl::after{width:16px;height:16px;margin:0 0 0 -8px}
+ .pop{width:210px;padding:13px 14px}.pop b{font-size:21px}.pop p{font-size:13.5px}
+ .pl{grid-template-columns:1fr}
+ .ev{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.ev figure{grid-column:span 1!important;grid-row:span 1!important}.ev .e1{grid-column:span 2!important;grid-row:span 2!important}
+ .brow{grid-template-columns:minmax(0,1fr) 64px;gap:8px 10px;padding:12px 2px}.brow .c1,.brow .c3{display:none}.brow.hdr{display:none}.brow .c4{grid-column:1;grid-row:2}.brow .th{grid-column:2;grid-row:1/3}
+ .brow .c2{display:flex;flex-direction:column;gap:6px}
+ .brow .th{width:64px;height:52px}
+ .fr{grid-template-columns:1fr}
+ .duo .sc{gap:26px}
+ .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:60;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,44,35,.96);border-top:1px solid rgba(255,255,255,.1)}
+ .mbar .btn{flex:1;height:48px}
+ .toast{bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="lg" href="#"><img src="img/logo.png" alt="Logo Globe Popotte, cuisine du monde" width="400" height="400"><span><b>Globe Popotte</b><small>Traiteur cuisine du monde · Dainville</small></span></a>
+ <nav><a href="#plateaux">Plateaux cocktails</a><a href="#departs">Les escales</a><a href="#plats">Les plats</a><a href="#evenements">Événements</a><a href="#devis">Devis</a></nav>
+ <a class="btn t tel" href="tel:+33677278887">06 77 27 88 87</a>
+</div></header>
+
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div>
+   <div class="lab">Traiteur à Dainville, aux portes d'Arras</div>
+   <h1 class="disp">Le tour du monde, sur un plateau.</h1>
+   <p class="ld">Buffets, plateaux cocktails et plats cuisinés par Magali et Christophe, avec des recettes venues d'ici et d'ailleurs.</p>
+   <div class="odo" aria-live="polite">
+    <div class="k"><div class="num" id="odo" aria-label="0 kilomètre"></div><span class="u">km</span></div>
+    <p id="odoTxt">Touchez un petit drapeau du plateau pour partir en voyage.</p>
+    <div class="stamps" id="stamps"><span class="ph">Ch'ti</span><span class="ph">Périgord</span><span class="ph">Lou Nissart</span><span class="ph">Dipavali</span></div>
+   </div>
+   <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><a class="btn t" href="#devis">Demander un devis</a><a class="btn o" href="#plateaux">Voir les plateaux</a></div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="tilt" id="tilt"><img src="img/plateau.webp" srcset="img/plateau-m.webp 760w, img/plateau.webp 1222w" sizes="(max-width:1080px) 96vw, 760px" alt="Plateau cocktail Globe Popotte avec ses petits drapeaux : Ch'ti, Périgord, Lou Nissart, Dipavali" width="1222" height="1077" fetchpriority="high" draggable="false"></div>
+   <div class="pop" id="pop" role="dialog" aria-live="polite"><div class="lab" id="pl"></div><b id="pt"></b><p id="pd"></p><div class="km" id="pk"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="plateaux">
+ <div class="wrap pc">
+  <div class="ph"><img src="img/g017.webp" alt="Plateaux cocktails Globe Popotte prêts à partir" loading="lazy"><small>Plateaux cocktails, prêts à partir</small></div>
+  <div>
+   <div class="lab d">Nos plateaux cocktails</div>
+   <h2 class="disp">Des bouchées qui voyagent</h2>
+   <p class="lead">Chaque pièce porte son petit drapeau, pour que vos invités sachent d'où elle vient.</p>
+   <ul class="ml">
+    <li><span class="n">01</span><div><b>Buns façon bretzel</b><span>Chèvre, miel, noix, poires et roquette</span></div></li>
+    <li><span class="n">02</span><div><b>Buns façon bretzel</b><span>Saumon fumé, crème, aneth et baies roses</span></div></li>
+    <li><span class="n">03</span><div><b>Madeleine au pesto</b></div></li>
+    <li><span class="n">04</span><div><b>Madeleine à l'emmental</b></div></li>
+    <li><span class="n">05</span><div><b>Verrine de panna cotta</b><span>Au maroilles et à la compotée d'endives au miel, soupçon de paprika fumé</span></div></li>
+    <li><span class="n">06</span><div><b>Macarons à la truffe blanche</b></div></li>
+   </ul>
+   <p class="sign">Délicieusement, Magali et Christophe</p>
+  </div>
+ </div>
+</section>
+
+<section class="dep" id="departs">
+ <div class="wrap">
+  <div class="top"><div><div class="lab">Tableau des départs</div><h2 class="disp">Les escales de nos plateaux</h2></div><p class="lead">Les noms écrits sur leurs petits drapeaux et sur leurs plats, avec la distance à vol d'oiseau depuis la cuisine de Dainville.</p></div>
+  <div class="board" id="board"></div>
+  <p class="note">Distances à vol d'oiseau, calculées depuis le 22 rue Jules Ferry à Dainville.</p>
+ </div>
+</section>
+
+<section id="plats">
+ <div class="wrap">
+  <div class="lab d">Les plats</div>
+  <h2 class="disp">À table, d'ici et d'ailleurs</h2>
+  <p class="lead">Des plats cuisinés à emporter ou pour vos repas, présentés comme sur leurs photos.</p>
+  <div class="pl">
+   <figure><span class="tag">La Réunion</span><img src="img/g003-s.webp" alt="Gambas à la vanille de La Réunion, riz et tagliatelles de courgettes" loading="lazy"><figcaption><b>Gambas à la vanille de La Réunion</b><span>Riz et tagliatelles de courgettes</span></figcaption></figure>
+   <figure><span class="tag">Terroir</span><img src="img/g002-s.webp" alt="Noix de joue de bœuf confite, gratin aux cèpes et haricots verts" loading="lazy"><figcaption><b>Noix de joue de bœuf confite</b><span>Gratin aux cèpes et haricots verts</span></figcaption></figure>
+   <figure><span class="tag">Fait maison</span><img src="img/g038-s.webp" alt="Fruits taillés à la main en cuisine" loading="lazy"><figcaption><b>Préparé à la main</b><span>Fruits et légumes taillés en cuisine</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="evenements" style="padding-top:0">
+ <div class="wrap">
+  <div class="lab d">Pour vos événements</div>
+  <h2 class="disp">Du buffet d'entreprise à la plancha</h2>
+  <div class="ev">
+   <figure class="e1"><img src="img/g014-s.webp" alt="Buffet Globe Popotte installé pour un événement" loading="lazy"><figcaption>Le buffet, installé chez vous</figcaption></figure>
+   <figure class="e2"><img src="img/g039-s.webp" alt="Saucisses sur la plancha au feu de bois" loading="lazy"><figcaption>La plancha</figcaption></figure>
+   <figure class="e3"><img src="img/g010-s.webp" alt="Planche de charcuterie et fromages" loading="lazy"><figcaption>Planches</figcaption></figure>
+   <figure class="e4"><img src="img/g040-s.webp" alt="Brochettes de volaille sur la plancha" loading="lazy"></figure>
+   <figure class="e5"><img src="img/g013-s.webp" alt="Buffet décoré pour Noël" loading="lazy"><figcaption>Les fêtes</figcaption></figure>
+   <figure class="e6"><img src="img/g005-s.webp" alt="Moelleux au chocolat maison" loading="lazy"><figcaption>Desserts maison</figcaption></figure>
+   <figure class="e7"><img src="img/g037-s.webp" alt="Salades de fruits en coupelles" loading="lazy"><figcaption>Salades de fruits</figcaption></figure>
+   <figure class="e8"><img src="img/g035-s.webp" alt="Cookies maison" loading="lazy"><figcaption>Cookies</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="duo">
+ <div class="wrap">
+  <img src="img/g030-s.webp" alt="Magali et Christophe, Globe Popotte, en cuisine" loading="lazy">
+  <div>
+   <div class="lab">Magali et Christophe</div>
+   <h2 class="disp">Deux cuisiniers, une seule boussole : le goût</h2>
+   <p class="lead" style="color:#164c3e">« Émoustiller vos papilles », c'est la promesse de Globe Popotte : une cuisine du monde faite maison, en buffet, en plateaux ou à l'assiette.</p>
+   <blockquote>« Un pur délice du début à la fin ! »<cite>Caroline A., avis Facebook</cite></blockquote>
+   <div class="sc"><div><b>100 %</b><span>recommandent</span></div><div><b>11</b><span>avis Facebook</span></div><div><b>1,9 K</b><span>abonnés</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="devis">
+ <div class="wrap dv">
+  <div>
+   <div class="lab d">Devis gratuit</div>
+   <h2 class="disp">Préparons votre voyage</h2>
+   <p class="lead">Dites-nous la date, le nombre d'invités et l'envie du moment. Magali et Christophe vous répondent avec une proposition.</p>
+   <div class="inf">
+    <div><span>Cuisine</span><span>22 rue Jules Ferry, 62000 Dainville</span></div>
+    <div><span>Téléphone</span><a href="tel:+33677278887">06 77 27 88 87</a></div>
+    <div><span>E-mail</span><a href="mailto:globepopotte@gmail.com">globepopotte@gmail.com</a></div>
+    <div><span>Formules</span><span>Buffets, plateaux cocktails, plancha, plats</span></div>
+   </div>
+  </div>
+  <form class="bon" id="bon" novalidate>
+   <div class="lab d">Bon de départ</div>
+   <h3>Votre événement</h3>
+   <span class="fl2">Type de prestation</span>
+   <div class="chips" id="chips"><button type="button" aria-pressed="true">Plateaux cocktails</button><button type="button" aria-pressed="false">Buffet</button><button type="button" aria-pressed="false">Plancha</button><button type="button" aria-pressed="false">Plats cuisinés</button></div>
+   <div class="fr">
+    <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    <div><label for="ty">Occasion</label><select id="ty"><option>Anniversaire</option><option>Mariage</option><option>Baptême</option><option>Repas d'entreprise</option><option>Autre</option></select></div>
+   </div>
+   <div style="margin-top:20px"><label class="fl2" for="gs">Nombre d'invités</label><div class="gs"><input id="gs" type="range" min="10" max="200" step="5" value="40"><output id="go">40</output></div></div>
+   <div class="fr">
+    <div><label for="nm">Nom</label><input id="nm" autocomplete="off"></div>
+    <div><label for="ml">E-mail ou téléphone</label><input id="ml" autocomplete="off"></div>
+   </div>
+   <div style="margin-top:20px"><label class="fl2" for="ms">Vos envies</label><textarea id="ms" placeholder="Un plateau plutôt Ch'ti, une touche d'Italie…"></textarea></div>
+   <button class="btn g" type="submit">Envoyer ma demande</button>
+   <p class="n">Démonstration : rien n'est envoyé depuis cette page.</p>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><div class="big">Globe Popotte</div><div class="row"><span>Traiteur cuisine du monde · 22 rue Jules Ferry, Dainville</span><span>Maquette de démonstration réalisée par JoDev Digital avec les photos publiques de Globe Popotte. Aucun formulaire ne transmet de données.</span></div></div></footer>
+<div class="mbar"><a class="btn o" href="tel:+33677278887">Appeler</a><a class="btn t" href="#devis">Devis</a></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)};
+const HOME=[50.2774,2.7191];
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))};
+const fmt=n=>n.toLocaleString('fr-FR');
+/* drapeaux du plateau (coordonnées dans l'image 1222x1077) */
+const FL=[
+ {x:736,y:46,n:"Ch'ti",l:'Le Nord',d:"La bouchée d'ici : on est chez nous, à deux pas d'Arras.",c:HOME},
+ {x:803,y:421,n:'Périgord',l:'Sud-Ouest',d:'Le drapeau du Périgord, pays du canard et des cèpes.',c:[45.184,0.7218]},
+ {x:573,y:55,n:'Lou Nissart',l:'Nice',d:'« Le Niçois », en langue niçoise : un aller simple vers la Méditerranée.',c:[43.7102,7.262]},
+ {x:210,y:200,n:'Dipavali',l:'Inde',d:'Du nom de la fête indienne des lumières.',c:[28.6139,77.209]}];
+const stage=$('#stage'),tilt=$('#tilt'),pop=$('#pop');const IW=1222,IH=1077;
+tilt.insertAdjacentHTML('beforeend',FL.map((f,i)=>`<button class="fl" data-i="${i}" style="left:${f.x/IW*100}%;top:${f.y/IH*100}%" aria-label="Drapeau ${f.n}"></button>`).join(''));
+/* compteur */
+let total=0;const odo=$('#odo');
+function drawOdo(v){const s=String(v).padStart(5,'0');if(!odo.children.length){odo.innerHTML=s.split('').map((c,i)=>(i===2?'<span class="sep"></span>':'')+'<span><i>'+[...Array(10).keys()].map(d=>'<b>'+d+'</b>').join('')+'</i></span>').join('')}
+ [...odo.querySelectorAll('span:not(.sep) i')].forEach((el,i)=>{el.style.transform='translateY(-'+(+s[i])*1.1+'em)'});odo.setAttribute('aria-label',fmt(v)+' kilomètres')}
+drawOdo(0);
+const seen=new Set();
+function open(i){const f=FL[i];const km=hav(HOME,f.c);document.querySelectorAll('.fl').forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('#pl').textContent=f.l;$('#pt').textContent=f.n;$('#pd').textContent=f.d;$('#pk').textContent=km?fmt(km)+' km de Dainville':'0 km : fait maison, ici';
+ pop.style.left=Math.min(Math.max(f.x/IW*100,18),82)+'%';pop.style.top=Math.max(f.y/IH*100,22)+'%';pop.classList.add('on');
+ if(!seen.has(i)){seen.add(i);total+=km;drawOdo(total);document.querySelector('.fl[data-i="'+i+'"]').classList.add('done');
+  const st=$('#stamps');const ph=[...st.querySelectorAll('.ph')].find(s=>s.textContent===f.n);if(ph){ph.classList.remove('ph');ph.textContent='✓ '+f.n}
+  $('#odoTxt').textContent=seen.size<FL.length?'Ce plateau vous a déjà fait voyager. Encore '+(FL.length-seen.size)+' drapeau'+(FL.length-seen.size>1?'x':'')+' à découvrir.':'Tour du monde bouclé, sans quitter la cuisine de Dainville.'}}
+tilt.addEventListener('click',e=>{const b=e.target.closest('.fl');if(b){e.stopPropagation();open(+b.dataset.i)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.pop')&&!e.target.closest('.fl')){pop.classList.remove('on');document.querySelectorAll('.fl').forEach(b=>b.classList.remove('on'))}});
+/* léger relief au pointeur */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});stage.addEventListener('pointerleave',()=>tilt.style.transform='')}
+/* tableau des départs */
+const DEP=[['GP 01',"Ch'ti",'Nord',HOME,"Ch'ti",'g033'],['GP 02','Périgord','Sud-Ouest',[45.184,0.7218],'Périgord','g020'],['GP 03','Nice','Lou Nissart',[43.7102,7.262],'Lou Nissart','g016'],['GP 04','Italie','Italien',[41.9028,12.4964],'Italien','g033'],['GP 05','Norvège','Norvégien',[59.9139,10.7522],'Norvégien','g033'],['GP 06','Inde','Dipavali',[28.6139,77.209],'Dipavali','g020'],['GP 07','La Réunion','Gambas à la vanille',[-20.8823,55.4504],'Gambas vanille','g003']];
+const board=$('#board');const flapHTML=(t,cls)=>'<div class="flap '+(cls||'')+'" data-t="'+t+'">'+[...t].map(()=>'<i>&nbsp;</i>').join('')+'</div>';
+board.innerHTML='<div class="brow hdr"><span class="c1">Vol</span><span class="c2">Destination</span><span class="c3">Sur le drapeau</span><span class="c4">Distance</span><span></span></div>'+DEP.map(([v,dst,sub,c,flag,img])=>{const km=hav(HOME,c);return `<div class="brow"><span class="vol c1">${v}</span><span class="c2">${flapHTML(dst.toUpperCase())}<span class="flap sm" style="display:none"></span></span><span class="c3">${flapHTML(flag.toUpperCase(),'sm')}</span><span class="c4">${flapHTML((km?fmt(km):'0')+' KM','sm')}</span><img class="th" src="img/${img}-s.webp" alt="" loading="lazy"></div>`}).join('');
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function flip(el,delay){const t=el.dataset.t;const cells=[...el.children];cells.forEach((c,i)=>{const target=t[i];if(target===' '){c.innerHTML='&nbsp;';return}let n=0;const max=6+Math.floor(Math.random()*8);setTimeout(()=>{const iv=setInterval(()=>{n++;if(n>=max||!/[A-Z0-9]/i.test(target)&&n>2){clearInterval(iv);c.textContent=target;return}c.textContent=CH[Math.floor(Math.random()*CH.length)]},45)},delay+i*28)})}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){[...board.querySelectorAll('.brow:not(.hdr)')].forEach((r,ri)=>r.querySelectorAll('.flap[data-t]').forEach(f=>reduce?[...f.children].forEach((c,i)=>c.textContent=f.dataset.t[i]===' '?'\u00a0':f.dataset.t[i]):flip(f,ri*140)));io.disconnect()}})},{threshold:.25});io.observe(board);
+board.addEventListener('pointerover',e=>{const r=e.target.closest('.brow:not(.hdr)');if(!r||r.dataset.busy)return;r.dataset.busy=1;r.querySelectorAll('.flap[data-t]').forEach(f=>flip(f,0));setTimeout(()=>delete r.dataset.busy,900)});
+/* devis */
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#gs').oninput=e=>$('#go').textContent=e.target.value;
+const d=new Date();d.setDate(d.getDate()+7);$('#dt').min=d.toISOString().slice(0,10);
+$('#bon').onsubmit=e=>{e.preventDefault();if(!$('#nm').value.trim()){toast('Indiquez votre nom pour la démonstration');$('#nm').focus();return}toast('Démonstration : votre demande n\'est envoyée nulle part')};
+})();
+</script>
+</body>
+</html>
