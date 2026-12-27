@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Boucherie de la Place · Artisan boucher · Solre-le-Château</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="La Boucherie de la Place, artisan boucher charcutier traiteur au 21 Grand Place à Solre-le-Château : bœuf Blonde d'Aquitaine, veau du Limousin, agneau français, porc Bleu Blanc Cœur, charcuterie maison.">
+<meta name="theme-color" content="#b3121f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour la Boucherie de la Place</div>
+
+<header class="top">
+  <a class="brand" href="#">La Boucherie de la Place</a>
+  <nav class="nav" aria-label="Menu"><a href="#bon">Commander</a><a href="#maison">Fait maison</a><a href="#infos">Infos</a></nav>
+  <a class="btn-top" href="#bon">Commander</a>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="img/boutique.webp" alt="La boutique : la grande vitrine réfrigérée et le comptoir de la Boucherie de la Place" width="2048" height="1536" fetchpriority="high">
+  <div class="hero-in">
+    <p class="status" id="status"><i></i><span>Horaires</span></p>
+    <p class="kick light">Votre artisan boucher · Solre-le-Château</p>
+    <h1>La vraie boucherie du village.</h1>
+    <div class="cta"><a class="btn" href="#bon">Remplir un bon de commande</a><a class="btn ghost" href="#infos">Horaires et accès</a></div>
+  </div>
+</section>
+
+<section class="bon" id="bon">
+  <figure class="bon-ph"><img id="bonImg" src="img/v2.webp" alt="La vitrine de la boucherie" width="2048" height="1536" loading="lazy"><figcaption>La vitrine de la Boucherie de la Place</figcaption></figure>
+  <div class="bon-side">
+    <p class="kick">Commander à l'avance</p>
+    <h2>Votre bon de commande, sans papier.</h2>
+    <p class="lead">Le même bon qu'au comptoir. Choisissez une viande et le nombre de personnes : la ligne s'écrit toute seule, avec un poids indicatif.</p>
+    <div class="tabs" id="fam" role="tablist"></div>
+    <ul class="items" id="items"></ul>
+    <div class="paper">
+      <div class="p-head"><span>Bon de commande N° <b id="bonN">0001</b></span><label>Pour le <input type="date" id="fD"></label></div>
+      <p class="p-title">Boucherie de la Place<small>21 Grand Place, 59740 Solre-le-Château</small></p>
+      <table class="p-table"><thead><tr><th>Désignation de l'article</th><th>Pers.</th><th>Poids</th><th></th></tr></thead><tbody id="lines"></tbody></table>
+      <p class="p-total" id="total"></p>
+      <div class="p-who"><label>Nom<input id="fN" autocomplete="name"></label><label>Téléphone<input id="fT" inputmode="tel" autocomplete="tel"></label></div>
+      <button class="btn" type="button" id="send">Envoyer le bon</button>
+      <p class="ok" id="ok" role="status" hidden></p>
+      <p class="note">Prix au kilo recopiés de votre catalogue des fêtes 2026-2027 ; poids indicatif (environ 200 g par personne), pesé au retrait. Maquette : rien n'est envoyé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="maison" id="maison">
+  <img src="img/v1.webp" alt="La vitrine charcuterie et traiteur : bouchées à la reine maison, ficelles picardes maison, saucisson campagnard maison, pâtés croûte" width="2048" height="1536" loading="lazy">
+  <div class="ma-in">
+    <p class="kick light">Fait maison</p>
+    <h2>Bouchées à la reine, ficelles picardes, pâtés croûte et saucisson campagnard.</h2>
+  </div>
+</section>
+
+<section class="plateaux">
+  <figure><img src="img/rose.webp" alt="Un plateau de charcuterie dressé en rose" width="1536" height="2048" loading="lazy"></figure>
+  <div class="pl-txt">
+    <p class="kick">Pour vos repas</p>
+    <h2>Des plateaux dressés à la main.</h2>
+    <p class="lead">Charcuterie, brochettes, viande à fondue coupée sur demande : dites-nous pour combien de personnes, on prépare pour le jour J.</p>
+    <p class="labels"><span>Bœuf Blonde d'Aquitaine</span><span>Veau du Limousin</span><span>Agneau français</span><span>Porc Bleu Blanc Cœur</span></p>
+  </div>
+</section>
+
+<section class="avis">
+  <div class="wrap">
+    <p class="kick">Avis Google</p>
+    <h2><span>4,6</span> sur 5</h2>
+    <div class="quotes">
+      <blockquote><p>« Toujours de la top qualité : le goût, la texture, absolument tout y est savoureux. Les patrons sont d'une gentillesse à toute épreuve. »</p><cite>David B.</cite></blockquote>
+      <blockquote><p>« Accueil sympathique, et en plus une vraie boucherie de village, ça fait plaisir d'en trouver encore. Viande excellente. »</p><cite>Jessica L.</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap two">
+    <div>
+      <p class="kick">Horaires</p>
+      <table class="hours"><tbody id="hours"></tbody></table>
+      <p class="fetes" id="fetes" hidden>Fêtes : mercredi 30/12 de 9h à 12h30 et de 14h à 19h, jeudi 31/12 de 9h à 12h30 et de 14h à 18h.</p>
+    </div>
+    <div>
+      <p class="kick">La boutique</p>
+      <p class="addr">21 Grand Place<br>59740 Solre-le-Château</p>
+      <p class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Boucherie+de+la+Place+21+Grand+Place+59740+Solre-le-Ch%C3%A2teau" target="_blank" rel="noopener">Itinéraire</a><a href="tel:+33327616267">03 27 61 62 67</a><a href="https://www.facebook.com/profile.php?id=100057456578955" target="_blank" rel="noopener">Facebook</a></p>
+      <figure class="in-ph"><img src="img/comptoir.webp" alt="Le comptoir et la vitrine" width="2048" height="1536" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="fw">La Boucherie de la Place</p>
+  <p>Votre artisan boucher, charcutier, traiteur</p>
+  <p class="small">Maquette réalisée par JoDev Digital. Photos : Boucherie de la Place.</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
