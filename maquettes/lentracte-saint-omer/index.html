@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>L'Entracte par VR · Salon de thé, lunch et brunch à Saint-Omer</title>
+<meta name="description" content="Salon de thé, pâtisseries, lunch de la semaine et brunch un dimanche par mois, dans l'ancienne mairie de Saint-Omer, place du Maréchal-Foch.">
+<meta name="theme-color" content="#5a1230">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4eddd;--mag:#bf2a58;--plum:#5a1230;--plum2:#3d0b20;--orange:#f39b2c;--ink:#2a1019;--hand:"Patrick Hand SC",cursive;--sans:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+::selection{background:var(--mag);color:#fff}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{width:min(1320px,92vw);margin:0 auto}
+.hand{font-family:var(--hand);font-weight:400;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:.95}
+.tag{display:inline-block;background:var(--plum);color:var(--cream);font:400 19px/1 var(--hand);padding:9px 16px 8px;border-radius:6px 10px 7px 12px;transform:rotate(-1.2deg)}
+.disc{display:inline-grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--orange);color:#fff;font:400 23px/1 var(--hand);flex:none;transform:rotate(-6deg)}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:28px;padding:16px 3vw;transition:background .3s,padding .3s}
+.hd .lg{height:40px;width:auto}
+.hd .lg.k{display:none}
+.hd.s{background:rgba(244,237,221,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 3vw;box-shadow:0 1px 0 rgba(90,18,48,.12)}
+.hd.s .lg.w{display:none}.hd.s .lg.k{display:block}
+.hd nav{margin-left:auto;display:flex;gap:24px}
+.hd nav a{font:600 14.5px var(--sans);text-decoration:none;color:var(--cream)}
+.hd.s nav a{color:var(--plum)}
+.tel{background:var(--orange);color:#fff;text-decoration:none;font:700 14.5px var(--sans);padding:11px 18px;border-radius:99px;white-space:nowrap}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--cream)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(45,8,24,.88) 0,rgba(45,8,24,.45) 34%,rgba(45,8,24,0) 62%),linear-gradient(180deg,rgba(45,8,24,.5),transparent 22%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 3vw 7vh;display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:end}
+.hero h1{font-size:clamp(44px,5.4vw,90px)}
+.hero p{margin-top:18px;font-size:19px;max-width:580px;color:rgba(244,237,221,.9)}
+.now{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;background:rgba(244,237,221,.14);border:1px solid rgba(244,237,221,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 15px;border-radius:99px;font:600 14.5px var(--sans)}
+.now i{width:9px;height:9px;border-radius:50%;background:#7bd389;box-shadow:0 0 0 4px rgba(123,211,137,.25)}
+.now.off i{background:#ff8f6b;box-shadow:0 0 0 4px rgba(255,143,107,.25)}
+.facts{list-style:none;border-top:1px solid rgba(244,237,221,.22)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(244,237,221,.22);font-size:15.5px}
+.facts li span{color:rgba(244,237,221,.7);text-align:right}
+/* affiche : colonne */
+.aff{height:560vh;position:relative;background:var(--plum2);color:var(--cream)}
+.aff .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1.1fr auto .9fr;align-items:center;background:radial-gradient(70% 60% at 50% 55%,#6e1a3d 0,var(--plum2) 70%)}
+.aff .l{padding:0 3vw 0 4vw}
+.aff h2{font-size:clamp(40px,3.6vw,60px);margin:18px 0 18px}
+.aff .l p{max-width:400px;color:rgba(244,237,221,.78)}
+.stage{perspective:2200px;height:100svh;display:grid;place-items:center;width:calc(var(--w)*2.55)}
+.col{position:relative;transform-style:preserve-3d;width:var(--w);height:calc(var(--w)*1.36)}
+.col .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:zoom-in;border:0;padding:0;background:var(--cream)}
+.col .face img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.col .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35));pointer-events:none}
+.cap,.base{position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--w)*2.5);border-radius:8px;background:linear-gradient(90deg,#123528,#2a6b52 45%,#123528);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cap{top:calc(50svh - var(--w)*.68 - 62px);height:52px;display:grid;place-items:center;font:400 22px var(--hand);letter-spacing:.18em;color:#e8dcc0}
+.base{top:calc(50svh + var(--w)*.68 + 10px);height:40px}
+.stage{position:relative}
+.aff .r{padding:0 4vw 0 3vw}
+.aff .num{font:400 92px/.9 var(--hand);color:var(--orange);white-space:nowrap}
+.aff .num small{font-size:.35em;color:rgba(244,237,221,.55);margin-left:6px}
+.aff .tt{font:400 34px/1.05 var(--hand);margin-top:12px;min-height:2.1em}
+.aff .hint{margin-top:18px;font-size:14px;color:rgba(244,237,221,.55)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(30,6,16,.88);display:grid;place-items:center;padding:4vh 4vw;opacity:0;visibility:hidden;transition:opacity .25s}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-height:92vh;width:auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:18px;right:20px;background:var(--cream);border:0;border-radius:99px;padding:10px 16px;font-weight:700;cursor:pointer;color:var(--plum)}
+/* la table */
+.tb{padding:130px 0 120px;background:#c8323f;color:var(--cream);overflow:hidden}
+.tbh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px}
+.tbh h2{font-size:clamp(46px,5.2vw,88px)}
+.tbh p{max-width:460px;color:rgba(244,237,221,.88);font-size:18px}
+.track{display:flex;gap:14px;padding:0 4vw;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;will-change:transform}
+.track.dr{cursor:grabbing}
+.track figure{flex:none;width:min(38vw,520px);aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 26px 50px rgba(60,0,10,.35)}
+.track img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.track figcaption{position:absolute;left:14px;bottom:12px;font:400 22px var(--hand);background:var(--cream);color:var(--plum);padding:5px 12px 4px;border-radius:5px 9px 6px 10px}
+.bar2{display:flex;align-items:center;gap:18px;margin-top:30px}
+.bar2 .rail{flex:1;height:3px;background:rgba(244,237,221,.25);border-radius:3px;overflow:hidden}
+.bar2 .rail i{display:block;height:100%;width:20%;background:var(--cream);transform-origin:left}
+.bar2 button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,237,221,.6);background:none;cursor:pointer;font-size:20px}
+.bar2 button:hover{background:var(--cream);color:#c8323f}
+/* lunch */
+.lu{padding:130px 0;background:var(--cream)}
+.lu .g{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:start}
+.lu h2{font-size:clamp(46px,5vw,86px);color:var(--mag);margin-top:20px}
+.lu .intro p{margin-top:20px;color:#5b3a46;max-width:420px}
+.lu .intro .chef{margin-top:28px;font:400 24px/1.25 var(--hand);color:var(--plum)}
+.menu{background:#fbf6ea;border-radius:10px;padding:40px 46px 34px;box-shadow:0 24px 60px rgba(90,18,48,.12),0 0 0 1px rgba(90,18,48,.08)}
+.menu .wk{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9b6f7d}
+.dish{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:2px dashed rgba(191,42,88,.22)}
+.dish:last-child{border-bottom:0}
+.dish h3{font-size:clamp(32px,3.2vw,54px);color:var(--mag)}
+.dish p{font:400 22px/1.35 var(--hand);color:var(--plum);margin-top:6px;letter-spacing:.02em}
+.or{display:block;width:max-content;margin:-11px auto -11px;position:relative;z-index:1;background:var(--plum);color:var(--cream);font:400 15px var(--hand);padding:2px 10px;border-radius:4px}
+.wks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.wks button{border:1.5px solid rgba(90,18,48,.25);background:none;border-radius:99px;padding:8px 14px;font:600 14px var(--sans);cursor:pointer;color:var(--plum)}
+.wks button.on{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.sp{margin-top:18px;font-size:14px;color:#8a6a75}
+/* brunch */
+.br{padding:130px 0;background:var(--mag);color:var(--cream);position:relative;overflow:hidden}
+.br .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.br h2{font-size:clamp(46px,5vw,86px);margin-top:20px}
+.br .tag{background:var(--orange)}
+.br p.lead{margin-top:20px;font-size:18.5px;color:rgba(244,237,221,.92);max-width:520px}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.offer{border:1.5px solid rgba(244,237,221,.35);border-radius:10px;padding:20px 20px 18px}
+.offer b{display:block;font:400 30px/1 var(--hand)}
+.offer .pr{font:400 46px/1 var(--hand);color:var(--orange);margin:10px 0 8px}
+.offer p{font-size:15px;color:rgba(244,237,221,.85)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+/* billet */
+.ticket{display:grid;grid-template-columns:1fr 150px;background:var(--cream);color:var(--ink);border-radius:12px;box-shadow:0 40px 80px rgba(60,0,20,.35);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;right:150px;width:28px;height:28px;border-radius:50%;background:var(--mag);transform:translateX(50%)}
+.ticket::before{top:-14px}.ticket::after{bottom:-14px}
+.tk-a{padding:28px 30px 26px;border-right:2px dashed rgba(90,18,48,.3)}
+.tk-a .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tk-a .top img{height:34px;width:auto}
+.tk-a .top span{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9b6f7d}
+.tk-a label{display:block;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#8a6a75;margin:14px 0 8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1.5px solid rgba(90,18,48,.25);background:#fff;border-radius:8px;padding:10px 14px;font:400 22px/1 var(--hand);cursor:pointer;color:var(--plum)}
+.seg button.on{background:var(--plum);color:var(--cream);border-color:var(--plum)}
+.qty{display:flex;align-items:center;gap:14px}
+.qty button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(90,18,48,.3);background:#fff;font-size:22px;cursor:pointer;color:var(--plum)}
+.qty output{font:400 40px/1 var(--hand);min-width:40px;text-align:center;color:var(--plum)}
+.tk-a input{width:100%;border:0;border-bottom:2px solid rgba(90,18,48,.25);background:transparent;font:400 24px var(--hand);padding:6px 0;color:var(--plum)}
+.tk-a input:focus{outline:none;border-color:var(--mag)}
+.tk-b{padding:24px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.tk-b .adm{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9b6f7d}
+.tk-b .n{font:400 64px/.9 var(--hand);color:var(--mag)}
+.tk-b .h{font:400 26px/1 var(--hand);color:var(--plum)}
+.tk-b .p{font:400 22px/1 var(--hand);color:var(--orange)}
+.go{grid-column:1/-1;border:0;background:var(--plum);color:var(--cream);font:700 16px var(--sans);padding:18px;border-radius:0 0 12px 12px;cursor:pointer}
+.go:hover{background:var(--plum2)}
+.demo{font-size:13px;color:rgba(244,237,221,.75);margin-top:14px;text-align:center}
+/* gâteaux */
+.ga{padding:130px 0;background:var(--cream)}
+.gah{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.gah h2{font-size:clamp(46px,5vw,86px);color:var(--mag);margin-top:18px}
+.gah p{max-width:460px;color:#5b3a46}
+.cakes{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:280px;gap:12px}
+.cakes figure{border-radius:8px;overflow:hidden}
+.cakes img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cakes figure:hover img{transform:scale(1.04)}
+.cakes .b{grid-row:span 2;grid-column:span 2}
+.acts{margin-top:70px;display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw;align-items:start;border-top:2px dashed rgba(191,42,88,.25);padding-top:50px}
+.acts h3{font-size:44px;color:var(--plum)}
+.acts p{color:#5b3a46;margin-top:14px}
+.act{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid rgba(90,18,48,.15)}
+.act b{font:400 30px/1 var(--hand);color:var(--mag)}
+.act span{font:400 22px/1.2 var(--hand);color:var(--plum)}
+.act small{display:block;font:500 14px var(--sans);color:#8a6a75;margin-top:6px}
+.quote{margin-top:60px;max-width:900px;font:400 clamp(28px,2.6vw,40px)/1.2 var(--hand);color:var(--plum)}
+.quote small{display:block;margin-top:14px;font:500 15px var(--sans);color:#8a6a75}
+/* lieu */
+.li{padding:120px 0 60px;background:var(--plum2);color:var(--cream)}
+.li .g{display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:start}
+.li h2{font-size:clamp(46px,5vw,86px);margin-top:18px}
+.li p{margin-top:20px;color:rgba(244,237,221,.82);max-width:520px;font-size:18px}
+.lph{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:40px}
+.lph img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.lph img:first-child{grid-row:span 2}
+.hrs{list-style:none;margin-top:10px}
+.hrs li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(244,237,221,.15);font-size:16.5px}
+.hrs li.td{color:var(--orange);font-weight:700}
+.hrs li span:last-child{color:rgba(244,237,221,.8)}
+.hrs li.td span:last-child{color:var(--orange)}
+.note{margin-top:18px;background:rgba(243,155,44,.14);border:1px solid rgba(243,155,44,.4);border-radius:10px;padding:14px 16px;font-size:15px}
+.ct{margin-top:30px;display:grid;gap:8px;font-size:17px}
+.ct a{text-decoration:none;border-bottom:1px solid rgba(244,237,221,.3);padding-bottom:6px}
+.big{display:flex;justify-content:center;margin-top:100px}
+.big img{width:min(1100px,90vw);height:auto}
+.foot{display:flex;justify-content:space-between;gap:20px;padding:40px 0;font-size:13.5px;color:rgba(244,237,221,.5);flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--cream);color:var(--plum);padding:15px 22px;border-radius:12px;font:600 15px var(--sans);box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:99;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+@media (max-width:900px){
+ body{font-size:16px}
+ .hd{padding:12px 4vw}.hd nav{display:none}.hd .lg{height:30px}.tel{margin-left:auto;padding:9px 14px;font-size:13.5px}.hd.s{padding:9px 4vw}
+ .hero>img{object-position:30% 50%}
+ .hero .in{grid-template-columns:1fr;padding:0 5vw 12vh}.hero h1{font-size:46px}.hero p{font-size:16.5px}.facts{display:none}
+ .aff{height:520vh}
+ .aff .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:72px 0 76px}
+ .aff .l{padding:0 5vw}.aff h2{font-size:40px;margin:10px 0 0}.aff .l p{display:none}
+ .stage{width:100vw;height:58svh}
+ .aff .r{padding:0 5vw;display:flex;align-items:baseline;gap:14px}.aff .num{font-size:46px}.aff .tt{font-size:24px;margin:0;min-height:0}.aff .hint{display:none}
+ .cap{top:calc(50% - var(--w)*.68 - 50px);height:40px;font-size:16px}.base{top:calc(50% + var(--w)*.68 + 8px);height:30px}
+ .tb,.lu,.br,.ga{padding:80px 0}
+ .tbh,.gah{flex-direction:column;align-items:flex-start;gap:14px}
+ .track figure{width:72vw}
+ .lu .g,.br .g,.acts,.li .g{grid-template-columns:1fr;gap:36px}
+ .menu{padding:24px 20px}.dish h3{font-size:30px}.dish p{font-size:17px}.disc{width:54px;height:54px;font-size:17px}
+ .offers{grid-template-columns:1fr}
+ .ticket{grid-template-columns:1fr 104px}.ticket::before,.ticket::after{right:104px}.tk-a{padding:22px 18px}.tk-b .n{font-size:48px}
+ .cakes{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ .act{grid-template-columns:90px 1fr}
+ .lph{grid-template-rows:170px 170px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60}
+ .mbar a{text-align:center;padding:14px;border-radius:99px;font:700 15px var(--sans);text-decoration:none;background:var(--cream);color:var(--plum);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+ .mbar a+a{background:var(--orange);color:#fff}
+ .foot{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+ <a href="#top" aria-label="L'Entracte, accueil"><img class="lg w" src="img/logo-w.png" alt="L'Entracte par VR"><img class="lg k" src="img/logo.png" alt=""></a>
+ <nav><a href="#affiche">À l'affiche</a><a href="#table">La table</a><a href="#lunch">Le lunch</a><a href="#brunch">Le brunch</a><a href="#gateaux">Gâteaux</a><a href="#lieu">Infos</a></nav>
+ <a class="tel" href="tel:+33689174134">06 89 17 41 34</a>
+</header>
+
+<section class="hero" id="top">
+ <img src="img/e057.webp" alt="La salle de L'Entracte, avec les colonnes de l'ancienne mairie de Saint-Omer">
+ <div class="in">
+  <div>
+   <span class="now" id="now"><i></i><b id="nowt">…</b></span>
+   <h1>Salon de thé, lunch et brunch dans l'ancienne mairie de Saint-Omer</h1>
+   <p>Des pâtisseries maison, un lunch qui change chaque semaine et un brunch un dimanche par mois. Toutes les préparations, du pain aux condiments, sont faites par le chef.</p>
+  </div>
+  <ul class="facts">
+   <li>Adresse<span>Le Moulin à Café, place du Maréchal-Foch</span></li>
+   <li>Google<span>4,9 sur 97 avis</span></li>
+   <li>Du mardi au samedi<span>sur place ou à emporter</span></li>
+   <li>Le brunch<span>un dimanche par mois, sur réservation</span></li>
+  </ul>
+ </div>
+</section>
+
+<section class="aff" id="affiche">
+ <div class="pin">
+  <div class="l"><span class="tag">À l'affiche</span><h2>Le programme de L'Entracte</h2><p>Comme au théâtre, tout se joue sur vos affiches : le lunch de la semaine, les brunchs, les bûches, les horaires. Faites défiler pour tourner la colonne, touchez une affiche pour la lire.</p></div>
+  <div class="stage" id="stage"><div class="cap">L'ENTRACTE</div><div class="col" id="col"></div><div class="base"></div></div>
+  <div class="r"><div class="num" id="anum">01<small>/ 12</small></div><div class="tt" id="att"></div><p class="hint">Les affiches publiées sur votre page Facebook.</p></div>
+ </div>
+</section>
+
+<section class="tb" id="table">
+ <div class="wrap tbh"><div><span class="tag" style="background:var(--cream);color:#c8323f">La table</span><h2 style="margin-top:18px">Toujours la même petite table</h2></div><p>Le mur rouge, le carrelage blanc, un petit vase de fleurs séchées : chaque douceur passe sur cette table avant d'arriver sur la vôtre.</p></div>
+ <div class="track" id="track"></div>
+ <div class="wrap bar2"><button type="button" id="pv" aria-label="Précédent">←</button><div class="rail"><i id="rail"></i></div><button type="button" id="nx" aria-label="Suivant">→</button></div>
+</section>
+
+<section class="lu" id="lunch">
+ <div class="wrap g">
+  <div class="intro"><span class="tag">Le lunch de la semaine</span><h2>Ce midi, au menu</h2><p>Chaque semaine, une nouvelle carte : un plat, une alternative et souvent une tourte ou un velouté. Sur place ou à emporter.</p><p class="chef">« Toutes les préparations (pains, condiments…) sont réalisées avec amour par le chef ! »</p></div>
+  <div>
+   <div class="menu" id="menu"></div>
+   <div class="wks" id="wks"></div>
+   <p class="sp">Menus repris de vos affiches « Le lunch de la semaine ».</p>
+  </div>
+ </div>
+</section>
+
+<section class="br" id="brunch">
+ <div class="wrap g">
+  <div>
+   <span class="tag">Le brunch</span>
+   <h2>Une seule représentation par mois</h2>
+   <p class="lead">Un dimanche par mois, la salle se transforme pour le brunch. Deux séances, à 10h30 ou à 12h30, uniquement sur réservation.</p>
+   <div class="offers">
+    <div class="offer"><b>Le buffet à volonté</b><div class="pr">25 €</div><p>Le brunch du dimanche, sucré et salé. 28 € pour le brunch de Noël.</p></div>
+    <div class="offer"><b>La formule brunch</b><div class="pr">15 €</div><p>Thé ou café à volonté, boisson fraîche ou smoothie, et un bagel aux œufs brouillés.</p></div>
+   </div>
+   <div class="pics"><img src="img/e149-s.webp" alt="Une table de brunch vue du dessus" loading="lazy"><img src="img/e126-s.webp" alt="Le buffet de tartes du brunch" loading="lazy"></div>
+  </div>
+  <div>
+   <form class="ticket" id="tk" novalidate>
+    <div class="tk-a">
+     <div class="top"><img src="img/logo.png" alt="L'Entracte"><span>Billet brunch</span></div>
+     <label>Séance</label>
+     <div class="seg" id="seance"><button type="button" class="on" data-v="10h30">10h30</button><button type="button" data-v="12h30">12h30</button></div>
+     <label>Convives</label>
+     <div class="qty"><button type="button" id="qm" aria-label="Moins">−</button><output id="q">2</output><button type="button" id="qp" aria-label="Plus">+</button></div>
+     <label for="nm">Au nom de</label>
+     <input id="nm" autocomplete="name" placeholder="Votre nom">
+     <label for="tl">Téléphone</label>
+     <input id="tl" type="tel" autocomplete="tel" placeholder="06 …">
+    </div>
+    <div class="tk-b"><span class="adm">Admis</span><span class="n" id="tn">2</span><span class="h" id="th">10h30</span><span class="p" id="tp">50 €</span></div>
+    <button class="go" type="submit">Réserver ma place</button>
+   </form>
+   <p class="demo">Maquette de démonstration : aucune réservation n'est envoyée. La date du prochain brunch est annoncée sur vos réseaux.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ga" id="gateaux">
+ <div class="wrap">
+  <div class="gah"><div><span class="tag">Sur commande</span><h2>Les gâteaux de fête</h2></div><p>Anniversaires, entremets aux fruits, bûches pour Noël : les gâteaux se commandent à l'avance auprès de l'équipe.</p></div>
+  <div class="cakes">
+   <figure class="b"><img src="img/e005.webp" alt="Gâteau aux noix de pécan et crème" loading="lazy"></figure>
+   <figure><img src="img/e176-s.webp" alt="Tarte aux fruits rouges" loading="lazy"></figure>
+   <figure><img src="img/e177-s.webp" alt="Gâteau aux fraises" loading="lazy"></figure>
+   <figure><img src="img/e006-s.webp" alt="Gâteau blanc à la crème" loading="lazy"></figure>
+   <figure><img src="img/e178-s.webp" alt="Entremets rouge aux fraises" loading="lazy"></figure>
+   <figure><img src="img/e049-s.webp" alt="Pavlova aux fraises" loading="lazy"></figure>
+   <figure><img src="img/e004-s.webp" alt="Gâteaux vus du dessus" loading="lazy"></figure>
+  </div>
+  <div class="acts">
+   <div><h3>Les bûches, en trois actes</h3><p>Disponibles en 6, 8 ou 10 parts, à 5 € la part, sur réservation au 06 89 17 41 34. En nombre limité.</p></div>
+   <div>
+    <div class="act"><b>L'acte 1</b><div><span>Chocolat lait/noir · caramel · cacahuètes</span><small>Brownie, croquant, crémeux praliné, mousse légère</small></div></div>
+    <div class="act"><b>L'acte 2</b><div><span>Pomme · vanille · noix · yuzu</span><small>Financier, croquant, compotée, crumble, mousse</small></div></div>
+    <div class="act"><b>L'acte 3</b><div><span>Mangue · passion · noisettes · chocolat lait</span><small>Dacquoise, croquant, confit, crémeux, mousse légère</small></div></div>
+   </div>
+  </div>
+  <p class="quote">« J'ai passé une commande pour un anniversaire et le résultat était parfait. Les gâteaux étaient aussi beaux que bons, sans être trop sucrés. »<small>Avis Google</small></p>
+ </div>
+</section>
+
+<section class="li" id="lieu">
+ <div class="wrap g">
+  <div>
+   <span class="tag" style="background:var(--orange)">Le lieu</span>
+   <h2>Sur la Grand-Place, dans l'ancienne mairie</h2>
+   <p>L'Entracte s'est installé au Moulin à Café, l'ancien hôtel de ville de Saint-Omer : les colonnes de pierre, les grandes fenêtres sur la place, et vos couleurs aux murs.</p>
+   <div class="lph"><img src="img/e032.webp" alt="La vitrine de L'Entracte sur la place" loading="lazy"><img src="img/e058-s.webp" alt="Tasses sur la table" loading="lazy"><img src="img/e031-s.webp" alt="Bouquet et affiche du salon de thé" loading="lazy"></div>
+  </div>
+  <div>
+   <h3 class="hand" style="font-size:34px;margin-top:6px">Horaires</h3>
+   <ul class="hrs" id="hrs"></ul>
+   <div class="note" id="hnote">Pendant les fêtes, du 22 décembre au 4 janvier : mardi et mercredi 11h30 – 18h30, jeudi 10h – 17h, vendredi et samedi fermé.</div>
+   <div class="ct"><a href="tel:+33689174134">06 89 17 41 34</a><a href="mailto:patisserie.vr@gmail.com">patisserie.vr@gmail.com</a><span>Le Moulin à Café, place du Maréchal-Foch, 62500 Saint-Omer</span></div>
+  </div>
+ </div>
+ <div class="big"><img src="img/logo-w.png" alt="L'Entracte par VR" loading="lazy"></div>
+ <div class="wrap foot"><span>L'Entracte par VR · Salon de thé, lunch, brunch · Saint-Omer</span><span>Maquette réalisée par JoDev Digital avec les photos de la page Facebook</span></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Affiche"><img id="lbi" alt=""><button type="button" id="lbc">Fermer</button></div>
+<div class="mbar"><a href="tel:+33689174134">Appeler</a><a href="#brunch">Le brunch</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>60),{passive:true});
+const toast=$('#toast');function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),3800)}
+/* horaires */
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
+const ymd=now.getFullYear()*1e4+(now.getMonth()+1)*100+now.getDate();
+const fete=ymd>=20261222&&ymd<=20270104;
+const REG=[null,null,[[11.5,18.5]],[[11.5,18.5]],[[11.5,18.5]],[[11.5,18.5]],[[10,18.5]]];
+const FET=[null,null,[[11.5,18.5]],[[11.5,18.5]],[[10,17]],null,null];
+const H=fete?FET:REG;const DN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const f=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+'h'+(m?String(m).padStart(2,'0'):'')};
+const d=now.getDay(),hh=now.getHours()+now.getMinutes()/60;
+const t=H[d]&&H[d].find(([a,b])=>hh>=a&&hh<b);
+let msg;if(t)msg='Ouvert jusqu\'à '+f(t[1]);else{let k=0,nd=d,found=null;while(k<8){const r=H[nd];if(r){const x=r.find(([a])=>k>0||a>hh);if(x){found=[nd,x[0],k];break}}k++;nd=(nd+1)%7}msg=found?('Fermé · ouvre '+(found[2]===0?'aujourd\'hui':found[2]===1?'demain':DN[found[0]].toLowerCase())+' à '+f(found[1])):'Fermé'}
+$('#nowt').textContent=msg;if(!t)$('#now').classList.add('off');
+const ord=[2,3,4,5,6,0,1];
+$('#hrs').innerHTML=ord.map(i=>{const r=REG[i];const txt=i===0?'Brunch un dimanche par mois':r?r.map(([a,b])=>f(a)+' – '+f(b)).join(' · '):'Fermé';return `<li class="${i===d?'td':''}"><span>${DN[i]}</span><span>${txt}</span></li>`}).join('');
+if(!fete)$('#hnote').style.display='none';
+/* colonne d'affiches */
+const P=[['e002','Le lunch de la semaine : curry rouge ou lasagnes à l\'arrabbiata'],['e001','Horaires des fêtes, du 22 décembre au 4 janvier'],['e003','Les bûches à la commande, en trois actes'],['e018','Le brunch de Noël, dimanche 13 décembre'],['e087','La formule brunch à 15 €'],['e009','Hot dog, tagliatelles ou minestrone'],['e014','Burrito, bol ou tourte'],['e026','Smørrebrød ou ash de riz et lentilles']];
+const N=P.length,col=$('#col'),stage=$('#stage');
+P.forEach(([s,tt],i)=>{const b=document.createElement('button');b.type='button';b.className='face';b.setAttribute('aria-label','Lire l\'affiche : '+tt);b.innerHTML=`<img src="img/${s}.webp" alt="" loading="${i<4?'eager':'lazy'}">`;b.onclick=()=>{$('#lbi').src='img/'+s+'.webp';$('#lbi').alt=tt;$('#lb').classList.add('on')};col.appendChild(b)});
+let W=0,R=0;function lay(){W=Math.min(innerWidth*.21,innerHeight*.44);if(innerWidth<900)W=Math.min(innerWidth*.4,innerHeight*.28);R=W/2/Math.tan(Math.PI/N);col.style.setProperty('--w',W+'px');stage.style.setProperty('--w',W+'px');[...col.children].forEach((c,i)=>c.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`)}
+lay();addEventListener('resize',lay);
+const aff=$('#affiche'),anum=$('#anum'),att=$('#att');let cur=-1,ang=0,tgt=0;
+function prog(){const r=aff.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/(aff.offsetHeight-innerHeight)))}
+function tick(){tgt=-prog()*360*(N-1)/N;ang+=(tgt-ang)*.12;col.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;const i=((Math.round(-ang/(360/N))%N)+N)%N;if(i!==cur){cur=i;anum.innerHTML=String(i+1).padStart(2,'0')+'<small>/ '+N+'</small>';att.textContent=P[i][1]}requestAnimationFrame(tick)}
+tick();
+const lb=$('#lb');$('#lbc').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+/* la table */
+const T=[['e113',''],['e094','Cookie'],['e128','Cappuccino'],['e055',''],['e146',''],['e140','Café'],['e114',''],['e092','Cookie'],['e148',''],['e123',''],['e090','Cookie'],['e115',''],['e150',''],['e056','']];
+const tr=$('#track');tr.innerHTML=T.map(([s,c],i)=>`<figure><img src="img/${s}-s.webp" alt="${c||'Pâtisserie'} sur la table de L'Entracte" loading="${i<3?'eager':'lazy'}" draggable="false">${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('');
+let x=0,v=0,drag=false,sx=0,lx=0,lt=0;const rail=$('#rail');
+const max=()=>Math.max(0,tr.scrollWidth-innerWidth);
+function clamp(){const m=max();if(x>0)x+=(0-x)*.2;if(x<-m)x+=(-m-x)*.2}
+function loop(){if(!drag){x+=v;v*=.93;clamp()}tr.style.transform=`translate3d(${x}px,0,0)`;const m=max()||1;rail.style.transform=`translateX(${(-x/m)*400}%)`;requestAnimationFrame(loop)}
+loop();
+tr.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-x;lx=e.clientX;lt=performance.now();v=0;tr.classList.add('dr');tr.setPointerCapture(e.pointerId)});
+tr.addEventListener('pointermove',e=>{if(!drag)return;x=e.clientX-sx;const n=performance.now();v=(e.clientX-lx)/Math.max(1,n-lt)*16;lx=e.clientX;lt=n});
+const up=()=>{drag=false;tr.classList.remove('dr')};tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
+const step=()=>tr.children[0].offsetWidth+14;$('#nx').onclick=()=>{v=0;const to=Math.max(-max(),x-step()*1.5);x+= (to-x)*.0;anim(to)};$('#pv').onclick=()=>anim(Math.min(0,x+step()*1.5));
+function anim(to){const f0=x,t0=performance.now();v=0;(function s(n){const p=Math.min(1,(n-t0)/500),e=1-Math.pow(1-p,3);x=f0+(to-f0)*e;if(p<1)requestAnimationFrame(s)})(t0)}
+/* lunch */
+const L=[
+ ['Cette semaine',[['Le curry rouge','Poulet ou halloumi · légumes de saison · riz · oignons frits · cacahuètes','11,90'],['Les lasagnes à l\'arrabbiata','Tomates · parmesan · ricotta · mozzarella','9,90']]],
+ ['Hot dog',[['Le hot dog','Pain maison · saucisse bœuf ou végé · oignons confits · relish · oignons frits','12,90'],['Les tagliatelles','Tagliatelles fraîches · truite fumée des Hauts-de-France · sauce aneth · parmesan','13,90'],['Le minestrone','','9,90']]],
+ ['Burrito',[['Le burrito','Galette de blé · halloumi · riz · potimarron · guacamole · haricots rouges · cheddar','11,90'],['Le bol','Nuggets de poulet ou halloumi · sauce satay · riz · carottes et panais rôtis','11,90'],['La tourte','','9,90']]],
+ ['Fish and chips',[['Façon fish and chips','Églefin · panko · écrasé de petits pois · pomme de terre · sauce tartare','13,90'],['Les lasagnes','Carottes · poireaux · comté','9,90'],['Le velouté','','8,90']]],
+ ['Smørrebrød',[['Le smørrebrød','Pain de seigle toasté · crevettes · sauce tartare · concombre · citron','12,90'],['L\'ash de riz et lentilles','Riz basmati · lentilles du Berry · herbes fraîches · carottes · poireaux','9,90'],['Le kuku de choux','','9,90']]],
+ ['Gua bao',[['Le gua bao','Pain bao maison · porc effiloché ou halloumi laqué · pak choï · mayonnaise sriracha','12,90'],['La shakshuka','Tomates · poivrons · œuf · feta · pain','9,90'],['La tourte mac and cheese','','9,90']]],
+ ['Pastrami',[['Le sandwich','Pastrami maison de Black Angus · pickles de céleri · rémoulade danoise · pain de seigle maison','13,90'],['La salade','Petits pois · burrata · menthe · cébettes · citron · croûtons','8,90'],['Le pad thaï','','10,50']]]];
+const menu=$('#menu'),wks=$('#wks');
+function showL(k){const [w,ds]=L[k];menu.innerHTML=`<div class="wk"><span>${k===0?'Le lunch de la semaine':'Une semaine précédente'}</span><span>sur place ou à emporter</span></div>`+ds.map((x,i)=>(i?'<span class="or">ou</span>':'')+`<div class="dish"><div><h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div><span class="disc">${x[2]}€</span></div>`).join('');wks.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k))}
+L.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w[0];b.onclick=()=>showL(i);wks.appendChild(b)});showL(0);
+/* billet */
+let q=2,se='10h30';const tn=$('#tn'),th=$('#th'),tp=$('#tp'),qo=$('#q');
+function upd(){qo.textContent=q;tn.textContent=q;th.textContent=se;tp.textContent=(q*25)+' €'}
+$('#qm').onclick=()=>{q=Math.max(1,q-1);upd()};$('#qp').onclick=()=>{q=Math.min(12,q+1);upd()};
+$('#seance').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#seance').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');se=b.dataset.v;upd()});
+$('#tk').addEventListener('submit',e=>{e.preventDefault();if(!$('#nm').value.trim()||!$('#tl').value.trim()){say('Indiquez votre nom et votre téléphone.');return}say('Merci ! Dans le vrai site, L\'Entracte reçoit votre réservation pour la séance de '+se+'.')});
+upd();
+})();
+</script>
+</body>
+</html>
