@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Boucherie du Hainaut · Boucherie halal, rôtisserie et traiteur à Aulnoye-Aymeries</title>
+<meta name="description" content="Boucherie, charcuterie, rôtisserie et traiteur halal à Aulnoye-Aymeries. Ouvert 7 jours sur 7. Pesez votre commande et préparez votre retrait.">
+<meta name="theme-color" content="#1b2440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour la Boucherie du Hainaut · aucune commande n'est transmise</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Boucherie du Hainaut, accueil">
+    <span class="brand-v" aria-hidden="true">V</span>
+    <span class="brand-t"><b>Boucherie du Hainaut</b><small>Volailles · Rôtisserie · Traiteur</small></span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#balance">La balance</a>
+    <a href="#colis">Les colis</a>
+    <a href="#rotisserie">Rôtisserie</a>
+    <a href="#traiteur">Traiteur</a>
+    <a href="#infos">Infos</a>
+  </nav>
+  <a class="top-tel" href="tel:+33327664323">03 27 66 43 23</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-txt">
+    <p class="hero-status" id="status"><i></i><span>…</span></p>
+    <h1>Boucherie du Hainaut</h1>
+    <p class="hero-sub">Boucherie, charcuterie, rôtisserie et traiteur <strong>halal</strong> à Aulnoye-Aymeries. Une grande vitrine, des viandes découpées sur place, des marinades maison et des poulets qui tournent à la broche.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#balance">Peser ma commande</a>
+      <a class="btn btn-line" href="#colis">Voir les colis</a>
+    </div>
+    <ul class="facts">
+      <li><b>4,8 / 5</b><span>264 avis Google</span></li>
+      <li><b>7 j / 7</b><span>dimanche matin compris</span></li>
+      <li><b>100 %</b><span>halal</span></li>
+    </ul>
+  </div>
+  <figure class="hero-img">
+    <img src="img/hero.webp" alt="La grande vitrine réfrigérée de la Boucherie du Hainaut et son tapis rouge au nom de la boucherie" width="1284" height="1710">
+  </figure>
+</section>
+
+<!-- LA BALANCE -->
+<section class="balance-sec" id="balance">
+  <div class="wrap">
+    <header class="sec-head light">
+      <p class="tag">La balance du comptoir</p>
+      <h2>Posez, pesez, on vous le prépare.</h2>
+      <p>Choisissez un morceau, réglez le poids comme au comptoir : la balance affiche le prix au kilo et ce que vous payez, offres du moment comprises. Ajoutez à votre commande, elle sera prête à retirer.</p>
+    </header>
+
+    <div class="bal-grid">
+      <div class="shelf" role="listbox" aria-label="Morceaux disponibles" id="shelf"></div>
+
+      <div class="scale-col">
+        <div class="scale" id="scale">
+          <div class="tray">
+            <div class="paper" id="paper">
+              <img id="trayImg" src="img/entrecote.webp" alt="">
+              <span class="paper-name" id="trayName">Entrecôte</span>
+            </div>
+          </div>
+          <div class="scale-body">
+            <div class="display">
+              <div class="win"><span class="lbl">Poids kg</span><div class="seg" id="dW"></div></div>
+              <div class="win"><span class="lbl">Prix €/kg</span><div class="seg" id="dP"></div></div>
+              <div class="win big"><span class="lbl">À payer €</span><div class="seg" id="dT"></div></div>
+            </div>
+            <p class="offer" id="offer" aria-live="polite"></p>
+            <div class="weigh" id="weigh">
+              <label for="w" class="sr">Poids en kilos</label>
+              <input type="range" id="w" min="0.1" max="5" step="0.05" value="1">
+              <div class="chips" id="chips">
+                <button data-w="0.25">250 g</button><button data-w="0.5">500 g</button><button data-w="1">1 kg</button><button data-w="2">2 kg</button><button data-w="3">3 kg</button>
+              </div>
+            </div>
+            <button class="btn btn-red add" id="add">Ajouter à ma commande</button>
+            <p class="brandplate">BOUCHERIE DU HAINAUT · AULNOYE-AYMERIES</p>
+          </div>
+        </div>
+
+        <div class="order" id="order" hidden>
+          <h3>Ma commande à retirer</h3>
+          <ul id="lines"></ul>
+          <p class="order-total"><span>Total estimé</span><b id="total">0,00 €</b></p>
+          <form id="form" class="form" novalidate>
+            <div class="row2">
+              <label>Nom<input name="nom" required autocomplete="name"></label>
+              <label>Téléphone<input name="tel" required inputmode="tel" autocomplete="tel"></label>
+            </div>
+            <div class="row2">
+              <label>Jour du retrait<select name="jour" id="jour"></select></label>
+              <label>Créneau<select name="slot" id="slot"></select></label>
+            </div>
+            <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-red" type="submit">Envoyer ma demande</button>
+            <p class="form-note">Démonstration : rien n'est envoyé. Le poids exact est pesé en boutique, les prix affichés sont relevés en vitrine et donnés à titre indicatif.</p>
+            <p class="form-ok" id="ok" hidden></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLIS -->
+<section class="colis-sec" id="colis">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag red">Les colis de la boucherie</p>
+      <h2>Le congélateur rempli, d'un seul passage.</h2>
+      <p>Quatre colis composés par la boucherie. Posez-en un sur la balance pour voir ce qu'il revient au kilo.</p>
+    </header>
+    <div class="colis" id="colisList"></div>
+  </div>
+</section>
+
+<!-- ROTISSERIE -->
+<section class="roti" id="rotisserie">
+  <figure class="roti-img"><img src="img/rotisserie.webp" alt="La rôtisserie de la boucherie, poulets dorés à la broche" loading="lazy" width="960" height="1280"></figure>
+  <div class="roti-txt">
+    <p class="tag red">La Rôtisserie</p>
+    <h2>Ça tourne à la broche toute la journée.</h2>
+    <p>Poulets entiers dorés lentement, cuisses, brochettes et merguez grillées : de quoi repartir avec le repas prêt, encore chaud.</p>
+    <div class="roti-price"><b>10 €</b><span>le poulet rôti entier</span></div>
+    <div class="roti-duo">
+      <img src="img/poulet-roti.webp" alt="Poulets rôtis à la broche" loading="lazy" width="873" height="1000">
+      <img src="img/merguez-grill.webp" alt="Merguez maison en spirale sur la grille" loading="lazy" width="1000" height="750">
+    </div>
+  </div>
+</section>
+
+<!-- TRAITEUR -->
+<section class="traiteur" id="traiteur">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="tag red">Traiteur, marinades &amp; épicerie</p>
+      <h2>Tout le comptoir, pas seulement la viande.</h2>
+    </header>
+    <div class="mosaic">
+      <figure class="m1"><img src="img/brochettes.webp" alt="Brochettes marinées en vitrine" loading="lazy"><figcaption>Brochettes &amp; marinades maison</figcaption></figure>
+      <figure class="m2"><img src="img/cordon.webp" alt="Volaille panée aux épices" loading="lazy"><figcaption>Volailles panées et farcies</figcaption></figure>
+      <figure class="m3"><img src="img/patisseries.webp" alt="Pâtisseries orientales en barquettes" loading="lazy"><figcaption>Pâtisseries orientales</figcaption></figure>
+      <figure class="m4"><img src="img/desserts.webp" alt="Verrines et desserts du traiteur" loading="lazy"><figcaption>Verrines &amp; desserts</figcaption></figure>
+      <figure class="m5"><img src="img/olives.webp" alt="Olives au comptoir" loading="lazy"><figcaption>Olives au détail</figcaption></figure>
+      <figure class="m6"><img src="img/tajines.webp" alt="Tajines en terre cuite à l'épicerie" loading="lazy"><figcaption>Épicerie &amp; tajines</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section class="avis">
+  <div class="wrap avis-in">
+    <div class="avis-score"><b>4,8</b><span>sur 5 · 264 avis Google</span></div>
+    <blockquote>« Propreté, niveau hygiène impeccable. Goût exceptionnel. »<cite>Yassine M., avis Google</cite></blockquote>
+    <blockquote>« Belle boucherie, super, merci et à bientôt. »<cite>Shakhawan O., avis Google</cite></blockquote>
+  </div>
+</section>
+
+<!-- INFOS -->
+<section class="infos" id="infos">
+  <figure class="infos-img"><img src="img/facade.webp" alt="La façade de la Boucherie du Hainaut avec ses drapeaux Boucherie Charcuterie Traiteur et Rôtisserie" width="1195" height="1400"></figure>
+  <div class="infos-txt">
+    <p class="tag red">Nous trouver</p>
+    <h2>Aulnoye-Aymeries</h2>
+    <p class="addr">Rue du Docteur Guersant, 59620 Aulnoye-Aymeries · parking juste devant la boutique.</p>
+    <table class="hours" id="hours">
+      <tr data-d="1"><th>Lundi</th><td>9h – 19h</td></tr>
+      <tr data-d="2"><th>Mardi</th><td>9h – 19h</td></tr>
+      <tr data-d="3"><th>Mercredi</th><td>9h – 19h</td></tr>
+      <tr data-d="4"><th>Jeudi</th><td>9h – 19h</td></tr>
+      <tr data-d="5"><th>Vendredi</th><td>9h – 19h</td></tr>
+      <tr data-d="6"><th>Samedi</th><td>9h – 19h</td></tr>
+      <tr data-d="0"><th>Dimanche</th><td>9h – 13h</td></tr>
+    </table>
+    <div class="infos-cta">
+      <a class="btn btn-red" href="tel:+33327664323">03 27 66 43 23</a>
+      <a class="btn btn-line dark" href="https://www.google.com/maps/search/?api=1&amp;query=Boucherie+du+Hainaut+Aulnoye-Aymeries" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><b>Boucherie du Hainaut</b> · Boucherie · Charcuterie · Rôtisserie · Traiteur · Halal · Aulnoye-Aymeries</p>
+  <p class="small">Maquette proposée par <a href="https://jodevdigital.com" target="_blank" rel="noopener">JoDev Digital</a>. Photos : page Facebook de la boucherie.</p>
+</footer>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
