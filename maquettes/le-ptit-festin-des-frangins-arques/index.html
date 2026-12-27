@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le P'tit Festin des Frangins · Restaurant traditionnel à Arques</title>
+<meta name="description" content="Restaurant traditionnel à connotation bourguignonne, 12F rue Jules Guesde à Arques. Fait maison, produits frais. Formule ouvrier le midi, happy hour le jeudi et le vendredi soir.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#24101d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#24101d;--plum2:#371728;--rose:#b2205f;--rose2:#d9619a;--cream:#f7f1ea;--paper:#fffaf5;--wood:#c8955f;--ink:#1d1418;--muted:#7a6a70;--line:rgba(29,20,24,.13);--yel:#f4c20d;
+--d:'Libre Caslon Display',Georgia,serif;--s:'Albert Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--s);overflow-x:clip}
+::selection{background:var(--rose);color:#fff}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1280px,92vw);margin:0 auto}
+.k{font:600 12.5px/1 var(--s);letter-spacing:.22em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.98;letter-spacing:-.012em}
+h2{font-size:clamp(44px,6.2vw,96px)}
+h2 span,h1 span{color:var(--rose)}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:30px;padding:16px 4vw;color:#fff;transition:background .35s,padding .35s}
+.top.s{background:rgba(36,16,29,.94);backdrop-filter:blur(12px);padding:10px 4vw}
+.badge{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:width .35s,height .35s;flex:none}
+.top.s .badge{width:54px;height:54px}
+.badge img{width:76%;height:auto}
+.top nav{display:flex;gap:30px;margin-left:auto}
+.top nav a{font:600 13px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1}
+.top .cta{font:600 13px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;background:var(--rose);color:#fff;padding:15px 20px;text-decoration:none}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;color:#fff;background:#1a0f14}
+.hero .ph{position:absolute;inset:0;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.hero.r .ph img{transform:none}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,9,15,.78) 0%,rgba(20,9,15,.35) 46%,rgba(20,9,15,0) 70%),linear-gradient(0deg,rgba(20,9,15,.7),rgba(20,9,15,0) 40%)}
+.hero .in{position:absolute;left:4vw;bottom:9vh;z-index:3;max-width:min(760px,60vw)}
+.st{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;padding:11px 15px;border:1px solid rgba(255,255,255,.35);margin-bottom:26px}
+.st i{width:8px;height:8px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 0 4px rgba(255,107,107,.22)}
+.st.on i{background:#6be38a;box-shadow:0 0 0 4px rgba(107,227,138,.22)}
+.hero h1{font-size:clamp(60px,8.4vw,142px)}
+.hero h1 span{color:#ff8fc0;display:block}
+.hero p{font-size:clamp(17px,1.35vw,20px);max-width:44ch;margin:24px 0 34px;color:#f0e4ea}
+.facts{display:flex;gap:44px;flex-wrap:wrap}
+.facts b{display:block;font:400 34px/1 var(--d)}
+.facts span{font-size:13.5px;color:#d9c8d0}
+.hero .dish{position:absolute;right:5vw;bottom:-11vh;width:min(36vw,520px);z-index:4;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45));transform:rotate(-8deg)}
+.hero .tagd{position:absolute;right:5vw;bottom:calc(min(36vw,520px)*.62 - 6vh);z-index:5;font:600 12px/1.4 var(--s);letter-spacing:.18em;text-transform:uppercase;color:#fff;text-align:right}
+/* service */
+.svc{background:var(--plum);color:#f6ecf1;padding:150px 0 130px;position:relative}
+.svc .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7vw;align-items:center}
+.stage{position:relative;aspect-ratio:4/5;height:min(80vh,760px);max-width:100%;justify-self:center;overflow:hidden;background:#3b2a20;touch-action:pan-y;cursor:grab;user-select:none}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .45s ease,opacity .5s ease,transform .45s ease}
+.stage .bg.b{filter:blur(16px) brightness(.72) saturate(.9);transform:scale(1.07)}
+.stage .bg.h{opacity:0}
+.stage .pl{position:absolute;z-index:3;opacity:0;pointer-events:none;will-change:transform}
+.stage .cap{position:absolute;left:22px;bottom:20px;z-index:5;font:600 12px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.stage .num{position:absolute;right:22px;top:20px;z-index:5;font:400 54px/1 var(--d);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.svc .k{color:var(--rose2)}
+.svc h2{margin:20px 0 10px}
+.dname{font:400 clamp(40px,4.4vw,68px)/1.02 var(--d);min-height:2.1em;margin-top:34px}
+.dk{font:600 12.5px/1 var(--s);letter-spacing:.22em;text-transform:uppercase;color:var(--rose2);margin-top:44px}
+.dq{font-size:18px;line-height:1.65;color:#dccbd4;max-width:44ch;margin-top:18px;min-height:6em}
+.dname,.dq,.dk{transition:opacity .35s,transform .35s}
+.fade{opacity:0;transform:translateY(10px)}
+.ctl{display:flex;align-items:center;gap:22px;margin-top:34px}
+.serve{display:inline-flex;align-items:center;gap:14px;background:var(--rose);color:#fff;font:600 13.5px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;padding:19px 26px}
+.serve:hover{background:#c92a6d}
+.dots{display:flex;gap:10px}
+.dots button{width:34px;height:34px;border:1px solid rgba(255,255,255,.3);border-radius:50%;font:600 12px/1 var(--s);color:#cdb9c3}
+.dots button.on{background:#fff;color:var(--plum);border-color:#fff}
+.svc .src{margin-top:30px;font-size:13px;color:#9d8592}
+/* accents */
+.acc{padding:140px 0 120px}
+.acc h2{max-width:14ch}
+.acc .two{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:70px;border-top:1px solid var(--line)}
+.acc .two>div{padding-top:34px}
+.acc .two h3{font-size:40px;margin-bottom:22px}
+.acc ul{list-style:none}
+.acc li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.acc li b{font-weight:600;white-space:nowrap}
+.acc .ph{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:80px}
+.acc .ph figure{position:relative;overflow:hidden}
+.acc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.acc .ph figure:hover img{transform:scale(1.04)}
+.acc figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:14px 20px;font:600 12px/1 var(--s);letter-spacing:.2em;text-transform:uppercase}
+/* midi */
+.midi{background:var(--cream);padding:0 0 130px}
+.tape{height:30px;background:repeating-linear-gradient(-45deg,var(--yel) 0 24px,#151515 24px 48px)}
+.midi .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:7vw;align-items:center;padding-top:120px}
+.midi .big{position:relative}
+.midi .big img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.midi .big .px{position:absolute;right:-28px;top:40px;background:var(--yel);color:#111;padding:22px 24px;font:400 58px/1 var(--d)}
+.midi .big .px small{display:block;font:600 11.5px/1.3 var(--s);letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.midi p.l{color:var(--muted);max-width:44ch;margin:22px 0 40px}
+.fm{list-style:none;border-top:1px solid var(--line)}
+.fm li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.fm b{font:400 44px/1 var(--d)}
+.fm h4{font:600 15px/1.3 var(--s);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.fm span{color:var(--muted);font-size:15.5px}
+.midi .n{font-size:13.5px;color:var(--muted);margin-top:18px}
+.row4{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:110px}
+.row4 img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.row4 h4{font:400 26px/1.1 var(--d);margin-top:16px}
+.row4 p{font-size:14.5px;color:var(--muted);margin-top:6px}
+/* carte */
+.carte{padding:140px 0}
+.carte .hd{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:46px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 13px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;padding:14px 18px;border:1px solid var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.side{display:flex;gap:10px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.side span{font-size:14px;color:var(--muted)}
+.side button{font:600 12.5px/1 var(--s);letter-spacing:.14em;text-transform:uppercase;padding:11px 15px;border-radius:40px;border:1px solid var(--line)}
+.side button.on[data-o=bg]{background:#7c1d33;color:#fff;border-color:#7c1d33}
+.side button.on[data-o=nd]{background:#1f4c78;color:#fff;border-color:#1f4c78}
+.list{columns:2;column-gap:7vw}
+.list h5{column-span:all;font:400 34px/1 var(--d);margin:46px 0 8px;color:var(--rose)}
+.list h5:first-child{margin-top:0}
+.it{break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:15px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.it h4{font:500 18px/1.35 var(--s)}
+.it b{font:400 22px/1.1 var(--d);white-space:nowrap}
+.it em{grid-column:1/-1;font-style:normal;font-size:13.5px;color:var(--muted)}
+.it i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:10px;vertical-align:2px}
+.it i.bg{background:#7c1d33}.it i.nd{background:#1f4c78}
+.list.f .it{opacity:.2}.list.f .it.m{opacity:1}
+.carte .foot{margin-top:34px;font-size:14px;color:var(--muted);max-width:90ch}
+/* soir */
+.soir{background:var(--plum2);color:#f7edf2;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.soir .ph{position:relative;overflow:hidden}
+.soir .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soir .tx{padding:130px 6vw 110px}
+.soir .k{color:var(--rose2)}
+.soir h2{margin:18px 0 26px}
+.soir p{color:#e0ccd6;max-width:46ch}
+.hh{display:flex;gap:26px;align-items:center;margin:40px 0 50px;padding:24px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.hh b{font:400 60px/1 var(--d);white-space:nowrap}
+.hh span{font-size:15px;color:#e0ccd6}
+.soir h3{font-size:34px;margin:34px 0 6px}
+.soir .pr{font:600 12.5px/1.5 var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--rose2);margin-bottom:10px}
+.soir ul{list-style:none;columns:2;column-gap:30px}
+.soir li{break-inside:avoid;padding:9px 0;border-top:1px solid rgba(255,255,255,.13);font-size:15.5px}
+.soir li small{display:block;color:#bba3b0;font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover}
+/* soirées */
+.cal{padding:140px 0}
+.cal .hd{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;margin-bottom:60px}
+.cal .hd p{color:var(--muted);max-width:44ch}
+.months{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid var(--ink)}
+.months div{position:relative;height:150px;border-right:1px solid var(--line);padding-top:14px;text-align:center;font:600 11.5px/1 var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.months div:last-child{border:0}
+.months button{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);font:400 18px/42px var(--d);transition:background .3s,color .3s}
+.months button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.months button.b{left:30%;bottom:66px}.months button.c{left:70%}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin-top:64px;align-items:start}
+.ev .d{font:600 12.5px/1.4 var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.ev h3{font-size:clamp(50px,5.6vw,86px);margin:16px 0 18px}
+.ev .px{font:400 30px/1 var(--d);color:var(--muted)}
+.ev ol{list-style:none;counter-reset:c}
+.ev li{counter-increment:c;display:grid;grid-template-columns:50px 1fr;padding:17px 0;border-bottom:1px solid var(--line);font-size:18.5px}
+.ev li:before{content:counter(c,decimal-leading-zero);font:400 20px/1.3 var(--d);color:var(--rose)}
+/* avis */
+.avis{position:relative;min-height:90vh;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.avis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.avis:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,9,15,.86),rgba(20,9,15,.1) 70%)}
+.avis .in{position:relative;z-index:2;padding-bottom:90px}
+.avis blockquote{font:400 clamp(32px,3.8vw,58px)/1.15 var(--d);max-width:24ch}
+.avis cite{display:block;margin-top:22px;font:600 12.5px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#e6d6dd}
+.nums{display:flex;gap:70px;margin-top:60px;padding-top:30px;border-top:1px solid rgba(255,255,255,.25)}
+.nums b{font:400 58px/1 var(--d)}
+.nums span{display:block;font-size:14px;color:#dccbd3;margin-top:6px;max-width:26ch}
+/* résa */
+.resa{background:var(--cream);padding:140px 0}
+.resa .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw}
+.hours{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours li.t{font-weight:600;color:var(--rose)}
+.alert{margin-top:24px;padding:16px 18px;background:var(--paper);border-left:3px solid var(--rose);font-size:15px;color:var(--muted)}
+form{background:var(--paper);padding:46px 46px 40px;box-shadow:0 30px 80px rgba(36,16,29,.08)}
+form .r{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+form label{display:block;margin-bottom:24px}
+form label>span{display:block;font:600 12px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+form input,form select,form textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(29,20,24,.3);font:400 18px/1.4 var(--s);color:var(--ink);padding:8px 0;border-radius:0;-webkit-appearance:none;appearance:none}
+form input:focus,form select:focus,form textarea:focus{outline:0;border-color:var(--rose)}
+.svs{display:flex;gap:8px;flex-wrap:wrap}
+.svs button{border:1px solid rgba(29,20,24,.25);padding:12px 15px;font:600 13px/1 var(--s);letter-spacing:.1em}
+.svs button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.svs button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.msg{font-size:14.5px;color:var(--rose);min-height:22px;margin:-8px 0 16px}
+.send{width:100%;background:var(--plum);color:#fff;font:600 14px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;padding:21px}
+.send:hover{background:var(--rose)}
+.demo{font-size:12.5px;color:var(--muted);margin-top:12px}
+/* footer */
+footer{background:var(--plum);color:#dcc9d2;padding:100px 0 44px;overflow:hidden}
+footer .big{font:400 clamp(60px,11.6vw,200px)/.9 var(--d);color:#fff;letter-spacing:-.02em}
+footer .big span{color:var(--rose2)}
+footer .row{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:5vw;margin-top:70px;padding-top:40px;border-top:1px solid rgba(255,255,255,.15);font-size:15px}
+footer .row .badge{width:96px;height:96px}
+footer .row b{display:block;font:600 12px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+footer .mini{margin-top:56px;font-size:12.5px;color:#9a8390}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,150%);background:#fff;color:var(--ink);padding:16px 22px;z-index:90;max-width:min(520px,92vw);font-size:15px;box-shadow:0 20px 60px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;visibility:hidden}
+.toast.v{transform:translate(-50%,0);visibility:visible}
+.mbar{display:none}
+@media (max-width:900px){
+ body{font-size:16px}
+ .top{padding:10px 5vw}.top nav{display:none}.badge{width:56px;height:56px}.top.s .badge{width:46px;height:46px}.top .cta{margin-left:auto;padding:13px 15px;font-size:12px}
+ .hero .ph img{object-position:36% 50%}
+ .hero .ph:after{background:linear-gradient(0deg,rgba(20,9,15,.92) 8%,rgba(20,9,15,.5) 52%,rgba(20,9,15,.15) 80%)}
+ .hero .in{max-width:none;right:5vw;left:5vw;bottom:110px}
+ .hero .dish,.hero .tagd{display:none}
+ .facts{gap:26px}.facts b{font-size:27px}
+ .svc,.acc,.carte,.cal,.resa{padding:90px 0}
+ .svc .grid,.midi .grid,.ev,.resa .grid,.acc .two,.cal .hd{grid-template-columns:1fr;gap:40px}
+ .dname{margin-top:10px;min-height:0}.dk{margin-top:0}.dq{min-height:0}
+ .ctl{flex-wrap:wrap}
+ .acc .ph{grid-template-columns:1fr}
+ .midi .grid{padding-top:80px}.midi .big .px{right:12px;top:12px;font-size:42px;padding:16px 18px}
+ .fm li{grid-template-columns:110px 1fr;gap:16px}.fm b{font-size:34px}
+ .row4{grid-template-columns:1fr 1fr;margin-top:70px}
+ .carte .hd{grid-template-columns:1fr}
+ .list{columns:1}
+ .soir{grid-template-columns:1fr}.soir .ph{height:72vh}.soir .tx{padding:80px 5vw}.soir ul{columns:1}
+ .hh b{font-size:44px}
+ .months{grid-template-columns:repeat(6,1fr)}.months div{height:120px}.months div:nth-child(-n+6){border-bottom:1px solid var(--line)}.months div:nth-child(6){border-right:0}
+ .months button{width:36px;height:36px;font-size:15px;line-height:34px}.months button.b{left:50%;bottom:58px}.months button.c{left:50%;bottom:18px}
+ .nums{gap:30px;flex-wrap:wrap}.nums b{font-size:44px}
+ form{padding:30px 22px}form .r{grid-template-columns:1fr}
+ footer .row{grid-template-columns:1fr;gap:26px}
+ .stage{height:auto;width:100%}
+ .avis:after{background:linear-gradient(0deg,rgba(20,9,15,.94) 35%,rgba(20,9,15,.45))}
+ .avis>img{object-position:50% 0}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--plum);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{text-align:center;padding:17px 0;font:600 13px/1 var(--s);letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none}
+ .mbar a+a{background:var(--rose)}
+ footer{padding-bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+ <a class="badge" href="#" aria-label="Accueil"><img src="img/logo.png" alt="Le P'tit Festin des Frangins"></a>
+ <nav><a href="#service">Les fêtes</a><a href="#midi">Le midi</a><a href="#carte">La carte</a><a href="#soir">Le soir</a><a href="#soirees">Les soirées</a></nav>
+ <a class="cta" href="#resa">Réserver</a>
+</header>
+
+<section class="hero" id="hero">
+ <div class="ph"><img src="img/p099.webp" alt="La salle du P'tit Festin des Frangins : le comptoir, les ampoules et le mur rose"></div>
+ <div class="in">
+  <div class="st" id="st"><i></i><span>…</span></div>
+  <h1>Le P'tit Festin <span>des Frangins</span></h1>
+  <p>Un restaurant traditionnel à connotation bourguignonne, rue Jules Guesde à Arques. Tout est fait maison, avec des produits frais.</p>
+  <div class="facts">
+   <div><b>4,9</b><span>sur Google, 169 avis</span></div>
+   <div><b>100 %</b><span>recommandent sur Facebook</span></div>
+   <div><b>03 21 39 60 77</b><span>pour réserver</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="svc" id="service">
+ <div class="w grid">
+  <div class="stage" id="stage">
+   <img class="bg" id="bgA" src="img/p060.webp" alt="">
+   <img class="bg h" id="bgB" src="img/p062.webp" alt="">
+   <img class="pl" id="plOut" alt="">
+   <img class="pl" id="plIn" alt="">
+   <div class="num" id="num">01</div>
+   <div class="cap">Glissez pour servir</div>
+  </div>
+  <div>
+   <div class="k">Le service des fêtes</div>
+   <h2>Cinq assiettes, <span>une seule table.</span></h2>
+   <div class="dk" id="dk">Entrée</div>
+   <div class="dname" id="dn">Foie gras de canard maison</div>
+   <p class="dq" id="dq"></p>
+   <div class="ctl"><button class="serve" id="sv">Servir le plat suivant <span aria-hidden="true">→</span></button><div class="dots" id="dots"></div></div>
+   <p class="src">Les cinq photos ont été prises par le restaurant au même coin de table. Textes tirés de leurs publications de décembre.</p>
+  </div>
+ </div>
+</section>
+
+<section class="acc">
+ <div class="w">
+  <div class="k" style="color:var(--rose)">La cuisine</div>
+  <h2 style="margin-top:20px">Le Nord à table, <span>l'accent de la Bourgogne.</span></h2>
+  <div class="two">
+   <div><h3>Côté Bourgogne</h3><ul><li>Escargots de Bourgogne, par 6 ou par 12<b>6,50 €</b></li><li>Poire pochée à la dijonnaise<b>5,50 €</b></li><li>Bourgogne Hautes-Côtes de Beaune 2023<b>7,50 €</b></li><li>Kir cassis, mûre ou pêche<b>5,00 €</b></li></ul></div>
+   <div><h3>Côté Nord</h3><ul><li>Poulet au Maroilles<b>15,90 €</b></li><li>Carbonade flamande<b>15,50 €</b></li><li>L'Anosteké blonde, 33 cl<b>5,50 €</b></li><li>Picon bière, 25 cl<b>4,50 €</b></li></ul></div>
+  </div>
+  <div class="ph">
+   <figure><img src="img/poire.webp" alt="Poire pochée à la dijonnaise et sa boule de glace" loading="lazy" style="aspect-ratio:5/4"><figcaption>Poire pochée à la dijonnaise</figcaption></figure>
+   <figure><img src="img/p045.webp" alt="Ficelle picarde gratinée" loading="lazy" style="aspect-ratio:5/4;object-position:50% 62%"><figcaption>Ficelle picarde, plat du jour</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="midi" id="midi">
+ <div class="tape" aria-hidden="true"></div>
+ <div class="w">
+  <div class="grid">
+   <div class="big"><img src="img/p017.webp" alt="Burger, frites maison et salade sur planche" loading="lazy"><div class="px">9,90 €<small>Le plat seul, le midi</small></div></div>
+   <div>
+    <div class="k" style="color:var(--rose)">Du lundi au samedi, 12 h – 15 h</div>
+    <h2 style="margin-top:20px">Le midi, <span>spécial chantier.</span></h2>
+    <p class="l">La formule ouvrier, uniquement le midi. Pensez à réserver, ou venez directement.</p>
+    <ul class="fm">
+     <li><b>9,90 €</b><div><h4>Le plat seul</h4><span>3 œufs sur le plat et frites maison, ou jambon braisé sauce madère et frites maison.</span></div></li>
+     <li><b>12,50 €</b><div><h4>Formule avec boisson</h4><span>Votre plat et une boisson au choix : bière 25 cl ou soda.</span></div></li>
+     <li><b>15,00 €</b><div><h4>Formule complète</h4><span>Plat, boisson et dessert (mousse au chocolat ou 2 boules de glace). Le café est offert.</span></div></li>
+    </ul>
+    <p class="n">D'après leur affiche « Spécial chantier ». La carte est servie aussi le midi.</p>
+   </div>
+  </div>
+  <div class="row4">
+   <div><img src="img/p073.webp" alt="Burger, frites et bière" loading="lazy"><h4>Le burger</h4><p>« Un véritable feu d’artifice de saveurs », avec des produits frais.</p></div>
+   <div><img src="img/cote.webp" alt="Côte de bœuf limousine sur planche" loading="lazy"><h4>Côte de bœuf limousine</h4><p>Française, de race limousine, aux suggestions du jour.</p></div>
+   <div><img src="img/p094.webp" alt="Planche de charcuterie et fromage" loading="lazy"><h4>Les planches</h4><p>Charcuterie et fromages, à composer à 2 ou à 4.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="carte" id="carte">
+ <div class="w">
+  <div class="hd"><div><div class="k" style="color:var(--rose)">La carte d'hiver</div><h2 style="margin-top:20px">À la carte.</h2></div>
+   <div class="tabs" id="tabs"><button class="on" data-t="manger">Cuisine</button><button data-t="vins">Vins</button><button data-t="bar">Bières et bar</button></div></div>
+  <div class="side" id="side"><span>Repérer :</span><button data-o="bg">Bourgogne</button><button data-o="nd">Nord</button></div>
+  <div class="list" id="list"></div>
+  <p class="foot">Garnitures : riz, frites, salade, écrasé de pommes de terre, haricots verts. Sauces : poivre, échalotes, maroilles, gribiche, beurre maître d'hôtel. Supplément garniture 2,00 €, supplément sauce 1,00 €. Bières pression : voir l'ardoise.</p>
+ </div>
+</section>
+
+<section class="soir" id="soir">
+ <div class="ph"><img src="img/p096.webp" alt="Croquettes et bière Triple Secret des Moines" loading="lazy"></div>
+ <div class="tx">
+  <div class="k">Jeudi et vendredi soir</div>
+  <h2>Le soir, <span style="color:var(--rose2)">on prend son temps.</span></h2>
+  <p>Entre amis, collègues ou en famille, autour d'une planche, d'une pinsa et d'une bonne bière. Le jeudi de 19 h à 22 h, le vendredi jusqu'à 23 h.</p>
+  <div class="hh"><b>19 h – 22 h</b><span>Happy hour tous les jeudis et vendredis.</span></div>
+  <h3>Planches à composer</h3><div class="pr">2 pers., 3 choix · 8,90 € — 4 pers., 5 choix · 13,90 €</div>
+  <ul><li>Fromages<small>Triple Karmeliet, Goudale, comté, chèvre, maroilles</small></li><li>Charcuteries<small>Jambon cru, jambon blanc, terrine, rillettes, saucisson à l'ail, fuet</small></li><li>Croquettes<small>Cheddar, maroilles</small></li><li>Saucissons, 5 €<small>Nature, comté ou beaufort, noisette ou noix</small></li></ul>
+  <h3>Pinsa, 7,50 €</h3>
+  <ul><li>Italienne<small>Sauce tomate, mozzarella, basilic</small></li><li>Picante<small>Tomate, chorizo, poivron, mozzarella</small></li><li>Mortadella<small>Crème, pesto pistache, mortadella</small></li><li>3 fromages<small>Crème, chèvre, mozzarella, maroilles</small></li></ul>
+ </div>
+</section>
+<div class="strip"><img src="img/p066.webp" alt="Pavlova poire et caramel" loading="lazy" style="object-position:50% 62%"><img src="img/p062.webp" alt="Saumon gravlax" loading="lazy" style="object-position:50% 60%"><img src="img/p093.webp" alt="Planche au soleil" loading="lazy"></div>
+
+<section class="cal" id="soirees">
+ <div class="w">
+  <div class="hd"><div><div class="k" style="color:var(--rose)">2026</div><h2 style="margin-top:20px">Une année <span>de soirées.</span></h2></div><p>Chaque saison a sa soirée à thème, avec un menu unique. Voici celles de l'année, reprises de leurs affiches.</p></div>
+  <div class="months" id="mo"></div>
+  <div class="ev" id="ev"></div>
+ </div>
+</section>
+
+<section class="avis">
+ <img src="img/facade.webp" alt="La façade du restaurant, rue Jules Guesde" loading="lazy" style="object-position:50% 30%">
+ <div class="w in">
+  <blockquote>« Supers plats, bon rapport qualité prix, tout ce que l'on recherche. »</blockquote>
+  <cite>Louise D., sur Facebook</cite>
+  <div class="nums"><div><b>4,9</b><span>sur 5 sur Google, avec 169 avis</span></div><div><b>100 %</b><span>de recommandations sur Facebook (22 avis)</span></div><div><b>1,6 K</b><span>abonnés. « Très bon accueil, je recommande. » Lily V.</span></div></div>
+ </div>
+</section>
+
+<section class="resa" id="resa">
+ <div class="w grid">
+  <div>
+   <div class="k" style="color:var(--rose)">12F rue Jules Guesde, Arques</div>
+   <h2 style="margin-top:20px">Réserver <span>une table.</span></h2>
+   <ul class="hours" id="hours"></ul>
+   <p class="alert">Fermé pour Noël du jeudi 24 décembre au soir au samedi 26 décembre inclus.</p>
+  </div>
+  <form id="fm" novalidate>
+   <div class="r">
+    <label><span>Date</span><input type="date" id="fd"></label>
+    <label><span>Couverts</span><select id="fp"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>Plus de 10</option></select></label>
+   </div>
+   <label><span>Service</span><div class="svs" id="svs"><button type="button" data-s="12">Midi · 12 h</button><button type="button" data-s="13">Midi · 13 h</button><button type="button" data-s="19">Soir · 19 h</button><button type="button" data-s="20.5">Soir · 20 h 30</button></div></label>
+   <p class="msg" id="mg"></p>
+   <div class="r">
+    <label><span>Nom</span><input id="fn" autocomplete="name"></label>
+    <label><span>Téléphone</span><input id="ft" type="tel" autocomplete="tel" inputmode="tel"></label>
+   </div>
+   <label><span>Une précision ?</span><textarea id="fx" rows="2" placeholder="Anniversaire, allergie, chaise haute…"></textarea></label>
+   <button class="send" type="submit">Demander la table</button>
+   <p class="demo">Démo : rien n'est envoyé depuis cette page.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <div class="big">Le P'tit Festin<br><span>des Frangins</span></div>
+  <div class="row">
+   <div class="badge"><img src="img/logo.png" alt=""></div>
+   <div><b>Adresse</b>12F rue Jules Guesde<br>62510 Arques</div>
+   <div><b>Réservation</b><a href="tel:+33321396077">03 21 39 60 77</a><br>leptitfestindesfrangins@gmail.com</div>
+   <div><b>Suivre</b>Facebook : Le P'tit Festin des Frangins<br>Instagram : lep'titfestindesfrangins</div>
+  </div>
+  <p class="mini">Maquette réalisée par JoDev Digital avec les photos et les textes publiés par le restaurant.</p>
+ </div>
+</footer>
+<div class="mbar"><a href="tel:+33321396077">Appeler</a><a href="#resa">Réserver</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('s',scrollY>40),{passive:true});
+requestAnimationFrame(()=>$('#hero').classList.add('r'));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),4200)};
+/* heure de Paris */
+const P=(()=>{const f=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',weekday:'short',hour12:false}).formatToParts(new Date());const g=k=>f.find(x=>x.type===k).value;return {y:+g('year'),m:+g('month'),d:+g('day'),h:+g('hour')%24,mi:+g('minute'),wd:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'].indexOf(g('weekday'))}})();
+const SV={0:[],1:[[12,15]],2:[[12,15]],3:[[12,15]],4:[[12,15],[19,22]],5:[[12,15],[19,23]],6:[[12,15]]};
+const closed=(y,m,d,h)=>{const k=y*1e4+m*100+d;return (k===20261224&&h>=15)||k===20261225||k===20261226};
+const DN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+{const t=P.h+P.mi/60;let open=false,txt='';
+if(!closed(P.y,P.m,P.d,P.h))for(const [a,b] of SV[P.wd])if(t>=a&&t<b){open=true;txt='Ouvert · jusqu’à '+b+' h'}
+if(!open){const now=Date.UTC(P.y,P.m-1,P.d);for(let i=0;i<9&&!txt;i++){const x=new Date(now+i*864e5),wd=x.getUTCDay();for(const [a] of SV[wd]){if(i===0&&a<=t)continue;if(closed(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate(),a))continue;txt='Fermé · on rouvre '+(i===0?'aujourd’hui':i===1?'demain':DN[wd])+' à '+a+' h';break}}}
+$('#st').classList.toggle('on',open);$('#st span').textContent=txt}
+const H=[['Lundi','12 h – 15 h'],['Mardi','12 h – 15 h'],['Mercredi','12 h – 15 h'],['Jeudi','12 h – 15 h · 19 h – 22 h'],['Vendredi','12 h – 15 h · 19 h – 23 h'],['Samedi','12 h – 15 h'],['Dimanche','Fermé']];
+$('#hours').innerHTML=H.map((r,i)=>'<li class="'+((i+1)%7===P.wd?'t':'')+'"><span>'+r[0]+'</span><span>'+r[1]+'</span></li>').join('');
+
+/* le service : l'assiette part, la suivante arrive sur la même table */
+const D=[
+ {k:'p060',c:'Entrée',n:'Foie gras de canard maison',q:'« L’incontournable des fêtes : le foie gras de canard, accompagné d’un chutney de clémentines. Un foie gras fait maison, qui vous promet onctuosité et subtilité. »',b:[15.65,14,72.96,79.19]},
+ {k:'p062',c:'Entrée',n:'Saumon gravlax',q:'« Si on vous dit repas de fêtes, à quelle entrée pensez-vous ? Le saumon gravlax : du poisson frais, cuit au sel, accompagné d’une onctueuse mousse. »',b:[5.83,27.48,87.69,64.22]},
+ {k:'p061',c:'Plat',n:'Magret de canard IGP Sud-Ouest',q:'« Le magret de canard IGP Sud-Ouest, accompagné de ses pommes de terre grenaille et de sa sauce belzébuth. Des produits frais et de qualité. »',b:[0,19.56,100,64.96]},
+ {k:'p064',c:'Plat',n:'Risotto de Saint-Jacques, morilles et girolles',q:'« Un plat authentique du restaurant, revisité pour les fêtes : notre risotto de Saint-Jacques, morilles et girolles. »',b:[0,20.22,100,70]},
+ {k:'p066',c:'Dessert',n:'Pavlova poire et caramel',q:'« On met les petits plats dans les grands en cette période de fêtes : notre merveilleuse pavlova poire et caramel. »',b:[0,45.93,100,49.11]}];
+D.forEach(d=>{const i=new Image();i.src='img/'+d.k+'-plat.webp';const j=new Image();j.src='img/'+d.k+'.webp'});
+const bgA=$('#bgA'),bgB=$('#bgB'),po=$('#plOut'),pi=$('#plIn'),dots=$('#dots');let cur=0,busy=false,front=bgA,back=bgB;
+dots.innerHTML=D.map((d,i)=>'<button aria-label="'+d.n+'">'+(i+1)+'</button>').join('');const db=$$('#dots button');
+const place=(el,d)=>{el.src='img/'+d.k+'-plat.webp';el.style.left=d.b[0]+'%';el.style.top=d.b[1]+'%';el.style.width=d.b[2]+'%';el.style.height=d.b[3]+'%'};
+const text=d=>{const els=[$('#dk'),$('#dn'),$('#dq')];els.forEach(e=>e.classList.add('fade'));setTimeout(()=>{$('#dk').textContent=d.c;$('#dn').textContent=d.n;$('#dq').textContent=d.q;els.forEach(e=>e.classList.remove('fade'))},330)};
+const sync=n=>{db.forEach((b,i)=>b.classList.toggle('on',i===n));$('#num').textContent='0'+(n+1);$('#sv').firstChild.textContent=n===4?'Recommencer le service ':'Servir le plat suivant '};
+const ease=t=>1-Math.pow(1-t,3),easeIn=t=>t*t*t;
+const anim=(el,dur,fn,done)=>{const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/dur);fn(t);t<1?requestAnimationFrame(f):done&&done()};requestAnimationFrame(f)};
+const go=(n,dir=1)=>{n=(n+5)%5;if(busy||n===cur)return;busy=true;const a=D[cur],b=D[n];
+ place(po,a);po.style.opacity=1;po.style.transform='none';front.classList.add('b');
+ back.src='img/'+b.k+'.webp';back.classList.add('b');
+ place(pi,b);pi.style.opacity=1;pi.style.transform='translateX('+(dir*115)+'%) rotate('+(dir*9)+'deg)';
+ text(b);sync(n);
+ anim(po,620,t=>{const e=easeIn(t);po.style.transform='translateX('+(-dir*120*e)+'%) rotate('+(-dir*10*e)+'deg)'},()=>{po.style.opacity=0});
+ setTimeout(()=>{back.classList.remove('h');front.classList.add('h')},260);
+ setTimeout(()=>anim(pi,900,t=>{const e=ease(t);const o=1-e;pi.style.transform='translateX('+(dir*115*o)+'%) rotate('+(dir*9*o)+'deg) scale('+(1+.04*Math.sin(Math.PI*t))+')'},()=>{
+   back.classList.remove('b');setTimeout(()=>{pi.style.opacity=0;front.classList.remove('b');[front,back]=[back,front];cur=n;busy=false},460)}),180);
+};
+$('#dq').textContent=D[0].q;sync(0);
+$('#sv').onclick=()=>go(cur+1);db.forEach((b,i)=>b.onclick=()=>go(i,i>cur?1:-1));
+const st=$('#stage');let sx=null;st.addEventListener('pointerdown',e=>sx=e.clientX);st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>36)go(cur+(e.clientX<sx?1:-1),e.clientX<sx?1:-1);sx=null});
+let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.45}).observe($('#service'));
+addEventListener('keydown',e=>{if(!vis)return;if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
+
+/* carte */
+const C={manger:[['Entrées'],['Velouté de chou-fleur','5,50 €'],['Cromesquis de camembert','5,60 €'],['Œufs durs mayonnaise','3,90 €'],['Escargots de Bourgogne','6,50 € · 10,90 €','par 6 ou par 12','bg'],['Bouillon de cheveux d’ange','3,50 €'],['Terrine de campagne et cornichons','4,90 €'],
+['Plats'],['Poulet au Maroilles','15,90 €','','nd'],['Carbonade flamande','15,50 €','','nd'],['Pot-au-feu à l’ancienne, sauce gribiche','15,90 €'],['Coquillettes à la truffe façon risotto','14,50 €'],['Gratin de chou-fleur','13,90 €'],['Criée du jour, sauce chorizo et poivron','15,50 €'],['Pièce du boucher (± 200 g)','18,90 €'],
+['Desserts'],['Crumble pomme et kiwi, sorbet pomme','5,50 €'],['Poire pochée à la dijonnaise','5,50 €','leur spécialité bourguignonne','bg'],['Pavlova poire et caramel','6,50 €'],['Soupe d’agrumes','5,50 €'],['Brioche perdue pomme et caramel, glace vanille','6,50 €'],['Café ou thé gourmand','6,50 €'],['Irish gourmand','9,50 €']],
+vins:[['Rouges'],['Bordeaux, IGP Merlot','4,50 € · 20,00 €','12,5 cl · 75 cl'],['Côtes du Rhône, Caprice Antoine','5,50 € · 24,00 €'],['Bordeaux, Cheval Quancard Réserve','6,50 € · 29,00 €'],['Bourgogne, Hautes-Côtes de Beaune 2023','7,50 € · 35,00 €','','bg'],
+['Blancs'],['IGP Chardonnay, sec','4,00 € · 16,50 €'],['Côtes de Gascogne UBY n°3, sec','5,00 € · 23,00 €'],['Côtes de Gascogne UBY n°4, moelleux','6,00 € · 28,00 €'],['Monbazillac Château Ramon 2022','7,00 € · 35,00 €'],
+['Rosés et bulles'],['IGP Grenache','4,00 € · 17,50 €'],['IGP Méditerranée Pur Gris','4,50 € · 21,00 €'],['Veuve de Lalande','4,50 € · 20,00 €'],['Champagne Mumm, la coupe','8,00 €']],
+bar:[['Bières bouteilles'],['L’Anosteké blonde 33 cl, 8°','5,50 €','','nd'],['L’Anosteké IPA 33 cl, 6°','5,00 €','','nd'],['Triple Secret des Moines brune 33 cl','5,00 €','','nd'],['Paix Dieu 33 cl, 10°','7,50 €','','nd'],['Goudale Rubis 25 cl','4,80 €','','nd'],['Goudale zéro, originale ou citron','4,50 €','','nd'],
+['Apéritifs'],['Kir cassis, mûre ou pêche','5,00 €','','bg'],['Kir pétillant','6,00 €','','bg'],['Picon bière 25 cl · 50 cl','4,50 € · 7,00 €','','nd'],['Picon vin blanc 25 cl · 50 cl','5,00 € · 9,00 €'],['Punch antillais maison 20 cl','6,00 €'],
+['Cocktails et mocktails'],['Mojito, piña colada, sex on the beach, basil smash, Aperol spritz','8,50 €'],['Virgin mojito, Bora Bora, Coucher de soleil','6,50 €'],
+['Spiritueux'],['Whiskys : J&B, Jack Daniel’s, Chivas 12 ans','5,00 € à 8,00 €'],['Rhums : Havana, Diplomatico, Bumbu','3,50 € à 7,00 €'],['Gins : Monsieur Gaston, Generous, Hendrick’s','5,50 € à 8,00 €']]};
+let tab='manger',orig=null;
+const draw=()=>{const L=$('#list');L.innerHTML=C[tab].map(r=>r.length===1?'<h5>'+r[0]+'</h5>':'<div class="it'+(orig&&r[3]===orig?' m':'')+'"><h4>'+r[0]+(r[3]?'<i class="'+r[3]+'" title="'+(r[3]==='bg'?'Bourgogne':'Nord')+'"></i>':'')+'</h4><b>'+r[1]+'</b>'+(r[2]?'<em>'+r[2]+'</em>':'')+'</div>').join('');L.classList.toggle('f',!!orig)};
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));tab=b.dataset.t;draw()});
+$$('#side button').forEach(b=>b.onclick=()=>{orig=orig===b.dataset.o?null:b.dataset.o;$$('#side button').forEach(x=>x.classList.toggle('on',x.dataset.o===orig));draw()});draw();
+
+/* soirées */
+const E=[{m:3,d:'Vendredi 6 et samedi 7 mars, au soir',t:'Soirée italienne',p:'Menu unique, 25 €',l:['Une coupe de prosecco ou un soda italien','Pinsa tomate, mozzarella et basilic','Lasagne bolognaise et salade','Tiramisu']},
+{m:3,c:1,d:'Mardi 17 mars',t:'Saint-Patrick',p:'Menu, 25 €',l:['Croquettes de cheddar','Burger à l’effiloché de porc à la Guinness, ou burger au poulet pané sauce Guinness','Cheese-cake coulis caramel, ou Irish apple crumble cake','Toutes les pintes à 5 €, jeu concours sur place']},
+{m:4,d:'Vendredi 17 et samedi 18 avril, au soir',t:'Soirée antillaise',p:'28 €',l:['Punch, avec ou sans alcool','Accras de morue','Rougail saucisses, achards de légumes et riz','Ananas rôti au rhum et sorbet banane']},
+{m:5,d:'Vendredi 22 et samedi 23 mai, au soir',t:'Soirée USA',p:'28 €',l:['Cocktail Manhattan ou Dr Pepper','Onion rings','Ribs et curly fries','Cheese-cake façon Reese’s, aussi sans cacahuète']},
+{m:7,d:'Vendredi 3 et samedi 4 juillet, au soir',t:'Soirée espagnole',p:'25 €',l:['Sangria, avec ou sans alcool','Salmorejo','Paëlla','Duo de leche frita']},
+{m:11,d:'Un jeudi de novembre',t:'Soirée Beaujolais',p:'',l:['1 bouteille achetée, 1 planche apéritive offerte','2 verres achetés, 1 saucisson offert']}];
+const MN=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+$('#mo').innerHTML=MN.map((n,i)=>'<div>'+n+E.map((e,k)=>e.m===i+1?'<button class="'+(e.c?'c':(E.some(x=>x.m===e.m&&x.c)?'b':''))+'" data-k="'+k+'" aria-label="'+e.t+'">'+(k+1)+'</button>':'').join('')+'</div>').join('');
+const show=k=>{const e=E[k];$$('#mo button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('#ev').innerHTML='<div><div class="d">'+e.d+'</div><h3>'+e.t+'</h3>'+(e.p?'<div class="px">'+e.p+'</div>':'')+'</div><ol>'+e.l.map(x=>'<li>'+x+'</li>').join('')+'</ol>'};
+$$('#mo button').forEach(b=>b.onclick=()=>show(+b.dataset.k));show(0);
+
+/* réservation (démo) */
+const fd=$('#fd'),mg=$('#mg'),pad=n=>String(n).padStart(2,'0');fd.min=P.y+'-'+pad(P.m)+'-'+pad(P.d);let svc=null;
+const upd=()=>{let msg='';const v=fd.value;$$('#svs button').forEach(b=>{let ok=true;if(v){const [y,m,d]=v.split('-').map(Number),wd=new Date(Date.UTC(y,m-1,d)).getUTCDay(),h=+b.dataset.s;ok=SV[wd].some(([a,c])=>h>=a&&h<c)&&!closed(y,m,d,h);if(wd===0)msg='Le restaurant est fermé le dimanche.';else if(closed(y,m,d,12))msg='Fermé pour Noël ce jour-là.';else if(!SV[wd][1])msg='Le soir, on vous accueille le jeudi et le vendredi.'}b.disabled=!ok;if(!ok&&b.classList.contains('on')){b.classList.remove('on');svc=null}});if($('#fp').value==='Plus de 10')msg='Au-delà de 10 couverts, appelez le 03 21 39 60 77.';mg.textContent=msg};
+fd.onchange=upd;$('#fp').onchange=upd;$$('#svs button').forEach(b=>b.onclick=()=>{$$('#svs button').forEach(x=>x.classList.toggle('on',x===b));svc=b.dataset.s});
+$('#fm').onsubmit=e=>{e.preventDefault();if(!fd.value||!svc)return toast('Choisissez une date et un service.');if($('#fp').value==='Plus de 10')return toast('Pour plus de 10 couverts, appelez le 03 21 39 60 77.');if(!$('#fn').value.trim()||$('#ft').value.replace(/\D/g,'').length<10)return toast('Indiquez votre nom et un numéro de téléphone.');toast('Démo : la demande serait envoyée au restaurant, qui vous rappelle pour confirmer.');e.target.reset();svc=null;$$('#svs button').forEach(x=>{x.classList.remove('on');x.disabled=false});mg.textContent=''};
+})();
+</script>
+</body>
+</html>
