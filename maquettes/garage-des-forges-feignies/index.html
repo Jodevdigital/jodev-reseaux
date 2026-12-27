@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Garage des Forges · Entretien et réparation toutes marques à Feignies</title>
+<meta name="description" content="Garage des Forges, 37 rue des Forges à Feignies : entretien, vidange, freins, pneus, diagnostic et passage au contrôle technique, toutes marques. Ouvrez votre carnet d'entretien en ligne.">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,600;0,700;1,600;1,800&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour le Garage des Forges · aucun message n'est transmis</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Garage des Forges, accueil"><img src="img/logo.png" alt="Garage des Forges" width="640" height="153"></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#carnet">Le carnet</a>
+    <a href="#atelier">L'atelier</a>
+    <a href="#ponts">Sous nos ponts</a>
+    <a href="#avis">Avis</a>
+    <a href="#infos">Infos</a>
+  </nav>
+  <a class="top-rdv" href="#rdv">Rendez-vous</a>
+</header>
+
+<main>
+<section class="hero">
+  <img class="hero-img" src="img/hero.webp" alt="L'atelier du Garage des Forges, deux voitures levées sur les ponts" width="2000" height="1500">
+  <div class="hero-in">
+    <p class="status" id="status"><i></i><span>…</span></p>
+    <h1>Entretien et réparation <em>toutes marques</em> à Feignies</h1>
+    <p class="hero-sub">Un garage de famille rue des Forges : Marc à l'atelier, Alexia à l'accueil. De la citadine au camping-car, en passant par les anciennes que vous ne confiez pas à n'importe qui.</p>
+    <div class="hero-cta">
+      <a class="btn btn-y" href="#carnet">Ouvrir mon carnet d'entretien</a>
+      <a class="btn btn-ghost" href="tel:+33635290615">06 35 29 06 15</a>
+    </div>
+    <ul class="facts">
+      <li><b>4,9</b><span>sur 5 · 46 avis Google</span></li>
+      <li><b>2</b><span>ponts élévateurs de 4 t</span></li>
+      <li><b>Devis</b><span>gratuit</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="carnet-sec" id="carnet">
+  <div class="sec-head">
+    <p class="kick">Le carnet d'entretien</p>
+    <h2>Dites-nous ce que vous roulez, on vous dit ce qu'il faut regarder.</h2>
+    <p class="lede">Trois réglages, et le carnet se remplit comme à l'atelier, avec le tampon du garage. Ce sont des repères généraux : chaque véhicule a ses préconisations constructeur, Marc les vérifie avec vous.</p>
+  </div>
+
+  <div class="book" id="book">
+    <div class="page page-l">
+      <p class="pg-title">Votre véhicule</p>
+      <fieldset class="types">
+        <legend>Type de véhicule</legend>
+        <label><input type="radio" name="type" value="citadine" checked><img src="img/c3.webp" alt=""><span>Citadine</span></label>
+        <label><input type="radio" name="type" value="familiale"><img src="img/megane.webp" alt=""><span>Familiale</span></label>
+        <label><input type="radio" name="type" value="sportive"><img src="img/m2.webp" alt=""><span>Sportive</span></label>
+        <label><input type="radio" name="type" value="ancienne"><img src="img/504a.webp" alt=""><span>Ancienne</span></label>
+        <label><input type="radio" name="type" value="camping"><img src="img/camping.webp" alt=""><span>Camping-car</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="year">Première mise en circulation</label>
+        <div class="readout"><output id="yearOut">2016</output><small id="ageOut">10 ans</small></div>
+        <input type="range" id="year" min="1965" max="2026" value="2016">
+      </div>
+
+      <div class="field">
+        <label for="km">Kilométrage au compteur</label>
+        <div class="odo" id="odo" aria-hidden="true"></div>
+        <input type="range" id="km" min="0" max="300000" step="5000" value="95000" aria-describedby="odo">
+      </div>
+
+      <fieldset class="seg">
+        <legend>Dernière vidange</legend>
+        <label><input type="radio" name="vid" value="0"><span>Moins d'un an</span></label>
+        <label><input type="radio" name="vid" value="1"><span>1 à 2 ans</span></label>
+        <label><input type="radio" name="vid" value="2"><span>Plus de 2 ans</span></label>
+        <label><input type="radio" name="vid" value="9" checked><span>Je ne sais plus</span></label>
+      </fieldset>
+    </div>
+
+    <div class="page page-r">
+      <p class="pg-title">Entretiens et réparations</p>
+      <div class="tbl" role="table" aria-label="Points d'entretien">
+        <div class="tr th" role="row"><span role="columnheader">Opération</span><span role="columnheader">Repère</span><span role="columnheader">Cachet</span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="foot">
+        <div class="bigstamp" aria-hidden="true">
+          <svg viewBox="0 0 220 220"><defs><path id="circ" d="M110,110 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+            <g filter="url(#ink)"><circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="110" cy="110" r="64" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <text font-size="19" font-weight="700" letter-spacing="3"><textPath href="#circ">GARAGE DES FORGES · 59750 FEIGNIES ·</textPath></text>
+            <text x="110" y="104" text-anchor="middle" font-size="15" font-weight="700">37 RUE DES</text><text x="110" y="124" text-anchor="middle" font-size="15" font-weight="700">FORGES</text><text x="110" y="146" text-anchor="middle" font-size="10" letter-spacing="1">06 35 29 06 15</text></g></svg>
+        </div>
+        <div class="foot-txt">
+          <p id="sum">…</p>
+          <a class="btn btn-dark" href="#rdv" id="toRdv">Prendre rendez-vous pour ces points</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+</section>
+
+<section class="atelier" id="atelier">
+  <figure class="at-img"><img src="img/atelier.webp" alt="L'atelier vide : ponts bleus, mur jaune et anthracite, établi" loading="lazy" width="2000" height="1500"></figure>
+  <div class="at-txt">
+    <p class="kick">L'atelier</p>
+    <h2>Un garage construit de leurs mains.</h2>
+    <p>Le Garage des Forges a ouvert en janvier 2021, au 37 rue des Forges, à quelques mètres de la maison de Marc et Alexia Fourleignie. Marc a monté lui-même près de 80 % du bâtiment : la dalle, la charpente, l'électricité. Puis il a équipé l'atelier de deux ponts élévateurs qui portent chacun jusqu'à 4 tonnes.</p>
+    <p>Marc vient de la mécanique générale et des engins, Alexia tient l'accueil et les papiers. Vous parlez à ceux qui réparent, et les avis le disent tous : ils prennent le temps d'expliquer.</p>
+    <p class="src">D'après L'Observateur, édition de la Sambre, 30 avril 2021.</p>
+    <div class="at-duo">
+      <figure><img src="img/pneus.webp" alt="Démonte-pneu et équilibreuse" loading="lazy"><figcaption>Montage et équilibrage</figcaption></figure>
+      <figure><img src="img/equil.webp" alt="Roue sur l'équilibreuse" loading="lazy"><figcaption>Réparation de crevaison</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="sec-head"><p class="kick">Ce qu'on fait</p><h2>Tout l'entretien, sous le même toit.</h2></div>
+  <ol class="sv">
+    <li><b>Pneus</b><span>Montage, équilibrage, valves, réparation de crevaison, vente de pneus.</span></li>
+    <li><b>Vidange et révision</b><span>Huile moteur, liquide de frein, liquide de refroidissement, filtres.</span></li>
+    <li><b>Mécanique et entretien</b><span>Freinage, démarrage et batterie, direction et suspension, éclairage, échappement.</span></li>
+    <li><b>Diagnostic électronique</b><span>Un voyant allumé ? On branche la valise et on vous explique ce qu'elle dit.</span></li>
+    <li><b>Pièces et pneus</b><span>Vente de pièces, pour votre voiture ou pour celle que vous restaurez.</span></li>
+    <li><b>Contrôle technique</b><span>On prépare le véhicule et on s'occupe du passage au contrôle.</span></li>
+  </ol>
+</section>
+
+<section class="ponts" id="ponts">
+  <div class="sec-head row">
+    <div><p class="kick">Sous nos ponts</p><h2>Ce qui est passé à l'atelier.</h2></div>
+    <div class="chips" role="group" aria-label="Filtrer les véhicules">
+      <button class="on" data-f="all">Tout</button><button data-f="old">Anciennes</button><button data-f="sport">Sportives</button><button data-f="day">Au quotidien</button><button data-f="big">Utilitaires et camping-cars</button>
+    </div>
+  </div>
+  <div class="wall" id="wall">
+    <figure data-c="old"><img src="img/504a.webp" alt="" loading="lazy"><figcaption>Peugeot 504 coupé</figcaption></figure>
+    <figure data-c="sport"><img src="img/m4.webp" alt="" loading="lazy"><figcaption>BMW M4 et Alpine A110</figcaption></figure>
+    <figure data-c="old"><img src="img/alpine.webp" alt="" loading="lazy"><figcaption>Alpine A310</figcaption></figure>
+    <figure data-c="big"><img src="img/camping.webp" alt="" loading="lazy"><figcaption>Un camping-car sur le pont</figcaption></figure>
+    <figure data-c="old"><img src="img/mini.webp" alt="" loading="lazy"><figcaption>Mini</figcaption></figure>
+    <figure data-c="day"><img src="img/c3c.webp" alt="" loading="lazy"><figcaption>Citroën C3</figcaption></figure>
+    <figure data-c="old"><img src="img/moteur.webp" alt="" loading="lazy"><figcaption>Sous le capot de la 504</figcaption></figure>
+    <figure data-c="sport"><img src="img/yaris.webp" alt="" loading="lazy"><figcaption>Toyota GR Yaris</figcaption></figure>
+    <figure data-c="old"><img src="img/jensen.webp" alt="" loading="lazy"><figcaption>Jensen Interceptor</figcaption></figure>
+    <figure data-c="day"><img src="img/fiat.webp" alt="" loading="lazy"><figcaption>Fiat 500</figcaption></figure>
+    <figure data-c="old"><img src="img/mg2.webp" alt="" loading="lazy"><figcaption>MGB GT</figcaption></figure>
+    <figure data-c="sport"><img src="img/jag.webp" alt="" loading="lazy"><figcaption>Jaguar XF</figcaption></figure>
+    <figure data-c="big"><img src="img/van.webp" alt="" loading="lazy"><figcaption>Un fourgon levé</figcaption></figure>
+    <figure data-c="old"><img src="img/cuir.webp" alt="" loading="lazy"><figcaption>L'habitacle de la 504</figcaption></figure>
+    <figure data-c="day"><img src="img/megane.webp" alt="" loading="lazy"><figcaption>Renault Mégane Estate</figcaption></figure>
+    <figure data-c="sport"><img src="img/cayenne.webp" alt="" loading="lazy"><figcaption>Porsche Cayenne</figcaption></figure>
+    <figure data-c="old"><img src="img/alpine2.webp" alt="" loading="lazy"><figcaption>Alpine A310, côté moteur</figcaption></figure>
+    <figure data-c="day"><img src="img/c3b.webp" alt="" loading="lazy"><figcaption>Citroën C3</figcaption></figure>
+    <figure data-c="big"><img src="img/mb.webp" alt="" loading="lazy"><figcaption>Un 4x4 sur le pont</figcaption></figure>
+    <figure data-c="sport"><img src="img/pug.webp" alt="" loading="lazy"><figcaption>Peugeot 508</figcaption></figure>
+    <figure data-c="old"><img src="img/mini2.webp" alt="" loading="lazy"><figcaption>Mini</figcaption></figure>
+    <figure data-c="day"><img src="img/c3.webp" alt="" loading="lazy"><figcaption>Citroën C3</figcaption></figure>
+    <figure data-c="old"><img src="img/mg.webp" alt="" loading="lazy"><figcaption>MGB GT</figcaption></figure>
+    <figure data-c="sport"><img src="img/m2.webp" alt="" loading="lazy"><figcaption>BMW M2</figcaption></figure>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="sec-head"><p class="kick">Avis Google</p><h2><b>4,9</b> sur 5, 46 avis. Un mot revient : honnête.</h2></div>
+  <div class="av">
+    <blockquote><p>« Très professionnel, à l'écoute du client et surtout une honnêteté irréprochable. Merci Marc et Alexia. »</p><cite>David L.</cite></blockquote>
+    <blockquote class="w"><p>« Cela fait quelques années que j'effectue mes entretiens et autres interventions sur mes différents véhicules chez Garage des Forges, et je n'ai jamais été déçu. Toujours prêts à aider, à prendre le temps d'écouter et à trouver une solution au moindre problème. »</p><cite>Kevin M.</cite></blockquote>
+    <blockquote><p>« Le meilleur garage que je connais ! Honnête et professionnel ! Je donne mes véhicules en toute confiance ! »</p><cite>Valene M.</cite></blockquote>
+    <blockquote><p>« Ce n'est pas juste un garage, c'est une famille bienveillante et toujours disponible. »</p><cite>Anita D.</cite></blockquote>
+    <blockquote><p>« Au top ! Toujours arrangeant et pro, je recommande. »</p><cite>Louis L.</cite></blockquote>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="inf-l">
+    <p class="kick">Infos pratiques</p>
+    <h2>37 rue des Forges, Feignies</h2>
+    <p class="addr">59750 Feignies<br><a href="tel:+33635290615">06 35 29 06 15</a><br><a href="mailto:sasgaragedesforges@gmail.com">sasgaragedesforges@gmail.com</a></p>
+    <a class="btn btn-y" href="https://www.google.com/maps/search/?api=1&query=Garage+des+Forges+37+rue+des+Forges+59750+Feignies" target="_blank" rel="noopener">Itinéraire</a>
+    <p class="conges" id="conges" hidden></p>
+  </div>
+  <div class="inf-r">
+    <table class="hours" id="hours" aria-label="Horaires d'ouverture"></table>
+  </div>
+</section>
+
+<section class="rdv" id="rdv">
+  <div class="rdv-in">
+    <p class="kick">Rendez-vous et devis</p>
+    <h2>Le devis est gratuit. Dites-nous ce qui ne va pas.</h2>
+    <form id="form" novalidate>
+      <div class="g2">
+        <label>Nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone ou e-mail<input name="contact" required></label>
+      </div>
+      <div class="g2">
+        <label>Véhicule<input name="vehicule" id="fVeh" placeholder="Marque, modèle, année"></label>
+        <label>Jour souhaité<select name="jour" id="fJour"></select></label>
+      </div>
+      <label>Ce que vous souhaitez faire<textarea name="msg" id="fMsg" rows="5" placeholder="Vidange, bruit au freinage, voyant moteur…"></textarea></label>
+      <button class="btn btn-y" type="submit">Envoyer la demande</button>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <img src="img/logo.png" alt="Garage des Forges" width="640" height="153" loading="lazy">
+  <p>SAS Garage des Forges · 37 rue des Forges, 59750 Feignies · SIRET 889 711 024 00014 · RCS Valenciennes</p>
+  <p class="mk">Maquette réalisée par JoDev Digital</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
