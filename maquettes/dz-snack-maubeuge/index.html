@@ -3,85 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DZ Snack · Maubeuge · Burgers, tacos, galettes, spécialités géantes</title>
+<title>DZ Snack · Maubeuge · Burgers, tacos, spécialités géantes</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="DZ Snack, 408 rue d'Hautmont à Maubeuge : formules, tacos, galettes, burgers et spécialités géantes. Ouvert 7j/7, sur place, à emporter, en livraison.">
-<meta name="theme-color" content="#173d3b">
+<meta name="description" content="DZ Snack, 408 rue d'Hautmont à Maubeuge : burgers pain noir ou pain doré, spécialités géantes, tacos, galettes. Ouvert 7j/7 jusqu'à 23h.">
+<meta name="theme-color" content="#0b0909">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="demo">Maquette de démonstration réalisée par JoDev Digital pour DZ Snack</div>
 <header class="top">
-  <a class="brand" href="#">DZ<b>Snack</b></a>
-  <nav aria-label="Menu"><a href="#comptoir">Commander</a><a href="#geants">Les géants</a><a href="#carte">La carte</a><a href="#infos">Horaires</a></nav>
+  <a class="brand" href="#"><b>DZ</b> Snack</a>
+  <nav aria-label="Menu"><a href="#geants">Les géants</a><a href="#carte">La carte</a><a href="#infos">Horaires</a></nav>
   <a class="tel" href="tel:+33668759392">06 68 75 93 92</a>
 </header>
 
-<section class="hero">
-  <div class="h-top">
+<section class="hero" id="hero" data-pain="noir">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="h-txt">
     <p class="status" id="status"><i></i><span>Horaires</span></p>
     <h1>Le goût de l'authentique,<br><em>version street food.</em></h1>
-    <p class="sub">Formules, tacos, galettes et spécialités géantes · 408 rue d'Hautmont, Maubeuge · 7j/7</p>
+    <div class="switch" role="radiogroup" aria-label="Choisir le pain">
+      <button type="button" role="radio" aria-checked="true" data-p="noir"><i class="dot n"></i>Pain noir</button>
+      <button type="button" role="radio" aria-checked="false" data-p="dore"><i class="dot d"></i>Pain doré</button>
+    </div>
+    <p class="sub">Burgers généreux, spécialités géantes, tacos et galettes. Rue d'Hautmont à Maubeuge, 7 jours sur 7.</p>
+    <div class="cta"><a class="btn" href="tel:+33668759392">Commander</a><a class="btn line" href="#geants">Voir les géants</a></div>
   </div>
-  <div class="trio">
-    <figure><img src="img/g1.webp" alt="Burger géant au steak, œuf et poulet pané" width="900" height="1200" fetchpriority="high"></figure>
-    <figure><img src="img/g2.webp" alt="Burger géant double étage avec œuf et fromage" width="900" height="1200" fetchpriority="high"></figure>
-    <figure><img src="img/g3.webp" alt="Burger géant avec galette de pommes de terre et double fromage" width="900" height="1200" fetchpriority="high"></figure>
-  </div>
-</section>
-
-<section class="comptoir" id="comptoir">
-  <div class="c-ph">
-    <img id="fImg" src="img/f-tacos.webp" alt="" width="1200" height="1600">
-    <p class="price"><b id="fPrice">8</b><span>€</span></p>
-  </div>
-  <div class="c-ui">
-    <p class="kick">Au comptoir</p>
-    <h2>Une formule, ta viande, c'est parti.</h2>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Formules"></div>
-    <p class="hint" id="hint">Choisis jusqu'à 1 viande</p>
-    <div class="meats" id="meats"></div>
-    <label class="frites"><input type="checkbox" id="fr"><span>Frites en plus <em>+ 4 €</em></span></label>
-    <div class="recap"><p id="recap">Tacos 1 viande</p><a class="btn" id="call" href="tel:+33668759392">Commander par téléphone</a></div>
-    <p class="note">Démonstration : la commande se fait par téléphone, le site prépare ce que tu vas dire.</p>
+  <div class="h-burger" id="burger">
+    <img class="b-noir" src="img/noir.webp" alt="Burger au pain noir, steak, œuf et cheddar fondu" width="1131" height="1034" fetchpriority="high">
+    <img class="b-dore" src="img/dore.webp" alt="Burger au pain doré, double étage, œuf et fromage" width="1083" height="1256">
+    <div class="shadow" aria-hidden="true"></div>
   </div>
 </section>
 
 <section class="geants" id="geants">
-  <div class="g-head"><p class="kick">Les spécialités géantes</p><h2>Six géants. Un seul plateau suffit.</h2></div>
-  <div class="g-wrap">
-    <figure class="g-ph"><img src="img/noir.webp" alt="Burger au pain noir, steak, œuf et cheddar fondu" width="1170" height="1560"></figure>
-    <ol class="g-list">
-      <li><div><h3>Le 800G</h3><p>Pain rond, 2 steaks de poulet, 1 steak de bœuf, galette de pommes de terre, œuf, double fromage</p></div><b>15 €</b></li>
-      <li><div><h3>Le XXL</h3><p>Pain rond, steak de bœuf, steak de poulet, œuf, double fromage</p></div><b>12 €</b></li>
-      <li><div><h3>Le Monstre</h3><p>Steak de bœuf, tenders, galette de pommes de terre, fromage</p></div><b>12 €</b></li>
-      <li><div><h3>Le Burger géant</h3><p>Steak de bœuf, steak de poulet, galette de pommes de terre, œuf, double fromage</p></div><b>11 €</b></li>
-      <li><div><h3>Le Tropical</h3><p>Pita, brochette de poulet, galette de pommes de terre, fromage, crudités, sauce blanche</p></div><b>11 €</b></li>
-      <li><div><h3>Le DZ</h3><p>Steak de bœuf, cordon bleu, galette de pommes de terre, œuf, double fromage</p></div><b>11 €</b></li>
-    </ol>
+  <div class="g-row">
+    <figure class="g-cut"><img src="img/dore2.webp" alt="Burger géant au pain doré avec galette de pommes de terre, œuf et double fromage" width="1090" height="1175"></figure>
+    <div class="g-txt">
+      <p class="kick">Les spécialités géantes</p>
+      <h2>Faits pour les grosses faims.</h2>
+      <ol class="g-list">
+        <li><div><h3>Le 800G</h3><p>Pain rond, 2 steaks de poulet, 1 steak de bœuf, galette de pommes de terre, œuf, double fromage</p></div><b>15 €</b></li>
+        <li><div><h3>Le XXL</h3><p>Pain rond, steak de bœuf, steak de poulet, œuf, double fromage</p></div><b>12 €</b></li>
+        <li><div><h3>Le Monstre</h3><p>Steak de bœuf, tenders, galette de pommes de terre, fromage</p></div><b>12 €</b></li>
+      </ol>
+    </div>
   </div>
+  <div class="g-row rev">
+    <figure class="g-cut"><img src="img/noir2.webp" alt="Burger au pain noir garni de cheddar fondu" width="1044" height="881"></figure>
+    <div class="g-txt">
+      <ol class="g-list">
+        <li><div><h3>Le Burger géant</h3><p>Steak de bœuf, steak de poulet, galette de pommes de terre, œuf, double fromage</p></div><b>11 €</b></li>
+        <li><div><h3>Le Tropical</h3><p>Pita, brochette de poulet, galette de pommes de terre, fromage, crudités, sauce blanche</p></div><b>11 €</b></li>
+        <li><div><h3>Le DZ</h3><p>Steak de bœuf, cordon bleu, galette de pommes de terre, œuf, double fromage</p></div><b>11 €</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="duo">
+  <figure><img src="img/tacos.webp" alt="Tacos coupé, garni de poulet et sauce fromagère, avec frites" width="1200" height="1600"><figcaption><b>Tacos</b>1, 2 ou 3 viandes · 8 / 12 / 15 €</figcaption></figure>
+  <figure><img src="img/assiette.webp" alt="Assiette de viande, crudités et sauce" width="1200" height="1600"><figcaption><b>Assiette</b>Viande au choix, crudités, frites · 10 €</figcaption></figure>
 </section>
 
 <section class="carte" id="carte">
-  <div class="k-col">
-    <p class="kick">La carte</p>
-    <h2>Nos formules</h2>
+  <div class="k-head"><p class="kick">La carte</p><h2>Formules et viandes au choix</h2></div>
+  <div class="k-cols">
     <div class="menu">
-      <p><b>Sandwich</b><i></i><em>6 €</em></p><p><b>Américain</b><i></i><em>7,50 €</em></p><p><b>Galette</b><i></i><em>7,50 €</em></p><p><b>Panini</b><i></i><em>7,50 €</em></p><p><b>Hamburger</b><i></i><em>7,50 €</em></p><p><b>Faluche</b><i></i><em>8 €</em></p><p><b>Assiette</b><i></i><em>10 €</em></p><p><b>Tacos 1 viande</b><i></i><em>8 €</em></p><p><b>Tacos 2 viandes</b><i></i><em>12 €</em></p><p><b>Tacos 3 viandes</b><i></i><em>15 €</em></p>
+      <p><b>Sandwich</b><i></i><em>6 €</em></p><p><b>Américain</b><i></i><em>7,50 €</em></p><p><b>Galette</b><i></i><em>7,50 €</em></p><p><b>Panini</b><i></i><em>7,50 €</em></p><p><b>Hamburger</b><i></i><em>7,50 €</em></p><p><b>Faluche</b><i></i><em>8 €</em></p><p><b>Assiette</b><i></i><em>10 €</em></p><p><b>Tacos 1 viande</b><i></i><em>8 €</em></p><p><b>Tacos 2 viandes</b><i></i><em>12 €</em></p><p><b>Tacos 3 viandes</b><i></i><em>15 €</em></p><p><b>Menu enfant</b><i></i><em>6 €</em></p>
+    </div>
+    <div>
+      <h3>Viandes au choix</h3>
+      <p class="meats">Brochette de bœuf · Brochette de dinde · Mixte de bœuf · Mixte de dinde · Chicken chika · Steak de poulet · Steak de dinde · Steak haché · Double steak haché (+2 €) · Tenders x5 · Cordon bleu · Merguez · Fricadelle · Mexicanos · Nuggets x5 · Poully croc · Fish · Pita</p>
+      <h3>Suppléments</h3>
+      <div class="menu sm"><p><b>Frites</b><i></i><em>4 €</em></p><p><b>Viande seule</b><i></i><em>3 €</em></p><p><b>Sauce, œuf, galette de pommes de terre</b><i></i><em>1 €</em></p><p><b>Sticks mozza ou bites cheddar x5</b><i></i><em>3 €</em></p></div>
     </div>
   </div>
-  <div class="k-col">
-    <h3>Suppléments</h3>
-    <div class="menu"><p><b>Frites</b><i></i><em>4 €</em></p><p><b>Viande seule</b><i></i><em>3 €</em></p><p><b>Sauce, œuf, galette de pommes de terre</b><i></i><em>1 €</em></p><p><b>Sticks mozza ou bites cheddar x5</b><i></i><em>3 €</em></p></div>
-    <div class="kid"><h3>Menu enfant</h3><p>Viande, frites, sauce et boisson</p><b>6 €</b></div>
-  </div>
-</section>
-
-<section class="full">
-  <img src="img/frites.webp" alt="Frites dorées et burger servis sur le plateau" width="1400" height="1867">
-  <div class="f-in"><h2>Sur place, à emporter ou livré.</h2></div>
 </section>
 
 <section class="avis">
@@ -92,15 +91,15 @@
 </section>
 
 <section class="infos" id="infos">
-  <figure><img src="img/salle.webp" alt="La salle de DZ Snack, murs vert et jaune" width="1152" height="1640"></figure>
   <div class="i-txt">
-    <p class="kick">Nous trouver</p>
+    <p class="kick">Sur place, à emporter, en livraison</p>
     <h2>408 rue d'Hautmont, Maubeuge</h2>
     <table class="hours"><tbody id="hours"></tbody></table>
     <div class="cta"><a class="btn" href="tel:+33668759392">06 68 75 93 92</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=DZ+Snack+408+rue+d%27Hautmont+59600+Maubeuge" target="_blank" rel="noopener">Itinéraire</a></div>
   </div>
+  <figure><img src="img/salle.webp" alt="La salle de DZ Snack" width="1152" height="1640"></figure>
 </section>
 <footer class="foot">DZ Snack · 408 rue d'Hautmont, 59600 Maubeuge · <a href="https://www.facebook.com/profile.php?id=61576525607870" target="_blank" rel="noopener">Facebook</a><br><small>Maquette réalisée par JoDev Digital. Photos : DZ Snack.</small></footer>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
