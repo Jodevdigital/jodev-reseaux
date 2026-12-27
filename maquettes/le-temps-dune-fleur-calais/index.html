@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Le Temps d'une Fleur · Artisan fleuriste à Calais</title>
+<meta name="description" content="Le Temps d'une Fleur, artisan fleuriste à Calais depuis 2015 : bouquets, compositions, mariages, deuils, vitrines de saison. 30 boulevard de l'Égalité.">
+<meta name="theme-color" content="#151313">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#151313;--ink2:#1f1c1c;--wall:#f2efeb;--wall2:#e8e3dd;--mag:#b8237a;--mag2:#d9549f;--line:rgba(21,19,19,.14);--flap:#1c1a1a;--flapt:#f6efe2;--amber:#f0b54a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--mag);color:#fff}
+:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.01em;line-height:1.02}
+.wrap{width:min(1320px,92vw);margin:0 auto}
+.lbl{font:600 11px/1 "Hanken Grotesk";letter-spacing:.18em;text-transform:uppercase}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4vw;color:#fff;transition:background .35s,color .35s,padding .35s}
+.top.solid{background:rgba(242,239,235,.94);backdrop-filter:blur(10px);color:var(--ink);padding:12px 4vw;border-bottom:1px solid var(--line)}
+.brand{font:500 22px/1 "Bodoni Moda",serif;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font:600 9.5px/1 "Hanken Grotesk";letter-spacing:.32em;margin-top:5px;opacity:.75}
+.top nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.88}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.pill{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 "Hanken Grotesk";letter-spacing:.06em;padding:10px 14px;border-radius:100px;background:rgba(0,0,0,.42);color:#fff;white-space:nowrap}
+.top.solid .pill{background:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7bd88f;box-shadow:0 0 0 0 rgba(123,216,143,.6);animation:pulse 2s infinite}
+.dot.off{background:#e46a6a;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(123,216,143,0)}100%{box-shadow:0 0 0 0 rgba(123,216,143,0)}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#111}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 48%,rgba(0,0,0,.78) 100%)}
+.hero-in{position:absolute;left:4vw;right:4vw;bottom:6vh;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero h1{font-size:clamp(54px,8.6vw,138px);line-height:.92}
+.hero p.sub{margin-top:22px;font-size:clamp(16px,1.35vw,20px);max-width:620px;opacity:.94}
+.hero .side{text-align:right;font-size:14px;line-height:1.7;opacity:.9}
+.hero .side b{font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:16px 24px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+.cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);margin-left:10px}
+.cta:hover{background:var(--mag);color:#fff}
+
+/* intro */
+.intro{padding:120px 0 90px}
+.intro .q{font:400 clamp(30px,3.6vw,54px)/1.14 "Bodoni Moda",serif;max-width:1080px}
+.intro .q em{font-style:normal;color:var(--mag)}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.facts div{padding:22px 18px 0 0}
+.facts b{display:block;font:400 34px/1 "Bodoni Moda",serif}
+.facts span{display:block;margin-top:10px;font-size:13.5px;opacity:.7;line-height:1.45}
+
+/* departures */
+.dep{background:var(--ink);color:var(--flapt);padding:110px 0 120px;position:relative}
+.dep-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px}
+.dep-head h2{font-size:clamp(42px,5.4vw,86px);max-width:820px}
+.dep-head p{max-width:420px;opacity:.78;font-size:16px}
+.board{background:#0d0c0c;border:1px solid #2a2626;border-radius:6px;padding:22px 22px 14px;box-shadow:inset 0 2px 30px rgba(0,0,0,.6)}
+.board-top{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 "IBM Plex Mono";letter-spacing:.2em;color:var(--amber);padding:0 4px 16px;border-bottom:1px solid #262222}
+.board-top .clock{color:var(--flapt)}
+.rows{list-style:none}
+.row{display:grid;grid-template-columns:170px 220px 1fr 140px;align-items:center;gap:22px;padding:12px 4px;border-bottom:1px solid #1e1b1b;cursor:pointer;text-align:left;width:100%;transition:background .2s}
+.row:hover{background:#151313}
+.row[aria-pressed="true"]{background:#1a1717}
+.row[aria-pressed="true"] .st{color:#7bd88f}
+.flaps{display:flex;gap:2px;flex-wrap:nowrap}
+.f{position:relative;width:.78em;height:1.28em;background:var(--flap);border-radius:2px;color:var(--flapt);font:600 clamp(13px,1.35vw,19px)/1.28em "IBM Plex Mono",monospace;text-align:center;overflow:hidden;box-shadow:inset 0 -1px 0 rgba(255,255,255,.04)}
+.f:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
+.f.flip{animation:fl .07s linear}
+@keyframes fl{0%{transform:scaleY(1)}50%{transform:scaleY(.15);filter:brightness(.6)}100%{transform:scaleY(1)}}
+.row .when .f{color:var(--amber)}
+.st{font:600 12px/1 "IBM Plex Mono";letter-spacing:.12em;color:#8b8380;text-align:right}
+.big{margin-top:28px;display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:stretch}
+.glass{position:relative;border:14px solid #222020;border-bottom-width:22px;border-radius:3px;overflow:hidden;background:#000;aspect-ratio:16/10;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #3a3535}
+.glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .55s ease,opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.glass img.fog{filter:blur(14px) brightness(.62) saturate(.6);transform:scale(1.04)}
+.glass img.hid{opacity:0}
+.glass .refl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 58%,rgba(255,255,255,.07) 70%,rgba(255,255,255,0) 82%);mix-blend-mode:screen}
+.glass .glare{position:absolute;width:60%;height:160%;top:-30%;left:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 48%,rgba(255,255,255,.04) 56%,rgba(255,255,255,0) 70%);mix-blend-mode:screen;will-change:transform}
+.glass .sill{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+.info{display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid #2a2626;padding-top:22px}
+.info .lbl{color:var(--amber)}
+.info h3{font-size:clamp(30px,2.8vw,44px);margin:14px 0 18px;color:#fff}
+.info p{opacity:.84;font-size:16px;line-height:1.65}
+.info .src{margin-top:18px;font-size:12.5px;opacity:.55}
+.info .nav{display:flex;gap:10px;margin-top:26px}
+.info .nav button{border:1px solid #3a3434;padding:12px 16px;font:600 12px/1 "IBM Plex Mono";letter-spacing:.1em;color:var(--flapt)}
+.info .nav button:hover{background:var(--flapt);color:var(--ink)}
+
+/* wall */
+.wall{padding:120px 0 110px;overflow:hidden}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:38px}
+.sec-h h2{font-size:clamp(42px,5vw,80px)}
+.sec-h p{max-width:440px;opacity:.75}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{padding:10px 16px;border:1px solid var(--line);border-radius:100px;font-size:14px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.strip{display:flex;gap:0;cursor:grab;user-select:none;touch-action:pan-y;will-change:transform}
+.strip.drag{cursor:grabbing}
+.tile{flex:0 0 auto;width:clamp(240px,23vw,340px);position:relative;transition:opacity .35s,width .45s cubic-bezier(.2,.7,.2,1)}
+.tile img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none}
+.tile figcaption{padding:12px 14px 0 0;font-size:13.5px;line-height:1.45;opacity:.78;min-height:3.2em}
+.tile.out{opacity:0;width:0;overflow:hidden}
+.drag-hint{margin-top:22px;font-size:13px;opacity:.55}
+
+/* moments */
+.mom{padding:40px 0 120px}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.mlist ol{list-style:none;border-top:1px solid var(--line)}
+.mlist li button{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:baseline;width:100%;padding:24px 0;border-bottom:1px solid var(--line);text-align:left}
+.mlist li button .n{font:500 13px "IBM Plex Mono";opacity:.5}
+.mlist li button .t{font:400 clamp(26px,2.5vw,38px)/1.1 "Bodoni Moda",serif}
+.mlist li button .a{font-size:13px;opacity:.55}
+.mlist li button[aria-selected="true"] .t{color:var(--mag)}
+.mlist li .d{display:none;padding:0 0 22px 56px;font-size:15.5px;opacity:.82;max-width:560px}
+.mlist li button[aria-selected="true"]+.d{display:block}
+.mph{position:sticky;top:100px;aspect-ratio:4/5;overflow:hidden;background:var(--wall2)}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+
+/* boutique */
+.shop{background:var(--wall2);padding:120px 0}
+.mosaic{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:330px 330px;gap:10px}
+.mosaic figure{position:relative;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* étoiles band */
+.stars{background:var(--mag);color:#fff;padding:54px 0}
+.stars .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.stars h3{font-size:clamp(28px,3vw,44px)}
+.stars p{opacity:.9;margin-top:10px;max-width:620px}
+.sday{display:flex;gap:10px}
+.sday span{width:62px;height:76px;border:1px solid rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px/1.3 "IBM Plex Mono";text-align:center}
+.sday span b{font:400 26px/1 "Bodoni Moda",serif}
+.sday span.on{background:#fff;color:var(--mag);border-color:#fff}
+.sday span.past{opacity:.5}
+
+/* order */
+.order{padding:120px 0}
+.ord{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
+.ord h2{font-size:clamp(42px,4.8vw,76px)}
+.ord .lead{margin-top:20px;opacity:.78;max-width:460px}
+.ord .hours{margin-top:40px;border-top:1px solid var(--line)}
+.ord .hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ord .hours div.today{font-weight:600;color:var(--mag)}
+form{display:grid;gap:22px}
+fieldset{border:0}
+legend{margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;padding:11px 16px;border:1px solid var(--line);border-radius:100px;font-size:14.5px;cursor:pointer}
+.opts input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts input:focus-visible+span{outline:2px solid var(--mag);outline-offset:2px}
+.opts input:disabled+span{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld label{display:block;margin-bottom:8px}
+.fld input,.fld textarea{width:100%;padding:14px 0;border:0;border-bottom:1px solid rgba(21,19,19,.35);background:transparent;font:inherit;color:inherit;border-radius:0}
+.fld textarea{resize:vertical;min-height:76px}
+.fld input:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--mag)}
+.slots-note{font-size:13px;opacity:.6;margin-top:8px}
+.send{justify-self:start;padding:17px 28px;background:var(--ink);color:#fff;font-weight:600;border-radius:2px}
+.send:hover{background:var(--mag)}
+.demo{font-size:12.5px;opacity:.55}
+
+footer{background:var(--ink);color:#e9e2da;padding:90px 0 40px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font:600 11px/1 "Hanken Grotesk";letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin-bottom:18px}
+footer p,footer a{font-size:15px;line-height:1.8;text-decoration:none}
+footer .name{font:400 clamp(44px,7vw,112px)/.9 "Bodoni Moda",serif;margin-top:80px;letter-spacing:-.02em;color:#fff}
+footer .legal{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid #2b2727;font-size:12.5px;opacity:.55}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:16px 22px;border-radius:3px;font-size:14.5px;opacity:0;visibility:hidden;transition:.35s;z-index:80;max-width:90vw;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mbar{display:none}
+
+@media (max-width:980px){
+  .top nav{display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero .side{text-align:left}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div{padding-bottom:18px}
+  .dep-head,.sec-h{flex-direction:column;align-items:start}
+  .row{grid-template-columns:1fr;gap:8px;padding:14px 4px}
+  .row .st{text-align:left}
+  .row .dest .f{font-size:13px}
+  .big{grid-template-columns:1fr}
+  .mlist{grid-template-columns:1fr}
+  .mph{position:relative;top:0;order:-1;aspect-ratio:4/3}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:240px 200px 200px}
+  .mosaic figure:first-child{grid-column:span 2;grid-row:auto}
+  .stars .wrap{grid-template-columns:1fr}
+  .ord{grid-template-columns:1fr;gap:50px}
+  .fg{grid-template-columns:1fr 1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{color:#fff;text-align:center;padding:16px 0;font-weight:600;font-size:15px;text-decoration:none}
+  .mbar a+a{background:var(--mag)}
+  footer{padding-bottom:110px}
+}
+@media (max-width:600px){
+  .brand{font-size:18px}.brand small{font-size:8.5px;letter-spacing:.22em}
+  .pill{padding:8px 11px;font-size:11px}.pill .lg{display:none}
+  .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.88) 72%)}
+  .hero h1{font-size:56px}
+  .row{grid-template-columns:auto 1fr;gap:6px 12px}.row .sub{display:none}.row .st{grid-column:1/-1}
+  .row .flaps{flex-wrap:nowrap}.f{font-size:13px!important}
+  .board{padding:14px 10px 8px}
+  .f{width:.74em}
+  
+  .cta.ghost{margin-left:0;margin-top:10px}
+  .row2{grid-template-columns:1fr}
+  .sday span{width:48px;height:64px}
+  .fg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#">Le Temps d'une Fleur<small>ARTISAN FLEURISTE · CALAIS</small></a>
+  <nav aria-label="Navigation principale">
+    <a href="#vitrines">Les vitrines</a><a href="#creations">Créations</a><a href="#moments">Moments de vie</a><a href="#boutique">La boutique</a><a href="#commander">Commander</a>
+  </nav>
+  <span class="pill" id="status"><i class="dot"></i><span>…</span></span>
+</header>
+
+<section class="hero">
+  <img src="img/v-londres.webp" alt="La vitrine de Noël du Temps d'une Fleur : Teddy Bears à Londres, sapins faits main et boîte aux lettres rouge" fetchpriority="high">
+  <div class="hero-in">
+    <div>
+      <h1>Le Temps<br>d'une Fleur</h1>
+      <p class="sub">Artisan fleuriste à Calais depuis 2015. Créations uniques pour les mariages, les anniversaires, les deuils et toutes les occasions.</p>
+      <a class="cta" href="#commander">Préparer un bouquet</a><a class="cta ghost" href="#vitrines">Voir nos vitrines</a>
+    </div>
+    <div class="side"><b>30 boulevard de l'Égalité</b><br>62100 Calais<br>03 21 82 25 41</div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="lbl" style="opacity:.6;margin-bottom:28px">Notre maison</p>
+    <p class="q">Nous sublimons vos émotions avec un savoir-faire artisanal et des compositions sur-mesure. Et notre petite vitrine est <em>toujours une invitation au voyage.</em></p>
+    <div class="facts">
+      <div><b>2015</b><span>Artisan fleuriste à Calais depuis plus de dix ans</span></div>
+      <div><b>4,6</b><span>Note Google sur 95 avis</span></div>
+      <div><b>4,4 K</b><span>Abonnés qui suivent nos créations sur Facebook</span></div>
+      <div><b>6ᵉ</b><span>Participation à la 6ᵉ édition du concours des vitrines de Noël de Calais</span></div>
+      <div><b>7 j/7</b><span>Ouvert tous les jours, livraison et retrait en boutique</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dep" id="vitrines" aria-labelledby="dep-t">
+  <div class="wrap">
+    <div class="dep-head">
+      <h2 id="dep-t">Prochain départ : la vitrine du boulevard de l'Égalité.</h2>
+      <p>À chaque saison, nous refaisons la vitrine de fond en comble : un pays, une histoire, des fleurs et des objets chinés. Choisissez une destination.</p>
+    </div>
+    <div class="board">
+      <div class="board-top"><span>DÉPARTS · VITRINES DE SAISON</span><span class="clock" id="clock">--:--</span></div>
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <div class="big">
+      <div class="glass" id="glass">
+        <img id="gA" src="img/v-mexique.webp" alt="">
+        <img id="gB" class="hid" src="img/v-mexique.webp" alt="">
+        <div class="refl"></div><div class="glare" id="glare"></div><div class="sill"></div>
+      </div>
+      <div class="info">
+        <div>
+          <p class="lbl" id="iL">Automne 2026 · I</p>
+          <h3 id="iT">Mexique, Día de los Muertos</h3>
+          <p id="iP"></p>
+          <p class="src">Texte repris de nos publications.</p>
+        </div>
+        <div class="nav"><button type="button" id="prev" aria-label="Vitrine précédente">← PRÉC.</button><button type="button" id="next" aria-label="Vitrine suivante">SUIV. →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="creations">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Devant notre mur</h2>
+      <p>Chaque création passe devant le mur de la boutique avant de partir. Toutes sont réalisées à la main, à Calais.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrer les créations">
+      <button class="chip" aria-pressed="true" data-f="all">Tout</button>
+      <button class="chip" aria-pressed="false" data-f="noel">Noël</button>
+      <button class="chip" aria-pressed="false" data-f="bouquet">Bouquets</button>
+      <button class="chip" aria-pressed="false" data-f="plante">Plantes</button>
+      <button class="chip" aria-pressed="false" data-f="deco">Déco &amp; cadeaux</button>
+    </div>
+  </div>
+  <div class="wrap" style="width:auto;margin-left:4vw">
+    <div class="strip" id="strip"></div>
+    <p class="drag-hint">Faites glisser le mur pour parcourir les créations.</p>
+  </div>
+</section>
+
+<section class="mom" id="moments">
+  <div class="wrap">
+    <div class="sec-h"><h2>Les moments de vie</h2><p>Mariage, anniversaire, baptême, communion, événement professionnel, deuil : nous vous accompagnons.</p></div>
+    <div class="mlist">
+      <ol id="mlist" role="tablist" aria-label="Moments de vie"></ol>
+      <div class="mph"><img id="mimg" src="img/mariage.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="boutique">
+  <div class="wrap">
+    <div class="sec-h"><h2>La boutique</h2><p>Fleurs coupées, plantes, compositions, et un vrai coin déco : paniers tressés, plaques à offrir, arbre de vie, créations sous cloche.</p></div>
+    <div class="mosaic">
+      <figure><img src="img/boutique3.webp" alt="L'allée de la boutique avec les compositions de Noël" loading="lazy"><figcaption>Les compositions de saison</figcaption></figure>
+      <figure><img src="img/boutique1.webp" alt="Tables de plantes et décoration" loading="lazy"><figcaption>Plantes fleuries</figcaption></figure>
+      <figure><img src="img/boutique2.webp" alt="Le coin décoration de la boutique" loading="lazy"><figcaption>Le coin déco</figcaption></figure>
+      <figure><img src="img/plaque1.webp" alt="Plaque en bois gravée « Ma Copine »" loading="lazy"><figcaption>Plaques gravées à offrir</figcaption></figure>
+      <figure><img src="img/arbre.webp" alt="Arbre de vie et panier en osier" loading="lazy"><figcaption>L'arbre de vie</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="stars" aria-label="Les Étoiles des Vœux 2027">
+  <div class="wrap">
+    <div>
+      <h3>Les Étoiles des Vœux 2027</h3>
+      <p>Du 27 au 31 décembre, nous dévoilons chaque jour une étoile qui renferme un vœu pour 2027, avec nos créations et nos coups de cœur.</p>
+    </div>
+    <div class="sday" id="sday"></div>
+  </div>
+</section>
+
+<section class="order" id="commander">
+  <div class="wrap ord">
+    <div>
+      <h2>Préparer votre bouquet</h2>
+      <p class="lead">Dites-nous l'occasion et le moment où vous passez. Nous le préparons pour qu'il soit prêt à votre arrivée.</p>
+      <div class="hours" id="hours"></div>
+    </div>
+    <form id="form" novalidate>
+      <fieldset><legend class="lbl">L'occasion</legend>
+        <div class="opts" id="occ">
+          <label><input type="radio" name="occ" value="Anniversaire" checked><span>Anniversaire</span></label>
+          <label><input type="radio" name="occ" value="Pour faire plaisir"><span>Pour faire plaisir</span></label>
+          <label><input type="radio" name="occ" value="Mariage"><span>Mariage</span></label>
+          <label><input type="radio" name="occ" value="Naissance"><span>Naissance</span></label>
+          <label><input type="radio" name="occ" value="Deuil"><span>Deuil</span></label>
+          <label><input type="radio" name="occ" value="Réveillon"><span>Table de réveillon</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend class="lbl">Le jour</legend><div class="opts" id="days"></div></fieldset>
+      <fieldset><legend class="lbl">L'heure de retrait</legend><div class="opts" id="slots"></div><p class="slots-note" id="snote"></p></fieldset>
+      <div class="row2">
+        <div class="fld"><label class="lbl" for="nm">Votre nom</label><input id="nm" autocomplete="name" required></div>
+        <div class="fld"><label class="lbl" for="em">Votre e-mail</label><input id="em" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="fld"><label class="lbl" for="msg">Le mot sur la carte (facultatif)</label><textarea id="msg" maxlength="240"></textarea></div>
+      <button class="send" type="submit">Envoyer ma demande</button>
+      <p class="demo">Démonstration : aucune demande n'est envoyée depuis cette maquette.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><h4>Le Temps d'une Fleur</h4><p>Artisan fleuriste depuis 2015<br>30 boulevard de l'Égalité<br>62100 Calais</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+33321822541">03 21 82 25 41</a><br><a href="mailto:letempsdunefleurcalais@gmail.com">letempsdunefleurcalais@gmail.com</a></p></div>
+      <div><h4>Horaires</h4><p>Lundi 14 h – 19 h<br>Mardi au samedi 9 h – 12 h, 14 h – 19 h<br>Dimanche 9 h – 13 h</p></div>
+      <div><h4>Suivre</h4><p><a href="https://www.facebook.com/letempsdunefleurfleuriste/" rel="noopener" target="_blank">Facebook</a><br>Livraison et retrait en boutique</p></div>
+    </div>
+    <p class="name">Le Temps d'une Fleur</p>
+    <div class="legal"><span>© 2026 Le Temps d'une Fleur · Calais</span><span>Maquette réalisée par JoDev Digital</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Actions rapides"><a href="tel:+33321822541">Appeler</a><a href="#commander">Commander</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+/* hours: 0=dim */
+const H={0:[[9,13]],1:[[14,19]],2:[[9,12],[14,19]],3:[[9,12],[14,19]],4:[[9,12],[14,19]],5:[[9,12],[14,19]],6:[[9,12],[14,19]]};
+const JN=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const fmt=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+' h'+(m?(' '+String(m).padStart(2,'0')):'')};
+function status(){
+  const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,r=H[day];
+  let txt,open=false;
+  const cur=r.find(([a,b])=>h>=a&&h<b);
+  if(cur){open=true;txt='OUVERT<span class=lg> · JUSQU\'À '+fmt(cur[1]).toUpperCase()+'</span>'}
+  else{const nx=r.find(([a])=>a>h);if(nx)txt='FERMÉ<span class=lg> · RÉOUVERTURE À '+fmt(nx[0]).toUpperCase()+'</span>';else{const n=(day+1)%7;txt='FERMÉ<span class=lg> · '+(JN[n]).toUpperCase()+' À '+fmt(H[n][0][0]).toUpperCase()+'</span>'}}
+  $('#status').innerHTML='<i class="dot'+(open?'':' off')+'"></i><span>'+txt+'</span>';
+  $('#clock').textContent='CALAIS '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+status();setInterval(status,30000);
+
+const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>innerHeight*.75),{passive:true});
+
+/* ===== departures board ===== */
+const V=[
+ {when:'AUTOMNE 26',dest:'MEXIQUE',sub:'DÍA DE LOS MUERTOS',img:'img/v-mexique.webp',lbl:'Automne 2026 · première vitrine',t:'Mexique, Día de los Muertos',p:"Pour ouvrir la saison, nous vous avons emmenés au Mexique, un pays particulièrement cher à notre cœur. Couleurs vibrantes, fleurs, objets chinés et clins d'œil au voyage : une vitrine pensée comme une véritable invitation à l'évasion.",alt:"Vitrine Día de los Muertos : guirlandes de papel picado, œillets d'Inde, fauteuil bleu et machine à écrire"},
+ {when:'AUTOMNE 26',dest:'VENDANGES',sub:'BROCANTE DE SAISON',img:'img/v-vendanges.webp',lbl:'Automne 2026 · deuxième vitrine',t:'La brocante des vendanges',p:"Après l'escapade mexicaine, une ambiance plus douce. Feuillages, raisins, bois, objets chinés et teintes chaleureuses : une petite brocante de saison au cœur de la boutique.",alt:"Vitrine d'automne : feuillages orangés, cagettes, lampe et objets chinés"},
+ {when:'NOËL 2026',dest:'LONDRES',sub:'LES TEDDY BEARS',img:'img/v-londres.webp',lbl:'Noël 2026 · 6ᵉ concours des vitrines',t:'Le Noël des Teddy Bears à Londres',p:"Dans un décor traditionnel anglais, nos Teddy Bears se préparent pour les fêtes et prennent leur plus belle plume pour écrire au Père Noël. Sapins confectionnés à la main, décorations scintillantes et traditions londoniennes, pour le concours « Calais fête Noël avec les Teddy ».",alt:"Vitrine de Noël anglaise : ours en peluche, casse-noisettes, boîte aux lettres rouge et sapin fait main"},
+ {when:'NOËL 2026',dest:'LE BAL',sub:'DES TEDDY BEARS',img:'img/v-bal.webp',lbl:'Noël 2026 · l\'autre côté de la vitrine',t:'Le bal des Teddy Bears est ouvert',p:"Une histoire où les ours en peluche prennent vie, où les lumières scintillent et où la magie des Noëls d'antan revient. La même vitrine, vue depuis l'autre côté du boulevard.",alt:"Vitrine de Noël vue de côté : grands ours en peluche, montgolfières et compositions"},
+ {when:'NOËL 2026',dest:'CASINO',sub:'DE CALAIS',img:'img/v-casino.webp',lbl:'Noël 2026 · hors les murs',t:'La vitrine du Casino de Calais',p:"Nous avons eu le plaisir de réaliser la vitrine de Noël du Casino de Calais autour de l'univers des Teddy Bears, ainsi que la décoration intérieure du Casino.",alt:"Vitrine de Noël du Casino de Calais : soldats Teddy Bears, sapins rouges et étoiles dorées"}
+];
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZÉÍ0123456789';
+function cells(n){return Array.from({length:n},()=>'<span class="f"> </span>').join('')}
+function setFlaps(el,str,n,delay=0){
+  str=str.padEnd(n,' ').slice(0,n);const fs=el.querySelectorAll('.f');
+  fs.forEach((f,i)=>{const target=str[i];if(f.textContent===target)return;let k=0;const steps=4+Math.floor(Math.random()*6)+i%4;
+    setTimeout(function tick(){if(k<steps){f.textContent=CH[Math.floor(Math.random()*CH.length)];f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip');k++;setTimeout(tick,55)}else{f.textContent=target===' '?' ':target}},delay+i*28)});
+}
+const rows=$('#rows');
+const W=[10,10,18];
+V.forEach((v,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML='<button class="row" type="button" aria-pressed="false"><span class="flaps when">'+cells(W[0])+'</span><span class="flaps dest">'+cells(W[1])+'</span><span class="flaps sub">'+cells(W[2])+'</span><span class="st">À QUAI</span></button>';
+  rows.appendChild(li);
+  li.querySelector('button').addEventListener('click',()=>show(i));
+});
+const nx=document.createElement('li');
+nx.innerHTML='<div class="row" style="cursor:default"><span class="flaps when">'+cells(W[0])+'</span><span class="flaps dest">'+cells(W[1])+'</span><span class="flaps sub">'+cells(W[2])+'</span><span class="st" style="color:var(--amber)">EN PRÉPARATION</span></div>';
+rows.appendChild(nx);
+let booted=false;
+function boot(){if(booted)return;booted=true;
+  [...rows.children].forEach((li,i)=>{const v=V[i];const d=i*160;
+    if(v){setFlaps(li.querySelector('.when'),v.when,W[0],d);setFlaps(li.querySelector('.dest'),v.dest,W[1],d+80);setFlaps(li.querySelector('.sub'),v.sub,W[2],d+160)}
+    else{setFlaps(li.querySelector('.when'),'2027',W[0],d);setFlaps(li.querySelector('.dest'),'SURPRISE',W[1],d+80);setFlaps(li.querySelector('.sub'),'BIENTÔT EN VITRINE'.replace('Ô','O'),W[2],d+160)}
+  });
+  show(0,true);
+}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){boot();o.disconnect()}},{threshold:.25}).observe($('.board'));
+
+let cur=-1,front=$('#gA'),back=$('#gB'),busy=false;
+function show(i,first){
+  if(i===cur||busy)return;busy=true;cur=i;const v=V[i];
+  [...rows.querySelectorAll('.row[aria-pressed]')].forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.querySelector('.st').textContent=k===i?'EMBARQUEMENT':'À QUAI'});
+  $('#iL').textContent=v.lbl;$('#iT').textContent=v.t;$('#iP').textContent=v.p;
+  if(first){front.src=v.img;front.alt=v.alt;busy=false;return}
+  front.classList.add('fog');
+  const pre=new Image();pre.onload=()=>{
+    back.src=v.img;back.alt=v.alt;back.classList.add('fog');
+    setTimeout(()=>{back.classList.remove('hid');front.classList.add('hid');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>back.classList.remove('fog')));
+      setTimeout(()=>{front.classList.remove('fog');[front,back]=[back,front];busy=false},650)},420);
+  };pre.src=v.img;
+}
+$('#prev').onclick=()=>show((cur-1+V.length)%V.length);
+$('#next').onclick=()=>show((cur+1)%V.length);
+/* glare follows pointer */
+const glass=$('#glass'),glare=$('#glare');let gx=.2,tx=.2;
+glass.addEventListener('pointermove',e=>{const r=glass.getBoundingClientRect();tx=(e.clientX-r.left)/r.width});
+glass.addEventListener('pointerleave',()=>tx=.2);
+(function loop(){gx+=(tx-gx)*.08;glare.style.transform='translateX('+(gx*170-40)+'%)';requestAnimationFrame(loop)})();
+
+/* ===== wall strip ===== */
+const M=[
+ [4,'noel','Composition rouge et dorée, orchidée cymbidium, coupe boule de Noël'],
+ [13,'noel','Centre de table de Noël, tulipes, gypsophile et bougie'],
+ [14,'noel','Centre de table rouge, roses et baies'],
+ [64,'noel','Sapin naturel et boules scintillantes, pot boule rouge'],
+ [51,'bouquet','Bouquet blanc et végétal, fleurs de saison'],
+ [80,'bouquet','La création du vendredi, contenants en forme de nœud'],
+ [77,'bouquet','Roses blanches et gypsophile en sac matelassé'],
+ [17,'plante','Jacinthes et sapins dorés en pot'],
+ [18,'plante','Kalanchoé et cyclamen, coupe givrée'],
+ [25,'plante','Spathiphyllum et lutin de Noël'],
+ [26,'plante','Coupe tressée fleurie'],
+ [27,'plante','Kalanchoé en tasses de Noël'],
+ [30,'plante','Plantes en caissettes rennes'],
+ [32,'plante','Petits kalanchoés en pots tricotés'],
+ [89,'plante','Création d\'automne, bois et feuillages'],
+ [24,'noel','Mini sapins et lutin'],
+ [43,'deco','Rose rouge sous cloche en verre'],
+ [21,'deco','Cloche en verre et lutin'],
+ [22,'deco','Les soldats de Noël'],
+ [74,'deco','Paniers tressés et fibres naturelles']
+];
+const strip=$('#strip');
+strip.innerHTML=M.map(([n,c,t])=>'<figure class="tile" data-c="'+c+'"><img src="img/m'+String(n).padStart(3,'0')+'.webp" alt="'+t+'" loading="lazy" draggable="false"><figcaption>'+t+'</figcaption></figure>').join('');
+let x=0,vx=0,drag=false,sx=0,lx=0,lt=0;
+const maxX=()=>Math.min(0,-(strip.scrollWidth-strip.parentElement.clientWidth+20));
+strip.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-x;lx=e.clientX;lt=performance.now();vx=0;strip.classList.add('drag');strip.setPointerCapture(e.pointerId)});
+strip.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();vx=(e.clientX-lx)/Math.max(1,now-lt)*16;lx=e.clientX;lt=now;x=e.clientX-sx});
+const end=()=>{drag=false;strip.classList.remove('drag')};
+strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
+(function sl(){if(!drag){x+=vx;vx*=.92;const m=maxX();if(x>0){x+=(0-x)*.18;vx=0}if(x<m){x+=(m-x)*.18;vx=0}}strip.style.transform='translate3d('+x+'px,0,0)';requestAnimationFrame(sl)})();
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const f=b.dataset.f;strip.querySelectorAll('.tile').forEach(t=>t.classList.toggle('out',f!=='all'&&t.dataset.c!==f));x=0;vx=0;
+});
+
+/* ===== moments ===== */
+const MO=[
+ ['Mariages','mariage','Même en automne, les jolis « oui » continuent de fleurir. Bouquet de mariée autour d\'un duo intemporel : roses rouges profondes et roses ivoire, gypsophile et délicates fleurs blanches.','Bouquet de mariée roses rouges et ivoire'],
+ ['Anniversaires et réceptions','anniv','Nous avons fleuri un anniversaire surprise : décoration élégante et raffinée, des centres de table jusqu\'à la mise en fleurs de l\'espace gâteau. Baptême, communion ou événement professionnel : parlons-en.','Salle de réception fleurie et gâteau décoré'],
+ ['Cérémonies officielles','ceremonie','Depuis plusieurs années, nous réalisons aux côtés de la Sous-Préfète de Calais les gerbes florales des cérémonies officielles, aux couleurs de la France.','Gerbes tricolores de la Sous-Préfecture de Calais'],
+ ['Hommages personnalisés','hommage','Parce que chaque histoire est unique, nous réalisons des créations florales entièrement personnalisées, à l\'image de la personne.','Composition d\'hommage personnalisée'],
+ ['Toussaint','toussaint','Pomponettes et chrysanthèmes pour fleurir les tombes de vos proches. Pensez à réserver les vôtres à l\'avance.','Chrysanthèmes et pomponettes de Toussaint']
+];
+const ml=$('#mlist'),mi=$('#mimg');
+ml.innerHTML=MO.map((m,i)=>'<li><button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><span class="t">'+m[0]+'</span><span class="a">Voir</span></button><p class="d">'+m[2]+'</p></li>').join('');
+mi.alt=MO[0][3];
+ml.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ml.querySelectorAll('button').forEach(o=>o.setAttribute('aria-selected',o===b));mi.style.opacity=0;setTimeout(()=>{mi.src='img/'+MO[i][1]+'.webp';mi.alt=MO[i][3];mi.onload=()=>mi.style.opacity=1},220)});
+
+/* ===== étoiles ===== */
+const now=new Date();const sd=$('#sday');
+[27,28,29,30,31].forEach((d,k)=>{const dt=new Date(2026,11,d);const s=document.createElement('span');const today=now.toDateString()===dt.toDateString();s.className=today?'on':(now>dt?'past':'');s.innerHTML='<b>★</b>'+d+' DÉC';s.title=today?'L\'étoile du jour':'';sd.appendChild(s)});
+
+/* ===== order ===== */
+const hrs=$('#hours');const td=now.getDay();
+[1,2,3,4,5,6,0].forEach(d=>{const r=H[d].map(([a,b])=>fmt(a)+' – '+fmt(b)).join(', ');hrs.insertAdjacentHTML('beforeend','<div class="'+(d===td?'today':'')+'"><span>'+JN[d]+'</span><span>'+r+'</span></div>')});
+const days=$('#days'),slots=$('#slots');
+for(let k=0;k<7;k++){const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);const lab=k===0?'Aujourd\'hui':k===1?'Demain':JN[dt.getDay()]+' '+dt.getDate();days.insertAdjacentHTML('beforeend','<label><input type="radio" name="day" value="'+k+'"'+(k===0?' checked':'')+'><span>'+lab+'</span></label>')}
+function fillSlots(){
+  const k=+document.querySelector('input[name=day]:checked').value;const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);const r=H[dt.getDay()];
+  const hNow=now.getHours()+now.getMinutes()/60;let html='',first=true;
+  r.forEach(([a,b])=>{for(let h=a+.5;h<=b-.5;h+=.5){const past=k===0&&h<hNow+1;html+='<label><input type="radio" name="slot" value="'+h+'"'+(past?' disabled':'')+((!past&&first)?' checked':'')+'><span>'+fmt(h)+'</span></label>';if(!past)first=false}});
+  slots.innerHTML=html;
+  const special=(dt.getMonth()===11&&dt.getDate()===31)||(dt.getMonth()===0&&dt.getDate()===1);
+  $('#snote').textContent=(first?'Plus de créneau aujourd\'hui : choisissez un autre jour. ':'Prévoyez une heure entre votre demande et le retrait. ')+(special?'Horaires du réveillon et du jour de l\'an susceptibles de changer.':'');
+}
+days.addEventListener('change',fillSlots);fillSlots();
+const toast=$('#toast');let tt;
+$('#form').addEventListener('submit',e=>{e.preventDefault();const nm=$('#nm').value.trim(),em=$('#em').value.trim();
+  if(!nm||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast.textContent='Indiquez votre nom et un e-mail valide.';}
+  else{const occ=document.querySelector('input[name=occ]:checked').value;const sl=document.querySelector('input[name=slot]:checked');const dl=document.querySelector('input[name=day]:checked').parentElement.textContent;
+    toast.textContent='Démonstration : votre demande « '+occ+' » pour '+dl.toLowerCase()+(sl?' à '+fmt(+sl.value):'')+' serait envoyée à la boutique.';}
+  toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)});
+})();
+</script>
+</body>
+</html>
