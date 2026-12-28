@@ -1,0 +1,34 @@
+name: Mise en ligne JD 3D version téléphone (anneau), validé par JoDev le 28/12
+on:
+  push:
+    branches: [claude/project-thread-a4b5b8]
+    paths: ['.github/workflows/mise-en-ligne-jd3d-mobile.yml']
+concurrency: mise-en-ligne-jd3d
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Vérifier que l'accueil en ligne est bien la version connue
+        run: |
+          set -e
+          git show 6d7289f:refonte/prod/index.html > /tmp/fr-ref.html
+          git show 6d7289f:refonte/prod/en/index.html > /tmp/en-ref.html
+          curl -s --compressed -m 30 https://jodevdigital.com/ -o /tmp/fr-live.html
+          curl -s --compressed -m 30 https://jodevdigital.com/en/ -o /tmp/en-live.html
+          cmp /tmp/fr-ref.html /tmp/fr-live.html && cmp /tmp/en-ref.html /tmp/en-live.html && echo "Accueil en ligne = version connue"
+      - name: Envoi
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; put refonte/prod/assets/site/jd3d/jd3d.js -o public/assets/site/jd3d/jd3d.js; put refonte/prod/assets/site/jd3d/jd3d.css -o public/assets/site/jd3d/jd3d.css; put refonte/prod/index.html -o public/index.html; put refonte/prod/en/index.html -o public/en/index.html; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5
+          for u in / /en/ /assets/site/jd3d/jd3d.js?v=4 /assets/site/jd3d/jd3d.css?v=4; do echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"; done
+          curl -s --compressed https://jodevdigital.com/ | grep -c "jd3d.js?v=4"
+          curl -s --compressed https://jodevdigital.com/en/ | grep -c "jd3d.js?v=4"

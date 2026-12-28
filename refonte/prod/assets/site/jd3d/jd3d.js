@@ -80,7 +80,7 @@ function start() {
     { f: "app-rdv.webp", w: 1.3, p: [3.0, -3.6, -4.0], r: [-0.1, -0.3, -0.06], phone: 1 },
     { f: "chiffre-affaires.webp", w: 3.6, p: [-1.2, -4.4, -8.5], r: [-0.14, 0.12, 0.02] }
   ];
-  const used = small ? shots.filter((s, i) => i !== 5 && i !== 7) : shots;
+  const used = shots;
   const loader = new THREE.TextureLoader();
   const cards = [];
   function rounded(w, h, r) {
@@ -108,14 +108,14 @@ function start() {
       const screen = new THREE.Mesh(rounded(w, h, s.phone ? 0.17 : 0.1), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
       grp.add(frame, screen);
       grp.position.set(...s.p); grp.rotation.set(...s.r);
-      grp.userData = { p0: new THREE.Vector3(...s.p), r0: s.r, seed: Math.random() * 6.28, mats: [frame.material, screen.material] };
+      grp.userData = { ph: !!s.phone, p0: new THREE.Vector3(...s.p), r0: s.r, seed: Math.random() * 6.28, mats: [frame.material, screen.material] };
       scene.add(grp); cards.push(grp);
       if (--pending === 0) { root.classList.add("is-ready"); kick(); }
     }, undefined, () => { if (--pending === 0) { root.classList.add("is-ready"); kick(); } });
   });
 
   /* --- défilement + souris --- */
-  const spread = { x: 1, y: 1, s: 1, look: 0.1, m: 1 };
+  const spread = { x: 1, y: 1, s: 1, look: 0.1, m: 1, ring: false };
   let prog = 0, target = 0, mx = 0, my = 0, tmx = 0, tmy = 0, visible = true, running = false;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -137,8 +137,10 @@ function start() {
     spread.x = a < 0.8 ? 0.4 : a < 1.2 ? 0.7 : 0.92;
     spread.y = a < 0.8 ? 1.65 : a < 1.2 ? 1.2 : 1;
     spread.s = a < 0.8 ? 0.82 : 1;
-    spread.look = a < 0.8 ? 1.3 : 0.1;
-    spread.m = a < 0.8 ? 0.82 : 1;
+    spread.look = a < 0.8 ? 0.45 : 0.1;
+    spread.m = a < 0.8 ? 0.78 : 1;
+    spread.ring = a < 0.8;
+    if (spread.ring) camera.userData.z = 18.5;
   }
   window.addEventListener("resize", () => { resize(); kick(); });
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) kick(); }, { rootMargin: "100px" }).observe(root);
@@ -160,6 +162,21 @@ function start() {
     shadow.position.z = holder.position.z; shadow.material.opacity = 0.9 - p * 0.3;
 
     /* les écrans : s'écartent et passent devant la caméra */
+    if (spread.ring) {
+      /* téléphone : les écrans tournent en anneau autour du JD, chacun passe devant en grand */
+      const n = cards.length, R = 3.5;
+      cards.forEach((g, i) => {
+        const u = g.userData, row = i % 2 ? 1 : -1;
+        const a = (Math.floor(i / 2) / Math.ceil(n / 2)) * Math.PI * 2 + (row > 0 ? Math.PI / Math.ceil(n / 2) : 0) + prog * Math.PI * 2.2 + (reduce ? 0 : t * 0.04);
+        const front = (Math.cos(a) + 1) / 2;
+        g.position.set(Math.sin(a) * R, row * (2.0 + 0.2 * front) - 0.05 + (reduce ? 0 : Math.sin(t * 0.7 + u.seed) * 0.06), Math.cos(a) * R);
+        g.rotation.set(-row * 0.1, a + Math.sin(a) * -0.25, 0);
+        g.scale.setScalar((u.ph ? 0.95 : 0.8) * (0.75 + 0.45 * front));
+        u.mats.forEach((m) => (m.opacity = 0.35 + 0.65 * front));
+      });
+      holder.rotation.y = -0.35 + Math.sin(prog * Math.PI * 2.2) * 0.45 + (reduce ? 0 : Math.sin(t * 0.5) * 0.04);
+      holder.rotation.x = 0.08;
+    } else
     cards.forEach((g, i) => {
       const u = g.userData, k = 0.5 + 0.5 * p;
       g.scale.setScalar(spread.s);
