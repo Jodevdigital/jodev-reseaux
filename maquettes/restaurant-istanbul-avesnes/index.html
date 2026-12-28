@@ -6,65 +6,47 @@
 <title>Restaurant Istanbul · Avesnes-sur-Helpe · Kebab, galettes, gratinés au four</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Restaurant Istanbul, 15 rue Cambrésienne à Avesnes-sur-Helpe depuis 2015 : sandwichs, galettes, assiettes, gratinés au four et bowls. Sur place ou à emporter.">
-<meta name="theme-color" content="#160c0d">
+<meta name="theme-color" content="#110a09">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="demo">Maquette de démonstration réalisée par JoDev Digital pour le Restaurant Istanbul</div>
 <header class="top">
-  <a class="brand" href="#"><span class="disc"><img src="img/logo.webp" alt="" width="598" height="600"></span><span>Restaurant <b>Istanbul</b></span></a>
-  <nav aria-label="Menu"><a href="#carte">La carte</a><a href="#broche">La broche</a><a href="#infos">Horaires</a></nav>
+  <a class="brand" href="#"><span class="disc"><img src="img/logo.webp" alt="Istanbul Kebab, Avesnes-sur-Helpe, depuis 2015" width="598" height="600"></span><span class="bt">Restaurant Istanbul<small>Avesnes-sur-Helpe</small></span></a>
+  <nav aria-label="Menu"><a href="#carte">La carte</a><a href="#infos">Horaires</a></nav>
   <a class="tel" href="tel:+33327574221">03 27 57 42 21</a>
 </header>
 
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="glow" aria-hidden="true"></div>
   <div class="h-txt">
     <p class="status" id="status"><i></i><span>Horaires</span></p>
-    <h1>Le kebab d'Avesnes,<br><em>depuis 2015.</em></h1>
-    <p class="sub">Sandwichs, galettes, assiettes, gratinés au four et bowls, rue Cambrésienne. Sur place ou à emporter.</p>
-    <div class="cta"><a class="btn" href="tel:+33327574221">Appeler pour commander</a><a class="btn line" href="#carte">Voir la carte</a></div>
-    <ul class="facts"><li><b>4,5</b><span>298 avis Google</span></li><li><b>100&nbsp;%</b><span>recommandent sur Facebook</span></li><li><b>2015</b><span>année d'ouverture</span></li></ul>
+    <h1>La broche tourne depuis&nbsp;2015.</h1>
+    <p class="sub">Viande tranchée à la broche pour les sandwichs, les galettes, les assiettes et les gratinés au four. Rue Cambrésienne, sur place ou à emporter.</p>
+    <div class="cta"><a class="btn" href="#carte">Voir la carte et les prix</a><a class="btn line" href="tel:+33327574221">Appeler pour commander</a></div>
+    <ul class="facts"><li><b>4,5</b><span>298 avis Google</span></li><li><b>2015</b><span>année d'ouverture</span></li><li><b>7</b><span>façons de la servir</span></li></ul>
   </div>
-  <figure class="h-img"><img src="img/four.webp" alt="Trois pides gratinées au four, tomate et fromage fondu" width="1400" height="1400" fetchpriority="high"><figcaption>Les gratinés au four</figcaption></figure>
+  <figure class="spit" id="spit">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img id="spitimg" src="img/broche-cut.webp" alt="La broche de kebab du Restaurant Istanbul" width="496" height="951" fetchpriority="high">
+    <figcaption><span id="deg">0°</span> · la broche du jour</figcaption>
+  </figure>
+</section>
+
+<section class="ways" aria-label="Sept façons">
+  <p class="kick">Tranchée à la broche, servie de 7 façons</p>
+  <ol class="wl"><li><a href="#c-sandwich">Sandwich</a></li><li><a href="#c-galette">Galette</a></li><li><a href="#c-four">Gratiné au four</a></li><li><a href="#c-assiette">Assiette</a></li><li><a href="#c-bowl">Bowl</a></li><li><a href="#c-panini">Panini</a></li><li><a href="#c-burger">Burger</a></li></ol>
 </section>
 
 <section class="carte" id="carte">
   <div class="c-head">
-    <p class="kick">La carte</p>
-    <h2>Choisissez le format, on vous donne les prix.</h2>
-    <div class="tabs" role="tablist" aria-label="Format" id="tabs"></div>
+    <p class="kick">La carte complète</p>
+    <h2>Les prix, tels qu'au comptoir.</h2>
+    <p class="lead">Repris de la carte du restaurant. Pour les sandwichs, galettes, gratinés et burgers, le second prix est celui avec frites.</p>
   </div>
-  <div class="panel" id="panel">
-    <figure class="p-img"><img id="pimg" src="img/sandwich.webp" alt="" width="912" height="2000"><figcaption id="pcap"></figcaption></figure>
-    <div class="p-list">
-      <div class="p-top">
-        <h3 id="ptitle">Sandwichs</h3>
-        <div class="flip" id="flip" role="radiogroup" aria-label="Option"><button type="button" role="radio" aria-checked="true" data-c="0"></button><button type="button" role="radio" aria-checked="false" data-c="1"></button><i aria-hidden="true"></i></div>
-      </div>
-      <ul class="rows" id="rows"></ul>
-      <p class="p-note" id="pnote"></p>
-    </div>
-  </div>
-  <div class="extras">
-    <div><h4>Les menus <small>kebab, galette, hamburger : le midi</small></h4><ul><li>Menu kebab <small>sandwich kebab, frites, boisson</small><b>8,00&nbsp;€</b></li><li>Menu galette <small>galette kebab, frites, boisson</small><b>8,50&nbsp;€</b></li><li>Menu hamburger <small>hamburger, frites, boisson</small><b>8,00&nbsp;€</b></li><li>Menu enfant <small>nuggets, kebab ou fricadelle, frites, Capri-Sun</small><b>7,00&nbsp;€</b></li></ul></div>
-    <div><h4>Frites et desserts</h4><ul><li>Petite frite<b>2,50&nbsp;€</b></li><li>Grande frite<b>4,50&nbsp;€</b></li><li>Tarte au Daim<b>4,00&nbsp;€</b></li><li>Tiramisu<b>4,00&nbsp;€</b></li><li>Lokum<b>3,00&nbsp;€</b></li></ul></div>
-    <div><h4>15 sauces au choix</h4><p class="sauces">Mayonnaise, ketchup, pita, samouraï, andalouse, cocktail, américaine, blanche, hannibal, brasil, barbecue, harissa, algérienne, burger, fromagère.</p><p class="small">Sauce en supplément : 0,80&nbsp;€. Tacos, paninis et boissons également à la carte.</p></div>
-  </div>
-</section>
-
-<section class="broche" id="broche">
-  <figure><img src="img/broche.webp" alt="La broche de kebab dorée devant la rôtissoire" width="736" height="1000" loading="lazy"></figure>
-  <div class="b-txt">
-    <p class="kick">Au comptoir</p>
-    <h2>La broche tourne<br>depuis 2015.</h2>
-    <p>La viande est tranchée à la broche, devant vous, pour les sandwichs, les galettes, les assiettes et les gratinés. Des frites, la salade, la sauce qu'on veut, et c'est prêt.</p>
-    <div class="duo">
-      <figure><img src="img/grill.webp" alt="Assiette mixte : kebab, poulet, boulette, frites et salade" width="1379" height="924" loading="lazy"><figcaption>L'assiette mixte</figcaption></figure>
-      <figure><img src="img/crousty.webp" alt="Poulet croustillant sur frites, sauce blanche et oignons frits" width="1600" height="1273" loading="lazy"><figcaption>Le crousty, sur place</figcaption></figure>
-    </div>
-  </div>
+  <div class="boards" id="boards"></div>
 </section>
 
 <section class="infos" id="infos">
@@ -75,14 +57,14 @@
     <p class="small">Horaires repris de l'affiche du restaurant.</p>
     <div class="cta"><a class="btn" href="tel:+33327574221">03 27 57 42 21</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Istanbul+15+rue+Cambr%C3%A9sienne+Avesnes-sur-Helpe" target="_blank" rel="noopener">Itinéraire</a></div>
   </div>
-  <figure class="i-img"><img src="img/facade.webp" alt="La façade du Restaurant Istanbul illuminée le soir" width="1080" height="553" loading="lazy"><figcaption>Sandwichs, spécialités turques, grillades</figcaption></figure>
+  <figure class="i-img"><img src="img/facade.webp" alt="La façade du Restaurant Istanbul illuminée le soir" width="1080" height="553" ><figcaption>Sandwichs, spécialités turques, grillades</figcaption></figure>
 </section>
 
 <footer class="foot">
-  <span class="disc"><img src="img/logo.webp" alt="" width="598" height="600"></span>
+  <span class="disc"><img src="img/logo.webp" alt="" width="598" height="600" loading="lazy"></span>
   <p>Restaurant Istanbul · 15 rue Cambrésienne, 59440 Avesnes-sur-Helpe · <a href="tel:+33327574221">03 27 57 42 21</a></p>
   <p class="small">Maquette réalisée par JoDev Digital. Photos et carte : Restaurant Istanbul.</p>
 </footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
