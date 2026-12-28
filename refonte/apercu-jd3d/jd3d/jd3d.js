@@ -1,5 +1,5 @@
 /* JoDev Digital : monogramme JD en 3D + vraies réalisations en profondeur, piloté par le défilement */
-import * as THREE from "three";
+import * as THREE from "./three.module.min.js";
 import { SVGLoader } from "./SVGLoader.js";
 import { RoomEnvironment } from "./RoomEnvironment.js";
 
