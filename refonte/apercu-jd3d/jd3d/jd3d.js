@@ -1,7 +1,7 @@
 /* JoDev Digital : monogramme JD en 3D + vraies réalisations en profondeur, piloté par le défilement */
 import * as THREE from "./three.module.min.js";
-import { SVGLoader } from "./SVGLoader.js";
-import { RoomEnvironment } from "./RoomEnvironment.js";
+import { SVGLoader } from "./SVGLoader.js?v=2";
+import { RoomEnvironment } from "./RoomEnvironment.js?v=2";
 
 const root = document.getElementById("jd3d");
 const canvas = document.getElementById("jd3d-canvas");
