@@ -1,0 +1,33 @@
+name: Mise en ligne accueil JD 3D (FR + EN), validé par JoDev le 28/12
+on:
+  push:
+    branches: [claude/project-thread-a4b5b8]
+    paths: ['.github/workflows/mise-en-ligne-jd3d.yml']
+concurrency: mise-en-ligne-jd3d
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Vérifier que l'accueil en ligne est bien la version connue
+        run: |
+          set -e
+          git show e5d5d70:refonte/prod/index.html > /tmp/fr-ref.html
+          git show e5d5d70:refonte/prod/en/index.html > /tmp/en-ref.html
+          curl -s --compressed -m 30 https://jodevdigital.com/ -o /tmp/fr-live.html
+          curl -s --compressed -m 30 https://jodevdigital.com/en/ -o /tmp/en-live.html
+          cmp /tmp/fr-ref.html /tmp/fr-live.html && cmp /tmp/en-ref.html /tmp/en-live.html && echo "Accueil en ligne = version connue"
+      - name: Sauvegarde serveur puis envoi
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p sauvegardes/avant-jd3d-2026-12-28/en; get public/index.html -o /tmp/b-fr.html; get public/en/index.html -o /tmp/b-en.html; put /tmp/b-fr.html -o sauvegardes/avant-jd3d-2026-12-28/index.html; put /tmp/b-en.html -o sauvegardes/avant-jd3d-2026-12-28/en/index.html; ls -l sauvegardes/avant-jd3d-2026-12-28 sauvegardes/avant-jd3d-2026-12-28/en; mkdir -p public/assets/site/jd3d; mirror -R --verbose=1 --no-perms refonte/prod/assets/site/jd3d public/assets/site/jd3d; put refonte/prod/index.html -o public/index.html; put refonte/prod/en/index.html -o public/en/index.html; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5
+          for u in / /en/ /assets/site/jd3d/jd3d.js?v=3 /assets/site/jd3d/three.module.min.js /assets/site/jd3d/SVGLoader.js?v=2 /assets/site/jd3d/RoomEnvironment.js?v=2 /assets/site/jd3d/poster.webp /assets/site/jd3d/jd3d.css?v=3 /realisations /tarifs; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -s --compressed https://jodevdigital.com/ | grep -c "jd3d.js?v=3"

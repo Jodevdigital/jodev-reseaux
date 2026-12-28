@@ -36,6 +36,8 @@
 <link rel="stylesheet" href="/assets/site/style.css?v=16">
 <script src="/assets/site/intro.js?v=6"></script>
 <script src="/assets/site/app.js?v=11" defer></script>
+<link rel="stylesheet" href="/assets/site/jd3d/jd3d.css?v=3">
+<script type="module" src="/assets/site/jd3d/jd3d.js?v=3"></script>
 </head>
 <body>
 
@@ -102,25 +104,12 @@
       </div>
     </div>
 
-    <div class="stage" id="stage" aria-label="Trois exemples réels : un logiciel Windows, un site web et deux applications mobiles">
-      <div class="stage-inner" id="stage-inner">
-        <figure class="dev win" data-depth="-60">
-          <div class="win-bar" aria-hidden="true"><span>EXCARRA Admin</span><i></i><i></i><i></i></div>
-          <div class="cycle" data-cycle><img class="is-on" src="/assets/site/img/tableau-de-bord.webp" alt="Logiciel Windows EXCARRA Admin : tableau de bord" width="1200" height="690"><img src="/assets/site/img/chiffre-affaires.webp" alt="" width="1200" height="690"><img src="/assets/site/img/locations.webp" alt="" width="1200" height="690"></div>
-          <figcaption>Logiciel Windows</figcaption>
-        </figure>
-        <figure class="dev web" data-depth="0">
-          <div class="web-bar" aria-hidden="true"><i></i><i></i><i></i><span id="web-url">nadinebrusselle.fr</span></div>
-          <div class="cycle" data-cycle data-urls="nadinebrusselle.fr|jodevdigital.com/adgraille|lecomptoiralsacien.com|excarra.com|dynastiammorpg.com"><img class="is-on" fetchpriority="high" src="/assets/site/img/nadine-brusselle-site-full.webp" alt="Site web de Nadine Brusselle" width="960" height="600"><img src="/assets/site/img/adgraille-site-full.webp" alt="" width="1018" height="578"><img src="/assets/site/img/comptoir-alsacien-site-full.webp" alt="" width="960" height="600"><img src="/assets/site/img/excarra-site-full.webp" alt="" width="960" height="600"><img src="/assets/site/img/dynastia-site-full.webp" alt="" width="960" height="600"></div>
-          <figcaption>Site web</figcaption>
-        </figure>
-        <figure class="dev phone p2" data-depth="50">
-          <div class="phone-screen"><img src="/assets/site/img/app-rdv.webp" alt="Application de prise de rendez-vous" width="318" height="728"></div>
-        </figure>
-        <figure class="dev phone p1" data-depth="110">
-          <div class="phone-screen"><img src="/assets/site/img/app-fidelite.webp" alt="Application Pack Fidélité sur téléphone" width="326" height="726"></div>
-          <figcaption>Application mobile</figcaption>
-        </figure>
+    <div id="stage-inner" hidden></div>
+    <div class="jd3d" id="jd3d" data-img="/assets/site/img/">
+      <div class="jd3d-pin">
+        <div class="jd3d-glow" aria-hidden="true"></div>
+        <img class="jd3d-poster" src="/assets/site/jd3d/poster.webp" alt="" width="1600" height="900">
+        <canvas id="jd3d-canvas" role="img" aria-label="Le monogramme JoDev Digital en 3D, entouré de vrais projets : sites web, applications mobiles et logiciel Windows"></canvas>
       </div>
     </div>
     <div class="trust">
