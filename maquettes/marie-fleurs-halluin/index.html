@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marie Fleurs · Fleurs, plantes et déco · Halluin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Marie Fleurs, 109 rue de Lille à Halluin : fleurs, plantes et décoration. Une boutique qui change de décor à chaque saison. Livraison du lundi au dimanche.">
+<meta name="theme-color" content="#16221f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital pour Marie Fleurs</div>
+<header class="top">
+  <a class="brand" href="#"><b>Marie Fleurs</b><span>Fleurs · Plantes · Déco</span></a>
+  <nav aria-label="Menu"><a href="#saisons">Les saisons</a><a href="#livraison">Livraison</a><a href="#infos">Horaires</a></nav>
+  <a class="tel" href="tel:+33320375128">03 20 37 51 28</a>
+</header>
+
+<section class="hero">
+  <picture><source media="(max-width:900px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="L'intérieur de la boutique Marie Fleurs décorée pour Noël" width="1800" height="1350" fetchpriority="high"></picture>
+  <div class="h-txt">
+    <p class="status" id="status"><i></i><span>Horaires</span></p>
+    <h1>Fleurs, plantes et déco,<br>109 rue de Lille.</h1>
+    <p class="sub">Une boutique d'Halluin qui change de décor à chaque saison. Bouquets, plantes, roses éternelles et idées cadeaux, livrés du lundi au dimanche.</p>
+    <div class="cta"><a class="btn" href="#saisons">Entrer dans la boutique</a><a class="btn line" href="tel:+33320375128">Commander par téléphone</a></div>
+  </div>
+  <ul class="facts"><li><b>4,7</b><span>104 avis Google</span></li><li><b>100&nbsp;%</b><span>recommandent sur Facebook</span></li><li><b>7j/7</b><span>livraison, jours fériés compris</span></li></ul>
+</section>
+
+<section class="saisons" id="saisons" aria-label="La boutique au fil des saisons">
+  <div class="sticky">
+    <div class="layers" id="layers"></div>
+    <div class="s-ui">
+      <p class="kick">La boutique au fil des saisons</p>
+      <h2 id="sname">Noël</h2>
+      <p class="s-txt" id="stxt"></p>
+      <ol class="dots" id="dots"></ol>
+    </div>
+    <p class="hint" id="hint">Faites défiler : la boutique change de saison</p>
+  </div>
+</section>
+
+<section class="split">
+  <figure><img src="img/cloche.webp" alt="Roses rouges éternelles sous cloche en verre" width="975" height="1300" loading="lazy"></figure>
+  <div class="t"><p class="kick">À offrir</p><h3>Des roses qui ne fanent pas.</h3><p>Roses éternelles sous cloche, plantes en pot, compositions séchées, peluches et objets déco&nbsp;: de quoi composer un cadeau complet, sur place, en quelques minutes.</p></div>
+</section>
+<section class="split rev">
+  <figure><img src="img/plantes.webp" alt="Orchidées blanches, fougères et fleurs séchées dans la boutique" width="975" height="1300" loading="lazy"></figure>
+  <div class="t"><p class="kick">Plantes</p><h3>Orchidées, fougères, plantes vertes.</h3><p>Des plantes choisies pour durer dans la maison, avec un conseil d'entretien à chaque fois. Demandez-nous laquelle ira bien chez vous.</p></div>
+</section>
+
+<section class="livraison" id="livraison">
+  <div class="l-head">
+    <p class="kick">Livraison assurée</p>
+    <h2>Du lundi au dimanche, jours fériés compris.</h2>
+    <p class="lead">Passez votre commande par téléphone, ou laissez-nous votre demande ici. On vous rappelle pour confirmer.</p>
+    <div class="phones"><a href="tel:+33320375128"><span>Fixe</span>03 20 37 51 28</a><a href="tel:+33788269473"><span>Mobile</span>07 88 26 94 73</a></div>
+  </div>
+  <form id="form" novalidate>
+    <fieldset class="chips"><legend>Je voudrais</legend>
+      <label><input type="radio" name="t" checked><span>Un bouquet</span></label>
+      <label><input type="radio" name="t"><span>Une plante</span></label>
+      <label><input type="radio" name="t"><span>Une rose éternelle</span></label>
+      <label><input type="radio" name="t"><span>Un deuil</span></label>
+    </fieldset>
+    <label>Pour le<input type="date"></label>
+    <label>Livré à (ville)<input type="text" placeholder="Halluin, Roncq, Neuville-en-Ferrain…"></label>
+    <label class="wide">Petit mot sur la carte<input type="text" maxlength="120"></label>
+    <label>Votre nom<input type="text" autocomplete="name"></label>
+    <label>Téléphone<input type="tel" autocomplete="tel"></label>
+    <button class="btn wide" type="submit">Envoyer ma demande</button>
+    <p class="ok" id="ok" hidden>Maquette de démonstration : aucune demande n'est envoyée.</p>
+  </form>
+</section>
+
+<section class="infos" id="infos">
+  <figure><img src="img/boutique.webp" alt="La boutique Marie Fleurs, étoiles lumineuses et sapins" width="1800" height="1350" loading="lazy"></figure>
+  <div class="t">
+    <p class="kick">Horaires</p>
+    <h2>109 rue de Lille, Halluin.</h2>
+    <p class="openline" id="openline"></p>
+    <table class="hours" id="hours"></table>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=109+Rue+de+Lille+59250+Halluin" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="fb"><b>Marie Fleurs</b> · Fleurs · Plantes · Déco</p>
+  <p>109 rue de Lille, 59250 Halluin · 03 20 37 51 28</p>
+  <p class="small">Maquette réalisée par JoDev Digital. Photos : Marie Fleurs.</p>
+</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
