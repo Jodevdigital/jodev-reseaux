@@ -1,0 +1,24 @@
+name: Aperçu privé JD 3D (jodevdigital.com/apercu-jd3d, noindex)
+on:
+  push:
+    branches: [claude/project-thread-a4b5b8]
+    paths: ['refonte/apercu-jd3d/**', '.github/workflows/apercu-jd3d.yml']
+concurrency: apercu-jd3d
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Envoyer uniquement public/apercu-jd3d (le site en ligne ne bouge pas)
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p public/apercu-jd3d; mirror -R --delete --verbose=1 --no-perms refonte/apercu-jd3d public/apercu-jd3d; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5
+          for u in /apercu-jd3d/ /apercu-jd3d/jd3d/jd3d.js?v=1 /apercu-jd3d/jd3d/three.module.min.js /apercu-jd3d/jd3d/poster.webp /; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
