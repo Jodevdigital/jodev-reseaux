@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Monelle · Fleuriste créateur à Béthune</title>
+<meta name="description" content="Monelle, fleuriste créateur au 19 rue Sadi Carnot à Béthune : bouquets, compositions de saison, deuil, mariage, ateliers.">
+<meta name="theme-color" content="#0f1512">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:wght@400;500;600&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1310;--green:#1c3a2b;--green2:#244a37;--gold:#c9a54a;--gold2:#e7cf8a;--caramel:#7b4a24;--ivory:#f2ede2;--ink:#1a1712}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ivory);font:400 16px/1.6 Mulish,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--night)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--night)}::-webkit-scrollbar-thumb{background:#3b4a3f;border-radius:6px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+h2,h3{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.01em;line-height:1.08}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);transition:background .4s}
+header.solid{background:rgba(13,19,16,.82);backdrop-filter:blur(10px)}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.logo b{font-family:'Pinyon Script';font-weight:400;font-size:38px;color:var(--gold2);line-height:1}
+.logo small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b9b3a3}
+nav{display:flex;align-items:center;gap:28px}
+nav a{text-decoration:none;font-size:14px;color:#ddd6c6}
+nav a:hover{color:var(--gold2)}
+.switch{display:flex;align-items:center;gap:10px;background:none;border:0;color:#ddd6c6;font:600 12px Mulish;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.plate{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4dc95,#a9832f 55%,#5f4515);box-shadow:0 2px 8px rgba(0,0,0,.6),inset 0 -2px 3px rgba(0,0,0,.4);display:grid;place-items:center}
+.plate i{width:8px;height:22px;border-radius:4px;background:linear-gradient(#3a2a0c,#1d1505);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(-28deg);transition:transform .18s cubic-bezier(.5,1.8,.5,1)}
+body.on .plate i{transform:rotate(28deg)}
+
+/* lamp sections */
+.lamp{position:relative;overflow:hidden;--x:50%;--y:50%;--r:30vmax}
+.lamp .shade{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle var(--r) at var(--x) var(--y),rgba(13,16,12,0) 0%,rgba(13,16,12,.12) 30%,rgba(9,12,9,.9) 72%,rgba(7,9,7,.97) 100%);transition:opacity .7s}
+.lamp .warm{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle calc(var(--r)*.7) at var(--x) var(--y),rgba(255,200,130,.55),rgba(255,196,120,0) 70%);mix-blend-mode:soft-light;transition:opacity .7s}
+body.on .lamp .shade{opacity:.12}
+body.on .lamp .warm{opacity:.4}
+
+/* hero */
+.hero{height:100vh;min-height:620px}
+.hero>img,.venir>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(1.35) contrast(1.05)}
+.hero-txt{position:absolute;z-index:5;left:clamp(18px,5vw,72px);bottom:clamp(36px,8vh,90px);max-width:640px;pointer-events:none}
+.hero-txt .script{font-size:clamp(96px,15vw,210px);line-height:.8;color:var(--gold2);text-shadow:0 4px 40px rgba(0,0,0,.7);display:block;margin-left:-.06em}
+.hero-txt p{font-size:clamp(17px,1.6vw,21px);margin-top:18px;color:#efe9da;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:13px;letter-spacing:.04em;color:#d8d1bf;pointer-events:auto}
+.status i{width:8px;height:8px;border-radius:50%;background:#7f7a6c}
+.status.open i{background:#9fdf7d;box-shadow:0 0 0 4px rgba(159,223,125,.18)}
+.hint{position:absolute;z-index:5;right:clamp(18px,4vw,48px);bottom:clamp(36px,8vh,90px);font-size:13px;color:#cfc7b4;display:flex;align-items:center;gap:10px;transition:opacity .6s}
+.hint span{width:30px;height:30px;border-radius:50%;border:1px solid rgba(231,207,138,.6);box-shadow:0 0 24px rgba(231,207,138,.5)}
+.hint.gone{opacity:0}
+
+/* cabinet */
+.cabinet{padding:140px clamp(18px,5vw,72px) 120px}
+.cab-head{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;pointer-events:none}
+.cab-head h2{font-size:clamp(40px,5.4vw,76px);max-width:11ch}
+.cab-head p{max-width:34ch;color:#cfc8b6}
+.wall{position:relative;z-index:1;columns:4 240px;column-gap:18px}
+.wall figure{break-inside:avoid;margin-bottom:18px;position:relative}
+.wall img{width:100%;border-radius:3px;filter:brightness(.38) saturate(.6);will-change:filter}
+.wall figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);opacity:.0;transition:opacity .3s}
+.wall figure.lit figcaption{opacity:1}
+body.on .wall figcaption{opacity:1}
+
+/* green panel */
+.green{position:relative;background:var(--green);padding:150px clamp(18px,5vw,72px) 170px;overflow:hidden}
+.water{position:absolute;left:50%;top:44px;transform:translateX(-50%);font-family:'Pinyon Script';font-size:clamp(180px,30vw,460px);line-height:1;color:rgba(231,207,138,.07);white-space:nowrap;pointer-events:none}
+.g-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.g-grid h2{font-size:clamp(38px,4.6vw,66px);color:var(--ivory)}
+.g-grid h2 em{font-style:normal;color:var(--gold2)}
+.offer{list-style:none;margin-top:34px;border-top:1px solid rgba(231,207,138,.25)}
+.offer li{padding:13px 0;border-bottom:1px solid rgba(231,207,138,.25);display:flex;justify-content:space-between;font-size:16px}
+.offer li span{color:#a9b9a8;font-size:13px}
+.arch{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.arch img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.floater{position:absolute;width:44%;right:-18%;bottom:-8%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45));will-change:transform;z-index:3}
+.g-right p{color:#d6dccf;max-width:34ch}
+.pola{background:#f6f2e8;padding:12px 12px 46px;width:min(300px,80%);margin-top:40px;transform:rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative}
+.pola img{aspect-ratio:1;object-fit:cover;width:100%}
+.pola b{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:'Pinyon Script';font-weight:400;font-size:26px;color:#3b2e1b}
+.pola:before{content:'';position:absolute;top:-12px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(232,220,190,.72);transform:rotate(-3deg)}
+
+/* white */
+.white{background:var(--ivory);color:var(--ink);padding:150px clamp(18px,5vw,72px);position:relative;overflow:hidden}
+.w-top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.w-top h2{font-size:clamp(42px,5.6vw,84px)}
+.w-top p{color:#4b463c;max-width:40ch}
+.strip{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:18px;align-items:start;position:relative}
+.strip img{width:100%;object-fit:cover;border-radius:3px}
+.strip .a{aspect-ratio:4/5}.strip .b{aspect-ratio:3/4;margin-top:120px}.strip .c{aspect-ratio:4/5;margin-top:40px}
+.orchid{position:absolute;width:min(440px,36vw);right:-2vw;top:-120px;z-index:2;filter:drop-shadow(0 30px 40px rgba(40,40,30,.25));will-change:transform;pointer-events:none}
+.table{display:flex;gap:30px;margin-top:90px;align-items:center;flex-wrap:wrap}
+.table .pola{transform:rotate(-3deg);margin:0;width:260px}
+.table .pola+.pola{transform:rotate(3.5deg)}
+.table .tx{flex:1;min-width:240px;max-width:44ch;color:#4b463c}.table p{min-width:240px;max-width:44ch;color:#4b463c}
+.table h3{font-size:32px;margin-bottom:10px;color:var(--ink)}
+
+/* ateliers */
+.ateliers{background:var(--caramel);padding:140px clamp(18px,5vw,72px);transition:background .6s;position:relative;overflow:hidden}
+.ateliers.noel{background:#17301f}
+.at-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.at-grid h2{font-size:clamp(40px,5vw,72px)}
+.at-grid>div>p{margin-top:20px;max-width:38ch;color:#eadfcb}
+.tabs{display:inline-flex;margin-top:36px;border:1px solid rgba(231,207,138,.5);border-radius:999px;padding:4px}
+.tabs button{background:none;border:0;color:#eadfcb;font:600 14px Mulish;padding:10px 22px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold2);color:#2a1d0c}
+.poster{position:relative;border:1px solid rgba(231,207,138,.55);outline:1px solid rgba(231,207,138,.25);outline-offset:-12px;padding:54px clamp(24px,4vw,56px) 60px;min-height:520px;background:rgba(0,0,0,.12)}
+.poster .t{font-family:'Playfair Display';font-size:clamp(40px,4.6vw,62px);color:var(--gold2);text-align:center;line-height:1}
+.poster .y{font-family:'Pinyon Script';font-size:42px;color:var(--gold2);text-align:right;margin:-6px 14% 26px 0;line-height:1}
+.poster ol{list-style:none;counter-reset:c}
+.poster li{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;padding:14px 0;border-top:1px solid rgba(231,207,138,.22);font-family:'Playfair Display';font-size:19px;color:#f3ead4}
+.poster li:before{counter-increment:c;content:counter(c);font:500 15px Mulish;color:var(--gold2);width:28px;height:28px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center}
+.poster li small{grid-column:2;font:400 14px Mulish;color:#d5c9ae}
+.poster .foot{margin-top:24px;font-size:14px;color:#eadfcb;text-align:center}
+.poster .sig{position:absolute;right:28px;bottom:14px;font-family:'Pinyon Script';font-size:34px;color:var(--gold2)}
+.pane{display:none}.pane.show{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* venir */
+.venir{padding:140px clamp(18px,5vw,72px)}
+.venir>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-card{position:relative;z-index:5;max-width:560px;margin-left:auto}
+.v-card h2{font-size:clamp(40px,5vw,70px);text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.v-card address{font-style:normal;margin:18px 0 26px;font-size:18px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hours{width:100%;border-collapse:collapse;background:rgba(10,14,11,.72);backdrop-filter:blur(6px)}
+.hours td{padding:11px 18px;border-bottom:1px solid rgba(231,207,138,.16);font-size:15px}
+.hours td+td{text-align:right;color:#e3dcc9}
+.hours tr.today td{color:var(--gold2);font-weight:700}
+.v-card .note{font-size:13px;color:#cbc4b2;margin-top:12px;text-shadow:0 2px 10px #000}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 26px;border-radius:999px;background:var(--gold2);color:#22190a;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn:hover{background:#f1dea4}
+
+/* commande */
+.commande{background:var(--green);padding:140px clamp(18px,5vw,72px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px)}
+.commande h2{font-size:clamp(40px,5vw,70px)}
+.commande>div>p{color:#d6dccf;margin-top:18px;max-width:36ch}
+form{display:grid;gap:26px}
+fieldset{border:0}
+legend,label>span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:10px 18px;border:1px solid rgba(231,207,138,.4);border-radius:999px;cursor:pointer;font-size:15px;transition:.2s}
+.chips input:checked+label{background:var(--gold2);color:#22190a;border-color:var(--gold2)}
+.chips input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;border:1px solid rgba(255,255,255,.4)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input[type=text],input[type=email],input[type=date],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(231,207,138,.45);color:var(--ivory);font:400 17px Mulish;padding:8px 0;border-radius:0;color-scheme:dark}
+textarea{resize:vertical;min-height:80px}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--gold2)}
+.demo{font-size:13px;color:#a9b9a8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,240%);visibility:hidden;background:var(--ivory);color:var(--ink);padding:14px 24px;border-radius:12px;font-size:15px;z-index:80;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 14px 40px rgba(0,0,0,.4);max-width:90vw}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+footer{background:var(--night);padding:110px clamp(18px,5vw,72px) 40px;text-align:center;border-top:1px solid rgba(231,207,138,.15)}
+footer .script{font-size:clamp(110px,20vw,280px);color:var(--gold2);line-height:.9}
+footer .cols{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;margin:40px 0 60px;color:#cfc8b6;font-size:15px}
+footer .cols b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+footer small{color:#7d7a70;font-size:12px}
+
+@media (max-width:900px){
+ nav a{display:none}
+ .switch em{display:none}
+ .logo small{display:none}
+ .cab-head{flex-direction:column;align-items:start}
+ .g-grid{grid-template-columns:1fr}
+ .arch{max-width:420px;margin:0 auto;width:86%}
+ .floater{right:-6%;width:40%}
+ .w-top,.at-grid,.commande{grid-template-columns:1fr}
+ .strip{grid-template-columns:1fr 1fr}.strip .c{display:none}.strip .b{margin-top:70px}
+ .orchid{width:46vw;top:auto;bottom:38%;right:-10vw;z-index:0}
+ .w-top,.strip{position:relative;z-index:1}
+ .row{grid-template-columns:1fr}
+ .hint{display:none}
+ .v-card{margin:0}
+ .poster{min-height:0}
+ .wall{columns:2;column-gap:10px}.wall figure{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <a class="logo" href="#top"><b>Monelle</b><small>Fleuriste créateur · Béthune</small></a>
+ <nav>
+  <a href="#cabinet">La boutique</a><a href="#blanc">Deuil &amp; mariage</a><a href="#ateliers">Ateliers</a><a href="#venir">Venir</a>
+  <button class="switch" id="sw" aria-pressed="false" aria-label="Allumer la boutique"><em id="swt">Allumer</em><span class="plate"><i></i></span></button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="lamp hero" id="hero">
+ <img src="img/c041.webp" alt="Les étagères de la boutique Monelle : jacinthes, orchidées, couronnes et objets de Noël" fetchpriority="high">
+ <div class="shade"></div><div class="warm"></div>
+ <div class="hero-txt">
+  <span class="script">Monelle</span>
+  <p>Fleuriste créateur, 19 rue Sadi Carnot à Béthune.</p>
+  <span class="status" id="st1"><i></i><span>…</span></span>
+ </div>
+ <div class="hint" id="hint"><span></span>Promenez la lumière dans la boutique</div>
+</section>
+
+<section class="lamp cabinet" id="cabinet">
+ <div class="shade"></div><div class="warm"></div>
+ <div class="cab-head">
+  <h2>Le cabinet de curiosités</h2>
+  <p>Cloches de verre, bulbes en pot, étoiles et cerises : chaque coin de la boutique se découvre à la lumière.</p>
+ </div>
+ <div class="wall" id="wall">
+  <figure><img src="img/c009.webp" alt="Étagère de cloches en verre" loading="lazy"><figcaption>Sous cloche</figcaption></figure>
+  <figure><img src="img/c036.webp" alt="Jacinthes de Noël en pots verts" loading="lazy"><figcaption>Jacinthes de Noël</figcaption></figure>
+  <figure><img src="img/c043.webp" alt="Composition étoile rouge, cerise et orchidée" loading="lazy"><figcaption>Étoile et cerise</figcaption></figure>
+  <figure><img src="img/c046.webp" alt="Petits mondes de Noël sous verre" loading="lazy"><figcaption>Petits mondes sous verre</figcaption></figure>
+  <figure><img src="img/c034.webp" alt="Hellébores blanches en pot" loading="lazy"><figcaption>Hellébores</figcaption></figure>
+  <figure><img src="img/c022.webp" alt="Rois mages et fleurs poudrées" loading="lazy"><figcaption>Les rois mages</figcaption></figure>
+  <figure><img src="img/c028.webp" alt="Bouquet de roses poudrées" loading="lazy"><figcaption>Roses poudrées</figcaption></figure>
+  <figure><img src="img/c039.webp" alt="Bulbes en pot et sucres d'orge" loading="lazy"><figcaption>Bulbes en pot</figcaption></figure>
+ </div>
+</section>
+
+<section class="green" id="creations">
+ <div class="water">Monelle</div>
+ <div class="g-grid">
+  <div>
+   <h2>Des fleurs, des objets, <em>une boutique à part.</em></h2>
+   <ul class="offer">
+    <li>Bouquets <span>sur mesure</span></li>
+    <li>Compositions de saison <span>Noël, printemps, automne</span></li>
+    <li>Deuil <span>gerbes et compositions</span></li>
+    <li>Mariage <span>bouquets et décoration</span></li>
+    <li>Plantes et bulbes <span>en pot</span></li>
+    <li>Fleurs séchées et déco <span>cloches, vases, objets</span></li>
+   </ul>
+  </div>
+  <div style="position:relative">
+   <div class="arch"><img src="img/c069.webp" alt="Fleurs séchées mauves et orangées" id="archimg" loading="lazy"></div>
+   <img class="floater" src="img/c045-cut.webp" alt="" id="flo" loading="lazy">
+  </div>
+  <div class="g-right">
+   <p>Ici, on vient chercher une fleur et on repart avec une idée : une jacinthe dans un pot bonhomme de pain d'épices, une orchidée posée sur une étoile, un petit monde sous cloche.</p>
+   <div class="pola"><img src="img/c056.webp" alt="Le beffroi de Béthune" loading="lazy"><b>Béthune, au pied du beffroi</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="white" id="blanc">
+ <img class="orchid" src="img/c047-cut.webp" alt="" id="orc" loading="lazy">
+ <div class="w-top">
+  <h2>Deuil &amp; mariage, tout en blanc et vert.</h2>
+  <p>Des compositions pensées une à une, pour dire au revoir avec douceur ou pour habiller le plus beau jour.</p>
+ </div>
+ <div class="strip">
+  <img class="a" src="img/c054.webp" alt="Composition blanche d'hortensias et de roses" loading="lazy">
+  <img class="b" src="img/c051.webp" alt="Composition blanche et verte" loading="lazy">
+  <img class="c" src="img/c058.webp" alt="Gerbe blanche et verte" loading="lazy">
+ </div>
+ <div class="table">
+  <div class="pola"><img src="img/c064.webp" alt="Plan de table avec boîte et roses séchées" loading="lazy"><b>Plan de table</b></div>
+  <div class="pola"><img src="img/c059.webp" alt="Marque-places et roses séchées" loading="lazy"><b>Marque-places</b></div>
+  <div class="tx"><h3>Jusqu'au plan de table</h3><p>Roses séchées, épis et marque-places écrits à la main : la décoration du mariage se prépare avec vous, en boutique.</p></div>
+ </div>
+</section>
+
+<section class="ateliers" id="ateliers">
+ <div class="at-grid">
+  <div>
+   <h2>Les ateliers de saison</h2>
+   <p>À l'étage de la boutique, on vient fabriquer sa propre couronne. Les dates de chaque saison sont annoncées au magasin.</p>
+   <div class="tabs" role="group" aria-label="Saison">
+    <button type="button" data-s="noel" aria-pressed="true">Noël</button>
+    <button type="button" data-s="automne" aria-pressed="false">Automne</button>
+   </div>
+  </div>
+  <div class="poster">
+   <div class="pane show" data-p="noel">
+    <div class="t">Cours de Noël</div><div class="y">2026</div>
+    <ol>
+     <li>Véritable couronne de l'Avent<small>couronne à poser avec ses 4 bougies</small></li>
+     <li>Couronne traditionnelle nature et pomme de pin<small>couronne à accrocher</small></li>
+     <li>Couronne blanche et nature qui scintille<small>couronne à accrocher</small></li>
+     <li>Centre de table de Noël<small>à poser sur la table des fêtes</small></li>
+    </ol>
+   </div>
+   <div class="pane" data-p="automne">
+    <div class="t">Cours d'Automne</div><div class="y">2026</div>
+    <ol>
+     <li>Couronne d'automne<small>le vendredi de 18h à 19h30</small></li>
+     <li>Cucurbitacée fleurie<small>le samedi de 14h30 à 16h</small></li>
+    </ol>
+   </div>
+   <p class="foot">Inscriptions et renseignements au magasin !</p>
+   <span class="sig">Monelle</span>
+  </div>
+ </div>
+</section>
+
+<section class="lamp venir" id="venir">
+ <img src="img/c041.webp" alt="" loading="lazy" style="object-position:50% 70%;transform:scaleX(-1)">
+ <div class="shade"></div><div class="warm"></div>
+ <div class="v-card">
+  <h2>Passer la porte</h2>
+  <address>19 rue Sadi Carnot, 62400 Béthune</address>
+  <table class="hours" id="hours"></table>
+  <p class="note">Jours fériés : les horaires peuvent changer, renseignez-vous en boutique.</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Monelle+19+rue+Sadi+Carnot+62400+B%C3%A9thune" target="_blank" rel="noopener">Itinéraire</a>
+ </div>
+</section>
+
+<section class="commande" id="commande">
+ <div>
+  <h2>Demander une composition</h2>
+  <p>Dites-nous l'occasion et les couleurs, nous vous répondons par e-mail avec une proposition.</p>
+ </div>
+ <form id="f" novalidate>
+  <fieldset><legend>L'occasion</legend><div class="chips">
+   <input type="radio" name="o" id="o1" checked><label for="o1">Pour offrir</label>
+   <input type="radio" name="o" id="o2"><label for="o2">Deuil</label>
+   <input type="radio" name="o" id="o3"><label for="o3">Mariage</label>
+   <input type="radio" name="o" id="o4"><label for="o4">Pour la maison</label>
+  </div></fieldset>
+  <fieldset><legend>Les couleurs</legend><div class="chips">
+   <input type="radio" name="c" id="c1" checked><label for="c1"><i class="sw" style="background:#f4f1e6"></i>Blanc et vert</label>
+   <input type="radio" name="c" id="c2"><label for="c2"><i class="sw" style="background:#e9b9b4"></i>Poudré</label>
+   <input type="radio" name="c" id="c3"><label for="c3"><i class="sw" style="background:#a3152a"></i>Rouge de Noël</label>
+   <input type="radio" name="c" id="c4"><label for="c4"><i class="sw" style="background:#b98a4e"></i>Naturel séché</label>
+  </div></fieldset>
+  <div class="row">
+   <label><span>Pour le</span><input type="date" id="d"></label>
+   <label><span>Votre prénom</span><input type="text" autocomplete="given-name" required></label>
+  </div>
+  <label><span>Votre e-mail</span><input type="email" autocomplete="email" required></label>
+  <label><span>Un mot sur la carte (facultatif)</span><textarea maxlength="300"></textarea></label>
+  <div><button class="btn" type="submit">Envoyer ma demande</button><p class="demo" style="margin-top:12px">Maquette de démonstration : rien n'est envoyé.</p></div>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div class="script">Monelle</div>
+ <div class="cols">
+  <div><b>Adresse</b>19 rue Sadi Carnot<br>62400 Béthune</div>
+  <div><b>Horaires</b>Mer – sam 9h30-12h · 14h-19h<br>Dim 10h-12h · Lun, mar fermé</div>
+  <div><b>Contact</b><a href="#commande">Demander une composition</a></div>
+ </div>
+ <small>Maquette de démonstration réalisée par JoDev Digital, photos : Monelle.</small>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* hours (Google Maps) */
+const H=[[],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[10,12]],[]]; // 0=lundi
+const N=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const H2=[[],[],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[9.5,12],[14,19]],[[10,12]]];
+const f=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+'h'+(m?String(m).padStart(2,'0'):'')};
+function paris(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type==t).value;const wd=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'].indexOf(g('weekday'));return{d:wd,h:+g('hour')+ +g('minute')/60}}
+function status(){const {d,h}=paris(),sl=H2[d];let txt,open=false;
+ for(const [a,b] of sl){if(h>=a&&h<b){open=true;txt='Ouvert, jusqu\u2019à '+f(b);break}}
+ if(!open){let nx=null;for(const [a] of sl)if(a>h){nx='Fermé, réouverture à '+f(a);break}
+  if(!nx){for(let i=1;i<8;i++){const s=H2[(d+i)%7];if(s.length){nx='Fermé, réouverture '+(i==1?'demain':N[(d+i)%7].toLowerCase())+' à '+f(s[0][0]);break}}}txt=nx}
+ const st=$('#st1');st.classList.toggle('open',open);st.lastElementChild.textContent=txt;
+ $('#hours').innerHTML=N.map((n,i)=>'<tr class="'+(i==d?'today':'')+'"><td>'+n+'</td><td>'+(H2[i].length?H2[i].map(([a,b])=>f(a)+' – '+f(b)).join(' · '):'Fermé')+'</td></tr>').join('');}
+status();setInterval(status,60000);
+
+/* the lamp */
+const lamps=$$('.lamp'),wall=$$('#wall figure');let px=innerWidth*.62,py=innerHeight*.45,tx=px,ty=py,last=0,moved=false;
+const touch=matchMedia('(hover:none)').matches;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;last=performance.now();if(!moved){moved=true;setTimeout(()=>$('#hint').classList.add('gone'),900)}},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;last=performance.now()},{passive:true});
+const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));lamps.forEach(l=>io.observe(l));
+function frame(t){
+ const idle=t-last>(touch?1400:3200);
+ if(idle){tx=innerWidth*(.5+.28*Math.sin(t/2600))+innerWidth*.06*Math.sin(t/900);ty=innerHeight*(.45+.18*Math.sin(t/3700+1))}
+ px+=(tx-px)*.09;py+=(ty-py)*.09;
+ vis.forEach(l=>{const r=l.getBoundingClientRect();l.style.setProperty('--x',(px-r.left)+'px');l.style.setProperty('--y',(py-r.top)+'px')});
+ if(vis.has($('#cabinet'))&&!document.body.classList.contains('on')){
+  const R=Math.max(innerWidth,innerHeight)*.42;
+  wall.forEach(fg=>{const r=fg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const cx=Math.max(r.left,Math.min(px,r.right)),cy=Math.max(r.top,Math.min(py,r.bottom));const d=Math.hypot(px-cx,py-cy);const k=Math.max(0,1-d/R);const b=.36+.84*k*k;fg.firstElementChild.style.filter='brightness('+b.toFixed(3)+') saturate('+(.6+.5*k).toFixed(3)+')';fg.classList.toggle('lit',d<40)})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* light switch with a real-sounding click */
+let ac;function click(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.004));const s=ac.createBufferSource();s.buffer=n;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=1.2;const g=ac.createGain();g.gain.value=.5;s.connect(bp).connect(g).connect(ac.destination);s.start()}catch(e){}}
+$('#sw').addEventListener('click',e=>{const on=document.body.classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);$('#swt').textContent=on?'Éteindre':'Allumer';click();if(on)wall.forEach(fg=>fg.firstElementChild.style.filter='none')});
+
+/* parallax */
+const flo=$('#flo'),orc=$('#orc'),arch=$('#archimg');
+function par(){const vh=innerHeight;[[flo,-.18,8],[orc,.22,-10],[arch,-.12,0]].forEach(([el,k,rot])=>{const r=el.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-vh/2);el.style.transform='translate3d(0,'+(p*k).toFixed(1)+'px,0)'+(rot?' rotate('+(p/vh*rot).toFixed(2)+'deg)':'')})}
+addEventListener('scroll',par,{passive:true});par();
+
+/* ateliers tabs */
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));$$('.pane').forEach(p=>p.classList.toggle('show',p.dataset.p==b.dataset.s));$('#ateliers').classList.toggle('noel',b.dataset.s=='noel')}));
+$('#ateliers').classList.add('noel');
+
+/* demo form */
+const tt=$('#toast');$('#f').addEventListener('submit',e=>{e.preventDefault();tt.textContent='Merci ! (démo : aucune demande n\u2019est envoyée)';tt.classList.add('show');setTimeout(()=>tt.classList.remove('show'),3600)});
+const di=$('#d');const td=new Date();di.min=td.toISOString().slice(0,10);
+})();
+</script>
+</body>
+</html>
