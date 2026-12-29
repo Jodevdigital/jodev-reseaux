@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Josette · Café, fleurs & bien-être · Arras</title>
+<meta name="description" content="Josette, café-fleuriste à Arras : bouquets du jour, céramiques colorées, café et goûter, espace bien-être. 15 rue Désiré-Delansorne.">
+<meta name="theme-color" content="#00ad65">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/c016.webp">
+<style>
+:root{--rose:#fed6ee;--rose2:#f8bcdc;--rosep:#fff1f8;--vert:#00ad65;--vert2:#008a50;--menthe:#30ce93;--lime:#99d66e;--encre:#163a2b;--blanc:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--encre);background:var(--rosep);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--menthe);color:#fff}
+:focus-visible{outline:3px solid var(--vert);outline-offset:3px}
+html{scrollbar-color:var(--vert) var(--rose)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.bg{font-family:"Bricolage Grotesque",Outfit,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1}
+.caps{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:13px}
+
+/* store rayé (copie de leur auvent) */
+.store{height:58px;background:repeating-linear-gradient(90deg,var(--vert) 0 34px,#fff 34px 68px);position:relative;
+ -webkit-mask:radial-gradient(17px at 17px 100%,#0000 98%,#000) 0 0/34px 100% repeat-x, linear-gradient(#000,#000) 0 0/100% calc(100% - 16px) no-repeat;
+ mask:radial-gradient(17px at 17px calc(100% + 1px),#0000 98%,#000) 0 0/34px 100%,linear-gradient(#000 0 0) top/100% calc(100% - 17px) no-repeat}
+
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(14px,4vw,44px);background:rgba(255,241,248,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,138,80,.12)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:50px;height:50px}
+header nav{display:flex;gap:24px;align-items:center;font-weight:600;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--vert2)}
+.etat{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid rgba(0,138,80,.2);font-size:14px;font-weight:600;white-space:nowrap}
+.etat i{width:9px;height:9px;border-radius:50%;background:#bbb}
+.etat.on i{background:var(--menthe);box-shadow:0 0 0 4px rgba(48,206,147,.25)}
+.cta{background:var(--vert);color:#fff!important;padding:10px 18px;border-radius:99px}
+.cta:hover{background:var(--vert2)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;padding-top:70px;background:radial-gradient(70% 60% at 70% 55%,#fff 0,rgba(255,255,255,0) 70%),linear-gradient(180deg,var(--rose),var(--rosep));overflow:hidden}
+.facade{position:relative;height:clamp(150px,24vw,330px);background:url(img/auvent.webp) center top/cover;}
+.facade:after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,var(--rose))}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:20px;padding:0 clamp(18px,5vw,72px);margin-top:-40px;min-height:calc(100svh - 70px - clamp(150px,24vw,330px) + 40px)}
+.hero h1{font-size:clamp(44px,6.4vw,104px);padding-bottom:clamp(30px,6vh,70px)}
+.hero h1 span{color:var(--vert)}
+.hero p{max-width:30em;font-size:clamp(16px,1.35vw,20px);margin:18px 0 26px;padding-bottom:0}
+.hero .txt{padding-bottom:clamp(36px,7vh,80px);align-self:center}
+.hero .txt h1{padding-bottom:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--vert);color:var(--vert2);background:#fff}
+.btn.plein{background:var(--vert);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.bouquet{position:relative;align-self:end;justify-self:center;width:min(100%,560px);aspect-ratio:1;}
+.bouquet .main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(120,40,80,.22));transform-origin:50% 95%;will-change:transform}
+.badge-hero{position:absolute;left:-4%;top:4%;width:30%;transform:rotate(-10deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.12))}
+
+/* PROMENADE */
+.prom{position:relative;height:560vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--rose);transition:background .6s}
+.stage .store{position:absolute;top:0;left:0;right:0;z-index:5;height:64px;margin-top:66px}
+.track{position:absolute;inset:0;display:flex;will-change:transform}
+.room{position:relative;flex:none;width:100vw;height:100%;overflow:hidden}
+.wall{position:absolute;top:150px;bottom:12vh;left:6vw;width:46vw;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(40,30,30,.18);border:10px solid #fff;will-change:transform}
+.wall img{width:100%;height:100%;object-fit:cover}
+.wall .vit{position:absolute;left:0;right:0;top:16px;text-align:center;color:#fff;font-family:Outfit;font-weight:600;letter-spacing:.34em;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.rt{position:absolute;right:6vw;top:22vh;width:min(36vw,520px);will-change:transform}
+.rt .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;letter-spacing:.2em;color:var(--vert2)}
+.rt h2{font-size:clamp(40px,5vw,84px);margin:10px 0 16px}
+.rt p{font-size:clamp(16px,1.3vw,19px);max-width:26em}
+.obj{position:absolute;will-change:transform;filter:drop-shadow(0 24px 26px rgba(40,20,20,.25))}
+.obj img{width:100%}
+.rue{position:absolute;left:0;right:0;bottom:3.2vh;z-index:6;display:flex;justify-content:center;gap:clamp(10px,3vw,40px);font-weight:600;font-size:14px}
+.rue span{opacity:.45;transition:opacity .3s}
+.rue span.on{opacity:1}
+.rue span b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;margin-right:8px;font-size:13px}
+.rue span.on b{background:var(--vert);color:#fff}
+.bar{position:absolute;left:6vw;right:6vw;bottom:calc(3.2vh + 38px);height:3px;background:rgba(0,0,0,.08);border-radius:3px;z-index:6}
+.bar i{display:block;height:100%;width:0;background:var(--vert);border-radius:3px}
+
+/* CARTES POSTALES */
+.arras{position:relative;padding:clamp(80px,12vh,140px) clamp(18px,5vw,72px);background:var(--rosep);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;overflow:hidden}
+.arras h2{font-size:clamp(40px,5vw,80px)}
+.arras h2 span{color:var(--vert)}
+.arras p{margin:18px 0 24px;max-width:28em;font-size:18px}
+.pile{position:relative;height:min(64vh,560px);touch-action:none;user-select:none}
+.carte{position:absolute;left:50%;top:50%;width:min(86%,440px);aspect-ratio:4/5;margin-left:calc(min(86%,440px)/-2);margin-top:calc(min(86%,440px)*-.625);background:#fff;padding:14px 14px 58px;border-radius:6px;box-shadow:0 16px 40px rgba(60,20,40,.18);cursor:grab;will-change:transform}
+.carte:active{cursor:grabbing}
+.carte img{width:100%;height:100%;object-fit:cover;border-radius:3px;pointer-events:none}
+.carte .leg{position:absolute;left:18px;bottom:12px;font-family:Caveat,cursive;font-size:28px;color:#2b4a3c}
+.carte .tim{position:absolute;right:16px;top:16px;width:64px;height:76px;background:var(--rose);border:3px dotted #fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.carte .tim img{width:52px;height:52px;object-fit:contain}
+.carte .cach{position:absolute;right:58px;top:60px;width:96px;height:96px;border:2px solid rgba(30,60,50,.45);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(30,60,50,.6);transform:rotate(-14deg);line-height:1.3}
+.navc{display:flex;gap:10px;align-items:center}
+.navc button{font:inherit;font-weight:700;border:2px solid var(--vert);background:#fff;color:var(--vert2);border-radius:99px;padding:12px 20px;cursor:pointer}
+.navc small{opacity:.7}
+
+/* PANNEAU VERT */
+.vert{position:relative;background:var(--vert);color:#fff;padding:clamp(90px,14vh,160px) clamp(18px,5vw,72px);overflow:hidden}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Bricolage Grotesque";font-weight:800;font-size:34vw;letter-spacing:-.06em;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
+.vert-in{position:relative;display:grid;grid-template-columns:1fr .8fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.vert h2{font-size:clamp(40px,4.8vw,78px)}
+.vert ul{list-style:none;margin-top:28px;font-size:clamp(18px,1.5vw,22px);font-weight:500}
+.vert li{padding:12px 0;border-top:1px solid rgba(255,255,255,.28);display:flex;justify-content:space-between;gap:12px}
+.vert li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.vert li small{opacity:.75;font-size:14px;align-self:center}
+.arche{aspect-ratio:3/4.2;border-radius:999px 999px 18px 18px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px rgba(0,40,20,.3)}
+.arche img{width:100%;height:100%;object-fit:cover}
+.pola{position:relative;background:#fff;padding:12px 12px 48px;border-radius:4px;box-shadow:0 18px 40px rgba(0,30,15,.3);color:var(--encre);width:min(100%,300px)}
+.pola img{aspect-ratio:1;object-fit:cover;width:100%}
+.pola span{position:absolute;left:14px;bottom:10px;font-family:Caveat,cursive;font-size:24px}
+.pola.a{transform:rotate(5deg);margin-left:auto}
+.pola.b{transform:rotate(-6deg);margin-top:-40px}
+.pola:before{content:"";position:absolute;left:50%;top:-12px;width:80px;height:26px;margin-left:-40px;background:rgba(254,214,238,.85);transform:rotate(-3deg)}
+
+/* VENIR */
+.venir{padding:clamp(80px,12vh,140px) clamp(18px,5vw,72px);background:var(--rosep);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.neon{position:relative;border-radius:24px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px rgba(60,20,40,.16);aspect-ratio:900/480;background:#c9a3ad}
+.neon img{width:100%;height:100%;object-fit:cover;transition:filter 1.2s}
+.neon.off img{filter:saturate(.15) brightness(.78) contrast(.9)}
+.neon .lbl{position:absolute;left:16px;bottom:14px;background:#fff;border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+.venir h2{font-size:clamp(40px,4.6vw,74px)}
+.adr{font-size:20px;margin:16px 0 24px;font-weight:500}
+.hor{width:100%;border-collapse:collapse;font-size:17px;margin-bottom:24px}
+.hor td{padding:10px 0;border-top:1px solid rgba(22,58,43,.14)}
+.hor td:last-child{text-align:right;font-weight:600}
+.hor tr.auj td{color:var(--vert2);font-weight:700}
+.hor tr.auj td:first-child:after{content:"  · aujourd'hui";font-weight:500;font-size:14px}
+
+/* RESERVER */
+.resa{background:var(--rose);padding:clamp(80px,12vh,140px) clamp(18px,5vw,72px)}
+.resa-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:start}
+.resa h2{font-size:clamp(40px,4.6vw,72px)}
+.resa .side p{margin-top:16px;font-size:18px}
+.resa .side img{margin-top:30px;width:78%;filter:drop-shadow(0 24px 30px rgba(120,40,80,.25))}
+form{background:#fff;border-radius:26px;padding:clamp(22px,3vw,40px);box-shadow:0 30px 60px rgba(120,40,80,.12)}
+fieldset{border:0;margin-bottom:22px}
+legend,label{display:block;font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;font-weight:600;padding:10px 16px;border-radius:99px;border:2px solid rgba(0,138,80,.25);cursor:pointer}
+.chips input:checked+label{background:var(--vert);border-color:var(--vert);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--menthe);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+input[type=text],input[type=email],input[type=date],textarea{width:100%;font:inherit;padding:13px 15px;border-radius:14px;border:2px solid rgba(22,58,43,.14);background:var(--rosep);color:var(--encre)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--vert);outline:0}
+.hp{position:absolute;left:-9999px}
+form .btn{margin-top:8px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.demo{font-size:13px;opacity:.65;margin-top:12px}
+
+footer{background:var(--vert);color:#fff;text-align:center;padding:0 20px 34px;position:relative}
+footer .store{background:repeating-linear-gradient(90deg,#fff 0 34px,var(--rose) 34px 68px);height:56px}
+footer .logo{width:min(60vw,360px);margin:60px auto 26px}
+footer nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-weight:600;margin-bottom:22px}
+footer small{opacity:.8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200px);visibility:hidden;background:var(--encre);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;z-index:90;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
+@media (max-width:900px){
+ header nav a:not(.cta){display:none}
+ .etat{font-size:12px;padding:6px 10px}
+ .hero-in{grid-template-columns:1fr;margin-top:-30px}
+ .hero .txt{padding-bottom:0}
+ .bouquet{width:min(88%,400px);margin-top:-6px}
+ .badge-hero{width:28%}
+ .wall{left:5vw;width:90vw;top:142px;bottom:auto;height:42svh}
+ .rt{left:6vw;right:6vw;width:auto;top:auto;bottom:calc(3.2vh + 56px)}
+ .obj{left:auto!important;right:3vw;bottom:auto!important;top:calc(142px + 42svh - 30vw);width:34vw!important}
+ .room .obj~.obj{display:none}
+ .cta .lg{display:none}
+ .rt h2{font-size:38px;margin:6px 0 8px}
+ .rt p{font-size:15px;line-height:1.45}
+ .rue{font-size:12px;gap:8px}
+ .rue span b{width:22px;height:22px;margin-right:4px}
+ .rue span:not(.on) em{display:none}
+ .arras,.venir,.resa-in{grid-template-columns:1fr}
+ .vert-in{grid-template-columns:1fr}
+ .arche{max-width:340px;margin:0 auto}
+ .pola.b{margin-top:0}
+ .pile{height:min(70vh,520px)}
+ .row{grid-template-columns:1fr}
+ .resa .side img{width:56%}
+}
+@media (prefers-reduced-motion:reduce){.toast,.stage,.neon img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top" aria-label="Josette, accueil"><img src="img/logo.png" alt="Logo Josette café fleurs" width="50" height="50"></a>
+ <nav aria-label="Navigation principale">
+  <a href="#boutique">La boutique</a><a href="#arras">Dans Arras</a><a href="#venir">Venir</a>
+  <span class="etat" id="etat"><i></i><span>…</span></span>
+  <a class="cta" href="#reserver">Réserver<span class="lg"> un bouquet</span></a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="facade" role="img" aria-label="La façade de Josette à Arras, store rayé vert et blanc"></div>
+ <div class="hero-in">
+  <div class="txt">
+   <h1>Café, fleurs <br>et bien-être, <span>à&nbsp;Arras.</span></h1>
+   <p>Sous le store rayé de la rue Désiré-Delansorne : des bouquets du jour, des céramiques qui donnent le sourire, un café, un goûter, et un coin pour souffler.</p>
+   <div class="btns"><a class="btn plein" href="#reserver">Réserver un bouquet</a><a class="btn" href="#boutique">Entrer dans la boutique</a></div>
+  </div>
+  <div class="bouquet" id="bq"><img class="main" src="img/c016.webp" alt="Bouquet blanc et vert composé chez Josette"><img class="badge-hero" src="img/logo.png" alt=""></div>
+ </div>
+</section>
+
+<section class="prom" id="boutique" aria-label="Promenade dans la boutique">
+ <div class="stage" id="stage">
+  <div class="store" aria-hidden="true"></div>
+  <div class="track" id="track">
+   <div class="room" data-bg="#fed6ee">
+    <div class="wall" data-p=".8"><img src="img/c011.webp" alt="Les fleurs coupées de Josette" loading="lazy"><span class="vit">CAFÉ · FLEURS</span></div>
+    <div class="obj" data-p="1.35" style="left:38vw;bottom:9vh;width:min(22vw,300px)"><img src="img/c044.webp" alt="Bouquet de renoncules et lisianthus" loading="lazy"></div>
+    <div class="rt" data-p="1"><div class="n">01 · LES FLEURS</div><h2>Le bouquet du jour.</h2><p>Renoncules, tulipes, lisianthus, ce qui est beau cette semaine. On compose devant vous, en papier kraft ou en vase.</p></div>
+   </div>
+   <div class="room" data-bg="#d9f5e7">
+    <div class="wall" data-p=".8"><img src="img/c045.webp" alt="Étagère de céramiques colorées" loading="lazy"></div>
+    <div class="obj" data-p="1.5" style="left:30vw;bottom:10vh;width:min(20vw,270px)"><img src="img/c047.webp" alt="Vases rayés et à pois" loading="lazy"></div>
+    <div class="obj" data-p="1.25" style="left:44vw;bottom:6vh;width:min(13vw,180px)"><img src="img/c048.webp" alt="Vase rayé vert" loading="lazy"></div>
+    <div class="rt" data-p="1"><div class="n">02 · LES OBJETS</div><h2>Des couleurs partout.</h2><p>Vases rayés, pichets à pois, cache-pots : de quoi faire durer le bouquet, ou se faire plaisir sans fleurs.</p></div>
+   </div>
+   <div class="room" data-bg="#e6f4d6">
+    <div class="wall" data-p=".8"><img src="img/c108.webp" alt="Croissants, fruits et gourmandises" loading="lazy"></div>
+    <div class="obj" data-p="1.45" style="left:36vw;bottom:8vh;width:min(22vw,300px)"><img src="img/c033.webp" alt="Croissant" loading="lazy"></div>
+    <div class="rt" data-p="1"><div class="n">03 · LE CAFÉ</div><h2>Un café, un jus, un goûter.</h2><p>On s'installe entre les fleurs. Jus frais, viennoiseries, gâteaux : le petit moment qu'on s'accorde en ville.</p></div>
+   </div>
+   <div class="room" data-bg="#fbe3ee">
+    <div class="wall" data-p=".8"><img src="img/c116.webp" alt="L'espace bien-être, papier peint fleuri" loading="lazy"><span class="vit">BIEN-ÊTRE</span></div>
+    <div class="obj" data-p="1.4" style="left:40vw;bottom:7vh;width:min(14vw,190px)"><img src="img/c112.webp" alt="Pot en céramique rose" loading="lazy"></div>
+    <div class="rt" data-p="1"><div class="n">04 · LE BIEN-ÊTRE</div><h2>Une pièce pour souffler.</h2><p>Papier peint fleuri, lumière douce : le coin bien-être de Josette, pour prendre soin de soi au calme.</p></div>
+   </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="rue" id="rue" aria-hidden="true"><span class="on"><b>1</b><em>Fleurs</em></span><span><b>2</b><em>Objets</em></span><span><b>3</b><em>Café</em></span><span><b>4</b><em>Bien-être</em></span></div>
+ </div>
+</section>
+
+<section class="arras" id="arras">
+ <div>
+  <h2>Nos bouquets se promènent <span>dans Arras.</span></h2>
+  <p>Avant de partir, chaque bouquet prend l'air sur les places. Faites glisser les cartes postales.</p>
+  <div class="navc"><button type="button" id="next">Carte suivante</button><small id="cnt">1 / 5</small></div>
+ </div>
+ <div class="pile" id="pile">
+  <div class="carte"><img src="img/c090.webp" alt="Bouquet posé sur la Place des Héros devant l'hôtel de ville" loading="lazy"><span class="leg">Place des Héros</span><span class="tim"><img src="img/logo.png" alt=""></span><span class="cach">ARRAS<br>62000<br>JOSETTE</span></div>
+  <div class="carte"><img src="img/c012.webp" alt="Bouquet dans une rue d'Arras, beffroi au fond" loading="lazy"><span class="leg">Vue sur le Beffroi</span><span class="tim"><img src="img/logo.png" alt=""></span><span class="cach">ARRAS<br>62000<br>JOSETTE</span></div>
+  <div class="carte"><img src="img/c028.webp" alt="Bouquet de pivoines devant le beffroi" loading="lazy"><span class="leg">Pivoines et beffroi</span><span class="tim"><img src="img/logo.png" alt=""></span><span class="cach">ARRAS<br>62000<br>JOSETTE</span></div>
+  <div class="carte"><img src="img/c051.webp" alt="Vases et fleurs sur une table, beffroi au fond" loading="lazy"><span class="leg">Place des Héros</span><span class="tim"><img src="img/logo.png" alt=""></span><span class="cach">ARRAS<br>62000<br>JOSETTE</span></div>
+  <div class="carte"><img src="img/c100.webp" alt="Tasse rose et fleurs devant le beffroi" loading="lazy"><span class="leg">Un café au Beffroi</span><span class="tim"><img src="img/logo.png" alt=""></span><span class="cach">ARRAS<br>62000<br>JOSETTE</span></div>
+ </div>
+</section>
+
+<section class="vert">
+ <div class="wm" aria-hidden="true">Josette</div>
+ <div class="vert-in">
+  <div>
+   <h2>Tout ce qu'on trouve chez Josette.</h2>
+   <ul>
+    <li>Bouquets du jour <small>sur place ou à réserver</small></li>
+    <li>Fleurs séchées et plantes</li>
+    <li>Céramiques colorées</li>
+    <li>Café, jus et goûter</li>
+    <li>Espace bien-être</li>
+    <li>Ateliers créatifs <small>annoncés sur nos réseaux</small></li>
+   </ul>
+  </div>
+  <div class="arche"><img src="img/c040.webp" alt="Bouquet coloré de renoncules et pavots" loading="lazy"></div>
+  <div>
+   <div class="pola a"><img src="img/c094.webp" alt="Panneau Collectif de la Fleur Française dans la boutique" loading="lazy"><span>Fleur française</span></div>
+   <div class="pola b"><img src="img/c023.webp" alt="Bouquet de fleurs séchées" loading="lazy"><span>Fleurs séchées</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="venir" id="venir">
+ <div class="neon off" id="neon"><img src="img/neon.webp" alt="L'enseigne néon Josette dans la boutique" loading="lazy"><span class="lbl" id="neonlbl">…</span></div>
+ <div>
+  <h2>Venir chez Josette</h2>
+  <p class="adr">15 rue Désiré-Delansorne<br>62000 Arras</p>
+  <table class="hor" id="hor" aria-label="Horaires d'ouverture"></table>
+  <div class="btns"><a class="btn plein" href="https://www.google.com/maps/search/?api=1&query=Josette+15+rue+D%C3%A9sir%C3%A9+Delansorne+Arras" target="_blank" rel="noopener">Itinéraire</a><a class="btn" href="https://www.facebook.com/profile.php?id=61558456130507" target="_blank" rel="noopener">Facebook</a></div>
+ </div>
+</section>
+
+<section class="resa" id="reserver">
+ <div class="resa-in">
+  <div class="side">
+   <h2>Réserver un bouquet</h2>
+   <p>Dites-nous pour quand et l'envie du moment. On vous répond par mail pour confirmer.</p>
+   <img src="img/c050.webp" alt="Fleurs dans des vases colorés" loading="lazy">
+  </div>
+  <form id="f" novalidate>
+   <fieldset><legend>C'est pour…</legend><div class="chips">
+    <input type="radio" name="pour" id="p1" value="moi" checked><label for="p1">Pour moi</label>
+    <input type="radio" name="pour" id="p2" value="offrir"><label for="p2">Pour offrir</label>
+    <input type="radio" name="pour" id="p3" value="evenement"><label for="p3">Un événement</label></div></fieldset>
+   <fieldset><legend>Plutôt…</legend><div class="chips">
+    <input type="radio" name="ton" id="t1" value="tendre" checked><label for="t1">Tendre, pastel</label>
+    <input type="radio" name="ton" id="t2" value="vif"><label for="t2">Vif, coloré</label>
+    <input type="radio" name="ton" id="t3" value="blanc"><label for="t3">Blanc et vert</label>
+    <input type="radio" name="ton" id="t4" value="surprise"><label for="t4">Surprenez-moi</label></div></fieldset>
+   <div class="row"><div><label for="nom">Prénom</label><input type="text" id="nom" autocomplete="given-name" required></div><div><label for="date">Pour le</label><input type="date" id="date" required></div></div>
+   <label for="mail">E-mail</label><input type="email" id="mail" autocomplete="email" required style="margin-bottom:18px">
+   <label for="mot">Un petit mot pour la carte (facultatif)</label><textarea id="mot" maxlength="240"></textarea>
+   <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn plein" type="submit">Envoyer la demande</button>
+   <p class="demo">Maquette de démonstration : aucune demande n'est envoyée.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="store" aria-hidden="true"></div>
+ <img class="logo" src="img/logo.png" alt="Josette café fleurs" loading="lazy">
+ <nav aria-label="Pied de page"><a href="#boutique">La boutique</a><a href="#arras">Dans Arras</a><a href="#venir">Venir</a><a href="#reserver">Réserver</a></nav>
+ <small>Josette · 15 rue Désiré-Delansorne, Arras · Maquette réalisée par JoDev Digital</small>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Horaires (Google) et état ouvert */
+const H={2:[[14,0],[18,30]],3:[[9,30],[18,30]],4:[[9,30],[18,30]],5:[[9,30],[18,30]],6:[[9,0],[19,0]]};
+const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const f=h=>h[0]+'h'+(h[1]?String(h[1]).padStart(2,'0'):'');
+function paris(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;const w={'dim.':0,'lun.':1,'mar.':2,'mer.':3,'jeu.':4,'ven.':5,'sam.':6}[g('weekday')];return{d:w,m:+g('hour')*60+ +g('minute')}}
+function etat(){const {d,m}=paris();const t=H[d];let open=false,txt;
+ if(t&&m>=t[0][0]*60+t[0][1]&&m<t[1][0]*60+t[1][1]){open=true;txt='Ouvert · jusqu\'à '+f(t[1])}
+ else{let k=d,first=true;for(let i=0;i<8;i++){const h=H[k];if(h&&(!first||m<h[0][0]*60+h[0][1])){txt='Fermé · ouvre '+(i===0?'à ':(i===1?'demain à ':J[k]+' à '))+f(h[0]);break}k=(k+1)%7;first=false}}
+ const e=$('#etat');e.classList.toggle('on',open);e.lastElementChild.textContent=txt;
+ $('#neon').classList.toggle('off',!open);$('#neonlbl').textContent=open?'Le néon est allumé : on est ouvert':'Néon éteint · '+txt.replace('Fermé · ','');
+ const ord=[2,3,4,5,6,0,1];$('#hor').innerHTML=ord.map(k=>`<tr class="${k===d?'auj':''}"><td>${J[k][0].toUpperCase()+J[k].slice(1)}</td><td>${H[k]?f(H[k][0])+' – '+f(H[k][1]):'Fermé'}</td></tr>`).join('')}
+etat();setInterval(etat,60000);
+
+/* Hero : le bouquet suit doucement le pointeur */
+const bq=$('#bq .main');let tx=0,ty=0,cx=0,cy=0;
+if(!RM){addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+ (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;const s=scrollY/innerHeight;bq.style.transform=`translate3d(${cx*-14}px,${s*60}px,0) rotate(${cx*5+Math.sin(performance.now()/1600)*1.2}deg)`;requestAnimationFrame(loop)})()}
+
+/* Promenade : défilement horizontal + parallaxe par couche */
+const prom=$('.prom'),track=$('#track'),stage=$('#stage'),rooms=$$('.room'),rue=$$('#rue span'),bar=$('#bar');
+const mix=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+function prome(){const r=prom.getBoundingClientRect(),tot=prom.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,-r.top/tot));
+ const n=rooms.length,x=p*(n-1);track.style.transform=`translate3d(${-x*innerWidth}px,0,0)`;
+ rooms.forEach((rm,i)=>{const d=(i-x);rm.querySelectorAll('[data-p]').forEach(el=>{const k=+el.dataset.p;el.style.transform=`translate3d(${d*(k-1)*innerWidth*.5}px,0,0)`})});
+ const cur=Math.round(x);stage.style.background=rooms[cur].dataset.bg;rue.forEach((s,k)=>s.classList.toggle('on',k===cur));bar.style.width=(p*100)+'%'}
+addEventListener('scroll',prome,{passive:true});addEventListener('resize',prome);prome();
+
+/* Cartes postales : pile à faire glisser */
+const pile=$('#pile');let cards=$$('.carte');const cnt=$('#cnt');let idx=0;
+const rot=[-4,3,-2,5,-6];
+function lay(){cards.forEach((c,k)=>{c.style.zIndex=cards.length-k;c.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';c.style.transform=`translate(${k*6}px,${k*6}px) rotate(${rot[k%5]}deg) scale(${1-k*.03})`});cnt.textContent=(idx%5+1)+' / 5'}
+lay();
+function out(dx){const c=cards[0];c.style.transition='transform .45s ease-in';c.style.transform=`translate(${dx>0?140:-140}%,-10%) rotate(${dx>0?24:-24}deg)`;
+ setTimeout(()=>{cards.push(cards.shift());idx++;lay()},380)}
+$('#next').onclick=()=>out(1);
+let sx=0,sy=0,drag=null;
+pile.addEventListener('pointerdown',e=>{const c=e.target.closest('.carte');if(!c||c!==cards[0])return;drag=c;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId);c.style.transition='none'});
+pile.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;drag.style.transform=`translate(${dx}px,${dy}px) rotate(${rot[0]+dx/18}deg)`});
+const end=e=>{if(!drag)return;const dx=e.clientX-sx;drag=null;if(Math.abs(dx)>90)out(dx);else lay()};
+pile.addEventListener('pointerup',end);pile.addEventListener('pointercancel',end);
+
+/* Formulaire de démonstration */
+const d=$('#date');d.min=new Date().toISOString().slice(0,10);
+const toast=$('#toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+$('#f').addEventListener('submit',e=>{e.preventDefault();const F=e.target;if(F.site.value)return;
+ if(!$('#nom').value.trim()||!$('#date').value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#mail').value)){say('Il manque votre prénom, la date ou un e-mail valide.');return}
+ say('Merci '+$('#nom').value.trim()+' ! Ceci est une démo : la demande n\'est pas envoyée.');F.reset();});
+</script>
+</body>
+</html>
