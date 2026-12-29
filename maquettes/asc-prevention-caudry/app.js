@@ -8,34 +8,20 @@ const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.
 /* =========================================================
    1. Accueil : la lampe et l'ombre de l'agent
    ========================================================= */
-const hero=$('.hero'),mur=$('#mur'),scene=$('#scene'),ombreG=$('#ombreG'),flouV=$('#flouV'),astuce=$('#astuce');
-const F={x:247,y:696};
-let cible={x:0,y:0},cur={x:0,y:0},dernier=-1e9,init=false;
-function versScene(cx,cy){const m=scene.getScreenCTM();if(!m)return{x:0,y:0};const p=new DOMPoint(cx,cy).matrixTransform(m.inverse());return{x:p.x,y:p.y};}
-function lumierePage(cx,cy){const r=mur.getBoundingClientRect();mur.style.setProperty('--lx',(cx-r.left)+'px');mur.style.setProperty('--ly',(cy-r.top)+'px');}
-hero.addEventListener('pointermove',e=>{cible=versScene(e.clientX,e.clientY);lumierePage(e.clientX,e.clientY);dernier=performance.now();astuce.classList.add('cache');});
-hero.addEventListener('touchmove',e=>{const t=e.touches[0];cible=versScene(t.clientX,t.clientY);lumierePage(t.clientX,t.clientY);dernier=performance.now();},{passive:true});
-function boucle(t){
-  if(performance.now()-dernier>3500){ // ronde automatique : la lampe balaie la scène
-    const r=scene.getBoundingClientRect(),m=mur.getBoundingClientRect();
-    const a=t/2600;
-    const cx=r.left+r.width*(.5+.62*Math.sin(a)),cy=r.top+r.height*(.28+.12*Math.cos(a*1.7));
-    cible=versScene(cx,cy);
-    if(!reduit)lumierePage(cx,cy);
-  }
-  if(!init){cur={...cible};init=true;}
-  cur.x+=(cible.x-cur.x)*.08;cur.y+=(cible.y-cur.y)*.08;
-  const dx=F.x-cur.x,dy=Math.max(80,F.y-cur.y);
-  const lim=innerWidth<700?22:48;const skew=Math.max(-lim,Math.min(lim,Math.atan2(dx,dy)*180/Math.PI*.9));
-  const d=Math.hypot(dx,F.y-cur.y);
-  const sy=Math.max(.82,Math.min(1.32,.78+d/1500+(cur.y>380?(cur.y-380)/900:0)));
-  const sx=Math.max(.9,Math.min(1.25,.92+d/2600));
-  ombreG.style.transform=`skewX(${(-skew).toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
-  flouV.setAttribute('stdDeviation',(1+d/260).toFixed(2));
-  if(!reduit||t<100)requestAnimationFrame(boucle);
+const nuit=$('#nuit'),astuce=$('#astuce');
+let cib={x:.55,y:.45},cur={x:.55,y:.45},dernier=-1e9;
+function vise(cx,cy){const r=nuit.getBoundingClientRect();cib={x:(cx-r.left)/r.width,y:(cy-r.top)/r.height};dernier=performance.now();}
+nuit.addEventListener('pointermove',e=>{vise(e.clientX,e.clientY);astuce.classList.add('cache');});
+nuit.addEventListener('touchmove',e=>{const t=e.touches[0];vise(t.clientX,t.clientY);astuce.classList.add('cache');},{passive:true});
+if(!matchMedia('(hover:hover)').matches)astuce.textContent="Glissez le doigt sur la photo : c'est vous qui tenez la lampe.";
+function ronde(t){
+  if(performance.now()-dernier>3000){const a=t/2300;cib={x:.56+.26*Math.sin(a),y:.5+.12*Math.sin(a*1.9)};}
+  cur.x+=(cib.x-cur.x)*.09;cur.y+=(cib.y-cur.y)*.09;
+  const r=nuit.getBoundingClientRect(),rad=Math.max(110,Math.min(340,r.width*.26))*(1+.03*Math.sin(t/180));
+  nuit.style.setProperty('--lx',(cur.x*100).toFixed(2)+'%');nuit.style.setProperty('--ly',(cur.y*100).toFixed(2)+'%');nuit.style.setProperty('--r',rad.toFixed(0)+'px');
+  if(!reduit)requestAnimationFrame(ronde);
 }
-requestAnimationFrame(boucle);
-if(!matchMedia('(hover:hover)').matches)astuce.textContent="Glissez le doigt sur l'image : c'est vous qui tenez la lampe.";
+requestAnimationFrame(ronde);
 
 /* =========================================================
    2. Le plan de Caudry et le tracé du parcours
@@ -83,7 +69,7 @@ function dessine(){
     const e=D.e[v.best];if(e[4]<260)return;
     let p=geom(e,true);if(p[0][0]>p[p.length-1][0])p=p.reverse();
     const id='rue'+k;el('path',{id,d:dChemin(p),fill:'none'},gL);
-    const t=el('text',{class:'nom-rue',dy:'9'},gL),tp=el('textPath',{href:'#'+id,startOffset:'50%','text-anchor':'middle'},t);tp.textContent=n;
+    const t=el('text',{class:'nom-rue',dy:'.35em'},gL),tp=el('textPath',{href:'#'+id,startOffset:'50%','text-anchor':'middle'},t);tp.textContent=n;
   });
   // repères
   for(const o of D.o){
@@ -93,7 +79,8 @@ function dessine(){
   }
   $('#numFiche').textContent=new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900)+100);
 }
-function majVB(){plan.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);carte.classList.toggle('zoome',vb.w<base.w*.98);echelleMarques();}
+function majVB(){plan.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const cw=carte.getBoundingClientRect().width||800;gL.style.fontSize=(vb.w/cw*12).toFixed(2)+'px';carte.classList.toggle('zoome',vb.w<base.w*.98);echelleMarques();evite();}
+function evite(){const pris=[];gL.querySelectorAll('.nom-poi').forEach(t=>{t.style.visibility='';const r=t.getBoundingClientRect();if(!r.width)return;const ko=pris.some(q=>r.left<q.right+6&&r.right>q.left-6&&r.top<q.bottom+2&&r.bottom>q.top-2);if(ko)t.style.visibility='hidden';else pris.push(r);});}
 function echelleMarques(){const s=Math.max(.5,vb.w/base.w*1.9);gP.querySelectorAll('.poste-g').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s})`));gW.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',16*s*1.6);c.setAttribute('stroke-width',6*s);});
   const tr=gT.querySelectorAll('path');if(tr[0]){tr[0].setAttribute('stroke-width',38*s);tr[1].setAttribute('stroke-width',13*s);tr[2].setAttribute('stroke-width',5*s);}}
 function versPlan(cx,cy){const m=plan.getScreenCTM();const p=new DOMPoint(cx,cy).matrixTransform(m.inverse());return[p.x,p.y];}
