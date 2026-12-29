@@ -24,7 +24,7 @@ function frame(){
   count.querySelector('span').textContent=b>=1?'étages':'étage'+(Math.ceil(b*ETAGES)>1?'s':'');
   // captions
   const centers=[0,1.0,1.6,2.9,3.95];
-  caps.forEach((c,i)=>{const d=Math.abs(p-centers[i]);const o=i===0?1-clamp(p/0.45,0,1):1-clamp((d-0.18)/0.3,0,1);c.style.opacity=o;c.style.transform=`translateY(calc(-50% + ${(p-centers[i])*-30}px))`});
+  caps.forEach((c,i)=>{const d=Math.abs(p-centers[i]);const o=i===0?1-clamp(p/0.45,0,1):1-clamp((d-0.3)/0.3,0,1);c.style.opacity=o;c.style.transform=`translateY(calc(-50% + ${(p-centers[i])*-30}px))`});
   hint.style.opacity=.85*(1-clamp(p*3,0,1));
   top.classList.toggle('solid',mont.getBoundingClientRect().bottom<innerHeight*1.02);
   requestAnimationFrame(frame);
