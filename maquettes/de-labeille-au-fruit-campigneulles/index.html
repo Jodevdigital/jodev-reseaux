@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>De l'abeille au fruit · Verger bio et rucher · Campigneulles-les-Grandes</title>
+<meta name="description" content="Pommes et poires bio, miel, confitures et jus de notre verger et de notre rucher, à Campigneulles-les-Grandes. Magasin à la ferme le mercredi, le vendredi et le samedi.">
+<meta name="theme-color" content="#c0263a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/c065-cut.webp">
+<style>
+:root{--rouge:#c0263a;--rouge2:#9e1c2e;--or:#f2b51c;--or2:#e09a0e;--miel:#fbe7b0;--creme:#fdf8ec;--vert:#6aa53a;--bleu:#2a9fd6;--rose:#e85d84;--encre:#3a1b14;--h:100svh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--encre);background:var(--creme);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--or);color:var(--encre)}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.am{font-family:"Amatic SC",Nunito,sans-serif;font-weight:700;letter-spacing:.02em;line-height:.9}
+.seal{--c:var(--rouge);position:relative;display:block;border-radius:50%;background:radial-gradient(circle,var(--c) 0 62%,transparent 62.5%),conic-gradient(from 200deg,#f7d77a,#e7b443,#fff3c4,#d99a2b,#f7d77a,#fff3c4,#e7b443);box-shadow:0 10px 24px rgba(80,30,10,.18)}
+.seal img{position:absolute;inset:19%;width:62%;height:62%}
+
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:rgba(253,248,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(192,38,58,.12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .seal{width:50px;height:50px;flex:none}
+.brand b{font-size:32px;color:var(--rouge)}
+header nav{display:flex;gap:26px;align-items:center;font-weight:800;font-size:15px}
+header nav a{text-decoration:none;color:var(--rouge2)}
+header nav a.btn{background:var(--rouge);color:#fff;padding:10px 18px;border-radius:999px}
+header nav a.btn:hover{background:var(--rouge2)}
+@media(max-width:760px){header nav a:not(.btn){display:none}.brand b{font-size:26px}.brand .seal{width:42px;height:42px}}
+
+/* FILM : le sceau */
+#film{height:720vh;position:relative}
+.stage{position:sticky;top:0;height:var(--h);overflow:hidden;background:radial-gradient(70% 60% at 62% 50%,#fffaf0 0%,#fdf0cc 45%,#f8dc93 100%)}
+.hero-apple{position:absolute;left:62%;top:54%;width:min(36vw,58vh,520px);will-change:transform,opacity}
+.hero-apple img{width:100%;height:auto;filter:drop-shadow(0 46px 40px rgba(120,40,10,.28))}
+.hero-sh{position:absolute;left:62%;top:86%;width:min(26vw,40vh,380px);height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(100,40,10,.28),transparent);transform:translate(-50%,-50%)}
+.htxt{position:absolute;left:clamp(20px,7vw,110px);top:50%;transform:translateY(-50%);max-width:520px;will-change:opacity,transform}
+.htxt h1{font-size:clamp(70px,9vw,140px);color:var(--rouge)}
+.htxt p{margin-top:18px;font-size:clamp(17px,1.4vw,20px);font-weight:700;max-width:30ch}
+.htxt .bio{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:14px;font-weight:800;color:var(--vert);letter-spacing:.06em;text-transform:uppercase}
+.htxt .bio i{width:10px;height:10px;border-radius:50%;background:var(--vert)}
+.ring{position:absolute;left:62%;top:52%;width:min(74vh,46vw);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform,width,opacity}
+.ring .disc{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:var(--miel);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ring .disc .ph{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.ring .disc .ph img{width:100%;height:100%;object-fit:cover}
+.ring .band{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#f7d77a,#e7b443,#fff3c4,#d99a2b,#f7d77a,#fff3c4,#e7b443);-webkit-mask:radial-gradient(circle,transparent 66.5%,#000 67%);mask:radial-gradient(circle,transparent 66.5%,#000 67%);box-shadow:0 30px 60px rgba(120,50,10,.25)}
+.ring .tint{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 66.5%,#000 67%,#000 69.5%,transparent 70%);mask:radial-gradient(circle,transparent 66.5%,#000 67%,#000 69.5%,transparent 70%);background:var(--rouge);transition:background .5s}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.ring svg text{font-family:"Amatic SC",sans-serif;font-weight:700;font-size:44px;letter-spacing:10px;fill:#5a2a10}
+.ring .shadow{position:absolute;left:50%;bottom:-9%;width:70%;height:7%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(100,40,10,.25),transparent)}
+.cap{position:absolute;left:clamp(20px,7vw,110px);top:50%;width:min(420px,30vw);transform:translateY(-50%);pointer-events:none}
+.cap .t{position:absolute;left:0;right:0;top:0;transform:translateY(-50%);opacity:0}
+.cap .n{font-weight:900;color:var(--or2);letter-spacing:.14em;font-size:13px}
+.cap h2{font-size:clamp(56px,6vw,96px);color:var(--rouge);margin-top:6px}
+.cap p{margin-top:14px;font-weight:700;font-size:clamp(16px,1.25vw,19px);max-width:28ch}
+.jarfly{position:absolute;left:62%;top:52%;width:min(22vw,34vh,300px);opacity:0;will-change:transform,opacity}
+.jarfly img{width:100%;filter:drop-shadow(0 30px 30px rgba(80,30,10,.35))}
+.scrollhint{position:absolute;left:clamp(20px,7vw,110px);bottom:28px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--rouge2)}
+.dots{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(158,28,46,.25);transition:background .3s,transform .3s}
+.dots i.on{background:var(--rouge);transform:scale(1.4)}
+@media(max-width:760px){
+ .htxt{left:20px;right:20px;top:auto;bottom:80px;transform:none}
+ .htxt h1{font-size:64px}
+ .hero-apple{left:50%;top:34%;width:62vw}
+ .hero-sh{left:50%;top:52%}
+ .ring{left:50%;top:36%;width:88vw}
+ .cap{left:20px;right:20px;width:auto;top:auto;bottom:70px;transform:none}
+ .cap .t{top:auto;bottom:0;transform:none}
+ .cap h2{font-size:54px}
+ .jarfly{left:50%;top:36%;width:40vw}
+ .dots{display:none}
+}
+
+/* étagère */
+.or{background:var(--or);position:relative;overflow:hidden}
+.wm{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:clamp(160px,26vw,420px);color:rgba(255,255,255,.22);white-space:nowrap;pointer-events:none;user-select:none}
+.etag{max-width:1240px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,48px) clamp(70px,8vw,110px);position:relative}
+.etag h2{font-size:clamp(64px,7vw,110px);color:var(--rouge2);text-align:center}
+.etag .lead{text-align:center;max-width:52ch;margin:14px auto 0;font-weight:700;font-size:18px}
+.shelf{margin-top:60px;position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:clamp(10px,2vw,30px);padding:0 2%}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:30px;background:linear-gradient(#b57a3c,#8f5a26);border-radius:4px;box-shadow:0 18px 30px rgba(80,40,0,.3),inset 0 3px 0 rgba(255,255,255,.25)}
+.pot{position:relative;z-index:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pot img{width:100%;max-height:300px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 16px 12px rgba(80,40,0,.3))}
+.pot:hover,.pot.on{transform:translateY(-16px)}
+.pot.on img{filter:drop-shadow(0 26px 18px rgba(80,40,0,.35))}
+.fiche{margin:70px auto 0;max-width:760px;background:var(--creme);border-radius:24px;padding:28px 32px;display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center;box-shadow:0 20px 50px rgba(100,50,0,.18)}
+.fiche .seal{width:96px;height:96px}
+.fiche h3{font-size:46px;color:var(--rouge)}
+.fiche p{font-weight:600}
+.fiche small{display:block;margin-top:6px;color:#7a5a3a;font-weight:700}
+@media(max-width:760px){.shelf{gap:6px;padding:0}.pot img{max-height:150px}.fiche{grid-template-columns:1fr;text-align:center}.fiche .seal{margin:0 auto}}
+
+/* verger */
+.verger{background:var(--vert);color:#fff;position:relative;overflow:hidden}
+.verger .in{max-width:1240px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,48px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.verger h2{font-size:clamp(64px,7vw,110px)}
+.verger p{margin-top:18px;font-size:18px;font-weight:600;max-width:40ch}
+.verger .faits{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.verger .faits div{border-top:2px solid rgba(255,255,255,.4);padding-top:12px;font-weight:700;font-size:15px}
+.verger .faits b{display:block;font-size:44px;line-height:1}
+.pola{position:relative;height:540px}
+.pola figure{position:absolute;background:#fff;padding:12px 12px 46px;box-shadow:0 24px 50px rgba(20,50,10,.3);width:min(300px,62%)}
+.pola figure img{width:100%;aspect-ratio:1;object-fit:cover}
+.pola figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:"Amatic SC";font-weight:700;font-size:28px;color:var(--encre)}
+.pola figure:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+.pola figure:nth-child(2){left:30%;top:0;transform:rotate(4deg);z-index:2}
+.pola figure:nth-child(3){right:0;top:190px;transform:rotate(-2deg);z-index:3}
+@media(max-width:860px){.verger .in{grid-template-columns:1fr}.pola{height:470px}}
+
+/* rendez-vous */
+.rdv{max-width:1240px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px)}
+.rdv h2{font-size:clamp(64px,7vw,110px);color:var(--rouge)}
+.jours{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jour{border-radius:18px;background:#fff;border:2px solid rgba(192,38,58,.14);padding:18px 16px;text-align:center}
+.jour b{display:block;font-size:40px;color:var(--rouge2)}
+.jour span{font-weight:800}
+.jour.today{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.jour.today b{color:#fff}
+.statut{margin-top:16px;font-weight:800;color:var(--rouge2)}
+.adr{margin-top:28px;font-weight:700;font-size:18px}
+.adr small{display:block;font-weight:600;font-size:15px;color:#6b4a35;margin-top:6px}
+.evt{margin-top:26px;display:grid;gap:10px}
+.evt div{display:flex;gap:14px;align-items:baseline;border-top:1px solid rgba(192,38,58,.18);padding-top:10px;font-weight:600}
+.evt b{min-width:110px;color:var(--rouge);font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+form.cof{background:#fff;border-radius:26px;padding:clamp(24px,3vw,38px);box-shadow:0 24px 60px rgba(100,40,10,.1);border:2px solid var(--miel)}
+form.cof h3{font-size:56px;color:var(--rouge)}
+form.cof>p{margin:4px 0 20px;font-weight:600;color:#6b4a35}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge2)}
+.f input,.f textarea,.f select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #f1e3bf;border-radius:14px;background:var(--creme);color:var(--encre)}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--or);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qty{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #efdcae;font-weight:700}
+.qty .ctl{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--or);background:#fff;font:inherit;font-weight:900;cursor:pointer;color:var(--rouge2)}
+.qty output{min-width:20px;text-align:center;font-weight:900}
+form.cof .go{width:100%;margin-top:18px;font:inherit;font-weight:900;font-size:17px;background:var(--rouge);color:#fff;border:0;border-radius:999px;padding:16px;cursor:pointer}
+form.cof .go:hover{background:var(--rouge2)}
+.hp{position:absolute;left:-9999px}
+@media(max-width:860px){.jours{gap:8px}.jour{padding:14px 6px}.jour b{font-size:30px}.jour span{font-size:13px}.rdv{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+footer{background:var(--rouge);color:#fff;text-align:center;padding:90px 20px 40px}
+footer .seal{width:min(220px,50vw);height:auto;aspect-ratio:1;margin:0 auto;--c:var(--rouge2)}
+footer h2{font-size:clamp(70px,10vw,150px);margin-top:20px}
+footer .cols{margin:40px auto 0;max-width:900px;display:flex;justify-content:center;gap:clamp(24px,6vw,80px);flex-wrap:wrap;font-weight:600;font-size:15px}
+footer .cols div{display:grid;gap:4px;text-align:left}
+footer .cols b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+footer .cols a{text-decoration:none}
+footer .legal{margin-top:50px;font-size:12px;color:rgba(255,255,255,.65)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200px);visibility:hidden;background:var(--encre);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:90;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top"><span class="seal"><img src="img/mark.png" alt=""></span><b class="am">De l'abeille au fruit</b></a>
+ <nav><a href="#etagere">Le magasin</a><a href="#verger">Le verger</a><a href="#venir">Horaires</a><a class="btn" href="#coffret">Commander</a></nav>
+</header>
+<main id="top">
+<section id="film" aria-label="De l'abeille au fruit, en images">
+ <div class="stage">
+  <div class="htxt" id="htxt"><h1 class="am">De l'abeille au fruit.</h1><p>Pommes, poires, miel et confitures de notre verger et de notre rucher, à Campigneulles-les-Grandes.</p><span class="bio"><i></i>Agriculture biologique</span></div>
+  <div class="hero-sh" id="hsh"></div>
+  <div class="hero-apple" id="apple"><img src="img/c065-cut.webp" alt="Une pomme bio du verger" width="956" height="881"></div>
+  <div class="ring" id="ring">
+   <div class="disc">
+    <div class="ph"><img src="img/c121.webp" alt="Les ruches dans la prairie"></div>
+    <div class="ph"><img src="img/c131.webp" alt="Fleurs de pommier au printemps dans le verger"></div>
+    <div class="ph"><img src="img/c212.webp" alt="Une pomme qui mûrit sur la branche"></div>
+    <div class="ph"><img src="img/c114.webp" alt="Caisse de pommes fraîchement cueillies"></div>
+    <div class="ph"><img src="img/c033.webp" alt="Cadres de miel dans l'extracteur"></div>
+    <div class="ph"><img src="img/c203.webp" alt="Le stand de la ferme avec les pots, les jus et les coffrets"></div>
+   </div>
+   <div class="band"></div><div class="tint" id="tint"></div>
+   <svg viewBox="0 0 600 600" id="arc" aria-hidden="true"><defs><path id="cp" d="M300,300 m-248,0 a248,248 0 1,1 496,0 a248,248 0 1,1 -496,0"/></defs><text><textPath href="#cp" startOffset="0" id="arcT">LE RUCHER · LE RUCHER · LE RUCHER ·</textPath></text></svg>
+   <div class="shadow"></div>
+  </div>
+  <div class="jarfly" id="jar"><img src="img/c012-cut.webp" alt="Pot de miel d'été De l'abeille au fruit"></div>
+  <div class="cap">
+   <div class="t" data-a=".13" data-b=".27"><span class="n">01</span><h2 class="am">Le rucher.</h2><p>Nos ruches, dans la prairie, au plus près des fleurs.</p></div>
+   <div class="t" data-a=".27" data-b=".41"><span class="n">02</span><h2 class="am">La fleur.</h2><p>Au printemps, le verger se couvre de fleurs de pommiers et de poiriers.</p></div>
+   <div class="t" data-a=".41" data-b=".55"><span class="n">03</span><h2 class="am">Le fruit.</h2><p>Fleur pollinisée, fruit qui grossit, en agriculture biologique.</p></div>
+   <div class="t" data-a=".55" data-b=".69"><span class="n">04</span><h2 class="am">La cueillette.</h2><p>Pommes et poires cueillies, caisse après caisse.</p></div>
+   <div class="t" data-a=".69" data-b=".83"><span class="n">05</span><h2 class="am">Le miel.</h2><p>Les cadres passent à l'extracteur : miel de printemps, miel d'été.</p></div>
+   <div class="t" data-a=".83" data-b=".93"><span class="n">06</span><h2 class="am">Le pot.</h2><p>Mis en pot, et vendu au magasin de la ferme.</p></div>
+  </div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="scrollhint" id="hint">Faites défiler</div>
+ </div>
+</section>
+
+<section class="or" id="etagere">
+ <div class="wm am" aria-hidden="true">au fruit</div>
+ <div class="etag">
+  <h2 class="am">Sur l'étagère du magasin.</h2>
+  <p class="lead">Chaque produit a son étiquette, avec notre abeille et notre arbre. Touchez un pot.</p>
+  <div class="shelf" id="shelf">
+   <button class="pot" data-i="0"><img src="img/c057-cut.webp" alt="Miel de printemps du Moulin de Maintenay" loading="lazy"></button>
+   <button class="pot on" data-i="1"><img src="img/c012-cut.webp" alt="Miel d'été" loading="lazy"></button>
+   <button class="pot" data-i="2"><img src="img/c007-cut.webp" alt="Confiture extra de framboises" loading="lazy"></button>
+   <button class="pot" data-i="3"><img src="img/c009-cut.webp" alt="Bonbons au miel" loading="lazy"></button>
+   <button class="pot" data-i="4"><img src="img/c008-cut.webp" alt="Jus de pomme-poire" loading="lazy"></button>
+  </div>
+  <div class="fiche" aria-live="polite"><span class="seal" id="fs"><img src="img/mark.png" alt=""></span><div><h3 class="am" id="fh">Miel d'été</h3><p id="fp">La récolte de l'été, extraite à la ferme.</p><small id="fsm">Pot en verre, étiquette rouge</small></div></div>
+ </div>
+</section>
+
+<section class="verger" id="verger">
+ <div class="in">
+  <div>
+   <h2 class="am">Un verger planté par nous.</h2>
+   <p>Bastien et Perrine ont planté un verger bio de pommes, de poires et de prunes, et installé un rucher local. Cette page raconte le projet et ses avancées, de la première rangée aux premières récoltes.</p>
+   <div class="faits"><div><b class="am">Pommes</b>et poires bio</div><div><b class="am">Ruches</b>d'un rucher local</div><div><b class="am">Octobre</b>la fête de la pomme et du miel</div></div>
+  </div>
+  <div class="pola">
+   <figure><img src="img/c050.webp" alt="La plantation des jeunes arbres en rangées" loading="lazy"><figcaption>la plantation</figcaption></figure>
+   <figure><img src="img/c100.webp" alt="Les jeunes arbres du verger en feuilles" loading="lazy"><figcaption>le verger qui pousse</figcaption></figure>
+   <figure><img src="img/c069.webp" alt="Pommes rouges de la récolte" loading="lazy"><figcaption>la récolte</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="venir">
+ <div class="rdv">
+  <div>
+   <h2 class="am">Le magasin à la ferme.</h2>
+   <div class="jours" id="jours">
+    <div class="jour" data-d="3"><b class="am">Mercredi</b><span>17h – 19h</span></div>
+    <div class="jour" data-d="5"><b class="am">Vendredi</b><span>16h – 18h45</span></div>
+    <div class="jour" data-d="6"><b class="am">Samedi</b><span>11h – 13h</span></div>
+   </div>
+   <p class="statut" id="statut"></p>
+   <p class="adr">11 chemin de Wailly, 62170 Campigneulles-les-Grandes<small>À côté de Montreuil-sur-Mer.</small></p>
+   <div class="evt">
+    <div><b>Octobre</b>La fête de la pomme et du miel : visites de la ferme, marché de producteurs, repas paysan.</div>
+    <div><b>Décembre</b>Marché de Noël place Porte de France à Montreuil-sur-Mer, et coffrets cadeaux.</div>
+   </div>
+  </div>
+  <form class="cof" id="coffret" novalidate>
+   <h3 class="am">Commander un coffret</h3>
+   <p>Choisissez, nous préparons. À retirer au magasin.</p>
+   <div class="qty"><span>Miel de printemps</span><span class="ctl"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></span></div>
+   <div class="qty"><span>Miel d'été</span><span class="ctl"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></span></div>
+   <div class="qty"><span>Confiture extra de framboises</span><span class="ctl"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></span></div>
+   <div class="qty"><span>Bonbons au miel</span><span class="ctl"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></span></div>
+   <div class="qty"><span>Jus de pomme-poire (1 L)</span><span class="ctl"><button type="button" aria-label="moins">−</button><output>0</output><button type="button" aria-label="plus">+</button></span></div>
+   <div class="row2" style="margin-top:18px"><div class="f"><label for="n">Votre nom</label><input id="n" autocomplete="name"></div><div class="f"><label for="e">Votre e-mail</label><input id="e" type="email" autocomplete="email"></div></div>
+   <div class="f"><label for="j">Retrait</label><select id="j"><option>Mercredi, 17h – 19h</option><option>Vendredi, 16h – 18h45</option><option>Samedi, 11h – 13h</option></select></div>
+   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="go" type="submit">Envoyer ma commande</button>
+  </form>
+ </div>
+</section>
+</main>
+<footer>
+ <span class="seal"><img src="img/mark.png" alt="Logo De l'abeille au fruit"></span>
+ <h2 class="am">De l'abeille au fruit</h2>
+ <div class="cols">
+  <div><b>Le magasin</b><span>11 chemin de Wailly</span><span>62170 Campigneulles-les-Grandes</span></div>
+  <div><b>Ouvert</b><span>Mer. 17h – 19h · Ven. 16h – 18h45</span><span>Sam. 11h – 13h</span></div>
+  <div><b>Suivre</b><a href="https://www.facebook.com/Delabeilleaufruit" target="_blank" rel="noopener">Facebook</a></div>
+ </div>
+ <p class="legal">Arboriculteurs et apiculteurs en agriculture biologique · Maquette de démonstration</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),r=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const film=$('#film'),apple=$('#apple'),hsh=$('#hsh'),htxt=$('#htxt'),ring=$('#ring'),phs=$$('#ring .ph'),tint=$('#tint'),arc=$('#arc'),arcT=$('#arcT'),jar=$('#jar'),caps=$$('.cap .t'),dots=$$('#dots i'),hint=$('#hint');
+const names=['LE RUCHER','LA FLEUR','LE FRUIT','LA CUEILLETTE','LE MIEL','LE POT'];
+const cols=['#2a9fd6','#e85d84','#c0263a','#6aa53a','#f2b51c','#c0263a'];
+let cur=0,last=-1,stg=-1;
+function prog(){const R=film.getBoundingClientRect();return cl(-R.top/(R.height-innerHeight))}
+function draw(p){
+ const mob=innerWidth<760;
+ const h=ease(r(p,.03,.13));
+ const bob=reduce?0:Math.sin(performance.now()/1000)*7*(1-h);
+ apple.style.transform=`translate(-50%,-50%) translateY(${bob}px) scale(${1-h*.55}) rotate(${h*-20}deg)`;
+ apple.style.opacity=1-r(p,.06,.1);hsh.style.opacity=1-h;
+ htxt.style.opacity=1-r(p,.03,.09);htxt.style.transform=mob?`translateY(${r(p,.03,.09)*-20}px)`:`translateY(calc(-50% - ${r(p,.03,.09)*20}px))`;
+ // ring appears
+ const ra=ease(r(p,.08,.15));
+ const grow=ease(r(p,.9,1));
+ const base=mob?Math.min(innerWidth*.88,innerHeight*.5):Math.min(innerHeight*.74,innerWidth*.46);
+ const full=Math.hypot(innerWidth,innerHeight)*1.6;
+ ring.style.width=(base+(full-base)*grow)+'px';
+ ring.style.opacity=ra;
+ ring.style.transform=`translate(-50%,-50%) scale(${.6+ra*.4})`;
+ arc.style.transform=`rotate(${p*540}deg)`;
+ // photos inside the seal
+ const st=[[.09,.27],[.27,.41],[.41,.55],[.55,.69],[.69,.83],[.83,1.01]];
+ st.forEach(([a,b],i)=>{const o=i===0?r(p,a,a+.02):r(p,a-.02,a+.02);const out=i<5?1-r(p,b-.02,b+.02):1;phs[i].style.opacity=Math.min(o,out);phs[i].querySelector('img').style.transform=`scale(${1.18-r(p,a,b)*.16})`});
+ const s=st.findIndex(([a,b])=>p>=a&&p<b);
+ if(s!==stg){stg=s;if(s>=0){arcT.textContent=(names[s]+' · ').repeat(Math.max(2,Math.round(30/names[s].length)));tint.style.background=cols[s]}dots.forEach((d,i)=>d.classList.toggle('on',i===s))}
+ // jar lands on the last frame
+ const jl=ease(r(p,.85,.92));
+ jar.style.opacity=jl*(1-r(p,.95,.99));
+ jar.style.transform=`translate(-50%,${-50+(1-jl)*-60}%) rotate(${(1-jl)*-14}deg) scale(${.8+jl*.2})`;
+ caps.forEach(c=>{const A=+c.dataset.a,B=+c.dataset.b;const o=Math.min(r(p,A,A+.025),1-r(p,B-.025,B));c.style.opacity=o;c.style.transform=mob?`translateY(${(1-o)*14}px)`:`translateY(calc(-50% + ${(1-o)*16}px))`});
+ hint.style.opacity=1-r(p,.01,.05);
+}
+function loop(){const t=prog();cur+=(t-cur)*(reduce?1:.14);if(Math.abs(t-cur)<.0004)cur=t;if(cur!==last||cur<.13){draw(cur);last=cur}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+// étagère
+const P=[
+ ['Miel de printemps','Miel de printemps du Moulin de Maintenay.','Étiquette bleue','#2a9fd6'],
+ ["Miel d'été","La récolte de l'été, extraite à la ferme.",'Étiquette rouge','#c0263a'],
+ ['Confiture extra de framboises','Framboises récoltées à Campigneulles-les-Grandes, en bio.','Étiquette rose · 375 g','#e85d84'],
+ ['Bonbons au miel','Des bonbons au miel, à glisser dans un coffret.','Étiquette jaune','#f2b51c'],
+ ['Jus de pomme-poire','Les pommes et les poires du verger, pressées. En bouteille d’un litre.','Étiquette verte · 1 L','#6aa53a']];
+const pots=$$('.pot');
+pots.forEach(b=>b.addEventListener('click',()=>{pots.forEach(x=>x.classList.remove('on'));b.classList.add('on');const d=P[+b.dataset.i];$('#fh').textContent=d[0];$('#fp').textContent=d[1];$('#fsm').textContent=d[2];$('#fs').style.setProperty('--c',d[3])}));
+
+// jours
+const now=new Date(),D=now.getDay(),H=now.getHours()+now.getMinutes()/60;
+const sl={3:[17,19],5:[16,18.75],6:[11,13]};
+$$('.jour').forEach(j=>j.classList.toggle('today',+j.dataset.d===D));
+const op=sl[D]&&H>=sl[D][0]&&H<sl[D][1];
+let nx=null;for(let k=0;k<8;k++){const d=(D+k)%7;if(sl[d]&&(k>0||H<sl[d][0])){nx=d;break}}
+const jn=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const fh=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+'h'+(m?String(m).padStart(2,'0'):'')};
+$('#statut').textContent=op?'Le magasin est ouvert en ce moment.':(nx!==null?`Prochaine ouverture : ${nx===D?'aujourd’hui':jn[nx]} à ${fh(sl[nx][0])}.`:'');
+
+// coffret
+$$('.qty').forEach(q=>{const o=q.querySelector('output'),[m,p]=q.querySelectorAll('button');m.onclick=()=>o.value=Math.max(0,+o.value-1);p.onclick=()=>o.value=Math.min(20,+o.value+1)});
+const toast=$('#toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+$('#coffret').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.site.value)return;const n=$$('.qty output').reduce((a,o)=>a+ +o.value,0);
+ if(!n){say('Ajoutez au moins un produit à votre coffret.');return}
+ if(!$('#n').value.trim()||!/^\S+@\S+\.\S+$/.test($('#e').value)){say('Indiquez votre nom et un e-mail valide.');return}
+ say('Démo : votre commande serait envoyée à la ferme. Rien n’a été transmis.');f.reset();$$('.qty output').forEach(o=>o.value=0)});
+})();
+</script>
+</body>
+</html>
