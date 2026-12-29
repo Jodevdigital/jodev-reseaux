@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Au P'tit Choco · Chocolats, thés, cafés · Calonne-Ricouart</title>
+<meta name="description" content="Chocolaterie, thés, cafés en vrac et confiseries au 16 rue Auguste Delattre à Calonne-Ricouart. Coffrets pour chaque fête.">
+<meta name="theme-color" content="#1c2431">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1c2431;--navy2:#141b26;--gold:#c9a14a;--gold2:#e7c779;--cream:#f5f0e7;--wood:#d9b98c;--ink:#1d1b18;--chalk:#262829}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}a{color:inherit}
+.mar{font-family:'Marcellus',serif;font-weight:400;letter-spacing:.01em;line-height:1.02}
+.scr{font-family:'Allura',cursive;font-weight:400}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+/* brass plaque (from their bins) */
+.plq{--c:10px;display:inline-grid;place-items:center;padding:3px;background:linear-gradient(135deg,#f3d98f,#b8892f 45%,#f0d488 60%,#9c7426);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.plq>span{display:block;background:#fbfaf6;color:#1d1b18;padding:8px 16px;text-align:center;clip-path:inherit;font:500 .8rem 'Jost';letter-spacing:.14em;text-transform:uppercase}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:22px;padding:14px 28px;color:#fff;background:var(--navy);transition:background .3s}
+.top.s{background:rgba(20,27,38,.96)}
+.brand{font:400 1.5rem 'Marcellus';text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:2px}
+.top nav a{text-decoration:none;font:500 .82rem 'Jost';letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;color:#e9e3d6}
+.top nav a:hover{color:var(--gold2)}
+.st{display:inline-flex;align-items:center;gap:8px;font:500 .78rem 'Jost';letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(231,199,121,.6);color:var(--gold2);padding:8px 13px;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:#e38b7a}.st.on i{background:#9be29b}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 52%;min-height:100svh;background:var(--navy)}
+.hero .tx{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(28px,5vw,80px) clamp(40px,7vh,80px);color:#f3eee4;background:var(--navy)}
+.hero .tx:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 90%,rgba(28,36,49,.2),rgba(28,36,49,.92) 70%)}
+.hero .tx>*{position:relative}
+.hero .board{font-size:clamp(2.2rem,3.4vw,3.2rem);color:#f5f2ea;line-height:1;margin-bottom:10px;opacity:.95}
+.hero h1{font-size:clamp(3.4rem,7.2vw,7.4rem);color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lead{max-width:40ch;margin-top:22px;font-size:1.12rem;color:#d9d3c5}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(231,199,121,.35);font-size:.95rem;color:#e9e3d6}
+.facts b{color:var(--gold2);font-weight:500}
+.ph{position:relative;overflow:hidden;background:#2a2116;touch-action:manipulation}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%}
+#pour{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.hot{position:absolute;z-index:3;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;padding:0}
+.hot span{display:block;width:54px;height:54px;border-radius:50%;border:3px solid var(--gold2);background:rgba(20,27,38,.35);box-shadow:0 0 0 0 rgba(231,199,121,.7);animation:pl 2.2s infinite}
+.hot.act span{border-color:#fff;background:rgba(231,199,121,.35)}
+.hot em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;font:500 .68rem 'Jost';letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#fff;background:rgba(20,27,38,.85);padding:4px 8px}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.scale{position:absolute;z-index:4;left:18px;right:18px;top:82px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(20,27,38,.88);backdrop-filter:blur(6px);color:#efe9dc;padding:12px 16px;border-top:2px solid var(--gold)}
+.scale .w{font:400 2rem 'Marcellus';color:var(--gold2);min-width:3.6ch;text-align:right}
+.scale .n{flex:1;min-width:150px;line-height:1.35}
+.scale .n b{display:block;font:400 1.15rem 'Marcellus';color:#fff}
+.scale .n small{color:#cfc8b8;font-size:.88rem}
+.scale button{font:500 .75rem 'Jost';letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid rgba(231,199,121,.6);color:var(--gold2);padding:8px 12px;cursor:pointer}
+.scale button.p{background:var(--gold);color:var(--navy2);border-color:var(--gold)}
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.h2{font-size:clamp(2.4rem,4.8vw,4.4rem);color:var(--navy)}
+.sub{max-width:52ch;color:#4b463d;font-size:1.08rem;margin-top:16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.choco{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:repeat(2,clamp(220px,23vw,330px));gap:10px}
+.choco figure{position:relative;overflow:hidden}
+.choco figure:first-child{grid-row:span 2}
+.choco img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.choco figure:hover img{transform:scale(1.04)}
+.choco figcaption{position:absolute;left:12px;bottom:12px}
+/* ourson board */
+.ours{background:var(--navy);color:#efe9dc}
+.ours .g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center}
+.ours .h2{color:#fff}
+.chalk{background:var(--chalk);border:10px solid #b59466;border-image:linear-gradient(135deg,#caa877,#8d6a3e) 1;padding:28px 32px;box-shadow:0 20px 40px rgba(0,0,0,.35);font-family:'Allura',cursive;color:#f2f0ea}
+.chalk h3{font-weight:400;font-size:2.4rem;line-height:1;margin-bottom:12px}
+.chalk li{list-style:none;font-size:1.75rem;line-height:1.35;cursor:pointer;transition:color .2s}
+.chalk li:hover,.chalk li.on{color:var(--gold2)}
+.ours .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ours .pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ours .note{font-size:.9rem;color:#b9b2a3;margin-top:14px}
+/* thé */
+.the .g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.the .g img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.the .g img.wide{grid-column:span 2;aspect-ratio:auto;height:100%}
+/* bocaux */
+.boc{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;background:#fff}
+.boc .pic img{width:100%;height:100%;object-fit:cover}
+.boc .t{padding:clamp(40px,7vw,100px);display:flex;flex-direction:column;justify-content:center}
+/* fêtes */
+.fetes{background:var(--navy2);color:#efe9dc;overflow:hidden}
+.fetes .h2{color:#fff}.fetes .sub{color:#bdb6a7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{font:500 .8rem 'Jost';letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid rgba(231,199,121,.4);color:#e9e3d6;padding:10px 16px;cursor:pointer}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy2)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip img{flex:0 0 auto;height:clamp(320px,44vw,520px);width:auto;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
+.strip p{flex:0 0 260px;align-self:flex-end;color:#cfc8b8}
+/* boutique */
+.bout .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bout .g img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.bout .g img:first-child{grid-column:span 2;aspect-ratio:auto;height:100%}
+/* avis */
+.avis{background:#fff}
+.avis .g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.avis blockquote{border-top:2px solid var(--gold);padding-top:20px;font-size:1.05rem;color:#3c382f}
+.avis cite{display:block;margin-top:12px;font-style:normal;font-weight:600;color:var(--navy)}
+.score{display:flex;gap:40px;flex-wrap:wrap}
+.score b{display:block;font:400 2.8rem 'Marcellus';color:var(--navy);line-height:1}
+.score span{color:#6b6556;font-size:.9rem}
+/* infos */
+.infos{background:var(--navy);color:#efe9dc}
+.infos .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.infos .h2{color:#fff}
+.hrs{list-style:none;margin-top:10px;border-top:1px solid rgba(231,199,121,.35)}
+.hrs li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(231,199,121,.2)}
+.hrs li.today{color:var(--gold2)}
+.hrs .x{color:#8f8a7e}
+.infos .addr{line-height:1.9;margin-top:22px}
+.infos .fe{font-size:.9rem;color:#b9b2a3;margin-top:14px}
+.btn{display:inline-block;margin-top:24px;margin-right:8px;padding:14px 22px;font:500 .82rem 'Jost';letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold2);background:none;cursor:pointer}
+.btn.p{background:var(--gold);color:var(--navy2)}
+.coffret{background:rgba(255,255,255,.04);border:1px solid rgba(231,199,121,.3);padding:28px}
+.coffret h3{font:400 1.8rem 'Marcellus';color:#fff;margin-bottom:8px}
+.coffret label{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#cfc8b8;margin:14px 0 6px}
+.coffret select,.coffret input,.coffret textarea{width:100%;font:400 1rem 'Jost';padding:12px;background:transparent;border:1px solid rgba(231,199,121,.35);color:#fff}
+.coffret select option{color:#111}
+footer{background:var(--navy2);color:#9d978a;padding:40px 0 100px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline}
+footer .mar{font-size:2rem;color:#fff}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);visibility:hidden;background:var(--gold);color:var(--navy2);padding:14px 20px;z-index:90;transition:transform .35s,visibility .35s;max-width:calc(100% - 32px);font-weight:500}
+.toast.v{transform:translate(-50%,0);visibility:visible}
+@media (max-width:900px){
+ .top{padding:10px 14px}.st{font-size:.62rem;padding:7px 9px;letter-spacing:.06em}.top nav{display:none}.top .st{margin-left:auto}.brand{font-size:1.25rem}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .tx{padding:96px 22px 34px;order:0}
+ .hero .ph{height:calc(100svh - 70px);order:1}
+ .ph img{object-position:72% 100%}
+ .scale{left:10px;right:10px;top:72px;padding:10px 12px}.scale .w{font-size:1.6rem}
+ .choco{grid-template-columns:1fr 1fr;grid-template-rows:auto}.choco figure:first-child{grid-row:auto;grid-column:span 2}.choco figure{aspect-ratio:1}.choco figure:first-child{aspect-ratio:4/3}
+ .ours .g,.boc,.infos .g{grid-template-columns:1fr}
+ .chalk li{font-size:1.5rem}
+ .the .g{grid-template-columns:1fr 1fr}.the .g img.wide{grid-column:span 2;aspect-ratio:4/3}
+ .boc .pic{height:70vh}
+ .bout .g{grid-template-columns:1fr 1fr}.bout .g img:first-child{aspect-ratio:4/3}
+ .avis .g{grid-template-columns:1fr}
+ .strip img{height:62vh}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy2)}
+ .mbar a{text-align:center;padding:13px;font:500 .82rem 'Jost';letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold2)}
+ .mbar a:first-child{background:var(--gold);color:var(--navy2)}
+ .toast{bottom:84px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+ <a class="brand" href="#">Au P'tit Choco</a>
+ <nav><a href="#chocolats">Chocolats</a><a href="#thes">Thés</a><a href="#cafes">Cafés</a><a href="#fetes">Coffrets</a><a href="#infos">Infos</a></nav>
+ <span class="st" id="status"><i></i><span>…</span></span>
+</header>
+
+<section class="hero" id="cafes">
+ <div class="tx">
+  <div class="board scr">Chocolats · Thés · Cafés</div>
+  <h1 class="mar">Au P'tit <em>Choco</em></h1>
+  <p class="lead">Un lieu dédié aux gourmands et aux curieux de saveurs, à Calonne-Ricouart. Des chocolats, des thés soigneusement sélectionnés, des confiseries pour petits et grands, et des cafés en grains servis au silo.</p>
+  <div class="facts"><span><b>★ 4,9</b> · 210 avis Google</span><span><b>100 %</b> recommandent</span><span>16 rue Auguste Delattre</span></div>
+ </div>
+ <div class="ph" id="ph">
+  <img id="silos" src="img/072.webp" alt="Les silos à café dorés de la boutique : Brésil Santos, Costa Rica, Mélange Expresso" fetchpriority="high">
+  <canvas id="pour" aria-label="Touchez un silo pour vous servir du café"></canvas>
+  <div class="scale" id="scale" aria-live="polite">
+   <div class="w" id="w">0 g</div>
+   <div class="n" id="nm"><b>Servez-vous au silo</b><small>Touchez un silo doré pour faire couler le café</small></div>
+   <button id="raz" type="button">Vider</button>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="chocolats">
+ <div class="wrap">
+  <div class="hd"><div><h2 class="h2 mar">Le chocolat,<br>en vitrine</h2><p class="sub">Bonshommes, pères Noël, sapins blanc et noir, mendiants, rochers : la vitrine change avec les saisons et les fêtes.</p></div><span class="plq"><span>Chocolaterie</span></span></div>
+  <div class="choco">
+   <figure><img src="img/034.webp" alt="Rangées de bonshommes et pères Noël en chocolat" loading="lazy"><figcaption class="plq"><span>Pour Noël</span></figcaption></figure>
+   <figure><img src="img/039.webp" alt="Sapins en chocolat blanc, rose et noir" loading="lazy"></figure>
+   <figure><img src="img/076.webp" alt="Amandes et rochers enrobés de chocolat" loading="lazy"></figure>
+   <figure><img src="img/035.webp" alt="Cloches et pères Noël en chocolat" loading="lazy"></figure>
+   <figure><img src="img/057.webp" alt="Citrouille en chocolat pour Halloween" loading="lazy" style="object-position:50% 40%"><figcaption class="plq"><span>Halloween</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec ours">
+ <div class="wrap g">
+  <div>
+   <h2 class="h2 mar">Nouveauté :<br>la guimauve ourson</h2>
+   <p class="sub" style="color:#cfc8b8">Recopiée de l'ardoise de la boutique. Touchez un parfum pour le retrouver dans la vitrine.</p>
+   <div class="chalk" style="margin-top:28px">
+    <h3>Nouveauté Guimauve Ourson</h3>
+    <ul id="parfums"><li>Ourson noir / lait caramel</li><li>Ourson lait nature</li><li>Ourson noir violette</li><li>Ourson noir framboise</li><li>Ourson lait praliné rose</li><li>Ourson noir coco</li><li>Ourson noir orange</li></ul>
+   </div>
+  </div>
+  <div>
+   <div class="pics"><img src="img/096.webp" alt="L'ardoise Nouveauté Guimauve Ourson et le coffret" loading="lazy"><img src="img/090.webp" alt="Les Tendres Oursons d'Edgar, noir et lait" loading="lazy"></div>
+   <p class="note">Aussi en boutique : les Tendres Oursons d'Edgar de la Maison Guinguet, guimauve vanille sur lit praliné noisette.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec the" id="thes">
+ <div class="wrap">
+  <div class="hd"><div><h2 class="h2 mar">Les thés,<br>soigneusement choisis</h2><p class="sub">Thés et coffrets Dammann Frères, calendriers de l'Avent, théières en fonte et mélanges en vrac à sentir au comptoir.</p></div><span class="plq"><span>Dammann Frères</span></span></div>
+  <div class="g">
+   <img class="wide" src="img/044.webp" alt="La maison en pain d'épices Dammann et les coffrets de thé" loading="lazy">
+   <img src="img/049.webp" alt="Mélange de thé en vrac" loading="lazy">
+   <img src="img/045.webp" alt="Théières en fonte et calendrier de l'Avent" loading="lazy">
+   <img src="img/046.webp" alt="Coffret Dammann Noël à la maison" loading="lazy">
+   <img src="img/042.webp" alt="Coffrets de thé Dammann" loading="lazy">
+   <img class="wide" src="img/029.webp" alt="Le mur des thés de la boutique" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="boc">
+ <div class="pic"><img src="img/003.webp" alt="Bocaux de confiture artisanale aux couvercles de tissu vert" loading="lazy"></div>
+ <div class="t">
+  <span class="plq" style="align-self:flex-start;margin-bottom:24px"><span>Épicerie fine</span></span>
+  <h2 class="h2 mar">Des bocaux<br>à rapporter</h2>
+  <p class="sub">Confitures artisanales préparées au chaudron de cuivre, comme l'indiquent leurs étiquettes : La Marmotte aux fruits d'automne, Chaud Chocolat cerise griotte au chocolat, et bien d'autres sur les étagères.</p>
+ </div>
+</section>
+
+<section class="sec fetes" id="fetes">
+ <div class="wrap">
+  <div class="hd"><div><h2 class="h2 mar">Un coffret<br>pour chaque fête</h2><p class="sub">Noël, Halloween, l'automne, la fête des mères, la fête des pères et des papys : la boutique prépare ses coffrets et ses ballotins à chaque occasion.</p></div></div>
+  <div class="tabs" id="tabs"><button class="on" data-k="noel">Noël</button><button data-k="hallo">Halloween</button><button data-k="auto">Automne</button><button data-k="meres">Fête des mères</button><button data-k="peres">Fête des pères</button></div>
+  <div class="strip" id="strip"></div>
+ </div>
+</section>
+
+<section class="sec bout">
+ <div class="wrap">
+  <div class="hd"><h2 class="h2 mar">La boutique</h2><p class="sub">Murs de thés, rayons de confiseries, silos à café dorés et papier peint bleu nuit aux feuillages : on entre, on sent, on goûte.</p></div>
+  <div class="g">
+   <img src="img/033.webp" alt="Les rayons de la boutique décorés pour Noël" loading="lazy">
+   <img src="img/031.webp" alt="Coffrets et casse-noisette" loading="lazy">
+   <img src="img/032.webp" alt="Entrée de la boutique et boîte aux lettres du Père Noël" loading="lazy">
+   <img src="img/030.webp" alt="Coffrets devant le papier peint bleu nuit" loading="lazy">
+   <img src="img/028.webp" alt="La boutique et son sapin" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="sec avis">
+ <div class="wrap">
+  <div class="hd"><h2 class="h2 mar">Ils en parlent</h2><div class="score"><div><b>4,9/5</b><span>210 avis Google</span></div><div><b>100 %</b><span>recommandent sur Facebook</span></div><div><b>4,4 K</b><span>abonnés Facebook</span></div></div></div>
+  <div class="g">
+   <blockquote>« Un incontournable ! À chaque événement ou fête de famille, c'est mon passage obligé. La qualité est constante, l'accueil est chaleureux. »<cite>Popi, avis Google</cite></blockquote>
+   <blockquote>« On m'a offert un ballotin de chez vous la semaine dernière… vos chocolats sont vraiment très bons. Des vrais bons chocolats de qualité. »<cite>Bea, avis Google</cite></blockquote>
+   <blockquote>« Nous avons choisi de faire appel à eux pour célébrer l'anniversaire de notre magasin, et les boîtes offertes à nos clients ont rencontré un franc succès. »<cite>Les Opticiennes du coin, avis Google</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="sec infos" id="infos">
+ <div class="wrap g">
+  <div>
+   <h2 class="h2 mar">Passer<br>à la boutique</h2>
+   <ul class="hrs" id="hrs">
+    <li data-d="1"><span>Lundi</span><span class="x">fermé</span></li>
+    <li data-d="2"><span>Mardi</span><span>9 h 30 – 12 h · 14 h 30 – 19 h</span></li>
+    <li data-d="3"><span>Mercredi</span><span>9 h 30 – 12 h · 14 h 30 – 19 h</span></li>
+    <li data-d="4"><span>Jeudi</span><span>9 h 30 – 12 h · 14 h 30 – 19 h</span></li>
+    <li data-d="5"><span>Vendredi</span><span>9 h 30 – 12 h · 14 h 30 – 19 h</span></li>
+    <li data-d="6"><span>Samedi</span><span>9 h 30 – 12 h · 14 h 30 – 19 h</span></li>
+    <li data-d="0"><span>Dimanche</span><span class="x">fermé</span></li>
+   </ul>
+   <p class="fe">Le 31 décembre et le 1er janvier, les horaires peuvent changer : un appel avant de venir.</p>
+   <p class="addr">16 rue Auguste Delattre, 62470 Calonne-Ricouart<br><a href="tel:+33619200240">06 19 20 02 40</a> · <a href="mailto:auptitchoco@gmail.com">auptitchoco@gmail.com</a><br><a href="https://www.facebook.com/profile.php?id=100063964354041" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/auptitchoco/" target="_blank" rel="noopener">Instagram</a></p>
+   <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Au+P%27tit+Choco+16+Rue+Auguste+Delattre+Calonne-Ricouart" target="_blank" rel="noopener">Itinéraire</a>
+  </div>
+  <form class="coffret" id="cf">
+   <h3>Préparer un coffret</h3>
+   <p style="color:#cfc8b8">Pour un anniversaire, un client, une fête de famille : dites-nous l'occasion, la boutique vous rappelle.</p>
+   <label for="oc">Occasion</label>
+   <select id="oc"><option>Anniversaire</option><option>Cadeaux d'entreprise</option><option>Fête des mères</option><option>Fête des pères</option><option>Pâques</option><option>Noël</option><option>Autre</option></select>
+   <label for="nb">Nombre de coffrets</label><input id="nb" type="number" min="1" value="1">
+   <label for="msg">Vos envies</label><textarea id="msg" rows="3" placeholder="Chocolat noir, thé, café en grains…"></textarea>
+   <button class="btn p" type="submit">Envoyer la demande</button>
+  </form>
+ </div>
+</section>
+
+<footer><div class="wrap"><span class="mar">Au P'tit Choco</span><span>Chocolats · Thés · Cafés · Confiseries · Calonne-Ricouart</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="mbar"><a href="tel:+33619200240">Appeler</a><a href="https://www.google.com/maps/search/?api=1&query=Au+P%27tit+Choco+16+Rue+Auguste+Delattre+Calonne-Ricouart" target="_blank" rel="noopener">Itinéraire</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('v'),3800)};
+// status (Mar-Sam 9h30-12h, 14h30-19h)
+(function(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),op=d>=2&&d<=6,el=$('#status');let t;
+ if(op&&((m>=570&&m<720)||(m>=870&&m<1140))){el.classList.add('on');t='Ouvert · jusqu\u2019à '+(m<720?'12 h':'19 h');}
+ else if(op&&m<570)t='Ouvre à 9 h 30';else if(op&&m>=720&&m<870)t='Pause · réouverture 14 h 30';
+ else{let k=1,nd;for(;k<8;k++){nd=(d+k)%7;if(nd>=2&&nd<=6)break;}t='Fermé · ouvre '+(k===1?'demain':['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][nd])+' 9 h 30';}
+ el.querySelector('span').textContent=t;document.querySelector('#hrs li[data-d="'+d+'"]')?.classList.add('today');})();
+addEventListener('scroll',()=>$('#top').classList.toggle('s',scrollY>60),{passive:true});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();toast('Démo : sur le vrai site, la demande de coffret arrivera directement à la boutique.')});
+// fêtes
+const F={noel:['013','014','016','025','026','027','017'],hallo:['057','058','059'],auto:['079','080','083'],meres:['115','116','118','119'],peres:['108','110','109']};
+const FT={noel:'Ballotins, sapins de coffrets, mugs garnis et plateaux de chocolats.',hallo:'Citrouilles, sachets araignées et chocolats d\u2019Halloween.',auto:'Coffrets champignons, feuillages et chocolats de saison.',meres:'Pots fleuris, cœurs de chocolat et petites maisons à offrir.',peres:'« Super Papa », « Sacré Papa » : les cadeaux gourmands des papas.'};
+function fill(k){const s=$('#strip');s.innerHTML=F[k].map(n=>`<img src="img/${n}.webp" alt="Coffret ${k}" loading="lazy">`).join('')+`<p>${FT[k]}</p>`;s.scrollLeft=0;}
+fill('noel');$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));fill(b.dataset.k)});
+document.querySelectorAll('#parfums li').forEach(li=>li.onclick=()=>{document.querySelectorAll('#parfums li').forEach(x=>x.classList.toggle('on',x===li));toast(li.textContent+' : à découvrir dans le coffret de la vitrine.')});
+
+// ===== Le silo : real beans pour from the brass scoops and pile up on the counter =====
+(function(){
+const ph=$('#ph'),cv=$('#pour'),ctx=cv.getContext('2d'),img=$('#silos');
+const IW=1086,IH=1448;
+const BINS=[
+ {n:'Brésil Santos',d:'Équilibré · notes de noisette',hot:[478,650],sp:[398,1048],fl:1185,vx:-.35},
+ {n:'Costa Rica · Arabica',d:'Doux et fruité · notes de fruits rouges',hot:[668,620],sp:[575,1150],fl:1300,vx:-.3},
+ {n:'Mélange Expresso',d:'Rond et intense · notes chocolatées',hot:[915,600],sp:[850,1285],fl:1415,vx:-.25}];
+const spr=new Image();spr.src='img/grains.png';
+let W,H,s,ox,oy,DPR,pile,settled,parts=[],active=-1,pouring=0,grams=[0,0,0],hots=[];
+const settledCv=document.createElement('canvas'),sctx=settledCv.getContext('2d');
+function pos(){const r=ph.getBoundingClientRect();W=r.width;H=r.height;const cs=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);s=Math.max(W/IW,H/IH);ox=(W-IW*s)*cs[0];oy=(H-IH*s)*cs[1];}
+const X=x=>ox+x*s,Y=y=>oy+y*s;
+function build(){pos();DPR=Math.min(devicePixelRatio||1,2);cv.width=settledCv.width=W*DPR;cv.height=settledCv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);sctx.setTransform(DPR,0,0,DPR,0,0);
+ pile=new Float32Array(Math.ceil(W/2)+2);parts=[];grams=[0,0,0];
+ hots.forEach(h=>h.remove());hots=BINS.map((b,i)=>{const e=document.createElement('button');e.className='hot';e.type='button';e.setAttribute('aria-label','Se servir en '+b.n);e.innerHTML='<span></span><em>Servir</em>';e.style.left=X(b.hot[0])+'px';e.style.top=Y(b.hot[1])+'px';e.onclick=ev=>{ev.stopPropagation();serve(i)};ph.appendChild(e);return e});
+ hots.forEach(h=>h.style.display=(parseFloat(h.style.left)<0||parseFloat(h.style.left)>W)?'none':'block');}
+function serve(i){active=i;pouring=250;hots.forEach((h,k)=>h.classList.toggle('act',k===i));upd();}
+function upd(){const b=BINS[active];if(!b)return;$('#w').textContent=Math.round(grams[active])+' g';$('#nm').innerHTML='<b>'+b.n+'</b><small>'+b.d+'</small>';}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left;let best=0,bd=1e9;BINS.forEach((b,i)=>{const d=Math.abs(X(b.hot[0])-x);if(d<bd){bd=d;best=i}});serve(best)});
+$('#raz').onclick=()=>{sctx.clearRect(0,0,W,H);pile.fill(0);parts=[];grams=[0,0,0];pouring=0;$('#w').textContent='0 g';};
+function floorAt(x,i){return Y(BINS[i].fl)-pile[Math.max(0,Math.min(pile.length-1,Math.round(x/2)))];}
+function spawn(i){const b=BINS[i],sz=(15+Math.random()*5)*s*1.45;parts.push({x:X(b.sp[0])+(Math.random()-.5)*10*s,y:Y(b.sp[1]),vx:(b.vx+(Math.random()-.5)*.5)*s*3,vy:Math.random()*s*2,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,f:(Math.random()*48)|0,sz,b:i});}
+function drawBean(c,p){const fx=(p.f%8)*40,fy=((p.f/8)|0)*40;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.drawImage(spr,fx,fy,40,40,-p.sz/2,-p.sz/2,p.sz,p.sz);c.restore();}
+let last=performance.now();
+function loop(t){const dt=Math.min(32,t-last)/16.67;last=t;
+ if(pouring>0&&active>=0){spawn(active);if(Math.random()<.5)spawn(active);pouring-=1.5*1.25;}
+ ctx.clearRect(0,0,W,H);const g=.55*dt*Math.max(.6,s*1.4);
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vy+=g;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+  const fl=floorAt(p.x,p.b);
+  if(p.y>=fl){ // land: slide down the heap until stable
+   let xi=Math.round(p.x/2);for(let s2=0;s2<120;s2++){const h=pile[xi]||0,l=pile[xi-1]||0,r=pile[xi+1]||0;if(h-l>1.3&&l<=r)xi--;else if(h-r>1.3)xi++;else break;}
+   xi=Math.max(1,Math.min(pile.length-2,xi));p.x=xi*2;p.y=Y(BINS[p.b].fl)-pile[xi]-p.sz*.25;p.r=Math.random()*6.28;
+   sctx.fillStyle='rgba(45,25,8,.16)';sctx.beginPath();sctx.ellipse(p.x+1,p.y+p.sz*.22,p.sz*.55,p.sz*.25,0,0,6.29);sctx.fill();drawBean(sctx,p);const inc=p.sz*.11;for(let k=-3;k<=3;k++){const j=xi+k;if(j>=0&&j<pile.length)pile[j]+=inc*(1-Math.abs(k)/4);}
+   grams[p.b]+=1.25;if(p.b===active)upd();parts.splice(i,1);continue;}
+  if(p.y>H+40)parts.splice(i,1);}
+ // shadow of falling beans + beans
+ for(const p of parts)drawBean(ctx,p);
+ requestAnimationFrame(loop);}
+function go(){build();requestAnimationFrame(loop);}
+if(img.complete)go();else img.onload=go;
+let lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>30){lw=innerWidth;build();sctx.clearRect(0,0,W,H);}});
+// settled layer composited under falling beans
+const st=document.createElement('canvas');
+cv.style.background='transparent';
+const orig=ctx.clearRect.bind(ctx);
+ctx.clearRect=function(a,b,c,d){orig(a,b,c,d);ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(settledCv,0,0);ctx.restore();};
+})();
+</script>
+</body>
+</html>

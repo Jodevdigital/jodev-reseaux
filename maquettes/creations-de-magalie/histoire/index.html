@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Les Créations de Magalie · Coquillages peints à la main</title>
+<meta name="description" content="Coquilles Saint-Jacques et huîtres de notre région, poncées, peintes, vernies et bordées d'or à la main par Magalie. Pièces uniques et sur-mesure.">
+<meta name="theme-color" content="#f6e6d4">
+<link rel="icon" href="../img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/hamsa.webp">
+<style>
+:root{
+  --sable:#f6e6d4; --sable2:#efd6bd; --creme:#fbf6ef;
+  --corail:#d4683a; --corail2:#b9542a;
+  --mer:#1b5a7e; --mer2:#123d57;
+  --encre:#2a211b; --encre2:#6d5d50;
+  --or:#c9a052;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--encre);background:var(--sable);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--corail);color:#fff}
+:focus-visible{outline:2px solid var(--corail);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:.95}
+em{font-style:italic;font-weight:900}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) clamp(16px,4vw,44px) 14px;transition:color .4s,background .4s}
+.marque{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.marque img{width:38px;height:38px;border-radius:50%}
+.nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:14px}
+.nav a:not(.pill){opacity:.78;transition:opacity .2s}
+.nav a:not(.pill):hover{opacity:1}
+.pill{background:var(--encre);color:var(--creme);padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .25s var(--ease),background .3s}
+.pill:active{transform:scale(.96)}
+.top.sombre{color:var(--creme)}
+.top.sombre .pill{background:var(--creme);color:var(--encre)}
+.top.voile{background:color-mix(in srgb,var(--voile,var(--sable)) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media (max-width:760px){.nav a:not(.pill){display:none}.marque span{font-size:14px}.pill{padding:10px 16px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#fdf3e8 0%,var(--sable) 45%,var(--sable2) 100%)}
+.brume{position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.75}
+.brume i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6ec 0%,transparent 70%)}
+.brume i:nth-child(1){width:60vw;height:60vw;left:5%;top:10%;animation:derive 22s ease-in-out infinite alternate}
+.brume i:nth-child(2){width:45vw;height:45vw;right:0;top:40%;background:radial-gradient(circle,#f3c9a5 0%,transparent 70%);opacity:.55;animation:derive 28s ease-in-out infinite alternate-reverse}
+.brume i:nth-child(3){width:40vw;height:40vw;left:30%;bottom:0;background:radial-gradient(circle,#ffffff 0%,transparent 70%);animation:derive 18s ease-in-out infinite alternate}
+@keyframes derive{to{transform:translate(6vw,-4vh) scale(1.12)}}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background:url(../img/sable.webp);background-size:260px}
+.objet{position:absolute;left:30%;top:50%;width:min(38vw,58svh);transform:translate(-50%,-52%);will-change:transform}
+.objet .flotte{animation:flotte 7s ease-in-out infinite}
+.objet img{width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(110,60,20,.22)) drop-shadow(0 8px 10px rgba(110,60,20,.18));transform:rotate(var(--r,0deg)) translate3d(var(--x,0),var(--y,0),0);transition:transform .9s var(--ease)}
+.ombre{position:absolute;left:50%;bottom:2%;width:62%;height:6%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(110,60,20,.28),transparent);filter:blur(6px);animation:ombre 7s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-14px)}}
+@keyframes ombre{50%{transform:translateX(-50%) scale(.86);opacity:.7}}
+.hero-titre{position:absolute;right:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);max-width:min(560px,40vw);text-align:left}
+.hero-titre h1{font-size:clamp(44px,5.3vw,84px)}
+.hero-titre h1 em{display:block;color:var(--corail)}
+.hero-titre p{margin-top:22px;font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:var(--encre2);max-width:400px;font-weight:500}
+.descendre{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--encre2);display:flex;flex-direction:column;align-items:center;gap:10px}
+.descendre i{width:1px;height:38px;background:linear-gradient(var(--encre2),transparent);animation:tire 2.2s var(--ease) infinite}
+@keyframes tire{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:760px){
+  .objet{left:50%;width:min(84vw,44svh);top:38%;transform:translate(-50%,-50%)}
+  .hero-titre{left:20px;right:20px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));transform:none;max-width:none}
+  .hero-titre h1{font-size:clamp(38px,11vw,54px)}
+  .hero-titre p{margin-top:14px;font-size:15px}
+  .descendre{display:none}
+}
+
+/* ---------- film (scroll) ---------- */
+.film{position:relative;height:560vh;background:var(--sable)}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--fond,var(--sable));transition:background-color .9s var(--ease)}
+.filigrane{position:absolute;left:50%;bottom:-.16em;transform:translateX(-50%);font-weight:900;font-size:clamp(120px,24vw,420px);letter-spacing:-.06em;line-height:1;white-space:nowrap;color:var(--fil,rgba(255,255,255,.32));pointer-events:none;user-select:none;transition:color .9s var(--ease)}
+.arche{position:absolute;left:58%;top:50%;width:min(30vw,48svh);aspect-ratio:9/16;max-height:86svh;transform:translate(-50%,-48%);border-radius:999px 999px 26px 26px;overflow:hidden;background:#d9c2a8;box-shadow:0 40px 80px -30px rgba(60,30,10,.45)}
+.arche canvas{width:100%;height:100%;display:block}
+.chap{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(30vw,440px);color:var(--txt,var(--encre));transition:color .9s var(--ease)}
+.chap .n{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.chap .n b{display:inline-block;width:28px;height:2px;background:currentColor;border-radius:2px}
+.chap h2{font-size:clamp(38px,4.6vw,72px)}
+.chap h2 em{color:var(--acc,var(--corail));transition:color .9s}
+.chap p{margin-top:18px;font-size:clamp(15px,1.2vw,18px);line-height:1.55;font-weight:500;opacity:.82;max-width:360px}
+.mot{display:block;overflow:hidden}
+.mot>span{display:block;transform:translateY(105%);transition:transform .8s var(--ease)}
+.chap.vu .mot>span{transform:none}
+.chap.vu .mot:nth-child(2)>span{transition-delay:.06s}
+.chap p,.chap .n{opacity:0;transform:translateY(10px);transition:opacity .6s .15s,transform .6s .15s var(--ease)}
+.chap.vu p{opacity:.82;transform:none}.chap.vu .n{opacity:.7;transform:none}
+.jauge{position:absolute;right:clamp(20px,4vw,50px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.jauge i{width:3px;height:34px;border-radius:3px;background:var(--txt,var(--encre));opacity:.18;transition:opacity .4s,height .4s var(--ease)}
+.jauge i.on{opacity:.9;height:54px}
+@media (max-width:760px){
+  .film{height:520vh}
+  .arche{left:0;top:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;transform:none;border-radius:0;box-shadow:none}
+  .arche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.35) 0%,transparent 22%,transparent 48%,rgba(20,12,6,.78) 100%)}
+  .filigrane{display:none}
+  .chap{left:20px;right:20px;width:auto;top:auto;bottom:calc(34px + env(safe-area-inset-bottom));transform:none;color:#fff!important}
+  .chap h2{font-size:clamp(34px,10vw,46px)}
+  .chap h2 em{color:#ffc79f!important}
+  .chap p{font-size:15px;margin-top:12px}
+  .jauge{right:14px;top:calc(80px + env(safe-area-inset-top));transform:none;flex-direction:row}
+  .jauge i{width:22px;height:3px;background:#fff}.jauge i.on{height:3px;width:40px}
+}
+
+/* ---------- collection (corail) ---------- */
+.collec{position:relative;background:var(--corail);color:var(--creme);padding:clamp(90px,12vw,160px) clamp(20px,6vw,90px);overflow:hidden}
+.collec .filigrane{color:rgba(255,255,255,.1);font-size:clamp(110px,22vw,380px)}
+.collec-grid{position:relative;display:grid;grid-template-columns:1fr minmax(280px,.9fr);gap:clamp(40px,7vw,120px);align-items:center;max-width:1240px;margin:0 auto}
+.collec h2{font-size:clamp(40px,5.4vw,84px)}
+.collec h2 em{color:#ffe3cc}
+.collec .intro{margin-top:22px;font-size:17px;line-height:1.55;max-width:440px;opacity:.9;font-weight:500}
+.liste{margin-top:44px;list-style:none;border-top:1px solid rgba(255,255,255,.28)}
+.liste li{border-bottom:1px solid rgba(255,255,255,.28)}
+.liste button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;text-align:left;font-size:clamp(18px,1.7vw,24px);font-weight:800;letter-spacing:-.02em;transition:padding .35s var(--ease),opacity .3s;opacity:.62}
+.liste button span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.liste button[aria-pressed="true"]{opacity:1;padding-left:14px}
+@media (hover:hover){.liste button:hover{opacity:1}}
+.prix{margin-top:26px;font-size:15px;font-weight:600;opacity:.9}
+.prix b{font-weight:900;font-size:20px}
+.vitrine{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:#b9542a;box-shadow:0 50px 90px -40px rgba(70,20,0,.55)}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.vitrine img.on{opacity:1;transform:none}
+.tampon{position:absolute;left:-28px;bottom:42px;width:118px;padding:12px;background:var(--creme);color:var(--encre);border-radius:14px;transform:rotate(-6deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.4);text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.tampon img{width:70px;height:70px;margin:0 auto 6px;border-radius:50%}
+.legende{position:absolute;right:18px;bottom:18px;z-index:2;background:rgba(251,246,239,.92);color:var(--encre);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700}
+@media (max-width:860px){
+  .collec-grid{grid-template-columns:1fr}
+  .vitrine{order:-1;max-width:420px;width:72%;margin:0 auto}
+  .tampon{left:-6px;width:100px}
+}
+
+/* ---------- sur-mesure (crème) ---------- */
+.mesure{background:var(--creme);padding:clamp(90px,12vw,160px) clamp(20px,6vw,90px)}
+.mesure-grid{display:grid;grid-template-columns:minmax(260px,.85fr) 1fr;gap:clamp(40px,7vw,120px);align-items:center;max-width:1240px;margin:0 auto}
+.portrait{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.portrait .nom{position:absolute;left:18px;bottom:18px;background:var(--creme);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+.mesure h2{font-size:clamp(40px,5.2vw,80px)}
+.mesure h2 em{color:var(--mer)}
+.mesure .intro{margin-top:22px;font-size:17px;line-height:1.55;color:var(--encre2);max-width:460px;font-weight:500}
+.etapes{margin-top:40px;list-style:none;max-width:500px}
+.etapes li{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-top:1px solid #e6dccf;font-size:16px;line-height:1.5}
+.etapes li strong{font-weight:800;font-size:15px}
+.bouton{display:inline-flex;align-items:center;gap:12px;margin-top:36px;background:var(--encre);color:var(--creme);padding:16px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s var(--ease),background .3s}
+.bouton:hover{background:var(--mer)}
+.bouton:active{transform:scale(.97)}
+.bouton svg{width:16px;height:16px}
+@media (max-width:860px){.mesure-grid{grid-template-columns:1fr}.portrait{max-width:420px}.etapes li{grid-template-columns:100px 1fr}}
+
+/* ---------- plage (mer) ---------- */
+.plage{position:relative;background:linear-gradient(180deg,var(--mer) 0%,var(--mer2) 100%);color:var(--creme);padding:clamp(90px,12vw,160px) clamp(20px,6vw,90px) clamp(120px,14vw,200px);overflow:hidden}
+.plage-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.plage h2{font-size:clamp(40px,5.2vw,80px)}
+.plage h2 em{color:#9fd3e6}
+.plage blockquote{margin-top:28px;font-size:clamp(18px,1.6vw,23px);line-height:1.5;font-weight:500;max-width:520px;opacity:.92}
+.plage cite{display:block;margin-top:16px;font-style:normal;font-weight:800;font-size:15px;opacity:.8}
+.polas{position:relative;height:clamp(420px,46vw,620px)}
+.pola{position:absolute;width:clamp(150px,17vw,250px);background:#fbf8f2;padding:10px 10px 38px;border-radius:4px;box-shadow:0 26px 40px -18px rgba(0,0,0,.55);transform:rotate(var(--rot)) translateY(var(--dy,0px));transition:transform .6s var(--ease);will-change:transform}
+.pola img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.pola span{position:absolute;left:12px;bottom:11px;color:var(--encre);font-size:13px;font-weight:800}
+.pola::before{content:"";position:absolute;left:50%;top:-12px;width:64px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(246,230,212,.75);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (hover:hover){.pola:hover{transform:rotate(0deg) translateY(var(--dy,0px)) scale(1.04);z-index:5}}
+.pola:nth-child(1){left:2%;top:4%;--rot:-8deg}
+.pola:nth-child(2){left:47%;top:2%;--rot:5deg}
+.pola:nth-child(3){left:12%;top:46%;--rot:4deg}
+.pola:nth-child(4){left:52%;top:44%;--rot:-6deg}
+.vague{position:absolute;left:0;right:0;bottom:-1px;height:70px;width:200%;animation:houle 14s linear infinite}
+.vague path{fill:var(--corail)}
+@keyframes houle{to{transform:translateX(-50%)}}
+@media (max-width:860px){.plage-grid{grid-template-columns:1fr}.polas{height:clamp(400px,108vw,560px)}.pola{width:43vw}.pola:nth-child(1){left:0;top:2%}.pola:nth-child(2){left:51%;top:6%}.pola:nth-child(3){left:3%;top:50%}.pola:nth-child(4){left:50%;top:54%}}
+
+/* ---------- contact + pied (corail) ---------- */
+.pied{background:var(--corail);color:var(--creme);padding:clamp(70px,9vw,120px) clamp(20px,6vw,90px) calc(40px + env(safe-area-inset-bottom))}
+.contact{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px)}
+.contact h2{font-size:clamp(38px,4.6vw,70px)}
+.contact h2 em{color:#ffe3cc}
+.coord{margin-top:28px;display:grid;gap:12px;font-size:16px;font-weight:600}
+.coord a{display:inline-flex;gap:10px;align-items:center;opacity:.92}
+.coord a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+form{display:grid;gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.04em}
+input,textarea{width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--creme);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 16px;transition:border-color .2s,background .2s}
+input::placeholder,textarea::placeholder{color:rgba(251,246,239,.6)}
+input:focus,textarea:focus{outline:none;border-color:var(--creme);background:rgba(255,255,255,.16)}
+textarea{min-height:120px;resize:vertical}
+form .bouton{margin-top:6px;justify-self:start;background:var(--creme);color:var(--encre)}
+form .bouton:hover{background:#fff}
+.note{font-size:12px;opacity:.75;line-height:1.45}
+.merci{display:none;padding:22px;border-radius:16px;background:rgba(255,255,255,.14);font-weight:600;line-height:1.5}
+.logo-geant{max-width:1240px;margin:clamp(70px,9vw,120px) auto 0;padding-top:50px;border-top:1px solid rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.logo-geant img{width:clamp(120px,14vw,190px);border-radius:50%;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.logo-geant strong{font-size:clamp(34px,6vw,90px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.bas{max-width:1240px;margin:40px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;opacity:.78}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+.apparait{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.apparait.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .apparait{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="marque" href="#accueil"><img src="../img/logo.webp" alt="" width="38" height="38"><span>Les Créations de Magalie</span></a>
+  <nav class="nav" aria-label="Menu">
+    <a href="#atelier">L'atelier</a>
+    <a href="#creations">Les créations</a>
+    <a href="#sur-mesure">Sur-mesure</a>
+    <a class="pill" href="#contact">Commander</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil" aria-label="Accueil">
+  <div class="brume" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="objet" id="objet">
+    <div class="flotte"><img src="../img/hamsa.webp" alt="Coquille Saint-Jacques peinte d'une main de Fatma bleue, bordée d'or, sur son pied doré" width="720" height="692"></div>
+    <div class="ombre" aria-hidden="true"></div>
+  </div>
+  <div class="hero-titre">
+    <h1>Des coquillages de la plage, <em>peints à la main.</em></h1>
+    <p>Saint-Jacques et huîtres de notre région, poncées, peintes et bordées d'or une à une par Magalie.</p>
+  </div>
+  <div class="descendre" aria-hidden="true">Son histoire<i></i></div>
+</section>
+
+<section class="film" id="atelier" aria-label="La fabrication d'une coquille">
+  <div class="scene" id="scene">
+    <div class="filigrane" aria-hidden="true">Magalie</div>
+    <div class="arche"><canvas id="toile" aria-label="Film de l'atelier : une coquille poncée, peinte puis posée sur son pied doré" role="img"></canvas></div>
+    <div class="chap" id="chap" aria-live="polite"></div>
+    <div class="jauge" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="collec" id="creations" aria-label="Les créations">
+  <div class="filigrane" aria-hidden="true">Unique</div>
+  <div class="collec-grid">
+    <div class="apparait">
+      <h2>Chaque coquille, <em>une pièce unique.</em></h2>
+      <p class="intro">Animaux, symboles, paysages, décorations de Noël : touchez une création pour la voir.</p>
+      <ul class="liste" id="liste"></ul>
+      <p class="prix"><b>10&nbsp;€</b> l'ensemble&nbsp;: la coquille sur son pied et son ornement doré.</p>
+    </div>
+    <div class="vitrine apparait" id="vitrine">
+      <span class="legende" id="legende">Le renard d'automne</span>
+      <div class="tampon"><img src="../img/logo.webp" alt="">Fait main<br>par Magalie</div>
+    </div>
+  </div>
+</section>
+
+<section class="mesure" id="sur-mesure" aria-label="Sur-mesure">
+  <div class="mesure-grid">
+    <div class="portrait apparait" id="portrait"><img src="../img/chipie-photo.webp" alt="Coquille personnalisée avec le portrait d'un chien et son prénom Chipie, ruban rouge" loading="lazy"><span class="nom">Chipie</span></div>
+    <div class="apparait">
+      <h2>Votre compagnon, <em>sur une coquille.</em></h2>
+      <p class="intro">Le cadeau qui ne ressemble à aucun autre&nbsp;: son portrait et son prénom, peints sur une vraie coquille de la plage.</p>
+      <ul class="etapes">
+        <li><strong>Sa photo</strong><span>Envoyez une photo de votre animal et son prénom.</span></li>
+        <li><strong>L'aperçu</strong><span>Magalie vous envoie un aperçu par e-mail avant de commencer.</span></li>
+        <li><strong>La finition</strong><span>Pied doré pour la poser, ou ruban pour la suspendre.</span></li>
+        <li><strong>La remise</strong><span>Envoi soigneusement emballé ou remise en main propre.</span></li>
+      </ul>
+      <a class="bouton" href="#contact">Demander mon sur-mesure<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="plage" aria-label="La démarche">
+  <div class="plage-grid">
+    <div class="apparait">
+      <h2>Née sur la plage, <em>pas à l'usine.</em></h2>
+      <blockquote>«&nbsp;Entre Saint-Jacques et huîtres, les coquilles ne sont pas détruites&nbsp;: une forme de recyclage qui rend hommage à la nature.&nbsp;»</blockquote>
+      <cite>Magalie</cite>
+    </div>
+    <div class="polas" id="polas">
+      <figure class="pola"><img src="../img/renne.webp" alt="Coquille peinte d'un renne de Noël" loading="lazy"><span>Le renne</span></figure>
+      <figure class="pola"><img src="../img/tresor-photo.webp" alt="Coquille personnalisée Trésor et Kalie" loading="lazy"><span>Trésor &amp; Kalie</span></figure>
+      <figure class="pola"><img src="../img/shelby-photo.webp" alt="Coquille personnalisée Shelby" loading="lazy"><span>Shelby</span></figure>
+      <figure class="pola"><img src="../img/chat-photo.webp" alt="Coquille peinte d'un chat noir aux fleurs rouges" loading="lazy"><span>Le chat aux fleurs</span></figure>
+    </div>
+  </div>
+  <svg class="vague" viewBox="0 0 2880 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 10 480 10 720 40 S1200 70 1440 40 S1920 10 2160 40 S2640 70 2880 40 V70 H0Z"/></svg>
+</section>
+</main>
+
+<footer class="pied" id="contact">
+  <div class="contact">
+    <div class="apparait">
+      <h2>Une idée, <em>une coquille&nbsp;?</em></h2>
+      <div class="coord">
+        <a href="mailto:magalieg62@hotmail.fr">magalieg62@hotmail.fr</a>
+        <a href="tel:+33671343381">06 71 34 33 81</a>
+        <a href="https://www.facebook.com/profile.php?id=61596399011737" target="_blank" rel="noopener">Facebook · Créations de Magalie</a>
+      </div>
+    </div>
+    <div class="apparait">
+      <form id="form" novalidate>
+        <label>Votre prénom<input name="prenom" autocomplete="given-name" placeholder="Camille" required></label>
+        <label>Votre e-mail<input name="email" type="email" autocomplete="email" placeholder="camille@exemple.fr" required></label>
+        <label>Votre idée<textarea name="message" placeholder="Le portrait de mon chat Mimi, avec ruban rouge pour le sapin…" required></textarea></label>
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="bouton" type="submit">Envoyer ma demande</button>
+        <p class="note">Maquette de démonstration&nbsp;: aucun message n'est envoyé. Sur le vrai site, votre demande arrivera directement chez Magalie.</p>
+      </form>
+      <p class="merci" id="merci" role="status">Merci&nbsp;! Sur le vrai site, Magalie recevrait votre demande et vous répondrait par e-mail.</p>
+    </div>
+  </div>
+  <div class="logo-geant">
+    <img src="../img/logo.webp" alt="Logo Les Créations de Magalie" loading="lazy">
+    <strong>Les Créations de Magalie</strong>
+  </div>
+  <div class="bas"><span>© 2026 Les Créations de Magalie · Coquillages peints à la main</span><span>Maquette JoDev Digital</span></div>
+</footer>
+
+<script>
+(()=>{
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=()=>innerWidth<=760;
+
+/* header: couleur selon la section dessous */
+const top=document.getElementById('top');
+const sombres=[...document.querySelectorAll('.plage,.pied,.collec')];
+
+/* hero : l'objet suit le doigt / la souris, et s'éloigne au scroll */
+const objet=document.querySelector('#objet img');
+if(!reduit){
+  addEventListener('pointermove',e=>{
+    if(scrollY>innerHeight) return;
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    objet.style.setProperty('--r',(x*6).toFixed(2)+'deg');
+    objet.style.setProperty('--x',(x*18).toFixed(1)+'px');
+    objet.style.setProperty('--y',(y*12).toFixed(1)+'px');
+  },{passive:true});
+}
+
+/* ---------- film : images de la vidéo de Magalie pilotées par le scroll ---------- */
+const N=125, imgs=new Array(N), charge=new Array(N).fill(false);
+const toile=document.getElementById('toile'), ctx=toile.getContext('2d');
+const film=document.querySelector('.film'), scene=document.getElementById('scene');
+const pad=i=>String(i+1).padStart(3,'0');
+function charger(i){ if(imgs[i]) return; const im=new Image(); im.decoding='async'; im.src='film/'+pad(i)+'.webp'; im.onload=()=>{charge[i]=true; if(Math.abs(i-courant)<3) dessiner(true)}; imgs[i]=im; }
+// d'abord une image sur 6, puis le reste
+for(let i=0;i<N;i+=6) charger(i);
+const reste=()=>{for(let i=0;i<N;i++) charger(i)};
+('requestIdleCallback' in window)?requestIdleCallback(reste,{timeout:1500}):setTimeout(reste,800);
+
+function taille(){
+  const r=toile.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  toile.width=Math.round(r.width*d); toile.height=Math.round(r.height*d);
+  dessiner(true);
+}
+let courant=0, cible=0, dernier=-1;
+function proche(i){ if(charge[i]) return i; for(let k=1;k<N;k++){ if(charge[i-k]) return i-k; if(charge[i+k]) return i+k; } return -1; }
+function dessiner(force){
+  const i=proche(Math.round(courant)); if(i<0) return; if(i===dernier&&!force) return; dernier=i;
+  const im=imgs[i], W=toile.width, H=toile.height, s=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+  const w=im.naturalWidth*s, h=im.naturalHeight*s;
+  ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+}
+
+/* chapitres (n° d'image de début) */
+const chapitres=[
+  {de:0, n:'La coquille', t:['Tout commence','<em>sur la plage.</em>'], p:"Une coquille Saint-Jacques ramassée, nettoyée, puis poncée à la main, une à une.", fond:'#f1dcc4', fil:'rgba(255,255,255,.42)', txt:'#2a211b', acc:'#d4683a'},
+  {de:36, n:'La peinture', t:['Une image,','<em>du vernis, de l\'or.</em>'], p:"L'image est choisie avec vous, posée, vernie, puis la coquille est bordée d'or.", fond:'#d4683a', fil:'rgba(255,255,255,.14)', txt:'#fbf6ef', acc:'#ffe3cc'},
+  {de:57, n:'Le pied doré', t:['Un pied doré','<em>pour la poser.</em>'], p:"Un chevalet doré pour la mettre en valeur sur un meuble, ou un ruban pour la suspendre.", fond:'#1b5a7e', fil:'rgba(255,255,255,.1)', txt:'#fbf6ef', acc:'#9fd3e6'},
+  {de:80, n:'Prête à offrir', t:['Une pièce unique,','<em>prête à offrir.</em>'], p:"10 € l'ensemble : la coquille sur son pied et son ornement doré. Filmé par Magalie, dans son atelier.", fond:'#f6e6d4', fil:'rgba(212,104,58,.12)', txt:'#2a211b', acc:'#d4683a'}
+];
+const chap=document.getElementById('chap'), barres=[...document.querySelectorAll('.jauge i')];
+let chapActuel=-1;
+function montrerChap(k){
+  if(k===chapActuel) return; chapActuel=k; const c=chapitres[k];
+  scene.style.setProperty('--fond',c.fond); scene.style.setProperty('--fil',c.fil);
+  scene.style.setProperty('--txt',c.txt); scene.style.setProperty('--acc',c.acc);
+  chap.classList.remove('vu');
+  chap.innerHTML='<div class="n"><b></b>'+c.n+'</div><h2>'+c.t.map(x=>'<span class="mot"><span>'+x+'</span></span>').join('')+'</h2><p>'+c.p+'</p>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>chap.classList.add('vu')));
+  barres.forEach((b,j)=>b.classList.toggle('on',j===k));
+}
+montrerChap(0);
+
+/* collection */
+const pieces=[
+  ['Le renard d\'automne','Animaux','renard.webp'],
+  ['La main de Fatma','Symboles','hamsa-photo.webp'],
+  ['Le chat aux fleurs','Animaux','chat-photo.webp'],
+  ['Le renne de Noël','Noël','renne.webp'],
+  ['L\'Orient','Paysages','orient.webp'],
+  ['L\'ange','Noël','ange.webp'],
+  ['Chipie','Sur-mesure','chipie-photo.webp'],
+  ['Trésor & Kalie','Sur-mesure','tresor-photo.webp']
+];
+const liste=document.getElementById('liste'), vitrine=document.getElementById('vitrine'), legende=document.getElementById('legende');
+pieces.forEach((p,i)=>{
+  const im=new Image(); im.src='../img/'+p[2]; im.alt='Coquille : '+p[0]; im.loading='lazy'; if(i===0) im.className='on'; vitrine.insertBefore(im,legende);
+  const li=document.createElement('li'), b=document.createElement('button');
+  b.type='button'; b.setAttribute('aria-pressed',i===0); b.innerHTML=p[0].replace('&','&amp;')+'<span>'+p[1]+'</span>';
+  const voir=()=>{ [...vitrine.querySelectorAll('img')].forEach((x,j)=>x.classList.toggle('on',j===i)); [...liste.querySelectorAll('button')].forEach((x,j)=>x.setAttribute('aria-pressed',j===i)); legende.textContent=p[0]; };
+  b.addEventListener('click',voir); if(matchMedia('(hover:hover)').matches) b.addEventListener('mouseenter',voir);
+  li.appendChild(b); liste.appendChild(li);
+});
+
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('vu'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.apparait').forEach(el=>io.observe(el));
+
+/* formulaire de démonstration (non relié) */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target;
+  if(f.site.value) return;
+  if(!f.checkValidity()){ f.reportValidity(); return; }
+  f.style.display='none'; document.getElementById('merci').style.display='block';
+});
+
+/* boucle */
+const portrait=document.querySelector('#portrait img'), polas=[...document.querySelectorAll('.pola')];
+function boucle(){
+  const y=scrollY, vh=innerHeight;
+  // film
+  const r=film.getBoundingClientRect(), total=film.offsetHeight-vh;
+  const prog=Math.min(1,Math.max(0,-r.top/total));
+  cible=prog*(N-1);
+  courant+= (cible-courant)*(reduit?1:.18);
+  if(Math.abs(cible-courant)<.01) courant=cible;
+  if(r.top<vh && r.bottom>0) dessiner(false);
+  let k=0; for(let j=0;j<chapitres.length;j++) if(Math.round(courant)>=chapitres[j].de) k=j;
+  montrerChap(k);
+  // hero : l'objet monte doucement
+  if(y<vh){ document.getElementById('objet').style.translate='0 '+(-y*.25).toFixed(1)+'px'; }
+  // portrait parallaxe
+  const pr=portrait.parentElement.getBoundingClientRect();
+  if(pr.top<vh&&pr.bottom>0){ const t=(pr.top+pr.height/2-vh/2)/vh; portrait.style.transform='scale(1.12) translateY('+(t*-30).toFixed(1)+'px)'; }
+  // polaroids qui flottent
+  polas.forEach((p,i)=>{ const b=p.getBoundingClientRect(); if(b.top<vh&&b.bottom>0){ const t=(b.top-vh/2)/vh; p.style.setProperty('--dy',(t*(i%2?-40:30)).toFixed(1)+'px'); } });
+  // header
+  const sous=document.elementsFromPoint(innerWidth/2,40).find(el=>el.closest&&el.closest('section,footer'));
+  const sec=sous&&sous.closest('section,footer');
+  let sombre=!!(sec&&sombres.includes(sec));
+  if(sec===film) sombre = mobile() || (chapActuel===1||chapActuel===2);
+  top.classList.toggle('sombre',sombre);
+  const v=y>40 && sec && sec!==film && !sec.classList.contains('hero');
+  top.classList.toggle('voile',v);
+  if(v) top.style.setProperty('--voile',sec.classList.contains('plage')?'#1b5a7e':getComputedStyle(sec).backgroundColor);
+  requestAnimationFrame(boucle);
+}
+addEventListener('resize',taille); taille(); requestAnimationFrame(boucle);
+})();
+</script>
+</body>
+</html>

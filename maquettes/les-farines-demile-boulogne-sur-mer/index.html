@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Les Farines d'Émile · Boulangerie bio · Boulogne-sur-Mer</title>
+<meta name="description" content="Boulangerie bio, épicerie vrac et terrasse au 40 rue Nationale à Boulogne-sur-Mer. Farines de meule biologiques 100 % françaises.">
+<meta name="theme-color" content="#2f8a3e">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600&family=Kalam&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2f8a3e;--g2:#1f5a2c;--leaf:#7cc063;--ink:#1d1a16;--chalk:#1b1c1a;--kraft:#d9c4a1;--paper:#f6f2ea;--r:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--g);color:#fff}
+img{display:block;max-width:100%}
+a{color:inherit}
+.cap{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:.95;font-weight:700}
+.wrap{width:min(1260px,100% - 48px);margin-inline:auto}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:20px;padding:12px 26px;transition:background .3s,box-shadow .3s}
+.top.s{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top .logo{width:68px;height:68px;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.28);transition:width .3s,height .3s}
+.top.s .logo{width:50px;height:50px;box-shadow:none}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{font:600 .9rem 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:#fff;padding:9px 12px;border-radius:var(--r);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.top.s nav a{color:var(--g2);text-shadow:none}.top nav a:hover{background:rgba(47,138,62,.18)}
+.st{display:inline-flex;align-items:center;gap:8px;font:600 .82rem 'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:9px 14px;border-radius:var(--r);background:var(--g);color:#fff;white-space:nowrap}
+.st i{width:8px;height:8px;border-radius:50%;background:#ffb4a2}.st.on i{background:#c8f7b0;box-shadow:0 0 0 4px rgba(200,247,176,.3)}
+/* hero with linen */
+.hero{position:relative;height:240vh;background:#16100b}
+.hero .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,8,4,.72),rgba(12,8,4,0) 55%),linear-gradient(90deg,rgba(12,8,4,.35),rgba(12,8,4,0) 50%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding:0 0 clamp(28px,6vh,64px)}
+.hero h1{color:#fff;font-size:clamp(3.2rem,9.4vw,9.6rem);max-width:11ch}
+.hero h1 span{color:var(--leaf)}
+.hero .band{display:inline-flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;background:var(--g);color:#fff;padding:12px 18px;font:500 1.02rem 'Barlow';border-radius:var(--r)}
+.hero .band b{font-family:'Oswald';font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+#linen{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:pan-y;cursor:grab}
+#linen.grab{cursor:grabbing}
+.tug{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;transition:opacity .4s;color:#5b4f40}
+.tug .cap{font-size:clamp(2rem,4.6vw,4rem);color:var(--g2)}
+.tug p{font:400 1.35rem 'Kalam',cursive;margin-top:10px;color:#6b5d4b}
+.tug img{width:116px;height:116px;margin:0 auto 18px;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.tug.off{opacity:0}
+.nogl #linen,.nogl .tug{display:none}
+/* poster blocks */
+.poster{display:grid;grid-template-columns:1.05fr .95fr;min-height:92vh;background:#fff}
+.poster .ph{position:relative;overflow:hidden}.poster .ph img{width:100%;height:100%;object-fit:cover}
+.poster .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,6vw,96px)}
+.poster h2{font-size:clamp(2.6rem,5.4vw,5.2rem);color:var(--g)}
+.poster p{font-size:1.12rem;max-width:44ch;margin-top:22px;color:#3d372f}
+.gband{background:var(--g);color:#fff;padding:20px 0;overflow:hidden;white-space:nowrap}
+.gband div{display:inline-flex;gap:46px;font:600 clamp(1.3rem,2.4vw,2rem) 'Oswald';text-transform:uppercase;letter-spacing:.04em;padding-left:24px}
+.gband img{width:38px;height:38px;border-radius:50%;align-self:center}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.wall img{width:100%;aspect-ratio:1;object-fit:cover}
+/* rayon */
+.rayon{padding:clamp(80px,10vw,140px) 0 0;background:var(--paper)}
+.rayon .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.rayon h2{font-size:clamp(2.6rem,5.4vw,5.2rem);color:var(--g)}
+.rayon .hd p{max-width:40ch;color:#3d372f}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:0}
+.item{position:relative}
+.item .pic{aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);background:#2a1c12}
+.item .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.item:hover .pic img{transform:scale(1.04)}
+.tag{position:relative;margin:-38px auto 0;width:min(84%,230px);background:var(--chalk);color:#f3f1ea;border-radius:4px;padding:12px 14px 12px;font-family:'Kalam',cursive;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 0 22px rgba(255,255,255,.05);transform:rotate(var(--rot,-1.5deg))}
+.tag b{display:block;font-weight:400;font-size:1.25rem;line-height:1.1}
+.tag em{display:block;font-style:normal;font-size:1.15rem;opacity:.9}
+.tag small{position:absolute;top:6px;right:7px;width:18px;height:18px;border-radius:2px;background:#fff;color:#2b7d3a;font:700 .6rem 'Barlow';display:grid;place-items:center}
+.plank{height:34px;margin-top:-6px;background:url(img/p085.webp) 50% 92%/cover;border-radius:2px;box-shadow:0 10px 20px rgba(0,0,0,.18)}
+.rayon .note{font-size:.88rem;color:#7a6e5e;margin:18px 0 0}
+/* formules */
+.form{padding:clamp(80px,10vw,140px) 0;background:var(--paper)}
+.form .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form figure{position:relative;border-radius:var(--r);overflow:hidden}
+.form figure img{width:100%;aspect-ratio:940/788;object-fit:cover}
+.form figcaption{position:absolute;right:16px;bottom:16px;background:#fff;color:var(--g2);font:600 1rem 'Oswald';text-transform:uppercase;padding:8px 12px;border-radius:var(--r)}
+.form h2{font-size:clamp(2.4rem,5vw,4.6rem);color:var(--g);margin-bottom:12px}
+.form .lead{max-width:56ch;color:#3d372f;margin-bottom:34px}
+.form .lead b{color:var(--g2)}
+/* terrasse */
+.terr{position:relative;min-height:96vh;display:flex;align-items:flex-end;color:#fff}
+.terr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.terr:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,20,12,.85),rgba(10,20,12,0) 62%)}
+.terr .wrap{position:relative;z-index:2;padding-bottom:64px}
+.terr h2{font-size:clamp(2.8rem,6.6vw,6.6rem)}
+.terr p{max-width:50ch;font-size:1.12rem;margin-top:16px;color:#eef3ea}
+/* boutique */
+.bout{padding:clamp(80px,10vw,140px) 0;background:#fff}
+.bout h2{font-size:clamp(2.6rem,5.4vw,5.2rem);color:var(--g)}
+.bout .hd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.bout .hd p{color:#3d372f;max-width:50ch}
+.mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(200px,24vw,330px));gap:10px}
+.mos img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.mos img:first-child{grid-row:span 2}
+/* avis + infos */
+.avis{background:var(--g);color:#fff;padding:clamp(80px,10vw,130px) 0}
+.avis .g2{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.avis .logo{width:clamp(150px,18vw,240px);border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.avis q{display:block;font:600 clamp(1.8rem,3.6vw,3.2rem)/1.08 'Oswald';text-transform:uppercase;quotes:"« " " »"}
+.avis cite{display:block;margin-top:18px;font-style:normal;color:#d7ecd0}
+.avis .nb{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
+.avis .nb b{font:700 2.6rem 'Oswald';display:block;line-height:1}
+.avis .nb span{color:#d7ecd0;font-size:.92rem}
+.infos{display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.infos .ph img{width:100%;height:100%;object-fit:cover;min-height:560px}
+.infos .tx{padding:clamp(50px,7vw,100px) clamp(24px,6vw,90px)}
+.infos h2{font-size:clamp(2.4rem,5vw,4.4rem);color:var(--g);margin-bottom:26px}
+.board{background:var(--chalk);color:#f3f1ea;font-family:'Kalam',cursive;border-radius:4px;padding:22px 26px;max-width:430px;box-shadow:inset 0 0 40px rgba(255,255,255,.04)}
+.board li{list-style:none;display:flex;justify-content:space-between;font-size:1.2rem;padding:4px 0}
+.board li.today{color:#c8f7b0}
+.board li.today span:first-child:after{content:"  ← aujourd'hui";font-size:.95rem}
+.infos .addr{margin-top:26px;line-height:1.8}
+.infos .fetes{font-size:.9rem;color:#6f6455;margin-top:12px;max-width:44ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;padding:14px 22px;border-radius:var(--r);font:600 .95rem 'Oswald';letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
+.btn.g{background:var(--g);color:#fff}.btn.o{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 2px var(--g)}
+footer{background:var(--g2);color:#cfe3c9;padding:44px 0 110px;font-size:.9rem}
+footer .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+footer img{width:64px;height:64px;border-radius:50%}
+footer span:last-child{margin-left:auto}
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);visibility:hidden;background:var(--g2);color:#fff;padding:14px 20px;border-radius:var(--r);z-index:90;transition:transform .35s,visibility .35s;max-width:calc(100% - 32px)}
+.toast.v{transform:translate(-50%,0);visibility:visible}
+@media (max-width:900px){
+ .top{padding:10px 14px}.top nav{display:none}.top .st{margin-left:auto}.top .logo{width:54px;height:54px}
+ .hero{height:220vh}.hero .txt{padding-bottom:96px}.hero .band{font-size:.92rem;padding:10px 14px}
+ .poster,.infos,.bout .hd,.form .g2,.avis .g2{grid-template-columns:1fr}
+ .poster .ph{height:62vh}.poster.rev .ph{order:-1}
+ .wall{grid-template-columns:repeat(3,1fr)}
+ .rayon .hd{flex-direction:column;align-items:flex-start}
+ .shelf{grid-template-columns:1fr 1fr;row-gap:30px}
+ .plank{display:none}
+ .mos{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,44vw)}.mos img:first-child{grid-row:auto;grid-column:span 2}
+ .avis .logo{width:130px}
+ .infos .ph img{min-height:320px;max-height:420px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgba(0,0,0,.08)}
+ .mbar a{text-align:center;padding:13px;border-radius:var(--r);font:600 .95rem 'Oswald';text-transform:uppercase;letter-spacing:.05em;text-decoration:none}
+ .mbar a:first-child{background:var(--g);color:#fff}.mbar a:last-child{color:var(--g2);box-shadow:inset 0 0 0 2px var(--g)}
+ .toast{bottom:86px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+ <a href="#"><img class="logo" src="img/logo.png" alt="Les Farines d'Émile · Moulins Viron · Bio" width="68" height="68"></a>
+ <nav><a href="#fournil">Le fournil</a><a href="#rayon">Le rayon</a><a href="#formules">Petit-déj</a><a href="#boutique">Épicerie vrac</a><a href="#infos">Infos</a></nav>
+ <span class="st" id="status"><i></i><span>…</span></span>
+</header>
+
+<section class="hero" id="hero">
+ <div class="pin">
+  <picture>
+   <source media="(max-width:900px)" srcset="img/hero-m.webp">
+   <img id="heroImg" src="img/hero.webp" alt="Miches bio des Farines d'Émile posées sur leur lin, sur l'étagère en bois" fetchpriority="high">
+  </picture>
+  <div class="shade"></div>
+  <div class="txt"><div class="wrap">
+   <h1 class="cap">Le pain bio <span>de la rue Nationale</span></h1>
+   <div class="band"><b>Les Farines d'Émile</b><span>40 rue Nationale, Boulogne-sur-Mer</span><span>Mardi → samedi, 7 h – 19 h</span><span>★ 4,6 · 193 avis Google</span></div>
+  </div></div>
+  <canvas id="linen" aria-hidden="true"></canvas>
+  <div class="tug" id="tug"><img src="img/logo.png" alt=""><div class="cap">La fournée<br>est sous le lin</div><p>Faites défiler ou tirez le torchon pour découvrir</p></div>
+ </div>
+</section>
+
+<div class="gband" aria-hidden="true"><div><span>Farines de meule biologiques</span><img src="img/logo.png" alt=""><span>100 % françaises</span><img src="img/logo.png" alt=""><span>Sans additifs ni artifices</span><img src="img/logo.png" alt=""><span>Épicerie vrac</span><img src="img/logo.png" alt=""><span>Terrasse</span><img src="img/logo.png" alt=""><span>Farines de meule biologiques</span><img src="img/logo.png" alt=""><span>100 % françaises</span></div></div>
+
+<section class="poster" id="fournil">
+ <div class="ph"><img src="img/p078.webp" alt="Le boulanger façonne la pâte sur le plan fariné" loading="lazy"></div>
+ <div class="tx">
+  <h2 class="cap">Façonné ici, cuit ici</h2>
+  <p>Derrière la boutique, le fournil. Les pâtes sont façonnées à la main, les miches reposent sous le lin, puis passent au four jusqu'à cette croûte épaisse et farinée que vous voyez sur les étagères.</p>
+  <p>La farine ? Des farines de meule biologiques, 100 % françaises, sans additifs ni artifices. C'est écrit en grand sur le mur de la boutique.</p>
+  <div class="btns"><a class="btn g" href="#rayon">Voir le rayon</a></div>
+ </div>
+</section>
+<div class="wall"><img src="img/p083.webp" alt="Le mur : Farines de Meule biologiques, 100 % Françaises, sans additifs ni artifices" loading="lazy"><img src="img/p077.webp" alt="Le boulanger et une miche tout juste sortie du four" loading="lazy" style="object-position:50% 30%"><img src="img/p042.webp" alt="Croissants façonnés à la main avant cuisson" loading="lazy"></div>
+
+<section class="rayon" id="rayon">
+ <div class="wrap">
+  <div class="hd"><h2 class="cap">Le rayon,<br>étiquette par étiquette</h2><p>Les prix ci-dessous sont recopiés des ardoises posées sur nos étagères. Le campagne se vend aussi à la coupe.</p></div>
+  <div class="shelf">
+   <div class="item"><div class="pic"><img src="img/p070.webp" alt="Pain de campagne bio coupé" loading="lazy"></div><div class="tag" style="--rot:-2deg"><small>AB</small><b>Campagne</b><em>2,80 €</em></div></div>
+   <div class="item"><div class="pic"><img src="img/p041.webp" alt="Viennoises aux pépites de chocolat" loading="lazy"></div><div class="tag" style="--rot:1.5deg"><small>AB</small><b>Viennoise chocolat</b><em>3,10 €</em></div></div>
+   <div class="item"><div class="pic"><img src="img/p080.webp" alt="Croissants et pains au chocolat sur l'étagère" loading="lazy" style="object-position:40% 85%"></div><div class="tag" style="--rot:-1deg"><small>AB</small><b>Croissant · pain au chocolat</b><em>1,50 € · 2,10 €</em></div></div>
+   <div class="item"><div class="pic"><img src="img/p073.webp" alt="Petits pains bio grignés" loading="lazy"></div><div class="tag" style="--rot:2deg"><b>Pains spéciaux</b></div></div>
+   <div class="item"><div class="pic"><img src="img/p027.webp" alt="Brioche au sucre perlé" loading="lazy"></div><div class="tag" style="--rot:1deg"><b>Brioche</b></div></div>
+   <div class="item"><div class="pic"><img src="img/p012.webp" alt="Flan pâtissier" loading="lazy"></div><div class="tag" style="--rot:-2deg"><b>Flan</b></div></div>
+   <div class="item"><div class="pic"><img src="img/p016.webp" alt="Cookies" loading="lazy"></div><div class="tag" style="--rot:1.5deg"><b>Cookies</b></div></div>
+   <div class="item"><div class="pic"><img src="img/p024.webp" alt="Galettes des rois" loading="lazy"></div><div class="tag" style="--rot:-1deg"><b>Galette des rois</b></div></div>
+  </div>
+  <div class="plank"></div>
+  <p class="note">Aussi sur les ardoises : bretzel 2,80 € · pain au lait 1,60 € · viennoise nature 2,80 €. Prix relevés sur les ardoises de la boutique, ils peuvent évoluer. La carte complète des pains est disponible au comptoir.</p>
+ </div>
+</section>
+
+<section class="form" id="formules">
+ <div class="wrap">
+  <h2 class="cap">Le petit-déj chez Émile</h2>
+  <p class="lead">Au comptoir, deux formules du matin : <b>un croissant ou un pain au lait avec une boisson chaude, 3,00 €</b>, ou <b>un pain au chocolat avec une boisson chaude, 3,50 €</b>. Pour s'installer plus longtemps, il y a les formules Xpress et XL.</p>
+  <div class="g2">
+   <figure><img src="img/p055.webp" alt="Formule Xpress : croissant et cappuccino" loading="lazy"><figcaption>Formule Xpress</figcaption></figure>
+   <figure><img src="img/p056.webp" alt="Formule XL : tartines, beurre, confiture, pain au chocolat, jus d'orange bio et boisson chaude" loading="lazy"><figcaption>Formule XL</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="terr" id="terrasse">
+ <img src="img/p064.webp" alt="La terrasse en bois derrière la boulangerie" loading="lazy">
+ <div class="wrap"><h2 class="cap">Une terrasse<br>au calme</h2><p>Derrière la boutique, des tables en bois entre les bambous. Un café et un croissant le matin, une salade ou un sandwich le midi.</p></div>
+</section>
+
+<section class="bout" id="boutique">
+ <div class="wrap">
+  <div class="hd"><h2 class="cap">Le pain,<br>et l'épicerie vrac</h2><p>Une boutique en bois clair, des vitrines qui changent avec les saisons et une épicerie bio au poids, juste à côté du pain.</p></div>
+  <div class="mos">
+   <img src="img/p039.webp" alt="La boutique vue depuis la vitrine" loading="lazy">
+   <img src="img/p051.webp" alt="Vitrine et produits d'épicerie" loading="lazy">
+   <img src="img/p081.webp" alt="L'intérieur de la boutique" loading="lazy">
+   <img src="img/p050.webp" alt="Le comptoir face à la rue" loading="lazy">
+   <img src="img/p052.webp" alt="Coin boutique vert et blanc" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="avis">
+ <div class="wrap g2">
+  <img class="logo" src="img/logo.png" alt="Logo Les Farines d'Émile">
+  <div>
+   <q>Une superbe boulangerie de quartier ! Le pain est excellent, bien alvéolé et croustillant à souhait.</q>
+   <cite>Frédéric, avis Google</cite>
+   <div class="nb"><div><b>4,6/5</b><span>193 avis Google</span></div><div><b>94 %</b><span>recommandent sur Facebook</span></div><div><b>1,2 K</b><span>abonnés Facebook</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="infos" id="infos">
+ <div class="ph"><img src="img/p080.webp" alt="L'étagère des viennoiseries" loading="lazy"></div>
+ <div class="tx">
+  <h2 class="cap">Venir chez Émile</h2>
+  <ul class="board" id="hrs">
+   <li data-d="1"><span>Lundi</span><span>fermé</span></li>
+   <li data-d="2"><span>Mardi</span><span>7 h – 19 h</span></li>
+   <li data-d="3"><span>Mercredi</span><span>7 h – 19 h</span></li>
+   <li data-d="4"><span>Jeudi</span><span>7 h – 19 h</span></li>
+   <li data-d="5"><span>Vendredi</span><span>7 h – 19 h</span></li>
+   <li data-d="6"><span>Samedi</span><span>7 h – 19 h</span></li>
+   <li data-d="0"><span>Dimanche</span><span>fermé</span></li>
+  </ul>
+  <p class="fetes">Pendant les fêtes, les horaires peuvent changer : un coup de fil avant de venir le 31 décembre ou le 1er janvier.</p>
+  <p class="addr">40 rue Nationale, 62200 Boulogne-sur-Mer<br><a href="tel:+33321929763">03 21 92 97 63</a> · <a href="mailto:lesfarinesdemile@gmail.com">lesfarinesdemile@gmail.com</a><br><a href="https://www.facebook.com/FarinesEmile" target="_blank" rel="noopener">Facebook @FarinesEmile</a></p>
+  <div class="btns"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Les+Farines+d%27%C3%89mile+40+Rue+Nationale+Boulogne-sur-Mer" target="_blank" rel="noopener">Itinéraire</a><button class="btn o" id="cmd">Réserver mon pain</button></div>
+ </div>
+</section>
+
+<footer><div class="wrap"><img src="img/logo.png" alt=""><span>Les Farines d'Émile · Boulangerie bio · Épicerie vrac · Boulogne-sur-Mer</span><span>Maquette réalisée par JoDev Digital</span></div></footer>
+<div class="mbar"><a href="tel:+33321929763">Appeler</a><a href="https://www.google.com/maps/search/?api=1&query=Les+Farines+d%27%C3%89mile+40+Rue+Nationale+Boulogne-sur-Mer" target="_blank" rel="noopener">Itinéraire</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const topb=document.getElementById('top');
+// status
+(function(){const now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes(),open=d>=2&&d<=6,el=document.getElementById('status');let t;
+ if(open&&m>=420&&m<1140){el.classList.add('on');t='Ouvert · jusqu\u2019à 19 h';}
+ else if(open&&m<420){t='Ouvre à 7 h';}
+ else{let k=1,nd;for(;k<8;k++){nd=(d+k)%7;if(nd>=2&&nd<=6)break;}t='Fermé · ouvre '+(k===1?'demain':['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][nd])+' à 7 h';}
+ el.querySelector('span').textContent=t;document.querySelector('#hrs li[data-d="'+d+'"]')?.classList.add('today');})();
+const toast=s=>{const t=document.getElementById('toast');t.textContent=s;t.classList.add('v');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('v'),3800);};
+document.getElementById('cmd').onclick=()=>toast('Démo : sur le vrai site, ce bouton permettra de réserver son pain pour le lendemain.');
+// marquee band
+(function(){const b=document.querySelector('.gband div');let x=0;(function f(){x-=.5;if(-x>b.scrollWidth/2)x=0;b.style.transform='translateX('+x+'px)';requestAnimationFrame(f)})();})();
+
+// ===== LE LIN : cloth simulation (Verlet) rendered in WebGL with the real linen texture =====
+(function(){
+const cv=document.getElementById('linen'),hero=document.getElementById('hero'),tug=document.getElementById('tug'),img=document.getElementById('heroImg');
+const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:true,alpha:true});
+if(!gl){document.documentElement.classList.add('nogl');return;}
+let W,H,DPR,COLS,ROWS,P,O,REST,pin=[],cons=[],hgt,idx,uv,nrm,buf={},N;
+const mob=()=>innerWidth<900;
+function bumps(){// loaves positions in image space (0..1), mapped to screen via object-fit:cover
+ const iw=mob()?1000:1365,ih=mob()?1500:1365;const s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)/2;
+ const L=mob()?[[.5,.48,.33],[.12,.62,.2],[.88,.5,.18]]:[[.19,.5,.17],[.47,.46,.17],[.78,.42,.16]];
+ return L.map(([x,y,r])=>[ox+x*iw*s,oy+y*ih*s,r*iw*s]);}
+let B=[];
+function hAt(x,y){let h=0;for(const [bx,by,r] of B){const d=((x-bx)**2+(y-by)**2)/(r*r);h+=r*.55*Math.exp(-d*1.4);}return h;}
+function build(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;gl.viewport(0,0,cv.width,cv.height);
+ B=bumps();COLS=mob()?22:40;ROWS=Math.round(COLS*(H/W)*1.0)+1;const mx=W*.04,my=H*.04,cw=(W+2*mx)/(COLS-1),ch=(H+2*my)/(ROWS-1);
+ N=COLS*ROWS;P=new Float32Array(N*3);O=new Float32Array(N*3);REST=new Float32Array(N*3);hgt=new Float32Array(N);uv=new Float32Array(N*2);nrm=new Float32Array(N*3);
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,x=-mx+i*cw,y=-my+j*ch,z=hAt(x,y)+2+Math.sin(i*.9+j*.4)*1.5;P.set([x,y,z],k*3);O.set([x,y,z],k*3);REST.set([x,y,z],k*3);uv.set([x/540,y/540],k*2);}
+ cons=[];const add=(a,b)=>{const dx=P[a*3]-P[b*3],dy=P[a*3+1]-P[b*3+1];cons.push(a,b,Math.hypot(dx,dy)*1.0);};
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i;if(i<COLS-1)add(k,k+1);if(j<ROWS-1)add(k,k+COLS);if(i<COLS-1&&j<ROWS-1){add(k,k+COLS+1);add(k+1,k+COLS);}if(i<COLS-2)add(k,k+2);if(j<ROWS-2)add(k,k+2*COLS);}
+ cons=Float32Array.from(cons);
+ const I=[];for(let j=0;j<ROWS-1;j++)for(let i=0;i<COLS-1;i++){const k=j*COLS+i;I.push(k,k+1,k+COLS,k+1,k+COLS+1,k+COLS);}idx=new Uint16Array(I);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf.uv);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+ for(let k=0;k<N;k++)hgt[k]=hAt(P[k*3],P[k*3+1]);gl.bindBuffer(gl.ARRAY_BUFFER,buf.h);gl.bufferData(gl.ARRAY_BUFFER,hgt,gl.STATIC_DRAW);
+ for(let s=0;s<60;s++)step(0);}
+const vs=`attribute vec3 p;attribute vec2 t;attribute vec3 n;attribute float h;uniform vec2 R;uniform mediump float sh;varying vec2 vt;varying vec3 vn;varying float vz;
+void main(){vec3 q=p;float lift=max(p.z-h,0.);if(sh>.5){q.x+=lift*.22+3.;q.y+=lift*.34+5.;}vt=t;vn=n;vz=lift;gl_Position=vec4(q.x/R.x*2.-1.,1.-q.y/R.y*2.,sh>.5?.99:clamp(.05+(t.y+.2)*.35,0.,.98),1.);}`;
+const fs=`precision mediump float;uniform sampler2D tx;uniform float sh;varying vec2 vt;varying vec3 vn;varying float vz;
+void main(){if(sh>.5){gl_FragColor=vec4(0.,0.,0.,.26+clamp(vz/220.,0.,1.)*.18);return;}
+vec3 n=normalize(vn);float bk=1.;if(n.z<0.){n=-n;bk=.86;}vec3 L=normalize(vec3(-.35,-.55,.76));float d=max(dot(n,L),0.);float back=bk;
+vec3 c=texture2D(tx,vt).rgb;vec3 col=c*(.5+.62*d)*back;col+=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),18.)*.05;gl_FragColor=vec4(col,1.);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.log(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){document.documentElement.classList.add('nogl');return;}
+['p','uv','n','h','i'].forEach(k=>buf[k]=gl.createBuffer());
+const loc={p:gl.getAttribLocation(pr,'p'),t:gl.getAttribLocation(pr,'t'),n:gl.getAttribLocation(pr,'n'),h:gl.getAttribLocation(pr,'h'),R:gl.getUniformLocation(pr,'R'),sh:gl.getUniformLocation(pr,'sh')};
+const tex=gl.createTexture();const ti=new Image();ti.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,ti);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);ready=true;};ti.src='img/lin.jpg';
+let ready=false,prog=0,grab=-1,gp=null;
+function progress(){const r=hero.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));}
+function step(p){const g=.55,damp=.985;
+ for(let k=0;k<N;k++){const a=k*3;for(let c=0;c<3;c++){const v=(P[a+c]-O[a+c])*damp;O[a+c]=P[a+c];P[a+c]+=v;}P[a+2]-=g;}
+ // pull the top hem
+ if(p>0){const e=Math.min(1,p*1.15),ty=e*e*(H*2.5),tz=26+Math.sin(Math.min(1,e*1.6)*Math.PI/2)*180,tx=-e*W*.12;
+  for(let i=0;i<COLS;i++){const a=i*3;P[a]=REST[a]+tx*(1-i/COLS*.4);P[a+1]=REST[a+1]+ty;P[a+2]=Math.max(P[a+2],REST[a+2]+tz);}}
+ if(grab>=0&&gp){const a=grab*3;P[a]=gp[0];P[a+1]=gp[1];P[a+2]=hAt(gp[0],gp[1])+130;}
+ for(let it=0;it<6;it++){for(let c=0;c<cons.length;c+=3){const a=cons[c]*3,b=cons[c+1]*3,r=cons[c+2];const dx=P[b]-P[a],dy=P[b+1]-P[a+1],dz=P[b+2]-P[a+2];const d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-4;if(d<r*.98&&c%2)continue;const f=(d-r)/d*.5;P[a]+=dx*f;P[a+1]+=dy*f;P[a+2]+=dz*f;P[b]-=dx*f;P[b+1]-=dy*f;P[b+2]-=dz*f;}
+  for(let k=0;k<N;k++){const a=k*3,hh=hAt(P[a],P[a+1])+1.5;if(P[a+2]<hh){P[a+2]=hh;O[a]+=(P[a]-O[a])*.35;O[a+1]+=(P[a+1]-O[a+1])*.35;}}}
+}
+function normals(){nrm.fill(0);for(let t=0;t<idx.length;t+=3){const a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3;const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+ // screen y points down: flip to get +z facing viewer
+ const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const q of [a,b,c]){nrm[q]-=nx;nrm[q+1]-=ny;nrm[q+2]-=nz;}}}
+function attrib(l,b,size,data){gl.bindBuffer(gl.ARRAY_BUFFER,b);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);}
+function draw(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(loc.R,W,H);
+ for(let k=0;k<N;k++)hgt[k]=hAt(P[k*3],P[k*3+1]);
+ attrib(loc.p,buf.p,3,P);attrib(loc.t,buf.uv,2);attrib(loc.n,buf.n,3,nrm);attrib(loc.h,buf.h,1,hgt);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.i);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.uniform1f(loc.sh,1);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.uniform1f(loc.sh,0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);}
+gl.disable(gl.CULL_FACE);
+build();let lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>40){lw=innerWidth;build();}});
+function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener('pointerdown',e=>{const [x,y]=xy(e);let best=-1,bd=70*70;for(let k=0;k<N;k++){const dx=P[k*3]-x,dy=P[k*3+1]-y,d=dx*dx+dy*dy;if(d<bd&&P[k*3+2]>-1){bd=d;best=k;}}if(best>=0){grab=best;gp=[x,y];cv.classList.add('grab');cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',e=>{if(grab>=0)gp=xy(e);});
+const rel=()=>{grab=-1;gp=null;cv.classList.remove('grab');};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
+let hidden=false;
+(function loop(){const p=progress();prog+=(p-prog)*.18;if(ready){step(prog);step(prog);normals();draw();}
+ tug.classList.toggle('off',prog>.03||grab>=0);
+ const gone=prog>.97;if(gone!==hidden){hidden=gone;cv.style.visibility=gone?'hidden':'visible';}
+ topb.classList.toggle('s',scrollY>hero.offsetHeight-innerHeight);
+ requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
