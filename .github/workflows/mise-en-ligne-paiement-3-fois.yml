@@ -1,0 +1,36 @@
+name: Mise en ligne paiement en 3 fois (tarifs FR + EN), demandé par JoDev le 29/12
+on:
+  push:
+    branches: [claude/project-thread-x66yth]
+    paths: ['.github/workflows/mise-en-ligne-paiement-3-fois.yml']
+concurrency: mise-en-ligne-paiement-3-fois
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Vérifier que les pages tarifs en ligne sont la version connue
+        run: |
+          set -e
+          git show e5d5d70:refonte/prod/tarifs.html > /tmp/fr-ref.html
+          git show e5d5d70:refonte/prod/en/pricing.html > /tmp/en-ref.html
+          curl -s --compressed -m 30 https://jodevdigital.com/tarifs -o /tmp/fr-live.html
+          curl -s --compressed -m 30 https://jodevdigital.com/en/pricing -o /tmp/en-live.html
+          cmp /tmp/fr-ref.html /tmp/fr-live.html && cmp /tmp/en-ref.html /tmp/en-live.html && echo "Tarifs en ligne = version connue"
+      - name: Sauvegarde serveur puis envoi
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          lftp -u "su2107526,$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20; mkdir -p sauvegardes/avant-paiement-3-fois-2026-12-29/en; get public/tarifs.html -o /tmp/b-fr.html; get public/en/pricing.html -o /tmp/b-en.html; put /tmp/b-fr.html -o sauvegardes/avant-paiement-3-fois-2026-12-29/tarifs.html; put /tmp/b-en.html -o sauvegardes/avant-paiement-3-fois-2026-12-29/en/pricing.html; ls -l sauvegardes/avant-paiement-3-fois-2026-12-29 sauvegardes/avant-paiement-3-fois-2026-12-29/en; put refonte/prod/tarifs.html -o public/tarifs.html; put refonte/prod/en/pricing.html -o public/en/pricing.html; bye" sftp://access-5019180324.webspace-host.com:22
+      - name: Contrôle depuis internet
+        run: |
+          sleep 5
+          for u in /tarifs /en/pricing / /en/ /contact; do
+            echo "$(curl -s -m 30 -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)  $u"
+          done
+          curl -s --compressed https://jodevdigital.com/tarifs | grep -c 'id="paiement-3-fois"'
+          curl -s --compressed https://jodevdigital.com/en/pricing | grep -c 'id="paiement-3-fois"'
