@@ -1,6 +1,6 @@
 :root{
   --papier:#e6e5e1; --papier2:#efeeea; --encre:#262626; --gris:#bdbdbd; --gris2:#8c8b87;
-  --rouge:#d8261c; --nuit:#1b1b1a;
+  --rouge:#e1261c; --nuit:#141b38; --nuit2:#1f2850;
   --titre:"Fredoka",ui-rounded,"Arial Rounded MT Bold",sans-serif;
   --texte:"Figtree",system-ui,sans-serif;
 }
@@ -99,16 +99,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:38px;height:38px;border:0;border-radius:6px;background:#fff;color:var(--encre);font:600 22px/1 var(--titre);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .attrib{position:absolute;left:10px;bottom:6px;margin:0;font-size:11px;color:#6d6c67}
-.tableau{background:#262625;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;min-height:0}
-.compteur{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #3d3d3b;padding-bottom:14px}
+.tableau{background:var(--nuit2);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.compteur{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #39436e;padding-bottom:14px}
 .compteur .big{font:700 74px/0.9 var(--titre);color:#fff;font-variant-numeric:tabular-nums}
 .compteur .lbl{font-size:15px;color:#b9b8b3;max-width:9ch;line-height:1.2}
 .chiffres{margin:0;display:grid;gap:6px}
 .chiffres div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
 .chiffres dt{color:#a3a29d}
 .chiffres dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.postes{list-style:none;margin:0;padding:0;font-size:13.5px;color:#d0cfca;max-height:210px;overflow:auto;border-top:1px solid #3d3d3b;scrollbar-color:#555 transparent}
-.postes li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid #333331;cursor:pointer}
+.postes{list-style:none;margin:0;padding:0;font-size:13.5px;color:#d0cfca;max-height:210px;overflow:auto;border-top:1px solid #39436e;scrollbar-color:#555 transparent}
+.postes li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid #2f3863;cursor:pointer}
 .postes li span{font:600 13px/1.5 var(--titre);color:var(--rouge)}
 .postes li:hover,.postes li.actif{color:#fff}
 .postes:empty::before{content:"Les postes apparaîtront ici, carrefour par carrefour.";display:block;padding:10px 0;color:#8c8b87}
@@ -210,4 +210,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+}
+
+/* ---------- sur le terrain ---------- */
+.terrain{padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px) clamp(40px,6vw,80px)}
+.terrain-tete{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:end;margin-bottom:36px}
+.terrain-tete p{margin:0;max-width:52ch;color:#474745;font-size:18px}
+.mosaique{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.mosaique figure{margin:0;position:relative}
+.mosaique img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px;background:#cfcdc8}
+.mosaique figcaption{font-size:13.5px;color:#5c5b57;margin-top:8px}
+.m1{grid-column:1/9;grid-row:1}.m1 img{aspect-ratio:3/2;height:auto}
+.m3{grid-column:9/13;grid-row:1}.m3 img{aspect-ratio:3/4;height:auto;object-position:50% 40%}
+.m2{grid-column:1/6;grid-row:2;margin-top:28px!important}.m2 img{aspect-ratio:1/1.02;height:auto;object-position:50% 30%}
+.m4{grid-column:6/13;grid-row:2;align-self:start;margin-top:28px!important}.m4 img{aspect-ratio:1600/1076;height:auto}
+.tirage img{border-radius:2px;border:12px solid #fbfaf6;box-shadow:0 18px 30px -18px rgba(0,0,0,.45);transform:rotate(-1.2deg)}
+.tirage figcaption{margin-left:12px}
+.piliers{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.piliers li{padding-left:16px;border-left:3px solid var(--rouge);color:#474745}
+.piliers b{color:var(--encre);font-family:var(--titre);font-weight:600}
+@media (max-width:980px){
+  .terrain-tete{grid-template-columns:1fr}
+  .mosaique{grid-template-columns:1fr 1fr;gap:12px}
+  .m1{grid-column:1/-1;grid-row:auto}.m3{grid-row:auto}.m2{grid-column:1/2;grid-row:auto;margin-top:0!important}.m3{grid-column:2/3}.m2 img,.m3 img{aspect-ratio:3/4}
+  .m4{grid-column:1/-1;grid-row:auto;margin-top:8px!important}
 }
