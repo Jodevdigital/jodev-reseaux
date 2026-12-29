@@ -323,7 +323,7 @@ function draw(p){
  const g=r(p,.24,.47);
  const ga=r(p,.24,.29)*(1-r(p,.46,.5));
  const step=reduce?0:Math.abs(Math.sin(g*Math.PI*9))*-1.6;
- const gs=(.32+ease(g)*1.05)*(mob?.78:1);
+ const gs=Math.min((.3+ease(g)*.95)*(mob?.78:1),innerHeight*.78/(goat.offsetWidth*2.26||1));
  goat.style.opacity=ga;gsh.style.opacity=ga*.9;
  const gx=mob?-50:-120;
  goat.style.transform=`translate(${gx}%,${-4+step+(1-g)*-38}vh) scale(${gs})`;
