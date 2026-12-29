@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Boucherie Espace Primeur · Boucherie halal et primeur · Lens</title>
+<meta name="description" content="Boucherie halal, fruits et légumes, épicerie : Boucherie Espace Primeur, 247B route de Béthune à Lens. Ouvert 7 jours sur 7 de 9h à 20h. Colis viande familial, barbecue, volaille.">
+<meta name="theme-color" content="#d62028">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/c069.webp">
+<style>
+:root{--rouge:#d62028;--rouge2:#a8141b;--noir:#1d1d1f;--gris:#f3f2f0;--papier:#fbfaf7;--vert:#3a8f3a;--jaune:#ffd400;--h:100svh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--rouge) var(--gris)}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--noir);background:var(--papier);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--rouge);color:#fff}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.ar{font-family:Archivo,Figtree,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:.98;text-transform:uppercase}
+
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(14px,4vw,44px);background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid var(--rouge)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1}
+.brand img{width:44px;height:44px}
+.brand b{font-family:Archivo;font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:-.01em}
+.brand b span{color:var(--rouge)}
+header nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--rouge)}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.live i{width:9px;height:9px;border-radius:50%;background:#aaa}
+.live.on i{background:#22b14c;box-shadow:0 0 0 4px rgba(34,177,76,.2)}
+.cta{background:var(--rouge);color:#fff!important;padding:10px 18px;border-radius:8px;font-weight:700}
+
+/* HERO = visite du magasin */
+.visite{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#ddd;cursor:grab;touch-action:pan-y;user-select:none}
+.visite.drag{cursor:grabbing}
+.pano{position:absolute;top:0;left:0;height:100%;will-change:transform}
+.pano img{height:100%;width:auto;max-width:none;pointer-events:none}
+.hs{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.hs button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:8px 16px 8px 8px;font-weight:700;font-size:15px;box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap}
+.hs button:focus-visible{outline:3px solid var(--jaune)}
+.hs i{position:relative;width:26px;height:26px;border-radius:50%;background:var(--rouge);flex:none}
+.hs i:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--rouge);opacity:.6;animation:pul 1.8s infinite}
+.hs i:after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;line-height:1}
+@keyframes pul{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.carton{position:absolute;left:clamp(14px,4vw,44px);bottom:clamp(18px,5vh,48px);z-index:4;background:var(--rouge);color:#fff;padding:clamp(20px,2.6vw,36px);border-radius:14px;max-width:min(540px,92vw);box-shadow:0 30px 60px rgba(0,0,0,.28);pointer-events:auto;cursor:auto}
+.carton .halal{position:absolute;right:18px;top:18px;width:64px;height:64px;background:#fff;border-radius:50%;padding:4px}
+.carton h1{font-size:clamp(30px,3.6vw,56px);padding-right:70px}
+.carton p{margin-top:14px;font-size:clamp(15px,1.25vw,18px);max-width:34em;opacity:.95}
+.carton .tip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:14px;background:rgba(0,0,0,.18);padding:7px 12px;border-radius:99px}
+.fiche{position:absolute;right:clamp(14px,3vw,36px);top:88px;z-index:5;width:min(380px,90vw);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:translateX(120%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;cursor:auto}
+.fiche.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.fiche img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.fiche div{padding:18px 20px 20px}
+.fiche h3{font-size:24px}
+.fiche p{margin-top:8px;font-size:15.5px}
+.fiche .x{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+
+/* bandeau */
+.band{background:var(--noir);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.6vw,22px)}
+.band div{display:inline-block;animation:defil 38s linear infinite}
+.band span{margin:0 26px}
+.band span:nth-child(even){color:var(--rouge)}
+@keyframes defil{to{transform:translateX(-50%)}}
+
+/* COLIS */
+.colis{padding:clamp(80px,12vh,140px) clamp(16px,5vw,72px);background:var(--gris)}
+.colis-h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
+.colis h2{font-size:clamp(40px,5.4vw,88px)}
+.colis h2 span{color:var(--rouge)}
+.colis-h p{max-width:30em;font-size:18px}
+.colis-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.feuilles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.f{all:unset;cursor:pointer;position:relative;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1);transition:transform .25s,box-shadow .25s;aspect-ratio:.7}
+.f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.f b{position:absolute;left:0;right:0;bottom:0;background:var(--noir);color:#fff;font-family:Archivo;font-weight:800;font-size:13px;text-transform:uppercase;padding:8px 6px;text-align:center;line-height:1.15}
+.f:hover{transform:translateY(-4px)}
+.f[aria-pressed=true]{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 18px 30px rgba(214,32,40,.35);outline:3px solid var(--rouge)}
+.f:focus-visible{outline:3px solid var(--rouge)}
+.grand{margin-top:24px;background:#fff;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.12);overflow:hidden;display:grid;grid-template-columns:.8fr 1fr}
+.grand img{width:100%;height:100%;object-fit:cover;object-position:top;max-height:460px}
+.grand ul{list-style:none;padding:24px 26px;align-self:center}
+.grand li{padding:9px 0;border-bottom:1px dashed #ccc;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.grand li em{font-style:normal;color:#666;font-weight:500;white-space:nowrap}
+/* balance */
+.balance{position:sticky;top:100px;background:#2b2d31;border-radius:18px;padding:22px;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.balance .tete{display:flex;justify-content:space-between;align-items:center;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.12em;opacity:.8;margin-bottom:14px}
+.ecran{background:#0c1a10;border-radius:10px;padding:16px 18px;display:grid;gap:10px;box-shadow:inset 0 0 0 2px #000,inset 0 6px 18px rgba(0,0,0,.7)}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(124,255,151,.12);padding-bottom:8px}
+.ligne:last-child{border:0;padding:0}
+.ligne small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7cff97;opacity:.65;font-weight:700}
+.ligne b{font-family:"Share Tech Mono",monospace;font-weight:400;font-size:clamp(30px,3.4vw,50px);color:#7cff97;text-shadow:0 0 12px rgba(124,255,151,.55);letter-spacing:.04em}
+.balance .bas{margin-top:16px;font-size:14.5px;opacity:.85}
+.balance .btn{margin-top:16px;width:100%;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--rouge);color:#fff;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--rouge2)}
+.btn.l{background:#fff;color:var(--noir);border:2px solid var(--noir)}
+
+/* RAYONS */
+.rayons{padding:clamp(80px,12vh,140px) clamp(16px,5vw,72px);display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.rayons h2{grid-column:1/-1;font-size:clamp(40px,5.4vw,88px);margin-bottom:20px}
+.rayons h2 span{color:var(--rouge)}
+.r{position:relative;border-radius:12px;overflow:hidden;min-height:320px}
+.r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.r:hover img{transform:scale(1.04)}
+.r div{position:absolute;left:14px;bottom:14px;right:14px;background:#fff;border-radius:10px;padding:14px 16px;max-width:360px}
+.r h3{font-size:22px}
+.r p{font-size:15px;margin-top:4px}
+.r1{grid-column:span 7;min-height:440px}.r2{grid-column:span 5;min-height:440px}.r3{grid-column:span 4}.r4{grid-column:span 4}.r5{grid-column:span 4}
+
+/* PROMOS */
+.promos{background:var(--rouge);color:#fff;padding:clamp(70px,10vh,120px) clamp(16px,5vw,72px);overflow:hidden;position:relative}
+.promos .wm{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:Archivo;font-weight:900;font-size:26vw;line-height:.8;color:rgba(255,255,255,.07);pointer-events:none;text-transform:uppercase}
+.promos h2{font-size:clamp(38px,4.6vw,74px);position:relative}
+.promos p{position:relative;margin:14px 0 30px;max-width:34em;font-size:18px}
+.mur{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.mur img{border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.25);aspect-ratio:16/9;object-fit:cover;width:100%;background:#fff}
+.mur img:nth-child(odd){transform:rotate(-1.5deg)}.mur img:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
+
+/* VENIR */
+.venir{padding:clamp(80px,12vh,140px) clamp(16px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.horloge{background:var(--noir);color:#fff;border-radius:18px;padding:clamp(26px,3vw,44px)}
+.horloge small{font-family:Archivo;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;opacity:.7}
+.horloge .t{font-family:"Share Tech Mono",monospace;font-size:clamp(64px,9vw,140px);line-height:1;margin:10px 0 6px}
+.horloge .s{font-size:clamp(18px,1.6vw,24px);font-weight:700}
+.horloge .s.on{color:#7cff97}
+.jauge{height:12px;background:rgba(255,255,255,.12);border-radius:12px;margin-top:22px;position:relative;overflow:hidden}
+.jauge i{position:absolute;left:0;top:0;bottom:0;background:var(--rouge);border-radius:12px}
+.jauge-l{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-top:6px}
+.venir h2{font-size:clamp(40px,4.8vw,76px)}
+.adr{font-size:21px;font-weight:600;margin:16px 0 8px}
+.venir .tous{font-size:18px;margin-bottom:24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* COMMANDE */
+.cmd{background:var(--gris);padding:clamp(80px,12vh,140px) clamp(16px,5vw,72px)}
+.cmd-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px)}
+.cmd h2{font-size:clamp(38px,4.6vw,70px)}
+.cmd .side p{margin-top:14px;font-size:18px}
+.cmd .side img{margin-top:26px;border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+form{background:#fff;border-radius:14px;padding:clamp(22px,3vw,38px);box-shadow:0 20px 50px rgba(0,0,0,.08);border-top:6px solid var(--rouge)}
+label{display:block;font-weight:700;margin:0 0 8px}
+select,input[type=text],input[type=email],input[type=date],textarea{width:100%;font:inherit;padding:13px 14px;border-radius:8px;border:2px solid #ddd;background:var(--papier);margin-bottom:18px;color:var(--noir)}
+select:focus,input:focus,textarea:focus{border-color:var(--rouge);outline:0}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hp{position:absolute;left:-9999px}
+.demo{font-size:13px;opacity:.6;margin-top:12px}
+
+footer{background:var(--noir);color:#fff;padding:60px clamp(16px,5vw,72px) 30px;text-align:center}
+footer .gros{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,130px);line-height:.9;letter-spacing:-.03em}
+footer .gros span{color:var(--rouge)}
+footer img{width:80px;height:80px;margin:24px auto;background:#fff;border-radius:50%;padding:6px}
+footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-weight:600;margin-bottom:18px}
+footer small{opacity:.7}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200px);visibility:hidden;background:var(--noir);color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;z-index:90;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
+@media (max-width:900px){
+ header nav a:not(.cta),header .live{display:none}
+ .colis-in>div{min-width:0}
+ .brand b{font-size:15px}
+ .live{font-size:12px}
+ .carton{bottom:14px;left:12px;right:12px;padding:18px}
+ .carton h1{font-size:30px;padding-right:58px}
+ .carton .halal{width:50px;height:50px}
+ .carton p{font-size:14.5px}
+ .hs button{font-size:13px;padding:6px 12px 6px 6px}
+ .hs i{width:22px;height:22px}
+ .fiche{top:76px;left:12px;right:12px;width:auto}
+ .colis-in,.venir,.cmd-in{grid-template-columns:1fr}
+ .feuilles{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x mandatory}
+ .f{scroll-snap-align:start}
+ .grand{grid-template-columns:1fr}
+ .grand img{max-height:260px}
+ .balance{position:relative;top:0}
+ .rayons{grid-template-columns:1fr}
+ .r1,.r2,.r3,.r4,.r5{grid-column:auto;min-height:300px}
+ .mur{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.band div,.hs i:before{animation:none}.fiche,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top"><img src="img/halal.png" alt="" width="44" height="44"><b>Boucherie <span>Espace Primeur</span></b></a>
+ <nav aria-label="Navigation principale">
+  <a href="#colis">Les colis</a><a href="#rayons">Les rayons</a><a href="#venir">Venir</a>
+  <span class="live" id="live"><i></i><span>…</span></span>
+  <a class="cta" href="#commander">Commander</a>
+ </nav>
+</header>
+
+<main id="top">
+<section class="visite" id="visite" aria-label="Visite du magasin">
+ <div class="pano" id="pano">
+  <img src="img/c069.webp" alt="L'intérieur du magasin Boucherie Espace Primeur à Lens : boucherie au fond, fruits et légumes, rayons d'épicerie" id="panoimg">
+  <div class="hs" style="left:9%;top:34%"><button type="button" data-k="0"><i></i>La boucherie halal</button></div>
+  <div class="hs" style="left:38%;top:40%"><button type="button" data-k="1"><i></i>Fruits et légumes</button></div>
+  <div class="hs" style="left:66%;top:22%"><button type="button" data-k="3"><i></i>Frais et surgelés</button></div>
+  <div class="hs" style="left:80%;top:38%"><button type="button" data-k="2"><i></i>L'épicerie</button></div>
+ </div>
+ <div class="carton">
+  <img class="halal" src="img/halal.png" alt="Halal">
+  <h1>Boucherie halal et primeur, à Lens.</h1>
+  <p>Une grande boucherie, des fruits et légumes, une épicerie, sous le même toit au 247B route de Béthune. Ouvert tous les jours, de 9h à 20h.</p>
+  <span class="tip">↔ Faites glisser la photo pour visiter le magasin</span>
+ </div>
+ <aside class="fiche" id="fiche" aria-live="polite"><button class="x" type="button" id="fx" aria-label="Fermer">✕</button><img id="fimg" src="img/c075.webp" alt=""><div><h3 id="ft">…</h3><p id="fp">…</p></div></aside>
+</section>
+
+<div class="band" aria-hidden="true"><div><span>Viande halal</span><span>Ouvert 7j/7</span><span>Volailles</span><span>Agneau</span><span>Bœuf</span><span>Veau</span><span>Merguez maison</span><span>Fruits et légumes</span><span>Épices</span><span>Fruits secs</span><span>Viande halal</span><span>Ouvert 7j/7</span><span>Volailles</span><span>Agneau</span><span>Bœuf</span><span>Veau</span><span>Merguez maison</span><span>Fruits et légumes</span><span>Épices</span><span>Fruits secs</span></div></div>
+
+<section class="colis" id="colis">
+ <div class="colis-h"><h2>Les colis<br><span>sur la balance.</span></h2><p>Nos colis affichés au comptoir. Choisissez une feuille : la balance vous donne le poids total, le prix et ce que ça revient au kilo.</p></div>
+ <div class="colis-in">
+  <div>
+   <div class="feuilles" id="feuilles">
+    <button class="f" type="button" data-c="0" aria-pressed="true"><img src="img/c025.webp" alt="Feuille colis mini barbecue"><b>Mini barbecue</b></button>
+    <button class="f" type="button" data-c="1" aria-pressed="false"><img src="img/c023.webp" alt="Feuille colis familial"><b>Familial</b></button>
+    <button class="f" type="button" data-c="2" aria-pressed="false"><img src="img/c026.webp" alt="Feuille colis barbecue"><b>Barbecue</b></button>
+    <button class="f" type="button" data-c="3" aria-pressed="false"><img src="img/c027.webp" alt="Feuille colis 100 % volaille"><b>100 % volaille</b></button>
+    <button class="f" type="button" data-c="4" aria-pressed="false"><img src="img/c024.webp" alt="Feuille colis familial XL"><b>Familial XL</b></button>
+   </div>
+   <div class="grand"><img id="gimg" src="img/c025.webp" alt="La feuille du colis choisi"><ul id="glist"></ul></div>
+  </div>
+  <div class="balance" aria-live="polite">
+   <div class="tete"><span id="bnom">Colis</span><span>Balance</span></div>
+   <div class="ecran">
+    <div class="ligne"><small>Poids</small><b id="bp">0,000</b></div>
+    <div class="ligne"><small>Prix €</small><b id="bx">0,00</b></div>
+    <div class="ligne"><small>€ / kg</small><b id="bk">0,00</b></div>
+   </div>
+   <p class="bas" id="bnote">Prix affichés au comptoir, à confirmer en magasin.</p>
+   <a class="btn" href="#commander" id="bgo">Réserver ce colis</a>
+  </div>
+ </div>
+</section>
+
+<section class="rayons" id="rayons">
+ <h2>Tout le magasin, <span>en photos.</span></h2>
+ <div class="r r1"><img src="img/c075.webp" alt="Le long comptoir de la boucherie" loading="lazy"><div><h3>Le comptoir boucherie</h3><p>Bœuf, veau, agneau, volailles, coupés à la demande.</p></div></div>
+ <div class="r r2"><img src="img/c050.webp" alt="Agneaux entiers en chambre froide" loading="lazy"><div><h3>L'agneau</h3><p>Entier, en demi, ou découpé comme vous voulez.</p></div></div>
+ <div class="r r3"><img src="img/c074.webp" alt="Vitrine de viandes marinées et cordons bleus" loading="lazy"><div><h3>Marinés et préparés</h3><p>Brochettes, cordons bleus, merguez, saucisses.</p></div></div>
+ <div class="r r4"><img src="img/c048.webp" alt="Étal de fruits et légumes" loading="lazy"><div><h3>Le primeur</h3><p>Fruits et légumes en cagettes, tous les jours.</p></div></div>
+ <div class="r r5"><img src="img/c073.webp" alt="Rayon frais du magasin" loading="lazy"><div><h3>L'épicerie</h3><p>Frais, surgelés, épices et fruits secs.</p></div></div>
+</section>
+
+<section class="promos">
+ <div class="wm" aria-hidden="true">Promo</div>
+ <h2>Les promos de la semaine</h2>
+ <p>Chaque semaine, nos offres au kilo. Sur le site, elles seraient à jour d'un clic, en plus de Facebook.</p>
+ <div class="mur"><img src="img/c035.webp" alt="Promo merguez" loading="lazy"><img src="img/c032.webp" alt="Promo ailes de poulet" loading="lazy"><img src="img/c039.webp" alt="Promo jarret de bœuf" loading="lazy"><img src="img/c037.webp" alt="Promo pilons marinés" loading="lazy"><img src="img/c034.webp" alt="Promo blanc de dinde" loading="lazy"><img src="img/c036.webp" alt="Promo ailes marinées" loading="lazy"></div>
+</section>
+
+<section class="venir" id="venir">
+ <div class="horloge">
+  <small>À Lens, il est</small>
+  <div class="t" id="hh">--:--</div>
+  <div class="s" id="hs">…</div>
+  <div class="jauge" aria-hidden="true"><i id="hj"></i></div>
+  <div class="jauge-l"><span>9h</span><span>20h</span></div>
+ </div>
+ <div>
+  <h2>Venir au magasin</h2>
+  <p class="adr">247B route de Béthune<br>62300 Lens</p>
+  <p class="tous">Ouvert <b>tous les jours, dimanche compris</b>, de 9h à 20h.</p>
+  <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Boucherie+Espace+Primeur+247B+route+de+B%C3%A9thune+Lens" target="_blank" rel="noopener">Itinéraire</a><a class="btn l" href="https://www.facebook.com/profile.php?id=100090464801185" target="_blank" rel="noopener">Facebook</a></div>
+ </div>
+</section>
+
+<section class="cmd" id="commander">
+ <div class="cmd-in">
+  <div class="side">
+   <h2>Réserver une commande</h2>
+   <p>Un colis, un agneau entier, une grosse commande pour une fête : dites-nous ce qu'il vous faut et quand vous passez. Nous vous répondons par mail.</p>
+   <img src="img/c077.webp" alt="Le comptoir boucherie" loading="lazy">
+  </div>
+  <form id="f" novalidate>
+   <label for="quoi">Votre commande</label>
+   <select id="quoi"><option>Colis mini barbecue</option><option>Colis familial</option><option>Colis barbecue</option><option>Colis 100 % volaille</option><option>Colis familial XL</option><option>Agneau entier ou demi</option><option>Autre commande</option></select>
+   <div class="row"><div><label for="nom">Nom</label><input type="text" id="nom" autocomplete="name" required></div><div><label for="date">Je passe le</label><input type="date" id="date" required></div></div>
+   <label for="mail">E-mail</label><input type="email" id="mail" autocomplete="email" required>
+   <label for="pr">Précisions (découpe, quantité…)</label><textarea id="pr" maxlength="400"></textarea>
+   <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" type="submit">Envoyer la demande</button>
+   <p class="demo">Maquette de démonstration : aucune demande n'est envoyée.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="gros">Boucherie<br><span>Espace Primeur</span></div>
+ <img src="img/halal.png" alt="Halal" loading="lazy">
+ <nav aria-label="Pied de page"><a href="#colis">Les colis</a><a href="#rayons">Les rayons</a><a href="#venir">Venir</a><a href="#commander">Commander</a></nav>
+ <small>247B route de Béthune, 62300 Lens · 7j/7 9h–20h · Maquette réalisée par JoDev Digital</small>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Visite : panorama à faire glisser */
+const vis=$('#visite'),pano=$('#pano'),pim=$('#panoimg');let x=0,tx=0,v=0,drag=false,sx=0,ox=0,moved=0;
+const lim=()=>Math.min(0,innerWidth-pano.offsetWidth);
+function clampX(n){return Math.max(lim(),Math.min(0,n))}
+function init(){pano.style.width=pim.offsetWidth+'px';tx=x=clampX(lim()*.08);}
+pim.complete?init():pim.onload=init;addEventListener('resize',()=>{pano.style.width=pim.offsetWidth+'px';tx=clampX(tx)});
+vis.addEventListener('pointerdown',e=>{if(e.target.closest('.carton,.fiche,.hs'))return;drag=true;moved=0;sx=e.clientX;ox=tx;vis.classList.add('drag');vis.setPointerCapture(e.pointerId)});
+vis.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-sx;moved=Math.abs(d);tx=clampX(ox+d*1.2)});
+const up=()=>{drag=false;vis.classList.remove('drag')};vis.addEventListener('pointerup',up);vis.addEventListener('pointercancel',up);
+let fOpen=false,idle=0;(function loop(t){if(!drag&&!RM&&!fOpen){idle+=1;if(idle>240){tx=clampX(tx-0.35);if(tx<=lim())idle=-600}}else idle=0;if(drag)idle=0;x+=(tx-x)*.12;pano.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(loop)})();
+const F=[
+ ['La boucherie halal','img/c075.webp','Un long comptoir réfrigéré : bœuf, veau, agneau, volailles, merguez et saucisses. Découpe à la demande.'],
+ ['Fruits et légumes','img/c048.webp','Le côté primeur : pommes, agrumes, melons, mangues, légumes de saison, en cagettes.'],
+ ['L\'épicerie','img/c072.webp','Des rayons pleins : conserves, épices, fruits secs, biscuits, produits du monde.'],
+ ['Frais et surgelés','img/c070.webp','Des vitrines réfrigérées et surgelées pour compléter les courses de la semaine.']];
+const fiche=$('#fiche');
+$$('.hs button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$('#ft').textContent=F[k][0];$('#fimg').src=F[k][1];$('#fimg').alt=F[k][0];$('#fp').textContent=F[k][2];fiche.classList.add('on');fOpen=true});
+$('#fx').onclick=()=>{fiche.classList.remove('on');fOpen=false};
+
+/* Colis sur la balance (contenu recopié des feuilles du comptoir) */
+const C=[
+ {n:'Colis mini barbecue',img:'img/c025.webp',p:25,it:[['Brochettes de bœuf','500 g',.5],['Brochettes de volaille','500 g',.5],['Saucisses au choix','500 g',.5],['Merguez','500 g',.5]]},
+ {n:'Colis familial',img:'img/c023.webp',p:60,it:[['Rôti de bœuf','1 kg',1],['Bifteck','1 kg',1],['Haché de bœuf','1 kg',1],['Cordon bleu','1 kg',1],['Filet de dinde','1 kg',1]]},
+ {n:'Colis barbecue',img:'img/c026.webp',p:60,it:[['Brochettes de volaille','1 kg',1],['Brochettes de bœuf','1 kg',1],['Pilons','1 kg',1],['Ailes','1 kg',1],['Merguez','1 kg',1],['Saucisses au choix','1 kg',1]]},
+ {n:'Colis 100 % volaille',img:'img/c027.webp',p:65,it:[['Filet de poulet','2 kg',2],['Poulets PAC','× 2',0],['Pilons de poulet','2 kg',2],['Cuisses de poulet','1 kg',1],['Paupiettes de volaille','1 kg',1],['Saucisses de volaille','1 kg',1]],note:'+ 2 poulets entiers, non comptés dans le poids'},
+ {n:'Colis familial XL',img:'img/c024.webp',p:100,it:[['Rôti de bœuf','1 kg',1],['Bifteck','1 kg',1],['Bourguignon','1 kg',1],['Pot-au-feu','1 kg',1],['Haché de bœuf','1 kg',1],['Merguez','1 kg',1],['Foie de bœuf','1 kg',1],['Filet de dinde','1 kg',1],['Cuisses de poulet','1 kg',1]]}];
+const nf=(n,d)=>n.toFixed(d).replace('.',',');let cur={w:0,p:0,k:0},anim;
+function show(i){const c=C[i];$$('.f').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('#gimg').src=c.img;$('#glist').innerHTML=c.it.map(t=>`<li>${t[0]}<em>${t[1]}</em></li>`).join('');
+ $('#bnom').textContent=c.n;$('#bnote').textContent=(c.note?c.note+'. ':'')+'Prix affichés au comptoir, à confirmer en magasin.';
+ const w=c.it.reduce((s,t)=>s+t[2],0),to={w,p:c.p,k:c.p/w},from={...cur},t0=performance.now(),D=RM?1:900;cancelAnimationFrame(anim);
+ (function st(t){const e=Math.min(1,(t-t0)/D),q=1-Math.pow(1-e,3);
+  // petite oscillation de balance avant de se stabiliser
+  const wob=e<1?Math.sin(e*18)*(1-e)*.06*to.w:0;
+  cur={w:from.w+(to.w-from.w)*q+wob,p:from.p+(to.p-from.p)*q,k:from.k+(to.k-from.k)*q};
+  $('#bp').textContent=nf(Math.max(0,cur.w),3);$('#bx').textContent=nf(cur.p,2);$('#bk').textContent=nf(cur.k,2);
+  if(e<1)anim=requestAnimationFrame(st)})(t0);
+ $('#bgo').onclick=()=>{$('#quoi').selectedIndex=i}}
+$$('.f').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+
+/* Horloge et ouverture 7j/7 9h-20h */
+function heure(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+ const h=+p.find(a=>a.type==='hour').value,m=+p.find(a=>a.type==='minute').value,t=h*60+m,o=540,c=1200,open=t>=o&&t<c;
+ $('#hh').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ let txt;if(open){const r=c-t;txt='Ouvert · encore '+(r>=60?Math.floor(r/60)+' h '+String(r%60).padStart(2,'0'):r+' min')}else{txt=t<o?'Fermé · on ouvre à 9h':'Fermé · on rouvre demain à 9h'}
+ const s=$('#hs');s.textContent=txt;s.classList.toggle('on',open);$('#hj').style.width=Math.max(0,Math.min(1,(t-o)/(c-o)))*100+'%';
+ const l=$('#live');l.classList.toggle('on',open);l.lastElementChild.textContent=open?'Ouvert jusqu\'à 20h':(t<o?'Ouvre à 9h':'Ouvre demain 9h')}
+heure();setInterval(heure,20000);
+
+/* Formulaire de démonstration */
+$('#date').min=new Date().toISOString().slice(0,10);
+const toast=$('#toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)};
+$('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.site.value)return;
+ if(!$('#nom').value.trim()||!$('#date').value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#mail').value)){say('Il manque votre nom, la date ou un e-mail valide.');return}
+ say('Merci ! Ceci est une démo : la demande n\'est pas envoyée.');f.reset()});
+</script>
+</body>
+</html>
