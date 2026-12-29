@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Fromagerie de Belmeis · Fromages de chèvre fermiers au lait cru · Beaumetz-lès-Aire</title>
+<meta name="description" content="Fabrication artisanale de fromages au lait cru de chèvre à Beaumetz-lès-Aire. Vente à la ferme le samedi matin de 9h30 à 12h00.">
+<meta name="theme-color" content="#007943">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/c035-cut.webp">
+<style>
+:root{--vert:#007943;--vert2:#00653a;--lime:#8dc641;--sauge:#9aab9c;--jaune:#f0c63a;--lait:#fbfaf4;--encre:#17321f;--h:100svh}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Raleway,system-ui,sans-serif;color:var(--encre);background:var(--lait);font-size:17px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--lime);color:#fff}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.af{font-family:"Abril Fatface",Georgia,serif;font-weight:400;letter-spacing:.005em}
+.caps{text-transform:uppercase;letter-spacing:.18em;font-weight:500}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:rgba(251,250,244,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,121,67,.12)}
+header .brand img{height:58px;width:auto}
+header nav{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}
+header nav a{text-decoration:none;color:var(--vert)}
+header nav a.btn{background:var(--vert);color:#fff;padding:10px 18px;border-radius:999px}
+header nav a.btn:hover{background:var(--vert2)}
+@media(max-width:760px){header nav a:not(.btn){display:none}header .brand img{height:36px}}
+
+/* FILM */
+#film{height:700vh;position:relative;background:#eef1e6}
+.stage{position:sticky;top:0;height:var(--h);overflow:hidden}
+.layer{position:absolute;inset:0;will-change:opacity,transform}
+.layer img{width:100%;height:100%;object-fit:cover}
+.haze{background:radial-gradient(60% 55% at 38% 52%,#ffffff 0%,#f4f1e4 40%,#dfe6cf 75%,#cfdcbf 100%)}
+.haze::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 70% 30%,rgba(240,198,58,.18),transparent 70%)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,15,.0) 30%,rgba(10,30,15,.38) 100%);pointer-events:none}
+.cut{position:absolute;will-change:transform,opacity;pointer-events:none}
+.cut img{width:100%;height:auto}
+#cheese{left:50%;top:54%;width:min(40vw,62vh,560px)}
+#cheese img{filter:drop-shadow(0 40px 40px rgba(40,60,30,.25))}
+#goat{left:50%;bottom:0;width:min(36vh,330px);transform-origin:50% 100%}
+#goat img{filter:drop-shadow(0 20px 16px rgba(0,0,0,.35))}
+.groundsh{position:absolute;left:50%;bottom:2%;width:min(30vh,280px);height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);transform-origin:50% 50%}
+.cap{position:absolute;right:clamp(20px,7vw,110px);top:50%;transform:translateY(-50%);width:min(430px,40vw);color:#fff;pointer-events:none}
+.cap .t{position:absolute;inset:auto 0 auto 0;top:0;transform:translateY(-50%);opacity:0}
+.cap h1,.cap h2{font-size:clamp(38px,5vw,74px);line-height:.98;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.cap p{margin-top:16px;font-size:clamp(15px,1.2vw,18px);font-weight:500;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.cap .t.dark{color:var(--vert)}
+.cap .t.dark h1{text-shadow:none}
+.cap .t.dark p{text-shadow:none;color:var(--encre)}
+.steps{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(18px,5vh,44px);display:flex;gap:18px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.steps span{opacity:.45;transition:opacity .3s;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.steps span::before{content:"";width:22px;height:2px;background:currentColor}
+.steps span.on{opacity:1}
+.steps.dark{color:var(--vert)}
+.steps.dark span{text-shadow:none}
+.scrollhint{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(18px,5vh,44px);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--vert);font-weight:600}
+.panel-up{position:absolute;inset:auto 0 0 0;height:100%;background:var(--vert);transform:translateY(100%)}
+@media(max-width:760px){
+ #cheese{width:78vw;top:40%}
+ .cap{left:20px;right:20px;width:auto;top:auto;bottom:90px;transform:none}
+ .cap .t{top:auto;bottom:0;transform:none}
+ .cap h1,.cap h2{font-size:40px}
+ #goat{width:min(44vh,300px)}
+ .steps{gap:10px;font-size:10px;bottom:20px;flex-wrap:wrap}
+ .steps span::before{width:10px}
+ .scrollhint{display:none}
+ #cheese{top:36%}
+ .shade{background:linear-gradient(180deg,rgba(10,30,15,0) 40%,rgba(10,30,15,.55) 100%)}
+}
+
+/* green panel */
+.vert{background:var(--vert);color:#fff;position:relative;overflow:hidden}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(140px,24vw,380px);line-height:1;color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none}
+.gamme{max-width:1200px;margin:0 auto;padding:clamp(90px,12vw,160px) clamp(20px,5vw,48px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center;position:relative}
+.gamme h2{font-size:clamp(44px,5.6vw,84px);line-height:.95}
+.gamme .lead{margin:22px 0 34px;max-width:42ch;font-size:18px;color:rgba(255,255,255,.86)}
+.liste{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.liste li{padding:13px 0;border-top:1px solid rgba(255,255,255,.22);font-weight:600;font-size:16px}
+.liste li small{display:block;font-weight:400;font-size:14px;color:rgba(255,255,255,.7)}
+.arch{position:relative;justify-self:center;width:min(440px,100%)}
+.arch .frame{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;background:#0b1a10;box-shadow:0 40px 80px rgba(0,0,0,.25)}
+.arch .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.stamp{position:absolute;left:-46px;bottom:40px;width:132px;height:132px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:rotate(-10deg);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.stamp img{width:96px}
+.note{margin-top:28px;font-size:14px;color:rgba(255,255,255,.75)}
+@media(max-width:860px){.gamme{grid-template-columns:1fr}.arch{order:-1;width:min(360px,86%)}.stamp{left:-18px;width:104px;height:104px}.stamp img{width:76px}.liste{grid-template-columns:1fr}}
+
+/* saison */
+.saison{padding:clamp(90px,11vw,150px) 0 clamp(70px,9vw,120px);background:var(--lait);position:relative}
+.saison .head{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.saison h2{font-size:clamp(40px,5vw,72px);line-height:.98;color:var(--vert);max-width:12ch}
+.now{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid rgba(0,121,67,.18);border-radius:16px;padding:14px 18px;max-width:420px}
+.now .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 6px rgba(240,198,58,.2)}
+.now.open .dot{background:var(--lime);box-shadow:0 0 0 6px rgba(141,198,65,.22)}
+.now b{display:block;color:var(--vert)}
+.now span{font-size:14px}
+.rail{margin-top:56px;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px clamp(20px,5vw,48px) 40px;scrollbar-width:thin;scrollbar-color:var(--lime) transparent;cursor:grab}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--lime);border-radius:3px}
+.pol{flex:none;width:280px;scroll-snap-align:start;background:#fff;padding:12px 12px 18px;box-shadow:0 18px 40px rgba(23,50,31,.13),0 2px 6px rgba(23,50,31,.08);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1);user-select:none}
+.pol:hover{transform:rotate(0) translateY(-6px)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
+.pol .m{margin-top:14px;font-size:30px;color:var(--vert);line-height:1}
+.pol p{margin-top:6px;font-size:15px;line-height:1.45}
+.pol.cur{outline:3px solid var(--jaune);outline-offset:6px}
+.pol .q{font-size:13px;color:#5b6d5f;margin-top:6px}
+
+/* lime */
+.lime{background:var(--lime);color:var(--encre);position:relative;overflow:hidden}
+.lime .in{max-width:1200px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.lime h2{font-size:clamp(46px,6vw,92px);line-height:.92;color:#fff;text-shadow:0 2px 0 rgba(0,90,45,.25)}
+.lime p{margin-top:22px;max-width:40ch;font-size:18px;font-weight:500}
+.lime .avis{margin-top:34px;border-top:2px solid rgba(23,50,31,.25);padding-top:20px;max-width:40ch}
+.lime .avis b{font-size:40px;line-height:1;display:block;color:var(--vert)}
+.lime .avis q{display:block;margin-top:12px;font-weight:600}
+.lime .avis small{display:block;margin-top:6px;font-size:13px}
+.pin{justify-self:center;position:relative;width:min(380px,90%);background:#fff;padding:14px 14px 56px;transform:rotate(5deg);box-shadow:0 30px 60px rgba(0,60,20,.25)}
+.pin::before{content:"";position:absolute;left:50%;top:-14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#d9a514 60%,#9b7408);box-shadow:0 4px 6px rgba(0,0,0,.25)}
+.pin img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pin span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:22px;color:var(--vert)}
+@media(max-width:860px){.lime .in{grid-template-columns:1fr}}
+
+/* venir */
+.venir{max-width:1200px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px)}
+.venir h2{font-size:clamp(40px,5vw,72px);line-height:.98;color:var(--vert)}
+.rdv{margin-top:34px;display:grid;gap:0}
+.rdv div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(0,121,67,.2)}
+.rdv div:last-child{border-bottom:1px solid rgba(0,121,67,.2)}
+.rdv dt{font-weight:700;color:var(--vert);font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+.rdv dd b{display:block}
+.pause{margin-top:22px;font-size:15px;background:#fff6d6;border-left:4px solid var(--jaune);padding:12px 16px}
+form.bon{background:#fff;border:1px solid rgba(0,121,67,.18);border-radius:22px;padding:clamp(24px,3vw,38px);box-shadow:0 24px 60px rgba(23,50,31,.08)}
+form.bon h3{font-size:34px;color:var(--vert);line-height:1}
+form.bon > p{margin:8px 0 22px;font-size:15px;color:#4c5f51}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--vert)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #d6decf;border-radius:12px;background:var(--lait);color:var(--encre)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--vert);background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--encre);border:1.5px solid #d6decf;border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--lait)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips input:checked+span{color:#fff}
+.chips label:has(input:checked){background:var(--vert);border-color:var(--vert);color:#fff}
+form.bon button{width:100%;margin-top:6px;font:inherit;font-weight:700;font-size:17px;background:var(--vert);color:#fff;border:0;border-radius:999px;padding:16px;cursor:pointer}
+form.bon button:hover{background:var(--vert2)}
+.hp{position:absolute;left:-9999px}
+@media(max-width:860px){.venir{grid-template-columns:1fr}.rdv div{grid-template-columns:1fr;gap:4px}.row2{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--vert);color:#fff;text-align:center;padding:90px 20px 40px;position:relative;overflow:hidden}
+footer .big{width:min(560px,82vw);margin:0 auto}
+footer .cols{margin:56px auto 0;max-width:900px;display:flex;justify-content:center;gap:clamp(24px,6vw,80px);flex-wrap:wrap;font-size:15px}
+footer .cols div{display:grid;gap:6px;text-align:left}
+footer .cols b{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+footer .cols a{text-decoration:none}
+footer .cols a:hover{text-decoration:underline}
+footer .legal{margin-top:56px;font-size:12px;color:rgba(255,255,255,.6)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,200px);visibility:hidden;background:var(--encre);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;z-index:90;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pol,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top" aria-label="La Fromagerie de Belmeis, accueil"><img src="img/logo.webp" alt="La Fromagerie de Belmeis" width="700" height="450"></a>
+ <nav><a href="#fromages">Les fromages</a><a href="#saison">La saison</a><a href="#venir">Venir à la ferme</a><a class="btn" href="#bon">Réserver</a></nav>
+</header>
+
+<main id="top">
+<section id="film" aria-label="Du pré au fromage">
+ <div class="stage" id="stage">
+  <div class="layer haze" id="L0"></div>
+  <div class="layer" id="L1"><img src="img/c172.webp" alt="Les chèvres de Belmeis au pré" fetchpriority="high"></div>
+  <div class="layer" id="L2"><img src="img/c068.webp" alt="Les moules à fromage alignés sur l'égouttoir"></div>
+  <div class="layer" id="L3"><img src="img/c117.webp" alt="Fromages en affinage sur la grille"></div>
+  <div class="layer" id="L4"><img src="img/c085.webp" alt="Bouchées de chèvre enrobées d'herbes, de fleurs et d'épices"></div>
+  <div class="layer" id="L5"><img src="img/c138.webp" alt="Clients au marché du terroir devant les stands"></div>
+  <div class="shade" id="shade"></div>
+  <div class="groundsh" id="gsh"></div>
+  <div class="cut" id="goat"><img src="img/c155-cut.webp" alt="" width="292" height="660"></div>
+  <div class="cut" id="cheese"><img src="img/c035-cut.webp" alt="Fromage de chèvre frais en baluchon, roulé aux épices" width="1103" height="1070"></div>
+  <div class="cap" id="cap">
+   <div class="t dark" data-a="0" data-b=".12"><h1 class="af">Fromage de chèvre, au lait cru.</h1><p>Fabriqué à la main, à Beaumetz-lès-Aire, avec le lait de nos chèvres.</p></div>
+   <div class="t" data-a=".16" data-b=".3"><h2 class="af">Tout commence au pré.</h2><p>De l'herbe et du grand air, dans les prés de Beaumetz-lès-Aire.</p></div>
+   <div class="t" data-a=".33" data-b=".46"><h2 class="af">Nos chèvres, élevées ici.</h2><p>Le lait cru qui fait nos fromages vient de la chèvrerie de la ferme.</p></div>
+   <div class="t" data-a=".5" data-b=".62"><h2 class="af">Moulé à la louche.</h2><p>Le caillé est versé moule après moule, ici, à la ferme.</p></div>
+   <div class="t" data-a=".65" data-b=".76"><h2 class="af">Puis il prend son temps.</h2><p>Palets et bûches affinés, jusqu'à la tomme de 6 mois.</p></div>
+   <div class="t" data-a=".79" data-b=".88"><h2 class="af">Nature, épicé ou enrobé.</h2><p>Herbes, fleurs, graines : les bouchées apéritives des plateaux.</p></div>
+   <div class="t" data-a=".9" data-b="1.1"><h2 class="af">Et le samedi matin, chez vous.</h2><p>Vente à la ferme de 9h30 à 12h00, et sur les marchés du coin.</p></div>
+  </div>
+  <div class="steps dark" id="steps"><span data-i="0">Le pré</span><span data-i="1">Les chèvres</span><span data-i="2">Le moulage</span><span data-i="3">L'affinage</span><span data-i="4">La vente</span></div>
+  <div class="scrollhint" id="hint">Faites défiler</div>
+  <div class="panel-up" id="pan"></div>
+ </div>
+</section>
+
+<section class="vert" id="fromages">
+ <div class="wm af" aria-hidden="true">Belmeis</div>
+ <div class="gamme">
+  <div>
+   <h2 class="af">Les fromages de la ferme.</h2>
+   <p class="lead">Fabrication artisanale de fromages au lait cru de chèvre. La gamme suit les saisons : certains reviennent chaque année, d'autres ne restent que quelques semaines.</p>
+   <ul class="liste">
+    <li>Frais nature ou épicés<small>en faisselle, en baluchon, aux graines</small></li>
+    <li>Palets et bûches affinés<small>croûte fleurie, cendrés</small></li>
+    <li>Frais avec insert<small>figuette, brimbelle…</small></li>
+    <li>Tomme de chèvre<small>6 mois d'affinage</small></li>
+    <li>Le Camembique<small>quand il est de retour</small></li>
+    <li>La fromette au pesto d'ail des ours<small>au printemps</small></li>
+    <li>Bouchées apéritives<small>en plateaux</small></li>
+    <li>Spécialités de Noël<small>pour les fêtes</small></li>
+   </ul>
+   <p class="note">Le stock est limité : les nouveautés sont annoncées chaque semaine.</p>
+  </div>
+  <div class="arch">
+   <div class="frame"><img id="archimg" src="img/c075.webp" alt="Portrait d'une chèvre aux grandes cornes de la chèvrerie" loading="lazy"></div>
+   <div class="stamp"><img src="img/chevrerie.webp" alt="La Chèvrerie de Belmeis" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section class="saison" id="saison">
+ <div class="head">
+  <h2 class="af">Une année à la chèvrerie.</h2>
+  <div class="now" id="now"><i class="dot"></i><div><b id="nowT">…</b><span id="nowP"></span></div></div>
+ </div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Les saisons de la fromagerie, faites glisser">
+  <article class="pol" style="--r:-2deg" data-m="3"><img src="img/c120.webp" alt="Un chevreau nouveau-né dans la paille" loading="lazy"><div class="m af">Mars</div><p>C'est la reprise ! Après la trêve d'hiver, les naissances et les premiers fromages.</p></article>
+  <article class="pol" style="--r:1.5deg" data-m="4"><img src="img/c036.webp" alt="Fromage frais aux herbes et fleurs d'ail des ours" loading="lazy"><div class="m af">Avril</div><p>La fromette au pesto d'ail des ours revient pour les plateaux de Pâques.</p></article>
+  <article class="pol" style="--r:-1deg" data-m="5"><img src="img/c154.webp" alt="Chèvre dans l'herbe haute au soleil" loading="lazy"><div class="m af">Mai · Juin</div><p>Les chèvres au pré, et les marchés artisanaux du dimanche.</p></article>
+  <article class="pol" style="--r:2deg" data-m="7"><img src="img/c106.webp" alt="Tracteur dans le champ au moment des foins" loading="lazy"><div class="m af">Été</div><p>Les foins, les comices et le miel d'été du rucher voisin.</p></article>
+  <article class="pol" style="--r:-1.5deg" data-m="10"><img src="img/c084.webp" alt="Deux tommes de chèvre affinées" loading="lazy"><div class="m af">Automne</div><p>Place aux saveurs d'automne : la Brimbelle fait son retour.</p></article>
+  <article class="pol" style="--r:1deg" data-m="11"><img src="img/c101.webp" alt="Barquette de bouchées de chèvre enrobées" loading="lazy"><div class="m af">Novembre</div><p>Le marché du terroir d'Ecques et les fromages festifs.</p></article>
+  <article class="pol" style="--r:-2deg" data-m="12"><img src="img/c086.webp" alt="Plateau de bouchées apéritives pour Noël" loading="lazy"><div class="m af">Décembre</div><p>Spécialités de Noël, plateaux apéritifs, puis la pause hivernale.</p></article>
+ </div>
+</section>
+
+<section class="lime">
+ <div class="in">
+  <div>
+   <h2 class="af">Né au pré. Fait à la main.</h2>
+   <p>Le lait vient de nos chèvres, le fromage est fait sur place, et vous le retrouvez à la ferme ou sur les marchés du coin.</p>
+   <div class="avis"><b class="af">100 %</b>de recommandations sur Facebook (13 avis)<q>Accueil au top ! Produits d'une qualité exceptionnelle !</q><small>Céline D., sur Facebook</small></div>
+  </div>
+  <figure class="pin"><img src="img/c158.webp" alt="Une chèvre de Belmeis au pré, à l'ombre des arbres" loading="lazy"><span class="af">au pré, en été</span></figure>
+ </div>
+</section>
+
+<section id="venir">
+ <div class="venir">
+  <div>
+   <h2 class="af">Venir à la ferme.</h2>
+   <dl class="rdv">
+    <div><dt>À la ferme</dt><dd><b>Le samedi, de 9h30 à 12h00</b>10 bis rue d'Aire, 62960 Beaumetz-lès-Aire</dd></div>
+    <div><dt>Au fournil</dt><dd><b>Le vendredi, de 16h30 à 19h30</b>au fournil Pains de la Tamelière, à Clarques</dd></div>
+    <div><dt>Marchés</dt><dd><b>Ecques, Bomy, Rely, Cuhem…</b>annoncés chaque semaine sur la page</dd></div>
+    <div><dt>Téléphone</dt><dd><b><a href="tel:+33770102648">07 70 10 26 48</a></b></dd></div>
+   </dl>
+   <p class="pause" id="pauseNote">La fromagerie prend sa pause hivernale : on se retrouve dans quelques semaines pour une nouvelle saison.</p>
+  </div>
+  <form class="bon" id="bon" novalidate>
+   <h3 class="af">Réserver pour samedi</h3>
+   <p>Le stock est limité : réservez votre plateau ou vos fromages, à retirer à la ferme.</p>
+   <div class="f"><label>Ce qui vous ferait plaisir</label>
+    <div class="chips">
+     <label><input type="checkbox" name="p" value="Frais nature"><span>Frais nature</span></label>
+     <label><input type="checkbox" name="p" value="Épicés"><span>Épicés</span></label>
+     <label><input type="checkbox" name="p" value="Affinés"><span>Affinés</span></label>
+     <label><input type="checkbox" name="p" value="Tomme 6 mois"><span>Tomme 6 mois</span></label>
+     <label><input type="checkbox" name="p" value="Plateau apéritif"><span>Plateau apéritif</span></label>
+    </div></div>
+   <div class="row2"><div class="f"><label for="n">Votre nom</label><input id="n" name="n" autocomplete="name" required></div>
+   <div class="f"><label for="e">Votre e-mail</label><input id="e" name="e" type="email" autocomplete="email" required></div></div>
+   <div class="f"><label for="m">Un mot (nombre de personnes, occasion…)</label><textarea id="m" name="m" rows="3"></textarea></div>
+   <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button type="submit">Envoyer ma réservation</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <img class="big" src="img/logo-blanc.webp" alt="La Fromagerie de Belmeis" loading="lazy" width="700" height="450">
+ <div class="cols">
+  <div><b>La ferme</b><span>10 bis rue d'Aire</span><span>62960 Beaumetz-lès-Aire</span></div>
+  <div><b>Ouverture</b><span>Samedi 9h30 – 12h00</span><span>Vendredi au fournil de Clarques</span></div>
+  <div><b>Suivre</b><a href="https://www.facebook.com/lafromageriedebelmeis" rel="noopener" target="_blank">Facebook</a><a href="tel:+33770102648">07 70 10 26 48</a></div>
+ </div>
+ <p class="legal">Fromages de chèvre fermiers au lait cru · Maquette de démonstration</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const r=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const film=$('#film'),L=[0,1,2,3,4,5].map(i=>$('#L'+i)),cheese=$('#cheese'),goat=$('#goat'),gsh=$('#gsh'),shade=$('#shade'),pan=$('#pan'),hint=$('#hint'),steps=$('#steps');
+const caps=$$('#cap .t'),stp=$$('#steps span');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target=0,cur=0,last=-1;
+function prog(){const R=film.getBoundingClientRect();return cl(-R.top/(R.height-innerHeight))}
+function draw(p){
+ const mob=innerWidth<760;
+ // hero cheese
+ const h=ease(r(p,.04,.17));
+ const bob=reduce?0:Math.sin(performance.now()/900)*6*(1-h);
+ cheese.style.transform=`translate(${mob?-50:-92}%,${-50-h*40}%) scale(${1-h*.35}) rotate(${-h*14}deg) translateY(${bob}px)`;
+ cheese.style.opacity=1-r(p,.1,.17);
+ // pasture
+ const a1=r(p,.1,.2);
+ L[1].style.opacity=a1;
+ L[1].querySelector('img').style.cssText=`transform:scale(${1.18-a1*.18+r(p,.2,.48)*.16});filter:blur(${(1-a1)*14+r(p,.3,.46)*2}px) saturate(1.05)`;
+ // goat walking toward camera
+ const g=r(p,.24,.47);
+ const ga=r(p,.24,.29)*(1-r(p,.46,.5));
+ const step=reduce?0:Math.abs(Math.sin(g*Math.PI*9))*-1.6;
+ const gs=(.32+ease(g)*1.05)*(mob?.78:1);
+ goat.style.opacity=ga;gsh.style.opacity=ga*.9;
+ const gx=mob?-50:-120;
+ goat.style.transform=`translate(${gx}%,${-4+step+(1-g)*-38}vh) scale(${gs})`;
+ gsh.style.transform=`translate(${gx*.55-50}%,${(1-g)*-38}vh) scale(${gs*1.1},${gs})`;
+ // moulds
+ const a2=r(p,.46,.52);L[2].style.opacity=a2;
+ L[2].querySelector('img').style.transform=`scale(${1.12-r(p,.46,.64)*.12}) translateY(${r(p,.46,.64)*-3}%)`;
+ // affinage
+ const a3=r(p,.62,.67);L[3].style.opacity=a3;
+ L[3].querySelector('img').style.transform=`scale(${1.04+r(p,.62,.78)*.12})`;
+ // coated
+ const a4=r(p,.76,.8);L[4].style.opacity=a4;
+ L[4].querySelector('img').style.transform=`scale(${1.15-r(p,.76,.9)*.13}) rotate(${(1-r(p,.76,.9))*-2}deg)`;
+ // market
+ const a5=r(p,.88,.92);L[5].style.opacity=a5;
+ L[5].querySelector('img').style.transform=`scale(${1.02+r(p,.88,1)*.08})`;
+ shade.style.opacity=r(p,.12,.2);
+ // green panel rises
+ pan.style.transform=`translateY(${(1-ease(r(p,.95,1)))*100}%)`;
+ // captions
+ caps.forEach(c=>{const A=+c.dataset.a,B=+c.dataset.b;const o=Math.min(A===0?1:r(p,A,A+.03),1-r(p,B-.03,B));c.style.opacity=o;c.style.transform=mob?`translateY(${(1-o)*16}px)`:`translateY(calc(-50% + ${(1-o)*18}px))`});
+ // steps
+ const si=p<.18?-1:p<.31?0:p<.48?1:p<.63?2:p<.89?3:4;
+ stp.forEach((s,i)=>s.classList.toggle('on',i===si));
+ steps.classList.toggle('dark',p<.14);
+ steps.style.opacity=1-r(p,.95,.99);
+ hint.style.opacity=1-r(p,.01,.05);
+}
+function loop(){target=prog();cur+= (target-cur)*(reduce?1:.14);if(Math.abs(target-cur)<.0004)cur=target;if(cur!==last||cur<.17){draw(cur);last=cur}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{document.documentElement.style.setProperty('--h',innerHeight+'px')});
+
+// arch parallax
+const ai=$('#archimg');
+addEventListener('scroll',()=>{const R=ai.parentNode.getBoundingClientRect();const t=cl(1-(R.top+R.height)/(innerHeight+R.height));ai.style.transform=`scale(1.08) translateY(${(t-.5)*-6}%)`},{passive:true});
+
+// saison: where are we today
+const M=new Date().getMonth()+1;
+const open=M>=3&&M<=12&&!(M===12&&new Date().getDate()>19);
+const now=$('#now');now.classList.toggle('open',open);
+const mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][M-1];
+$('#nowT').textContent=open?`Nous sommes en ${mois} : la saison bat son plein`:`Nous sommes en ${mois} : pause hivernale`;
+$('#nowP').textContent=open?'Vente à la ferme le samedi de 9h30 à 12h00.':'On se retrouve dans quelques semaines pour une nouvelle saison.';
+if(open)$('#pauseNote').style.display='none';
+const pols=$$('.pol');let best=pols[0];pols.forEach(p=>{if(+p.dataset.m<=(open?M:12))best=p});best.classList.add('cur');
+const rail=$('#rail');
+setTimeout(()=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){rail.scrollTo({left:best.offsetLeft-rail.offsetLeft-40,behavior:reduce?'auto':'smooth'});io.disconnect()}},{threshold:.4});io.observe(rail)},50);
+// drag to scroll
+let dx=null,sl=0;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=rail.scrollLeft;rail.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dx===null)return;rail.scrollLeft=sl-(e.clientX-dx)});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;rail.classList.remove('drag')});
+
+// form (demo)
+const toast=$('#toast');let tt;
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),4200)}
+$('#bon').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.site.value)return;
+ if(!f.n.value.trim()||!/^\S+@\S+\.\S+$/.test(f.e.value)){say('Indiquez votre nom et un e-mail valide.');return}
+ say('Démo : votre réservation serait envoyée à la fromagerie. Rien n\'a été transmis.');f.reset()});
+})();
+</script>
+</body>
+</html>
