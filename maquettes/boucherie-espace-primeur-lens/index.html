@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#d62028">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/c069.webp">
+<link rel="preload" as="image" href="img/c047-cut.webp">
 <style>
 :root{--rouge:#d62028;--rouge2:#a8141b;--noir:#1d1d1f;--gris:#f3f2f0;--papier:#fbfaf7;--vert:#3a8f3a;--jaune:#ffd400;--h:100svh}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +35,7 @@ header nav a:hover{color:var(--rouge)}
 .cta{background:var(--rouge);color:#fff!important;padding:10px 18px;border-radius:8px;font-weight:700}
 
 /* HERO = visite du magasin */
-.visite{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#ddd;cursor:grab;touch-action:pan-y;user-select:none}
+.visite{position:relative;height:88svh;min-height:560px;overflow:hidden;background:#ddd;cursor:grab;touch-action:pan-y;user-select:none}
 .visite.drag{cursor:grabbing}
 .pano{position:absolute;top:0;left:0;height:100%;will-change:transform}
 .pano img{height:100%;width:auto;max-width:none;pointer-events:none}
@@ -59,6 +59,26 @@ header nav a:hover{color:var(--rouge)}
 .fiche p{margin-top:8px;font-size:15.5px}
 .fiche .x{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
+/* UNE (ouverture) */
+.une{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 45%,#e63a3f 0%,var(--rouge) 45%,#b3141c 100%);color:#fff;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px clamp(16px,5vw,72px) 60px}
+.une .wm{position:absolute;left:-1vw;bottom:-3vw;font-family:Archivo;font-weight:900;font-size:19vw;line-height:.78;color:rgba(255,255,255,.08);text-transform:uppercase;white-space:nowrap;pointer-events:none;letter-spacing:-.04em}
+.une .txt{position:relative;z-index:3;max-width:620px}
+.une h1{font-size:clamp(46px,6.4vw,104px)}
+.une h1 span{display:block;color:#ffd9d6}
+.une p{margin:22px 0 28px;font-size:clamp(17px,1.4vw,20px);max-width:30em;opacity:.95}
+.une .btns a.btn{background:#fff;color:var(--rouge)}
+.une .btns a.btn.l{background:transparent;color:#fff;border-color:#fff}
+.une .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(0,0,0,.2);padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;margin-bottom:22px}
+.une .pill i{width:9px;height:9px;border-radius:50%;background:#aaa}.une .pill.on i{background:#5dff8b;box-shadow:0 0 0 4px rgba(93,255,139,.25)}
+.plat{position:relative;z-index:2;justify-self:center;width:min(560px,42vw);aspect-ratio:1}
+.plat .ombre{position:absolute;left:8%;right:8%;bottom:-2%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,0,0,.55),rgba(60,0,0,0));filter:blur(6px)}
+.plat #platimg{position:relative;width:100%;height:100%;object-fit:contain;will-change:transform;filter:drop-shadow(0 30px 40px rgba(70,0,0,.45))}
+.tampon{position:absolute;z-index:3;right:-2%;top:2%;width:clamp(86px,9vw,130px);aspect-ratio:1;background:#fff;border-radius:50%;padding:7px;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-12deg)}
+.une .cap{position:absolute;z-index:3;left:4%;bottom:6%;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.12em;background:#fff;color:var(--noir);padding:9px 14px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.vlabel{position:absolute;left:clamp(14px,4vw,44px);bottom:clamp(18px,5vh,44px);z-index:4;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 20px 40px rgba(0,0,0,.25);cursor:auto;max-width:min(420px,90vw)}
+.vlabel h2{font-size:clamp(24px,2.4vw,34px)}
+.vlabel span{display:block;margin-top:6px;font-weight:600;font-size:15px;color:#555}
+
 /* bandeau */
 .band{background:var(--noir);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.6vw,22px)}
 .band div{display:inline-block;animation:defil 38s linear infinite}
@@ -73,15 +93,26 @@ header nav a:hover{color:var(--rouge)}
 .colis h2 span{color:var(--rouge)}
 .colis-h p{max-width:30em;font-size:18px}
 .colis-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
-.feuilles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.f{all:unset;cursor:pointer;position:relative;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.1);transition:transform .25s,box-shadow .25s;aspect-ratio:.7}
-.f img{width:100%;height:100%;object-fit:cover;object-position:top}
-.f b{position:absolute;left:0;right:0;bottom:0;background:var(--noir);color:#fff;font-family:Archivo;font-weight:800;font-size:13px;text-transform:uppercase;padding:8px 6px;text-align:center;line-height:1.15}
+.feuilles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.f{all:unset;cursor:pointer;position:relative;background:#111;border-radius:6px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .25s,box-shadow .25s;aspect-ratio:.74;display:flex;flex-direction:column}
+.f img{width:100%;flex:1;min-height:0;object-fit:cover}
+.f .eti{display:flex;align-items:center;justify-content:space-between;background:#16181a;color:#e9f7ea;font-family:'Share Tech Mono',monospace;font-size:clamp(15px,1.3vw,20px);padding:5px 8px;border-top:2px solid #000}
+.f .eti small{font-family:Figtree;font-size:10px;font-weight:700;opacity:.6}
+.f b{background:#fff;color:var(--noir);font-family:Archivo;font-weight:800;font-size:11.5px;text-transform:uppercase;padding:8px 6px;text-align:center;line-height:1.15}
 .f:hover{transform:translateY(-4px)}
 .f[aria-pressed=true]{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 18px 30px rgba(214,32,40,.35);outline:3px solid var(--rouge)}
 .f:focus-visible{outline:3px solid var(--rouge)}
-.grand{margin-top:24px;background:#fff;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.12);overflow:hidden;display:grid;grid-template-columns:.8fr 1fr}
-.grand img{width:100%;height:100%;object-fit:cover;object-position:top;max-height:460px}
+.grand{margin-top:26px;display:grid;grid-template-columns:.9fr 1fr;gap:22px;align-items:start}
+.grand .photo{border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.14);aspect-ratio:.62}
+.feuille{background:#fdfdfb;border-radius:3px;padding:26px 24px 22px;box-shadow:0 1px 0 #ddd,0 24px 44px rgba(0,0,0,.16),inset 0 0 0 1px #eee;transform:rotate(1.2deg);font-family:'Times New Roman',Times,serif;color:#111;text-align:center;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.feuille.pop{transform:rotate(-1deg) scale(.97)}
+.feuille .en{font-weight:700;text-decoration:underline;font-size:15px;letter-spacing:.02em}
+.feuille .nom{margin:18px 0 14px;font-size:15px;letter-spacing:.06em}
+.grand .feuille ul{list-style:none;text-align:left;max-width:300px;margin:0 auto;padding:0}
+.feuille li{font-size:12.5px;font-weight:700;letter-spacing:.03em;padding:4px 0;text-transform:uppercase}
+.grand .feuille li{display:block;border:0;padding:4px 0 4px 14px;text-indent:-14px}.feuille li:before{content:'•';display:inline-block;width:14px;text-indent:0}
+.feuille .px{margin-top:18px;font-size:34px;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.grand .photo img{width:100%;height:100%;object-fit:cover}
 .grand ul{list-style:none;padding:24px 26px;align-self:center}
 .grand li{padding:9px 0;border-bottom:1px dashed #ccc;font-weight:600;display:flex;justify-content:space-between;gap:12px}
 .grand li em{font-style:normal;color:#666;font-weight:500;white-space:nowrap}
@@ -116,9 +147,16 @@ header nav a:hover{color:var(--rouge)}
 .promos .wm{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:Archivo;font-weight:900;font-size:26vw;line-height:.8;color:rgba(255,255,255,.07);pointer-events:none;text-transform:uppercase}
 .promos h2{font-size:clamp(38px,4.6vw,74px);position:relative}
 .promos p{position:relative;margin:14px 0 30px;max-width:34em;font-size:18px}
-.mur{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.mur img{border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.25);aspect-ratio:16/9;object-fit:cover;width:100%;background:#fff}
-.mur img:nth-child(odd){transform:rotate(-1.5deg)}.mur img:nth-child(even){transform:rotate(1.2deg) translateY(10px)}
+.mur{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.aff{position:relative;background:#121212;border-radius:6px;padding:16px 16px 18px;min-height:190px;box-shadow:0 16px 30px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s}
+.aff:hover{transform:translateY(-6px) rotate(0)!important}
+.aff:nth-child(odd){transform:rotate(-1.4deg)}.aff:nth-child(even){transform:rotate(1.1deg) translateY(10px)}
+.aff .rub{position:absolute;left:-30px;top:16px;background:#2350d8;color:#fff;font-family:Georgia,serif;font-weight:700;font-size:11px;line-height:1.15;padding:6px 36px;transform:rotate(-14deg);text-align:center}
+.aff .n{font-family:Georgia,'Times New Roman',serif;color:#fff;font-size:clamp(20px,1.8vw,28px);text-align:right;margin-bottom:10px}
+.aff .px{background:#ffe600;color:#d8121a;font-family:Georgia,serif;font-weight:700;font-size:clamp(26px,2.4vw,38px);text-align:center;line-height:1.05;padding:8px 6px 6px;border-radius:2px}
+.aff .px small{display:block;color:#111;font-size:14px;font-weight:400}
+.aff img{position:absolute;right:10px;top:10px;width:38px;height:38px;background:#fff;border-radius:50%;padding:2px}
+
 
 /* VENIR */
 .venir{padding:clamp(80px,12vh,140px) clamp(16px,5vw,72px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
@@ -164,22 +202,23 @@ footer small{opacity:.7}
  .colis-in>div{min-width:0}
  .brand b{font-size:15px}
  .live{font-size:12px}
- .carton{bottom:14px;left:12px;right:12px;padding:18px}
- .carton h1{font-size:30px;padding-right:58px}
- .carton .halal{width:50px;height:50px}
- .carton p{font-size:14.5px}
  .hs button{font-size:13px;padding:6px 12px 6px 6px}
  .hs i{width:22px;height:22px}
  .fiche{top:76px;left:12px;right:12px;width:auto}
  .colis-in,.venir,.cmd-in{grid-template-columns:1fr}
- .feuilles{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x mandatory}
+ .une{grid-template-columns:1fr;padding-top:96px;gap:10px;align-content:start}
+ .plat{width:min(78vw,380px);order:-1}
+ .une h1{font-size:44px}
+ .une .wm{font-size:30vw;bottom:2vw}
+ .vlabel{left:12px;right:12px;bottom:12px}
+ .grand{grid-template-columns:1fr}.grand .photo{aspect-ratio:4/3}
+ .mur{grid-template-columns:1fr 1fr;gap:12px}.aff{min-height:150px;padding:12px}.aff .rub,.aff img{display:none}.aff .n{text-align:left;font-size:18px}.aff .px{font-size:19px}.aff .px small{font-size:12px}
+ .feuilles{grid-template-columns:repeat(7,minmax(112px,1fr));overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x mandatory}
  .f{scroll-snap-align:start}
  .grand{grid-template-columns:1fr}
- .grand img{max-height:260px}
  .balance{position:relative;top:0}
  .rayons{grid-template-columns:1fr}
  .r1,.r2,.r3,.r4,.r5{grid-column:auto;min-height:300px}
- .mur{grid-template-columns:repeat(2,1fr)}
  .row{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.band div,.hs i:before{animation:none}.fiche,.toast{transition:none}}
@@ -196,6 +235,17 @@ footer small{opacity:.7}
 </header>
 
 <main id="top">
+<section class="une" id="une">
+ <div class="wm" aria-hidden="true">Espace Primeur</div>
+ <div class="txt">
+  <span class="pill" id="pill"><i></i><span>…</span></span>
+  <h1>Boucherie halal<span>&amp; primeur, à Lens.</span></h1>
+  <p>Le comptoir boucherie, les fruits et légumes et l'épicerie sous le même toit, au 247B route de Béthune. Ouvert tous les jours, de 9h à 20h.</p>
+  <div class="btns"><a class="btn" href="#colis">Voir les colis</a><a class="btn l" href="#visite">Visiter le magasin</a></div>
+ </div>
+ <div class="plat" id="plat"><div class="ombre"></div><img src="img/c047-cut.webp" alt="Une préparation marinée de la boucherie" id="platimg"><img class="tampon" src="img/halal.png" alt="Halal"><span class="cap">Préparé au comptoir</span></div>
+</section>
+
 <section class="visite" id="visite" aria-label="Visite du magasin">
  <div class="pano" id="pano">
   <img src="img/c069.webp" alt="L'intérieur du magasin Boucherie Espace Primeur à Lens : boucherie au fond, fruits et légumes, rayons d'épicerie" id="panoimg">
@@ -204,29 +254,26 @@ footer small{opacity:.7}
   <div class="hs" style="left:66%;top:22%"><button type="button" data-k="3"><i></i>Frais et surgelés</button></div>
   <div class="hs" style="left:80%;top:38%"><button type="button" data-k="2"><i></i>L'épicerie</button></div>
  </div>
- <div class="carton">
-  <img class="halal" src="img/halal.png" alt="Halal">
-  <h1>Boucherie halal et primeur, à Lens.</h1>
-  <p>Une grande boucherie, des fruits et légumes, une épicerie, sous le même toit au 247B route de Béthune. Ouvert tous les jours, de 9h à 20h.</p>
-  <span class="tip">↔ Faites glisser la photo pour visiter le magasin</span>
- </div>
+ <div class="vlabel"><h2>Entrez dans le magasin</h2><span>↔ Faites glisser la photo, puis touchez un rayon.</span></div>
  <aside class="fiche" id="fiche" aria-live="polite"><button class="x" type="button" id="fx" aria-label="Fermer">✕</button><img id="fimg" src="img/c075.webp" alt=""><div><h3 id="ft">…</h3><p id="fp">…</p></div></aside>
 </section>
 
 <div class="band" aria-hidden="true"><div><span>Viande halal</span><span>Ouvert 7j/7</span><span>Volailles</span><span>Agneau</span><span>Bœuf</span><span>Veau</span><span>Merguez maison</span><span>Fruits et légumes</span><span>Épices</span><span>Fruits secs</span><span>Viande halal</span><span>Ouvert 7j/7</span><span>Volailles</span><span>Agneau</span><span>Bœuf</span><span>Veau</span><span>Merguez maison</span><span>Fruits et légumes</span><span>Épices</span><span>Fruits secs</span></div></div>
 
 <section class="colis" id="colis">
- <div class="colis-h"><h2>Les colis<br><span>sur la balance.</span></h2><p>Nos colis affichés au comptoir. Choisissez une feuille : la balance vous donne le poids total, le prix et ce que ça revient au kilo.</p></div>
+ <div class="colis-h"><h2>Les colis<br><span>sur la balance.</span></h2><p>Les 7 colis affichés au-dessus de la vitrine. Choisissez un bac : sa feuille s'affiche et la balance donne le poids total, le prix et ce que ça revient au kilo.</p></div>
  <div class="colis-in">
   <div>
    <div class="feuilles" id="feuilles">
-    <button class="f" type="button" data-c="0" aria-pressed="true"><img src="img/c025.webp" alt="Feuille colis mini barbecue"><b>Mini barbecue</b></button>
-    <button class="f" type="button" data-c="1" aria-pressed="false"><img src="img/c023.webp" alt="Feuille colis familial"><b>Familial</b></button>
-    <button class="f" type="button" data-c="2" aria-pressed="false"><img src="img/c026.webp" alt="Feuille colis barbecue"><b>Barbecue</b></button>
-    <button class="f" type="button" data-c="3" aria-pressed="false"><img src="img/c027.webp" alt="Feuille colis 100 % volaille"><b>100 % volaille</b></button>
-    <button class="f" type="button" data-c="4" aria-pressed="false"><img src="img/c024.webp" alt="Feuille colis familial XL"><b>Familial XL</b></button>
+    <button class="f" type="button" data-c="0" aria-pressed="true"><img src="img/c056-bac.webp" alt="Le colis Mini barbecue dans la vitrine" loading="lazy"><span class="eti"><small>€</small>25</span><b>Mini barbecue</b></button>
+    <button class="f" type="button" data-c="1" aria-pressed="false"><img src="img/c052-bac.webp" alt="Le colis Barbecue volaille dans la vitrine" loading="lazy"><span class="eti"><small>€</small>50</span><b>Barbecue volaille</b></button>
+    <button class="f" type="button" data-c="2" aria-pressed="false"><img src="img/c057-bac.webp" alt="Le colis Familial dans la vitrine" loading="lazy"><span class="eti"><small>€</small>60</span><b>Familial</b></button>
+    <button class="f" type="button" data-c="3" aria-pressed="false"><img src="img/c058-bac.webp" alt="Le colis Barbecue dans la vitrine" loading="lazy"><span class="eti"><small>€</small>60</span><b>Barbecue</b></button>
+    <button class="f" type="button" data-c="4" aria-pressed="false"><img src="img/c054-bac.webp" alt="Le colis 100 % volaille dans la vitrine" loading="lazy"><span class="eti"><small>€</small>65</span><b>100 % volaille</b></button>
+    <button class="f" type="button" data-c="5" aria-pressed="false"><img src="img/c055-bac.webp" alt="Le colis Barbecue viande dans la vitrine" loading="lazy"><span class="eti"><small>€</small>99</span><b>Barbecue viande</b></button>
+    <button class="f" type="button" data-c="6" aria-pressed="false"><img src="img/c053-bac.webp" alt="Le colis Familial XL dans la vitrine" loading="lazy"><span class="eti"><small>€</small>100</span><b>Familial XL</b></button>
    </div>
-   <div class="grand"><img id="gimg" src="img/c025.webp" alt="La feuille du colis choisi"><ul id="glist"></ul></div>
+   <div class="grand"><div class="photo"><img id="gimg" src="img/c056.webp" alt="Le colis choisi au comptoir, avec sa feuille"></div><div class="feuille" id="feuille"><div class="en">BOUCHERIE ESPACE PRIMEUR</div><div class="nom" id="fnom"></div><ul id="glist"></ul><div class="px" id="fpx"></div></div></div>
   </div>
   <div class="balance" aria-live="polite">
    <div class="tete"><span id="bnom">Colis</span><span>Balance</span></div>
@@ -252,9 +299,9 @@ footer small{opacity:.7}
 
 <section class="promos">
  <div class="wm" aria-hidden="true">Promo</div>
- <h2>Les promos de la semaine</h2>
- <p>Chaque semaine, nos offres au kilo. Sur le site, elles seraient à jour d'un clic, en plus de Facebook.</p>
- <div class="mur"><img src="img/c035.webp" alt="Promo merguez" loading="lazy"><img src="img/c032.webp" alt="Promo ailes de poulet" loading="lazy"><img src="img/c039.webp" alt="Promo jarret de bœuf" loading="lazy"><img src="img/c037.webp" alt="Promo pilons marinés" loading="lazy"><img src="img/c034.webp" alt="Promo blanc de dinde" loading="lazy"><img src="img/c036.webp" alt="Promo ailes marinées" loading="lazy"></div>
+ <h2>Les offres au kilo</h2>
+ <p>Vos affiches de promos, refaites pour le site : exemples relevés sur votre page Facebook. Vous les changez vous-même, en un clic.</p>
+ <div class="mur"><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Épaule</div><div class="px">2 kg : 27,99 €<small>soit 13,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Gigot</div><div class="px">2 kg : 29,99 €<small>soit 14,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Viande hachée</div><div class="px">3 kg : 26,99 €<small>soit 8,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Bourguignon</div><div class="px">3 kg : 29,99 €<small>soit 9,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Jarret de bœuf</div><div class="px">2 kg : 17,99 €<small>soit 8,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Merguez</div><div class="px">3 kg : 26,99 €<small>soit 8,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Pilons marinés</div><div class="px">2 kg : 11,99 €<small>soit 5,99 €/kg</small></div></div><div class="aff"><span class="rub">247B route de<br>Béthune 62300 Lens</span><img src="img/halal.png" alt="" loading="lazy"><div class="n">Ailes marinées</div><div class="px">2 kg : 9,99 €<small>soit 4,99 €/kg</small></div></div></div>
 </section>
 
 <section class="venir" id="venir">
@@ -282,7 +329,7 @@ footer small{opacity:.7}
   </div>
   <form id="f" novalidate>
    <label for="quoi">Votre commande</label>
-   <select id="quoi"><option>Colis mini barbecue</option><option>Colis familial</option><option>Colis barbecue</option><option>Colis 100 % volaille</option><option>Colis familial XL</option><option>Agneau entier ou demi</option><option>Autre commande</option></select>
+   <select id="quoi"><option>Colis mini barbecue</option><option>Colis barbecue volaille</option><option>Colis familial</option><option>Colis barbecue</option><option>Colis 100 % volaille</option><option>Colis barbecue viande</option><option>Colis familial XL</option><option>Agneau entier ou demi</option><option>Autre commande</option></select>
    <div class="row"><div><label for="nom">Nom</label><input type="text" id="nom" autocomplete="name" required></div><div><label for="date">Je passe le</label><input type="date" id="date" required></div></div>
    <label for="mail">E-mail</label><input type="email" id="mail" autocomplete="email" required>
    <label for="pr">Précisions (découpe, quantité…)</label><textarea id="pr" maxlength="400"></textarea>
@@ -327,16 +374,18 @@ $('#fx').onclick=()=>{fiche.classList.remove('on');fOpen=false};
 
 /* Colis sur la balance (contenu recopié des feuilles du comptoir) */
 const C=[
- {n:'Colis mini barbecue',img:'img/c025.webp',p:25,it:[['Brochettes de bœuf','500 g',.5],['Brochettes de volaille','500 g',.5],['Saucisses au choix','500 g',.5],['Merguez','500 g',.5]]},
- {n:'Colis familial',img:'img/c023.webp',p:60,it:[['Rôti de bœuf','1 kg',1],['Bifteck','1 kg',1],['Haché de bœuf','1 kg',1],['Cordon bleu','1 kg',1],['Filet de dinde','1 kg',1]]},
- {n:'Colis barbecue',img:'img/c026.webp',p:60,it:[['Brochettes de volaille','1 kg',1],['Brochettes de bœuf','1 kg',1],['Pilons','1 kg',1],['Ailes','1 kg',1],['Merguez','1 kg',1],['Saucisses au choix','1 kg',1]]},
- {n:'Colis 100 % volaille',img:'img/c027.webp',p:65,it:[['Filet de poulet','2 kg',2],['Poulets PAC','× 2',0],['Pilons de poulet','2 kg',2],['Cuisses de poulet','1 kg',1],['Paupiettes de volaille','1 kg',1],['Saucisses de volaille','1 kg',1]],note:'+ 2 poulets entiers, non comptés dans le poids'},
- {n:'Colis familial XL',img:'img/c024.webp',p:100,it:[['Rôti de bœuf','1 kg',1],['Bifteck','1 kg',1],['Bourguignon','1 kg',1],['Pot-au-feu','1 kg',1],['Haché de bœuf','1 kg',1],['Merguez','1 kg',1],['Foie de bœuf','1 kg',1],['Filet de dinde','1 kg',1],['Cuisses de poulet','1 kg',1]]}];
+ {n:'Colis mini barbecue',img:'img/c056.webp',p:25,it:[['500 g de brochette de bœuf',.5],['500 g de brochette de volaille',.5],['500 g de saucisse au choix',.5],['500 g de merguez',.5]]},
+ {n:'Colis barbecue volaille',img:'img/c052.webp',p:50,it:[['1 kg de cuisse désossée marinée',1],['2 kg d’ailes marinées',2],['1 kg de pilons marinés',1],['1 kg de saucisse de poulet au choix',1],['1 kg de brochette de poulet',1]]},
+ {n:'Colis familial',img:'img/c057.webp',p:60,it:[['1 kg de rôti de bœuf',1],['1 kg de bifteck',1],['1 kg de haché de bœuf',1],['1 kg de cordon bleu',1],['1 kg de filet de dinde',1]]},
+ {n:'Colis barbecue',img:'img/c058.webp',p:60,it:[['1 kg de brochette de volaille',1],['1 kg de brochette de bœuf',1],['1 kg de pilons',1],['1 kg d’ailes',1],['1 kg de merguez',1],['1 kg de saucisse au choix',1]]},
+ {n:'Colis 100 % volaille',img:'img/c054.webp',p:65,it:[['2 kg de filet de poulet',2],['2 poulets PAC',0],['2 kg de pilons de poulet',2],['1 kg de cuisse de poulet',1],['1 kg de paupiettes de volaille',1],['1 kg de saucisse de volaille',1]],note:'+ 2 poulets entiers, non comptés dans le poids'},
+ {n:'Colis barbecue viande',img:'img/c055.webp',p:99,it:[['1 kg de côte d’agneau',1],['1 kg de steak haché',1],['2 kg de côte de veau',2],['1 kg d’entrecôte',1],['2 kg de merguez au choix',2]]},
+ {n:'Colis familial XL',img:'img/c053.webp',p:100,it:[['1 kg de rôti de bœuf',1],['1 kg de bifteck',1],['1 kg de bourguignon',1],['1 kg de pot-au-feu',1],['1 kg de haché de bœuf',1],['1 kg de merguez',1],['1 kg de foie de bœuf',1],['1 kg de filet de dinde',1],['1 kg de cuisse de poulet',1]]}];
 const nf=(n,d)=>n.toFixed(d).replace('.',',');let cur={w:0,p:0,k:0},anim;
 function show(i){const c=C[i];$$('.f').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
- $('#gimg').src=c.img;$('#glist').innerHTML=c.it.map(t=>`<li>${t[0]}<em>${t[1]}</em></li>`).join('');
+ $('#gimg').src=c.img;$('#glist').innerHTML=c.it.map(t=>`<li>${t[0]}</li>`).join('');$('#fnom').textContent=c.n.toUpperCase();$('#fpx').textContent=c.p+'€';const fe=$('#feuille');fe.classList.remove('pop');void fe.offsetWidth;fe.classList.add('pop');setTimeout(()=>fe.classList.remove('pop'),260);
  $('#bnom').textContent=c.n;$('#bnote').textContent=(c.note?c.note+'. ':'')+'Prix affichés au comptoir, à confirmer en magasin.';
- const w=c.it.reduce((s,t)=>s+t[2],0),to={w,p:c.p,k:c.p/w},from={...cur},t0=performance.now(),D=RM?1:900;cancelAnimationFrame(anim);
+ const w=c.it.reduce((s,t)=>s+t[1],0),to={w,p:c.p,k:c.p/w},from={...cur},t0=performance.now(),D=RM?1:900;cancelAnimationFrame(anim);
  (function st(t){const e=Math.min(1,(t-t0)/D),q=1-Math.pow(1-e,3);
   // petite oscillation de balance avant de se stabiliser
   const wob=e<1?Math.sin(e*18)*(1-e)*.06*to.w:0;
@@ -346,12 +395,17 @@ function show(i){const c=C[i];$$('.f').forEach((b,k)=>b.setAttribute('aria-press
  $('#bgo').onclick=()=>{$('#quoi').selectedIndex=i}}
 $$('.f').forEach((b,i)=>b.onclick=()=>show(i));show(0);
 
+/* Le plat tourne avec le défilement, s'incline avec la souris */
+const pi=$('#platimg');let mx=0,my=0,ang=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+(function pl(t){const y=scrollY;const tgt=y*.25+(RM?0:t*.004);ang+=(tgt-ang)*.08;pi.style.transform=`perspective(900px) rotateX(${(18+my*-10).toFixed(2)}deg) rotateY(${(mx*14).toFixed(2)}deg) rotateZ(${ang.toFixed(2)}deg) translateY(${(-y*.12).toFixed(1)}px)`;requestAnimationFrame(pl)})(0);
+
 /* Horloge et ouverture 7j/7 9h-20h */
 function heure(){const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
  const h=+p.find(a=>a.type==='hour').value,m=+p.find(a=>a.type==='minute').value,t=h*60+m,o=540,c=1200,open=t>=o&&t<c;
  $('#hh').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
  let txt;if(open){const r=c-t;txt='Ouvert · encore '+(r>=60?Math.floor(r/60)+' h '+String(r%60).padStart(2,'0'):r+' min')}else{txt=t<o?'Fermé · on ouvre à 9h':'Fermé · on rouvre demain à 9h'}
  const s=$('#hs');s.textContent=txt;s.classList.toggle('on',open);$('#hj').style.width=Math.max(0,Math.min(1,(t-o)/(c-o)))*100+'%';
+ const pl=$('#pill');pl.classList.toggle('on',open);pl.lastElementChild.textContent=open?'Ouvert maintenant, jusqu\'à 20h':(t<o?'Fermé, ouvre à 9h':'Fermé, rouvre demain à 9h');
  const l=$('#live');l.classList.toggle('on',open);l.lastElementChild.textContent=open?'Ouvert jusqu\'à 20h':(t<o?'Ouvre à 9h':'Ouvre demain 9h')}
 heure();setInterval(heure,20000);
 
