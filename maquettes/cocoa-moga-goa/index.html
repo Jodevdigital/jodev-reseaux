@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cocoa Moga Bake House · Garden bakery &amp; café in Parra, Goa</title>
+<meta name="description" content="Cocoa Moga Bake House: a Goan-owned garden bakery and café in the bylanes of Parra, near Mapusa. Fresh bakes, coffee, brunch and custom cakes.">
+<meta name="theme-color" content="#2c3f26">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#2c3f26;--leaf2:#3f5a33;--moss:#6f8a4e;--thatch:#b8915a;--pine:#e3c08f;--cocoa:#3e2517;--cream:#f6efe2;--paper:#fbf7ef;--yellow:#f0c02d;--berry:#c8243a;--muted:#6c5f50;
+ --script:"Kaushan Script",cursive;--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--moss) var(--cream)}
+body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--cocoa);background:var(--cream);overflow-x:hidden}
+::selection{background:var(--berry);color:#fff}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-.02em}
+h2 .s{font-family:var(--script);font-weight:400;color:var(--berry);letter-spacing:0}
+
+.demo{background:var(--cocoa);color:#efe3cf;font-size:13px;text-align:center;padding:7px 14px}
+.demo b{color:var(--yellow)}
+
+/* hero: the garden entrance, leaves to push aside */
+.hero{position:relative;height:min(92vh,860px);min-height:600px;overflow:hidden;background:#1d2a18;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,8,.0) 40%,rgba(10,16,8,.62));pointer-events:none}
+canvas#leaves{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.plank{position:absolute;z-index:3;left:max(20px,calc((100vw - 1160px)/2));bottom:64px;max-width:640px}
+.board{display:inline-block;position:relative;padding:14px 34px 16px;color:var(--cocoa);text-align:center;border-radius:3px;
+ background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(255,255,255,.07) 30%,rgba(0,0,0,.05) 60%,rgba(255,255,255,.05)),repeating-linear-gradient(90deg,#e7c592 0 22px,#dfba83 22px 23px,#e9c996 23px 51px,#ddb57d 51px 52px);
+ box-shadow:0 18px 30px -14px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.08);transform-origin:50% -30px}
+.board::before,.board::after{content:"";position:absolute;top:-34px;width:2px;height:36px;background:#8c8c8c}
+.board::before{left:28px;transform:rotate(-8deg)}.board::after{right:28px;transform:rotate(8deg)}
+.board strong{display:block;font-family:var(--script);font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1}
+.board small{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.8vw,22px);margin-top:2px}
+.plank h1{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.2;margin-top:26px;text-shadow:0 2px 14px rgba(0,0,0,.5);max-width:22em}
+.plank p{margin-top:12px;font-size:16px;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.walk{position:absolute;z-index:3;right:max(20px,calc((100vw - 1160px)/2));bottom:70px;font-size:14px;display:flex;align-items:center;gap:8px;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* manifesto, their own words */
+.words{padding:100px 0 80px}
+.words .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center}
+.words ul{list-style:none;font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.5vw,76px);line-height:1.02;letter-spacing:-.025em}
+.words li:nth-child(2n){color:var(--leaf2)}
+.words li:nth-child(3n){font-family:var(--script);font-weight:400;color:var(--berry);letter-spacing:0}
+.words p{font-size:19px;color:#4b3a2c}
+.words p+p{margin-top:16px}
+.words figure{margin-top:30px}
+.words figure img{aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.words figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* the plank menu */
+.menu{background:var(--leaf);color:#eef0e4;padding:100px 0;position:relative}
+.menu h2{color:#fff}
+.menu .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.menu .top p{max-width:26em;color:#c9d3bb}
+.rows{margin-top:50px;border-top:1px solid rgba(255,255,255,.18)}
+.row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:22px;padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.18);cursor:default;position:relative}
+.row .n{font-family:var(--serif);font-size:15px;color:var(--pine)}
+.row b{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.8vw,36px);line-height:1.1;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.row span{font-size:15px;color:#c9d3bb}
+.row .thumb{display:none;width:64px;height:64px;object-fit:cover;border-radius:2px}
+.row:hover b{transform:translateX(12px);color:var(--pine)}
+.floater{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/5;pointer-events:none;z-index:20;opacity:0;transition:opacity .2s;border-radius:2px;overflow:hidden;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.floater img{width:100%;height:100%;object-fit:cover}
+
+/* cake studio */
+.cake{padding:100px 0}
+.cake .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.cake h2{font-size:clamp(34px,3.8vw,52px)}
+.cake .intro{color:#4b3a2c;max-width:30em;margin-top:16px}
+.stand{position:sticky;top:20px;background:var(--paper);border:1px solid #e6dac4;border-radius:2px;padding:20px}
+canvas#cakecv{width:100%;aspect-ratio:1/1;display:block}
+.stand .ref{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.stand .ref img{width:54px;height:54px;object-fit:cover;border-radius:2px}
+form{margin-top:30px;display:grid;gap:22px}
+fieldset{border:0}
+legend{font-family:var(--serif);font-weight:700;font-size:20px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1.5px solid rgba(62,37,23,.3);border-radius:999px;font-size:15px;cursor:pointer;background:#fff}
+.opts span i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.opts input:checked+span{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.opts input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--muted)}
+.field input,.field textarea{font:inherit;font-size:17px;font-weight:400;padding:12px 14px;border:1.5px solid rgba(62,37,23,.25);background:#fff;color:var(--cocoa);border-radius:2px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--leaf2)}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;background:var(--berry);color:#fff;border:0;border-radius:2px;font-weight:700;font-size:16px;text-decoration:none}
+.btn:hover{background:#a81c30}
+.note{font-size:15px;background:#fff;border-left:3px solid var(--leaf2);padding:12px 16px;display:none}
+.note.show{display:block}
+
+/* find us */
+.find{position:relative;color:#fff;padding:120px 0;overflow:hidden}
+.find>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.find::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,16,.88),rgba(20,28,16,.55) 60%,rgba(20,28,16,.2))}
+.find .wrap{position:relative}
+.find h2{color:#fff;max-width:12em}
+.find .cols{display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:40px;margin-top:40px}
+.find h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);margin-bottom:10px;font-weight:700}
+.find p{font-size:17px}
+.find .btn{background:var(--yellow);color:var(--cocoa);margin-top:16px}
+.find .btn:hover{background:#ffd24a}
+footer{background:var(--cocoa);color:#d9c9b2;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 0 32px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+ body{font-size:17px}
+ .hero{height:86vh;min-height:560px}
+ .plank{bottom:40px;right:20px}
+ .walk{display:none}
+ .words .wrap,.cake .grid{grid-template-columns:1fr;gap:40px}
+ .stand{position:relative;top:0}
+ .row{grid-template-columns:64px 1fr;gap:16px}
+ .row .n{display:none}
+ .row .thumb{display:block}
+ .floater{display:none}
+ .find .cols{grid-template-columns:1fr;gap:26px}
+ .find::before{background:rgba(20,28,16,.84)}
+ .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Cocoa Moga, with your own photos. Not your official site (yet).</div>
+
+<header class="hero" id="hero">
+ <img src="photos/garden-entrance.webp" alt="The leafy garden path into Cocoa Moga Bake House in Parra" fetchpriority="high">
+ <canvas id="leaves" aria-hidden="true"></canvas>
+ <div class="plank">
+  <div class="board" id="board"><strong>Cocoa Moga</strong><small>Bake House</small></div>
+  <h1>A garden bakery and café in the bylanes of Parra, Goa</h1>
+  <p>Fresh bakes, coffee and brunch under the bamboo roof. Near Mapusa.</p>
+ </div>
+ <p class="walk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Move through the leaves</p>
+</header>
+
+<main>
+<section class="words">
+ <div class="wrap">
+  <ul aria-label="What we are">
+   <li>Goan owned.</li><li>Rustic.</li><li>Rooted.</li><li>Real food.</li><li>Artisanal.</li>
+  </ul>
+  <div>
+   <p>We are a small bakehouse hidden in a garden in Parra. Everything on the counter is baked here: croissants, breads, cakes and cookies, with no preservatives.</p>
+   <p>Come for a coffee under the bamboo roof, stay for brunch with friends, and leave with a box of something warm.</p>
+   <figure>
+    <img src="photos/garden-tables.webp" alt="Tables under the bamboo roof in the Cocoa Moga garden" loading="lazy">
+    <figcaption>The garden, mid-morning</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="top">
+   <h2>From our oven <span class="s">&amp; kitchen</span></h2>
+   <p>A few things people come back for. The counter changes every day, so ask what just came out.</p>
+  </div>
+  <div class="rows" id="rows">
+   <div class="row" data-img="croissants"><span class="n">01</span><img class="thumb" src="photos/croissants.webp" alt="" loading="lazy"><div><b>Butter croissants</b><span>Flaky, baked every morning</span></div></div>
+   <div class="row" data-img="croissant-sandwich"><span class="n">02</span><img class="thumb" src="photos/croissant-sandwich.webp" alt="" loading="lazy"><div><b>Croissant sandwich</b><span>Ham, cheese, lettuce, tomato</span></div></div>
+   <div class="row" data-img="prawn-salad"><span class="n">03</span><img class="thumb" src="photos/prawn-salad.webp" alt="" loading="lazy"><div><b>Prawn salad on rye</b><span>With our seeded bread</span></div></div>
+   <div class="row" data-img="caprese-toast"><span class="n">04</span><img class="thumb" src="photos/caprese-toast.webp" alt="" loading="lazy"><div><b>Tomato &amp; mozzarella toast</b><span>Simple, fresh, on sourdough</span></div></div>
+   <div class="row" data-img="hummus-chorizo"><span class="n">05</span><img class="thumb" src="photos/hummus-chorizo.webp" alt="" loading="lazy"><div><b>Hummus with Goan chorizo</b><span>And toasted bread to dip</span></div></div>
+   <div class="row" data-img="french-toast"><span class="n">06</span><img class="thumb" src="photos/french-toast.webp" alt="" loading="lazy"><div><b>French toast</b><span>Pomegranate, cream, honey</span></div></div>
+   <div class="row" data-img="cold-coffee"><span class="n">07</span><img class="thumb" src="photos/cold-coffee.webp" alt="" loading="lazy"><div><b>Cold coffee</b><span>With chocolate and cream</span></div></div>
+   <div class="row" data-img="strawberry-cake"><span class="n">08</span><img class="thumb" src="photos/strawberry-cake.webp" alt="" loading="lazy"><div><b>Celebration cakes</b><span>Made to order, see below</span></div></div>
+  </div>
+ </div>
+ <div class="floater" id="floater" aria-hidden="true"><img id="floatimg" alt=""></div>
+</section>
+
+<section class="cake" id="cake">
+ <div class="wrap grid">
+  <div>
+   <h2>Build your cake <span class="s">with us</span></h2>
+   <p class="intro">Birthday, anniversary or just because. Choose the size, the sponge, the finish and the message, and watch it come together. We confirm every order by email.</p>
+   <form id="cform" novalidate>
+    <fieldset><legend>Size</legend><div class="opts">
+     <label><input type="radio" name="size" value="0.5" checked><span>Half kilo</span></label>
+     <label><input type="radio" name="size" value="1"><span>1 kg</span></label>
+     <label><input type="radio" name="size" value="1.5"><span>1.5 kg, two tiers</span></label>
+    </div></fieldset>
+    <fieldset><legend>Sponge</legend><div class="opts">
+     <label><input type="radio" name="sponge" value="choc" checked><span><i style="background:#4a2a1a"></i>Chocolate</span></label>
+     <label><input type="radio" name="sponge" value="vanilla"><span><i style="background:#f0dca8"></i>Vanilla</span></label>
+     <label><input type="radio" name="sponge" value="red"><span><i style="background:#9e2a2f"></i>Red velvet</span></label>
+    </div></fieldset>
+    <fieldset><legend>Finish</legend><div class="opts">
+     <label><input type="radio" name="finish" value="ganache" checked><span>Chocolate ganache</span></label>
+     <label><input type="radio" name="finish" value="cream"><span>Fresh cream</span></label>
+    </div></fieldset>
+    <fieldset><legend>On top</legend><div class="opts">
+     <label><input type="radio" name="top" value="straw" checked><span>Strawberry crown</span></label>
+     <label><input type="radio" name="top" value="choc"><span>Chocolate curls</span></label>
+     <label><input type="radio" name="top" value="none"><span>Keep it simple</span></label>
+    </div></fieldset>
+    <label class="field">Message on the chocolate plaque<input id="msg" maxlength="22" placeholder="Happy Birthday Ria" autocomplete="off"></label>
+    <div class="two">
+     <label class="field">Your name<input id="cname" maxlength="40" autocomplete="name" required></label>
+     <label class="field">Pick-up date<input id="cdate" type="date" required></label>
+    </div>
+    <label class="hp" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" name="website"></label>
+    <div><button class="btn" type="submit">Ask for this cake</button></div>
+    <p class="note" id="cnote" role="status"></p>
+   </form>
+  </div>
+  <div class="stand">
+   <canvas id="cakecv" aria-label="Preview of your cake" role="img"></canvas>
+   <div class="ref"><img src="photos/strawberry-cake.webp" alt="A real Cocoa Moga strawberry and chocolate cake" loading="lazy"><span>Our real strawberry crown cake, the one that inspired this preview.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="find" id="find">
+ <img src="photos/garden-sign.webp" alt="The Cocoa Moga sign hanging under the bamboo roof, garden tables below" loading="lazy">
+ <div class="wrap">
+  <h2>Follow the leaves to Parra</h2>
+  <div class="cols">
+   <div><h3>Where</h3><p>House no. 220/B, Auchit Vaddo<br>Verla Parra, Mapusa, Goa</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cocoa+Moga+Bake+House+Parra+Goa" target="_blank" rel="noopener">Get directions</a></div>
+   <div><h3>When</h3><p>Usually 9 am to 6 pm.<br>New bakes and holidays are posted on Instagram first.</p></div>
+   <div><h3>Say hello</h3><p>Dine in, takeaway, and delivery on Zomato.</p><a class="btn" href="https://www.instagram.com/cocoamoga/" target="_blank" rel="noopener">@cocoamoga</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Cocoa Moga Bake House · Parra, Goa</span><span>Demo website by <a href="https://jodevdigital.com/" target="_blank" rel="noopener">JoDev Digital</a>. Photos: Cocoa Moga.</span></div></footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- leaves you push aside ---------- */
+const hero=document.getElementById('hero'),cv=document.getElementById('leaves'),cx=cv.getContext('2d');
+let W=0,H=0,dpr=1,leaves=[],px=-9999,py=-9999,pvx=0,pvy=0;
+function makeLeaves(){dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ leaves=[];const mob=W<700;const N=mob?9:20;
+ for(let i=0;i<N;i++){
+  const side=i%3; let ax,ay,base;
+  if(side===0){ax=rnd(-40,W*.12);ay=rnd(-40,H);base=rnd(-.5,.6)}           // left edge, pointing right
+  else if(side===1){ax=rnd(W*.88,W+40);ay=rnd(-40,H);base=Math.PI+rnd(-.6,.5)} // right edge, pointing left
+  else{ax=Math.random()<.5?rnd(-20,W*.28):rnd(W*.72,W+20);ay=rnd(-80,-30);base=Math.PI/2+(ax<W/2?-.5:.5)+rnd(-.3,.3)}      // top, hanging down
+  const depth=Math.random();
+  leaves.push({ax,ay,base,a:0,v:0,len:(mob?W*rnd(.32,.5):rnd(220,380)*(.75+depth*.5)),wid:rnd(.34,.46),depth,
+   kind:Math.random()<.5?'monstera':'palm',hue:rnd(95,120),light:rnd(7,13),ph:rnd(0,6.28),blur:Math.round((mob?3:2)+depth*(mob?7:9))});
+ }
+ leaves.sort((a,b)=>a.depth-b.depth);leaves.forEach(renderLeaf)}
+function leafPath(cx,L){const l=L.len,w=l*L.wid;cx.beginPath();cx.moveTo(0,0);
+ cx.bezierCurveTo(l*.25,-w*.9,l*.75,-w*.75,l,0);cx.bezierCurveTo(l*.75,w*.75,l*.25,w*.9,0,0);cx.closePath()}
+function renderLeaf(L){const l=L.len,w=l*L.wid,pad=70+L.blur*3,oc=document.createElement('canvas');const sc=dpr;
+ oc.width=(l+pad*2)*sc;oc.height=(w*2.6+pad*2)*sc;L.img=oc;L.ox=pad;L.oy=oc.height/sc/2;
+ const cx=oc.getContext('2d');cx.setTransform(sc,0,0,sc,0,0);cx.filter=L.blur?'blur('+L.blur+'px)':'none';cx.globalAlpha=.94;cx.translate(L.ox,L.oy);
+ // stem
+ cx.strokeStyle='hsl('+L.hue+',35%,'+(L.light*.8)+'%)';cx.lineWidth=2+L.depth*2;cx.beginPath();cx.moveTo(-60,0);cx.lineTo(4,0);cx.stroke();
+ if(L.kind==='palm'){
+  for(let k=0;k<11;k++){const t=k/11,x=l*t,s=(1-t*.7)*w*1.3;
+   for(const d of[-1,1]){cx.fillStyle='hsl('+L.hue+',42%,'+(L.light+t*8)+'%)';cx.beginPath();cx.moveTo(x,0);cx.quadraticCurveTo(x+s*.35,d*s*.55,x+s*.55,d*s);cx.quadraticCurveTo(x+s*.25,d*s*.45,x+l*.06,0);cx.fill()}}
+  cx.strokeStyle='hsl('+L.hue+',35%,'+(L.light*1.3)+'%)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,0);cx.lineTo(l,0);cx.stroke();
+ }else{
+  const g=cx.createLinearGradient(0,-w,0,w);g.addColorStop(0,'hsl('+L.hue+',45%,'+(L.light+7)+'%)');g.addColorStop(1,'hsl('+L.hue+',48%,'+(L.light-4)+'%)');
+  cx.fillStyle=g;leafPath(cx,L);cx.fill();
+  // monstera slits
+  cx.save();cx.globalCompositeOperation='destination-out';cx.lineWidth=Math.max(2,l*.018);cx.lineCap='round';
+  for(let k=1;k<6;k++){const x=l*(.15+k*.13);for(const d of[-1,1]){cx.beginPath();cx.moveTo(x-l*.02,d*w*(.18+k*.02));cx.lineTo(x+l*.06,d*w*.95);cx.stroke()}}
+  cx.restore();
+  cx.strokeStyle='hsla('+L.hue+',40%,'+(L.light+22)+'%,.6)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(l*.5,-w*.04,l*.95,0);cx.stroke();
+ }
+ cx.restore()}
+let t0=performance.now(),inView=true;
+new IntersectionObserver(e=>{inView=e[0].isIntersecting}).observe(hero);
+function frame(now){const dt=Math.min(.033,(now-t0)/1000);t0=now;
+ if(inView){cx.clearRect(0,0,W,H);const time=now/1000;
+  for(const L of leaves){
+   // tip position for pointer interaction
+   const ang=L.base+L.a,tx=L.ax+Math.cos(ang)*L.len*.7,ty=L.ay+Math.sin(ang)*L.len*.7;
+   const dx=tx-px,dy=ty-py,d=Math.hypot(dx,dy),R=170;
+   let force=0;
+   if(d<R){const push=(1-d/R);const cross=Math.cos(ang)*dy-Math.sin(ang)*dx; // which side of leaf the pointer is
+    force=(cross>0?1:-1)*push*9+(pvx*Math.sin(ang)*-1+pvy*Math.cos(ang))*.0025*push}
+   const wind=reduce?0:Math.sin(time*.9+L.ph)*.035+Math.sin(time*2.3+L.ph*2)*.012;
+   const k=26+L.depth*12,c=5.5;
+   L.v+=(-k*(L.a-wind)-c*L.v+force*14)*dt;L.a+=L.v*dt;L.a=Math.max(-1.3,Math.min(1.3,L.a));
+   cx.save();cx.translate(L.ax,L.ay);cx.rotate(L.base+L.a);cx.drawImage(L.img,-L.ox,-L.oy,L.img.width/dpr,L.img.height/dpr);cx.restore()}
+  pvx*=.85;pvy*=.85}
+ requestAnimationFrame(frame)}
+makeLeaves();addEventListener('resize',makeLeaves);requestAnimationFrame(frame);
+const pt=e=>{const r=cv.getBoundingClientRect();const nx=e.clientX-r.left,ny=e.clientY-r.top;if(px>-9000){pvx=nx-px;pvy=ny-py}px=nx;py=ny};
+hero.addEventListener('pointermove',pt);hero.addEventListener('pointerdown',pt);
+hero.addEventListener('pointerleave',()=>{px=-9999;py=-9999});
+// the sign swings a little with the leaves
+const board=document.getElementById('board');let ba=0,bv=0;hero.addEventListener('pointermove',e=>{bv+=e.movementX*.0006});
+(function sw(){bv+=(-30*ba-2.4*bv)*.016;ba+=bv*.016;if(reduce)ba=0;board.style.transform='rotate('+(ba*57.3).toFixed(2)+'deg)';requestAnimationFrame(sw)})();
+
+/* ---------- menu: photo follows the pointer, tilts with speed ---------- */
+const fl=document.getElementById('floater'),fi=document.getElementById('floatimg');let fx=0,fy=0,mx=0,my=0,fr=0,active=false;
+document.querySelectorAll('.row').forEach(r=>{r.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;fi.src='photos/'+r.dataset.img+'.webp';fi.alt=r.querySelector('b').textContent;active=true;fl.style.opacity=1});
+ r.addEventListener('pointerleave',()=>{active=false;fl.style.opacity=0})});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function follow(){const ox=fx;fx+=(mx+30-fx)*.16;fy+=(my-170-fy)*.16;const vx=fx-ox;fr+=((vx*.5)-fr)*.2;
+ if(active)fl.style.transform='translate('+fx.toFixed(1)+'px,'+fy.toFixed(1)+'px) rotate('+Math.max(-12,Math.min(12,fr)).toFixed(2)+'deg)';requestAnimationFrame(follow)})();
+
+/* ---------- cake studio ---------- */
+const cc=document.getElementById('cakecv'),g=cc.getContext('2d'),form=document.getElementById('cform'),msg=document.getElementById('msg');
+let S={size:.5,sponge:'choc',finish:'ganache',top:'straw',msg:''},shown={w:0,h:0,tiers:1};
+const SP={choc:['#4a2a1a','#5c3624'],vanilla:['#f0dca8','#e8cf93'],red:['#9e2a2f','#b23238']};
+function sizeCv(){const d=Math.min(2,devicePixelRatio||1),w=cc.clientWidth;cc.width=w*d;cc.height=w*d;g.setTransform(d,0,0,d,0,0)}
+function target(){return{w:S.size===.5?.6:S.size===1?.74:.7,h:S.size===.5?.24:S.size===1?.28:.22,tiers:S.size===1.5?2:1}}
+let anim={w:.6,h:.24,top:0};
+function drawTier(cxp,baseY,w,h,last){const W=cc.clientWidth,rw=w*W/2,rh=rw*.24,hh=h*W;
+ // sponge body with layers
+ const top=baseY-hh;
+ g.fillStyle=S.finish==='ganache'?'#3a2116':'#f7efe3';
+ g.beginPath();g.ellipse(cxp,baseY,rw,rh,0,0,Math.PI);g.lineTo(cxp-rw,top);g.ellipse(cxp,top,rw,rh,0,Math.PI,0,true);g.closePath();g.fill();
+ // cut-away slice on the right showing sponge layers
+ const sx=cxp+rw*.35,sw=rw*.65;
+ for(let i=0;i<4;i++){const y0=top+hh*i/4,y1=top+hh*(i+1)/4;g.fillStyle=i%2?(S.finish==='ganache'?'#2d180f':'#fff7ea'):SP[S.sponge][i%3===0?0:1];g.fillRect(sx,y0+rh*.25,sw,y1-y0)}
+ g.fillStyle='rgba(0,0,0,.08)';g.fillRect(sx,top+rh*.25,3,hh);
+ // top
+ g.fillStyle=S.finish==='ganache'?'#4a2b1c':'#fffaf2';g.beginPath();g.ellipse(cxp,top,rw,rh,0,0,7);g.fill();
+ // drips / piping on the edge
+ if(S.finish==='ganache'){g.fillStyle='#4a2b1c';for(let i=0;i<16;i++){const a=Math.PI*(i/15),x=cxp-Math.cos(a)*rw,y=top+Math.sin(a)*rh,L=(8+((i*37)%5)*6)*(W/420);
+   g.beginPath();g.moveTo(x-5,y);g.lineTo(x-4,y+L);g.arc(x,y+L,4,Math.PI,0,true);g.lineTo(x+5,y);g.fill()}}
+ else{g.fillStyle='#fff';for(let i=0;i<20;i++){const a=Math.PI*(i/19),x=cxp-Math.cos(a)*rw*.98,y=baseY+Math.sin(a)*rh-4;g.beginPath();g.arc(x,y,6*(W/420),0,7);g.fill()}}
+ // piped border at the base like their cake
+ g.fillStyle=S.finish==='ganache'?'#5a3423':'#f4e6d0';for(let i=0;i<24;i++){const a=Math.PI*(i/23),x=cxp-Math.cos(a)*rw,y=baseY+Math.sin(a)*rh;g.beginPath();g.arc(x,y,7*(W/420),0,7);g.fill()}
+ return{top,rw,rh}}
+function strawberry(x,y,s,rot){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='#c8243a';g.beginPath();g.moveTo(0,-s);g.bezierCurveTo(s*1.1,-s,s*.9,s*.6,0,s*1.1);g.bezierCurveTo(-s*.9,s*.6,-s*1.1,-s,0,-s);g.fill();
+ g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-s*.3,-s*.3,s*.18,s*.3,-.5,0,7);g.fill();g.fillStyle='#f3d36b';[[-.3,-.1],[.25,0],[0,.35],[-.15,.55],[.3,.4]].forEach(([u,v])=>g.fillRect(u*s,v*s,1.5,1.5));g.restore()}
+let seeds=[];for(let i=0;i<60;i++)seeds.push([Math.random(),Math.random(),Math.random()]);
+function drawCake(){const W=cc.clientWidth;g.clearRect(0,0,W,W);
+ // board/stand
+ g.fillStyle='rgba(62,37,23,.12)';g.beginPath();g.ellipse(W/2,W*.93,W*.3,W*.035,0,0,7);g.fill();g.fillStyle='#cdb592';g.fillRect(W/2-W*.035,W*.81,W*.07,W*.11);g.beginPath();g.ellipse(W/2,W*.92,W*.14,W*.028,0,0,7);g.fill();
+ g.fillStyle='#e9dcc4';g.beginPath();g.ellipse(W/2,W*.81,W*.46,W*.085,0,0,7);g.fill();g.fillStyle='#ddcdb0';g.beginPath();g.ellipse(W/2,W*.815,W*.46,W*.085,0,0,Math.PI);g.fill();g.fillStyle='#efe4cf';g.beginPath();g.ellipse(W/2,W*.805,W*.45,W*.08,0,0,7);g.fill();
+ let base=W*.79,info=drawTier(W/2,base,anim.w,anim.h,false);
+ if(anim.tiers>1.01||target().tiers===2){const k=Math.min(1,Math.max(0,anim.top));if(k>.01){g.save();g.globalAlpha=k;info=drawTier(W/2,info.top+ (1-k)*-30,anim.w*.66,anim.h*.9,true);g.restore()}}
+ const T=info;
+ // topping
+ if(S.top==='straw'){const n=22;for(let r=0;r<3;r++){const m=r===0?n:r===1?15:8,rr=r===0?.88:r===1?.62:.32;for(let i=0;i<m;i++){const a=i/m*Math.PI*2+r*.2,x=W/2+Math.cos(a)*T.rw*rr,y=T.top+Math.sin(a)*T.rh*rr-6;strawberry(x,y,9*(W/420),a+Math.PI/2)}}}
+ else if(S.top==='choc'){g.strokeStyle='#2a160d';g.lineWidth=3;seeds.forEach(([a,b,c])=>{const ang=a*7,rr=Math.sqrt(b)*.85,x=W/2+Math.cos(ang)*T.rw*rr,y=T.top+Math.sin(ang)*T.rh*rr-4;g.beginPath();g.arc(x,y,4+c*5,ang,ang+2.4);g.stroke()})}
+ // plaque
+ if(S.msg){const pw=Math.min(T.rw*1.5,36+S.msg.length*11*(W/420)),ph=26*(W/420),y=T.top-ph*1.4;
+  g.fillStyle='#3a2116';g.beginPath();g.roundRect(W/2-pw/2,y,pw,ph,6);g.fill();g.fillStyle='#f6e7c8';g.font=(15*(W/420))+'px "Kaushan Script", cursive';g.textAlign='center';g.textBaseline='middle';g.fillText(S.msg,W/2,y+ph/2+1)}}
+function read(){const f=new FormData(form);S.size=+f.get('size');S.sponge=f.get('sponge');S.finish=f.get('finish');S.top=f.get('top');S.msg=msg.value.trim()}
+form.addEventListener('input',()=>{read();document.getElementById('cnote').classList.remove('show')});
+let last=performance.now();
+(function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;const t=target();const k=reduce?1:Math.min(1,dt*7);
+ anim.w+=(t.w-anim.w)*k;anim.h+=(t.h-anim.h)*k;anim.tiers=t.tiers;anim.top+=((t.tiers===2?1:0)-anim.top)*k;drawCake();requestAnimationFrame(loop)})(last);
+sizeCv();addEventListener('resize',sizeCv);
+const cd=document.getElementById('cdate');const d0=new Date();d0.setDate(d0.getDate()+2);const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');cd.min=iso(d0);
+form.addEventListener('submit',e=>{e.preventDefault();if(form.website.value)return;const n=document.getElementById('cname');
+ if(!n.value.trim()){n.focus();return}if(!cd.value){cd.focus();return}
+ const note=document.getElementById('cnote');note.textContent='This is a demo, so nothing was sent. On your real website, this cake request would land in your inbox with every detail, and a picture of the cake the customer built.';note.classList.add('show')});
+document.fonts&&document.fonts.ready.then(drawCake);
+})();
+</script>
+</body>
+</html>

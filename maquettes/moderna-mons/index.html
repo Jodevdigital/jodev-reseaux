@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#74c29b">
+<title>Moderna · Pizza al taglio, rue d'Havré à Mons (maquette)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#74c29b; --mint-d:#5fae87; --forest:#163628; --cream:#fff4b0; --butter:#f4dc8f;
+  --paper:#fbf8ef; --red:#e3362b; --ink:#132a1f;
+  --f:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--forest) var(--mint)}
+::selection{background:var(--forest);color:var(--cream)}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:4px}
+body{font-family:var(--f);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* bandeau démo */
+.demo{background:var(--forest);color:var(--cream);font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+
+/* en-tête */
+header{background:var(--mint);border-bottom:1px solid rgba(22,54,40,.18)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .stack{font-weight:800;font-size:15px;line-height:.86;letter-spacing:.02em;color:var(--cream);border:2px solid var(--cream);padding:6px 6px 5px;width:44px;text-align:center}
+.logo small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);font-weight:600}
+.logo b{display:block;font-size:17px;color:var(--forest);letter-spacing:.04em}
+nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--forest)}
+nav a{text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px}
+nav a:hover{border-color:var(--forest)}
+.cmd{text-decoration:none;background:var(--forest);color:var(--cream);font-weight:700;font-size:14px;padding:11px 16px;border-radius:2px}
+@media(max-width:860px){nav{display:none}}
+
+/* héros façon post Instagram Moderna */
+.hero{background:var(--mint);color:var(--forest)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:56px 0 0;align-items:end}
+.hero .rule{height:1px;background:rgba(255,244,176,.7);margin-bottom:30px}
+.hero .who{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.hero .who span{display:block;font-weight:500;font-size:10.5px;letter-spacing:.14em;opacity:.9}
+h1{font-size:clamp(44px,6.4vw,88px);line-height:.95;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin:6px 0 26px}
+h1 .c{color:var(--cream)}
+.hero p.lead{font-size:18px;line-height:1.5;max-width:520px;color:var(--forest);font-weight:500}
+.hero .row{display:flex;gap:22px;align-items:center;margin:30px 0 56px;flex-wrap:wrap}
+.hero .row .scroll{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.facade{position:relative;align-self:stretch;display:flex;align-items:flex-end}
+.facade figure{width:100%;border:10px solid var(--paper);border-bottom:0;background:var(--paper)}
+.facade img{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 60%}
+.facade figcaption{font-size:12px;padding:9px 2px 12px;color:#4b5c52;display:flex;justify-content:space-between}
+.hours{display:flex;gap:28px;font-size:14px;padding-bottom:56px;flex-wrap:wrap}
+.hours div b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-bottom:3px}
+.open{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.open i{width:9px;height:9px;border-radius:50%;background:var(--forest);box-shadow:0 0 0 3px rgba(255,244,176,.8)}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:34px}
+  .hero .row{margin-bottom:28px}
+  .hours{padding-bottom:26px}
+  .facade figure{border-width:8px}
+}
+
+/* AL PESO */
+.peso{background:var(--butter);padding:90px 0 100px;overflow:hidden}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:.98;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+h2 .g{color:var(--mint-d)}
+.sec-head p{font-size:16.5px;line-height:1.55;max-width:470px;justify-self:end}
+.sec-head p kbd{font-family:var(--mono);font-size:12px;background:var(--paper);border:1px solid rgba(0,0,0,.15);padding:1px 6px;border-radius:3px}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr;gap:16px}.sec-head p{justify-self:start}}
+
+.bench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:start}
+@media(max-width:900px){.bench{grid-template-columns:1fr;gap:34px}}
+.tray{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.tray canvas{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 30px 60px -30px rgba(60,40,0,.45)}
+.tray .lbl{position:absolute;left:14px;top:14px;background:var(--paper);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:2px}
+.tray .hint{position:absolute;right:14px;bottom:14px;font-size:12px;font-weight:600;background:rgba(19,42,31,.86);color:var(--cream);padding:7px 10px;border-radius:2px;transition:opacity .4s}
+.piece{position:fixed;left:0;top:0;z-index:50;touch-action:none;cursor:grab;will-change:transform;filter:drop-shadow(0 6px 4px rgba(50,25,0,.25));pointer-events:none}
+.piece.live{pointer-events:auto}
+.piece.drag{cursor:grabbing;filter:drop-shadow(0 26px 18px rgba(50,25,0,.35))}
+.piece img{display:block;pointer-events:none}
+
+/* balance */
+.scale-col{display:flex;flex-direction:column;gap:30px}
+.scale{position:relative;height:330px}
+.plate{position:absolute;left:50%;top:40px;width:84%;height:150px;transform:translateX(-50%);will-change:transform}
+.plate .disc{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:50%;background:linear-gradient(#f5f6f4,#bfc5c0 55%,#8f9792);box-shadow:inset 0 -3px 6px rgba(0,0,0,.18),0 10px 18px -8px rgba(0,0,0,.35)}
+.plate .paper{position:absolute;left:12%;right:12%;bottom:12px;height:10px;background:#fff;border-radius:50%;opacity:.95}
+.plate .load{position:absolute;inset:0 0 14px 0}
+.plate .load img{position:absolute;filter:drop-shadow(0 3px 3px rgba(40,20,0,.3))}
+.stem{position:absolute;left:50%;top:186px;width:44px;height:24px;transform:translateX(-50%);background:linear-gradient(90deg,#9aa29d,#d8dcd9,#9aa29d)}
+.body{position:absolute;left:4%;right:4%;top:206px;height:118px;background:linear-gradient(#e9ecea,#cfd4d1);border-radius:10px 10px 16px 16px;box-shadow:0 24px 40px -24px rgba(0,0,0,.5),inset 0 2px 0 #fff}
+.lcd{position:absolute;left:7%;top:20px;width:56%;height:74px;background:#1b2a22;border-radius:6px;box-shadow:inset 0 3px 10px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:flex-end;padding:0 16px;gap:8px}
+.lcd span{font-family:var(--mono);font-weight:700;font-size:40px;color:#b7f5cf;text-shadow:0 0 12px rgba(120,240,170,.55);letter-spacing:.04em}
+.lcd em{font-style:normal;font-family:var(--mono);font-size:14px;color:#8fd8ad}
+.lcd .stab{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:10px;color:#6db98c;opacity:0;transition:opacity .2s}
+.lcd .stab.on{opacity:1}
+.keys{position:absolute;right:7%;top:24px;display:grid;grid-template-columns:repeat(2,44px);gap:10px}
+.keys button{height:30px;border-radius:5px;background:linear-gradient(#fbfbfa,#dfe3e0);box-shadow:0 2px 0 #a8afab,inset 0 1px 0 #fff;font-size:11px;font-weight:700;color:var(--forest)}
+.keys button:active{transform:translateY(2px);box-shadow:0 0 0 #a8afab}
+.brand{position:absolute;left:7%;bottom:10px;font-size:10px;font-weight:800;letter-spacing:.2em;color:#7d8782}
+
+/* ticket thermique */
+.ticket{background:#fff;color:#1e1e1e;font-family:var(--mono);font-size:12.5px;line-height:1.55;padding:22px 22px 30px;position:relative;box-shadow:0 22px 40px -26px rgba(60,40,0,.5);max-width:420px;align-self:center;width:100%;
+  -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x}
+.ticket .t-head{text-align:center;border-bottom:1px dashed #999;padding-bottom:10px;margin-bottom:10px}
+.ticket .t-head b{display:block;font-size:15px;letter-spacing:.3em}
+.ticket ul{list-style:none;min-height:60px}
+.ticket li{display:flex;justify-content:space-between;gap:10px;animation:print .35s steps(4)}
+.ticket li.empty{color:#999;justify-content:center}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.ticket .tot{border-top:1px dashed #999;margin-top:10px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700}
+.ticket .note{color:#666;font-size:11px;margin-top:4px}
+.ticket .go{display:block;width:100%;margin-top:16px;background:var(--forest);color:var(--cream);font-family:var(--f);font-weight:700;font-size:14px;padding:12px;border-radius:2px}
+.ticket .go:disabled{opacity:.35;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,240%);visibility:hidden;background:var(--forest);color:var(--cream);padding:13px 18px;border-radius:3px;font-size:14px;z-index:90;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+/* Instagram, en clair */
+.voix{padding:100px 0}
+.voix .grid{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:0;border-top:1px solid #d8d3c3;border-bottom:1px solid #d8d3c3}
+.voix figure{padding:26px 26px 30px;border-right:1px solid #d8d3c3}
+.voix figure:last-child{border-right:0}
+.voix figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.voix figure.tall img{aspect-ratio:3/4.4}
+.voix blockquote{font-size:19px;line-height:1.35;font-weight:600;margin-top:18px;letter-spacing:-.01em}
+.voix cite{display:block;font-style:normal;font-size:12px;color:#6b6b60;margin-top:10px}
+@media(max-width:860px){.voix .grid{grid-template-columns:1fr}.voix figure{border-right:0;border-bottom:1px solid #d8d3c3;padding:22px 0}.voix figure:last-child{border-bottom:0}}
+
+/* apéro & traiteur */
+.apero{background:var(--red);color:#fff;padding:0}
+.apero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;align-items:stretch}
+.apero .ph{min-height:520px;background:url(img/sandwich.webp) center/cover}
+.apero .txt{padding:80px 0 80px 64px}
+.apero h2{color:#fff}
+.apero h2 .y{color:var(--cream)}
+.apero p{font-size:17px;line-height:1.55;max-width:500px;margin:22px 0}
+.apero ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:15px;margin:8px 0 30px}
+.apero ul li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--cream);margin-right:9px;vertical-align:1px}
+.btn-c{display:inline-block;background:var(--cream);color:var(--forest);font-weight:800;padding:14px 20px;border-radius:2px;font-size:15px}
+@media(max-width:860px){.apero .wrap{grid-template-columns:1fr;width:100%}.apero .ph{min-height:420px}.apero .txt{padding:46px 20px 56px}}
+
+/* Mani in pasta */
+.atelier{padding:100px 0;background:var(--mint)}
+.atelier .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.atelier h2{color:var(--forest)}
+.atelier h2 .c{color:var(--cream)}
+.atelier .intro{font-size:16.5px;line-height:1.55;margin:20px 0 30px;max-width:480px}
+.dates{list-style:none;border-top:1.5px solid var(--forest)}
+.dates li{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(22,54,40,.35);position:relative}
+.dates .d{width:54px;height:54px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:21px;color:var(--forest)}
+.dates .m{font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.03em}
+.dates .m small{display:block;font-weight:500;text-transform:none;font-size:13.5px;letter-spacing:0;margin-top:2px}
+.dates .st{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dates li.past{opacity:.45}
+.dates li.full .st{color:var(--red);border:2px solid var(--red);padding:3px 7px;transform:rotate(-6deg);display:inline-block}
+.dates li.next .st button{background:var(--forest);color:var(--cream);padding:10px 14px;font-size:13px;font-weight:700;border-radius:2px;letter-spacing:.02em;text-transform:none}
+.atelier .pp{margin-top:18px;font-size:14px}
+.atelier figure img{width:100%;aspect-ratio:4/5.3;object-fit:cover;border:10px solid var(--paper)}
+.atelier figcaption{font-size:12.5px;margin-top:8px;color:var(--forest)}
+@media(max-width:860px){.atelier .wrap{grid-template-columns:1fr}}
+
+/* venir */
+.venir{padding:90px 0 70px}
+.venir .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;border-top:1.5px solid var(--forest);padding-top:30px}
+.venir h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;color:#5d6a61}
+.venir p,.venir li{font-size:17px;line-height:1.6}
+.venir ul{list-style:none}
+.venir .big{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+@media(max-width:860px){.venir .wrap{grid-template-columns:1fr;gap:28px}}
+footer{background:var(--forest);color:#cfe7d9;font-size:13px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--cream)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital. Aucune commande ni message n'est réellement envoyé.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Moderna, le comptoir à pizza">
+      <span class="stack">MOD<br>ER<br>NA</span>
+      <span><b>MODERNA</b><small>Le comptoir à pizza</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <a href="#al-peso">Al peso</a><a href="#apero">Apéro &amp; traiteur</a><a href="#atelier">Mani in pasta</a><a href="#venir">Venir</a>
+    </nav>
+    <button class="cmd" data-demo="La commande en ligne serait reliée à votre système actuel (UrbanPOS).">Commander</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="rule"></div>
+      <div class="who">Moderna<span>Le comptoir à pizza · Mons</span></div>
+      <h1><span class="c">Pizza al taglio,</span><br>rue d'Havré<br><span class="c">à Mons.</span></h1>
+      <p class="lead">Pizza al taglio, pizza en platine, suppli, panzerotti et schiacciata. Option sans gluten. Sur place, à emporter, et un menu traiteur pour vos événements.</p>
+      <div class="row">
+        <a class="cmd" href="#al-peso">Faire mon plateau</a>
+        <a class="scroll" href="#al-peso">Fais défiler →</a>
+      </div>
+      <div class="hours">
+        <div><b>Aujourd'hui</b><span class="open" id="open"><i></i>Ouvert dès 11h30</span></div>
+        <div><b>Mardi → jeudi</b>11h30 – 18h</div>
+        <div><b>Vendredi, samedi</b>dès 11h30</div>
+      </div>
+    </div>
+    <div class="facade">
+      <figure>
+        <img src="img/facade.webp" alt="La devanture de Moderna, rue d'Havré 37 à Mons" width="361" height="640">
+        <figcaption><span>Rue d'Havré 37, 7000 Mons</span><span>@modernapizzamons</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="peso" id="al-peso">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ici, la pizza<br>se coupe <span class="g">et se pèse.</span></h2>
+      <p>Comme au comptoir : choisissez vos morceaux dans la plaque, posez-les sur la balance, le ticket s'imprime. Un morceau trop grand ? Touchez-le deux fois, on le coupe aux ciseaux.</p>
+    </div>
+    <div class="bench">
+      <div class="tray" id="tray">
+        <canvas id="tc" width="960" height="880" aria-label="La plaque de pizza al taglio du jour, morceaux à attraper"></canvas>
+        <span class="lbl">La plaque du jour</span>
+        <span class="hint" id="hint">Attrapez un morceau ↗</span>
+      </div>
+      <div class="scale-col">
+        <div class="scale" id="scale" aria-live="polite">
+          <div class="plate" id="plate"><div class="disc"></div><div class="paper"></div><div class="load" id="load"></div></div>
+          <div class="stem"></div>
+          <div class="body">
+            <div class="lcd"><span class="stab" id="stab">▸ STABLE</span><span id="grams">0</span><em>g</em></div>
+            <div class="keys"><button id="tare" title="Vider la balance">TARE</button><button id="cut" title="Couper le dernier morceau">✂</button><button id="undo" title="Retirer le dernier morceau">←</button><button id="zero" title="Remettre la plaque">0</button></div>
+            <div class="brand">MODERNA · AL PESO</div>
+          </div>
+        </div>
+        <div class="ticket" id="ticket">
+          <div class="t-head"><b>MODERNA</b>Le comptoir à pizza<br>Rue d'Havré 37 · 7000 Mons<br><span id="tdate"></span></div>
+          <ul id="lines"><li class="empty">— balance vide —</li></ul>
+          <div class="tot"><span>Poids total</span><span id="ttot">0 g</span></div>
+          <div class="note">Prix au poids affiché au comptoir.</div>
+          <button class="go" id="go" disabled>Réserver ce plateau</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="voix">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ce qu'on<br>raconte <span class="g">sur Insta.</span></h2>
+      <p>Les vraies phrases de l'équipe, telles qu'elles sont postées. Le site se nourrit de votre Instagram : pas besoin d'écrire deux fois.</p>
+    </div>
+    <div class="grid">
+      <figure><img src="img/schiacciata.webp" alt="Schiacciata garnie à partager" loading="lazy" width="360" height="640"><blockquote>« La schiacciata à partager ? On valide très, très fort. »</blockquote><cite>Instagram, décembre</cite></figure>
+      <figure class="tall"><img src="img/vai-cazzo.webp" alt="Atelier pizza : un participant étale sa pâte" loading="lazy" width="360" height="640"><blockquote>« Vai cazzo ! »</blockquote><cite>Atelier Mani in pasta</cite></figure>
+      <figure><img src="img/parts.webp" alt="Parts de pizza al taglio sur le comptoir" loading="lazy" width="480" height="640"><blockquote>« Pizza al taglio, pizza platine, suppli, panzerotti, schiacciata, option sans gluten ! »</blockquote><cite>Page Facebook</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="apero" id="apero">
+  <div class="wrap">
+    <div class="ph" role="img" aria-label="Quatre schiacciate garnies tenues à la main sur fond rouge"></div>
+    <div class="txt">
+      <h2>Vos apéros<br><span class="y">de fêtes.</span></h2>
+      <p>Du fait maison, de quoi partager et zéro stress en cuisine. Et un menu traiteur pour tous vos events, du bureau au salon.</p>
+      <ul><li>Mini suppli</li><li>Platines</li><li>Schiacciata géante</li><li>Sans gluten sur demande</li></ul>
+      <button class="btn-c" data-demo="La demande de devis traiteur arriverait directement dans votre boîte mail.">Demander un devis traiteur</button>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <div>
+      <h2>Mani<br><span class="c">in pasta.</span></h2>
+      <p class="intro">Workshop de fabrication artisanale de pizza : on pétrit, on étale, on cuit, et on déguste. Réservation obligatoire, événements privés possibles en soirée ou le dimanche sur demande.</p>
+      <ul class="dates">
+        <li class="past full"><span class="d">13</span><span class="m">Septembre<small>Atelier pizza classica tonda · 11h30 – 14h30</small></span><span class="st">Complet</span></li>
+        <li class="past"><span class="d">8</span><span class="m">Novembre<small>Atelier pizza classica tonda · 11h30 – 14h30</small></span><span class="st">Passé</span></li>
+        <li class="past"><span class="d">22</span><span class="m">Novembre<small>Atelier pizza classica tonda · 11h30 – 14h30</small></span><span class="st">Passé</span></li>
+        <li class="next"><span class="d">20</span><span class="m">Décembre<small>Atelier pizza classica tonda · 11h30 – 14h30</small></span><span class="st"><button data-demo="La réservation de l'atelier serait enregistrée et confirmée par email.">Réserver</button></span></li>
+      </ul>
+      <p class="pp">85 € par personne · à la maison + dégustation · avec Pizza News</p>
+    </div>
+    <figure><img src="img/atelier.webp" alt="Deux pizzaïolos de Moderna font tourner la pâte en riant" loading="lazy" width="480" height="640"><figcaption>Derrière le comptoir, rue d'Havré.</figcaption></figure>
+  </div>
+</section>
+
+<section class="venir" id="venir">
+  <div class="wrap">
+    <div><h3>Adresse</h3><p class="big">Rue d'Havré 37<br>7000 Mons</p></div>
+    <div><h3>Horaires</h3><ul><li>Mardi → jeudi : 11h30 – 18h</li><li>Vendredi, samedi : dès 11h30</li><li>Dimanche, lundi : fermé</li></ul></div>
+    <div><h3>Ailleurs</h3><ul><li>Instagram @modernapizzamons</li><li>Facebook « Moderna, le comptoir à pizza »</li><li>Sur place · à emporter · retrait</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Moderna, le comptoir à pizza · Mons</span><span>Maquette réalisée par <a href="https://jodevdigital.com" rel="noopener">JoDev Digital</a>. Photos : Instagram de Moderna.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const toast=(m)=>{const t=$('#toast');t.textContent=m+' (démo)';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.demo)));
+
+/* horaires du jour */
+(()=>{const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,el=$('#open');
+ const ok=(day>=2&&day<=6);let txt;
+ if(!ok)txt='Fermé aujourd\'hui';else if(h<11.5)txt='Ouvre à 11h30';else if(day<=4&&h>=18)txt='Fermé, à demain 11h30';else txt='Ouvert maintenant';
+ el.lastChild.textContent=txt;})();
+$('#tdate').textContent=new Date().toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'});
+
+/* ---------- son ---------- */
+let AC;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function snip(){try{const c=ac(),t=c.currentTime;for(const dt of [0,.07]){const b=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=2500;const g=c.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(c.destination);s.start(t+dt);}}catch(e){}}
+function beep(){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.value=1860;o.type='square';g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.08,c.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.12);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.13);}catch(e){}}
+function thud(){try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,c.currentTime);o.frequency.exponentialRampToValueAtTime(60,c.currentTime+.12);g.gain.setValueAtTime(.25,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.2);}catch(e){}}
+
+/* ---------- la plaque ---------- */
+const S=2, OY=120, H=440; // canvas = photo x2, recadrée sur la plaque
+const PIECES=[
+ {n:'Margherita',p:[[0,212],[66,204],[96,222],[116,344],[0,358]]},
+ {n:'Pancetta & oignons',p:[[100,203],[200,178],[284,171],[300,298],[150,322],[118,298]]},
+ {n:'Aubergines grillées',p:[[288,168],[420,138],[480,148],[480,250],[402,268],[304,290]]},
+ {n:'Prosciutto cotto',p:[[142,330],[300,300],[400,290],[424,440],[330,480],[182,500],[166,420]]},
+ {n:'Salsiccia',p:[[402,268],[480,250],[480,470],[430,446]]},
+ {n:'Olives & tomates',p:[[0,358],[116,345],[166,420],[172,515],[60,540],[0,545]]}
+];
+const area=p=>Math.abs(p.reduce((a,[x,y],i)=>{const [X,Y]=p[(i+1)%p.length];return a+x*Y-X*y},0)/2);
+const cv=$('#tc'),cx=cv.getContext('2d');const img=new Image();img.src='img/teglia.jpg';
+const taken=new Set();
+function paperFill(poly){const Y=y=>(y-OY)*S;
+  const path=()=>{cx.beginPath();poly.forEach(([x,y],i)=>i?cx.lineTo(x*S,Y(y)):cx.moveTo(x*S,Y(y)));cx.closePath()};
+  cx.save();path();cx.clip();
+  const b=bbox(poly);const g=cx.createLinearGradient(0,Y(b.y),0,Y(b.y+b.h));g.addColorStop(0,'#f1ebdc');g.addColorStop(1,'#ded4bf');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height);
+  // papier imprimé « al taglio » vert, comme le leur
+  cx.save();cx.translate(b.x*S,Y(b.y));cx.rotate(-.18);cx.fillStyle='rgba(70,150,105,.32)';cx.font='800 15px Inter Tight, sans-serif';
+  for(let yy=-40,r=0;yy<b.h*S+60;yy+=74,r++)for(let xx=-80;xx<b.w*S+80;xx+=170)cx.fillText('AL TAGLIO',xx+(r%2?85:0),yy);cx.restore();
+  // traces de cuisson : huile, miettes
+  let seed=Math.round(b.x*7+b.y*13);const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  for(let k=0;k<5;k++){const x=(b.x+rnd()*b.w)*S,y=Y(b.y+rnd()*b.h),r=10+rnd()*28;const og=cx.createRadialGradient(x,y,0,x,y,r);og.addColorStop(0,'rgba(200,120,30,.22)');og.addColorStop(1,'rgba(200,120,30,0)');cx.fillStyle=og;cx.fillRect(x-r,y-r,r*2,r*2)}
+  for(let k=0;k<40;k++){cx.fillStyle=`rgba(${150+rnd()*60|0},${80+rnd()*40|0},30,${.35+rnd()*.4})`;cx.beginPath();cx.arc((b.x+rnd()*b.w)*S,Y(b.y+rnd()*b.h),1+rnd()*2.6,0,7);cx.fill()}
+  cx.restore();
+  cx.save();path();cx.shadowColor='rgba(60,30,0,.35)';cx.shadowBlur=8;cx.strokeStyle='rgba(110,60,15,.35)';cx.lineWidth=2;cx.stroke();cx.restore();
+}
+const bbox=p=>{const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]);const x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}};
+const base=()=>cx.drawImage(img,0,OY,480,H,0,0,cv.width,cv.height);
+function clipDraw(poly){cx.save();cx.beginPath();poly.forEach(([x,y],i)=>i?cx.lineTo(x*S,(y-OY)*S):cx.moveTo(x*S,(y-OY)*S));cx.closePath();cx.clip();base();cx.restore()}
+function draw(){base();PIECES.forEach((pc,i)=>{if(taken.has(i))paperFill(pc.p)});PIECES.forEach((pc,i)=>{if(!taken.has(i))clipDraw(pc.p)})}
+img.onload=draw;
+
+function cutImage(poly){const b=bbox(poly),c=document.createElement('canvas');c.width=b.w*S;c.height=b.h*S;const k=c.getContext('2d');k.beginPath();poly.forEach(([x,y],i)=>{const X=(x-b.x)*S,Y=(y-b.y)*S;i?k.lineTo(X,Y):k.moveTo(X,Y)});k.closePath();k.clip();k.drawImage(img,-b.x*S,-b.y*S,480*S,640*S);
+  // bord de croûte légèrement doré
+  k.lineWidth=5;k.strokeStyle='rgba(150,80,20,.35)';k.stroke();return {url:c.toDataURL('image/png'),b}}
+const inPoly=(x,y,p)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))r=!r}return r};
+
+/* ---------- morceau en main : ressort + inertie ---------- */
+let held=null;
+function grab(poly,name,e,fromRect){
+  const {url,b}=cutImage(poly);const r=cv.getBoundingClientRect(),sc=r.width/480;const by=b.y-OY;
+  const el=document.createElement('div');el.className='piece live drag';const im=new Image();im.src=url;im.style.width=b.w*sc+'px';el.appendChild(im);document.body.appendChild(el);
+  const x0=fromRect?fromRect.x:r.left+b.x*sc,y0=fromRect?fromRect.y:r.top+by*sc;
+  held={el,poly,name,g:Math.max(18,Math.round(area(poly)/215)),w:b.w*sc,h:b.h*sc,x:x0,y:y0,vx:0,vy:0,rot:0,ox:e.clientX-x0,oy:e.clientY-y0,tx:x0,ty:y0,lift:1};
+  $('#hint').style.opacity=0;
+}
+function step(){
+  if(held){const h=held;const ax=(h.tx-h.x)*.28,ay=(h.ty-h.y)*.28;h.vx=(h.vx+ax)*.62;h.vy=(h.vy+ay)*.62;h.x+=h.vx;h.y+=h.vy;
+    h.rot+=((Math.max(-18,Math.min(18,h.vx*1.4)))-h.rot)*.2;h.lift+=(1.06-h.lift)*.2;
+    h.el.style.transform=`translate(${h.x}px,${h.y}px) rotate(${h.rot}deg) scale(${h.lift})`;
+    const pr=$('#plate').getBoundingClientRect();const cxp=h.x+h.w/2,cyp=h.y+h.h/2;const over=cxp>pr.left&&cxp<pr.right&&cyp>pr.top-80&&cyp<pr.bottom+40;$('#plate').style.outline=over?'2px dashed rgba(22,54,40,.4)':'none';h.over=over}
+  // plateau : ressort amorti
+  P.v+=((P.target-P.y)*.12);P.v*=.8;P.y+=P.v;$('#plate').style.transform=`translateX(-50%) translateY(${P.y}px)`;
+  // afficheur qui se stabilise
+  if(Math.abs(P.v)>.05||Math.abs(P.target-P.y)>.2){const jitter=Math.round((P.y/P.target||0)*W+(Math.random()-.5)*6*Math.min(1,Math.abs(P.v)));$('#grams').textContent=Math.max(0,P.target?jitter:0);$('#stab').classList.remove('on');P.settled=false}
+  else if(!P.settled){P.settled=true;$('#grams').textContent=W;if(W){$('#stab').classList.add('on');beep()}}
+  requestAnimationFrame(step)}
+const P={y:0,v:0,target:0,settled:true};let W=0;const load=[];
+requestAnimationFrame(step);
+
+function drop(){const h=held;held=null;$('#plate').style.outline='none';h.el.classList.remove('drag');
+  if(h.over){h.el.remove();addToPlate(h)}
+  else{ // retour à sa place dans la plaque
+    h.el.remove();const i=PIECES.findIndex(p=>p.poly===h.poly||p.p===h.poly);if(h.idx!=null)taken.delete(h.idx);draw();}
+}
+function addToPlate(h){load.push(h);W=load.reduce((a,b)=>a+b.g,0);P.target=Math.min(26,W/18);P.v+=4;thud();renderPlate();renderTicket()}
+function renderPlate(){const L=$('#load');L.innerHTML='';const pw=L.getBoundingClientRect().width;
+  load.forEach((h,i)=>{const {url,b}=cutImage(h.poly);const im=new Image();im.src=url;const w=Math.min(pw*.42,b.w*.62);im.style.width=w+'px';
+    const ph=b.h*(w/b.w);im.style.left=(pw*.5-w/2+((i%3)-1)*pw*.18)+'px';im.style.top=(150-14-ph-Math.floor(i/3)*16-4)+'px';im.style.transform=`rotate(${(i*37%20)-10}deg)`;im.title=h.name+' · '+h.g+' g';L.appendChild(im)})}
+function renderTicket(){const L=$('#lines');L.innerHTML='';if(!load.length){L.innerHTML='<li class="empty">— balance vide —</li>'}
+  load.forEach(h=>{const li=document.createElement('li');li.innerHTML=`<span>${h.name}</span><span>${h.g} g</span>`;L.appendChild(li)});
+  $('#ttot').textContent=W+' g';$('#go').disabled=!load.length}
+
+/* pointeur sur la plaque */
+let tapT=0,tapI=-1;
+cv.addEventListener('pointerdown',e=>{if(!img.complete)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*480/r.width,y=(e.clientY-r.top)*H/r.height+OY;
+  const i=PIECES.findIndex((p,k)=>!taken.has(k)&&inPoly(x,y,p.p));if(i<0)return;e.preventDefault();
+  const now=performance.now();if(tapI===i&&now-tapT<330){splitPiece(i);tapI=-1;return}tapI=i;tapT=now;
+  taken.add(i);draw();grab(PIECES[i].p,PIECES[i].n,e);held.idx=i;cv.setPointerCapture(e.pointerId);
+  held.tx=e.clientX-held.ox;held.ty=e.clientY-held.oy});
+cv.addEventListener('pointermove',e=>{if(held){held.tx=e.clientX-held.ox;held.ty=e.clientY-held.oy}});
+const up=()=>{if(held)drop()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.style.touchAction='none';
+
+/* ciseaux : coupe un morceau en deux, le long de sa largeur */
+function splitPoly(poly){const b=bbox(poly),m=b.x+b.w/2;const L=[],R=[];
+  for(let i=0;i<poly.length;i++){const a=poly[i],c=poly[(i+1)%poly.length];(a[0]<=m?L:R).push(a);
+    if((a[0]-m)*(c[0]-m)<0){const t=(m-a[0])/(c[0]-a[0]);const p=[m,a[1]+t*(c[1]-a[1])];L.push(p);R.push(p)}}
+  return [L,R]}
+function splitPiece(i){const pc=PIECES[i];const [a,b]=splitPoly(pc.p);snip();
+  PIECES.splice(i,1,{n:pc.n+' ½',p:a},{n:pc.n+' ½',p:b});const nt=new Set();taken.forEach(k=>nt.add(k>i?k+1:k));taken.clear();nt.forEach(k=>taken.add(k));
+  draw();// trait de ciseaux
+  const bb=bbox(pc.p),m=(bb.x+bb.w/2)*S;cx.save();cx.strokeStyle='rgba(255,255,255,.9)';cx.setLineDash([10,8]);cx.lineWidth=3;cx.beginPath();cx.moveTo(m,(bb.y-OY)*S);cx.lineTo(m,(bb.y+bb.h-OY)*S);cx.stroke();cx.restore();setTimeout(draw,600)}
+
+$('#cut').addEventListener('click',()=>{if(!load.length){toast('Posez d\'abord un morceau sur la balance');return}const h=load.pop();const [a,b]=splitPoly(h.poly);snip();
+  load.push({...h,poly:a,name:h.name.replace(/ ½$/,'')+' ½',g:Math.round(h.g/2)});const back=PIECES.findIndex(p=>p.p===h.poly);
+  PIECES.push({n:h.name.replace(/ ½$/,'')+' ½',p:b});taken.delete(PIECES.length-1);W=load.reduce((x,y)=>x+y.g,0);P.target=Math.min(26,W/18);P.v-=2;draw();renderPlate();renderTicket()});
+$('#undo').addEventListener('click',()=>{const h=load.pop();if(!h)return;const i=PIECES.findIndex(p=>p.p===h.poly);if(i>=0)taken.delete(i);else PIECES.push({n:h.name,p:h.poly});W=load.reduce((x,y)=>x+y.g,0);P.target=Math.min(26,W/18);draw();renderPlate();renderTicket()});
+$('#tare').addEventListener('click',()=>{while(load.length){const h=load.pop();const i=PIECES.findIndex(p=>p.p===h.poly);if(i>=0)taken.delete(i);else PIECES.push({n:h.name,p:h.poly})}W=0;P.target=0;draw();renderPlate();renderTicket()});
+$('#zero').addEventListener('click',()=>{location.hash='';location.reload()});
+$('#go').addEventListener('click',()=>toast(`Plateau de ${W} g réservé, à retirer rue d'Havré`));
+addEventListener('resize',renderPlate);
+})();
+</script>
+</body>
+</html>

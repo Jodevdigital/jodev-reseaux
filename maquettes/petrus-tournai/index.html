@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bistro Petrus · Brasserie et pizzeria sur la Grand-Place de Tournai (maquette)</title>
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;800&family=Kalam:wght@300;400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0d0d0d; --ardoise:#26292b; --or:#f2a20c; --or-fonce:#b9760a; --brique:#9a3b2c; --rouge:#c8102e;
+  --carrelage:#f6f4ef; --joint:#dcd8cf; --texte:#1b1b1b; --gris:#6d6a64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--texte);background:var(--carrelage);line-height:1.55;font-size:17px;overflow-x:hidden}
+::selection{background:var(--or);color:var(--noir)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:4px}
+html{scrollbar-color:var(--or) var(--noir)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* --- le carrelage métro du bistro --- */
+.carrelage{
+  background-color:var(--carrelage);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cg fill='none' stroke='%23d6d1c6' stroke-width='2'%3E%3Cpath d='M0 1H120M0 31H120M1 1V31M61 31V61'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.55'%3E%3Crect x='4' y='4' width='54' height='4' rx='2'/%3E%3Crect x='64' y='34' width='54' height='4' rx='2'/%3E%3Crect x='-56' y='34' width='54' height='4' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 60px;
+}
+
+/* --- en-tête : l'enseigne noire --- */
+header{position:relative;background:var(--noir);color:#fff;z-index:5}
+.barre{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 24px}
+.barre img{height:62px;width:auto}
+.barre nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.barre nav a{text-decoration:none;color:#e9e6df}
+.barre nav a:hover{color:var(--or)}
+.barre .resa{background:var(--or);color:var(--noir);padding:9px 16px;border-radius:3px;font-weight:800}
+.barre .resa:hover{color:var(--noir);background:#ffb52e}
+@media(max-width:760px){.barre nav a:not(.resa){display:none}.barre img{height:48px}}
+
+/* --- ouverture : le mur, l'enseigne, la façade --- */
+.ouverture{padding:64px 24px 0}
+.ouverture .grille{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.ouverture h1{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(38px,5.6vw,74px);line-height:1.02;color:var(--noir);letter-spacing:-.01em}
+.ouverture h1 em{font-style:normal;color:var(--brique)}
+.ouverture p.chapo{margin-top:22px;font-size:19px;max-width:520px;color:#34322e}
+.ouverture .liens{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:3px;border:2px solid var(--noir)}
+.btn.plein{background:var(--noir);color:#fff}
+.btn.plein:hover{background:var(--brique);border-color:var(--brique)}
+.btn.creux:hover{background:var(--noir);color:#fff}
+.adresse-mini{font-size:14px;color:var(--gris);margin-left:6px}
+.facade{position:relative;justify-self:end;width:min(100%,520px)}
+.facade img{width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:center 30%;border:10px solid #fff;box-shadow:0 1px 0 var(--joint),0 22px 40px -18px rgba(0,0,0,.45)}
+.facade figcaption{position:absolute;left:-28px;bottom:34px;background:var(--noir);color:#fff;font-size:13px;padding:8px 12px;letter-spacing:.02em}
+.facade figcaption b{color:var(--or)}
+.bande-noire{margin-top:64px;background:var(--noir);color:#e9e6df}
+.bande-noire .in{max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:8px 36px;font-size:15px}
+.bande-noire b{color:var(--or);font-weight:600}
+@media(max-width:860px){.ouverture .grille{grid-template-columns:1fr;gap:36px}.facade{justify-self:start}.facade figcaption{left:12px}}
+
+/* --- les moules : la cocotte --- */
+.moules{background:var(--noir);color:#f1eee8;padding:90px 24px 100px;position:relative}
+.moules .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:start}
+.moules h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.02;color:var(--or)}
+.moules .intro{margin:18px 0 26px;color:#cfcac0;max-width:330px}
+.chevalet{position:relative;width:100%;max-width:330px}
+.chevalet img{width:100%;border-radius:2px}
+.chevalet .ligne{position:absolute;left:12%;width:76%;height:9%;background:transparent;border:0;border-radius:40px}
+.chevalet .ligne span{position:absolute;inset:0;opacity:0}
+.chevalet svg.craie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chevalet .aide{margin-top:12px;font-family:Kalam,cursive;font-size:18px;color:#d9d4c9}
+.scene{position:relative}
+.scene canvas{display:block;width:100%;height:auto;border-radius:4px;touch-action:pan-y;cursor:grab;background:#111}
+.scene canvas.prise{cursor:grabbing}
+.scene .note{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-top:16px}
+.scene .choix{font-family:Kalam,cursive;font-size:clamp(22px,2.4vw,30px);color:#fff}
+.scene .choix b{color:var(--or);font-weight:700}
+.scene .geste{font-size:14px;color:#a9a397}
+.scene .commande{margin-top:22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.scene .commande button{background:var(--or);border:0;color:var(--noir);font-weight:800;padding:13px 20px;border-radius:3px}
+.scene .commande button:hover{background:#ffb52e}
+.scene .commande small{color:#a9a397}
+@media(max-width:900px){.moules .in{grid-template-columns:1fr}.chevalet{max-width:300px}}
+
+/* --- l'ardoise du jour --- */
+.ardoise-jour{padding:96px 24px}
+.ardoise-jour .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.ardoise-jour h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05;color:var(--noir)}
+.ardoise-jour .sous{margin:14px 0 30px;max-width:520px;color:#3c3a35}
+.tableau{position:relative;background:var(--ardoise);border:14px solid #1a1a1a;border-radius:3px;padding:34px 34px 40px;box-shadow:0 26px 40px -24px rgba(0,0,0,.6);overflow:hidden}
+.tableau::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(255,255,255,.05),transparent 55%);pointer-events:none}
+.tableau .logo-craie{display:block;margin:0 auto 14px;width:120px;opacity:.82;filter:grayscale(.15) contrast(.95)}
+.tableau h3{font-family:Kalam,cursive;font-weight:400;color:#f3efe6;text-align:center;font-size:30px;margin-bottom:20px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+.tableau ul{list-style:none}
+.tableau li button{width:100%;display:flex;gap:12px;align-items:baseline;background:none;border:0;color:#ece8de;font-family:Kalam,cursive;font-size:clamp(20px,2.1vw,26px);font-weight:300;text-align:left;padding:6px 6px;border-radius:30px;position:relative;text-shadow:0 0 1px rgba(255,255,255,.5)}
+.tableau li button::before{content:"*";color:#d7d2c6}
+.tableau li button:hover,.tableau li button[aria-pressed="true"]{color:#fff}
+.tableau li button[aria-pressed="true"]::after{content:"";position:absolute;left:-4px;right:-4px;top:4px;bottom:0;border:2px solid rgba(242,162,12,.85);border-radius:50% 45% 48% 52%/60% 50% 55% 45%;transform:rotate(-1.2deg)}
+.tableau .pied{margin-top:22px;font-family:Kalam,cursive;color:#bdb7aa;font-size:18px;text-align:right}
+.corde{position:sticky;top:30px;height:640px}
+.corde .clou{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c9890 40%,#55524d);box-shadow:0 2px 3px rgba(0,0,0,.35);z-index:3}
+.corde .pendu{position:absolute;left:50%;top:9px;width:0;height:0;transform-origin:0 0}
+.corde .ficelle{position:absolute;left:-1px;top:0;width:2px;height:70px;background:linear-gradient(#8b6d48,#6f5638)}
+.corde .photo{position:absolute;left:-190px;top:66px;width:380px;background:#fff;padding:12px 12px 46px;box-shadow:0 30px 40px -24px rgba(0,0,0,.55)}
+.corde .photo img{width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover}
+.corde .photo p{position:absolute;left:14px;right:14px;bottom:10px;font-family:Kalam,cursive;font-size:21px;color:#2a2622;text-align:center}
+.corde .pince{position:absolute;left:-9px;top:52px;width:18px;height:40px;background:linear-gradient(90deg,#c69c62,#e2bd84 50%,#b88c54);border-radius:3px;box-shadow:0 2px 2px rgba(0,0,0,.3);z-index:2}
+.corde .pince::after{content:"";position:absolute;left:3px;right:3px;top:16px;height:6px;background:#8d8a84;border-radius:2px}
+@media(max-width:900px){.ardoise-jour .in{grid-template-columns:1fr}.corde{height:560px}.corde .photo{width:300px;left:-150px}}
+
+/* --- pizzas --- */
+.pizzas{background:#fff;padding:96px 24px;border-top:1px solid var(--joint);border-bottom:1px solid var(--joint)}
+.pizzas .in{max-width:1240px;margin:0 auto}
+.pizzas header.titre{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:36px;background:none;color:inherit}
+.pizzas h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05}
+.pizzas header p{max-width:460px;color:#3c3a35}
+.pizzas .rang{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;align-items:start}
+.pizzas figure img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.pizzas figure:nth-child(2){margin-top:70px}
+.pizzas figure:nth-child(3){margin-top:22px}
+.pizzas figcaption{margin-top:10px;font-size:15px;color:#4a4740}
+.pizzas figcaption b{font-weight:800;color:var(--noir)}
+@media(max-width:760px){.pizzas .rang{grid-template-columns:1fr 1fr}.pizzas figure:first-child{grid-column:1/-1}.pizzas figure:nth-child(2){margin-top:0}}
+
+/* --- jeudi Bellini --- */
+.bellini{background:#f7e9c8;padding:34px 24px;border-bottom:1px solid #e6d3a5}
+.bellini .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.bellini .script{font-family:"Kaushan Script",cursive;font-size:clamp(30px,4vw,46px);color:#2a1f14}
+.bellini .gros{font-family:"Alfa Slab One",serif;font-size:clamp(30px,4vw,46px);letter-spacing:.04em;color:#fff;-webkit-text-stroke:2px #2a1f14}
+.bellini p{color:#4a3a20;max-width:420px}
+
+/* --- réservation : le set de table --- */
+.reserver{padding:96px 24px 110px}
+.reserver .in{max-width:1240px;margin:0 auto}
+.reserver h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05}
+.reserver .sous{margin:12px 0 34px;max-width:560px;color:#3c3a35}
+.set{position:relative;border-radius:6px;padding:28px;background:#efe2c9;background-image:linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:9px 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 26px 40px -26px rgba(0,0,0,.5)}
+.set .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.nappe{position:relative;min-height:330px;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(90deg,#141414 0 22px,#f4f1ea 22px 30px,#141414 30px 38px,#f4f1ea 38px 62px,#141414 62px 70px,#f4f1ea 70px 118px);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.nappe svg{position:absolute;inset:0;width:100%;height:100%}
+.nappe .compte{position:absolute;left:14px;top:12px;background:var(--noir);color:#fff;font-weight:800;font-size:14px;padding:6px 10px;border-radius:3px}
+.ticket{background:#fffdf8;padding:22px 22px 26px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 16px 26px -18px rgba(0,0,0,.4);position:relative}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px 0,#fffdf8 6px,transparent 6.5px) 0 0/12px 10px repeat-x}
+.ticket h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;margin-bottom:14px}
+.ticket label{display:block;font-size:13px;font-weight:600;color:var(--gris);margin-top:12px}
+.ticket input,.ticket select{width:100%;margin-top:4px;padding:10px 0;border:0;border-bottom:1.5px dashed #b9b3a7;background:transparent;font-family:Kalam,cursive;font-size:22px;color:#1c1c1c;border-radius:0}
+.ticket input:focus,.ticket select:focus{outline:none;border-bottom-color:var(--or)}
+.couverts{display:flex;align-items:center;gap:14px;margin-top:8px}
+.couverts button{width:42px;height:42px;border-radius:50%;border:2px solid var(--noir);background:#fff;font-size:22px;font-weight:800;line-height:1}
+.couverts button:hover{background:var(--noir);color:#fff}
+.couverts output{font-family:Kalam,cursive;font-size:30px;min-width:30px;text-align:center}
+.ticket .envoyer{margin-top:22px;width:100%;background:var(--noir);color:#fff;border:0;padding:15px;font-weight:800;border-radius:3px}
+.ticket .envoyer:hover{background:var(--brique)}
+.ticket .mention{margin-top:10px;font-size:12.5px;color:var(--gris)}
+@media(max-width:860px){.set .grid{grid-template-columns:1fr}.nappe{min-height:260px}}
+
+/* --- venir --- */
+.venir{background:var(--noir);color:#e9e6df;padding:80px 24px 40px}
+.venir .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.venir img.logo{width:220px}
+.venir h4{color:var(--or);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.venir a{color:#fff}
+.venir .bas{max-width:1240px;margin:56px auto 0;padding-top:18px;border-top:1px solid #2b2b2b;font-size:13px;color:#8d887e;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.venir .in{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,240%);visibility:hidden;background:var(--noir);color:#fff;padding:14px 18px;border-radius:4px;font-size:15px;max-width:min(92vw,480px);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility .35s;z-index:50;border-left:4px solid var(--or)}
+.toast.vu{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barre">
+    <a href="#" aria-label="Bistro Petrus, accueil"><img src="img/logo.jpg" alt="Bistro Petrus" width="634" height="416"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#moules">Les moules</a>
+      <a href="#ardoise">L'ardoise</a>
+      <a href="#pizzas">Pizzas</a>
+      <a href="#venir">Nous trouver</a>
+      <a href="#reserver" class="resa">Réserver une table</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ouverture carrelage">
+  <div class="grille">
+    <div>
+      <h1>Le Petrus, <em>sur la Grand-Place de Tournai.</em></h1>
+      <p class="chapo">Brasserie, pizzeria et cuisine italienne. Ici, c'est l'ardoise du jour, les pâtes aux fruits de mer, les pizzas qui sortent du four et, quand la saison est là, les moules en cocotte avec leurs frites.</p>
+      <div class="liens">
+        <a class="btn plein" href="#reserver">Réserver une table</a>
+        <a class="btn creux" href="#ardoise">Voir l'ardoise</a>
+      </div>
+    </div>
+    <figure class="facade">
+      <img src="img/facade.jpg" alt="La façade en briques de la Brasserie Petrus, avec son enseigne rouge, sur la Grand-Place de Tournai" width="720" height="720">
+      <figcaption><b>21</b> Grand-Place · Tournai</figcaption>
+    </figure>
+  </div>
+  <div class="bande-noire">
+    <div class="in">
+      <span><b>Brasserie</b> · cuisine française</span>
+      <span><b>Pizzeria</b> · cuisine italienne</span>
+      <span><b>Moules</b> en saison</span>
+      <span><b>Le jeudi</b> · Bellini</span>
+    </div>
+  </div>
+</section>
+
+<section class="moules" id="moules" aria-labelledby="t-moules">
+  <div class="in">
+    <div>
+      <h2 id="t-moules">Les moules sont là.</h2>
+      <p class="intro">C'est ce qu'annonce le chevalet devant la porte. Choisissez votre préparation sur l'ardoise, puis soulevez le couvercle.</p>
+      <div class="chevalet" id="chevalet">
+        <img src="img/ardoise-moules.jpg" alt="Le chevalet du Petrus : Les moules sont là, marinières 18 €, vin blanc 19 €, crème à l'ail 20 €, roquefort 20 €" width="720" height="620">
+        <svg class="craie" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="cercle-craie" d="" fill="none" stroke="#f2a20c" stroke-width=".7" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>
+        <button class="ligne" style="top:29.4%" data-prep="Marinières" data-prix="18 €" aria-pressed="true"><span>Marinières, 18 €</span></button>
+        <button class="ligne" style="top:41.5%" data-prep="Vin blanc" data-prix="19 €" aria-pressed="false"><span>Vin blanc, 19 €</span></button>
+        <button class="ligne" style="top:53.6%" data-prep="Crème à l'ail" data-prix="20 €" aria-pressed="false"><span>Crème à l'ail, 20 €</span></button>
+        <button class="ligne" style="top:64.9%" data-prep="Roquefort" data-prix="20 €" aria-pressed="false"><span>Roquefort, 20 €</span></button>
+      </div>
+    </div>
+    <div class="scene">
+      <canvas id="cocotte" width="1050" height="900" aria-label="Une cocotte de moules et ses frites. Faites glisser le couvercle pour l'ouvrir."></canvas>
+      <div class="note">
+        <p class="choix" id="choix">Moules <b>marinières</b> · 18 €</p>
+        <p class="geste">Attrapez le couvercle et tirez-le vers le haut.</p>
+      </div>
+      <div class="commande">
+        <button type="button" data-demo="Démo : sur le vrai site, la cocotte choisie s'ajoute à votre réservation.">Je la réserve pour ma table</button>
+        <small>Servies avec frites, en saison.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ardoise-jour carrelage" id="ardoise" aria-labelledby="t-ardoise">
+  <div class="in">
+    <div>
+      <h2 id="t-ardoise">L'ardoise change souvent.</h2>
+      <p class="sous">Voici des plats qui y sont passés. Touchez une ligne : la photo se pend au clou.</p>
+      <div class="tableau">
+        <img class="logo-craie" src="img/logo.png" alt="" width="634" height="416">
+        <h3>Suggestions du jour</h3>
+        <ul id="plats">
+          <li><button aria-pressed="true" data-img="saumon" data-nom="Filet de saumon, béarnaise">Filet de saumon, béarnaise</button></li>
+          <li><button aria-pressed="false" data-img="farfadelle" data-nom="Farfadelle aux fruits de mer">Farfadelle aux fruits de mer</button></li>
+          <li><button aria-pressed="false" data-img="turbotin" data-nom="Poisson rôti aux pleurotes">Poisson rôti aux pleurotes</button></li>
+          <li><button aria-pressed="false" data-img="spaghetti" data-nom="Spaghetti aux fruits de mer">Spaghetti aux fruits de mer</button></li>
+          <li><button aria-pressed="false" data-img="vongole" data-nom="Spaghetti alle vongole">Spaghetti alle vongole</button></li>
+          <li><button aria-pressed="false" data-img="cote" data-nom="Côte à l'os et sa salade">Côte à l'os et sa salade</button></li>
+          <li><button aria-pressed="false" data-img="poisson" data-nom="Filet grillé, tomates et olives">Filet grillé, tomates et olives</button></li>
+        </ul>
+        <p class="pied">Les prix sont sur l'ardoise, au comptoir.</p>
+      </div>
+    </div>
+    <div class="corde" id="corde" aria-live="polite">
+      <span class="clou"></span>
+      <div class="pendu" id="pendu">
+        <span class="ficelle"></span>
+        <span class="pince"></span>
+        <figure class="photo"><img id="photo-pendue" src="img/saumon.jpg" alt="Filet de saumon, béarnaise" width="1190" height="1400"><p id="nom-pendu">Filet de saumon, béarnaise</p></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pizzas" id="pizzas" aria-labelledby="t-pizzas">
+  <div class="in">
+    <header class="titre">
+      <h2 id="t-pizzas">Et des pizzas, bien sûr.</h2>
+      <p>Pâte cuite au four, bords tachetés, garnies généreusement. Le Petrus est aussi une pizzeria, à table ou pour un repas entre amis.</p>
+    </header>
+    <div class="rang">
+      <figure><img src="img/pizza1.jpg" alt="Pizza jambon, artichauts, champignons et olives noires" width="960" height="822" loading="lazy"><figcaption><b>Jambon, artichauts, olives.</b> La classique de la maison.</figcaption></figure>
+      <figure><img src="img/pizza2.jpg" alt="Pizza aux légumes grillés, courgettes, poivrons et olives" width="845" height="960" loading="lazy"><figcaption><b>Légumes grillés.</b> Courgettes, poivrons, oignons rouges.</figcaption></figure>
+      <figure><img src="img/coeur.jpg" alt="Une pizza en forme de cœur" width="750" height="562" loading="lazy"><figcaption><b>À la Saint-Valentin,</b> la pizza prend la forme d'un cœur.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bellini" aria-label="Le jeudi Bellini">
+  <div class="in">
+    <span class="script">Jeudi</span><span class="gros">BELLINI</span>
+    <p>Le jeudi, l'apéritif du Petrus, c'est le Bellini. Une bonne raison de passer en fin de journée.</p>
+  </div>
+</section>
+
+<section class="reserver carrelage" id="reserver" aria-labelledby="t-resa">
+  <div class="in">
+    <h2 id="t-resa">Réservez votre table.</h2>
+    <p class="sous">Mettez le couvert pour votre groupe sur notre set de table rayé, puis remplissez le bon. Le restaurant vous confirme par email.</p>
+    <div class="set">
+      <div class="grid">
+        <div class="nappe" id="nappe" aria-hidden="true"><svg id="couverts-svg" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet"></svg><span class="compte" id="compte">2 couverts</span></div>
+        <form class="ticket" id="form-resa" novalidate>
+          <h3>Bon de réservation</h3>
+          <label for="nom">À quel nom ?</label>
+          <input id="nom" name="nom" autocomplete="name" placeholder="Votre nom">
+          <label for="date">Quel jour ?</label>
+          <input id="date" name="date" type="date">
+          <label for="heure">À quelle heure ?</label>
+          <select id="heure" name="heure"><option>12h00</option><option>12h30</option><option>13h00</option><option>18h30</option><option selected>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option></select>
+          <label>Combien de couverts ?</label>
+          <div class="couverts"><button type="button" id="moins" aria-label="Un couvert de moins">−</button><output id="nb" aria-live="polite">2</output><button type="button" id="plus" aria-label="Un couvert de plus">+</button></div>
+          <label for="mail">Votre email, pour la confirmation</label>
+          <input id="mail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.be">
+          <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="envoyer" type="submit">Envoyer ma demande</button>
+          <p class="mention">Vos données servent uniquement à traiter votre réservation.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="venir" id="venir">
+  <div class="in">
+    <div><img class="logo" src="img/logo.jpg" alt="Bistro Petrus" width="634" height="416"></div>
+    <div>
+      <h4>Adresse</h4>
+      <p>21 Grand-Place<br>7500 Tournai, Belgique</p>
+      <p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=21+Grand-Place+7500+Tournai" rel="noopener" target="_blank">Ouvrir l'itinéraire</a></p>
+    </div>
+    <div>
+      <h4>Nous suivre</h4>
+      <p>Les suggestions du jour et les soirées sont publiées sur notre page Facebook.</p>
+    </div>
+  </div>
+  <div class="bas"><span>© Bistro Petrus · MANEL SRL · Tournai</span><span>Maquette réalisée par JoDev Digital</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toastEl = document.getElementById('toast'); let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('vu');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('vu'),3600);}
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.demo)));
+
+/* ---------- son ---------- */
+let ac=null;
+function audio(){ if(!ac){ try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+function clink(force=1){
+  const a=audio(); if(!a) return; const t=a.currentTime;
+  const g=a.createGain(); g.gain.value=0; g.connect(a.destination);
+  [[1180,1],[2710,.55],[4090,.32],[5620,.18]].forEach(([f,v])=>{
+    const o=a.createOscillator(); o.type='sine'; o.frequency.value=f*(1+Math.random()*.01);
+    const og=a.createGain(); og.gain.setValueAtTime(0,t); og.gain.linearRampToValueAtTime(.16*v*force,t+.004); og.gain.exponentialRampToValueAtTime(.0001,t+.5+.3*v);
+    o.connect(og); og.connect(a.destination); o.start(t); o.stop(t+1);
+  });
+}
+function souffle(){
+  const a=audio(); if(!a) return; const t=a.currentTime, d=1.4;
+  const buf=a.createBuffer(1,a.sampleRate*d,a.sampleRate); const ch=buf.getChannelData(0);
+  for(let i=0;i<ch.length;i++) ch[i]=(Math.random()*2-1);
+  const s=a.createBufferSource(); s.buffer=buf;
+  const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2600; f.Q.value=.6;
+  const g=a.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.08); g.gain.exponentialRampToValueAtTime(.001,t+d);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+}
+function craie(){
+  const a=audio(); if(!a) return; const t=a.currentTime, d=.35;
+  const buf=a.createBuffer(1,a.sampleRate*d,a.sampleRate); const ch=buf.getChannelData(0);
+  for(let i=0;i<ch.length;i++){ const e=Math.sin(i/ch.length*Math.PI); ch[i]=(Math.random()*2-1)*e*(.6+.4*Math.sin(i/90)); }
+  const s=a.createBufferSource(); s.buffer=buf; const f=a.createBiquadFilter(); f.type='highpass'; f.frequency.value=3200;
+  const g=a.createGain(); g.gain.value=.05; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+}
+
+/* ---------- la cocotte ---------- */
+const cv=document.getElementById('cocotte'), cx=cv.getContext('2d');
+const W=cv.width, H=cv.height;
+const photo=new Image(); photo.src='img/moules.jpg';
+const CROP_Y=300;               // portion de la photo affichée
+const POT={x:702,y:698-CROP_Y,rx:384,ry:246,rot:.165}; // bord de la cocotte
+const lid={x:0,y:0,vx:0,vy:0,a:0,va:0,lift:0}; // décalage par rapport à la position fermée
+let drag=null, ouvert=false, aside=false;
+const vapeur=[]; let bouffee=0;
+
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+function surCouvercle(p){
+  const dx=p.x-(POT.x+lid.x), dy=p.y-(POT.y+lid.y-lid.lift*40);
+  const c=Math.cos(-POT.rot), s=Math.sin(-POT.rot); const u=dx*c-dy*s, v=dx*s+dy*c;
+  return (u*u)/(POT.rx*POT.rx*1.1)+(v*v)/(POT.ry*POT.ry*1.3)<1;
+}
+cv.addEventListener('pointerdown',e=>{
+  const p=pt(e); if(!surCouvercle(p)) return;
+  audio(); drag={ox:p.x-lid.x, oy:p.y-lid.y, px:p.x, py:p.y, t:performance.now()};
+  cv.setPointerCapture(e.pointerId); cv.classList.add('prise');
+});
+cv.addEventListener('pointermove',e=>{
+  const p=pt(e);
+  if(!drag){ cv.style.cursor=surCouvercle(p)?'grab':'default'; return; }
+  const now=performance.now(), dt=Math.max(8,now-drag.t);
+  drag.vx=(p.x-drag.px)/dt*16; drag.vy=(p.y-drag.py)/dt*16; drag.px=p.x; drag.py=p.y; drag.t=now;
+  drag.tx=p.x-drag.ox; drag.ty=p.y-drag.oy;
+});
+function lacher(){
+  if(!drag) return; cv.classList.remove('prise');
+  const d=Math.hypot(lid.x,lid.y);
+  if(d>170){ aside=true; } else { aside=false; }
+  lid.vx+= (drag.vx||0)*.6; lid.vy+=(drag.vy||0)*.6;
+  drag=null;
+}
+cv.addEventListener('touchstart',e=>{const t=e.touches[0]; if(t&&surCouvercle(pt(t))) e.preventDefault();},{passive:false});
+cv.addEventListener('pointerup',lacher); cv.addEventListener('pointercancel',lacher);
+
+const ASIDE={x:-430,y:-250};
+let dejaClink=true, last=performance.now();
+function pas(dt){
+  let tx=0, ty=0, k=.06, amort=.78;
+  if(drag && drag.tx!==undefined){ tx=drag.tx; ty=drag.ty; k=.35; amort=.55; }
+  else if(aside){ tx=ASIDE.x; ty=ASIDE.y; k=.05; amort=.8; }
+  lid.vx+= (tx-lid.x)*k; lid.vy+=(ty-lid.y)*k;
+  lid.vx*=amort; lid.vy*=amort;
+  lid.x+=lid.vx*dt; lid.y+=lid.vy*dt;
+  // inclinaison suivant la vitesse (le couvercle se balance quand on le tire)
+  lid.va+= (lid.vx*.0016 - lid.a)*.18; lid.va*=.8; lid.a+=lid.va;
+  const d=Math.hypot(lid.x,lid.y);
+  const liftCible = drag||aside ? Math.min(1,d/120+ (drag?.35:0)) : 0;
+  lid.lift+= (liftCible-lid.lift)*.2;
+  const estOuvert=d>60;
+  if(estOuvert && !ouvert){ ouvert=true; bouffee=1; souffle(); dejaClink=false; }
+  if(!estOuvert && ouvert && !drag){ ouvert=false; }
+  if(!drag && !aside && d<6 && !dejaClink){ clink(Math.min(1,.4+Math.hypot(lid.vx,lid.vy)*.05+.5)); dejaClink=true; }
+}
+
+function emettre(n,fort){
+  for(let i=0;i<n;i++){
+    const ang=Math.random()*Math.PI*2, r=Math.sqrt(Math.random());
+    const u=Math.cos(ang)*POT.rx*.85*r, v=Math.sin(ang)*POT.ry*.8*r;
+    const c=Math.cos(POT.rot), s=Math.sin(POT.rot);
+    vapeur.push({x:POT.x+u*c-v*s, y:POT.y+u*s+v*c, vx:(Math.random()-.5)*.6, vy:-(1.2+Math.random()*1.6)*(fort?1.6:1), r:30+Math.random()*40, vie:0, max:110+Math.random()*90, a:.16+Math.random()*.1, ph:Math.random()*6});
+  }
+}
+function fuiteBord(){ // un filet de vapeur s'échappe du bord quand c'est fermé
+  const ang=-Math.PI*.15+(Math.random()-.5)*1.6;
+  const c=Math.cos(POT.rot), s=Math.sin(POT.rot);
+  const u=Math.cos(ang)*POT.rx, v=Math.sin(ang)*POT.ry;
+  vapeur.push({x:POT.x+u*c-v*s, y:POT.y+u*s+v*c-10, vx:(Math.random()-.5)*.3, vy:-.9-Math.random(), r:14+Math.random()*16, vie:0, max:90+Math.random()*50, a:.11, ph:Math.random()*6});
+}
+
+function dessinCouvercle(){
+  const lx=POT.x+lid.x, ly=POT.y+lid.y-lid.lift*38;
+  const sc=1+lid.lift*.05;
+  // ombre portée sur la cocotte / la table
+  cx.save(); cx.translate(POT.x+lid.x*.85, POT.y+lid.y*.85+16); cx.rotate(POT.rot);
+  cx.fillStyle=`rgba(0,0,0,${.45-lid.lift*.2})`; cx.filter=`blur(${10+lid.lift*24}px)`;
+  cx.beginPath(); cx.ellipse(0,0,POT.rx*.98,POT.ry*.9,0,0,Math.PI*2); cx.fill(); cx.restore();
+  cx.filter='none';
+
+  cx.save(); cx.translate(lx,ly); cx.rotate(POT.rot+lid.a); cx.scale(sc,sc);
+  const rx=POT.rx+8, ry=POT.ry+8;
+  // épaisseur du bord (inox)
+  cx.beginPath(); cx.ellipse(0,10,rx,ry,0,0,Math.PI*2);
+  cx.fillStyle='#1a1a1a'; cx.fill();
+  // dôme émaillé noir
+  const g=cx.createRadialGradient(-rx*.32,-ry*.55,10,0,0,rx*1.05);
+  g.addColorStop(0,'#5d5f63'); g.addColorStop(.28,'#2a2b2e'); g.addColorStop(.7,'#141416'); g.addColorStop(1,'#08080a');
+  cx.beginPath(); cx.ellipse(0,0,rx,ry,0,0,Math.PI*2); cx.fillStyle=g; cx.fill();
+  // bord en inox
+  const gb=cx.createLinearGradient(-rx,-ry,rx,ry);
+  gb.addColorStop(0,'#e9eaec'); gb.addColorStop(.25,'#8b8d92'); gb.addColorStop(.5,'#f4f5f6'); gb.addColorStop(.75,'#6f7176'); gb.addColorStop(1,'#cfd1d4');
+  cx.lineWidth=13; cx.strokeStyle=gb; cx.beginPath(); cx.ellipse(0,0,rx-5,ry-5,0,0,Math.PI*2); cx.stroke();
+  // reflet de la salle sur l'émail
+  cx.save(); cx.beginPath(); cx.ellipse(0,0,rx-12,ry-12,0,0,Math.PI*2); cx.clip();
+  const gr=cx.createLinearGradient(-rx,-ry,rx*.2,ry*.2);
+  gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.42,'rgba(255,255,255,.0)'); gr.addColorStop(.5,'rgba(255,255,255,.22)'); gr.addColorStop(.56,'rgba(255,255,255,0)');
+  cx.fillStyle=gr; cx.fillRect(-rx,-ry,rx*2,ry*2);
+  cx.beginPath(); cx.ellipse(-rx*.3,-ry*.45,rx*.34,ry*.16,-.15,0,Math.PI*2); cx.fillStyle='rgba(255,255,255,.08)'; cx.fill();
+  cx.restore();
+  // poignée : ombre douce, pied, puis le bouton bombé
+  cx.beginPath(); cx.ellipse(6,10,70,26,0,0,Math.PI*2); cx.fillStyle='rgba(0,0,0,.35)'; cx.filter='blur(6px)'; cx.fill(); cx.filter='none';
+  const gp=cx.createLinearGradient(-30,0,30,0); gp.addColorStop(0,'#0b0b0b'); gp.addColorStop(.45,'#3a3b3e'); gp.addColorStop(1,'#0b0b0b');
+  cx.fillStyle=gp; cx.beginPath(); cx.moveTo(-26,4); cx.lineTo(-20,-30); cx.lineTo(20,-30); cx.lineTo(26,4); cx.closePath(); cx.fill();
+  cx.beginPath(); cx.ellipse(0,4,26,10,0,0,Math.PI); cx.fill();
+  const gk=cx.createRadialGradient(-16,-44,4,0,-34,62); gk.addColorStop(0,'#77797e'); gk.addColorStop(.35,'#2b2c2f'); gk.addColorStop(1,'#060606');
+  cx.beginPath(); cx.ellipse(0,-34,58,22,0,0,Math.PI*2); cx.fillStyle=gk; cx.fill();
+  cx.beginPath(); cx.ellipse(0,-30,58,22,0,0,Math.PI); cx.lineWidth=2; cx.strokeStyle='rgba(0,0,0,.6)'; cx.stroke();
+  cx.beginPath(); cx.ellipse(-18,-42,18,5,-.1,0,Math.PI*2); cx.fillStyle='rgba(255,255,255,.28)'; cx.fill();
+  cx.restore();
+}
+
+function frame(now){
+  const dt=Math.min(2.2,(now-last)/16.67); last=now;
+  pas(dt);
+  cx.clearRect(0,0,W,H);
+  if(photo.complete && photo.naturalWidth){
+    const s=photo.naturalWidth/1050;
+    cx.drawImage(photo,0,CROP_Y*s,1050*s,H*s,0,0,W,H);
+  }
+  // vapeur
+  const d=Math.hypot(lid.x,lid.y), ouverture=Math.min(1,d/200);
+  if(!reduit){
+    if(bouffee>0){ emettre(Math.round(10*bouffee),true); bouffee-=.06; }
+    if(ouverture>.2 && Math.random()<.5*ouverture) emettre(1,false);
+    if(ouverture<.1 && Math.random()<.06) fuiteBord();
+  }
+  cx.save(); cx.globalCompositeOperation='screen';
+  for(let i=vapeur.length-1;i>=0;i--){
+    const p=vapeur[i]; p.vie+=dt;
+    if(p.vie>p.max){vapeur.splice(i,1);continue;}
+    p.ph+=.03*dt; p.x+=(p.vx+Math.sin(p.ph+p.y*.01)*.5)*dt; p.y+=p.vy*dt; p.vy*=.995; p.r+=.35*dt;
+    const t=p.vie/p.max, al=p.a*Math.sin(Math.PI*Math.min(1,t*1.2));
+    const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,`rgba(255,255,255,${al})`); g.addColorStop(1,'rgba(255,255,255,0)');
+    cx.fillStyle=g; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,Math.PI*2); cx.fill();
+  }
+  cx.restore();
+  dessinCouvercle();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* clavier : Entrée ouvre / ferme */
+cv.tabIndex=0;
+cv.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); audio(); aside=!aside; if(!aside) dejaClink=false; }});
+
+/* ---------- le chevalet : choisir la préparation ---------- */
+const choix=document.getElementById('choix'), cercle=document.getElementById('cercle-craie');
+function tracerCercle(btn){
+  const top=parseFloat(btn.style.top)+3.6; // centre de la ligne en %
+  const pts=[]; const n=46; const rx=38, ry=5, cxp=47;
+  for(let i=0;i<=n;i++){ const a=-.4+i/n*Math.PI*2.15; const j=1+(Math.random()-.5)*.05;
+    pts.push(`${(cxp+Math.cos(a)*rx*j).toFixed(2)} ${(top+Math.sin(a)*ry*j).toFixed(2)}`); }
+  cercle.setAttribute('d','M'+pts.join(' L'));
+  const L=cercle.getTotalLength(); cercle.style.strokeDasharray=L; cercle.style.strokeDashoffset=reduit?0:L;
+  if(!reduit){ cercle.getBoundingClientRect(); cercle.style.transition='stroke-dashoffset .45s ease-out'; cercle.style.strokeDashoffset=0; }
+}
+document.querySelectorAll('#chevalet .ligne').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#chevalet .ligne').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); craie(); cercle.style.transition='none'; tracerCercle(b);
+    choix.innerHTML=`Moules <b>${b.dataset.prep.toLowerCase()}</b> · ${b.dataset.prix}`;
+    // le couvercle retombe, on le soulève pour voir la nouvelle cocotte
+    if(aside){ aside=false; dejaClink=false; }
+  });
+});
+addEventListener('load',()=>tracerCercle(document.querySelector('#chevalet .ligne')));
+
+/* ---------- la photo pendue au clou (pendule amorti) ---------- */
+const pendu=document.getElementById('pendu'), ph=document.getElementById('photo-pendue'), nomP=document.getElementById('nom-pendu');
+let ang=0, vit=0;
+function pendule(){
+  vit+= -ang*.012; vit*=.975; ang+=vit;
+  pendu.style.transform=`rotate(${ang}rad)`;
+  requestAnimationFrame(pendule);
+}
+if(!reduit) requestAnimationFrame(pendule);
+document.querySelectorAll('#plats button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#plats button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); craie();
+    const im=new Image(); im.src='img/'+b.dataset.img+'.jpg';
+    im.decode().catch(()=>{}).then(()=>{ ph.src=im.src; ph.alt=b.dataset.nom; nomP.textContent=b.dataset.nom; vit+= (Math.random()<.5?-1:1)*(.014+Math.random()*.006); clink(.25); });
+  });
+});
+// on peut aussi pousser la photo du doigt
+let px0=null;
+document.getElementById('corde').addEventListener('pointermove',e=>{ if(px0!==null){ vit+=Math.max(-.004,Math.min(.004,(e.clientX-px0)*.0003)); } px0=e.clientX; });
+document.getElementById('corde').addEventListener('pointerleave',()=>px0=null);
+
+/* ---------- le set de table : mettre le couvert ---------- */
+const svg=document.getElementById('couverts-svg'), nbEl=document.getElementById('nb'), compte=document.getElementById('compte');
+let nb=2; const NS='http://www.w3.org/2000/svg';
+const places=[[180,120,180],[460,120,180],[180,360,0],[460,360,0],[320,120,180],[320,360,0],[50,240,90],[590,240,-90],[40,120,180],[600,360,0]];
+function couvert(x,y,r){
+  const g=document.createElementNS(NS,'g'); g.setAttribute('transform',`translate(${x} ${y}) rotate(${r})`);
+  const k=document.createElementNS(NS,'g'); g.appendChild(k);
+  k.innerHTML=`<ellipse cx="4" cy="7" rx="57" ry="55" fill="rgba(0,0,0,.28)"/>
+  <circle r="54" fill="#fbfbf8" stroke="#dcdad3" stroke-width="2"/><circle r="38" fill="none" stroke="#ecebe6" stroke-width="2"/>
+  <g fill="#c9cbcf" stroke="#8d9096" stroke-width="1"><rect x="-76" y="-46" width="7" height="72" rx="3"/><rect x="-80" y="-56" width="15" height="18" rx="3"/>
+  <rect x="68" y="-50" width="8" height="80" rx="3"/><path d="M72 -56 q10 10 4 34 h-8z"/></g>
+  <rect x="44" y="-80" width="14" height="22" rx="4" fill="rgba(255,255,255,.7)" stroke="#bfc3c8"/>`;
+  svg.appendChild(g);
+  if(!reduit) k.animate([{opacity:0,transform:'translateY(-22px) scale(1.06)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.9,.3,1.2)'});
+}
+function majCouverts(){
+  while(svg.children.length>nb) svg.lastChild.remove();
+  while(svg.children.length<nb){ couvert(...places[svg.children.length]); }
+  nbEl.textContent=nb; compte.textContent=nb+(nb>1?' couverts':' couvert');
+}
+document.getElementById('plus').addEventListener('click',()=>{ if(nb<10){nb++; majCouverts(); clink(.35);} else toast('Pour plus de 10 personnes, écrivez-nous : on prépare la salle.'); });
+document.getElementById('moins').addEventListener('click',()=>{ if(nb>1){nb--; majCouverts();} });
+majCouverts();
+const dateIn=document.getElementById('date'); const auj=new Date(); dateIn.min=auj.toISOString().slice(0,10);
+document.getElementById('form-resa').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.site_web.value) return; // piège à robots
+  toast('Démo : sur le vrai site, votre demande part au restaurant, qui vous confirme par email. Ici, rien n\'est envoyé.');
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Beselu Café · open 24 hours on Makati Avenue (demo)</title>
+<meta name="description" content="Beselu Café, Italian-inspired café open 24 hours at 7850 Makati Avenue, Poblacion, Makati City. Demo website.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b09;--bg2:#17130f;--cream:#f3ede3;--mute:#a59a8b;--line:#ffffff1c;--kraft:#b48a5e;--glow:#e9c48a;
+  --serif:"Marcellus",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--hand:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scrollbar-color:#4a4036 var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--cream);line-height:1.6}
+::selection{background:var(--glow);color:var(--bg)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#000;color:#9c9183;font-size:.76rem;text-align:center;padding:.45rem 1rem}
+.demo b{color:var(--cream)}
+.pad{padding-inline:clamp(1.1rem,6vw,6rem)}
+header{display:flex;align-items:center;gap:1.4rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+header img{height:30px;width:auto}
+header nav{margin-left:auto;display:flex;gap:1.6rem;font-size:.9rem;color:var(--mute)}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--cream)}
+.open{font-size:.8rem;letter-spacing:.14em;color:var(--glow);border:1px solid #e9c48a55;padding:.25rem .7rem;border-radius:99px;white-space:nowrap}
+@media(max-width:760px){header nav{display:none}.open{margin-left:auto}header img{height:24px}}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em;line-height:1.1}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+
+/* the 24h dial */
+.clock{display:grid;grid-template-columns:1fr minmax(300px,560px);gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(2.5rem,6vw,5rem);
+  transition:background-color 1.2s}
+.clock h1{font-size:clamp(2rem,4.4vw,3.6rem)}
+.clock .sub{color:var(--mute);max-width:30rem;margin-top:1rem;font-size:1.05rem}
+.now{margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1.4rem;max-width:30rem}
+.now .h{font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--glow)}
+.now .mood{font-size:.82rem;letter-spacing:.18em;color:var(--mute);margin-top:.4rem}
+.now .what{font-size:1.2rem;margin-top:.8rem}
+.now .why{color:var(--mute);margin-top:.3rem}
+.now .back{margin-top:1rem;background:none;border:1px solid var(--line);color:var(--cream);font:500 .85rem var(--sans);padding:.45rem .9rem;border-radius:99px;cursor:pointer;visibility:hidden}
+.dialwrap{position:relative;aspect-ratio:1;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.dial{position:absolute;inset:0;border-radius:50%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.photo{position:absolute;inset:15%;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff14,0 40px 80px #000a}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.photo .shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#0000 40%,#0008);pointer-events:none;transition:background .8s}
+.knob{cursor:grab}
+.knob:active{cursor:grabbing}
+.dialhint{position:absolute;left:50%;bottom:-2.2rem;transform:translateX(-50%);font-size:.8rem;color:var(--mute);white-space:nowrap}
+@media(max-width:860px){.clock{grid-template-columns:1fr}.dialwrap{max-width:440px;margin:0 auto 2.5rem}.clock>div:first-child{display:contents}.clock h1{order:1}.clock .dialwrap{order:2;margin:.5rem auto 1.5rem;width:100%}.clock .sub{order:3}.clock .now{order:4}}
+
+/* strip */
+.strip{display:flex;gap:1px;background:var(--line);border-block:1px solid var(--line);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip figure{flex:0 0 clamp(200px,24vw,320px);background:var(--bg);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip figcaption{padding:.7rem .9rem;font-size:.88rem;color:var(--mute)}
+.strip figcaption b{color:var(--cream);font-weight:500;display:block}
+
+/* cup */
+.cup{display:grid;grid-template-columns:minmax(280px,480px) 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:clamp(3.5rem,8vw,7rem)}
+.cup canvas{width:100%;height:auto;border-radius:4px;box-shadow:0 30px 70px #000b}
+.cup p.lead{color:var(--mute);max-width:32rem;margin:.9rem 0 1.6rem}
+.fld{margin-top:1.1rem}
+.fld label{display:block;font-size:.75rem;letter-spacing:.16em;color:var(--mute);margin-bottom:.45rem}
+.fld input,.fld select{font:500 1rem var(--sans);background:var(--bg2);color:var(--cream);border:1px solid #ffffff30;padding:.65rem .8rem;border-radius:6px;width:100%;max-width:340px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips button{font:500 .9rem var(--sans);background:transparent;color:var(--cream);border:1px solid #ffffff30;padding:.45rem .85rem;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+.btn{display:inline-block;margin-top:1.5rem;font:700 .95rem var(--sans);background:var(--glow);color:var(--bg);border:none;padding:.9rem 1.4rem;border-radius:6px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.ok{margin-top:.9rem;color:var(--glow);display:none;max-width:30rem;font-size:.95rem}
+@media(max-width:860px){.cup{grid-template-columns:1fr}}
+
+/* room */
+.room{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.room>div{background:var(--bg);min-height:360px;background-size:cover;background-position:center}
+.room .t{padding:clamp(2rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:flex-end;background:var(--bg2)}
+.room .t p{color:var(--mute);margin-top:.8rem}
+.room .chloe{display:flex;gap:.8rem;align-items:center;margin-top:1.4rem;font-size:.9rem;color:var(--mute)}
+.room .chloe img{width:84px;height:84px;border:2px solid var(--gold);border-radius:50%;object-fit:cover}
+@media(max-width:860px){.room{grid-template-columns:1fr 1fr}.room .t{grid-column:span 2}.room>div{min-height:220px}}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--line);align-items:end}
+.find address{font-style:normal;font-family:var(--serif);font-size:1.5rem;margin-top:1rem}
+.find .r{font-size:.95rem;color:var(--mute)}
+.find .r b{font-family:var(--serif);font-size:2.4rem;color:var(--glow);font-weight:400;margin-right:.4rem}
+@media(max-width:760px){.find{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mute)}
+footer img{height:26px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website made by <b>JoDev Digital</b> for Beselu Café. Not the official site: nothing is sent or ordered.</div>
+<header class="pad">
+  <img src="photos/logo-blanc.png" alt="Beselu Café" width="103" height="30">
+  <span class="open">OPEN 24 HOURS</span>
+  <nav><a href="#hour">Any hour</a><a href="#menu">Menu</a><a href="#cup">Order ahead</a><a href="#find">Find us</a></nav>
+</header>
+
+<section class="clock pad" id="hour">
+  <div>
+    <h1>An Italian-inspired café on Makati Avenue that never closes.</h1>
+    <p class="sub">Coffee, pastries, pasta and cheesecake at 3 in the afternoon or 3 in the morning. Turn the clock to see what Beselu tastes like at your hour.</p>
+    <div class="now" aria-live="polite">
+      <div class="h" id="hh">--:--</div>
+      <div class="mood" id="mood"></div>
+      <div class="what" id="what"></div>
+      <div class="why" id="why"></div>
+      <button class="back" id="back" type="button">Back to the time in Manila now</button>
+    </div>
+  </div>
+  <div class="dialwrap" id="dw">
+    <div class="photo"><img id="ph" src="photos/latte-sprinkle.webp" alt=""><img id="ph2" src="photos/latte-sprinkle.webp" alt="" style="opacity:0"><div class="shade" id="shade"></div></div>
+    <div class="dial"><svg viewBox="-110 -110 220 220" id="svg" aria-label="24 hour dial"></svg></div>
+    <div class="dialhint">Drag the gold dot around the clock</div>
+  </div>
+</section>
+
+<section class="strip" id="menu" aria-label="Menu highlights">
+  <figure><img src="photos/croissant-latte.webp" alt="Croissant and latte" loading="lazy"><figcaption><b>Croissant &amp; latte</b>The classic morning pairing</figcaption></figure>
+  <figure><img src="photos/matcha.webp" alt="Iced matcha latte" loading="lazy"><figcaption><b>Matcha latte</b>Ceremonial matcha, hot or iced</figcaption></figure>
+  <figure><img src="photos/basque.webp" alt="Basque burnt cheesecake" loading="lazy"><figcaption><b>Basque cheesecake</b>Burnt top, creamy heart</figcaption></figure>
+  <figure><img src="photos/pasta.webp" alt="Creamy pasta" loading="lazy"><figcaption><b>Pasta</b>Made to order, any hour</figcaption></figure>
+  <figure><img src="photos/strawberry.webp" alt="Strawberry milk" loading="lazy"><figcaption><b>Strawberry milk</b>With real strawberry jam</figcaption></figure>
+  <figure><img src="photos/almond-croissant.webp" alt="Almond croissant" loading="lazy"><figcaption><b>Almond croissant</b>A sprinkle of perfection</figcaption></figure>
+  <figure><img src="photos/affogato.webp" alt="Affogato" loading="lazy"><figcaption><b>Affogato</b>Espresso poured at the table</figcaption></figure>
+  <figure><img src="photos/garlic-bread.webp" alt="Cheesy garlic bread" loading="lazy"><figcaption><b>Cheesy bread</b>More cheese? Please.</figcaption></figure>
+</section>
+
+<section class="cup pad" id="cup">
+  <canvas id="cv" width="1000" height="1250" aria-label="Your Beselu cup with your name written on it"></canvas>
+  <div>
+    <h2>Order ahead. We write your name on the cup.</h2>
+    <p class="lead">Choose your drink, tell us when you pass by, and it's waiting for you at the counter, day or night.</p>
+    <div class="fld"><label for="nm">NAME ON THE CUP</label><input id="nm" maxlength="14" placeholder="Your name" autocomplete="off" value=""></div>
+    <div class="fld"><label>DRINK</label><div class="chips" id="dr"></div></div>
+    <div class="fld"><label>HOW</label><div class="chips" id="tp"><button type="button" aria-pressed="true">Hot</button><button type="button" aria-pressed="false">Iced</button></div></div>
+    <div class="fld"><label for="when">PICK UP IN</label><select id="when"><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option><option>1 hour</option></select></div>
+    <button class="btn" id="go" type="button">Send my order</button>
+    <p class="ok" id="ok"></p>
+  </div>
+</section>
+
+<section class="room">
+  <div class="t">
+    <h2>Work, meet, or just stay a while.</h2>
+    <p>Quiet tables, strong Wi-Fi and coffee refills at any hour. A spot for early meetings, long afternoons and late-night study sessions in Poblacion.</p>
+    <div class="chloe"><img src="photos/chloe.webp" alt="Chloe, a white Pomeranian, at Beselu">Pet friendly: come and say hi to Chloe.</div>
+  </div>
+  <div style="background-image:url(photos/salle-2.webp)" role="img" aria-label="Beselu's dining room with wooden tables and plants"></div>
+  <div style="background-image:url(photos/salle-1.webp)" role="img" aria-label="Beselu's quiet tables"></div>
+</section>
+
+<section class="find pad" id="find">
+  <div>
+    <h2>Find us in Poblacion.</h2>
+    <address>7850 Makati Avenue, Brgy. Poblacion, Makati City</address>
+  </div>
+  <div>
+    <p class="r"><b>4.7</b>★ on Google · more than 2,000 reviews</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Beselu+Cafe+7850+Makati+Avenue+Makati" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<footer class="pad"><img src="photos/logo-blanc.png" alt="Beselu Café"><span>Open 24 hours, every day · 7850 Makati Avenue</span><span>Demo website by JoDev Digital</span></footer>
+
+<script>
+(()=>{
+const TZ='Asia/Manila';
+const mnl=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return{h:+p.find(x=>x.type==='hour').value,m:+p.find(x=>x.type==='minute').value}};
+/* what Beselu tastes like, hour by hour */
+const SLOTS=[
+ {from:5,to:10,mood:'EARLY MORNING',img:'croissant-latte',what:'Croissant and a latte',why:'The first customers of the day: commuters, joggers, early meetings.',bg:'#1b140d',shade:'radial-gradient(circle at 50% 35%,#ffcf8a18 30%,#0007)'},
+ {from:10,to:14,mood:'LATE MORNING & LUNCH',img:'pasta',what:'A plate of pasta',why:'Laptops open, lunch breaks, a creamy pasta made to order.',bg:'#1a1611',shade:'radial-gradient(circle at 50% 35%,#fff3d618 30%,#0006)'},
+ {from:14,to:18,mood:'AFTERNOON',img:'matcha',what:'Iced matcha and a Basque cheesecake',why:'The sweet hour. Something cold, something creamy.',bg:'#141712',shade:'radial-gradient(circle at 50% 35%,#ffffff10 30%,#0006)'},
+ {from:18,to:22,mood:'EVENING',img:'affogato',what:'An affogato, poured at the table',why:'After work, before going out. Dessert counts as dinner here.',bg:'#120e0c',shade:'radial-gradient(circle at 50% 35%,#ff9a5a14 30%,#0008)'},
+ {from:22,to:29,mood:'NIGHT OWLS',img:'latte-sprinkle',what:'A latte with a sprinkle on top',why:'Still open. Night shifts, study sessions, the after-party coffee.',bg:'#0b0a0d',shade:'radial-gradient(circle at 50% 35%,#7a8cff0c 30%,#000a)'}];
+const slotOf=h=>SLOTS.find(s=>{const x=h<5?h+24:h;return x>=s.from&&x<s.to});
+const svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+/* ring + ticks + numbers */
+svg.appendChild(el('circle',{r:100,fill:'none',stroke:'#ffffff1c','stroke-width':1}));
+SLOTS.forEach(s=>{const a0=(s.from/24)*2*Math.PI-Math.PI/2,a1=((Math.min(s.to,29))/24)*2*Math.PI-Math.PI/2,r=100;const large=(a1-a0)>Math.PI?1:0;
+  svg.appendChild(el('path',{d:`M${Math.cos(a0)*r} ${Math.sin(a0)*r} A${r} ${r} 0 ${large} 1 ${Math.cos(a1)*r} ${Math.sin(a1)*r}`,fill:'none',stroke:'#ffffff10','stroke-width':6,'data-s':s.from}))});
+for(let i=0;i<96;i++){const a=i/96*2*Math.PI-Math.PI/2,big=i%4===0,r1=big?92:95;svg.appendChild(el('line',{x1:Math.cos(a)*r1,y1:Math.sin(a)*r1,x2:Math.cos(a)*98,y2:Math.sin(a)*98,stroke:big?'#ffffff70':'#ffffff26','stroke-width':big?.8:.5}))}
+[0,3,6,9,12,15,18,21].forEach(h=>{const a=h/24*2*Math.PI-Math.PI/2;const t=el('text',{x:Math.cos(a)*108,y:Math.sin(a)*108+2.5,'text-anchor':'middle','font-size':7,fill:'#a59a8b','font-family':'Hanken Grotesk'});t.textContent=String(h).padStart(2,'0');svg.appendChild(t)});
+const arc=el('path',{fill:'none',stroke:'#e9c48a','stroke-width':2,'stroke-linecap':'round'});svg.appendChild(arc);
+const nowDot=el('circle',{r:2.4,fill:'#a59a8b'});svg.appendChild(nowDot);
+const knob=el('circle',{r:7,fill:'#e9c48a',class:'knob',stroke:'#0d0b09','stroke-width':2});svg.appendChild(knob);
+let t=0,live=true,cur=null;
+const ph=document.getElementById('ph'),ph2=document.getElementById('ph2');let front=ph,backImg=ph2;
+function set(v,fromUser){t=(v%24+24)%24;const a=t/24*2*Math.PI-Math.PI/2;knob.setAttribute('cx',Math.cos(a)*100);knob.setAttribute('cy',Math.sin(a)*100);
+  const large=t>12?1:0;arc.setAttribute('d',t<.01?'':`M0 -100 A100 100 0 ${large} 1 ${Math.cos(a)*100} ${Math.sin(a)*100}`);
+  const h=Math.floor(t),m=Math.floor((t-h)*60);document.getElementById('hh').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  const s=slotOf(h);if(s!==cur){cur=s;document.getElementById('mood').textContent=s.mood+(live?' · NOW IN MANILA':'');document.getElementById('what').textContent=s.what;document.getElementById('why').textContent=s.why;
+    backImg.src='photos/'+s.img+'.webp';backImg.alt=s.what;backImg.style.opacity=1;front.style.opacity=0;[front,backImg]=[backImg,front];
+    document.querySelector('.clock').style.backgroundColor=s.bg;document.getElementById('shade').style.background=s.shade;
+    svg.querySelectorAll('path[data-s]').forEach(p=>p.setAttribute('stroke',+p.dataset.s===s.from?'#e9c48a40':'#ffffff10'))}
+  else if(fromUser!==undefined)document.getElementById('mood').textContent=s.mood+(live?' · NOW IN MANILA':'');
+  document.getElementById('back').style.visibility=live?'hidden':'visible'}
+function placeNow(){const n=mnl(),v=n.h+n.m/60,a=v/24*2*Math.PI-Math.PI/2;nowDot.setAttribute('cx',Math.cos(a)*86);nowDot.setAttribute('cy',Math.sin(a)*86);if(live)set(v)}
+placeNow();setInterval(placeNow,30000);
+const dw=document.getElementById('dw');let drag=false;
+const angle=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=2*Math.PI;return a/(2*Math.PI)*24};
+dw.addEventListener('pointerdown',e=>{drag=true;dw.setPointerCapture(e.pointerId);live=false;set(Math.round(angle(e)*4)/4,1)});
+dw.addEventListener('pointermove',e=>{if(drag){set(Math.round(angle(e)*4)/4,1)}});
+dw.addEventListener('pointerup',()=>drag=false);
+document.getElementById('back').onclick=()=>{live=true;cur=null;placeNow()};
+dw.tabIndex=0;dw.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){live=false;set(t+.5,1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){live=false;set(t-.5,1)}});
+
+/* ---------- name on the cup ---------- */
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),cupImg=new Image();cupImg.src='photos/gobelet.webp';
+const DR=['Spanish Latte','Matcha Latte','Strawberry Milk','Americano','Dirty Latte','Affogato'];let drink=DR[0],temp='Hot';
+const dr=document.getElementById('dr');DR.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{drink=d;dr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};dr.appendChild(b)});
+document.querySelectorAll('#tp button').forEach(b=>b.onclick=()=>{temp=b.textContent;document.querySelectorAll('#tp button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const nm=document.getElementById('nm');nm.oninput=draw;
+let wob=0;
+function draw(){if(!cupImg.complete)return;const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+  const s=Math.max(W/cupImg.width,H/cupImg.height),iw=cupImg.width*s,ih=cupImg.height*s;cx.drawImage(cupImg,(W-iw)/2,(H-ih)/2,iw,ih);
+  /* cup sleeve area, measured on the real photo */
+  const cX=W*.487,baseY=H*.392;const name=(nm.value.trim()||'Your name');
+  cx.save();cx.globalCompositeOperation='multiply';cx.font='600 64px Caveat, cursive';let fs=64;const tw=cx.measureText(name).width;if(tw>250){fs=Math.max(34,64*250/tw);cx.font=`600 ${fs}px Caveat, cursive`}cx.fillStyle='rgba(28,22,18,.86)';cx.textBaseline='middle';
+  /* write along the curve of the cup: letters shrink and tilt toward the edges */
+  const chars=[...name],widths=chars.map(c=>cx.measureText(c).width),total=widths.reduce((a,b)=>a+b,0),half=Math.min(total/2,150),R=230;
+  let x=-total/2;chars.forEach((c,i)=>{const mid=x+widths[i]/2,th=Math.max(-1.1,Math.min(1.1,mid/R)),px=Math.sin(th)*R,sq=Math.cos(th);
+    cx.save();cx.translate(cX+px,baseY+(1-sq)*10+Math.sin(i*1.7+wob)*1.5);cx.scale(sq,1);cx.rotate((i%2?-1:1)*.03);cx.fillText(c,-widths[i]/2,0);cx.restore();x+=widths[i]});
+  cx.font='600 30px Caveat, cursive';cx.fillStyle='rgba(28,22,18,.72)';const sub=`${temp} ${drink}`;cx.fillText(sub,cX-cx.measureText(sub).width/2,H*.602);
+  cx.restore()}
+cupImg.onload=()=>document.fonts.load('600 64px Caveat').then(draw);
+document.getElementById('go').onclick=()=>{const ok=document.getElementById('ok');ok.style.display='block';ok.textContent=nm.value.trim()?`Thanks ${nm.value.trim()}! This is a demo: on the real website, your ${temp.toLowerCase()} ${drink.toLowerCase()} order reaches the Beselu counter right away.`:'Write your name for the cup first.'};
+})();
+</script>
+</body>
+</html>
