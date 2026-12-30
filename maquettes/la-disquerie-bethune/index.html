@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>La Disquerie, vinyles et bar à Béthune</title>
+<meta name="description" content="La Disquerie, 75 rue Saint-Pry à Béthune : des bacs de vinyles à fouiller et un comptoir pour les écouter.">
+<style>
+@font-face{font-family:D;src:url(f/d.woff2) format("woff2");font-display:swap}
+@font-face{font-family:F;src:url(f/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--n:#0e0c10;--o:#ff8b2b;--v:#5a35c9;--c:#fbf4e4}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:var(--n)}
+body{font:500 18px/1.5 F,sans-serif;color:var(--c);overflow-x:clip}
+h1,h2,h3{font:400 1em/1 D,sans-serif;letter-spacing:-.02em}
+a{color:inherit}img{display:block;width:100%}
+.nav{position:fixed;z-index:20;right:20px;top:20px;display:flex;gap:8px}
+.nav a{background:var(--n);color:var(--c);text-decoration:none;padding:13px 20px;font-weight:600;font-size:16px}
+.nav a:hover{background:var(--o);color:var(--n)}
+#d{height:620vh;position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--n)}
+#mur{position:absolute;left:0;top:0;width:2500px;height:1620px;transform-origin:0 0;will-change:transform}
+#mur img{width:2500px;height:1620px}
+#rond{position:absolute;left:711px;top:431px;width:578px;height:578px;border-radius:50%;background:url(img/rond.jpg) 50%/600px;will-change:transform;cursor:grab;touch-action:pan-y}
+#rond:active{cursor:grabbing}
+.ph{position:absolute;inset:0;clip-path:circle(0 at 50% 50%);will-change:clip-path}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e0c1000 45%,#0e0c10d9)}
+.ph div{position:absolute;z-index:2;left:clamp(20px,3.4vw,56px);right:20px;bottom:clamp(28px,5vh,56px)}
+.ph div{will-change:opacity}.ph h2{padding-bottom:.08em;font-size:clamp(50px,11.6vw,190px);line-height:.92}
+.ph p{font-size:clamp(18px,1.6vw,24px);max-width:34em;margin-top:18px;line-height:1.4}
+#t{position:absolute;left:0;right:0;bottom:0;background:var(--n);padding:clamp(18px,2.6vh,30px) clamp(20px,3.4vw,56px) clamp(20px,3vh,34px);will-change:transform}
+#t h1{font-size:12.1vw;line-height:.88;white-space:nowrap;margin-left:-.04em}
+#t div{display:flex;justify-content:space-between;gap:30px;margin-top:clamp(22px,2.9vw,46px);align-items:center}
+#t p{font-size:clamp(17px,1.45vw,22px)}
+#son{font:600 16px F;border:0;background:var(--o);color:var(--n);padding:13px 20px;cursor:pointer;white-space:nowrap}
+#son:hover{background:var(--c)}
+.sc{position:relative}.sc img{height:100vh;object-fit:cover;object-position:60% 60%}
+.sc h2{position:absolute;left:clamp(20px,3.4vw,56px);bottom:clamp(24px,5vh,56px);font-size:clamp(42px,8.2vw,134px);max-width:9em}
+.sc::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#0000,#0e0c10e0)}.sc h2{z-index:2}
+.co{display:grid;grid-template-columns:5fr 7fr;align-items:stretch;background:var(--v)}
+.co img{height:100%;object-fit:cover}.co>div{padding:clamp(40px,7vw,120px) clamp(20px,5vw,90px);align-self:center}
+.co h2,.f h2{font-size:clamp(38px,5.4vw,88px)}.co p{font-size:clamp(18px,1.6vw,24px);margin-top:26px;max-width:27em}
+.co.b{grid-template-columns:7fr 5fr;background:#0f6f78}
+.f{background:var(--o);color:var(--n);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);padding:clamp(60px,9vw,150px) clamp(20px,3.4vw,56px)}
+.f p{font-size:20px;margin-top:22px;max-width:25em}
+form{display:grid;gap:16px}label{font-weight:700;font-size:16px;display:grid;gap:6px}
+input,textarea{font:500 18px F;border:0;background:#fff;color:var(--n);padding:15px 16px;width:100%;border-radius:0}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+form button{font:400 20px D;background:var(--n);color:var(--c);border:0;padding:20px;cursor:pointer}form button:hover{background:var(--v)}
+.h{display:grid;grid-template-columns:1fr 1fr}.h img{height:100%;object-fit:cover;max-height:980px}
+.h>div{padding:clamp(40px,6vw,100px) clamp(20px,4.4vw,80px);align-self:center}
+.h h2{font-size:clamp(38px,5vw,80px)}dl{margin:34px 0;font-size:20px}dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:2px solid #fbf4e433;font-variant-numeric:tabular-nums}
+dd{margin:0;font-weight:700}
+footer{background:#fff;color:var(--n);padding:20px clamp(20px,3.4vw,56px) 30px}
+footer img{width:min(100%,1000px,120vh);margin:auto;mix-blend-mode:multiply}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:17px}
+#to{position:fixed;z-index:40;left:50%;bottom:26px;transform:translate(-50%,150%);background:var(--n);color:#fff;padding:16px 24px;transition:transform .3s;width:max-content;max-width:92vw}#to.on{transform:translate(-50%,0)}
+@media(max-width:800px){.nav{right:12px;top:12px}.co,.co.b,.f,.h{grid-template-columns:1fr}.co img{height:110vw}.co.b img{order:-1}.sc img{height:88vh}
+#t h1{font-size:22vw;white-space:normal;line-height:.95}#t div{flex-wrap:wrap;gap:16px}.h img{height:120vw}footer span,footer a{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav class="nav"><a href="#h">Horaires</a><a href="#f">Trouver un disque</a></nav>
+<main>
+<section id="d"><div class="st">
+ <div id="mur"><img src="img/mur.jpg" alt="Un vinyle accroché au mur d’autocollants de La Disquerie"><div id="rond"></div></div>
+ <div class="ph" id="a"><img src="img/bacs.jpg" alt="Les bacs de disques de La Disquerie" style="object-position:50% 82%"><div><h2>Face A, on fouille.</h2><p>Des bacs de vinyles et de CD le long du mur, des pochettes jusqu’au plafond. Prenez votre temps.</p></div></div>
+ <div class="ph" id="b"><img src="img/bar.jpg" alt="Le comptoir de La Disquerie et son néon rose" style="object-position:62% 60%"><div><h2>Face B, on trinque.</h2><p>De l’autre côté, il y a le comptoir, les tireuses et des tabourets pour parler musique.</p></div></div>
+ <div id="t"><h1>Shop&nbsp;&amp; Chope</h1><div><p>La Disquerie, des vinyles et un bar au 75 rue Saint-Pry, Béthune.</p><button id="son" type="button">Écouter le disque craquer</button></div></div>
+</div></section>
+<section class="sc"><img src="img/scene.jpg" loading="lazy" alt="Un groupe joue au milieu de La Disquerie"><h2>Et parfois, ça joue en vrai.</h2></section>
+<section class="co"><img src="img/platine.jpg" loading="lazy" alt="Le néon platine au-dessus du meuble hi-fi"><div><h2>La platine reste allumée.</h2><p>Deux platines, un vieux meuble hi-fi et un néon orange juste au-dessus. C’est d’ici que part la musique de la salle.</p></div></section>
+<section class="co b"><div><h2>Il reste une place dans le canapé.</h2><p>Un salon au fond, une fresque au mur, un damier sur la table basse et une boule à facettes au plafond.</p></div><img src="img/salon.jpg" loading="lazy" alt="Le salon du fond et sa fresque"></section>
+<section class="f" id="f"><div><h2>Vous cherchez un disque&nbsp;?</h2><p>Dites-nous lequel. On regarde dans les bacs et on vous répond par e-mail.</p></div>
+<form><label>Artiste<input name="artiste" required></label><label>Album ou titre<input name="album"></label><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre e-mail<input type="email" name="mail" autocomplete="email" required></label><button>Envoyer ma recherche</button></form></section>
+<section class="h" id="h"><img src="img/facade.jpg" loading="lazy" alt="La façade de La Disquerie la nuit"><div><h2>C’est allumé.</h2><dl><div><dt>Lundi</dt><dd>Fermé</dd></div><div><dt>Mardi et mercredi</dt><dd>17h à minuit</dd></div><div><dt>Jeudi et vendredi</dt><dd>à confirmer</dd></div><div><dt>Samedi</dt><dd>17h à 2h</dd></div><div><dt>Dimanche</dt><dd>17h à 23h</dd></div></dl><p>75 rue Saint-Pry, 62400 Béthune<br><a href="https://www.google.com/maps/search/?api=1&query=La+Disquerie+75+rue+Saint-Pry+Bethune" target="_blank" rel="noopener">Venir à La Disquerie</a></p></div></section>
+</main>
+<footer><img src="img/logo.jpg" loading="lazy" alt="La Disquerie, Shop & Chope"><div><span>75 rue Saint-Pry, 62400 Béthune</span><a href="mailto:cafeladisquerie@gmail.com">cafeladisquerie@gmail.com</a><span>Maquette proposée par JoDev Digital</span></div></footer>
+<div id="to" role="status">C’est une démonstration : rien n’a été envoyé.</div>
+<script>
+const $=q=>document.querySelector(q),d=$('#d'),mur=$('#mur'),ro=$('#rond'),A=$('#a'),B=$('#b'),T=$('#t'),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CX=1000,CY=720,RL=289,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+let W,H,ang=0,vel=0,last=performance.now(),ls=scrollY,drag=null,cx,cy,k;
+function size(){W=innerWidth;H=$('.st').clientHeight}addEventListener('resize',size);size();
+function lay(p){
+ const th=T.offsetHeight,m=W<800,vis=H-th;                       // hauteur libre au-dessus du titre
+ const k0=Math.max(W/2500,m?vis/1100:H/1620),z=ss(p,.02,.3),k1=Math.max(k0,H/1500,(m?W:Math.min(W,H*1.35))/1290);
+ k=k0+(k1-k0)*z;
+ cx=W*(m?.5:.5)+0;const x0=cl(cx,W-(2500-CX)*k,CX*k);cx=x0;
+ cy=(vis*.5)*(1-z)+H*.5*z;cy=cl(cy,H-(1620-CY)*k>CY*k?CY*k:H-(1620-CY)*k,CY*k);
+ mur.style.transform=`translate(${cx-CX*k}px,${cy-CY*k}px) scale(${k})`;
+ T.style.transform=`translateY(${ss(p,.03,.2)*102}%)`;
+ const mx=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+4,r=RL*k;
+ const op=(e,o)=>{e.style.visibility=o>0?'visible':'hidden';if(o>0){const R=r*Math.min(1,o*8)+(mx-r)*Math.pow(ss(o,.1,1),1.6);e.lastElementChild.style.opacity=ss(o,.72,1);e.style.clipPath=`circle(${R}px at ${cx}px ${cy}px)`}};
+ op(A,cl((p-.2)/.18)*(1-cl((p-.5)/.12)));op(B,cl((p-.66)/.18));
+}
+let snd=null;
+function audio(){if(snd)return;const c=new(window.AudioContext||webkitAudioContext)(),n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);
+ for(let i=0;i<n;i++){x[i]=(Math.random()*2-1)*.012;if(Math.random()<.00035){const a=.25+Math.random()*.6;for(let j=0;j<60&&i+j<n;j++)x[i+j]+=a*Math.exp(-j/9)*(Math.random()*2-1)}}
+ const s=c.createBufferSource();s.buffer=b;s.loop=true;const g=c.createGain();g.gain.value=.5;s.connect(g).connect(c.destination);
+ const w=c.createBuffer(1,n,c.sampleRate),y=w.getChannelData(0);for(let i=0;i<n;i++)y[i]=Math.random()*2-1;
+ const q=c.createBufferSource();q.buffer=w;q.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=3;const h=c.createGain();h.gain.value=0;q.connect(f).connect(h).connect(c.destination);s.start();q.start();snd={c,g,f,h,on:true}}
+$('#son').onclick=e=>{if(!snd){audio()}else{snd.on=!snd.on;snd.g.gain.value=snd.on?.5:0}e.target.textContent=snd.on?'Couper le son':'Écouter le disque craquer'};
+const an=e=>Math.atan2(e.clientY-cy,e.clientX-cx)*57.2958;
+ro.addEventListener('pointerdown',e=>{drag=an(e);ro.setPointerCapture(e.pointerId)});
+ro.addEventListener('pointermove',e=>{if(drag===null)return;let a=an(e),q=((a-drag+540)%360)-180;ang+=q;vel=q*60;drag=a});
+['pointerup','pointercancel'].forEach(n=>ro.addEventListener(n,()=>drag=null));
+function f(t){const dt=Math.min(.05,(t-last)/1000);last=t;const p=cl(scrollY/(d.offsetHeight-H)),v=scrollY-ls;ls=scrollY;
+ if(p<1&&scrollY<d.offsetHeight){if(drag===null){vel+=((red?0:42)-vel)*Math.min(1,dt*2.2);ang+=vel*dt+v*.22}else vel*=.8;
+ ro.style.transform=`rotate(${ang}deg)`;lay(p)}
+ if(snd){const s=Math.min(1,Math.abs(drag===null?v*9:vel)/900);snd.h.gain.setTargetAtTime(snd.on?s*.22:0,snd.c.currentTime,.02);snd.f.frequency.setTargetAtTime(350+s*2600,snd.c.currentTime,.02)}
+ requestAnimationFrame(f)}requestAnimationFrame(f);
+$('form').onsubmit=e=>{e.preventDefault();$('#to').classList.add('on');setTimeout(()=>$('#to').classList.remove('on'),4200)};
+</script></body></html>
