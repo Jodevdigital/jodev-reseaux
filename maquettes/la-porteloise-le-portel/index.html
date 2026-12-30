@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>La Porteloise, poissonnerie au Portel</title>
+<meta name="description" content="La Porteloise, poissonnerie au 4 rue Carnot, Le Portel : plateaux de fruits de mer, paella, poisson froid et planches sur commande.">
+<style>
+@font-face{font-family:G;src:url(f/g.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--b:#23298a;--n:#12143c;--j:#ffd23c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;background:var(--b)}
+body{font:500 19px/1.5 G,sans-serif;color:#fff;overflow-x:clip}
+h1,h2{font:800 1em/.96 G,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}img{display:block;width:100%}
+#d{height:900vh;position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--b)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero{position:absolute;inset:0 0 auto;padding:clamp(20px,3.4vh,36px) clamp(20px,3.4vw,56px) 0;will-change:transform}
+#hero img{width:min(66vw,112vh);filter:none}
+#hero h1{position:absolute;right:clamp(20px,3.4vw,56px);top:clamp(24px,5.4vh,56px);font-size:clamp(20px,2.05vw,34px);line-height:1.12;width:11.5em;text-align:right;font-weight:700;letter-spacing:-.01em}
+.p{position:absolute;left:clamp(20px,3.4vw,56px);bottom:clamp(34px,7vh,80px);width:min(46vw,820px);opacity:0;visibility:hidden;text-shadow:0 2px 30px #12143c99}
+.p h2{font-size:clamp(46px,7.4vw,124px)}.p p{font-size:clamp(19px,1.7vw,27px);line-height:1.35;margin-top:20px;max-width:23em}
+#fin{position:absolute;left:clamp(20px,3.4vw,56px);width:39vw;top:50%;opacity:0;visibility:hidden}
+#fin h2{font-size:clamp(42px,5.9vw,100px)}#fin p{font-size:clamp(19px,1.6vw,25px);margin:22px 0 30px}
+.bt{display:inline-block;background:var(--j);color:var(--n);font:800 19px G;text-decoration:none;padding:18px 28px;border:0;cursor:pointer}.bt:hover{background:#fff}
+.q{background:#fff;color:var(--n)}
+.r{display:grid;grid-template-columns:8fr 4fr;align-items:end}.r.i{grid-template-columns:4fr 8fr}
+.r img{height:100%;object-fit:cover;max-height:92vh}.r>div{padding:clamp(28px,3.4vw,56px)}
+.r h2{font-size:clamp(34px,3.7vw,62px)}.r p{margin-top:16px;max-width:22em}
+.in{padding:clamp(70px,10vw,170px) clamp(20px,3.4vw,56px) clamp(40px,5vw,80px)}.in h2{font-size:clamp(46px,8.6vw,148px);max-width:9em}
+.e{display:grid;grid-template-columns:1fr 1fr;background:var(--b)}.e img{height:100%;object-fit:cover}
+.e>div{padding:clamp(50px,7vw,120px) clamp(20px,5vw,90px);align-self:center}.e h2{font-size:clamp(40px,5vw,84px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}.l{grid-column:1/-1}label{display:grid;gap:6px;font-weight:700;font-size:16px}
+input,textarea{font:500 18px G;border:0;background:#fff;color:var(--n);padding:15px 16px;width:100%;border-radius:0}
+input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--j);outline-offset:2px}
+.h{position:relative;background:var(--n)}.h .o{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:clamp(34px,4vw,60px) clamp(20px,3.4vw,56px);font-size:clamp(20px,1.9vw,30px);font-weight:700;line-height:1.3}
+.h .o a{text-decoration-thickness:2px;text-underline-offset:4px}
+footer{background:var(--b);padding:clamp(50px,7vw,120px) clamp(20px,3.4vw,56px) 26px}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:clamp(40px,5vw,80px);font-size:17px}
+#to{position:fixed;z-index:40;left:50%;bottom:26px;transform:translate(-50%,170%);background:var(--n);color:#fff;padding:16px 24px;transition:transform .3s;width:max-content;max-width:92vw}#to.on{transform:translate(-50%,0)}
+@media(max-width:800px){#hero img{width:100%}#hero h1{position:static;text-align:left;margin-top:20px;font-size:27px;width:auto}
+.p{width:auto;right:20px}.p h2{font-size:14.5vw}#fin{width:auto;right:20px;top:24px}#fin h2{font-size:12.4vw}#fin p{margin:14px 0 18px}
+.r,.r.i,.e{grid-template-columns:1fr}.r.i img{order:-1}.r>div{padding:24px 20px 60px}form{grid-template-columns:1fr}.h .o{grid-template-columns:1fr;gap:20px}footer span,footer a{width:100%}}
+</style></head><body><main>
+<section id="d"><div class="st"><canvas id="c" role="img" aria-label="Un plateau de fruits de mer de La Porteloise"></canvas>
+<div id="hero"><img src="img/enseigne.png" alt="La Porteloise"><h1>Un plateau de fruits de mer, ça s’attaque dans quel ordre ?</h1></div>
+<div class="p"><h2>D’abord, les grises.</h2><p>Avec les doigts, sans attendre que tout le monde soit assis.</p></div>
+<div class="p"><h2>Puis les roses.</h2><p>On tourne la tête, on tire, on trempe. Le silence s’installe.</p></div>
+<div class="p"><h2>Les bulots, à la pique.</h2><p>Un petit tour de poignet et beaucoup de mayonnaise.</p></div>
+<div class="p"><h2>L’huître, citron ou pas.</h2><p>Chaque famille a son avis. On ne s’en mêle pas.</p></div>
+<div class="p"><h2>Et ça, celui qui ose.</h2><p>Le plus beau morceau part toujours en premier.</p></div>
+<div id="fin"><h2>Ou alors, faites comme vous voulez.</h2><p>Nous, on prépare le plateau. Vous, vous passez le prendre.</p><a class="bt" href="#f">Commander un plateau</a></div>
+</div></section>
+<section class="q"><div class="in"><h2>Et sans rien éplucher&nbsp;?</h2></div>
+<div class="r"><img src="img/ardoise.jpg" loading="lazy" alt="Ardoise de poisson cru, gambas et saumon"><div><h2>L’ardoise à partager</h2><p>Poisson en tranches fines, gambas, mangue, oignon rouge et citron.</p></div></div>
+<div class="r i"><div><h2>La paella</h2><p>Langoustines, moules et crevettes, dans une poêle à la taille de la tablée.</p></div><img src="img/paella.jpg" loading="lazy" alt="Grande paella aux langoustines"></div>
+<div class="r"><img src="img/froid.jpg" loading="lazy" alt="Plat de poisson froid, œufs et crevettes"><div><h2>Le poisson froid</h2><p>Dressé sur son plat avec crevettes, œufs et crudités. Il n’y a plus qu’à poser au milieu.</p></div></div></section>
+<section class="e" id="f"><img src="img/etal.jpg" loading="lazy" alt="L’étal de La Porteloise"><div><h2>On vous le prépare pour quand&nbsp;?</h2>
+<form><label>Date de retrait<input type="date" name="date" required></label><label>Nombre de personnes<input type="number" name="nb" min="1" max="60" required></label><label class="l">Ce que vous voulez, ce que vous n’aimez pas<textarea name="msg" rows="3"></textarea></label><label>Votre nom<input name="nom" autocomplete="name" required></label><label>Votre e-mail<input type="email" name="mail" autocomplete="email" required></label><button class="bt l">Envoyer ma commande</button></form></div></section>
+<section class="h"><img src="img/facade.jpg" loading="lazy" alt="La façade de La Porteloise, 4 rue Carnot"><div class="o"><p>Du mardi au samedi<br>9h30 à 12h30, 15h à 19h</p><p>Dimanche et lundi<br>Fermé</p><p><a href="https://www.google.com/maps/search/?api=1&query=La+Porteloise+4+rue+Carnot+Le+Portel" target="_blank" rel="noopener">4 rue Carnot, 62480 Le Portel</a><br><a href="tel:+33321806867">03 21 80 68 67</a></p></div></section></main>
+<footer><img src="img/enseigne.png" loading="lazy" alt="La Porteloise"><div><a href="mailto:laporteloise62@gmail.com">laporteloise62@gmail.com</a><span>Maquette proposée par JoDev Digital</span></div></footer>
+<div id="to" role="status">C’est une démonstration : rien n’a été envoyé.</div>
+<script>
+const $=q=>document.querySelector(q),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(x,a=0,b=1)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const d=$('#d'),cv=$('#c'),st=$('.st'),he=$('#hero'),fin=$('#fin'),P=[...document.querySelectorAll('.p')];
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});
+const V='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',F=`precision highp float;uniform vec2 R,C,O;uniform float Z,A,K,D;uniform vec4 B,E;uniform sampler2D s,m,l;
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+ if(p.x<B.x||p.y<B.y){gl_FragColor=vec4(.137,.161,.541,1.);return;}
+ vec2 q=(p-O)/Z;float c=cos(A),n=sin(A);q=vec2(c*q.x-n*q.y,n*q.x+c*q.y)+C;vec2 u=1.-abs(mod(q/1400.,2.)-1.);
+ float r=length((q-E.xy)/E.zw),w=smoothstep(.82,1.75,r)*K;
+ vec3 a=texture2D(s,u).rgb,b=texture2D(m,u).rgb,e=texture2D(l,u).rgb;
+ vec3 o=w<.4?mix(a,b,w/.4):mix(b,e,(w-.4)/.6);
+ o*=mix(1.,.42,w*D+0.*w);o=mix(o,o*vec3(.72,.8,1.12),w*.8);
+ gl_FragColor=vec4(o,1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,35713))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(35633,V));gl.attachShader(pr,sh(35632,F));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,5126,false,0,0);
+const U={};'R C O Z A K D B E'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+let dirty=true;['p','p1','p2'].forEach((n,i)=>{const t=gl.createTexture(),im=new Image();gl.uniform1i(gl.getUniformLocation(pr,'sml'[i]),i);gl.activeTexture(33984+i);gl.bindTexture(3553,t);gl.texImage2D(3553,0,6407,1,1,0,6407,5121,new Uint8Array([35,41,138]));
+ im.onload=()=>{gl.activeTexture(33984+i);gl.bindTexture(3553,t);gl.texImage2D(3553,0,6407,6407,5121,im);if(!i)gl.generateMipmap(3553);gl.texParameteri(3553,10241,i?9729:9987);gl.texParameteri(3553,10240,9729);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);dirty=true};im.src='img/'+n+'.jpg'});
+let W,H,S;function size(){S=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*S;cv.height=H*S;gl.viewport(0,0,cv.width,cv.height);dirty=true}addEventListener('resize',size);
+// x,y (repère 1400), rayon mise au point rx,ry, rotation
+const E=[[790,375,265,215,-.05],[1120,440,235,200,.3],[1035,885,275,245,-.12],[345,965,185,170,.22],[500,640,265,330,-.25]];
+function cam(i){const m=W<800;
+ if(i===0){const y0=he.offsetHeight+(m?22:30),h=H-y0;const z=Math.max(W/1400,h/(m?1250:760));return{x:700,y:m?650:560,z,a:0,k:0,b:[0,y0],o:[W/2,y0+h/2],e:[700,560,900,900]}}
+ if(i===6){const x0=m?0:W*.45,y0=m?fin.offsetHeight+44:0,w=W-x0,h=H-y0,z=Math.max(w/1400,h/1400);return{x:700,y:690,z,a:0,k:0,b:[x0,y0],o:[x0+w/2,y0+h/2],e:[700,560,900,900]}}
+ const q=E[i-1],r=Math.max(q[2],q[3]),z=m?Math.min(W/(q[2]*2.25),H*.52/(q[3]*2.1)):Math.min(W*.5/(q[2]*2),H*.86/(q[3]*2));
+ return{x:q[0],y:q[1],z,a:q[4],k:1,b:[0,0],o:m?[W*.5,H*.33]:[W*.7,H*.48],e:q.slice(0,4)}}
+let cur=0,tgt=0;
+function draw(p){const n=6,u=cl(p)*n*1.0,i=Math.min(n-1,Math.floor(u)),f=u-i,t=ss(f,.42,1),a=cam(i),b=cam(i+1),L=(x,y)=>mix(x,y,t);
+ // recul léger entre deux arrêts
+ const z=Math.exp(mix(Math.log(a.z),Math.log(b.z),t))*(1-.16*Math.sin(Math.PI*t)*(i>0&&i<5?1:0))*(1+.05*(f<.42?f/.42:1-t)*(i>0?1:0));
+ const s=S;gl.uniform2f(U.R,W*s,H*s);gl.uniform2f(U.C,L(a.x,b.x),L(a.y,b.y));gl.uniform2f(U.O,L(a.o[0],b.o[0])*s,L(a.o[1],b.o[1])*s);gl.uniform1f(U.Z,z*s);gl.uniform1f(U.A,L(a.a,b.a));
+ gl.uniform1f(U.K,L(a.k,b.k)*(1-.55*Math.sin(Math.PI*t)*(i>0&&i<5?1:0)));gl.uniform1f(U.D,1);gl.uniform4f(U.B,L(a.b[0],b.b[0])*s,L(a.b[1],b.b[1])*s,0,0);gl.uniform4f(U.E,...a.e.map((v,j)=>L(v,b.e[j])));
+ gl.drawArrays(4,0,3);
+ he.style.transform=`translateY(${-ss(u,.42,.8)*(he.offsetHeight+260)}px)`;
+ P.forEach((e,j)=>{const o=ss(u,j+.78,j+1)*(1-ss(u,j+1.42,j+1.6));e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden'});
+ const o=ss(u,5.72,5.95);fin.style.opacity=o;fin.style.visibility=o>0?'visible':'hidden';if(W>=800)fin.style.transform='translateY(-50%)';else fin.style.transform='none'}
+function loop(){tgt=cl(scrollY/(d.offsetHeight-H));const v=tgt-cur;if(Math.abs(v)>.00004||dirty){cur=Math.abs(v)<.0002||matchMedia('(prefers-reduced-motion:reduce)').matches?tgt:cur+v*.16;dirty=false;draw(cur)}requestAnimationFrame(loop)}
+size();document.fonts.ready.then(()=>dirty=true);$('#hero img').onload=()=>dirty=true;loop();
+$('form').onsubmit=e=>{e.preventDefault();$('#to').classList.add('on');setTimeout(()=>$('#to').classList.remove('on'),4200)};
+</script></body></html>
