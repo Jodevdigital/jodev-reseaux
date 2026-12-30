@@ -1,5 +1,5 @@
 (()=>{const $=i=>document.getElementById(i),S=$('haut'),cv=$('c'),x=cv.getContext('2d'),ph=$('ph'),E=[...$('mots').children],N=5,K=8;
-const C=[[.62,.5],[.5,.72],[.5,.52],[.48,.6],[.52,.5]],A0=[-1.98,-1.75,-1.62,-1.9,-1.7],ordre=[0,5,2,7,4,1,6,3];
+const C=[[.62,.5],[.5,.72],[.5,.52],[.48,.6],[.52,.5]],A0=[-1.98,-1.75,-1.62,-1.9,-1.7],ordre=[0,1,2,3,4,5,6,7];
 const im=[],pris=C.map(()=>Array(K).fill(0)),cible=C.map(()=>Array(K).fill(0));for(let i=0;i<N;i++){const a=new Image;a.onload=()=>{im[i]=a;sale=1;if(!i)S.classList.add('pret')};a.src=`img/s${i}.webp`}
 let W,H,D,B,sale=1,G;const rogne=(P,B)=>{for(const[f,g]of[[p=>p[0]>=0,(a,b)=>{const t=a[0]/(a[0]-b[0]);return[0,a[1]+(b[1]-a[1])*t]}],[p=>p[0]<=B[2],(a,b)=>{const t=(B[2]-a[0])/(b[0]-a[0]);return[B[2],a[1]+(b[1]-a[1])*t]}],[p=>p[1]>=0,(a,b)=>{const t=a[1]/(a[1]-b[1]);return[a[0]+(b[0]-a[0])*t,0]}],[p=>p[1]<=B[3],(a,b)=>{const t=(B[3]-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,B[3]]}]]){const R=[];P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=f(p),b=f(q);if(a)R.push(p);if(a!==b)R.push(g(p,q))});P=R}return P};
 const dim=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;const o=cv.getBoundingClientRect(),r=ph.getBoundingClientRect();B=[r.left-o.left,r.top-o.top,r.width,r.height];const L=3*Math.max(B[2],B[3]);
