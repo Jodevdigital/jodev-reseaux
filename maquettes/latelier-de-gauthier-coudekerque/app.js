@@ -13,8 +13,8 @@ if(!gl){cv.style.background='url(img/cox.webp) center/cover'}else{
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}'));
 gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D A,Am,Ac,B,Bm,Bc;uniform vec4 ra,rb;uniform float mixv,fa,fb,time,mist,coat,ton;uniform vec2 noz,px;uniform vec3 base,ka,t0,t1;
-float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+uniform sampler2D N;float h(vec2 p){return texture2D(N,(p+.5)/256.).r;}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(N,(i+f+.5)/256.).r;}
 float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec3 teint(vec3 c,vec3 t){float l=lu(c)/lu(base);return t*min(l,1.12)+vec3(max(l-1.12,0.)*.62);}
 vec3 car(sampler2D P,sampler2D M,sampler2D C,vec4 r,float full,float on){vec2 u=r.xy+v*r.zw;vec3 c=texture2D(P,u).rgb;float m=texture2D(M,u).r,cv=texture2D(C,u).r;
@@ -27,7 +27,7 @@ void main(){vec3 a=car(A,Am,Ac,ra,fa,ton);if(mixv>0.){float e=mixv*1.16-.08,q=sm
 vec2 d=(v-noz)*vec2(px.x/px.y,1.);float q=exp(-dot(d,d)*26.);float f=ns(d*7.+vec2(time*.7,-time*.5))*.6+ns(d*19.-vec2(time*1.3,time*.4))*.4;a=mix(a,ka*.55+.42,clamp(q*f*mist,0.,.72));
 gl_FragColor=vec4(a,1.);}`));
 gl.linkProgram(prog);gl.useProgram(prog);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'p');const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-'A Am Ac B Bm Bc ra rb mixv fa fb time mist coat ton noz px base ka t0 t1'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(prog,k));['A','Am','Ac','B','Bm','Bc'].forEach((k,i)=>gl.uniform1i(U[k],i));
+'A Am Ac B Bm Bc ra rb mixv fa fb time mist coat ton noz px base ka t0 t1'.split(' ').forEach(k=>U[k]=gl.getUniformLocation(prog,k));['A','Am','Ac','B','Bm','Bc'].forEach((k,i)=>gl.uniform1i(U[k],i));const nt=(u,l)=>{const d=new Uint8Array(65536);for(let i=0;i<65536;i++)d[i]=Math.random()*256;gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,256,256,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,d);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.uniform1i(l,u)};nt(6,gl.getUniformLocation(prog,'N'));gl.activeTexture(gl.TEXTURE0);
 const tex=src=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return t};
 const im=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
 S.reduce((q,s,i)=>q.then(()=>Promise.all([im('img/'+s.n+'.webp'),im('img/'+s.n+'-m.webp')]).then(([a,m])=>{s.t=tex(a);s.m=tex(m);s.c=tex(s.cv);ready=i+1})),Promise.resolve())}
