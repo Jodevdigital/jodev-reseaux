@@ -1,0 +1,26 @@
+(()=>{const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),F=[[168,0,264,0],[422,0,515,0],[121,33,217,129],[430,68,521,165],[169,12,265,108],[420,47,510,143],[160,225,256,321],[417,265,501,361],[174,200,270,296],[464,255,557,351],[165,454,261,550],[490,502,578,598],[179,463,275,559],[530,472,626,568],[132,726,228,822],[570,767,664,863],[210,733,306,829],[601,810,697,906],[154,1112,250,1208],[620,1146,716,1242]];
+/* vingt bouchees de la vraie photo : v = la planche sans la bouchee, p = la bouchee detouree */
+const img=s=>{const i=new Image;i.src='img/'+s+'.webp';return i},fond=img('planche'),V=F.map((_,i)=>img('v'+(i+1))),P=F.map((_,i)=>img('p'+(i+1)));
+const net=document.createElement('canvas');net.width=1187;net.height=1800;const n=net.getContext('2d');let coups=[],vus=0,vol=[],pret=0;
+const base=()=>{n.drawImage(fond,0,0);for(let i=0,k=vus?(vus-1)%20+1:0;i<k;i++)n.drawImage(V[i],F[i][0],F[i][1]);x.drawImage(net,0,0)};
+Promise.all([fond,...V,...P].map(i=>i.decode())).then(()=>{pret=1;base();sync()});fond.decode().then(()=>{if(!pret)x.drawImage(fond,0,0)}).catch(()=>{});
+let cible=0,rem=0,run=0;const e3=k=>1-Math.pow(1-k,3);
+/* la bouchee quitte la planche : elle monte, on voit l'assiette dessous ; en arriere, elle se repose */
+const boucle=t=>{run=0;x.drawImage(net,0,0);vol=vol.filter(o=>{const k=Math.min(1,(t-o.t)/(o.s>0?430:300));if(k<0)return true;const f=F[o.i],a=o.s>0?k:1-k;x.globalAlpha=Math.min(1,a*2.6);x.drawImage(V[o.i],f[0],f[1]);
+const im=P[o.i],up=e3(a);x.globalAlpha=a>.5?Math.max(0,1-(a-.5)*2):1;const w=im.width*(1+.16*up),h=im.height*(1+.16*up);x.save();x.translate(f[2]+im.width/2,f[3]+im.height/2-(120+f[3]*.1)*up);x.rotate((o.i%2?.1:-.1)*up);x.drawImage(im,-w/2,-h/2,w,h);x.restore();x.globalAlpha=1;
+if(k<1)return true;if(o.s>0){n.drawImage(V[o.i],f[0],f[1]);x.drawImage(net,0,0)}return false});if(vol.length)go();else base()};
+const go=()=>{if(!run)run=requestAnimationFrame(boucle)};
+const sync=()=>{if(!pret)return;const t=performance.now();while(cible<coups.length){if(cible&&cible%20==0){vol=[];vus=0;n.drawImage(fond,0,0)}vol.push({i:cible%20,s:1,t});cible++;vus=cible}
+if(cible>coups.length){vol=[];cible--;vus=cible;const s=vus;n.drawImage(fond,0,0);for(let i=0;i<(s%20);i++)n.drawImage(V[i],F[i][0],F[i][1]);vol.push({i:s%20,s:-1,t})}go()};
+const B=[...document.querySelectorAll('.eq')],h=$('h'),p=$('p'),m=$('moins'),H0=h.innerHTML,P0=p.innerHTML;let fini=0;
+const aff=()=>{const s=[0,1].map(e=>coups.filter(c=>c==e).length),g=s[0]>12?0:s[1]>12?1:-1,r=20-coups.length;fini=g>=0;B.forEach((b,i)=>{b.children[1].textContent=s[i];b.classList.toggle('g',g==i);b.children[2].textContent=fini?'Rejouer':'+ 1 point'});m.disabled=!coups.length;
+if(!coups.length){h.innerHTML=H0;p.innerHTML=P0;return}
+if(fini){h.textContent=Math.min(...s)?`${s[g]} à ${s[1-g]}, c’est ${g?'perdu':'gagné'}.`:'13 à 0, fanny !';p.textContent=r>0?`Il reste ${r} bouchée${r>1?'s':''} pour se consoler. Les perdants offrent la prochaine planche ?`:'La planche est vide, et c’est la meilleure excuse pour en reprendre une.';return}
+h.textContent=s[0]==s[1]?`${s[0]} partout.`:`${s[0]>s[1]?'Vous menez':'Ils mènent'} ${Math.max(...s)} à ${Math.min(...s)}.`;p.textContent=Math.max(...s)==12?'Balle de match. Encore un point et c’est plié.':r>0?`Encore ${r} bouchée${r>1?'s':''} sur la planche.`:r==0?'Plus rien sur la planche, et la partie continue. On en remet une ?':`Deuxième planche, encore ${20+r} bouchées.`};
+const pt=e=>{if(fini){coups=[];cible=vus=0;vol=[];if(pret){base()}aff();return}coups.push(e);sync();aff()};B.forEach((b,i)=>b.onclick=()=>pt(i));c.onclick=()=>{if(!fini)pt(0)};m.onclick=()=>{coups.pop();sync();aff()};aff();
+/* reservation */
+const j=$('jour'),sv=$('serv'),ret=$('ret'),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),ferme=d=>d.getDay()<2||(!d.getMonth()&&d.getDate()==1);let d=new Date;d.setDate(d.getDate()+1);j.min=iso(d);while(ferme(d))d.setDate(d.getDate()+1);j.value=iso(d);sv.value='s';
+const ch=[...document.querySelectorAll('.ch button')];ch.forEach(b=>b.onclick=()=>ch.forEach(o=>o.setAttribute('aria-pressed',o==b)));
+const pb=()=>!j.value?'Choisissez un jour.':ferme(new Date(j.value+'T12:00'))?'Le B59 est fermé ce jour-là, choisissez du mardi au samedi.':'';j.onchange=()=>{ret.textContent=pb();j.classList.toggle('err',!!pb())};
+$('f').onsubmit=e=>{e.preventDefault();const a=$('nom'),l=$('mail'),b=+$('nb').value;a.classList.toggle('err',!a.value.trim());l.classList.toggle('err',!/^\S+@\S+\.\S+$/.test(l.value));if(pb())return ret.textContent=pb();if(!(b>0&&b<61))return ret.textContent='Indiquez entre 1 et 60 personnes.';if(document.querySelector('#f .err'))return ret.textContent='Il manque votre nom ou un email valide.';const k=ch.findIndex(o=>o.getAttribute('aria-pressed')=='true');
+ret.textContent=`Merci ${a.value.trim()} : table pour ${b}, ${new Date(j.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, ${sv.value=='m'?'le midi':'le soir'}${k<3?', avec '+ch[k].firstChild.textContent:''}. (Démonstration : rien n’est envoyé.)`}})();
