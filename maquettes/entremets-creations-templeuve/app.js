@@ -1,0 +1,15 @@
+(()=>{const S=document.getElementById('haut'),sc=document.getElementById('scene'),A=[...sc.querySelectorAll('article')],K=5,N=A.length;
+const clair=h=>{const n=parseInt(h.slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11>140};
+const G=A.map((a,s)=>{const c=a.dataset.c.split(','),L=[];const b=document.createElement('div');b.className='co base';b.style.background=clair(c[1])?c[4]:c[1];b.append(...[...a.children].map(e=>e.cloneNode(true)));if(s==0){const h=b.querySelector('h1'),p=document.createElement('h2');p.innerHTML=h.innerHTML;p.setAttribute('aria-hidden','true');h.replaceWith(p)}b.style.zIndex=s+1;sc.append(b);L.push(b);
+for(let k=K-1;k>=0;k--){const d=document.createElement('div');d.className='co';d.style.cssText=`top:calc(var(--h)*${k/K});height:calc(var(--h)/${K} + 1px);background:${c[k]};z-index:${s+1}`;const i=document.createElement('i');i.style.backgroundImage=`url(img/s${s}.webp)`;i.style.backgroundPosition=`0 calc(var(--h)*${-k/K})`;d.append(i);
+const e=k==1?a.children[0]:k==3?a.children[1]:0;if(e){const t=document.createElement('div');t.className='t';t.style.color=clair(c[k])?'#2b150c':'#fff';t.append(e);d.append(t)}sc.append(d);L.push(d)}
+return L});
+const ez=x=>1-Math.pow(1-x,3);let der=-1;
+const pose=()=>{const r=S.getBoundingClientRect(),H=innerHeight,p=Math.max(0,Math.min(N-1,(-r.top/(r.height-H))*(N-1)*1.06));if(Math.abs(p-der)<1e-4)return;der=p;
+for(let s=0;s<N;s++){const l=s==0?1:Math.max(0,Math.min(1,(p-(s-1)-.2)/.72));const vis=p>s-1&&p<s+1.02;G[s].forEach((e,k)=>{if(!vis){e.style.visibility='hidden';return}e.style.visibility='';const q=ez(Math.max(0,Math.min(1,(l-k*.125)/.37)));e.style.transform=q<1?`translate3d(0,${(q-1)*(H*1.02)}px,0)`:'none';e.style.boxShadow=q<1&&q>0?`0 ${26*(1-q)+6}px ${50*(1-q)+10}px rgba(30,12,4,.38)`:'none';e.style.zIndex=s*10+k+1})}};
+addEventListener('scroll',()=>requestAnimationFrame(pose),{passive:true});addEventListener('resize',()=>{der=-1;pose()});pose();
+const $=i=>document.getElementById(i),ret=$('ret'),j=$('jour'),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);let d=new Date;d.setDate(d.getDate()+2);if(d.getDay()==3)d.setDate(d.getDate()+1);j.min=iso(new Date);j.value=iso(d);
+const mer=()=>new Date(j.value+'T12:00').getDay()==3;j.onchange=()=>{const m=mer();j.classList.toggle('err',m);ret.textContent=m?'Le mercredi, la boutique est fermée. Choisissez la veille ou le lendemain.':''};
+$('f').onsubmit=e=>{e.preventDefault();const q=[[$('nb'),+$('nb').value>0,'le nombre de personnes'],[j,j.value&&!mer(),'un jour d’ouverture (fermé le mercredi)'],[$('nom'),$('nom').value.trim(),'votre nom'],[$('mail'),/^\S+@\S+\.\S+$/.test($('mail').value),'un email valide']].filter(([x,ok])=>{x.classList.toggle('err',!ok);return !ok});
+if(q.length){ret.textContent='Il manque une couche : '+q.map(x=>x[2]).join(', ')+'.';q[0][0].focus();return}
+ret.textContent=`C’est noté : ${$('quoi').value} pour ${$('nb').value}, le ${new Date(j.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}. (Démonstration, rien n’est envoyé.)`}})();
