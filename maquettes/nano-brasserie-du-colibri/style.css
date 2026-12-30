@@ -1,0 +1,31 @@
+@font-face{font-family:LS;src:url(img/ls.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:CP;src:url(img/cp.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:CP;src:url(img/cpb.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--v:#1b7f63;--n:#14211c;--p:#e6dabd;--c:min(100svh,60vw)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 CP,monospace;color:var(--n);background:var(--p);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}h1,h2{font-family:LS,sans-serif;font-weight:800;line-height:.95;letter-spacing:-.025em;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #f0a53a;outline-offset:3px}
+.tete{display:grid;grid-template-columns:var(--c) 1fr;min-height:var(--c);background:var(--v);color:#fff}
+.ph{position:relative;aspect-ratio:1;width:var(--c);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ph:active{cursor:grabbing}
+.ph img,.ph canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ph canvas{opacity:.999}
+.carte{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,56px);min-width:0}.nom{font-weight:700;letter-spacing:.02em}
+.dit{margin:auto 0 clamp(24px,4vh,44px)}h1{font-size:clamp(52px,6.1vw,112px)}.dit p{margin-top:.9em;max-width:26em;font-size:19px}
+.ch,.mo{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:1px solid #ffffff80;background:none;border-radius:4px;padding:12px 15px;font-size:16px}
+.ch button[aria-pressed=true]{background:var(--p);color:var(--n);border-color:var(--p)}
+.aller{align-self:flex-start;margin-top:26px;padding:6px 0;font-weight:700}
+.lieu{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--n);color:#f3ead4;align-items:end}.lieu div{padding:clamp(28px,4vw,72px)}
+h2{font-size:clamp(42px,4.9vw,84px)}.lieu p{margin-top:1.4em;max-width:27em}.lieu a{display:inline-block;padding:4px 0}
+form{padding:clamp(64px,9vw,140px) clamp(20px,5vw,80px);max-width:1500px;margin:auto;scroll-margin-top:0}h2#carton{scroll-margin-top:48px}
+.b{display:grid;grid-template-columns:757fr 742fr 787fr;gap:clamp(16px,2vw,32px);margin:clamp(32px,4vw,60px) 0 0}.b img{width:100%;box-shadow:0 1px 0 #0002,0 10px 24px -14px #3a2c0c88}
+.nb{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.nb button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--n);background:none;font:600 26px/1 LS,sans-serif}.nb output{font:800 44px/1 LS,sans-serif;font-variant-numeric:tabular-nums;padding-top:.12em}
+@media(hover:hover){.nb button:hover{background:var(--n);color:var(--p)}.ok:hover{background:#125b46}.ch button:hover{border-color:#fff}}
+.tot{margin:34px 0;font-size:21px;max-width:44em;min-height:1.5em}fieldset{border:0;padding:0;margin-bottom:26px}legend{padding:0;margin-bottom:10px}
+.mo button{border:1.5px solid var(--n);background:none;border-radius:4px;padding:12px 16px}.mo button[aria-pressed=true]{background:var(--n);color:var(--p)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px}label{display:block}input{display:block;width:100%;height:54px;margin-top:6px;padding:0 14px;border:1.5px solid var(--n);border-radius:4px;background:#f6efdc;font-size:18px}
+.ok{margin-top:26px;border:0;border-radius:4px;background:var(--v);color:#fff;padding:18px 26px;font-weight:700}#ret{margin-top:18px;min-height:1.5em;font-weight:700;max-width:44em}.loi{font-size:15px;margin-top:26px}
+footer{padding:26px clamp(20px,5vw,80px);background:var(--n);color:#d9cfb6;font-size:15px}
+@media(max-width:760px){.tete{display:block}.ph{width:100%}.carte{padding:22px 20px 34px;min-height:calc(100svh - 100vw)}.dit{margin:26px 0 24px}h1{font-size:clamp(48px,14.6vw,64px)}.dit p{font-size:18px}
+.ch{gap:6px;order:-1;margin-bottom:26px}.ch button{flex:1 1 0;padding:12px 4px;font-size:14px;white-space:nowrap;letter-spacing:-.04em}.lieu{grid-template-columns:1fr}.lieu div{padding:36px 20px 56px}
+.b{grid-template-columns:1fr;gap:34px}.g{grid-template-columns:1fr}.ok{width:100%}.mo button{flex:1 1 auto}}
