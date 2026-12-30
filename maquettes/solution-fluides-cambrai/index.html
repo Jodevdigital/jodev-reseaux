@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Solution Fluides · Plomberie, chauffage, climatisation · Cambrai</title>
+<meta name="description" content="Solution Fluides, plombier chauffagiste RGE QUALIBAT à Fontaine-Notre-Dame : chauffage, pompe à chaleur, climatisation, poêles, salles de bain. Cambrai et alentours.">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="photos/poele-fond.webp" as="image">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-sans-400.woff2) format('woff2')}
+:root{
+  --anth:#1b1c1e;--anth2:#26282b;--ligne:#3a3d41;--blanc:#f4f2ee;--papier:#ebe8e2;
+  --cuivre:#c4703f;--cuivre2:#e08a52;--bleu:#2f86c9;--gris:#9a9ea4;--encre:#17181a;
+  --t:'Barlow Condensed',Impact,sans-serif;--s:'IBM Plex Sans',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--s);background:var(--blanc);color:var(--encre);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.kick{font-family:var(--m);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre)}
+h1,h2,h3{font-family:var(--t);font-weight:700;line-height:.95;letter-spacing:-.005em;text-transform:uppercase}
+h2{font-size:clamp(40px,6vw,78px)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:2px;padding:15px 22px;font-family:var(--t);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:transform .2s,background .2s}
+.btn-c{background:var(--cuivre);color:#fff}.btn-c:hover{background:var(--cuivre2)}
+.btn-l{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:active{transform:translateY(1px)}
+
+/* ===== en-tête ===== */
+.top{position:absolute;inset:0 0 auto;z-index:20;color:var(--blanc)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:84px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque svg{width:34px;height:34px}
+.marque b{font-family:var(--t);font-size:25px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.marque small{display:block;font-family:var(--m);font-size:10.5px;letter-spacing:.16em;color:var(--gris);margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;opacity:.8}.nav a:hover{opacity:1}
+.top .btn{padding:11px 16px;font-size:16px}
+.rge-mini{display:flex;align-items:center;gap:8px;font-family:var(--m);font-size:11px;letter-spacing:.1em;color:#cfd3d8;border:1px solid var(--ligne);padding:6px 10px 6px 6px;border-radius:2px}
+.rge-mini i{width:22px;height:22px;background:#1d7fd0;display:grid;place-items:center;border-radius:2px;font-style:normal;color:#fff;font-weight:700;font-size:9px}
+
+/* ===== hero ===== */
+.hero{background:var(--anth);color:var(--blanc);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:end;padding-top:120px}
+.hero-txt{padding-bottom:76px}
+.hero h1{font-size:clamp(56px,8.4vw,124px);margin:18px 0 26px}
+.hero h1 em{font-style:normal;color:var(--cuivre2)}
+.hero p.lead{font-size:19px;color:#c9ccd0;max-width:30em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.preuves{display:flex;gap:30px;margin-top:46px;padding-top:24px;border-top:1px solid var(--ligne);flex-wrap:wrap}
+.preuves div{font-family:var(--m);font-size:12px;letter-spacing:.08em;color:var(--gris);text-transform:uppercase}
+.preuves b{display:block;font-family:var(--t);font-size:34px;color:var(--blanc);letter-spacing:0;line-height:1;margin-bottom:4px}
+.scene{position:relative;align-self:stretch;display:flex;align-items:flex-end}
+.photo{position:relative;width:100%;aspect-ratio:900/975;max-height:calc(100vh - 110px);margin-left:auto}
+.photo canvas,.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo img{z-index:0}.photo canvas{z-index:1}
+.photo::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--anth) 0,transparent 14%),linear-gradient(180deg,var(--anth) 0,transparent 12%),linear-gradient(0deg,rgba(27,28,30,.55),transparent 22%)}
+/* thermostat */
+.thermo{position:absolute;z-index:5;left:-34px;bottom:44px;width:232px;background:rgba(20,21,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:16px 16px 14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.thermo header{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.thermo header .etat{display:flex;align-items:center;gap:6px;color:#e6e7e9}
+.thermo header .etat i{width:7px;height:7px;border-radius:50%;background:#555;transition:background .4s,box-shadow .4s}
+.thermo.on header .etat i{background:var(--cuivre2);box-shadow:0 0 10px var(--cuivre2)}
+.cadran{position:relative;width:170px;height:170px;margin:12px auto 6px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.cadran:active{cursor:grabbing}
+.cadran svg{width:100%;height:100%;overflow:visible}
+.cadran .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.cadran .val b{font-family:var(--t);font-size:54px;font-weight:600;line-height:.9;display:block}
+.cadran .val small{font-family:var(--m);font-size:10px;letter-spacing:.12em;color:var(--gris);text-transform:uppercase}
+.cadran:focus-visible{outline:2px solid var(--cuivre2);outline-offset:6px;border-radius:50%}
+.thermo .pied{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#c9ccd0}
+.thermo .pied .pas{display:flex;gap:6px}
+.thermo .pied button{width:32px;height:32px;border:1px solid var(--ligne);background:transparent;color:#fff;border-radius:3px;font-size:18px;line-height:1}
+.thermo .pied button:hover{border-color:var(--gris)}
+.thermo .piece{font-family:var(--m);font-size:12px}
+.thermo .piece b{color:#fff;font-weight:500}
+.astuce{position:absolute;z-index:5;right:18px;top:132px;font-family:var(--m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d7d9dc;background:rgba(0,0,0,.35);padding:7px 10px;border-radius:2px;transition:opacity .6s}
+.astuce.cache{opacity:0}
+
+/* ===== bandeau ===== */
+.bande{background:var(--cuivre);color:#fff;font-family:var(--t);font-weight:600;font-size:21px;letter-spacing:.06em;text-transform:uppercase}
+.bande .wrap{display:flex;gap:16px 34px;flex-wrap:wrap;justify-content:space-between;padding:15px 0}
+.bande span::before{content:"";display:inline-block;width:7px;height:7px;background:#fff;margin-right:12px;transform:translateY(-3px) rotate(45deg)}
+
+/* ===== métiers ===== */
+.metiers{padding:120px 0;background:var(--blanc)}
+.metiers .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.metiers h2{margin:14px 0 44px}
+.liste{list-style:none;border-top:1px solid #cfcac1}
+.liste li{border-bottom:1px solid #cfcac1}
+.liste button{width:100%;background:none;border:0;text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr) 26px;align-items:baseline;gap:8px;padding:20px 0;color:var(--encre)}
+.liste .no{font-family:var(--m);font-size:13px;color:#8b8780}
+.liste .nom{font-family:var(--t);font-weight:600;font-size:clamp(26px,3vw,38px);text-transform:uppercase;line-height:1;transition:color .25s}
+.liste .fl{font-family:var(--m);color:#8b8780;transition:transform .3s}
+.liste .det{grid-column:2/4;font-size:16px;color:#55524d;max-height:0;overflow:hidden;transition:max-height .45s ease,margin .45s;max-width:34em}
+.liste li.actif .nom{color:var(--cuivre)}
+.liste li.actif .fl{transform:rotate(90deg)}
+.liste li.actif .det{max-height:160px;margin-top:10px}
+.liste .det img{display:none}
+.vitrine{position:sticky;top:40px;height:min(78vh,720px);border-radius:3px;overflow:hidden;background:#d9d4cb}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vitrine img.vu{opacity:1;transform:none}
+.vitrine figcaption{position:absolute;left:16px;bottom:16px;z-index:2;font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);padding:7px 10px;border-radius:2px}
+
+/* ===== avant / après ===== */
+.ap{background:var(--anth);color:var(--blanc);padding:120px 0}
+.ap .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px;align-items:center}
+.ap h2{margin:14px 0 24px}
+.ap p{color:#c4c7cb;max-width:28em}
+.ap ul{list-style:none;margin-top:30px;display:grid;gap:12px}
+.ap li{display:flex;gap:14px;align-items:baseline;font-size:16px;color:#d9dbde}
+.ap li::before{content:"";flex:0 0 18px;height:1.5px;background:var(--cuivre2);transform:translateY(-4px)}
+.comparo{position:relative;aspect-ratio:600/835;max-height:82vh;margin-left:auto;width:100%;border-radius:3px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--p:50%}
+.comparo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comparo .av{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.comparo .poignee{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 18px rgba(0,0,0,.4)}
+.comparo .poignee span{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--encre);font-family:var(--m);font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.comparo .et{position:absolute;top:16px;font-family:var(--t);font-weight:600;font-size:17px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:2px}
+.comparo .et.g{left:16px;background:rgba(0,0,0,.65);color:#fff}
+.comparo .et.d{right:16px;background:var(--cuivre);color:#fff}
+.comparo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize}
+
+/* ===== diagnostic ===== */
+.diag{padding:120px 0;background:var(--papier)}
+.diag .tete{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.diag .tete p{max-width:26em;color:#55524d}
+.diag-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.qs{background:#fff;border-radius:3px;padding:34px;display:grid;gap:30px}
+.q legend{font-family:var(--t);font-weight:600;font-size:24px;text-transform:uppercase;margin-bottom:12px;display:flex;gap:12px;align-items:baseline}
+.q legend span{font-family:var(--m);font-size:12px;color:var(--cuivre);font-weight:500}
+fieldset.q{border:0;min-width:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{position:relative}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix span{display:block;padding:11px 16px;border:1.5px solid #d6d1c8;border-radius:2px;font-size:15.5px;transition:border-color .2s,background .2s,color .2s}
+.choix label:hover span{border-color:#a9a399}
+.choix input:checked+span{background:var(--encre);border-color:var(--encre);color:#fff}
+.choix input:focus-visible+span{outline:2px solid var(--cuivre);outline-offset:2px}
+.reco{background:var(--anth);color:var(--blanc);border-radius:3px;overflow:hidden;display:grid;grid-template-rows:minmax(220px,1fr) auto;min-height:560px}
+.reco figure{position:relative;overflow:hidden}
+.reco figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.reco .corps{padding:28px 30px 30px}
+.reco .corps .kick{color:var(--cuivre2)}
+.reco h3{font-size:40px;margin:10px 0 12px}
+.reco p{color:#c4c7cb;font-size:16px}
+.reco .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.reco .tags span{font-family:var(--m);font-size:11.5px;letter-spacing:.06em;border:1px solid var(--ligne);padding:5px 9px;border-radius:2px;color:#d6d8db}
+.reco .vide{display:grid;place-items:center;text-align:center;padding:40px;color:var(--gris);font-family:var(--m);font-size:13px;letter-spacing:.06em}
+
+/* ===== réalisations ===== */
+.reals{padding:120px 0 100px;background:var(--blanc)}
+.reals .tete{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.filtres{display:flex;gap:8px;flex-wrap:wrap}
+.filtres button{border:1.5px solid #d6d1c8;background:none;padding:9px 14px;border-radius:2px;font-size:14.5px}
+.filtres button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.mur{columns:4 240px;column-gap:14px}
+.mur figure{break-inside:avoid;margin-bottom:14px;position:relative;border-radius:2px;overflow:hidden;background:#ddd;transition:opacity .35s}
+.mur figure.off{display:none}
+.mur img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mur figure:hover img{transform:scale(1.03)}
+.mur figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);padding:5px 8px;border-radius:2px}
+
+/* ===== RGE ===== */
+.rge{background:var(--papier);padding:100px 0}
+.rge .wrap{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.rge img{width:220px;border-radius:3px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+.rge h2{font-size:clamp(36px,4.6vw,60px);margin:12px 0 0}
+.rge p{color:#55524d}
+.rge p+p{margin-top:12px}
+
+/* ===== contact ===== */
+.contact{background:var(--anth);color:var(--blanc);padding:120px 0 110px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+.contact h2{margin:14px 0 28px}
+.coord{display:grid;gap:22px;margin-top:10px}
+.coord div{border-top:1px solid var(--ligne);padding-top:14px}
+.coord small{font-family:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.coord p{font-size:18px;margin-top:4px}
+.coord a{text-decoration:none;border-bottom:1px solid var(--ligne)}
+form.dev{background:var(--anth2);border-radius:3px;padding:32px;display:grid;gap:16px;align-content:start}
+form.dev label{display:grid;gap:6px;font-family:var(--m);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+form.dev input,form.dev select,form.dev textarea{font:inherit;font-family:var(--s);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;background:#1d1e21;border:1px solid var(--ligne);border-radius:2px;padding:13px 14px}
+form.dev textarea{min-height:110px;resize:vertical}
+form.dev input:focus,form.dev select:focus,form.dev textarea:focus{outline:none;border-color:var(--cuivre2)}
+form.dev .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.dev .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.dev .rgpd{font-family:var(--s);font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--gris)}
+.bon{display:none;border:1px dashed #5b5f64;border-radius:3px;padding:20px;font-family:var(--m);font-size:13px;line-height:1.7;color:#dfe1e3}
+.bon.vu{display:block}
+.bon b{color:var(--cuivre2);font-weight:500}
+footer{background:#121314;color:#8d9196;font-size:13.5px;padding:30px 0 100px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mob{display:none}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav,.rge-mini,.top .btn{display:none}
+  .marque small{white-space:nowrap}
+  .top .wrap{height:70px}
+  .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:86px}
+  .hero-txt{padding-bottom:30px}
+  .hero h1{font-size:clamp(50px,14vw,86px)}
+  .scene{margin:0 -24px}
+  .photo{max-height:none}
+  .photo::after{background:linear-gradient(180deg,var(--anth) 0,transparent 12%),linear-gradient(0deg,rgba(27,28,30,.5),transparent 25%)}
+  .thermo{left:10px;bottom:10px;width:156px;padding:10px 10px 8px}
+  .thermo header{font-size:9px;letter-spacing:.08em}
+  .thermo header>span:first-child{display:none}
+  .cadran{width:104px;height:104px;margin:6px auto 4px}
+  .cadran .val b{font-size:32px}
+  .cadran .val small{font-size:8.5px}
+  .thermo .pied{font-size:11px}
+  .thermo .piece{font-size:10.5px}
+  .thermo .pied button{width:28px;height:28px}
+  .astuce{top:auto;bottom:18px;right:12px;max-width:130px}
+  .metiers .wrap,.ap .wrap,.diag-g,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .vitrine{display:none}
+  .liste .det img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:14px;border-radius:2px}
+  .liste li.actif .det{max-height:520px}
+  .rge .wrap{grid-template-columns:minmax(0,1fr)}
+  .rge img{width:170px}
+  .metiers,.ap,.diag,.reals,.contact{padding:80px 0}
+  .qs{padding:24px}
+  .reco{min-height:0}
+  .reco figure{min-height:240px}
+  .mur{columns:2 150px;column-gap:10px}
+  .mur figure{margin-bottom:10px}
+  form.dev{padding:22px}
+  form.dev .duo{grid-template-columns:1fr}
+  .mob{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--anth);border-top:1px solid var(--ligne);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .mob a{justify-content:center;padding:13px;font-size:17px}
+  .mob .btn-l{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15h17a6 6 0 0 1 6 6v3" fill="none" stroke="#2f86c9" stroke-width="5" stroke-linecap="square"/><path d="M14 9v6" stroke="#e08a52" stroke-width="4"/><path d="M9 9h10" stroke="#e08a52" stroke-width="4" stroke-linecap="round"/><path d="M29 29c0 3-2 5-2 5s-2-2-2-5 2-5 2-5 2 2 2 5z" fill="#2f86c9"/></svg>
+      <span><b>Solution Fluides</b><small>Plomberie · Chauffage · Clim</small></span>
+    </a>
+    <nav class="nav" aria-label="Menu">
+      <a href="#metiers">Nos métiers</a><a href="#avant-apres">Salles de bain</a><a href="#diagnostic">Votre projet</a><a href="#realisations">Chantiers</a>
+    </nav>
+    <span class="rge-mini"><i>RGE</i>QUALIBAT 2026</span>
+    <a class="btn btn-c" href="#contact">Devis gratuit</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <p class="kick">Fontaine-Notre-Dame · Cambrai et alentours</p>
+      <h1>Le chaud,<br>le froid,<br><em>l'eau.</em></h1>
+      <p class="lead">Plomberie, chauffage central et au sol, pompes à chaleur, climatisation, poêles à bois et à granulés, salles de bain. Installation, entretien et dépannage par une équipe qualifiée RGE.</p>
+      <div class="cta">
+        <a class="btn btn-c" href="#contact">Demander un devis gratuit</a>
+        <a class="btn btn-l" href="#diagnostic">Quel équipement pour moi ?</a>
+      </div>
+      <div class="preuves">
+        <div><b>RGE</b>QUALIBAT 2026</div>
+        <div><b>100 %</b>recommandé · avis Facebook</div>
+        <div><b>6</b>métiers, un seul artisan</div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="photo" id="photo">
+        <img src="photos/poele.webp" alt="Poêle à granulés blanc installé par Solution Fluides, flamme allumée" width="900" height="975">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="thermo" id="thermo">
+          <header><span>Poêle · salon</span><span class="etat"><i></i><span id="etat">Veille</span></span></header>
+          <div class="cadran" id="cadran" tabindex="0" role="slider" aria-label="Température de consigne" aria-valuemin="16" aria-valuemax="24" aria-valuenow="16">
+            <svg viewBox="0 0 170 170">
+              <g id="graduations"></g>
+              <circle cx="85" cy="85" r="58" fill="#202124" stroke="#34363a"/>
+              <path id="arc" fill="none" stroke="#e08a52" stroke-width="3" stroke-linecap="round"/>
+              <circle id="bouton" r="8" fill="#f4f2ee" stroke="#1b1c1e" stroke-width="3"/>
+            </svg>
+            <div class="val"><div><b id="cons">16°</b><small id="lib">Veille</small></div></div>
+          </div>
+          <div class="pied">
+            <span class="piece">Pièce <b id="piece">17,2°</b></span>
+            <span class="pas"><button type="button" id="moins" aria-label="Baisser">−</button><button type="button" id="plus" aria-label="Monter">+</button></span>
+          </div>
+        </div>
+        <span class="astuce" id="astuce">Tournez le thermostat →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bande"><div class="wrap"><span>Installation</span><span>Entretien</span><span>Dépannage</span><span>Devis gratuit</span></div></div>
+
+<section class="metiers" id="metiers">
+  <div class="wrap">
+    <div>
+      <p class="kick">Nos métiers</p>
+      <h2>Un seul artisan pour toute la maison.</h2>
+      <ul class="liste" id="liste">
+        <li class="actif" data-img="photos/chaudiere.webp" data-cap="Chaudière murale · mise en service"><button type="button"><span class="no">01</span><span class="nom">Chauffage central &amp; au sol</span><span class="fl">→</span><span class="det">Chaudières à condensation, radiateurs, plancher chauffant : remplacement, raccordements cuivre et mise en service.<img src="photos/chaudiere.webp" alt="" loading="lazy"></span></button></li>
+        <li data-img="photos/pac.webp" data-cap="Pompe à chaleur Samsung · pose extérieure"><button type="button"><span class="no">02</span><span class="nom">Pompe à chaleur</span><span class="fl">→</span><span class="det">Air/eau et air/air. Calcul de la puissance, pose des unités, raccordement hydraulique et réglages.<img src="photos/pac.webp" alt="" loading="lazy"></span></button></li>
+        <li data-img="photos/clim.webp" data-cap="Climatisation murale réversible"><button type="button"><span class="no">03</span><span class="nom">Climatisation</span><span class="fl">→</span><span class="det">Splits muraux réversibles : frais l'été, chaud l'hiver. Pose soignée, liaisons discrètes.<img src="photos/clim.webp" alt="" loading="lazy"></span></button></li>
+        <li data-img="photos/poele-bois.webp" data-cap="Poêle à bois sur pied"><button type="button"><span class="no">04</span><span class="nom">Poêles à bois &amp; à granulés</span><span class="fl">→</span><span class="det">Pose, conduit, plaque de sol et premier allumage, puis entretien annuel.<img src="photos/poele-bois.webp" alt="" loading="lazy"></span></button></li>
+        <li data-img="photos/sdb.webp" data-cap="Salle de bain · double vasque, verrière"><button type="button"><span class="no">05</span><span class="nom">Salle de bain &amp; cuisine</span><span class="fl">→</span><span class="det">Douche à l'italienne, baignoire îlot, meubles vasques, robinetterie : de la dépose aux finitions.<img src="photos/sdb.webp" alt="" loading="lazy"></span></button></li>
+        <li data-img="photos/ballon.webp" data-cap="Ballon d'eau chaude · raccordement"><button type="button"><span class="no">06</span><span class="nom">Plomberie &amp; dépannage</span><span class="fl">→</span><span class="det">Ballons d'eau chaude, fuites, pannes de chauffage, entretien annuel des chaudières et des poêles.<img src="photos/ballon.webp" alt="" loading="lazy"></span></button></li>
+      </ul>
+    </div>
+    <figure class="vitrine" id="vitrine" aria-hidden="true">
+      <img class="vu" src="photos/chaudiere.webp" alt="">
+      <img alt="">
+      <figcaption id="vcap">Chaudière murale · mise en service</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ap" id="avant-apres">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick">Avant / après</p>
+      <h2>La douche des années 2000 n'existe plus.</h2>
+      <p>Faïence sombre, colonne chromée, receveur carrelé : tout a été déposé. À la place, des panneaux effet marbre, une paroi verrière, une robinetterie laiton brossé et une baignoire îlot.</p>
+      <ul><li>Dépose complète et évacuation</li><li>Plomberie refaite, receveur extra-plat</li><li>Paroi verrière noire, colonne laiton</li></ul>
+    </div>
+    <div class="comparo rv" id="comparo">
+      <img src="photos/apres.webp" alt="Après : douche verrière et baignoire îlot" loading="lazy">
+      <img class="av" src="photos/avant.webp" alt="Avant : ancienne douche carrelée" loading="lazy">
+      <span class="et g">Avant</span><span class="et d">Après</span>
+      <div class="poignee"><span>⇆</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+    </div>
+  </div>
+</section>
+
+<section class="diag" id="diagnostic">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="kick">Votre projet en 3 questions</p><h2>Quel équipement pour chez vous ?</h2></div>
+      <p>Répondez, on vous indique la solution la plus courante pour votre cas. Le bon choix se fait ensuite lors de la visite gratuite.</p>
+    </div>
+    <div class="diag-g">
+      <form class="qs" id="qs" onsubmit="return false">
+        <fieldset class="q"><legend><span>01</span>Vous voulez…</legend>
+          <div class="choix">
+            <label><input type="radio" name="but" value="chaud"><span>Avoir plus chaud l'hiver</span></label>
+            <label><input type="radio" name="but" value="froid"><span>Avoir frais l'été</span></label>
+            <label><input type="radio" name="but" value="deux"><span>Les deux</span></label>
+            <label><input type="radio" name="but" value="sdb"><span>Refaire ma salle de bain</span></label>
+          </div></fieldset>
+        <fieldset class="q" id="q2"><legend><span>02</span>Chauffage actuel</legend>
+          <div class="choix">
+            <label><input type="radio" name="actu" value="fioul"><span>Fioul</span></label>
+            <label><input type="radio" name="actu" value="gaz"><span>Gaz</span></label>
+            <label><input type="radio" name="actu" value="elec"><span>Radiateurs électriques</span></label>
+            <label><input type="radio" name="actu" value="bois"><span>Bois / rien</span></label>
+          </div></fieldset>
+        <fieldset class="q"><legend><span>03</span>Votre logement</legend>
+          <div class="choix">
+            <label><input type="radio" name="log" value="maison"><span>Maison</span></label>
+            <label><input type="radio" name="log" value="appart"><span>Appartement</span></label>
+          </div></fieldset>
+      </form>
+      <div class="reco" id="reco">
+        <figure><img id="rimg" src="photos/pac-cour.webp" alt=""></figure>
+        <div class="corps" id="rcorps">
+          <div class="vide">Répondez aux questions :<br>la recommandation s'affiche ici.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reals" id="realisations">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="kick">Chantiers récents</p><h2>Posé par nous.</h2></div>
+      <div class="filtres" id="filtres">
+        <button type="button" aria-pressed="true" data-f="tout">Tout</button>
+        <button type="button" aria-pressed="false" data-f="sdb">Salles de bain</button>
+        <button type="button" aria-pressed="false" data-f="clim">Climatisation</button>
+        <button type="button" aria-pressed="false" data-f="pac">Pompes à chaleur</button>
+        <button type="button" aria-pressed="false" data-f="chauf">Chauffage &amp; poêles</button>
+      </div>
+    </div>
+    <div class="mur" id="mur">
+      <figure data-c="sdb"><img src="photos/sdb-douche.webp" alt="Douche verrière et baignoire" loading="lazy" width="760" height="1013"><figcaption>Salle de bain</figcaption></figure>
+      <figure data-c="pac"><img src="photos/pac-facade.webp" alt="Pompe à chaleur en façade brique" loading="lazy" width="760" height="664"><figcaption>Pompe à chaleur</figcaption></figure>
+      <figure data-c="chauf"><img src="photos/poele-pierre.webp" alt="Poêle à bois devant un mur en pierre" loading="lazy" width="760" height="1013"><figcaption>Poêle à bois</figcaption></figure>
+      <figure data-c="clim"><img src="photos/clim-couloir.webp" alt="Climatisation murale" loading="lazy" width="760" height="900"><figcaption>Climatisation</figcaption></figure>
+      <figure data-c="sdb"><img src="photos/sdb-miroir.webp" alt="Meuble vasque et miroir rond éclairé" loading="lazy" width="760" height="1013"><figcaption>Salle de bain</figcaption></figure>
+      <figure data-c="chauf"><img src="photos/chaudiere-murale.webp" alt="Chaudière murale et raccords cuivre" loading="lazy" width="461" height="1000"><figcaption>Chaudière</figcaption></figure>
+      <figure data-c="clim"><img src="photos/clim-brique.webp" alt="Climatisation sur mur brique" loading="lazy" width="760" height="569"><figcaption>Climatisation</figcaption></figure>
+      <figure data-c="pac"><img src="photos/pac-toit.webp" alt="Unité extérieure sur toit terrasse" loading="lazy" width="760" height="846"><figcaption>Pompe à chaleur</figcaption></figure>
+      <figure data-c="sdb"><img src="photos/sdb-baignoire.webp" alt="Baignoire îlot" loading="lazy" width="760" height="1013"><figcaption>Salle de bain</figcaption></figure>
+      <figure data-c="chauf"><img src="photos/poele-blanc.webp" alt="Poêle à granulés blanc" loading="lazy" width="760" height="1013"><figcaption>Poêle à granulés</figcaption></figure>
+      <figure data-c="clim"><img src="photos/clim-sejour.webp" alt="Climatisation dans un séjour" loading="lazy" width="760" height="1013"><figcaption>Climatisation</figcaption></figure>
+      <figure data-c="sdb"><img src="photos/sdb-meuble.webp" alt="Salle de bain meuble bois" loading="lazy" width="760" height="1013"><figcaption>Salle de bain</figcaption></figure>
+      <figure data-c="pac"><img src="photos/pac-terrasse.webp" alt="Pompes à chaleur en terrasse" loading="lazy" width="760" height="920"><figcaption>Pompe à chaleur</figcaption></figure>
+      <figure data-c="chauf"><img src="photos/ballon-2.webp" alt="Ballon et chaudière" loading="lazy" width="760" height="830"><figcaption>Chauffage</figcaption></figure>
+      <figure data-c="sdb"><img src="photos/sdb-fenetre.webp" alt="Salle de bain avec fenêtre" loading="lazy" width="760" height="1013"><figcaption>Salle de bain</figcaption></figure>
+      <figure data-c="clim"><img src="photos/clim-chambre.webp" alt="Climatisation dans une chambre" loading="lazy" width="760" height="916"><figcaption>Climatisation</figcaption></figure>
+      <figure data-c="chauf"><img src="photos/poele-noir.webp" alt="Poêle à bois noir" loading="lazy" width="473" height="1000"><figcaption>Poêle à bois</figcaption></figure>
+      <figure data-c="pac"><img src="photos/pac-cour.webp" alt="Unité extérieure dans une cour" loading="lazy" width="760" height="1013"><figcaption>Pompe à chaleur</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rge">
+  <div class="wrap">
+    <img class="rv" src="photos/rge.webp" alt="Label RGE QUALIBAT 2026" loading="lazy" width="320" height="400">
+    <div class="rv"><p class="kick">Entreprise qualifiée</p><h2>RGE QUALIBAT 2026.</h2></div>
+    <div class="rv">
+      <p>Le label RGE est exigé pour que vos travaux de rénovation énergétique ouvrent droit aux aides de l'État, comme MaPrimeRénov' ou les primes CEE.</p>
+      <p>Pompe à chaleur, poêle à granulés, chaudière : on vous indique au devis les aides auxquelles votre projet peut prétendre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="kick">Devis gratuit</p>
+      <h2>Parlez-nous de votre projet.</h2>
+      <div class="coord">
+        <div><small>Atelier</small><p>Fontaine-Notre-Dame (59400)<br>Interventions à Cambrai et alentours</p></div>
+        <div><small>Téléphone</small><p><a href="tel:+33327704429">03 27 70 44 29</a> · <a href="tel:+33695487977">06 95 48 79 77</a><br><a href="tel:+33769282062">07 69 28 20 62</a></p></div>
+        <div><small>Suivez nos chantiers</small><p><a href="https://www.facebook.com/profile.php?id=100091869405728" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/solution.fluidescambrai/" target="_blank" rel="noopener">Instagram</a></p></div>
+      </div>
+    </div>
+    <form class="dev" id="dev" novalidate>
+      <div class="duo">
+        <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+        <label>Commune<input name="commune" autocomplete="address-level2" required></label>
+      </div>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Travaux<select name="travaux" id="travaux"><option>Chauffage / chaudière</option><option>Pompe à chaleur</option><option>Climatisation</option><option>Poêle à bois / granulés</option><option>Salle de bain / cuisine</option><option>Dépannage / entretien</option></select></label>
+      <label>Votre message<textarea name="msg" placeholder="Surface, équipement actuel, délai souhaité…"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off"></label></div>
+      <p class="rgpd">Vos informations servent uniquement à répondre à votre demande de devis.</p>
+      <button class="btn btn-c" type="submit">Envoyer ma demande</button>
+      <div class="bon" id="bon" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 SARL Solution Fluides · Fontaine-Notre-Dame</span><span>Maquette proposée par JoDev Digital</span></div></footer>
+
+<div class="mob"><a class="btn btn-l" href="tel:+33695487977">Appeler</a><a class="btn btn-c" href="#contact">Devis gratuit</a></div>
+
+<script>
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- thermostat ---------- */
+var MIN=16,MAX=24,A0=-135,A1=135;
+var cad=document.getElementById('cadran'),arc=document.getElementById('arc'),bt=document.getElementById('bouton');
+var consEl=document.getElementById('cons'),lib=document.getElementById('lib'),etat=document.getElementById('etat'),thermo=document.getElementById('thermo'),pieceEl=document.getElementById('piece'),astuce=document.getElementById('astuce');
+var g=document.getElementById('graduations'),ns='http://www.w3.org/2000/svg';
+for(var i=0;i<=40;i++){var a=(A0+(A1-A0)*i/40-90)*Math.PI/180,l=i%5?5:10,r1=78,r2=78-l;var ln=document.createElementNS(ns,'line');ln.setAttribute('x1',85+r1*Math.cos(a));ln.setAttribute('y1',85+r1*Math.sin(a));ln.setAttribute('x2',85+r2*Math.cos(a));ln.setAttribute('y2',85+r2*Math.sin(a));ln.setAttribute('stroke',i%5?'#4a4d52':'#8d9196');ln.setAttribute('stroke-width',i%5?1:1.5);g.appendChild(ln);}
+function pt(deg,r){var a=(deg-90)*Math.PI/180;return [85+r*Math.cos(a),85+r*Math.sin(a)];}
+var cons=MIN,piece=17.2,cible=0,inten=0;
+function dessine(){
+  var t=(cons-MIN)/(MAX-MIN),deg=A0+(A1-A0)*t,p0=pt(A0,68),p1=pt(deg,68);
+  arc.setAttribute('d',t<.002?'':'M'+p0[0]+' '+p0[1]+' A68 68 0 '+((deg-A0)>180?1:0)+' 1 '+p1[0]+' '+p1[1]);
+  bt.setAttribute('cx',p1[0]);bt.setAttribute('cy',p1[1]);
+  var on=cons>MIN;
+  consEl.textContent=on?(Math.round(cons*2)/2).toString().replace('.',',')+'°':'—';
+  lib.textContent=on?'Consigne':'Veille';
+  etat.textContent=on?(inten<.5&&cible>0?'Allumage':'En chauffe'):'Veille';
+  thermo.classList.toggle('on',on);
+  cad.setAttribute('aria-valuenow',Math.round(cons*2)/2);
+  cad.setAttribute('aria-valuetext',on?(Math.round(cons*2)/2)+' degrés':'Veille');
+  cible=on?.3+.7*Math.min(1,(cons-17)/6+.15):0;
+}
+function regle(v){cons=Math.max(MIN,Math.min(MAX,v));dessine();astuce.classList.add('cache');}
+function depuisPointeur(e){
+  var r=cad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  var deg=Math.atan2(y,x)*180/Math.PI+90;if(deg>180)deg-=360;
+  deg=Math.max(A0,Math.min(A1,deg));
+  regle(MIN+(MAX-MIN)*(deg-A0)/(A1-A0));
+}
+var drag=false;
+cad.addEventListener('pointerdown',function(e){drag=true;cad.setPointerCapture(e.pointerId);depuisPointeur(e);});
+cad.addEventListener('pointermove',function(e){if(drag)depuisPointeur(e);});
+cad.addEventListener('pointerup',function(){drag=false;cons=Math.round(cons*2)/2;dessine();});
+cad.addEventListener('pointercancel',function(){drag=false;});
+cad.addEventListener('keydown',function(e){if(e.key==='ArrowUp'||e.key==='ArrowRight'){regle(Math.round(cons*2)/2+.5);e.preventDefault();}if(e.key==='ArrowDown'||e.key==='ArrowLeft'){regle(Math.round(cons*2)/2-.5);e.preventDefault();}});
+document.getElementById('plus').onclick=function(){regle(Math.round(cons*2)/2+.5);};
+document.getElementById('moins').onclick=function(){regle(Math.round(cons*2)/2-.5);};
+dessine();
+
+/* ---------- flamme WebGL sur la vraie photo ---------- */
+var cv=document.getElementById('gl'),gl=null,prog,uI,uT,uR,uF;
+try{gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});}catch(e){}
+var visible=true,pret=false;
+function charge(src){return new Promise(function(ok,ko){var im=new Image();im.onload=function(){ok(im)};im.onerror=ko;im.src=src;});}
+if(gl&&!RM){
+  var VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  var FS=[
+  'precision mediump float;uniform sampler2D uPh,uFl;uniform float uI,uT,uF;uniform vec2 uR;varying vec2 v;',
+  'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+  'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}',
+  'vec4 flamme(vec2 uv,float t,float sc){',
+  ' vec2 base=vec2(.5333,.4662),sz=vec2(.0533,.0692);',
+  ' vec2 q=(uv-base)/sz;float hy=mix(.35,1.42,uI)*sc;float wx=mix(.7,1.08,uI);',
+  ' q.y/=hy;q.x/=wx;float up=clamp(-q.y,0.,1.);',
+  ' q.x+=(n(vec2(q.y*3.2-t*2.6,t*.7))-.5)*.42*up;',
+  ' q.y+=(n(vec2(q.x*5.+3.,t*3.4))-.5)*.16*up;',
+  ' vec2 tv=vec2(q.x+.5,1.+q.y);',
+  ' if(tv.x<0.||tv.x>1.||tv.y<0.||tv.y>1.)return vec4(0.);',
+  ' return texture2D(uFl,tv);}',
+  'void main(){vec2 uv=v;vec3 c=texture2D(uPh,uv).rgb;',
+  ' float m=smoothstep(.487,.497,uv.x)*smoothstep(.602,.592,uv.x)*smoothstep(.326,.336,uv.y)*smoothstep(.474,.464,uv.y);',
+  ' float fk=.86+.14*n(vec2(uT*6.,.5))+.05*(n(vec2(uT*17.,2.))-.5);',
+  ' float gw=mix(.13,1.02,uI)*fk;',
+  ' c=mix(c,c*vec3(gw,gw*mix(.55,1.,uI),gw*mix(.45,1.,uI)),m);',
+  ' vec4 f1=flamme(uv,uT,1.),f2=flamme(uv+vec2(.004,0.),uT*1.3+7.,.86);',
+  ' vec4 f=max(f1,f2*.9);float a=f.a*uF;',
+  ' c=1.-(1.-c)*(1.-f.rgb*a*1.05);',
+  ' vec2 d=(uv-vec2(.545,.43))*vec2(uR.x/uR.y,1.);float L=exp(-dot(d,d)*9.);',
+  ' vec2 d2=(uv-vec2(.545,.70))*vec2(uR.x/uR.y*.6,2.4);float L2=exp(-dot(d2,d2)*14.);',
+  ' c+=vec3(1.,.52,.18)*uI*fk*(.075*L+.06*L2)*(1.-m);',
+  ' gl_FragColor=vec4(c,1.);}'].join('\n');
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+  try{
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var lp=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+    uI=gl.getUniformLocation(prog,'uI');uT=gl.getUniformLocation(prog,'uT');uR=gl.getUniformLocation(prog,'uR');uF=gl.getUniformLocation(prog,'uF');
+    Promise.all([charge('photos/poele-fond.webp'),charge('photos/flamme.png')]).then(function(ims){
+      ims.forEach(function(im,k){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,t);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);});
+      gl.uniform1i(gl.getUniformLocation(prog,'uPh'),0);gl.uniform1i(gl.getUniformLocation(prog,'uFl'),1);
+      taille();pret=true;cv.dataset.pret='1';
+      setTimeout(function(){if(cons===MIN&&!touche)regle(21);},1400);
+    }).catch(function(){cv.style.display='none';});
+  }catch(e){gl=null;cv.style.display='none';}
+}else{cv.style.display='none';}
+var touche=false;['pointerdown','keydown'].forEach(function(ev){cad.addEventListener(ev,function(){touche=true;});});
+function taille(){if(!gl)return;var r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp);gl.viewport(0,0,cv.width,cv.height);}
+addEventListener('resize',taille);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;},{threshold:0}).observe(cv);
+var t0=performance.now(),last=t0,fl=0;
+function boucle(now){
+  requestAnimationFrame(boucle);
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  // allumage : la flamme monte doucement comme un vrai poêle à granulés
+  var vit=cible>inten?.28:.5;inten+=Math.sign(cible-inten)*Math.min(Math.abs(cible-inten),vit*dt);
+  fl+=((cible>0&&inten>.12?1:0)-fl)*Math.min(1,dt*(cible>0?1.2:2.5));
+  // température de la pièce
+  var visee=cons>MIN?cons:17.2;piece+=(visee-piece)*dt*.08;
+  var pv=(Math.round(piece*10)/10).toFixed(1).replace('.',',')+'°';if(pieceEl.textContent!==pv)pieceEl.textContent=pv;
+  if(cons>MIN){var e=inten<cible-.15?'Allumage':'En chauffe';if(etat.textContent!==e)etat.textContent=e;}
+  if(!pret||!visible)return;
+  gl.uniform1f(uI,inten);gl.uniform1f(uF,fl);gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uR,cv.width,cv.height);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+requestAnimationFrame(boucle);
+
+/* ---------- métiers ---------- */
+var lis=[].slice.call(document.querySelectorAll('#liste li')),vit=document.getElementById('vitrine'),imgs=vit.querySelectorAll('img'),cap=document.getElementById('vcap'),cur=0;
+function montre(li){
+  lis.forEach(function(x){x.classList.toggle('actif',x===li);});
+  var nx=imgs[1-cur];nx.src=li.dataset.img;nx.onload=function(){nx.classList.add('vu');imgs[cur].classList.remove('vu');cur=1-cur;};
+  if(nx.complete&&nx.naturalWidth&&nx.src.indexOf(li.dataset.img)>-1)nx.onload();
+  cap.textContent=li.dataset.cap;
+}
+lis.forEach(function(li){var b=li.querySelector('button');b.addEventListener('click',function(){montre(li);});if(matchMedia('(hover:hover)').matches)b.addEventListener('mouseenter',function(){if(!li.classList.contains('actif'))montre(li);});});
+
+/* ---------- avant / après ---------- */
+var cp=document.getElementById('comparo'),rg=cp.querySelector('input');
+rg.addEventListener('input',function(){cp.style.setProperty('--p',rg.value+'%');});
+(function(){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!RM){io.disconnect();var s=performance.now();(function an(n){var k=Math.min(1,(n-s)/1600),v=50+Math.sin(k*Math.PI*2)*22*(1-k);rg.value=v;cp.style.setProperty('--p',v+'%');if(k<1&&!cp.dataset.t)requestAnimationFrame(an);})(s);}},{threshold:.5});io.observe(cp);cp.addEventListener('pointerdown',function(){cp.dataset.t=1;});})();
+
+/* ---------- diagnostic ---------- */
+var qs=document.getElementById('qs'),rimg=document.getElementById('rimg'),rc=document.getElementById('rcorps'),q2=document.getElementById('q2');
+var RECO={
+  pacae:{img:'photos/pac-cour.webp',t:'Pompe à chaleur air/eau',p:'Elle remplace la chaudière fioul ou les radiateurs électriques et chauffe toute la maison et l\'eau sanitaire en puisant les calories dans l\'air extérieur.',tags:['Aides possibles (RGE)','Garde vos radiateurs','Maison'],trav:'Pompe à chaleur'},
+  pacaa:{img:'photos/clim-sejour.webp',t:'PAC air/air réversible',p:'Des unités murales qui chauffent l\'hiver et rafraîchissent l\'été, avec une seule unité extérieure. Le confort toute l\'année.',tags:['Chaud + froid','Pose en 1 à 2 jours','Silencieuse'],trav:'Climatisation'},
+  clim:{img:'photos/clim-chambre.webp',t:'Climatisation murale',p:'Un split réversible dans les pièces à vivre ou les chambres. Liaisons discrètes, unité extérieure en façade ou au sol.',tags:['Frais l\'été','Réversible','Appartement OK'],trav:'Climatisation'},
+  chaud:{img:'photos/chaudiere.webp',t:'Chaudière gaz à condensation',p:'Vous gardez le gaz et vos radiateurs, mais avec une chaudière moderne qui consomme nettement moins que l\'ancienne.',tags:['Remplacement rapide','Eau chaude incluse','Entretien annuel'],trav:'Chauffage / chaudière'},
+  poele:{img:'photos/poele-blanc.webp',t:'Poêle à granulés',p:'Une vraie flamme, programmable comme un thermostat. Idéal en chauffage principal d\'une pièce de vie ou en appoint.',tags:['Aides possibles (RGE)','Programmable','Pose + conduit'],trav:'Poêle à bois / granulés'},
+  sdb:{img:'photos/sdb-douche.webp',t:'Rénovation de salle de bain',p:'Douche à l\'italienne, paroi verrière, baignoire îlot, meuble vasque : on dépose tout et on reconstruit, plomberie comprise.',tags:['Clés en main','Plomberie refaite','Finitions soignées'],trav:'Salle de bain / cuisine'}
+};
+function val(n){var x=qs.querySelector('input[name='+n+']:checked');return x?x.value:'';}
+function calc(){
+  var b=val('but'),a=val('actu'),l=val('log'),k='';
+  q2.style.opacity=b==='sdb'?.35:1;
+  if(b==='sdb')k='sdb';
+  else if(b==='froid')k=l==='maison'&&(a==='elec')?'pacaa':'clim';
+  else if(b==='deux')k='pacaa';
+  else if(b==='chaud'){if(!a)return;if(a==='gaz')k='chaud';else if(a==='bois')k=l==='appart'?'pacaa':'poele';else k=l==='appart'?'pacaa':'pacae';}
+  if(!k)return;
+  var r=RECO[k];
+  rimg.style.opacity=0;setTimeout(function(){rimg.src=r.img;rimg.alt=r.t;rimg.onload=function(){rimg.style.opacity=1;};},250);
+  rc.innerHTML='<p class="kick">Notre recommandation</p><h3>'+r.t+'</h3><p>'+r.p+'</p><div class="tags">'+r.tags.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><a class="btn btn-c" href="#contact" data-trav="'+r.trav+'">Demander une visite gratuite</a>';
+  rc.querySelector('a').addEventListener('click',function(){var s=document.getElementById('travaux');[].forEach.call(s.options,function(o){if(o.text===r.trav)s.value=o.value;});});
+}
+qs.addEventListener('change',calc);
+
+/* ---------- réalisations ---------- */
+var fb=[].slice.call(document.querySelectorAll('#filtres button')),figs=[].slice.call(document.querySelectorAll('#mur figure'));
+fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b);});var f=b.dataset.f;figs.forEach(function(fg){fg.classList.toggle('off',f!=='tout'&&fg.dataset.c!==f);});});});
+
+/* ---------- formulaire (démo) ---------- */
+var dev=document.getElementById('dev'),bon=document.getElementById('bon');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+dev.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(dev.site.value)return;
+  var ok=true;['prenom','commune','email'].forEach(function(n){var el=dev[n];var v=el.value.trim();var bad=!v||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));el.style.borderColor=bad?'#d9534f':'';if(bad)ok=false;});
+  if(!ok)return;
+  var d=new Date(),ref='SF-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(Math.floor(Math.random()*900)+100);
+  bon.innerHTML='DEMANDE DE DEVIS <b>'+ref+'</b><br>'+esc(dev.prenom.value.trim())+' · '+esc(dev.commune.value.trim())+'<br>Travaux : '+esc(dev.travaux.value)+'<br><br>Ceci est une démo : aucun message n\'a été envoyé. Sur le vrai site, Solution Fluides reçoit la demande par email et vous répond pour fixer la visite.';
+  bon.classList.add('vu');
+});
+
+/* ---------- apparitions ---------- */
+if('IntersectionObserver' in window&&!RM){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);}});},{threshold:.15});document.querySelectorAll('.rv').forEach(function(x){io2.observe(x);});}
+else document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in');});
+})();
+</script>
+</body>
+</html>

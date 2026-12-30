@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Bouquetière · Artisan fleuriste, 48 avenue Saint-Roch à Valenciennes</title>
+<meta name="description" content="La Bouquetière, artisan fleuriste à Valenciennes : bouquets et créations, mariages, anniversaires, deuils, fleurs fraîches et séchées, plantes, livraison.">
+<meta name="theme-color" content="#239272">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand" href="#top">La Bouquetière</a>
+  <nav><a href="#saison">De saison</a><a href="#creations">Créations</a><a href="#boutique">La boutique</a><a class="cta" href="#commander">Commander</a></nav>
+</header>
+
+<section class="hero" aria-label="La façade de La Bouquetière">
+  <picture>
+    <source media="(max-aspect-ratio:1/1)" srcset="img/hero-p.webp">
+    <img src="img/hero-l.webp" alt="La façade blanche et verte de La Bouquetière, avenue Saint-Roch, avec les fleurs sur le trottoir" width="1600" height="900" fetchpriority="high">
+  </picture>
+</section>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <h1>Artisan fleuriste à Valenciennes</h1>
+      <p>Bouquets et créations, mariages, anniversaires et deuils. Fleurs fraîches et séchées, plantes, déco. Livraison et service personnalisé.</p>
+    </div>
+    <div class="intro-side">
+      <div class="status" id="status"></div>
+      <p>48 avenue Saint-Roch, Valenciennes<br><a href="tel:+33327294428">03 27 29 44 28</a></p>
+      <div class="btns"><a class="b1" href="#commander">Commander un bouquet</a><a class="b2" href="#saison">Voir les fleurs de saison</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="saison" id="saison">
+  <div class="wrap">
+    <h2>De saison</h2>
+    <p class="lead">Faites glisser le calendrier : les fleurs de saison s'éclairent, les autres attendent leur tour. Photos prises en boutique.</p>
+    <div class="months-wrap">
+      <div class="months" id="months" role="tablist" aria-label="Mois"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="fleurs" id="fleurs"></div>
+    <p class="note-s">Saisons indicatives en France. La boutique reçoit ses fleurs selon les arrivages.</p>
+  </div>
+</section>
+
+<section class="creations" id="creations">
+  <div class="wrap">
+    <h2>Créations</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Tout</button><button data-f="b">Bouquets</button><button data-f="c">Compositions</button><button data-f="p">Plantes &amp; déco</button>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<section class="boutique" id="boutique">
+  <div class="wrap bt-grid">
+    <div class="bt-photos">
+      <img class="a" src="img/c012.webp" alt="L'intérieur de la boutique, fleurs en seaux et plantes" loading="lazy">
+      <img class="b" src="img/c053.webp" alt="Table ronde avec orchidées et plantes" loading="lazy">
+      <img class="c" src="img/c028.webp" alt="Seaux de fleurs fraîches en boutique" loading="lazy">
+    </div>
+    <div class="bt-txt">
+      <h2>La boutique</h2>
+      <p>Au coin de l'avenue Saint-Roch, les fleurs sortent sur le trottoir dès l'ouverture. À l'intérieur : seaux de fleurs coupées, plantes, orchidées et objets de déco.</p>
+      <blockquote><p>« Un fleuriste où vous trouverez un jeune artisan engagé, qui apporte soin et raffinement à vos bouquets et compositions. »</p><cite>Ludivine, avis Facebook</cite></blockquote>
+      <blockquote><p>« Ravie de mon passage dans cette jolie boutique, un accueil chaleureux et passionné, du choix pour tous les goûts ! »</p><cite>Nath, avis Facebook</cite></blockquote>
+      <p class="rating"><strong>4,8 / 5</strong> sur Google · 64 avis</p>
+    </div>
+  </div>
+</section>
+
+<section class="commander" id="commander">
+  <div class="wrap cm-grid">
+    <div>
+      <h2>Commander</h2>
+      <p>Dites-nous pour qui, pour quand et dans quelles couleurs : on compose le bouquet et on vous confirme par message.</p>
+      <h3>Horaires</h3>
+      <table class="hours" id="hours"></table>
+      <p class="addr">48 avenue Saint-Roch, 59300 Valenciennes<br><a href="https://www.google.com/maps/search/?api=1&query=La+Bouqueti%C3%A8re+48+avenue+Saint-Roch+Valenciennes" target="_blank" rel="noopener">Itinéraire</a> · <a href="mailto:labouquetiere.valenciennes@gmail.com">labouquetiere.valenciennes@gmail.com</a></p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <fieldset><legend>Occasion</legend><div class="chips" id="occ"></div></fieldset>
+      <fieldset><legend>Couleurs</legend><div class="chips" id="col"></div></fieldset>
+      <div class="row2">
+        <label>Budget (€)<input type="number" id="fBud" min="15" step="5" value="40" inputmode="numeric"></label>
+        <label>Date<input type="date" id="fDate"></label>
+      </div>
+      <div class="seg" id="mode"><button type="button" class="on" data-m="retrait">Retrait en boutique</button><button type="button" data-m="livraison">Livraison</button></div>
+      <label id="adrWrap" hidden>Adresse de livraison<input id="fAdr" autocomplete="street-address"></label>
+      <label>Message sur la carte<textarea id="fMsg" rows="2" maxlength="160" placeholder="Joyeux anniversaire…"></textarea></label>
+      <div class="row2"><label>Nom<input id="fName" autocomplete="name"></label><label>Téléphone<input id="fTel" type="tel" autocomplete="tel"></label></div>
+      <label class="hp" aria-hidden="true">Site<input id="fHp" tabindex="-1" autocomplete="off"></label>
+      <button class="send" type="submit">Envoyer la demande</button>
+      <p class="demo">Maquette de démonstration : aucune demande n'est envoyée.</p>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <p class="fb">La Bouquetière</p>
+  <p>Artisan fleuriste · 48 avenue Saint-Roch, Valenciennes · <a href="https://www.facebook.com/profile.php?id=61558139367823" target="_blank" rel="noopener">Facebook</a></p>
+  <p class="credit">Maquette proposée par JoDev Digital</p>
+</footer>
+<a class="mbar" href="#commander">Commander un bouquet</a>
+<script src="app.js"></script>
+</body>
+</html>

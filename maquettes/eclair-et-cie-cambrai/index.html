@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Éclair &amp; Cie – Boulangerie, pâtisserie au levain et farine bio à Cambrai</title>
+<meta name="description" content="Éclair & Cie, Sébastien Devulder : pains au levain et à la farine biologique, pâtisseries, chocolats et bûches de Noël, 8 rue Tavelle à Cambrai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo">Maquette de démonstration réalisée par JoDev Digital, rien n'est envoyé depuis cette page.</div>
+
+<header class="top">
+  <a href="#" class="brand" aria-label="Éclair &amp; Cie, accueil"><img src="img/logo-encre.png" alt="Éclair &amp; Cie, Sébastien Devulder" width="629" height="176"></a>
+  <nav>
+    <a href="#pains">Les pains</a>
+    <a href="#buches">Bûches de Noël</a>
+    <a href="#patisseries">Pâtisseries</a>
+    <a href="#venir">Venir</a>
+  </nav>
+  <span class="status" data-status><i></i><b>…</b></span>
+  <a href="#commande" class="btn">Commander une bûche</a>
+</header>
+
+<section class="hero">
+  <figure class="hero-photo"><img src="img/facade.webp" alt="La façade d'Éclair &amp; Cie, 8 rue Tavelle à Cambrai" width="2000" height="1155"></figure>
+  <div class="hero-text">
+    <p class="kick">Boulangerie · Pâtisserie · Chocolaterie</p>
+    <h1>Le pain au levain,<br>à la farine bio,<br>fait rue Tavelle.</h1>
+    <p class="lead">Sébastien Devulder et son équipe pétrissent chaque pain dans leur atelier, à Cambrai : seize pains au levain, des pâtisseries de saison et des chocolats maison. Des options sans gluten et sans lactose sur commande.</p>
+    <ul class="trust">
+      <li><strong>4,9 / 5</strong><span>sur Google</span></li>
+      <li data-status-long>…</li>
+      <li><a href="tel:+33781981516">07 81 98 15 16</a></li>
+      <li><a href="https://maps.google.com/?q=8+rue+Tavelle+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pains" class="guide" aria-label="Le guide des pains">
+  <div class="g-head">
+    <p class="g-kick">Le guide des pains</p>
+    <p class="g-note">Tous nos pains sont au levain, à la farine biologique et fabriqués dans notre atelier.</p>
+  </div>
+  <div class="g-stage" id="stage">
+    <h2 class="g-name" id="gName" aria-live="polite">Pain tradition</h2>
+    <div class="g-loaf" id="loaf"><img id="loafImg" src="img/pains/tradition.webp" alt="" draggable="false"></div>
+    <div class="g-shadow" id="shadow"></div>
+    <div class="g-info">
+      <p class="g-num"><span id="gIdx">01</span> / <span id="gTot">16</span></p>
+      <dl>
+        <dt>Farine</dt><dd id="gFlour"></dd>
+        <dt>Le goût</dt><dd id="gTaste"></dd>
+        <dt>Avec</dt><dd id="gWith"></dd>
+        <dt>Allergènes</dt><dd id="gAll"></dd>
+      </dl>
+      <div class="g-arrows"><button id="prev" aria-label="Pain précédent">←</button><button id="next" aria-label="Pain suivant">→</button></div>
+    </div>
+  </div>
+  <div class="g-dots" id="dots" role="tablist" aria-label="Choisir un pain"></div>
+  <p class="g-hint">Faites glisser le pain, ou choisissez-le ci-dessous.</p>
+</section>
+
+<section id="buches" class="noel">
+  <div class="n-head">
+    <p class="n-kick">Joyeuses fêtes 2026</p>
+    <h2>Nos bûches de Noël</h2>
+    <p class="n-sub">Les créations festives à 5,50 € la part, les traditionnelles à 5,30 € la part. Sans gluten et sans lactose (6 parts) sur commande, 15 jours avant le retrait.</p>
+  </div>
+  <div class="n-grid" id="bgrid"></div>
+  <div class="n-trad">
+    <h3>Les traditionnelles <span>5, 6 ou 8 parts · 5,30 € la part</span></h3>
+    <p><b>Crème au beurre</b> café, chocolat, Grand Marnier, caramel noix</p>
+    <p><b>Ambassadeur</b> génoise, mousseline vanille, fruits frais, glaçage chocolat noir ou chantilly</p>
+    <p><b>Plateaux</b> 15 choux ou gâteaux de réduction</p>
+  </div>
+
+  <form class="order" id="commande" novalidate>
+    <h3>Réserver votre bûche</h3>
+    <div class="o-row">
+      <label>Bûche<select id="oB"></select></label>
+      <label>Parts<select id="oP"></select></label>
+      <label>Retrait<select id="oD">
+        <option>Mercredi 23 décembre, 8h – 12h30</option>
+        <option>Jeudi 24 décembre, 8h – 12h30</option>
+        <option>Mercredi 30 décembre, 8h – 12h30</option>
+        <option>Jeudi 31 décembre, 8h – 12h30</option>
+      </select></label>
+    </div>
+    <div class="o-row">
+      <label>Nom<input id="oN" autocomplete="name" placeholder="Votre nom"></label>
+      <label>Téléphone<input id="oT" type="tel" autocomplete="tel" placeholder="06 …"></label>
+    </div>
+    <div class="o-foot">
+      <p class="o-total"><span id="oSum">Mont Blanc, 6 parts</span><strong id="oTot">33,00 €</strong></p>
+      <button type="submit" class="btn light">Envoyer la demande</button>
+    </div>
+    <p class="o-msg" id="oMsg" hidden>Démo : la demande n'est envoyée à personne. Sur le vrai site, la boulangerie la reçoit et vous confirme le retrait.</p>
+  </form>
+</section>
+
+<section id="patisseries" class="patis">
+  <div class="p-head">
+    <h2>Pâtisseries, viennoiseries et chocolats</h2>
+    <p>Les vitrines changent avec les saisons : entremets, tartes, choux, chocolats de Noël… Pour vos réunions, petits déjeuners et goûters d'entreprise : viennoiseries maison et gâteaux de réduction, commande du jeudi au samedi, devis sur demande.</p>
+  </div>
+  <div class="p-grid">
+    <img src="img/p/077.webp" alt="Entremets chocolat" loading="lazy">
+    <img src="img/p/076.webp" alt="Tarte aux pommes" loading="lazy">
+    <img src="img/p/088.webp" alt="Chou garni" loading="lazy">
+    <img src="img/p/012.webp" alt="Sapin en chocolat" loading="lazy">
+    <img src="img/p/068.webp" alt="Entremets aux fruits rouges" loading="lazy">
+    <img src="img/p/064.webp" alt="Croissants et pains au chocolat" loading="lazy">
+    <img src="img/p/075.webp" alt="Tarte" loading="lazy">
+    <img src="img/p/086.webp" alt="Pâtisserie individuelle" loading="lazy">
+    <img src="img/p/063.webp" alt="Plateau de chouquettes" loading="lazy">
+    <img src="img/p/017.webp" alt="Écureuil en chocolat" loading="lazy">
+  </div>
+</section>
+
+<section id="venir" class="venir">
+  <div class="v-photo"><img src="img/facade.webp" alt="" loading="lazy"></div>
+  <div class="v-text">
+    <h2>Venir à la boutique</h2>
+    <p class="addr">8 rue Tavelle<br>59400 Cambrai</p>
+    <table class="hours" id="hours">
+      <tr data-d="3"><th>Mercredi</th><td>8h00 – 12h30</td></tr>
+      <tr data-d="4"><th>Jeudi</th><td>8h00 – 12h30</td></tr>
+      <tr data-d="5"><th>Vendredi</th><td>8h00 – 12h30 · 15h00 – 18h00</td></tr>
+      <tr data-d="6"><th>Samedi</th><td>8h00 – 12h30 · 15h00 – 18h00</td></tr>
+      <tr data-d="0,1,2"><th>Dim. – mardi</th><td>Fermé</td></tr>
+    </table>
+    <p class="pay">Carte bancaire et sans contact acceptés.</p>
+    <div class="v-btns">
+      <a class="btn" href="tel:+33781981516">Appeler</a>
+      <a class="btn ghost" href="https://maps.google.com/?q=8+rue+Tavelle+59400+Cambrai" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="img/logo-blanc.png" alt="Éclair &amp; Cie" width="629" height="176">
+  <p>Boulangerie · Pâtisserie · Chocolaterie — 8 rue Tavelle, Cambrai</p>
+  <p class="small">Maquette de démonstration proposée par JoDev Digital. Photos et textes : Éclair &amp; Cie.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

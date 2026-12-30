@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Institut Ya.Ta.Sha — Institut de beauté à Cambrai</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="L'Institut Ya.Ta.Sha, 21 rue du Maréchal Juin à Cambrai : soins visage, corps et LPG, regard, ongles, massages et head spa.">
+<meta name="theme-color" content="#151314">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-flag">Maquette de démonstration réalisée par JoDev Digital</div>
+
+<header class="top">
+  <a href="#accueil" class="logo" aria-label="L'Institut Ya.Ta.Sha, accueil"><img src="photos/enseigne-encre.png" alt="L'Institut Ya.Ta.Sha" width="1270" height="700"></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#carte">La carte</a>
+    <a href="#resultats">Avant / après</a>
+    <a href="#institut">L'institut</a>
+    <a href="#cadeau">Carte cadeau</a>
+  </nav>
+  <a href="#rdv" class="btn-ink sm">Prendre rendez-vous</a>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="shopfront">
+    <img src="photos/enseigne.png" alt="Enseigne de L'Institut Ya.Ta.Sha" class="sign" width="1270" height="700">
+    <p class="addr">Institut de beauté · 21 rue du Maréchal Juin · Cambrai</p>
+    <ul class="univers">
+      <li>Visage</li><li>Corps &amp; LPG</li><li>Regard</li><li>Ongles</li><li>Head spa</li>
+    </ul>
+    <div class="cta">
+      <a href="#rdv" class="btn-blush">Prendre rendez-vous</a>
+      <a href="#carte" class="btn-line">Voir la carte</a>
+    </div>
+    <p class="note-avis"><b>100 %</b> de recommandations · 23 avis Facebook</p>
+  </div>
+
+  <div class="nuancier">
+    <canvas id="ongles" aria-label="Photo d'une pose d'ongles de l'institut, la couleur change selon la teinte choisie"></canvas>
+    <img src="photos/ongles-pose.webp" alt="Pose d'ongles réalisée à l'institut" class="fallback" width="1080" height="700">
+    <div class="palette" role="group" aria-label="Choisir une teinte">
+      <p class="pal-t">Essayez votre couleur <span id="pal-n">Vert sauge</span></p>
+      <div class="sw" id="sw">
+        <button style="--c:#83b98a" data-n="Vert sauge" class="on" aria-label="Vert sauge"></button>
+        <button style="--c:#d6a096" data-n="Nude rosé" aria-label="Nude rosé"></button>
+        <button style="--c:#96141f" data-n="Rouge cerise" aria-label="Rouge cerise"></button>
+        <button style="--c:#5a1424" data-n="Bordeaux" aria-label="Bordeaux"></button>
+        <button style="--c:#beaad7" data-n="Lilas" aria-label="Lilas"></button>
+        <button style="--c:#2a4a37" data-n="Vert sapin" aria-label="Vert sapin"></button>
+        <button style="--c:#eee4dc" data-n="Blanc lacté" aria-label="Blanc lacté"></button>
+        <button style="--c:#19161a" data-n="Noir" aria-label="Noir"></button>
+      </div>
+    </div>
+    <p class="nu-cap">Vraie pose de l'institut<span class="lg"> : la teinte se pose ongle par ongle sur la photo</span></p>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <div class="carte-head">
+      <h2>La carte <em>des soins</em></h2>
+      <p>Chaque soin commence par un diagnostic. Pour les femmes, les jeunes filles et les messieurs.</p>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section class="resultats" id="resultats">
+  <div class="wrap res-grid">
+    <div class="res-txt">
+      <p class="kick">Avant / après</p>
+      <h2>Rehaussement de cils <em>à la kératine</em></h2>
+      <p>Faites glisser la ligne sur le regard : à gauche avant le soin, à droite après. Ce sont les vraies photos d'une cliente de l'institut, sans retouche.</p>
+    </div>
+    <div class="compare" id="compare" tabindex="0" role="slider" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="photos/regard-avant.webp" alt="Regard avant le rehaussement" class="c-av" width="1250" height="450">
+      <div class="c-ap"><img src="photos/regard-apres.webp" alt="Regard après le rehaussement" width="1250" height="450"></div>
+      <div class="c-bar"><span></span></div>
+      <b class="tag t1">Avant</b><b class="tag t2">Après</b>
+    </div>
+  </div>
+  <div class="strip">
+    <figure><img src="photos/res-224.webp" alt="Extensions de cils cil à cil" loading="lazy"><figcaption>Extensions cil à cil</figcaption></figure>
+    <figure><img src="photos/res-228.webp" alt="Microblading des sourcils" loading="lazy"><figcaption>Microblading</figcaption></figure>
+    <figure><img src="photos/res-208.webp" alt="Hydragloss des lèvres avant et après" loading="lazy"><figcaption>Hydragloss lèvres</figcaption></figure>
+    <figure><img src="photos/res-209.webp" alt="Taches pigmentaires avant et après" loading="lazy"><figcaption>Taches pigmentaires</figcaption></figure>
+    <figure><img src="photos/res-231.webp" alt="Résultat CellU M6 zone ventre" loading="lazy"><figcaption>CellU M6 LPG</figcaption></figure>
+    <figure><img src="photos/res-104.webp" alt="Résultat Regen X cheveux" loading="lazy"><figcaption>Regen X cheveux</figcaption></figure>
+    <figure><img src="photos/res-118.webp" alt="Résultat Regen X barbe" loading="lazy"><figcaption>Regen X barbe</figcaption></figure>
+  </div>
+</section>
+
+<section class="institut" id="institut">
+  <div class="wrap inst-grid">
+    <figure class="i1"><img src="photos/institut.webp" alt="L'accueil de l'institut, console dorée et horloge" loading="lazy"></figure>
+    <figure class="i2"><img src="photos/equipe.webp" alt="L'équipe de l'institut en tenue rose" loading="lazy"></figure>
+    <figure class="i3"><img src="photos/facade.webp" alt="La façade de l'institut rue du Maréchal Juin" loading="lazy"></figure>
+    <div class="i-txt">
+      <h2>Un institut <em>à taille humaine</em></h2>
+      <p>Une cabine pour les soins, un coin onglerie, une équipe qui prend le temps de vous écouter. On vous accueille au 21 rue du Maréchal Juin, à Cambrai.</p>
+      <dl>
+        <dt>Adresse</dt><dd>21 rue du Maréchal Juin, 59400 Cambrai</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33327372510">03 27 37 25 10</a></dd>
+        <dt>Suivez-nous</dt><dd><a href="https://www.facebook.com/linstitutyatasha" target="_blank" rel="noopener">Facebook</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="rdv" id="rdv">
+  <div class="wrap rdv-grid">
+    <div class="rdv-txt">
+      <h2>Réserver <em>un moment pour vous</em></h2>
+      <p>Choisissez votre soin et vos disponibilités, l'institut vous confirme le créneau.</p>
+      <div class="cadeau" id="cadeau">
+        <img src="photos/enseigne.png" alt="" class="cad-sign">
+        <p class="cad-l">Carte cadeau</p>
+        <p class="cad-for" id="cadFor">Pour <span>…</span></p>
+        <p class="cad-s" id="cadS">Un soin au choix</p>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-k="rdv">Rendez-vous</button>
+        <button type="button" data-k="cadeau">Carte cadeau</button>
+      </div>
+      <label>Soin<select name="soin" id="soin"></select></label>
+      <div class="row k-rdv">
+        <label>Jour souhaité<input type="date" name="jour"></label>
+        <label>Moment<select name="moment"><option>Matin</option><option>Midi</option><option>Après-midi</option><option>Fin de journée</option></select></label>
+      </div>
+      <div class="row k-cadeau" hidden>
+        <label>Pour qui ?<input name="pour" id="pour" maxlength="28" placeholder="Maman, Julie…"></label>
+        <label>De la part de<input name="de" maxlength="28"></label>
+      </div>
+      <div class="row">
+        <label>Prénom<input name="prenom" autocomplete="given-name" required></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+      <input type="text" name="site_web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn-ink big" type="submit">Envoyer ma demande</button>
+      <p class="demo">Démonstration : ce formulaire n'envoie rien.</p>
+      <p class="ok" id="ok" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="photos/enseigne.png" alt="L'Institut Ya.Ta.Sha" class="f-sign" loading="lazy">
+  <p>21 rue du Maréchal Juin, 59400 Cambrai · 03 27 37 25 10</p>
+  <p class="small">Maquette réalisée par JoDev Digital à partir des photos publiques de l'institut. Site non officiel, non référencé.</p>
+</footer>
+
+<nav class="mbar" aria-label="Actions rapides"><a href="tel:+33327372510">Appeler</a><a href="#rdv" class="b">Rendez-vous</a></nav>
+<script src="app.js"></script>
+</body>
+</html>
