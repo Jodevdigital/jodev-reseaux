@@ -1,120 +1,102 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Maison Jars, épicerie, hygiène et artisanat à Saint-Omer</title>
-<meta name="description" content="Plus de 500 produits du quotidien, locaux, bio et en vrac, place Victor Hugo à Saint-Omer.">
+<meta name="robots" content="noindex,nofollow"><title>Maison Jars, épicerie et cadeaux à Saint-Omer</title>
+<meta name="description" content="Épicerie locale, vrac, soins, déco et paniers garnis, place Victor Hugo à Saint-Omer.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Aleo:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--vert:#1c4a35;--sauge:#a9c3a0;--rouge:#c4452f;--bois:#e6b04a;--nuit:#12301f}
+:root{--v:#1f4a36;--n:#12301f;--s:#a9c3a2;--r:#c4432f;--j:#eab64c;--c:#f3dfc6;--p:clamp(20px,3.8vw,62px)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Aleo,Georgia,serif;color:var(--nuit);background:var(--sauge);font-size:19px;line-height:1.5;overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-h1,h2,.t{font-family:Outfit,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
-h2{font-size:clamp(42px,6vw,92px)}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-
-.film{height:100svh;min-height:620px;display:grid;grid-template-rows:1fr auto;background:var(--vert);color:#fff;position:relative}
-.vue{position:relative;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none}
-.vue>img{position:absolute;visibility:hidden;max-width:none;transform-origin:0 0}
-.vue>img.on{visibility:visible}
-.logo{position:absolute;left:clamp(18px,3vw,46px);top:0;width:clamp(92px,9.5vw,142px);background:var(--vert);padding:18px 14px 16px;z-index:3}
-.bas{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(18px,2.4vw,34px) clamp(18px,3vw,46px) clamp(20px,2.6vw,38px)}
-h1{font-size:clamp(76px,14.5vw,224px);line-height:.78;padding-bottom:.08em}
-.quoi b{font-family:Outfit;font-size:clamp(23px,2.3vw,36px);line-height:1.08;display:block;font-weight:700}
-.quoi span{display:block;margin-top:6px;font-size:clamp(16px,1.3vw,19px)}
-.main{border:2px solid #fff;padding:15px 22px;font-family:Outfit;font-weight:700;border-radius:8px;white-space:nowrap;min-height:52px}
-.main:hover{background:#fff;color:var(--vert)}
-.piste{position:absolute;left:0;right:0;bottom:0;height:7px;background:rgba(18,48,31,.55)}.piste i{display:block;height:100%;background:var(--rouge);width:8%}
-
-.dire{padding:clamp(80px,11vw,180px) clamp(18px,3vw,46px)}
-.dire p{font-family:Outfit;font-weight:700;letter-spacing:-.035em;font-size:clamp(38px,6.7vw,112px);line-height:1.08;max-width:15em}
-.dire i{display:inline-block;width:1.75em;height:.86em;border-radius:.16em;background:center/cover;vertical-align:-.12em;margin:0 .08em;transition:width .35s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){.dire i:hover{width:3.2em}}
-
-.eq{background:var(--nuit);color:#fff}
-.eq h2{padding:clamp(60px,7vw,110px) clamp(18px,3vw,46px) clamp(30px,4vw,56px)}
-.rg{display:flex;height:min(86vh,860px)}
-.p{flex:1 1 0;position:relative;overflow:hidden;text-align:left;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);padding:0;display:block}
-.p>img{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:112%;object-fit:cover;max-width:none;transform:translateX(var(--d,-50%))}
-.p::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,28,18,.92))}
-.p[aria-expanded=true]{flex-grow:2.6}
-.leg{position:absolute;z-index:2;left:22px;right:22px;bottom:22px}
-.leg .t{font-size:clamp(28px,3vw,46px);display:block}
-.leg span.m{display:block;font-size:17px;line-height:1.35;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s,opacity .3s;max-width:27em}
-.p[aria-expanded=true] .m{max-height:180px;opacity:1}
-
-.pied img{height:auto}.trouver{background:var(--bois);padding:clamp(70px,8vw,130px) clamp(18px,3vw,46px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,110px);align-items:start}
-.trouver ul{list-style:none;padding:0}
-.trouver li{font-family:Outfit;font-weight:700;font-size:clamp(25px,2.8vw,43px);line-height:1.12;letter-spacing:-.02em;padding:.55em 0;border-bottom:3px solid var(--nuit)}
-.trouver li:first-child{border-top:3px solid var(--nuit)}
-.sac{margin-top:30px;font-size:21px;max-width:23em}
-
-.panier{display:grid;grid-template-columns:1fr 1fr;background:var(--rouge);color:#fff}
-.panier>img{width:100%;height:100%;min-height:680px;object-fit:cover}
-.panier>div{padding:clamp(54px,6vw,100px) clamp(18px,4vw,70px)}
-.panier p{margin:22px 0 32px;font-size:20px;max-width:29em}
-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}label{font-family:Outfit;font-weight:500;font-size:16px}.w{grid-column:1/-1}
-input,textarea,select{width:100%;display:block;font:inherit;font-size:18px;color:#fff;background:none;border:0;border-bottom:2px solid #fff;border-radius:0;padding:10px 0;margin-top:3px}select option{color:#222}textarea{min-height:78px;resize:vertical}
-.env{justify-self:start;background:#fff;color:#a63522;font-family:Outfit;font-weight:800;border-radius:8px;padding:17px 28px;font-size:19px}.env:hover{background:var(--nuit);color:#fff}
-
-.fin{background:var(--vert);color:#fff}
-.ens{width:100%;height:min(76vh,53vw);object-fit:cover;object-position:50% 30%}
-.fin .g{padding:clamp(60px,7vw,110px) clamp(18px,3vw,46px) 40px;display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(40px,6vw,100px)}
-.fin h2 small{display:block;font-family:Aleo;font-size:19px;font-weight:400;letter-spacing:0;line-height:1.4;margin-top:22px}
-.fin table{border-collapse:collapse;font-size:19px;margin:16px 0 26px}.fin td{padding:5px 24px 5px 0;vertical-align:top}.fin tr.j{color:#ffd37a;font-weight:700}
-.etat{font-family:Outfit;font-weight:700;font-size:27px;line-height:1.15}
-.fin a{display:inline-block;padding:7px 0}
-.pied{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:20px clamp(18px,3vw,46px) 44px}
-.pied img{width:clamp(170px,22vw,330px)}.pied p{font-size:15px;max-width:26em;text-align:right}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;transition:transform .3s,visibility .3s;background:var(--nuit);color:#fff;padding:16px 24px;border-radius:8px;z-index:50;max-width:92vw;width:max-content}.toast.on{transform:translate(-50%,0);visibility:visible}
-@media(max-width:820px){
-.bas{grid-template-columns:1fr;gap:14px}h1{font-size:33vw}.film{height:auto;min-height:0;grid-template-rows:min(110vw,56svh) auto}.bas{align-content:start}.main{justify-self:start}.quoi{min-height:86px}
-.rg{flex-direction:column;height:auto}.p{flex:none;height:128px;transition:height .45s cubic-bezier(.2,.8,.2,1);width:100%}.p>img{width:100%;height:auto;left:0;transform:translateY(var(--y,-14%))}.p[aria-expanded=true]{height:112vw}.p[aria-expanded=true]>img{transform:none;height:100%;width:auto;left:50%;transform:translateX(var(--d,-50%))}
-.trouver,.panier,.fin .g{grid-template-columns:minmax(0,1fr)}.panier>img{min-height:0;aspect-ratio:1}
-form{grid-template-columns:1fr}.ens{height:62vw}.pied{flex-direction:column;align-items:flex-start}.pied p{text-align:left}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+body{font:400 19px/1.5 Outfit,system-ui,sans-serif;color:var(--n);background:var(--n);overflow-x:clip}
+img{display:block;max-width:none}a{color:inherit}button{font:inherit;border:0;cursor:pointer}
+h1,h2{font-weight:800;line-height:.92;letter-spacing:-.045em;text-wrap:balance}h2{font-size:clamp(44px,6.1vw,112px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}::selection{background:var(--j);color:var(--n)}
+header{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:22px var(--p);color:#fff;font-weight:500}
+header img{height:auto;width:clamp(62px,5.3vw,96px)}header nav{display:flex;gap:30px;padding-top:12px}header nav a{text-decoration:none;padding:6px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+/* une pièce : un mur éclairé, un plancher, des mains qui montent de l'étage du dessous */
+.e{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--m);color:var(--t,var(--n))}
+.e:before{content:"";position:absolute;inset:0;background:radial-gradient(52% 74% at var(--lx,72%) 48%,#ffffff4d,#fff0 72%),linear-gradient(#0000 55%,#0000002e)}
+.e:after{content:"";position:absolute;z-index:6;left:0;right:0;bottom:0;height:var(--pl);background:linear-gradient(#25543f,#163a28 30%,#0f2a1c);box-shadow:0 -14px 34px #0005}
+.e{--pl:clamp(20px,3.4vh,34px)}
+.e .tx{position:absolute;z-index:7;left:var(--p);top:50%;transform:translateY(-54%);width:min(46vw,780px)}.e.d .tx{left:55vw;right:auto;width:41vw}
+.e p{margin-top:24px;font-size:clamp(18px,1.6vw,25px);line-height:1.42;max-width:23em}
+.m{position:absolute;z-index:3;bottom:calc(var(--pl) - 4px);height:var(--h);left:var(--x);will-change:transform;filter:drop-shadow(0 18px 22px #0000004d)}
+.m img{height:100%;width:auto;transform-origin:50% 100%;-webkit-user-drag:none;user-select:none}
+#haut{--m:var(--v);--t:#fff;--lx:58%}#haut:before{background:radial-gradient(60% 80% at 56% 78%,#4d8b69,#0000 75%),linear-gradient(#0003,#0000 40%)}
+h1{position:absolute;z-index:2;left:0;right:0;text-align:center;top:clamp(118px,15.5vh,168px);font-size:min(8.9vw,21vh);white-space:nowrap}
+#haut p{position:absolute;z-index:2;left:0;right:0;margin:0 auto;text-align:center;top:calc(clamp(118px,15.5vh,168px) + min(8.9vw,21vh)*.98 + 14px);font-weight:500;max-width:none}
+nav.lift{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);display:flex;font-size:15px;font-weight:700;color:#fff;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;background:var(--n);padding:6px}
+nav.lift.on{opacity:1;visibility:visible}nav.lift a{text-decoration:none;padding:10px 18px;white-space:nowrap}nav.lift a:hover{background:#ffffff1f}nav.lift a[aria-current]{background:#fff;color:var(--n)}
+#garde{height:auto;padding:clamp(80px,11vh,130px) 0 0;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh}
+#garde .tx{position:relative;left:auto;right:auto;top:auto;transform:none;width:auto;padding:0 var(--p);display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end}
+.et{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;padding:40px 1vw calc(var(--pl) - 4px);margin-top:20px}
+.pr{display:contents}.et .m{position:relative;left:auto;bottom:auto;height:auto;flex:0 0 auto;width:var(--w)}.et .m img{width:100%;height:auto}.et b{position:absolute;left:50%;top:-14px;transform:translate(-50%,-100%);white-space:nowrap;font-weight:700;font-size:17px;opacity:0;transition:opacity .15s}.et .m:hover b{opacity:1}
+.eq{background:var(--v);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.eq img{width:100%;height:100%;max-height:min(100vh,1000px);object-fit:cover;object-position:50% 30%}.eq div{padding:clamp(60px,8vw,130px) var(--p);align-self:center}.eq p{margin-top:26px;font-size:clamp(18px,1.6vw,24px);max-width:24em}
+.pan{background:var(--r);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,130px);padding:clamp(80px,9vw,150px) var(--p)}.pan p{margin-top:24px;font-size:clamp(18px,1.5vw,23px);max-width:23em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-content:start}label{font-weight:500;font-size:16px}.w{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;font:400 20px Outfit;color:inherit;background:none;border:0;border-bottom:2px solid #ffffffa6;border-radius:0;padding:9px 0;min-height:48px}option{color:#000}input:focus,textarea:focus,select:focus{outline:0;border-color:var(--j)}
+.bt{background:#fff;color:var(--n);font-weight:700;padding:18px 30px;justify-self:start;transition:background .2s}.bt:hover{background:var(--j)}
+.fac img{width:100%;height:auto;aspect-ratio:1.885;object-fit:cover}
+.ve{background:var(--v);color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(40px,6vw,110px);padding:clamp(60px,7vw,120px) var(--p)}.ve p{margin-top:24px;font-size:21px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:11px 0;border-bottom:1px solid #ffffff3d;vertical-align:top}td+td{text-align:right}.j td{color:var(--j);font-weight:700}#etat{font-weight:700;font-size:27px;line-height:1.2;margin-bottom:18px}
+footer{background:var(--v);color:#fff;padding:0 var(--p) 30px}footer .l{height:auto;width:min(46vw,620px);margin:0 auto 40px}footer p{font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;transition:transform .3s,visibility .3s;background:#fff;color:var(--n);padding:16px 24px;z-index:50;width:max-content;max-width:92vw;box-shadow:0 10px 40px #0005}.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:820px){header nav a:not(:last-child),nav.lift{display:none}h1{font-size:18.6vw;white-space:normal;top:128px;padding:0 10px}#haut p{top:calc(128px + 51.4vw + 14px);padding:0 24px}
+h2{font-size:12.6vw}.e .tx,.e.d .tx{left:var(--p);right:var(--p);width:auto;top:44px;transform:none}.e p{margin-top:14px;font-size:18px}.m{height:var(--hm);left:var(--xm)}.e{--lx:50%}
+.x{display:none}#garde{padding-top:60px}#garde .tx{grid-template-columns:1fr;gap:0;padding:0 var(--p)}.et{display:block;padding:10px 0 0;margin:0}.pr{display:flex;justify-content:space-around;align-items:flex-end;overflow:hidden;padding-top:22px;border-bottom:var(--pl) solid var(--v)}.et .m{width:var(--wm)}.et .m{margin-bottom:-4px}#garde:after{display:none}.et b{display:none}
+.eq,.pan,.ve{grid-template-columns:1fr}form{grid-template-columns:1fr}.fac img{aspect-ratio:1.28;object-position:96% 50%}.e:before{background:radial-gradient(90% 46% at 50% 66%,#ffffff4d,#fff0 74%),linear-gradient(#0000 55%,#0000002e)}footer .l{width:58vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
-<section class="film" aria-label="Les produits de Maison Jars, tendus à la main">
-<div class="vue" id="vue"><a class="logo" href="#venir" aria-label="Maison Jars, horaires et adresse"><img src="img/logo-blanc.png" alt="Maison Jars"></a><div class="piste"><i id="pi"></i></div></div>
-<div class="bas"><h1>Tenez.</h1><div class="quoi" aria-live="off"><b id="q1"></b><span id="q2"></span></div><button class="main" id="b">Un autre</button></div>
-</section>
-<section class="dire"><p>Locale, <i style="background-image:url(img/terrine.jpg)"></i> responsable <i style="background-image:url(img/sel.jpg)"></i> et engagée. Plus de 500 <i style="background-image:url(img/choc.jpg)"></i> produits du quotidien, au cœur <i style="background-image:url(img/coeur.jpg)"></i> de Saint-Omer.</p></section>
-<section class="eq"><h2>Quatre personnes,<br>quatre bons conseils.</h2><div class="rg" id="rg">
-<button class="p" aria-expanded="true" style="--d:-50%;--y:-4%"><img src="img/martin.jpg" alt="Martin, sac banane et gâteau aux épices en main"><span class="leg"><span class="t">Martin</span><span class="m">De la gourmandise, de la douceur et un peu de style : le gâteau aux épices de la Maison Toussaint, une bougie tarte à la rhubarbe et un sac banane en velours.</span></span></button>
-<button class="p" aria-expanded="false" style="--d:-42%;--y:-9%"><img src="img/mathilde.jpg" alt="Mathilde en tablier, deux couteaux en main" loading="lazy"><span class="leg"><span class="t">Mathilde</span><span class="m">De beaux ustensiles pour régaler ceux qu'on aime : un tablier solide et le trio de couteaux Opinel.</span></span></button>
-<button class="p" aria-expanded="false" style="--d:-49%;--y:-1%"><img src="img/valentin.jpg" alt="Valentin, un panier garni à la main" loading="lazy"><span class="leg"><span class="t">Valentin</span><span class="m">Des saveurs locales et des idées pour s'évader : une bière de l'abbaye de Clairmarais et le kit de cuisine nomade.</span></span></button>
-<button class="p" aria-expanded="false" style="--d:-58%;--y:-26%"><img src="img/fanny.jpg" alt="Fanny, des soins plein les mains" loading="lazy"><span class="leg"><span class="t">Fanny</span><span class="m">Se chouchouter sans se ruiner : les soins Clémence &amp; Vivien, naturellement.</span></span></button>
-</div></section>
-<section class="trouver"><div><h2>Venez avec vos bocaux.</h2><p class="sac">Ici, on fait ses courses sans emballage si on le souhaite. Apportez vos contenants, remplissez, repartez.</p></div>
-<ul><li>Produits alimentaires locaux, bio et en vrac</li><li>Douceurs, café et thé</li><li>Bières, fromage et produits du terroir</li><li>Cadeaux de l'artisanat local et durable</li><li>Entretien, hygiène et beauté</li></ul></section>
-<section class="panier" id="panier"><img src="img/panier.jpg" alt="Martin présente un panier garni" loading="lazy"><div><h2>Un panier garni, choisi avec l'équipe.</h2><p>Pour une personne ou pour toute une entreprise. Dites-nous pour qui, on prépare des idées.</p>
-<form id="f"><label>Votre nom<input required autocomplete="name"></label><label>E-mail<input type="email" required autocomplete="email"></label><label>Combien de paniers ?<input type="number" min="1" value="1"></label><label>Pour<select><option>Un proche</option><option>Une équipe, des clients</option><option>Moi</option></select></label><label class="w">Ce qu'il ou elle aime<textarea></textarea></label><button class="env">Demander des idées</button></form></div></section>
-<section class="fin" id="venir"><img class="ens" src="img/enseigne.jpg" alt="L'enseigne verte de Maison Jars éclairée le soir" loading="lazy">
-<div class="g"><h2>Parce qu'un centre-ville vivant, ça ne se télécharge pas !<small>Commerce enthousiaste, persuadé qu'un autre monde est possible.</small></h2>
-<div><p class="etat" id="etat"></p><table id="h"></table><p>1 place Victor Hugo, 62500 Saint-Omer</p><a href="tel:+33321981176">03 21 98 11 76</a><br><a href="https://www.google.com/maps/dir/?api=1&destination=Maison+Jars+Saint-Omer" rel="noopener">Itinéraire</a><br><a href="https://www.facebook.com/maisonjars.saintomer" rel="noopener">Facebook</a></div></div>
-<div class="pied"><img src="img/logo-blanc.png" alt=""><p>4,8/5 sur Google, 93 avis. Maquette de démonstration réalisée par JoDev Digital.</p></div></section>
+<header><a href="#haut" aria-label="Maison Jars, accueil"><img src="img/logo-blanc.png" alt="Maison Jars" width="934" height="1213"></a><nav><a href="#grenier">Visiter</a><a href="#panier">Paniers garnis</a><a href="#venir">Venir</a></nav></header>
+<main>
+<section class="e" id="haut"><h1>Faites comme chez vous.</h1><p>Épicerie, vrac, soins, déco et cadeaux, place Victor Hugo à Saint-Omer.</p>
+<div class="m x" style="--h:45vh;--x:-3vw" data-r=".9"><img src="img/casquette.webp" alt="Casquette en velours côtelé"></div>
+<div class="m" style="--h:52vh;--x:21vw;--hm:35vh;--xm:-6vw" data-r="1.2"><img src="img/cacao.webp" alt="Boîte de cacao bio du trappeur, Quai Sud"></div>
+<div class="m x" style="--h:53vh;--x:71vw" data-r="1"><img src="img/soins.webp" alt="Soins Clémence et Vivien"></div>
+<div class="m" style="--h:41vh;--x:46vw;--hm:25vh;--xm:42vw" data-r="1.5"><img src="img/mug.webp" alt="Mug Ch'tite Gourmande"></div></section>
+
+<section class="e" id="grenier" data-n style="--m:#c4432f;--t:#fff"><div class="tx"><h2>Au grenier, du velours côtelé.</h2><p>Un sac banane moutarde, une casquette couleur sable. On les descend, et on sort.</p></div>
+<div class="m" style="--h:60vh;--x:50vw;--hm:36vh;--xm:4vw" data-r="1"><img src="img/banane.webp" alt="Sac banane en velours côtelé moutarde" loading="lazy"></div></section>
+
+<section class="e d" id="bain" data-n style="--m:#a9c3a2;--lx:26%"><div class="tx"><h2>Dans la salle de bain, on prend soin de soi.</h2><p>Un masque fraîcheur à l'algue marine, un sérum perfecteur de peau. Les deux sont signés Clémence &amp; Vivien.</p></div>
+<div class="m" style="--h:74vh;--x:2vw;--hm:44vh;--xm:3vw" data-r="1"><img src="img/soins.webp" alt="Masque et sérum Clémence et Vivien" loading="lazy"></div></section>
+
+<section class="e" id="salon" data-n style="--m:#eab64c"><div class="tx"><h2>Au salon, ça sent la tarte à la rhubarbe.</h2><p>Rien au four pourtant. C'est une bougie Zigzag, fabriquée dans les Hauts-de-France.</p></div>
+<div class="m" style="--h:58vh;--x:49vw;--hm:27vh;--xm:0vw" data-r="1"><img src="img/bougie.webp" alt="Bougie tarte à la rhubarbe tenue en main" loading="lazy"></div></section>
+
+<section class="e d" id="cuisine" data-n style="--m:#2d6a4e;--t:#fff;--lx:26%"><div class="tx"><h2>À la cuisine, une Ch'tite Gourmande.</h2><p>Un mug en métal émaillé, avec sa gaufre dessus. Il ne craint pas les réveils difficiles.</p></div>
+<div class="m" style="--h:58vh;--x:-2vw;--hm:33vh;--xm:-1vw" data-r="1"><img src="img/mug.webp" alt="Mug émaillé Ch'tite Gourmande" loading="lazy"></div></section>
+
+<section class="e" id="garde" data-n style="--m:#f3dfc6;--lx:50%"><div class="tx"><h2>Et le garde-manger est plein.</h2><p>Plus de 500 produits du quotidien. Du local, du bio, du vrac, et de quoi gâter les gourmands.</p></div>
+<div class="et"><div class="pr"><div class="m" style="--w:23vw;--wm:47vw" data-r="1"><b>Truffes au chocolat noir</b><img src="img/coeur.webp" alt="Truffes, Le Chocolat des Français" loading="lazy"></div><div class="m" style="--w:25vw;--wm:47vw" data-r="1.3"><b>Gâteau aux épices</b><img src="img/gateau.webp" alt="Gâteau aux épices, Maison Toussaint" loading="lazy"></div></div><div class="pr"><div class="m" style="--w:19vw;--wm:32vw" data-r=".8"><b>Fleur de sel, lavande et bleuet</b><img src="img/sel.webp" alt="Fleur de sel lavande et bleuet, Quai Sud" loading="lazy"></div><div class="m" style="--w:29vw;--wm:54vw" data-r="1.2"><b>Chocolats équitables</b><img src="img/chocolat.webp" alt="Quatre tablettes Sunshine en éventail" loading="lazy"></div></div></div></section>
+
+<section class="eq"><img src="img/equipe.jpg" alt="L'équipe de Maison Jars" loading="lazy"><div><h2>Une maison, ça se partage.</h2><p>Locale, responsable, engagée. Et toujours quelqu'un pour vous conseiller, avec vos bocaux ou les mains vides.</p></div></section>
+<section class="pan" id="panier"><div><h2>Venez composer votre panier garni.</h2><p>Pour une personne ou pour toute une entreprise. Dites-nous pour qui, l'équipe prépare des idées.</p></div>
+<form id="f"><label>Votre nom<input required autocomplete="name"></label><label>Votre e-mail<input type="email" required autocomplete="email"></label><label>Combien de paniers<input type="number" min="1" value="1"></label><label>Pour<select><option>Un proche</option><option>Une équipe, des clients</option><option>Moi</option></select></label><label class="w">Ce qu'il ou elle aime<textarea rows="3"></textarea></label><button class="bt">Demander des idées</button></form></section>
+<section class="fac"><img src="img/enseigne.jpg" alt="L'enseigne verte de Maison Jars éclairée le soir" loading="lazy"></section>
+<section class="ve" id="venir"><div><h2>Un centre-ville vivant, ça ne se télécharge pas !</h2><p>1 place Victor Hugo, 62500 Saint-Omer<br><a href="tel:+33321981176">03 21 98 11 76</a></p><p><a href="https://www.google.com/maps/dir/?api=1&destination=Maison+Jars+Saint-Omer" target="_blank" rel="noopener">Itinéraire</a></p></div><div><p id="etat" style="margin-top:0"></p><table id="h"></table></div></section></main>
+<footer><img class="l" src="img/logo-blanc.png" alt="" loading="lazy"><p><span>Maison Jars, Saint-Omer</span><a href="https://www.facebook.com/maisonjars.saintomer" target="_blank" rel="noopener">Facebook</a></p></footer>
+<nav class="lift" id="lift" aria-label="Étages"><a href="#grenier">Grenier</a><a href="#bain">Salle de bain</a><a href="#salon">Salon</a><a href="#cuisine">Cuisine</a><a href="#garde">Garde-manger</a></nav>
 <div class="toast" id="to" role="status"></div>
 <script>
-(()=>{const $=s=>document.querySelector(s),v=$('#vue');
-// [photo, nom, détail, centre produit x,y (0-1), largeur produit (0-1)] : chaque photo est recalée pour que l'objet tombe au même endroit
-const F=[['terrine','Terrine de porc','20 % de foie gras de canard, Lucullus',.5,.5,.55],['sel','Fleur de sel','Lavande et bleuet, Quai Sud',.51,.5,.48],['cacao','Cacao bio du trappeur','Quai Sud',.5,.5,.42],['mug','Mug « Ch\'tite gourmande »','En métal émaillé',.53,.62,.5],['olla','Olla en terre cuite','On l\'enterre, elle arrose',.49,.52,.38],['bougie','Bougie tarte à la rhubarbe','Zigzag, fabriquée dans les Hauts-de-France',.43,.73,.3],['coeur','Truffes au chocolat noir','Le Chocolat des Français',.52,.5,.58],['savon','Savons doux parfumés','Fer à Cheval, Marseille',.5,.5,.86],['choc','Chocolat au lait, noix de pécan','Sunshine, équitable et bio',.55,.5,.72],['gateau','Gâteau aux épices','Maison Toussaint, maître artisan',.52,.48,.62],['banane','Sac banane en velours','Alaskan Maker',.5,.5,.8]];
-const im=F.map((f,i)=>{const e=new Image();e.src='img/'+f[0]+'.jpg';e.alt=f[1];e.draggable=false;v.prepend(e);e.onload=()=>cale(i);return e});
-function cale(i){const e=im[i];if(!e.naturalWidth)return;const W=v.clientWidth,H=v.clientHeight,nw=e.naturalWidth,nh=e.naturalHeight,[, , ,cx,cy,l]=F[i],mob=W<820;
- const but=mob?Math.min(W*.74,H*.85):Math.min(W*.33,H*.74);let s=Math.max(W/nw,H/nh,Math.min(but/(l*nw),1.55*Math.max(W/nw,H/nh)));
- let x=W*(mob?.5:.52)-cx*nw*s,y=H*.5-cy*nh*s;x=Math.min(0,Math.max(W-nw*s,x));y=Math.min(0,Math.max(H-nh*s,y));e.style.width=nw*s+'px';e._p=[x,y];e.style.transform=`translate(${x}px,${y}px)`}
-let k=-1;function va(n){n=(n+F.length)%F.length;if(n===k)return;if(k>=0)im[k].classList.remove('on');k=n;const e=im[k];e.classList.add('on');$('#q1').textContent=F[k][1];$('#q2').textContent=F[k][2];$('#pi').style.cssText=`width:${100/F.length}%;transform:translateX(${k*100}%)`;
- if(e._p&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const[x,y]=e._p;e.animate([{transform:`translate(${x}px,${y+16}px)`},{transform:`translate(${x}px,${y-3}px)`,offset:.6},{transform:`translate(${x}px,${y}px)`}],{duration:210,easing:'ease-out'})}}
-va(0);addEventListener('resize',()=>im.forEach((_,i)=>cale(i)));
-let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,touche=0;
-setInterval(()=>{if(auto&&!document.hidden&&scrollY<innerHeight*.6&&Date.now()-touche>3500)va(k+1)},1500);
-let x0=null,k0=0;v.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){touche=Date.now();va(Math.min(F.length-1,Math.floor(e.offsetX>=0?(e.clientX-v.getBoundingClientRect().left)/v.clientWidth*F.length:0)))}else if(x0!=null){touche=Date.now();va(k0+Math.round((x0-e.clientX)/34))}});
-v.addEventListener('pointerdown',e=>{x0=e.clientX;k0=k;if(e.pointerType!=='mouse')touche=Date.now()});addEventListener('pointerup',()=>x0=null);addEventListener('pointercancel',()=>x0=null);
-$('#b').onclick=()=>{auto=false;va(k+1)};
-const ps=[...document.querySelectorAll('.p')],ou=p=>ps.forEach(q=>q.setAttribute('aria-expanded',q===p));ps.forEach(p=>{p.onclick=()=>ou(p);p.onpointerenter=e=>e.pointerType==='mouse'&&ou(p)});
+(()=>{const $=s=>document.getElementById(s),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=t=>Math.max(0,Math.min(1,t));
+/* Les mains montent de l'étage du dessous et penchent vers le pointeur, avec un ressort */
+const M=[...document.querySelectorAll('.m')].map(d=>({d,i:d.querySelector('img'),s:d.closest('.e'),r:+d.dataset.r,a:0,v:0,y:0}));let px=0,py=0,dem=0;
+function f(){dem=0;let act=0;const H=innerHeight;for(const m of M){const r=m.s.getBoundingClientRect();if(r.bottom<-80||r.top>H+80)continue;
+ const haut=m.s.id=='haut',k=haut?1:cl((H*.93-r.top)/(H*.78)),e=1-Math.pow(1-k,2.2),out=cl(-r.top/r.height);
+ const ty=(1-e)*88+out*(haut?34*m.r:20),c=m._c??(m._c=m.d.offsetLeft+m.d.offsetWidth/2),dx=(px-c)/innerWidth,near=Math.max(0,1-Math.abs(dx)*2.4),ci=px?Math.max(-7,Math.min(7,dx*13*m.r))*(.35+near*.65):0,cy=px?-near*3.2:0;
+ if(calme){m.d.style.transform='none';continue}
+ m.v+=(ci-m.a)*.055;m.v*=.8;m.a+=m.v;m.y+=(cy-m.y)*.12;if(Math.abs(m.v)+Math.abs(ci-m.a)+Math.abs(cy-m.y)>.02)act=1;
+ m.d.style.transform=`translate3d(0,${ty}%,0)`;m.i.style.transform=`translateY(${m.y+2.5}%) rotate(${m.a}deg) scale(1.03)`}
+ if(act)va()}
+function va(){if(!dem)dem=requestAnimationFrame(f)}
+addEventListener('scroll',va,{passive:true});addEventListener('resize',()=>{M.forEach(m=>m._c=null);va()});addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){px=e.clientX;va()}});addEventListener('load',()=>{M.forEach(m=>m._c=null);va()});va();
+const L=[...$('lift').children],S=L.map(a=>document.querySelector(a.hash));
+function et(){const m=innerHeight/2;let k=-1;S.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=m&&r.bottom>m)k=i});$('lift').classList.toggle('on',k>=0);L.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}addEventListener('scroll',et,{passive:true});et();
 const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],a=[[900,1300],[1430,1900]],Hh=[[],[[1430,1900]],a,a,a,a,[[900,1900]]],nn=[[900,1900]],ex={'2026-12-30':nn,'2026-12-31':[[900,1700]],'2027-01-01':[],'2027-01-02':nn};
-const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),jr=n.getDay(),ky=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,0)+'-'+String(n.getDate()).padStart(2,0),au=ex[ky]||Hh[jr],c=n.getHours()*100+n.getMinutes(),fm=q=>Math.floor(q/100)+'h'+(q%100||''),o=au.find(p=>c>=p[0]&&c<p[1]),su=au.find(p=>c<p[0]);
-$('#etat').textContent=o?`C'est ouvert, jusqu'à ${fm(o[1])}.`:su?`On ouvre à ${fm(su[0])}.`:"C'est fermé pour l'instant.";
-$('#h').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d==jr?'j':''}"><td>${J[d]}</td><td>${(d==jr&&ex[ky]?ex[ky]:Hh[d]).map(p=>fm(p[0])+' - '+fm(p[1])).join(', ')||'Fermé'}</td></tr>`).join('');
-$('#f').onsubmit=e=>{e.preventDefault();const t=$('#to');t.textContent="Démonstration : votre demande partirait vers l'équipe.";t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4000)};
+const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'})),jr=n.getDay(),ky=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,0)+'-'+String(n.getDate()).padStart(2,0),au=ex[ky]||Hh[jr],c=n.getHours()*100+n.getMinutes(),fm=q=>Math.floor(q/100)+' h'+(q%100?' '+q%100:''),o=au.find(p=>c>=p[0]&&c<p[1]),su=au.find(p=>c<p[0]);
+$('etat').textContent=o?`Ouvert, jusqu'à ${fm(o[1])}.`:su?`On ouvre à ${fm(su[0])}.`:"Fermé pour le moment.";
+$('h').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d==jr?'j':''}"><td>${J[d]}</td><td>${(d==jr&&ex[ky]?ex[ky]:Hh[d]).map(p=>fm(p[0])+' à '+fm(p[1])).join('<br>')||'Fermé'}</td></tr>`).join('');
+$('f').onsubmit=e=>{e.preventDefault();$('to').textContent="Démonstration : la demande n'est pas envoyée.";$('to').classList.add('on');setTimeout(()=>$('to').classList.remove('on'),3500)};
 })();
 </script></body></html>
