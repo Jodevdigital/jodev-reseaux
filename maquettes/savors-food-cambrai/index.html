@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savors Food, traiteur à Cambrai (maquette)</title>
+<meta name="claude:search" content="Maquette de site pour un traiteur événementiel : une boîte blanche à fenêtre en 3D s’ouvre au défilement et se remplit de vraies photos de mignardises. On compose sa box de 30 pièces, on parcourt la carte et les prix, puis on calcule un devis. Style blanc, satin rouge et bandeau noir.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Savors Food, traiteur événementiel à Cambrai : mignardises salées et sucrées, box à partager, cupcakes et box brunch. Maquette de démonstration.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo-sm.png">
+<link rel="preload" href="fonts/GildaDisplay-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NotoSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#box">Aller à la composition de box</a>
+
+<header class="top">
+  <div class="container top__in">
+    <a class="lockup" href="./" aria-label="Savors Food, accueil">
+      <img src="img/logo-sm.png" width="52" height="55" alt="">
+      <span class="lockup__txt"><span class="lockup__name">Savors Food</span><span class="lockup__line">Traiteur événementiel</span></span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#box">Composer une box</a>
+      <a href="#carte">La carte</a>
+      <a href="#devis" class="btn btn--small"><span class="hide-s">Demander un devis</span><span class="show-s">Devis</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1 + 2 : la boîte, du couvercle fermé à la box composée -->
+<section class="stage" id="stage" aria-labelledby="h1">
+  <div class="stage__pin">
+    <div class="stage__scene" aria-hidden="true">
+      <img class="stage__poster" src="img/box-poster-1600.webp" srcset="img/box-poster-800.webp 800w, img/box-poster-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1000">
+      <canvas id="scene"></canvas>
+    </div>
+
+    <div class="hero container" data-hero>
+      <h1 id="h1">Savors Food, traiteur à Cambrai</h1>
+      <p class="hero__lead">Mignardises, box à partager et buffets pour vos événements, faits maison.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#devis">Demander un devis</a>
+        <a class="link" href="#box">Ouvrir la box</a>
+      </div>
+    </div>
+
+    <div class="builder" id="box" data-builder>
+      <h2 class="builder__title">Votre box de 30 pièces</h2>
+      <p class="builder__rule">Vous choisissez 5 produits, on en met 6 de chaque. 35 €.</p>
+
+      <div class="seg" role="radiogroup" aria-label="Type de box">
+        <button type="button" role="radio" aria-checked="true" data-kind="salee">Box salée</button>
+        <button type="button" role="radio" aria-checked="false" data-kind="sucree">Box sucrée</button>
+      </div>
+
+      <ul class="picks" data-picks aria-label="Produits"></ul>
+
+      <div class="builder__foot">
+        <p class="count" aria-live="polite"><span data-count>0</span> pièces sur 30</p>
+        <button type="button" class="btn" data-close disabled>Fermer la box</button>
+      </div>
+      <p class="builder__done" data-done hidden>Box fermée. <a href="#devis" data-order>La demander en devis</a> ou <button type="button" class="linkbtn" data-reopen>la rouvrir</button>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 : la table -->
+<section class="table" aria-labelledby="h-table">
+  <div class="container table__head">
+    <h2 id="h-table">Le buffet, sur ses présentoirs blancs</h2>
+    <p>Mariage, anniversaire ou fête d’entreprise : on installe la table chez vous, verrines en gradins et satin rouge.</p>
+  </div>
+  <div class="table__track" data-track>
+    <figure class="win plate plate--tall"><img src="img/p03-800.webp" srcset="img/p03-800.webp 800w, img/p03-1600.webp 1600w" sizes="(max-width: 40rem) 80vw, 34vw" alt="Verrines oreo et bueno sur un présentoir blanc, satin rouge" loading="lazy" width="1350" height="1800"><figcaption>Verrines oreo et bueno</figcaption></figure>
+    <figure class="win plate"><img src="img/p00-800.webp" srcset="img/p00-800.webp 800w, img/p00-1600.webp 1600w" sizes="(max-width: 40rem) 90vw, 46vw" alt="Table de buffet dressée, nappe blanche et satin rouge" loading="lazy" width="1800" height="1350"><figcaption>Une table complète, prête à servir</figcaption></figure>
+    <figure class="win plate plate--tall"><img src="img/p12-800.webp" srcset="img/p12-800.webp 800w, img/p12-1600.webp 1600w" sizes="(max-width: 40rem) 80vw, 34vw" alt="Verrines spéculos sur un présentoir en plexiglas" loading="lazy" width="1350" height="1800"><figcaption>Verrines spéculos en gradins</figcaption></figure>
+    <figure class="win plate plate--tall"><img src="img/p08-800.webp" srcset="img/p08-800.webp 800w, img/p08-1600.webp 1600w" sizes="(max-width: 40rem) 80vw, 34vw" alt="Navettes garnies et fleurs comestibles sur satin rouge" loading="lazy" width="1350" height="1800"><figcaption>Navettes thon et jambon de dinde</figcaption></figure>
+    <figure class="win plate"><img src="img/p28-800.webp" srcset="img/p28-800.webp 800w, img/p28-1600.webp 1600w" sizes="(max-width: 40rem) 90vw, 40vw" alt="Deux box blanches à fenêtre avec ruban et étiquette Savors Food" loading="lazy" width="1800" height="1800"><figcaption>Et pour emporter, la box à fenêtre</figcaption></figure>
+  </div>
+</section>
+
+<!-- 4 : la carte -->
+<section class="carte" id="carte" aria-labelledby="h-carte">
+  <div class="container carte__grid">
+    <div class="carte__intro">
+      <h2 id="h-carte">La carte 2024/2025</h2>
+      <p>À la pièce pour les événements, minimum 100 pièces.</p>
+      <figure class="win carte__photo"><img src="img/p17-800.webp" srcset="img/p17-800.webp 800w, img/p17-1600.webp 1600w" sizes="(max-width: 60rem) 100vw, 34vw" alt="Plateaux rouges remplis de centaines de mignardises salées" loading="lazy" width="1440" height="1440"></figure>
+    </div>
+    <div class="carte__lists">
+      <section class="menu" aria-labelledby="m1">
+        <div class="menu__head"><h3 id="m1">Mignardises salées</h3><p class="price">1,10 € la pièce</p></div>
+        <ul class="menu__cols">
+          <li>Burger bœuf</li><li>Hot dog</li><li>Wrap poulet</li><li>Pizza viande hachée</li><li>Pizza chèvre miel</li><li>Gaufre boursin saumon</li><li>Toast brioche saumon</li><li>Toast brioche bacon de dinde</li><li>Toast brioche chèvre miel</li><li>Poulet dynamite</li><li>Quiche lardon de dinde</li><li>Navette thon</li><li>Navette saumon concombre</li><li>Navette jambon de dinde</li><li>Batbout thon</li><li>Batbout poulet curry</li><li>Croissant saumon</li><li>Croissant saucisse</li><li>Croque monsieur</li><li>Sandwich jambon de dinde crispy</li><li>Sandwich thon crispy</li><li>Cornet poulet béchamel</li>
+        </ul>
+      </section>
+      <section class="menu" aria-labelledby="m2">
+        <div class="menu__head"><h3 id="m2">Mignardises sucrées</h3><p class="price">1,10 € la pièce</p></div>
+        <ul class="menu__cols">
+          <li>Verrine citron</li><li>Verrine fraise</li><li>Verrine oreo</li><li>Verrine bueno</li><li>Verrine spéculos</li><li>Verrine framboise</li><li>Verrine salade de fruits</li><li>Cookies</li><li>Brownies</li><li>Fondants au chocolat</li><li>Tartelette au citron</li><li>Tartelette à la framboise</li><li>Tartelette à la fraise</li><li>Tartelette au chocolat</li>
+        </ul>
+      </section>
+      <section class="menu" aria-labelledby="m3">
+        <div class="menu__head"><h3 id="m3">Entrées individuelles</h3><p class="price">1,20 € la pièce</p></div>
+        <ul class="menu__cols">
+          <li>Salade concombre mozza tomate</li><li>Salade de riz</li><li>Salade concombre saumon avocat</li><li>Salade césar</li><li>Salade de pâtes</li><li>Salade de pommes de terre</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- 5 : cupcakes -->
+<section class="cup" aria-labelledby="h-cup">
+  <div class="container cup__grid">
+    <figure class="win cup__photo"><img src="img/p07-800.webp" srcset="img/p07-800.webp 800w, img/p07-1600.webp 1600w" sizes="(max-width: 60rem) 100vw, 44vw" alt="Cupcakes crème, framboise, chocolat et caramel" loading="lazy" width="1350" height="1800"></figure>
+    <div class="cup__txt">
+      <h2 id="h-cup">Les cupcakes, à 1,50 € pièce</h2>
+      <p>Une base chocolat ou vanille, puis un fourrage : fraise, framboise, fruits rouges, mangue, passion, citron, ou spéculos, Nutella, caramel, Bueno.</p>
+      <div class="cupsize" role="radiogroup" aria-label="Taille de la box de cupcakes" data-cups>
+        <button type="button" role="radio" aria-checked="false" data-n="6" data-p="12">6</button>
+        <button type="button" role="radio" aria-checked="true" data-n="12" data-p="22">12</button>
+        <button type="button" role="radio" aria-checked="false" data-n="18" data-p="32">18</button>
+        <button type="button" role="radio" aria-checked="false" data-n="24" data-p="40">24</button>
+      </div>
+      <p class="cupprice" aria-live="polite"><strong data-cupp>22 €</strong> <span data-cupu>la box de 12, soit 1,83 € le cupcake</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 : brunch -->
+<section class="brunch" aria-labelledby="h-brunch">
+  <div class="container brunch__grid">
+    <div class="brunch__txt">
+      <h2 id="h-brunch">La box brunch</h2>
+      <p class="brunch__price"><span>15 € pour 2</span><span>27 € pour 4</span></p>
+      <p>Gaufres, crêpes, brioche perdue, baghrir, mini viennoiseries, pancakes, toast avocat saumon, egg muffin, salade de fruits, healthy bowl et jus d’orange pressé.</p>
+    </div>
+    <figure class="win brunch__photo"><img src="img/p04-800.webp" srcset="img/p04-800.webp 800w, img/p04-1600.webp 1600w" sizes="(max-width: 60rem) 100vw, 46vw" alt="Box brunch en carton avec deux bouteilles de jus d'orange" loading="lazy" width="1800" height="1800"></figure>
+  </div>
+</section>
+
+<!-- 7 : avis -->
+<section class="avis" aria-labelledby="h-avis">
+  <div class="container">
+    <h2 id="h-avis" class="avis__title">5,0 sur Google, d’après 3 avis</h2>
+    <div class="avis__grid">
+      <blockquote><p>« Produits frais. Garniture généreuse. Un régal. Une jeune femme très professionnelle. Soucieuse du bien faire. »</p><footer>Murielle M., janvier 2026</footer></blockquote>
+      <blockquote><p>« Très bien présenté, soigné… et c’est juste un délice. On ne peut pas mieux niveau qualité prix. »</p><footer>Laetitia L., octobre 2024</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 8 : devis -->
+<section class="devis" id="devis" aria-labelledby="h-devis">
+  <div class="container devis__grid">
+    <div class="devis__txt">
+      <h2 id="h-devis">Votre devis en deux minutes</h2>
+      <p>Indiquez le nombre de pièces, on vous répond par e-mail avec le devis.</p>
+      <p class="devis__est" aria-live="polite">Estimation <strong data-est>0,00 €</strong></p>
+      <p class="devis__note" data-estnote>Minimum 100 pièces pour les mignardises.</p>
+    </div>
+    <form class="form" data-form novalidate>
+      <div class="form__row">
+        <label for="f-event">Événement</label>
+        <select id="f-event" name="event"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Fête d’entreprise</option><option>Autre</option></select>
+      </div>
+      <div class="form__row">
+        <label for="f-date">Date</label>
+        <input id="f-date" name="date" type="date">
+      </div>
+      <fieldset class="form__pieces">
+        <legend>Pièces</legend>
+        <label>Salées <input id="f-salees" type="number" name="salees" min="0" step="10" value="60" inputmode="numeric" data-unit="1.10"></label>
+        <label>Sucrées <input id="f-sucrees" type="number" name="sucrees" min="0" step="10" value="40" inputmode="numeric" data-unit="1.10"></label>
+        <label>Entrées <input id="f-entrees" type="number" name="entrees" min="0" step="10" value="0" inputmode="numeric" data-unit="1.20"></label>
+        <label>Box 30 pièces <input id="f-box" type="number" name="box" min="0" step="1" value="0" inputmode="numeric" data-unit="35"></label>
+      </fieldset>
+      <div class="form__row form__row--wide" data-boxline hidden>
+        <p class="form__box" data-boxsum></p>
+      </div>
+      <div class="form__row">
+        <label for="f-name">Nom</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="form__row">
+        <label for="f-mail">E-mail</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="form__row form__row--wide">
+        <label for="f-msg">Votre message</label>
+        <textarea id="f-msg" name="message" rows="3"></textarea>
+      </div>
+      <div class="form__send">
+        <button class="btn btn--light" type="submit">Envoyer ma demande</button>
+        <p class="form__status" data-status role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <img src="img/logo.png" width="104" height="111" alt="Logo Savors Food" loading="lazy">
+    <p class="foot__name">Savors Food</p>
+    <p>Traiteur événementiel, Cambrai et alentours</p>
+    <p><a href="#devis">Demander un devis par e-mail</a></p>
+    <p class="foot__demo">Maquette de démonstration réalisée par <a href="https://jodevdigital.com/">JoDev Digital</a> avec les photos et la carte de Savors Food.</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
