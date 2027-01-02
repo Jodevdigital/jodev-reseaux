@@ -1,0 +1,17 @@
+name: Promo Noël - vérification de janvier (lecture seule)
+on:
+  push:
+    branches: [claude/project-thread-8by99z]
+    paths: ['.github/workflows/noel-verif-janvier.yml']
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chercher les restes du bandeau
+        env:
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          S="su2107526@access-5019180324.webspace-host.com"; O="-o StrictHostKeyChecking=no -o ConnectTimeout=20"
+          sshpass -e ssh $O $S 'cd public; echo "== pages avec promo-noel:"; grep -l "promo-noel" *.html en/*.html 2>/dev/null; echo "== fin"; echo "== pages avec id=promo:"; grep -l "id=\"promo\"" *.html en/*.html 2>/dev/null | wc -l; echo "== dates dans les JS:"; grep -o "[^;]\{0,60\}2027[^;]\{0,60\}" assets/site/*.js 2>/dev/null | head; ls -la ../sauvegardes/avant-promo-noel-2026-12-02.tgz'
+          for u in / /en/ /tarifs; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://jodevdigital.com$u)"; done
