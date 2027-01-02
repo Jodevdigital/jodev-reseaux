@@ -24,7 +24,7 @@ const V=[{e:$('#b1'),w:620,h:540,q:[[216,468],[754,483],[778,908],[241,968]],t:'
 for(const v of V){v.e.style.clipPath='polygon('+v.q.map(p=>p[0]+'px '+p[1]+'px').join(',')+')';v.ta=v.e.querySelector('.ta');v.im=v.ta.firstChild;v.ta.style.cssText=`width:${v.w}px;height:${v.h}px;transform:${homo(v.w,v.h,v.q)}`;v.in=v.e.querySelector('.in');v.k=0}
 let dit=-1;
 function volets(){const p=pr($('#vol')),a=S(B(.1,.4,p)),b=S(B(.58,.88,p)),m=S(B(.4,.62,p));V[0].k=a;V[1].k=b;
- let c;if(mob){const s=Math.max(H/H0,W/660);c=cam(L(497,1410,m),L(720,690,m),L(s,W/520,m),.5,.42)}else{const s=Math.max(W/W0,H/H0),z=Math.max(s,W/1130);c=cam(L(L(900,640,S(B(0,.3,p))),1290,m),L(760,720,m),L(s*1.02,z,S(B(0,.35,p))),.5,.47)}
+ let c;if(mob){const s=Math.max(H/H0,W/660);c=cam(L(497,1410,m),L(720,690,m),L(s,W/520,m),.5,.42)}else{const s=Math.max(W/W0,H/H0),z=Math.max(s,Math.min(W/1130,H/620));c=cam(L(L(900,640,S(B(0,.3,p))),1290,m),L(760,720,m),L(s*1.02,z,S(B(0,.35,p))),.5,.47)}
  pose(sv,c);V.forEach((v,n)=>{v.im.style.transform=`translateY(${-v.k*96}%)`;v.e.style.setProperty('--o',.6*(1-v.k));v.in.style.transform=`translate(${(.5-p)*26}px,${(1-v.k)*-8}px)`});
  const n=b>.35?1:a>.35?0:-1;if(n!==dit){dit=n;$('#lp').textContent=n<0?'Derrière chacun, une cuisine.':V[n].t}}
 let at=0;const go=()=>{at=0;const v=innerHeight*1.2;if($('#porte').getBoundingClientRect().bottom>-9)porte();const r=$('#vol').getBoundingClientRect();if(r.top<v&&r.bottom>-9)volets()},dem=()=>at||(at=requestAnimationFrame(go));
